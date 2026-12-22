@@ -59165,3 +59165,1312 @@ Honesty and disputes: three machines must not be merged. (a) The 4096-PE Ultraco
 - [unverifiable] Ultra IV existence — no Ultra IV found in any source read
 
 - [unverifiable] Unpublished internals boundary — MOSIS node, die size, gate count, queue/wait-buffer depths, cache geometry unpublished in sources read
+
+### BBN Butterfly — Butterfly Switch Multiprocessor (1985)
+
+**One-line summary:** The BBN Butterfly is the machine that made large-scale shared memory real: up to 256 identical Processor Nodes — each a commodity Motorola MC68000 (later MC68020) with its own local memory, a microprogrammed AMD 2901-based Processor Node Controller (PNC), segmented memory management and an I/O bus — connected by the Butterfly Switch, a self-routing multistage network of 4-input/4-output switch nodes, so every processor can address every memory through the switch while local references bypass it. The result is NUMA before the word was common: remote reads about 4 microseconds, roughly five times a local reference, on a 32 Mbit/s switch path, with no data caches and therefore no cache-coherence problem — coherence is simply not cached away, it is paid for in latency and locality discipline. The switch is the special piece: packets carry their destination in leading routing bits (two bits consumed per base-4 stage), a custom NMOS switch chip forms a pass-transistor crosspoint link on the packet head and breaks it on the tail, and contention is resolved by REJECT-and-retry — the losing message retreats to its source and retransmits, releasing switch resources instead of holding a path, which is why BBN could show experimentally that memory hot spots degrade the hot memory but do not tree-saturate the switch. Developed at BBN Laboratories from the late 1970s under DARPA (the Voice Funnel packet-speech project), commercialized by BBN Advanced Computers, running the object-based Chrysalis operating system and the Uniform System task library, succeeded by the MC68020 Butterfly Plus / GP1000 series announced in October 1987 running Mach, and in lineage by the MC88100 TC2000. BBN reports constructing a 256-processor system in 1985 and delivering approximately 100 Butterfly systems; Rochester's 128-node machine was for most of 1985-88 the largest shared-memory multiprocessor in the world. Added: 2026-12-21.
+
+**The architecture**
+
+The architecture: replicate one complete small computer — processor, memory, memory management, I/O — 1 to 256 times, and make the collection behave as one shared-memory machine by giving every node a single switch port pair into a cylinder of switch stages. A Processor Node is a 12-by-18-inch board: MC68000 at 8 MHz with 24-bit virtual addresses in Butterfly-I (MC68020 plus MC68881 floating point, later MC68851 MMU, in Butterfly Plus/GP1000), 1 Mbyte of local DRAM expandable to 4 Mbytes, the 2901-based PNC interpreting every memory reference, segment-attribute memory management (512 32-bit SARs, one ASAR per processor, 8-bit segment number plus 16-bit offset, at most 256 segments of up to 64 Kbytes per process), up to four I/O co-processors, and transmitter/receiver switch interfaces with dual 16-word buffers. Physical addresses concatenate node number (high 8 bits), subspace (kernel/EPROM, I/O, local memory, or through-the-switch) and offset, so the machine's physical space is 1 Gbyte at full 256-node, 4-Mbyte-per-node configuration even though a Butterfly-I process could map at most 16 Mbytes. The switch is base-4: log-base-4(N) columns of 4x4 nodes — 4 columns, 256 switch nodes and 1280 wires for 256 ports by BBN's table, versus 8 columns and 1024 nodes base-2 — optionally with an extra column giving alternate paths (the 128-processor experimental machine ran 4 columns with two paths between each pair of nodes). Data moves nibble-serially, 4 bits per clock on D0-D3 with FRAME, NULL-DATA, REJECT and HOLD control, at 32 Mbit/s per path; packets are routing header, body, four-bit checksum. Local references never enter the switch; remote single-word reads/writes and microcoded block transfers (256-byte packets, full path bandwidth once started) do. There are no data caches in Butterfly-I or GP1000, so shared data is always read from its home node: consistency is trivial, locality is everything, and remote references steal memory cycles from the home processor — the NUMA tax in its purest form.
+
+**Why it matters**
+
+Why it matters: the Butterfly proved, in delivered hardware rather than simulation, that hundreds of autonomous processors could share one address space through a logarithmic switch — bandwidth growing linearly with ports at N log N switch cost, instead of a bus that saturates or a crossbar whose cost grows as N squared. It named the terms the field still uses: NUMA locality as a programming discipline, the memory hot spot, and the empirical refutation (Thomas 1986; Rettberg and Thomas, Communications of the ACM, December 1986) of the claim that slight reference non-uniformity must collapse a multistage network — because a non-blocking, reject-and-retry switch does not let traffic back up into a saturation tree. Just as important is what it refused to do: no caches, no combining in the switch, no coherence protocol; synchronization was pushed into PNC microcode (events, dual queues, atomic fetch-and-phi style operations, block transfer) and into software models — Chrysalis objects, the Uniform System's global task queue, Butterfly Lisp futures, Lynx message passing, and finally Mach — making the Butterfly the testbed on which shared-memory, message-passing and object models were compared on identical hardware. Every later NUMA machine, from RP3 contemporaries to modern chiplet and CXL fabrics, inherits its central bargain: uniform naming, non-uniform time.
+
+**Provenance**
+
+Provenance: BBN's multiprocessor line runs from Pluribus (largest 14 processors, 1974) to the Butterfly architecture first reported in BBN Report No. 3501 (1977, per BBN's own bibliography; a patent citation dates it December 1978 — see fact records) and the Voice Funnel design report No. 4098 (August 1979), under DARPA sponsorship for packet speech. The switch design is documented in BBN Report No. 5874, Development of a Butterfly Multiprocessor Test Bed: The Butterfly Switch (October 1985, prepared for DARPA), which describes the custom NMOS switch chip replacing the MSI switch node. Performance on a 128-node machine was published by Crowther et al. at the 1985 International Conference on Parallel Processing; hot-spot behaviour by Thomas (1986) and Rettberg and Thomas in Communications of the ACM 29(12), December 1986, pp.1202-1212. The fullest user-side account is LeBlanc, Scott and Brown, Large-Scale Parallel Programming: Experience with the BBN Butterfly Parallel Processor (ACM SIGPLAN PPEALS, July 1988), covering Butterfly-I hardware, Chrysalis and the Uniform System, and the Butterfly Plus / 1000 series announced October 1987. Node internals here also draw on Cheng's Berkeley memorandum UCB/ERL M84/55 (6 July 1984); GP1000 figures on George and Lindstrom (Utah UUCS-91-020, 1991); delivery and 256-processor construction claims on Rettberg et al., The Monarch Parallel Processor Design, BBN-TIR 113 (17 January 1989).
+
+**Building blocks**
+
+- **1. Processor Node (the replicated unit)** — One board is a complete computer: MC68000 (8 MHz, Butterfly-I) or MC68020/MC68881/MC68851 (Butterfly Plus/GP1000), local DRAM (1 Mbyte, to 4), PNC, MMU, I/O bus and switch interface. All nodes are identical (one distinguished King Node holds console and boot control); collectively their memories form the shared memory. Replication is the scaling strategy: add nodes, add processors, memory and switch ports together.
+
+- **2. Processor Node Controller (PNC)** — The 16-bit AMD 2901-based microprogrammed co-processor that interprets every memory reference the 68000 issues: local access and refresh, remote access through the switch, block transfer, atomic operations, events and dual queues, scheduler support, interrupts, timers and MMU initialization. Magic locations in subspace 0 trigger PLA-decoded microinterrupts; the 68000 waits while PNC microcode performs the function. The PNC is where shared-memory semantics are actually implemented.
+
+- **3. Segmented memory management (SAR/ASAR)** — Butterfly-I virtual memory is segmentation, not paging: 8-bit segment number plus 16-bit offset, 512 32-bit Segment Attribute Registers and one Address Space Attribute Register per processor, segments of 256 bytes to 64 Kbytes located in local or remote memory, protection in each SAR. Physical address is node number, subspace, offset. It works, and it hurts: at most 256 segments and 16 Mbytes mapped per process, SARs managed explicitly, segment changes over 1 ms.
+
+- **4. Local memory (the shared memory, distributed)** — There is no central memory: each node's DRAM is both its private store and its contribution to the global space, globally addressable through the switch with a direct local path bypassing it. Node memory bandwidth is 40 Mbit/s arbitrated among CPU, I/O and switch interface at fixed priority, so remote traffic literally steals cycles from the home processor — the mechanism behind hot-spot degradation at the memory, as opposed to in the switch.
+
+- **5. Butterfly Switch (base-4 multistage network)** — Columns of 4-input/4-output switch nodes wired in a shuffle/butterfly pattern, topologically an Omega-class network, wrapped into a cylinder so each node sends one way and receives from the other. N ports cost N log N nodes and wires and capacity grows linearly with ports. An extra column buys alternate paths and single-failure immunity in the interior at one column's cost.
+
+- **6. Switch node chip (custom NMOS crossbar)** — An intelligent 4-by-4 crossbar: eight finite state machines (one per input and output port) around a pass-transistor crossbar. The first two packet bits select the output; the input FSM bids, the output FSM grants by round-robin priority or asserts REJECT, the crosspoint link forms on FRAME head and breaks on tail. Nibble-serial data, end-to-end HOLD/NULL-DATA flow control, no buffering of losing messages — they retreat and retry.
+
+- **7. Switch interface (transmitter and receiver)** — Each node has one send port and one receive port. Transmitter and receiver are ROM/PLA finite state machines with checksum generation/checking, ECL line drivers/receivers, and 16-word by 16-bit dual-port buffer RAMs holding two request/reply buffers each way — the separate reply buffer is the deadlock-avoidance mechanism, borrowed from ARPANET IMP buffer management. A two-bit counter in the interface FSM rotates alternate-path address bits on retry.
+
+- **8. I/O co-processors and host link** — Up to four 2901-based I/O co-processors per node, each with synchronous and asynchronous channels, on a private BIOLINK I/O bus; I/O can attach at any node, making configuration flexible. Chrysalis has no file system: file operations go over Ethernet to a host daemon (VAX, Sun or Symbolics workstation), and programs are compiled on the host and downloaded. GP1000 later adds disks, terminals and a self-hosted Mach environment.
+
+**Special piece:** The special piece is the Butterfly Switch with its reject-and-retry contention discipline — a packet-switched, self-routing, non-blocking multistage network used as a memory interconnect. Every other shared-memory design of the era either serialized on a bus, paid crossbar cost, or (NYU Ultracomputer, IBM RP3) added combining in the network to survive hot spots. BBN's bet was the opposite: make switch nodes cheap, dumb and bufferless, let a contending message be rejected and retransmitted from its source so it never holds switch resources while waiting, and contention stays a local, retry-priced event instead of backing up into tree saturation. Thomas's 128-processor experiments and Rettberg and Thomas's 1986 Communications of the ACM paper are the receipts: with 100 processors hammering one hot memory, a program avoiding that memory slowed by under 1 percent. The second special piece, inseparable from the first, is the PNC: a microprogrammed co-processor on every node that turns a commodity 68000's loads and stores into switch transactions, atomics, block transfers and OS synchronization, so the shared-memory illusion is firmware, not CPU silicon.
+
+**Flow**
+
+- **Issue: load, store or atomic at the 68000:** A process references a segment; the MMU translates segment-plus-offset through its SAR to a physical address of node number, subspace and offset, checking protection. If the segment is local (subspace 2), memory serves it directly, lengthened from four to five 68000 cycles by the translation decisions. If it names another node (subspace 3), or a magic subspace-0 location, the PNC takes over by microinterrupt and the 68000 waits.
+
+- **Packetize at the switch interface:** PNC microcode (or the interface FSM for simple references) builds a packet: routing header naming the destination port, body carrying address, operation and data, four-bit checksum at the tail. The packet enters the transmitter's request buffer — replies have their own buffer, so a reply can always be accepted — and is launched nibble by nibble, 4 bits per clock with FRAME marking head and tail, at 32 Mbit/s.
+
+- **Self-route, two bits per stage:** At each base-4 switch node the first two bits select one of four outputs and are consumed, exposing the next two bits for the next column; after log-base-4(N) columns (four for 256 nodes) the packet exits at the port its header named, independent of where it entered. The crosspoint link exists only while FRAME passes: circuit-switched for the packet's duration, packet-switched in aggregate.
+
+- **Contend: grant or REJECT:** If two inputs bid for one output, the output FSM grants one by round-robin priority (most recent winner drops to lowest) and asserts REJECT to the loser. REJECT propagates back toward the source breaking crosspoint links as it goes; the source interface increments its alternate-path counter where fitted and retransmits later. No queue forms inside the switch; the retry cost is paid at the endpoint, which is the whole contention argument.
+
+- **Serve at the home node:** The destination receiver checks the checksum (bad checksum: message ignored, error flag set for the OS), separates request from reply by the leading bits, and the home PNC performs the read, write, atomic or block-transfer step against local DRAM, arbitrating with the home CPU and I/O at fixed priority. This is where a hot spot actually bites: the home memory and its processor are the serialization point.
+
+- **Reply as an independent packet:** Request and reply are independent messages in the implemented (unidirectional-cylinder) switch; the reply is packetized with the original source as destination and self-routes back, contending and retrying on its own. Block transfers stream as 256-byte packets at full path bandwidth, throttled by HOLD/NULL-DATA when the destination input FIFO fills.
+
+- **Complete and synchronize:** The returning data lands in the requester's reply buffer; PNC microcode completes the stalled 68000 cycle, posts the event or enqueues on the dual queue, or wakes the Uniform System task. Synchronization primitives complete in tens of microseconds in microcode; a remote word read is about 4 microseconds against roughly a fifth of that locally, and software that copies data local and computes there wins — locality is the programming model.
+
+**Level 2 — Inside the signature blocks**
+
+**The Butterfly switch node chip — FSMs around a pass-transistor crossbar**
+
+Sub-blocks, per BBN Report No. 5874 Section 10: the VLSI switch node is eight finite state machines clustered around a crossbar network, one FSM per input port and one per output port, on a custom NMOS chip that replaced an MSI implementation occupying a whole 12-by-12-inch board per node; eight chips on a 12-by-18-inch BVSN board implement a complete 16-port switch. Each channel is eight signals: four data lines D0-D3 plus FRAME and NULL-DATA toward the destination, REJECT and HOLD back toward the source. The data path is four bits wide, one nibble per clock tick, routing information first, then packet body, then a four-bit checksum. There is no packet buffer in the node: a crosspoint link of pass transistors is formed as the FRAME head enters and broken as the tail leaves, so the node is a momentary circuit, not a store-and-forward hop. Inter-board signals use balanced ECL drivers and receivers, clocking is fully synchronous from one central source with conservative margins, and each board has its own switching regulator. Only 15 percent of the BVSN board area is switch chips; drivers/receivers are 40 percent, power supply 25, connectors 15, local interconnect 5 — packaging, not logic, dominates, which is exactly why the serial nibble path was chosen.
+
+- **Head arrives:** FRAME asserts with the first nibble; the input FSM reads the low-order two bits as the output-port select. The first nibble is not forwarded, buying a full clock cycle to decide and establish the link.
+
+- **Bid:** On the next cycle the input FSM bids for the selected output by driving a line to that output FSM. Up to four inputs can bid for one output simultaneously.
+
+- **Grant or reject:** If the output is free and no higher-priority bid competes, the output FSM opens the pass transistors at the right crosspoints. Otherwise it asserts REJECT, which propagates back through the input FSM toward the originator, breaking links stage by stage; the source will retry, rotating alternate-path bits if fitted.
+
+- **Stream:** Body nibbles flow through the formed link one per clock, pipelined across columns: while this node streams the body, downstream nodes have already consumed their routing bits and formed their links. A 256-byte block packet occupies the path for about 64 microseconds.
+
+- **Flow-control if the sink lags:** If the destination node's input FIFO fills past a threshold it asserts HOLD, propagating back one switch node per clock; the source keeps the connection, sends a nonsense pattern with NULL-DATA asserted, and resumes real data when HOLD drops.
+
+- **Tail and checksum:** The four-bit checksum trails the body; FRAME deasserts at the tail and every crosspoint link on the path breaks. The receiving node verifies the checksum: failure means ignore the message and flag a register the OS monitors.
+
+- **Priority rotation:** The granted input becomes lowest priority for that output; the remaining order follows the fixed round-robin pattern of Report 5874 Table 2. BBN notes the choice barely matters because arrivals are random and losers retreat — fairness is statistical, not enforced.
+
+**Bottleneck:** Bottleneck relieved: the bus. A singly-connected interconnect's capacity is fixed no matter how many processors attach; a crossbar's cost grows as N squared. The base-4 butterfly grows as N log N in nodes and wires with capacity linear in ports, and reject-and-retry keeps contention from compounding: a blocked message holds nothing, so hot traffic cannot back up and strangle unrelated paths — no tree saturation, measured. Bottleneck created: the home node. With no caches and no combining, every shared reference terminates at one node's DRAM and PNC, arbitrated against its own CPU; 100 processors block-transferring from one memory made a 768-byte transfer from it take 25,886 microseconds against 322 unloaded, while cool-memory references slowed by only about a microsecond. The switch was never the wall; memory-home serialization and retry traffic at the endpoint were. Secondary costs: no worst-case transit bound under retry (timeouts must treat very late as error), and long packets monopolize a path, forcing 256-byte chunking.
+
+**Governing numbers:** Governing numbers published by BBN: 4 inputs, 4 outputs, 2 routing bits per stage; 32 Mbit/s per path; 4-bit nibble per clock; 8 signals per channel; four-bit checksum; 256 ports = 4 columns, 256 switch nodes, 1280 wires (base 2 would be 8 columns, 1024 nodes, 2304 wires; base 16, 2 columns, 32 nodes, 768 wires); 128-node experimental switch 4 columns with 2 paths per pair; round trip for a 16-bit read 4 microseconds in practice, about 12 microseconds average under infinite random offered load per the testbed analysis (OCR of Report 5874 is ambiguous between 12 microseconds and 12 seconds — recorded as disputed, microseconds is the only sane reading); maximum transfer 64 Kbytes in about 16 ms, chunked to 256 bytes in practice; switch about 15 percent of hardware cost. Not published in sources read: switch chip transistor count, die size, process node, clock frequency of the nibble path as a standalone figure, FIFO depths in the node interface beyond the 16-word buffers, and per-stage latency in nanoseconds. Those are stated as unpublished rather than estimated.
+
+**Sources:** BBN Report No. 5874 (October 1985) Sections 2, 4, 6.2, 6.3, 6.5, 8, 9, 10 and Table 1; Thomas, Behavior of the Butterfly Parallel Processor in the Presence of Memory Hot Spots (1986) Sections 2-6 and Tables 1-2; LeBlanc, Scott and Brown (PPEALS 1988) Section 2.1; Cheng UCB/ERL M84/55 (1984) Section 2.2.6. Full citations and quotes in the fact records.
+
+**The Processor Node Controller and segmented MMU — firmware shared memory**
+
+Sub-blocks, per Cheng (1984) and LeBlanc et al. (1988): the PNC is a 16-bit AMD 2901-based microprogrammed machine — 2901 ALU, 2911 microprogram sequencer, 1K by 64-bit microcontrol ROM, and a PLA that generates microinterrupt service-routine addresses from CPU address bits 15-8 plus control when the 68000 touches magic subspace-0 locations. It owns local memory access and refresh, switch interface and remote access, I/O co-processor interface, time-of-day clock and timers, multiprocessor synchronization and communication primitives, interrupt control and MMU register initialization; much of the Chrysalis scheduler, events and dual queues run as its microcode. Beside it, the MMU holds 512 32-bit SARs in 1K by 16 segment-attribute RAMs and one ASAR (control/mode bits, size code for 8-256 segments, 9-bit SAR-block pointer); translation ORs ASAR pointer with segment number, takes node number from the SAR, forms subspace and offset bits, adds segment offset bits with an 8-bit adder, and a PLA detects protection violations. Transmitter and receiver are separate ROM/PLA FSMs with checksum logic and 16-word by 16-bit dual-port RAMs. Up to four I/O co-processors (each 2901, 512-word 64-bit control store, 2911 sequencer, 1K by 16 scratchpad) attach over BIOLINK. Butterfly Plus replaces the segmented scheme's limits with MC68020 plus MC68851 demand paging; the PNC concept persists into GP1000.
+
+- **Reference issued:** The 68000 starts a memory cycle: 24-bit virtual address, 16-bit data bus. Translation through ASAR/SAR yields node, subspace, offset and protection in time to stretch the local cycle from four clocks to five.
+
+- **Local hit path:** Subspace 2 (local memory): DRAM serves the access directly, arbitrated by the memory system against I/O (highest priority) and switch traffic, 68000 lowest. No packet, no switch, roughly a fifth of remote latency.
+
+- **Remote or magic path:** Subspace 3 or a magic location raises a microinterrupt; the PLA vectors the PNC sequencer to the service routine and the 68000 waits, bus cycle held open by withheld acknowledge / wait states.
+
+- **Microcode transaction:** The PNC routine builds the switch packet in the transmitter dual-port buffer (header, address, operation, data, checksum), launches it, and on REJECT retries with rotated alternate-path bits; for block transfer it streams 256-byte packets under HOLD/NULL-DATA flow control at full 32 Mbit/s.
+
+- **Home-node service:** At the destination, receiver FSM and PNC validate checksum and request/reply class, perform the memory operation or atomic (fetch-and-phi family) indivisibly at the home node, and packetize the reply into the reply buffer — never blocked behind requests, by buffer-allocation design.
+
+- **Completion:** Reply data returns to the requester's reply buffer; PNC microcode deposits it, acknowledges the 68000, and the stalled cycle completes. For synchronization, the same machinery posts events (32-bit datum to the single owner-waiter) or enqueues/dequeues dual-queue elements in tens of microseconds.
+
+- **OS layer above:** Chrysalis maps memory objects into address spaces by loading SARs (over 1 ms per segment change on Butterfly-I), the Uniform System dispatches lightweight tasks from a global microcode-accessed work queue, and programmers copy hot data local — the firmware provides the illusion, locality discipline provides the performance.
+
+**Bottleneck:** Bottleneck relieved: the commodity CPU. A stock 68000 has no notion of remote memory, atomics across a switch, or parallel OS primitives; the PNC supplies all of it in microcode, so BBN could build a 256-processor shared-memory machine from catalogue parts plus one custom switch chip, and could evolve semantics (block transfer, dual queues, scheduler) by changing ROM, not silicon. Bottleneck created: the PNC and the segment machinery sit on every reference. Every memory access is interpreted; remote references steal home-node cycles; SAR scarcity (512 total, blocks of 8-256 per process, 16 Mbyte process ceiling) forces explicit address-space management that Rochester called a recurring source of irritation, and Chrysalis's global naming plus PNC-level queue access make protection essentially advisory — a single-user system. Software floating point on Butterfly-I was the other serious problem until the 1986 MC68020/MC68881 daughter board.
+
+**Governing numbers:** Governing numbers published: PNC 16-bit 2901, 2911 sequencer, 1K x 64-bit control ROM; 512 SARs of 32 bits, 1 ASAR, segment sizes 256 bytes to 64 Kbytes in 16 standard sizes, at most 256 segments / 16 Mbytes per Butterfly-I process, segment add/delete over 1 ms; physical space 1 Gbyte (8-bit node number); local memory 1 Mbyte to 4 (256 Kbytes on-board in 1984 description), memory bandwidth 40 Mbit/s; switch buffers 16 words x 16 bits, two each direction; I/O co-processor channels 4 synchronous + 4 asynchronous at 4 Mbit/s; empty subroutine call about 10 microseconds on the 8 MHz 68000 (Scott and Cox 1987); block transfer effective about 20 Mbit/s with about 50 microsecond startup in Lynx measurements (same source, OCR-degraded); synchronization primitives tens of microseconds. Not published in sources read: PNC microcycle time, microcode size in words actually used, SAR RAM access time, DRAM part numbers or refresh interval, and GP1000 PNC changes in detail.
+
+**Sources:** Cheng UCB/ERL M84/55 (1984) Sections 2.2.2-2.2.6, 2.3; LeBlanc, Scott and Brown (1988) Sections 2.1-2.3; Scott and Cox, An Empirical Study of Message-Passing Overhead (ICDCS 1987) Section 3.1; Steinberg et al., The Butterfly Lisp System (AAAI 1986). Full citations and quotes in the fact records.
+
+**Level 3 — Down to the primitives**
+
+**The Butterfly switch node chip — primitives**
+
+The switch node decomposed into circuit primitives. Parameters are given only where BBN Report 5874 or the Rochester/BBN papers publish them; transistor counts, die size, process node and FIFO depths are not published in the sources read and are marked as such.
+
+- 4x4 crossbar (pass-transistor crosspoint array): The routing fabric itself: 16 crosspoints connecting any input to any output, each link a set of pass transistors opened by the output FSM for exactly the packet's duration. Published: 4 inputs, 4 outputs, link formed on FRAME head, broken on tail. Crosspoint transistor sizing and on-resistance are not published.
+
+- Input and output finite state machines (eight FSMs): One FSM per port clustered around the crossbar. Input FSMs decode the two routing bits and bid; output FSMs arbitrate, grant or REJECT, and drive crosspoints. The first nibble is consumed locally, giving a full cycle for the bid/grant decision. State counts and encoding are not published.
+
+- Round-robin priority arbiter: Per-output contention resolution: most recently granted input drops to lowest priority, others follow a fixed rotation (Report 5874 Table 2). Deliberately simple because losers retreat and arrivals are random; fairness is statistical. No queueing arbiter, no age counters published.
+
+- REJECT retreat signalling: The non-blocking primitive: a losing or refused message gets REJECT propagated back stage by stage, breaking links, and the source retransmits later, rotating alternate-path address bits via a two-bit counter in its interface FSM. Minimum message length must cover head traversal plus reject return so the tail has not left the entry port.
+
+- HOLD and NULL-DATA flow control: End-to-end backpressure for long transfers: destination input FIFO past threshold asserts HOLD, propagating back one node per clock; source holds the connection open sending NULL-DATA filler instead of releasing and re-arbitrating, resuming on HOLD deassert. FIFO depth/threshold values are not published.
+
+- FRAME head/tail framing: A dedicated control signal accompanying each packet defining head and tail, triggering crosspoint formation and teardown. Framing is out-of-band, not in-band flag bits, so data nibbles need no stuffing or escaping.
+
+- Nibble-serial data path (4-bit channels): Four data lines D0-D3 carry routing bits, then body, then checksum, one nibble per clock: serial enough for packaging and pin count, parallel enough for 32 Mbit/s. Eight signals per channel total with control. The clock rate as a standalone published figure was not found in sources read.
+
+- Packet checksum and ECL line interface: Four-bit checksum trailing every packet, checked at the receiving node (bad checksum: ignore plus OS-visible error flag); balanced ECL drivers/receivers on all inter-board signals, fully synchronous central clock, per-board switching regulators. Checksum polynomial is not published in sources read.
+
+Primitive vocabulary note: this is a bufferless crossbar plus arbiters and FSMs — no queues inside the switch at all. The queues live at the endpoints (dual-port buffers, dual queues), which is the architectural point: contention state is pushed out of the network.
+
+**The Processor Node Controller and MMU — primitives**
+
+The node controller and memory management decomposed into primitives, from Cheng (1984) and LeBlanc et al. (1988). Where those sources name a part (2901, 2911, PLA, SAR RAM) the primitive is that part; unpublished parameters are said to be unpublished.
+
+- AMD 2901 bit-slice ALU datapath: The PNC compute core: 16-bit 2901 ALU executing microcode for memory, switch, synchronization and OS functions. Bit-slice construction let BBN build a custom controller from catalogue parts. Internal register-file dimensions beyond the 2901 standard are not detailed in sources read.
+
+- 2911 microsequencer and 1K x 64 control ROM: Microprogram control: 2911 sequencer stepping a 1K-word, 64-bit-wide control store; wide microinstructions drive datapath, buses and interface FSMs in parallel. Used-word count and microcycle time are not published in sources read.
+
+- PLA microinterrupt decoder: Magic-location trap logic: CPU address bits 15-8 plus control feed a PLA generating the microinterrupt service-routine address, turning ordinary 68000 loads/stores into PNC operations (atomics, queues, block transfer) with the CPU stalled until acknowledge.
+
+- Segment Attribute Register RAM (512 x 32): Translation store: 512 32-bit SARs in 1K x 16 attribute RAMs holding node number, subspace, offset, size code and protection per segment; allocated to processes in buddy-system blocks of 8 to 256. This RAM's scarcity is the Butterfly-I address-space bottleneck.
+
+- ASAR, segment adder and protection PLA: Address formation: ASAR pointer ORed with segment number selects the SAR; an 8-bit adder merges SAR fields with virtual offset bits; a PLA detects protection violations. Context switch is save/load of the single ASAR. Butterfly Plus supersedes with MC68851 paging.
+
+- Dual-port switch buffers (16-word x 16-bit): Transmitter and receiver each hold two buffers (request and reply) in 16-word dual-port RAM, decoupling PNC microcode from switch timing and guaranteeing reply acceptance — the deadlock-freedom primitive borrowed from ARPANET IMP buffer management.
+
+- Transmitter/receiver FSMs with checksum logic: ROM/PLA finite state machines running the switch protocol per node: packet launch, REJECT retry with alternate-path counter, HOLD/NULL-DATA handling, checksum generation and checking, ECL/TTL level conversion. State tables are not published in sources read.
+
+- Local DRAM array with priority memory arbiter: 1 to 4 Mbytes of dynamic memory (256 Kbytes on-board in 1984) at 40 Mbit/s aggregate, arbitrated at fixed priority among I/O bus (highest), switch interface and local CPU (lowest), with PNC-handled refresh. DRAM organization, part numbers and refresh parameters are not published in sources read.
+
+Primitive vocabulary note: the PNC is a microprogrammed FSM-plus-datapath, the MMU a small SRAM (SAR RAM) plus adder plus PLA — the same register-file/adder/PLA vocabulary as any TLB, except the entries name remote nodes, so translation and network routing are one lookup.
+
+**Level 4 — Down to the gates**
+
+**The Butterfly switch node chip — down to the gates**
+
+Gate and transistor decomposition of the switch primitives. BBN Report 5874 publishes architecture and one circuit fact (pass-transistor crosspoints) but no gate-level structure, transistor counts or process details for the NMOS switch chip; every construction below is therefore the generic textbook-standard realization, labelled as such, never a fact about BBN silicon.
+
+- 4x4 crossbar (pass-transistor crosspoint array): Textbook-standard construction, with one primary-sourced fact: BBN states the output FSM opens a set of pass transistors at the appropriate crosspoints. Generically each crosspoint leg is a transmission gate (one NMOS plus one PMOS transistor) or a single pass transistor per data bit, gate driven by the grant latch; 16 crosspoints x 4 data bits is the array shape implied by the published 4x4, nibble-wide design. Transistor sizes in the NMOS chip are not published; do not read the generic leg as BBN's layout.
+
+- Input and output finite state machines (eight FSMs): Textbook-standard: each FSM is a state register of D flip-flops (each flip-flop two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) plus combinational next-state/output logic in NAND/NOR gates, or a small ROM/PLA in this era's style. BBN publishes the FSM count and roles, not state encodings or gate counts.
+
+- Round-robin priority arbiter: Textbook-standard: a rotating priority encoder — a 2-bit counter or ring register recording the last winner, feeding mask logic and a priority-encoder tree of AND/OR/NOT gates over the four bid lines. NAND2 is 4 transistors, NOR2 is 4, inverter 2; the whole arbiter is tens of gates generically. BBN's Table 2 rotation is published; its gate realization is not.
+
+- REJECT retreat signalling: Textbook-standard: a control line per channel driven by the output FSM's reject state, registered stage by stage back toward the source, clearing crosspoint grant latches as it passes; at the source a retry counter (two-bit alternate-path counter is published) and retransmit FSM. Electrically it is ECL line drivers/receivers between boards, per BBN; driver transistor details are not published.
+
+- HOLD and NULL-DATA flow control: Textbook-standard: a FIFO occupancy comparator (counter plus magnitude comparator of XOR/AND gates) at the destination asserting HOLD, a per-stage registering of HOLD back to the source, and a mux at the source substituting filler pattern and NULL-DATA flag for real nibbles while held. Threshold and FIFO depth are not published.
+
+- FRAME head/tail framing: Textbook-standard: a single control wire per channel with edge detection in the input FSM (a flip-flop sampling FRAME, XOR of successive samples for head/tail events) gating crosspoint set/clear. No encoding overhead in the data nibbles.
+
+- Nibble-serial data path (4-bit channels): Textbook-standard: four parallel data wires with pipeline registers (D flip-flops) per stage, serializer/deserializer shift registers at the node interface converting 16-bit words to 4-bit nibbles and back. Shift register cell is a flip-flop plus mux; BBN publishes widths and the 32 Mbit/s path rate, not register-level design.
+
+- Packet checksum and ECL line interface: Textbook-standard: checksum is an adder/XOR accumulation register over packet nibbles compared at the receiver by XOR gates feeding an AND/NOR equality tree; the four-bit width is published, the polynomial/sum form is not. ECL drivers are differential pairs with emitter followers generically; BBN publishes balanced ECL usage and per-board regulators, not circuit schematics.
+
+Bottom layer: NAND/NOR gates (4 transistors each for 2-input static CMOS), inverters (2), transmission gates (2), D flip-flops from two latch stages, 6T SRAM cells and full adders are the atoms; decomposition stops at the transistor. The one place BBN itself reaches this level is the pass-transistor crosspoint, recorded as a verified fact.
+
+**The Processor Node Controller and MMU — down to the gates**
+
+Gate and transistor decomposition of the PNC/MMU primitives. The 2901/2911 are AMD catalogue parts and the SAR RAM, PLA and DRAM are board-level components in the sources; no BBN gate-level design for them is published in sources read, so constructions below are textbook-standard and labelled as such.
+
+- AMD 2901 bit-slice ALU datapath: Textbook-standard for the part family: a 4-bit-slice ALU built from adder carry-lookahead gates, logic-function muxes and a small register file of latch/SRAM cells, cascaded to 16 bits. The 2901 is a catalogue AMD part; its transistor-level design is AMD's, not BBN's, and is not detailed in sources read.
+
+- 2911 microsequencer and 1K x 64 control ROM: Textbook-standard: micro-PC counter (flip-flops plus incrementer adder), branch-condition muxes, and a ROM array — wordline decoder (AND/NOR tree), stored-bit pulldowns, column muxes and sense amplifiers — 1024 words by 64 bits as published. ROM cell style in BBN's build is not published.
+
+- PLA microinterrupt decoder: Textbook-standard: a programmable logic array is an AND plane (product terms as NOR/NAND lines with programmed connections) feeding an OR plane, here mapping address bits plus control to a microinterrupt vector. PLA dimensions and product-term count are not published in sources read.
+
+- Segment Attribute Register RAM (512 x 32): Textbook-standard SRAM: 6-transistor cells (two cross-coupled inverters, 4 transistors, plus 2 access transistors) in an array with row decoder, column muxes and sense amplifiers, here organized as 1K x 16 attribute RAMs holding 512 32-bit SARs as published. Cell layout and access time are not published.
+
+- ASAR, segment adder and protection PLA: Textbook-standard: ASAR is a register of D flip-flops; the 8-bit segment adder is eight full adders (each two half adders: XOR/AND/OR gates, about 28 transistors in static CMOS) with carry chain; protection check is a PLA/comparator tree over SAR protection bits and access type. Widths are published; gate realization is generic.
+
+- Dual-port switch buffers (16-word x 16-bit): Textbook-standard: dual-port SRAM cells (6T core plus a second access port, typically 8 transistors) or register-file latches with two muxed read/write ports, 16 words by 16 bits as published, with head/tail pointer counters and full/empty comparators if run as FIFOs. BBN publishes size and dual-buffer role, not cell design.
+
+- Transmitter/receiver FSMs with checksum logic: Textbook-standard: ROM/PLA-controlled FSMs — state flip-flops plus PLA next-state logic — driving shift registers, checksum accumulator (adder/XOR register) and ECL/TTL converters (differential pair plus level-shift). BBN publishes the ROM/PLA FSM structure and checksum role; state tables are not published.
+
+- Local DRAM array with priority memory arbiter: Textbook-standard: DRAM cells are one transistor plus one capacitor (1T1C), refreshed periodically under PNC control as published; the arbiter is fixed-priority encoder logic (AND/OR gates) granting I/O over switch over CPU, with address muxes steering the granted requester to row/column decoders. DRAM part, organization and refresh interval are not published in sources read.
+
+Bottom layer: the same atoms as the switch side — gates, latches, 6T SRAM, 1T1C DRAM, full adders — plus the PLA's AND-OR planes. Nothing here should be read as BBN's transistor-level design; it is what these named primitives are made of in standard references.
+
+**Key numbers**
+
+- Scale (Butterfly-I / GP1000): 1 to 256 Processor Nodes; BBN reports a 256-processor system constructed in 1985 and approximately 100 Butterfly systems delivered (Monarch report, 1989); Rochester's 128-node machine (May 1985) was then the largest configuration in existence — largest-built claims are disputed in the fact records
+
+- Node (Butterfly-I): 8 MHz MC68000, 24-bit virtual addresses, up to 1 Mbyte local memory (4 Mbytes with additional boards; 256 Kbytes on-board in the 1984 Berkeley description), 2901-based PNC, no data cache; Butterfly Plus/GP1000 node: MC68020 + MC68881 + MC68851, demand paging, GP1000 nodes at 16 MHz with 4 Mbytes and still no data caches (Utah, 1991)
+
+- Switch: base-4 multistage network, 4-input/4-output nodes at 32 Mbit/s per path; 256 ports need 4 columns / 256 switch nodes / 1280 wires (BBN Report 5874 table); optional extra column for alternate paths (128-node machine: 4 columns, 2 paths per node pair)
+
+- Routing: self-routing packets, two header bits consumed per base-4 stage selecting the output port; nibble-serial 4-bit data path (D0-D3) plus FRAME, NULL-DATA, REJECT, HOLD; four-bit packet checksum; REJECT-and-retry contention, round-robin output priority
+
+- Latency: remote read about 4 microseconds, roughly 5x local (Rochester 1988); typical referencing instruction about 6 microseconds remote vs about 2 local (Thomas 1986); measured remote word-read loop 15.41 microseconds including loop code (Thomas Table 2) — different measures, not one number; the often-quoted 15:1 ratio is unverifiable in primary sources read
+
+- Block transfer: PNC-microcoded, 256-byte packets, full 32 Mbit/s path bandwidth once initiated; 768-byte remote block transfer measured 317.17 microseconds unloaded; maximum transfer 64 Kbytes taking about 16 milliseconds if unchunked, so software chunks at 256 bytes
+
+- Memory system: 40 Mbit/s node memory bandwidth shared by local CPU, I/O bus and switch interface with fixed priorities (I/O highest, 68000 lowest); remote references steal home-node memory cycles; 1 Gbyte physical space, 16 Mbyte maximum Butterfly-I process map
+
+- Switch chip and packaging: custom NMOS chip replaces MSI node (initially one 12x12-inch board per switch node); eight switch nodes per board, BVSN board implements a 16-port switch with eight chips on 12x18 inches; switch about 15 percent of system hardware cost
+
+- Software: Chrysalis object-based real-time OS (processes, memory objects, events, dual queues, much in PNC microcode, synchronization in tens of microseconds), Uniform System lightweight tasks in one global address space, Butterfly Lisp futures, Lynx; GP1000 runs Mach; TC2000 (MC88100, up to 512 nodes) is lineage, not this machine
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) shared memory by replication plus switch — every node is a complete computer, memory is distributed but uniformly named, local path bypasses the network; (2) reject-and-retry, bufferless multistage switching — contention resolved by retreat, not queueing or combining, empirically defeating tree saturation; (3) firmware semantics — a microprogrammed PNC per node implements remote access, atomics, block transfer and OS synchronization for a commodity CPU; (4) software-model pluralism on one machine — Chrysalis objects, Uniform System tasks, Butterfly Lisp futures, Lynx messages, Mach. Limits and tradeoffs: NUMA tax with no caches to hide it — remote references about 5x local and stealing home-node cycles, so locality discipline and explicit copying are mandatory; hot memories serialize brutally even though the switch does not; Butterfly-I segmented memory (256 segments, 16 Mbyte ceiling, explicit SAR management, software floating point) made programming painful until Butterfly Plus paging and hardware FP; Chrysalis protection is advisory, essentially single-user, no file system, host-dependent development; retry gives no worst-case latency bound. Lineage: Pluribus bus-coupler multiprocessor before it; contemporaries NYU Ultracomputer and IBM RP3 chose combining networks against the same hot-spot problem BBN argued was manageable without combining; Monarch was BBN's own next design (combining, full/empty tags, custom VLSI, never delivered as a machine per its 1989 report); Butterfly Plus/GP1000 (MC68020, Mach) and TC2000 (MC88100, up to 512 nodes, private-data caches not used for shared data) continue the line. The butterfly/Omega topology itself descends from FFT shuffle-exchange theory — BBN's switch base is explicitly analogized to FFT radix in Report 5874 — and the NUMA bargain it embodied is now the default shape of large shared-memory systems.
+
+**Honesty / disputes**
+
+Honesty and disputes: three generations must not be merged. (a) Butterfly-I: MC68000, segmented memory, Chrysalis, up to 256 nodes — the machine of the 1985-88 papers. (b) Butterfly Plus / 1000 series / GP1000: MC68020+MC68881+MC68851, demand paging, Mach, announced October 1987, still 256 nodes, still no data caches. (c) TC2000: MC88100, up to 512 nodes, Mach variant, 8 KB data caches for private data only — lineage only here; the common claim that the Butterfly had 512 CPUs conflates TC2000 with Butterfly-I/GP1000 and is recorded as corrected. Disputed: largest system actually built — BBN's Monarch report says a 256-processor Butterfly was constructed in 1985, while Rochester's 128-node machine was the largest configuration in existence in May 1985 and the largest shared-memory multiprocessor in the world for most of the following three years; both can hold if the 256 was a BBN-internal/testbed system, but sources read do not reconcile them, so both stand. Latency ratio: primary sources give about 5:1 remote-to-local; the widely repeated roughly 15:1 has no primary support in sources read and is unverifiable. Remote latency absolutes differ by measure (4 microsecond read, 6 microsecond referencing instruction, 15.41 microsecond loop iteration) and are not interchangeable. Local memory 256 Kbytes on-board (1984) versus 1 Mbyte standard (1985-88) is generational change, not contradiction, but is flagged so the numbers are not merged. Report 3501 is dated 29 July 1977 in BBN's bibliography and December 1978 in a patent citation. Unverifiable in primary sources read: an MC68010 generation, most delivered systems having about 16 processors, Mach transition dated 1989, approximately 80-bit packets (secondary textbook figure), BSAT/gateway reuse details, and any switch-chip transistor count, die size or process node — none is asserted in the entry text. Quotes are exact sentences from the sources as extracted, with OCR hyphenation and obvious character errors normalized and noted per record; table-only numbers say so.
+
+**Fact records**
+
+- [verified] Rochester 128-node distinction — 128-node machine largest shared-memory multiprocessor in the world for most of 1985-88
+
+- [verified] Rochester acquisition 128-node — 128-node Butterfly acquired May 1985, largest configuration in existence
+
+- [verified] Butterfly-I origin — developed by BBN Laboratories late 1970s, DARPA-funded research project
+
+- [verified] Butterfly 1000 announcement — second generation Butterfly 1000 series announced October 1987
+
+- [verified] Maximum nodes — up to 256 processing nodes
+
+- [verified] Switch node shape and bandwidth — 4-input 4-output switch node, 32 Mbits/sec bandwidth
+
+- [verified] Butterfly-I node processor — 8 MHz MC68000, 24-bit virtual addresses
+
+- [verified] Local memory size — up to 1 Mbyte local, 4 Mbytes with additional boards
+
+- [verified] PNC role — 2901-based bit-slice co-processor interprets every memory reference
+
+- [verified] Memory placement — all memory on individual nodes, any processor can address any memory through switch
+
+- [verified] NUMA latency — remote reads about 4 microseconds, roughly five times local
+
+- [verified] Segmented virtual memory — PNC implements segmented virtual memory, 8-bit segment, 16-bit offset
+
+- [verified] SAR and ASAR counts — 512 32-bit SARs and 1 ASAR per processor
+
+- [verified] Serious hardware problems — software floating point and primitive memory management
+
+- [verified] Hardware FP 1986 — 1986 daughter board with MC68020 and MC68881
+
+- [verified] Physical vs virtual space — 1 Gbyte physical, at most 16 Mbytes per process
+
+- [verified] Segment change cost — over 1 ms per segment added or deleted
+
+- [verified] Remote steals cycles — remote references steal memory cycles from local processor
+
+- [verified] Butterfly Plus node — MC68020, MC68881, MC68851 per node
+
+- [verified] Chrysalis origin — first-generation OS, originally for real-time packet switching
+
+- [verified] Events — binary-semaphore-like, single owner waiter, 32-bit datum
+
+- [verified] Dual queues — generalization of events, multiple posts and waiters
+
+- [verified] Synchronization cost — basic primitives complete in tens of microseconds in microcode
+
+- [verified] Chrysalis no paging or file system — no virtual memory/paging, no file system, host daemon over Ethernet
+
+- [verified] Chrysalis single-user — essentially single-user, protection loopholes
+
+- [verified] GP1000 Mach beta — GP-1000 in beta test will run Unix-compatible Mach
+
+- [verified] Uniform System — lightweight tasks in single global address space
+
+- [verified] Uniform System memory limit — only 16 Mbytes usable of 1 Gbyte under US on Butterfly-I
+
+- [verified] Switch chip purpose — single-chip implementation of routing algorithm, 128-processor testbed
+
+- [verified] No processing in switch — switch purely for communications, no processing elements
+
+- [verified] Contrast Ultracomputer — differentiates from NYU Ultracomputer where computation at switch nodes
+
+- [verified] Self-routing — one send port, one receive port per node, self-routing
+
+- [verified] Routing bit consumption — element routes on first packet bit, discards it
+
+- [verified] Cylinder topology — inputs brought adjacent to outputs, switch as cylinder, unidirectional flow
+
+- [verified] Global accessibility plus local path — all memory globally accessible, direct local path bypassing switch
+
+- [verified] N log N scaling — wires and switch nodes grow as NlogN vs N squared crossbar
+
+- [verified] Retreat strategy chosen — losing message retreats to source and retries
+
+- [verified] Retreat rationale capacity — blocked message obstructs less if it retreats
+
+- [verified] No transit upper bound — retreating strategy has no upper transit-time limit
+
+- [verified] 16-bit read round trip — 4 microseconds in practice
+
+- [disputed] Loaded round trip disputed — average round trip under infinite random load, OCR ambiguous 12 microseconds vs 12 seconds
+
+- [verified] Base-4 routing bits — base 4 node needs two routing bits
+
+- [verified] 256-port base table — 256 ports: base2 8 cols/1024 nodes/2304 wires; base4 4/256/1280; base16 2/32/768
+
+- [verified] Base-4 choice MSI — base 4 chosen for MSI node, good conflict statistics 1-256 nodes
+
+- [verified] Alternate paths extra column — extra column gives two independent paths, destination gets two addresses
+
+- [verified] Alternate path selection counter — interface FSM two-bit counter, incremented on failure, retransmit
+
+- [verified] Long message cost — 64 Kbyte maximum transfer about 16 milliseconds
+
+- [verified] Deadlock buffer strategy — two receive buffers, request and reply; reject request if buffer full
+
+- [verified] Memory bandwidth and priority — 40 Mbit/s memory, fixed priority I/O highest, 68000 lowest
+
+- [verified] Checksum per packet — every packet carries a checksum
+
+- [verified] MSI to NMOS — MSI routing replaced by custom NMOS chip, eight nodes per board
+
+- [verified] Intelligent 4-by-4 crossbar — first two bits select output, REJECT if busy, round-robin priority
+
+- [verified] Channel signals — eight signals: D0-D3, FRAME, NULL-DATA forward; REJECT, HOLD back
+
+- [verified] Nibble path and checksum width — four-bit data path, one nibble per clock, four-bit checksum
+
+- [verified] FRAME link formation — crosspoint link formed on head, broken on tail
+
+- [verified] REJECT propagation — REJECT travels back breaking links, directs source to retry
+
+- [verified] HOLD propagation — HOLD propagates back one switch node per clock tick
+
+- [verified] NULL-DATA behaviour — source keeps connection, sends nonsense pattern with NULL-DATA
+
+- [verified] Eight FSMs around crossbar — chip is eight FSMs clustered around crossbar network
+
+- [verified] Pass transistors — output FSM opens pass transistors at crosspoints
+
+- [verified] Round-robin scheme — most recently granted port lowest priority
+
+- [verified] BVSN board — eight chips, 16-port switch, one 12x18 board
+
+- [verified] Switch cost share — switch about 15 percent of hardware cost
+
+- [verified] Hot-spot headline — hot memory degraded, avoiding programs little affected, no tree saturation
+
+- [verified] Blocking vs non-blocking — Butterfly switch non-blocking: contending message rejected and retransmitted
+
+- [verified] Configuration range — 1 to 256 processors, one processor+memory per Processor Node board, all identical
+
+- [verified] Shared memory collective — collectively node memories form shared memory
+
+- [verified] Instruction latency — typical referencing instruction about 6 us remote, 2 us local
+
+- [verified] Node contents Thomas — MC68000 or MC68020+MC68881, at least 1 MByte, PNC, MMU, I/O bus, switch interface
+
+- [verified] Block transfer bandwidth — microcoded, full 32 Mbit/s path bandwidth
+
+- [verified] Block packets — 256-byte packets, 64 us bursts
+
+- [verified] Matrix multiply avoid hot — under 1 percent increase avoiding hot memory
+
+- [verified] Matrix multiply use hot — 2.76 percent read/write hot, 40 percent block-transfer hot, single processor
+
+- [verified] 768-byte transfer times — 322.18 us cool vs 25885.81 us hot (100 block-transferring processors)
+
+- [verified] Degradation at memory not switch — degradation almost entirely contention at that memory
+
+- [verified] Remote reference table — remote read loop 15.41 us, write 7.87, 256B bt-from 111.38, 768B 317.17 unloaded
+
+- [verified] No tree saturation conclusion — no evidence of tree saturation in Butterfly Switch
+
+- [verified] Crowther 1985 citation — Performance Measurements on a 128-Node Butterfly, ICPP 1985 pp.531-540
+
+- [verified] 1984 current version — 16 processors current, 128 under design (July 1984)
+
+- [verified] Voice Funnel origin — 68000 tightly coupled multiprocessor, DARPA voice-funnel, digitized voice to packet network
+
+- [verified] Node units 1984 — MC68000, AMD2901 PNC, MMU, 256K on-board DRAM, up to four I/O co-processors, two switch FSMs, 4K EPROM
+
+- [verified] PNC construction — 16-bit AMD2901 machine: 2901 ALU, 2911 sequencer, 1Kx64 control ROM, PLA
+
+- [verified] Magic locations — magic subspace-0 locations trigger PLA microinterrupt, 68000 waits
+
+- [verified] Physical address format — node number high 8 bits, subspace 2 bits, offset 22 bits
+
+- [verified] MMU structure — ASAR points to SAR block, 1Kx16 attribute RAMs hold 512 SARs, 8-bit adder, protection PLA
+
+- [verified] I/O co-processor — up to four per node, 4 sync + 4 async channels at 4 Mbit/s, BIOLINK
+
+- [verified] Receiver structure — ROM/PLA FSM, checksum generator, 16-word 16-bit dual-port memory, ECL/TTL drivers
+
+- [verified] Two input buffers deadlock — two input buffers needed to avoid deadlock; transmitter also two output buffers
+
+- [verified] Switch element Cheng — each switch 4x4 crossbar plus routing logic, perfect-shuffle wiring
+
+- [verified] 256 constructed 1985 — BBN constructed 256-processor Butterfly in 1985
+
+- [verified] Approximately 100 delivered — approximately 100 Butterfly systems delivered by Jan 1989
+
+- [disputed] Largest built disputed — 256 constructed 1985 (BBN) vs Rochester 128 largest in existence May 1985 and largest in world most of 1985-88
+
+- [verified] Monarch not yet a machine — Monarch design largely done, does not yet exist as machine (Jan 1989)
+
+- [verified] Butterfly Lisp machine — shared memory, up to 256 nodes, shared heap, parallel GC, futures
+
+- [verified] PNC atomicity — microprogrammed for switch transactions and atomicity extensions
+
+- [verified] Atomic fetch-and-phi — PNCs provide atomic fetch-and-phi operations
+
+- [verified] GP1000 Utah configuration — MC68020 NUMA shared memory, early Mach, 4 Mbytes/node, delta network
+
+- [verified] GP1000 latency and no caches — remote five times slower unloaded, 16 MHz, no data caches
+
+- [disputed] Report 3501 date disputed — Report 3501 dated 29 July 1977 in BBN bibliography; Dec 1978 in patent citation (search result)
+
+- [verified] CACM 1986 contention paper — Rettberg and Thomas CACM Dec 1986, contention controllable by careful engineering
+
+- [verified] Butterfly One no cache ratio — local:remote 1:5, no memory cache, Chrysalis (Crowl 1994)
+
+- [verified] TC2000 lineage — TC2000 MC88100, local memory, Omega-like switch, 8KB data caches private only, Mach variant
+
+- [corrected] 512 CPUs corrected — 512 is TC2000 scale; Butterfly-I/GP1000 maximum 256
+
+- [unverifiable] 15 to 1 latency unverifiable — roughly 15:1 remote:local ratio not in primary sources read; primary gives about 5:1
+
+- [unverifiable] 68010 generation unverifiable — MC68010 generation not confirmed in primary sources read
+
+- [unverifiable] Most systems about 16 unverifiable — most delivered systems about 16 processors not confirmed primary
+
+- [unverifiable] Mach 1989 date unverifiable — Mach transition dated 1989 not confirmed; GP1000 Mach beta by 1988 is primary
+
+- [unverifiable] 80-bit packet unverifiable — approximately 80-bit network messages, 8-bit chunks every 100 ns (secondary only)
+
+- [unverifiable] BSAT gateway reuse unverifiable — Butterfly Satellite IMP and Internet Gateway reuse not verified primary here
+
+- [unverifiable] Switch chip process unverifiable — switch chip process node, die size, transistor count not published in sources read
+
+- [verified] Monarch design features — Monarch network supports message combining, full/empty tag per word (design, not delivered machine)
+
+### CMU PipeRench — Pipelined Reconfigurable Datapath (1999)
+
+**One-line summary:** PipeRench, from Carnegie Mellon (Goldstein, Schmit, Budiu, Cadambi, Moe, Taylor and Laufer; ISCA 1999, IEEE Computer April 2000, silicon at CICC 2002), is the reconfigurable fabric that virtualizes hardware the way an operating system virtualizes memory. A computation is compiled not to the chip that exists but to a virtual pipeline of stripes — each stripe a row of processing elements (PEs) with an interconnect network and pass registers — and the chip scrolls that virtual pipeline through its smaller physical fabric, loading one virtual stripe per cycle into one physical stripe while the others execute, saving and restoring the one register of state (R0) that feedback is allowed to keep. The whole design never has to be present at once, so kernel size stops being a hard constraint, the same configuration runs faster on a bigger future chip without recompilation, and compilation becomes a fast greedy dataflow mapping instead of FPGA place-and-route against a fixed floorplan. The chosen point in the parameter space was a 128-bit stripe of sixteen 8-bit PEs with eight pass registers each; the 0.18-micron STMicroelectronics silicon put 16 such stripes (256 PEs) on a 7.3 by 7.6 mm die, 3.65 million transistors at 120 MHz, reconfiguring a stripe in one cycle from an on-chip configuration store holding 256 virtual stripes — a design sixteen times its own physical size. Added: 2026-12-21.
+
+**The architecture**
+
+The architecture: a ring of identical physical stripes, each stripe one pipeline stage wide and sixteen PEs across. Each 8-bit PE holds a functional unit — eight identically configured 3-input lookup tables with a carry chain and zero detector, so one configuration word makes the whole byte do the same bit-operation, addition, subtraction, selection or a slice of a constant multiplier — two barrel shifters that pre-align operands by up to B-1 bits, configuration-driven input multiplexors, and a pass register file of eight 8-bit registers. Within a stripe, PEs reach each other through the interconnect network (a full N-by-N, B-bit-wide crossbar in the evaluated class; a dedicated horizontal line per PE with vertical buses in the silicon); between stripes there is deliberately no combinational path at all — values cross only through pass registers, a register not written by its ALU simply clocking forward the corresponding register of the previous stripe, which is what makes a value able to travel down the pipeline, or wait there, without consuming ALUs or routing. Four global buses (input, output, state store, state restore) serve whichever physical stripe currently holds the first or last virtual stripe and move R0 state in and out. Above the fabric sits the virtualization machinery: an on-chip configuration store (22 SRAMs of 256 by 32 bits in the silicon) holding every virtual stripe's 672 configuration bits, state SRAMs for R0, input/output queues, and a small controller that each cycle writes the next virtual stripe into the next physical stripe in one cycle, so exactly one stripe is ever being configured while all others execute. The DIL compiler turns a single-assignment dataflow program into virtual stripes with bit-width inference, constant propagation, operator decomposition/recomposition and a deterministic linear-time greedy place-and-route that never backtracks, because virtualization has removed the constraint that made FPGA compilation hard.
+
+**Why it matters**
+
+Why it matters: PipeRench named and solved the three reasons reconfigurable computing stayed a laboratory curiosity in the FPGA era — logic granularity matched to random logic rather than to 8/16-bit streaming data, configuration times of hundreds of microseconds to hundreds of milliseconds that had to be amortized over huge data sets, and hard size constraints that made compilation slow, fragile and non-portable to the next chip generation. Pipeline reconfiguration attacks all three with one mechanism: because a virtual stripe is loaded in one cycle just ahead of the data that needs it, configuration time collapses into pipeline fill time; because the virtual design is unbounded, the compiler never has to fit anything; and because throughput when virtualizing v stages on p physical stages is proportional to (p-1)/v, performance scales linearly with however much hardware a future process provides, with no redesign and no recompilation until p reaches v. It is also an early, concrete statement of ideas that later became mainstream in coarse-grained reconfigurable arrays and streaming accelerators: word-width (not bit-width) programmable elements, a compiler-first architecture whose parameters (PE width B, PEs per stripe N, pass registers P) were chosen by sweeping a retargetable compiler over kernels rather than by intuition, constant specialization compiled into the fabric (an IDEA key becomes custom multipliers), and self-managed dynamic reconfiguration with no host in the loop.
+
+**Provenance**
+
+Provenance: the architecture is defined in Seth Copen Goldstein et al., PipeRench: A Coprocessor for Streaming Multimedia Acceleration, Proceedings of the 26th Annual International Symposium on Computer Architecture (ISCA), 1999, pp.28-39, which evaluates the parameterized class (N PEs per stripe, B-bit PEs, P pass registers) with a retargetable DIL compiler and synthesized stripe layouts, and chooses the 128-bit, 8-bit-PE, eight-register point. Goldstein, Schmit, Budiu, Cadambi, Moe and Taylor, PipeRench: A Reconfigurable Architecture and Compiler, IEEE Computer 33(4), April 2000, pp.70-77, is the fuller account of the compiler and of dynamic (key-specific) IDEA compilation. The fabricated chip is Herman Schmit et al., PipeRench: A Virtualized Programmable Datapath in 0.18 Micron Technology, IEEE Custom Integrated Circuits Conference (CICC), 2002, pp.63-66: 16 physical stripes, 256 PEs, STMicroelectronics six-metal 0.18-micron CMOS. Pipeline reconfiguration itself is credited by the authors to earlier work (Schmit, Incremental Reconfiguration for Pipelined Applications, FCCM 1997; Cadambi et al., Managing Pipeline-Reconfigurable FPGAs, FPGA 1998), and the fast compiler to Budiu and Goldstein, FPGA 1999. Modelled (1999/2000) and measured (2002) numbers are kept separate throughout this entry.
+
+**Building blocks**
+
+- **1. Virtual stripes and pipeline reconfiguration — the special piece** — The computation exists as an unbounded virtual pipeline of stripes; the chip is a smaller ring of physical stripes through which the virtual pipeline scrolls, one virtual stripe loaded per cycle just ahead of its data. This single mechanism removes the fixed-size constraint, hides configuration time inside pipeline fill, and makes the same configuration faster on a larger future chip. Everything else in PipeRench — pass registers, one-cycle configuration, the greedy compiler — exists to make this scrolling cheap and legal.
+
+- **2. Physical stripe (one pipeline stage)** — A row of sixteen identical 8-bit PEs plus their interconnect network, replicated sixteen times in the silicon and connected through their register files in an interleaved ring so the last stripe feeds the first. All physical stripes are identical because any virtual stripe may land in any of them; that uniformity is the price, and the enabler, of virtualization.
+
+- **3. Processing element (8-bit PE)** — The unit of computation: eight identically configured 3-LUTs forming one byte-wide function, a carry chain, a zero detector, two barrel shifters for operand alignment, configuration-controlled input muxes, and special interconnect to cascade carry, zero and X into the neighbouring PE for wider operations and compare-then-select. Word-width, not bit-width, is the granularity bet: wide enough for media data, narrow enough not to waste datapath on it.
+
+- **4. Pass register file (eight registers, R0 special)** — The only legal path between stripes and the pipeline's memory: an ALU may write any one of its eight registers; a register it does not write clocks forward the corresponding register from the previous stripe, so values travel or wait for free. R0 alone carries intra-stripe feedback and is therefore the only state saved to and restored from the state store when a virtual stripe is evicted; at the pipeline ends R0 connects to the global input and output buses.
+
+- **5. Interconnect network within the stripe** — Lateral routing: in the evaluated architecture class a full crossbar, but only PE-to-PE — B bits wide, N by N, not (N x B) by (N x B) — accepting each PE's output plus one registered value from the previous stripe; in the silicon, a dedicated horizontal line per PE with vertical buses each tied to one horizontal wire. Rich enough that the compiler can place almost anything, bounded enough to stay under half the fabric area.
+
+- **6. Configuration store and virtualization controller** — The self-management machinery: on-chip SRAM holding every virtual stripe's 672 configuration bits (256 virtual stripes in the silicon), state SRAMs for R0, and a small controller that writes one stripe's configuration into a physical stripe in a single cycle, stores the evicted stripe's R0, and restores it when that virtual stripe returns — with no host or user interaction. A wide configuration path is what makes one-cycle stripe loading, and therefore lossless scrolling, possible.
+
+- **7. Global buses and streaming interface** — Four global buses — input, output, state store, state restore — reach whichever physical stripe currently holds the ends of the virtual pipeline, since those ends move. Off-chip, a 32-bit FIFO-style data interface with valid/full signalling, packet headers describing destination and function, input/output queues for the burstiness virtualization creates, and a separate interface clock domain crossed through queues and synchronizers.
+
+- **8. DIL compiler** — The other half of the architecture: a single-assignment dataflow language with programmer-visible bit widths, compiled by bit-value inference, constant propagation, operator decomposition and recomposition, and a deterministic linear-time greedy place-and-route that inserts lazy no-ops instead of backtracking. It trades configuration size and some efficiency for compilation speed — a trade only available because virtualization means nothing has to fit.
+
+**Special piece:** The special piece is pipeline reconfiguration itself: treating hardware as a virtual resource to be paged through a smaller physical fabric, one pipeline stage per cycle, with exactly one register (R0) of state to save and restore per PE. FPGAs of the era configured a whole design at once and then froze it; PipeRench's design is never wholly present, yet runs at full pipeline rate, because configuration is scheduled like data — loaded just ahead of the wavefront that needs it. That inversion is what buys forward compatibility, graceful (p-1)/v degradation instead of a fit-or-fail cliff, and a compiler fast enough to specialize hardware at runtime, down to compiling a cryptographic key into the multipliers.
+
+**Flow**
+
+- **Compile to virtual hardware:** A DIL dataflow program is width-inferred, constant-propagated, decomposed into PE-sized operators and greedily placed into an unbounded sequence of virtual stripes, each stripe a 672-bit configuration word; nothing is checked against the physical chip's size.
+
+- **Load the configuration store:** The virtual stripes, plus any initial R0 state, are uploaded as packets over the 32-bit FIFO interface into the on-chip configuration and state SRAMs; from here the chip manages itself.
+
+- **Configure ahead of the data:** Each cycle the controller writes the next virtual stripe into the next physical stripe in one cycle, while every other stripe executes; the first data enters through the global input bus into R0 of whichever stripe holds virtual stripe one.
+
+- **Execute one stripe, register everything:** Within a stripe, PEs read registered outputs of the previous stripe or same-stripe PE outputs through the interconnect, shift-align operands, evaluate their LUT functions with carry and zero logic, and write results into pass registers; unwritten registers forward their previous-stripe values, carrying data down the pipeline for free.
+
+- **Evict and restore state:** When the virtual pipeline is longer than the fabric, reconfiguring a physical stripe first stores its resident virtual stripe's R0 values to the state store; when that virtual stripe scrolls back in, its R0 state is restored before execution resumes, so feedback loops survive eviction.
+
+- **Stream out, wrap around:** Results leave through R0 onto the global output bus from whichever stripe holds the last virtual stripe; after the final virtual stripe, reconfiguration restarts from the first virtual stripe and the computation proceeds on new inputs, the ring of physical stripes making the wrap a local step.
+
+- **Scale without recompiling:** The identical configuration store contents run on a chip with more physical stripes at proportionally higher throughput, or a faster clock, with no redesign — until the whole virtual pipeline fits, after which only clock speed helps.
+
+**Level 2 — Inside the signature blocks**
+
+**The virtualization engine — scrolling a virtual pipeline through a smaller ring of stripes**
+
+Sub-blocks: the configuration store (22 SRAMs of 256 by 32 bits in the silicon, holding 256 virtual stripes of 672 bits each), the R0 state store (four 256-by-32-bit dual-port SRAMs), the per-stripe configuration latches that receive a whole stripe's bits in parallel, the small controller sequencing configure/execute around the interleaved ring of sixteen physical stripes, the four global buses (input, output, state store, state restore), and the input/output queues (sixteen 32-by-16-bit dual-port SRAMs) absorbing the burstiness that virtualization imposes on the stream. The legality rule that makes it all work is architectural, not mechanical: a stage's state may be a function only of its own and the previous stage's current state, cyclic dependencies must fit inside one stripe, and there are no direct connections that skip or go backward between stripes — so a virtual stripe's entire live state is its R0 registers, and eviction is a bounded, cheap operation.
+
+- **Cycle 1 — configure stage 1:** In the paper's five-stage-on-three-stage example, virtual stage 1 is configured into physical stage 1 in cycle 1 and is ready to execute in the next cycle; in the silicon the same step is one wide write of 672 configuration bits from the configuration store into a physical stripe's latches.
+
+- **Cycles 2-3 — execute while configuring ahead:** Virtual stage 1 executes for two cycles on successive inputs while stages 2 and 3 are configured into the other physical stripes ahead of the data wavefront; configuration is concurrent with execution, never in series with it.
+
+- **Cycle 4 — first eviction:** There is no physical stage 4, so virtual stage 4 is configured into physical stage 1, replacing virtual stage 1; before the overwrite, stage 1's R0 state is written to the state store over the state-store bus.
+
+- **Steady state — two results per five cycles:** Once full, the five-stage virtual pipeline on three physical stages generates two results every five cycles, consuming inputs on cycles 2, 3, 7, 8 and producing outputs on cycles 6, 7, 11, 12 in the example — throughput proportional to (p-1)/v, here 2/5.
+
+- **Return and restore:** When virtual stage 1 scrolls back into the fabric, its saved R0 state is restored from the state store before it executes, so a feedback computation such as an FIR filter continues exactly where it left off despite having been evicted.
+
+- **Wrap to new inputs:** After the last virtual stripe is configured, reconfiguration restarts from the first virtual stripe and the computation proceeds with new inputs; only one stripe is ever being reconfigured while all others execute concurrently.
+
+**Bottleneck:** Bottleneck relieved: the hard capacity wall of static reconfigurable fabrics — kernel size no longer has to fit, configuration latency no longer has to be amortized over a huge data set before any work happens, and a design is no longer frozen to the chip generation it was compiled for. New bottleneck created: throughput is now rationed by the virtualization ratio (p-1)/v and by everything that must move each cycle to sustain scrolling — configuration bandwidth from the on-chip store, R0 state traffic, and bursty input/output that needs queues; the computation class is also narrowed to pipelines whose feedback fits in one stripe, and in the silicon the configuration store caps a resident design at 256 virtual stripes.
+
+**Governing numbers:** Governing numbers (published): one cycle to configure a stripe; 42 configuration bits per PE, 672 per stripe; silicon store holds 256 virtual stripes over 16 physical stripes (16x virtualization); throughput proportional to (p-1)/v for v virtual on p physical stages; five-on-three example yields two results per five cycles; configuration store 22 SRAMs of 256x32 bits, state store four 256x32-bit dual-port SRAMs, queues sixteen 32x16-bit dual-port SRAMs; 32-bit FIFO-style off-chip interface, fabric clock 120 MHz and interface clock 60 MHz in the silicon. Queue depths beyond the SRAM geometries, controller cycle counts for state save/restore, and configuration-store read bandwidth in bits per cycle are not published in the sources read.
+
+**Sources:** Goldstein et al., ISCA 1999, Sections 3-4 and Figure 5; Goldstein et al., IEEE Computer, April 2000, pipelined reconfiguration section and Figure 1; Schmit et al., CICC 2002, Sections II-IV and Figure 4.
+
+**The 8-bit PE and its pass register file — one byte of computation, eight registers of pipeline**
+
+Sub-blocks: two configuration-selected input paths with barrel shifters that shift each operand up to B-1 (7) bits left for word alignment; the functional unit of eight identically configured 3-LUTs sharing a single-bit X input (the selection bit that makes multiplexors and multiplier stages cheap), a carry chain for addition/subtraction, and a zero detector; cascade links carrying carry, zero and X to the adjacent PE so PEs compose into wider ALUs or compare-then-select; the eight-register pass register file with one write port from the ALU and the forward-by-default rule for unwritten registers; and the horizontal interconnect line through which the PE drives the stripe. All mux and shifter selects are configuration bits stored in the PE — 42 bits specify the whole PE — and the ALU operation is static for as long as a virtual stripe resides in the physical stripe.
+
+- **Operands arrive registered:** A PE takes operands from the previous stripe's registered outputs through the interconnect, or from registered or unregistered outputs of other PEs in the same stripe; nothing combinational crosses a stripe boundary.
+
+- **Align with the barrel shifters:** Each input is shifted left by a configured amount up to 7 bits, so byte slices of wider words, constant-multiplier partial products and sign-extension cases line up without spending extra PEs on alignment.
+
+- **Evaluate the byte function:** The eight 3-LUTs, all holding the same truth table, evaluate the configured bit-operation across the byte in parallel, the X bit selecting between behaviours; the carry chain resolves addition or subtraction and can cascade into the neighbouring PE for 16-bit and wider arithmetic.
+
+- **Detect and select:** The zero detector and carry-out are available as control; routed to the adjacent PE's X input they turn the next PE into a selector, which is how comparisons steer data in a fabric with no branches.
+
+- **Write one register, forward the rest:** The result is written to one chosen pass register; the other seven clock forward the corresponding registers of the previous stripe, so live values the stripe does not touch continue down the pipeline at no routing cost.
+
+- **Feedback only through R0:** If the computation needs state — an FIR tap history, a convolution window — it lives in R0, the one register with intra-stripe feedback and the one whose value the virtualization engine saves and restores on eviction.
+
+**Bottleneck:** Bottleneck relieved: the granularity mismatch of bit-level FPGA logic on byte-width streaming data, and the routing pressure of carrying pipeline values through logic — the pass register file makes inter-stripe transport a register transfer instead of a routed net, and eight registers per PE was the measured sweet spot (average time-multiplexing factor about 2 at P=8, versus over 60 at P=2 and 12 at P=4). New bottleneck created: registers are area — computational density falls as P grows — and when live values exceed the register file the compiler time-multiplexes wires onto registers, directly dividing throughput; the byte width also means wide arithmetic pays carry-chain delay across PEs, which is why the compiler decomposes wide adders and why 32-bit PEs, though denser, were underused by the kernels' natural data sizes.
+
+**Governing numbers:** Governing numbers (published): B=8 bits chosen from {2,4,8,16,32}; sixteen PEs per 128-bit stripe; P=8 pass registers per PE chosen from {2,4,8,16}; eight 3-LUTs per PE; 42 configuration bits per PE; barrel shift up to B-1=7 bits; average register time-multiplexing factors over 60 (P=2), 12 (P=4), 2 (P=8), 1 (P=16); configuration bits per 128-bit stripe from 1280 bits at 4-bit PEs down to 164 bits at 32-bit PEs in the class study; PE layout cell 325 by 225 microns in the silicon, its area dominated by interconnect multiplexors and bus drivers. LUT truth-table storage technology, carry-chain delay per PE, and register-file port counts beyond the described single ALU write are not published in the sources read.
+
+**Sources:** Goldstein et al., ISCA 1999, Sections 4-5 and Figures 6-8; Goldstein et al., IEEE Computer, April 2000, architecture and evaluation sections; Schmit et al., CICC 2002, Section II and Figures 2-3, 7.
+
+**Level 3 — Down to the primitives**
+
+**The virtualization engine — down to the primitives**
+
+The scrolling machinery is, at primitive level, wide SRAM banks feeding wide latch arrays under a small counter-driven controller, with state and stream queues around it. Parameters are the silicon's published geometries; where the papers name a primitive without sizing it, that is said plainly.
+
+- SRAM banks (configuration store): 22 SRAMs of 256 words by 32 bits hold the virtual hardware: every virtual stripe's 672 configuration bits live here and are read out to reconfigure a physical stripe in one cycle. This bank array is the bandwidth source the whole virtualization scheme stands on; its read width per cycle is not published beyond the one-cycle stripe load it enables.
+
+- Configuration latches (per-stripe latch array): The destination of each stripe load: 672 latch bits per physical stripe (42 per PE) holding the resident virtual stripe's mux selects, shifter amounts, LUT truth tables and register choices, static while the stripe executes. Latch cell type and whether configuration is single- or double-buffered are not published in the sources read.
+
+- Wide multiplexor / demultiplexor network: Steers a 672-bit configuration word from the store to whichever physical stripe is next in the ring, and steers R0 state between stripes and the state store over the global buses. Select encoding and bus widths beyond the 32-bit off-chip interface are not published.
+
+- FSM / controller with counters: The small controller that sequences configure-ahead-of-data around the ring: it counts virtual stripes, physical stripe position and pipeline fill, issuing one stripe configuration per cycle and triggering R0 save/restore on eviction and return. Its state count and cycle-level schedule beyond one-configuration-per-cycle are not published.
+
+- Dual-port SRAM banks (state store): Four 256-by-32-bit dual-port SRAMs hold evicted virtual stripes' R0 state, written on eviction and read back on return; dual ports let save and restore overlap execution in other stripes.
+
+- FIFO queues (input/output): Sixteen 32-by-16-bit dual-port SRAMs queue data between the interface and the fabric, absorbing the burstiness virtualization creates — inputs are consumed in bursts when the head of the virtual pipeline is resident. The off-chip side presents a FIFO-style 32-bit interface with valid and full bits; queue occupancy thresholds are not published.
+
+- Synchronizers (clock-domain crossing): All control signals between the 120 MHz fabric clock and the 60 MHz interface clock pass through a synchronizer, data crossing only through the queues; the two clocks are fully decoupled. Synchronizer depth is not published.
+
+- Bus drivers / global buses: Four global buses (input, output, state store, state restore) run the length of the fabric over the PE cells, reaching whichever stripe holds the virtual pipeline's ends; the authors note PE layout dimensions are dictated by these vertical buses and the inter-PE interconnect, and that eliminating the global buses by restricting stripe placement could raise clock frequency at some utilization cost.
+
+Primitive-level honesty: the published silicon geometries above are exact; the controller microarchitecture, configuration read datapath width, synchronizer design and latch implementation are not described in the sources read and are not invented here.
+
+**The 8-bit PE and pass register file — down to the primitives**
+
+One PE is a small datapath of lookup tables, a carry chain, shifter mux trees and a register file, all steered by 42 configuration bits. The same primitive vocabulary — LUT, mux, register file, crossbar — recurs across the zoo; PipeRench's twist is that the register file is also the interconnect between pipeline stages.
+
+- Lookup tables (eight 3-LUTs): The functional unit proper: eight 3-input LUTs, identically configured, one per bit position, with a shared single-bit X input to all eight so a whole byte can be multiplexed or conditionally complemented by one control bit — the primitive that makes constant multipliers and selection cheap. Each 3-LUT is an 8-entry truth table; its storage cell type is not published.
+
+- Adder / carry chain: Dedicated carry logic alongside the LUTs implements addition and subtraction and cascades to the adjacent PE to build wider ALUs; carry delay across PEs is the reason the compiler decomposes wide adders into partial sums with explicit carry routing. Carry lookahead structure, if any, is not published.
+
+- Barrel shifters (mux trees): One on each input, shifting left by a configured 0 to B-1 (7) bits, with connections to the corresponding shifters in adjacent PEs for efficient multi-PE shifts; this is the alignment primitive that lets byte PEs assemble word arithmetic. Shift amounts are configuration bits, static per resident stripe.
+
+- Multiplexors (input and output selection): Configuration-driven muxes choose each PE's operands from the interconnect, previous-stripe registers, constants and neighbour signals, and choose what drives the horizontal line — previous-stripe register file, R0, or the functional-unit output. The authors state PE area is dominated by interconnect resources such as multiplexors and bus drivers.
+
+- Register file (eight pass registers): Eight 8-bit registers with one ALU write port and the forward-by-default rule: unwritten registers clock in the corresponding previous-stripe register, turning the file into a pipelined bus. R0 additionally has the feedback, global-bus and state-store connections. Read-port count is not published beyond the described operand paths.
+
+- Crossbar / interconnect network: Within the stripe, lateral transport: a full N-by-N B-bit crossbar in the evaluated class (16 by 16 byte-wide paths at the chosen point), accepting every PE output plus one registered value from the previous stripe; in silicon a dedicated horizontal line per PE with vertical buses. Inter-stripe interconnect is under 50 percent of fabric area even with the full crossbar.
+
+- Comparator / zero detector: A zero-detection tree over the functional-unit output (with carry-out) produces the control bits that, routed to a neighbour's X input, implement compare-then-select — the fabric's substitute for branches. Its exact gate structure is not published.
+
+- Pipeline registers: The pass registers themselves are the pipeline registers: every inter-stripe value is registered exactly once per stripe, which is what bounds each stripe's combinational depth to one PE evaluation plus interconnect and makes the one-cycle reconfiguration schedule well-defined.
+
+Primitive-level honesty: LUT count and size, register count, shift range and configuration-bit count are published; LUT cell implementation, carry-chain circuit, register-file ports and crossbar switch implementation in the silicon are not, and are not invented here.
+
+**Level 4 — Down to the gates**
+
+**The virtualization engine — down to the gates**
+
+Gate-level structure below is the generic textbook construction of each primitive, labelled as such; PipeRench-specific published facts are the geometries and counts already given (22 configuration SRAMs of 256x32, four state SRAMs, 672 configuration bits per stripe, standard-cell virtualization logic). The papers publish no transistor-level design for the controller, synchronizers or SRAM periphery.
+
+- SRAM bank (configuration and state stores) — textbook-standard: A 256-by-32 SRAM is an array of 6-transistor cells (two cross-coupled inverters, four transistors, plus two access transistors) with a row decoder — a tree of NAND/NOR gates decoding 8 address bits to one wordline — column multiplexors selecting 32 of the columns, sense amplifiers resolving the small bitline differential, and write drivers forcing the bitlines. The state store's dual ports add a second access path per cell in the generic construction. Which cell and periphery the STMicroelectronics macros used is not published.
+
+- Configuration latch array — textbook-standard: Each configuration bit is held in a latch: two cross-coupled inverter stages with transmission-gate (one NMOS plus one PMOS) input switches, or a master-slave D flip-flop of roughly 20-28 transistors in a standard-cell library where edge triggering is needed. The 672 bits of a stripe are 672 such storage elements whose outputs directly drive mux selects and LUT truth-table inputs, so configuration is literally stored gate control.
+
+- Wide multiplexor network — textbook-standard: A k-to-1 mux per bit is a tree of 2-to-1 muxes, each either a pair of transmission gates (2 transistors per input leg) with an inverter for the select complement, or a NAND/NOR gate tree; steering 672 configuration bits to one of sixteen stripes is that structure replicated across the bus width, with buffer inverters sized to drive the long vertical wires.
+
+- Controller FSM and counters — textbook-standard: The sequencing controller is standard-cell logic in the silicon (the papers say the virtualization and interface logic is implemented using standard cells): a state register of D flip-flops, next-state and output combinational logic in NAND/NOR/AOI gates, and binary counters built from toggle flip-flops with AND-gate carry chains counting stripes and queue occupancy. State encoding and count are not published.
+
+- FIFO queue — textbook-standard: Each queue is a small dual-port SRAM or register array plus write and read pointer counters and full/empty comparators (XOR/XNOR gates comparing pointer bits with a wrap bit); the valid/full interface bits are those comparator outputs registered. Pointer widths follow the published 32-by-16 geometry in the generic construction.
+
+- Synchronizer — textbook-standard: A clock-domain crossing control signal passes through two (sometimes three) cascaded D flip-flops clocked by the receiving domain, giving a metastable first stage a full cycle to resolve; data itself crosses only through the dual-port queue SRAMs. The papers state control passes through a synchronizer without publishing its depth.
+
+- Bus drivers — textbook-standard: Global buses are driven by tapered inverter chains — successively wider CMOS inverters, each a PMOS pull-up and NMOS pull-down — sized to charge the long vertical wires running over the PE cells within the fabric cycle; tri-state variants add series enable transistors where several stripes share a bus.
+
+- Address decoders and comparators — textbook-standard: Selecting a virtual stripe, a state slot or a queue entry reduces to binary decoding (AND/NOR trees) and equality comparison (XNOR gates feeding an AND tree); these are the same primitives as the row decoders inside every SRAM bank on the chip.
+
+Level-4 honesty: every construction above is textbook-standard, not a claim about PipeRench's actual cell choices; the only published implementation facts at this level are the SRAM geometries, the standard-cell implementation of the virtualization/interface logic, the six-metal 0.18-micron CMOS process, and the 3.65-million transistor total.
+
+**The 8-bit PE and pass register file — down to the gates**
+
+Gate-level structure below is the generic textbook construction of each primitive, labelled as such; PipeRench-specific published facts are eight 3-LUTs per PE, the carry chain and zero detector, 42 configuration bits, and a PE layout dominated by multiplexors and bus drivers. No transistor-level PE schematic is published in the sources read.
+
+- 3-input LUT — textbook-standard: A 3-LUT is eight configuration storage cells (SRAM-style 6T cells or latches) holding the truth table, feeding an 8-to-1 multiplexor tree — three levels of 2-to-1 transmission-gate muxes, 2 transistors per input leg — whose select inputs are the three operand bits. Eight such LUTs share one truth table and one X select bit in PipeRench, so the byte-wide function costs one truth table's worth of configuration, not eight.
+
+- Carry chain / full adder — textbook-standard: Each bit's adder is a full adder: two half adders, each an XOR gate (about 6-12 transistors in CMOS) and an AND gate (NAND plus inverter), combined by an OR gate; a ripple carry chain wires carry-out to the next bit's carry-in, and cascading PEs extends the chain across byte boundaries. Whether PipeRench's chain is ripple, lookahead or carry-select is not published.
+
+- Barrel shifter — textbook-standard: Shifting by a configured 0-7 bits is three stages of 2-to-1 muxes (shift by 4, by 2, by 1), each stage eight transmission-gate muxes for a byte, the stage selects being configuration bits; two such trees per PE align both operands before the LUTs.
+
+- Input/output multiplexors — textbook-standard: Operand selection is transmission-gate or NAND/NOR mux trees whose selects are configuration latch outputs; with sixteen PEs each choosing among stripe-wide sources, these muxes and their drivers are, per the authors, what dominates PE area — the gate-level price of programmability.
+
+- Pass register file — textbook-standard: Eight 8-bit registers are 64 D flip-flops (master-slave latch pairs, roughly 20-28 transistors each in standard cells) with a write decoder (AND gates from the configured write-select) gating which register takes the ALU result and which seven take the forwarded previous-stripe values through input muxes. R0 adds mux paths to the global buses and state store.
+
+- Crossbar switch — textbook-standard: A byte-wide 16-by-16 crossbar is 256 byte-wide crosspoints, each eight transmission gates or a tri-state buffer, with per-output mux trees; the silicon's horizontal-line-plus-vertical-bus form replaces the full crosspoint array with shared wires and per-PE drivers, trading simultaneous connections for area.
+
+- Zero detector — textbook-standard: Zero detection is a NOR tree: the eight output bits feed NOR gates whose outputs AND together (equivalently an 8-input NOR built from stacked PMOS and parallel NMOS), producing one control bit; carry-out is the final carry gate of the adder chain.
+
+- Configuration latches in the PE — textbook-standard: The PE's 42 configuration bits are latch or flip-flop storage whose outputs are wired straight to LUT truth-table cells, mux selects and shifter stages; reconfiguring the PE is rewriting those 42 storage elements, which is why a whole stripe can change function in one cycle.
+
+Level-4 honesty: all gate and transistor constructions above are textbook-standard; PipeRench-specific facts stop at the published block structure, the 42-bit configuration, the 325-by-225-micron PE cell and the statement that interconnect multiplexors and bus drivers dominate its area.
+
+**Key numbers**
+
+- Chosen fabric point (ISCA 1999 / Computer 2000, modelled): 128-bit-wide stripe, sixteen 8-bit PEs, eight pass registers per PE; parameters swept were B in {2,4,8,16,32}, stripe width 64-256 bits, P in {2,4,8,16}; the 1999 application study used a 100 MHz, 53-stripe instance on a 32-bit 33 MHz PCI bus
+
+- Silicon (CICC 2002, measured): 16 physical stripes x 16 PEs = 256 PEs; STMicroelectronics six-metal-layer 0.18-micron CMOS; die 7.3 x 7.6 mm; 3.65 million transistors; 132 pins; 3.3 V I/O and 1.8 V core; fabric clock designed for 120 MHz worst-case, interface clock 60 MHz, the two domains decoupled through queues and synchronizers
+
+- Configuration: 42 configuration bits per PE, 672 bits per stripe; a stripe is configured in one cycle from the on-chip configuration store (22 SRAMs, each 256 words by 32 bits); the store holds 256 virtual stripes, so the chip virtualizes a design sixteen times its physical size; R0 state in four 256-by-32-bit dual-port SRAMs; sixteen 32-by-16-bit dual-port SRAMs queue data between interface and fabric
+
+- Virtualization law: v virtual stages on p physical stages (p<v) gives throughput proportional to (p-1)/v — linear in device capacity, no recompilation, until p=v; one stripe reconfigures while all others execute, so reconfiguration costs no throughput beyond pipeline fill
+
+- PE internals (silicon): eight identically configured 3-LUTs, single-bit X input to all eight, carry chain for add/subtract and wider ALUs by cascading adjacent PEs, zero detector, barrel shifters on both inputs, eight-register pass register file; R0 is the feedback/state register, also tied to the global input/output buses at the pipeline ends; no hardware multiplier in the fabric — constant multipliers are built from shifts and adds
+
+- Modelled performance (1999): raw kernel speedups over a 300 MHz UltraSPARC-II up to 189.7x (ATR), with DCT 63.3x, FIR 57.1x, Over 42.4x, Cordic 29.0x, IDEA 26.0x, Nqueens 15.5x, DCT-2D 11.3x, PopCount 12.0x (figure values); whole-application PGP about +12% and JPEG about +7.2% average on the PCI-attached system, the bus imposing no serious bottleneck
+
+- IDEA (modelled, Computer 2000): complete 8-round IDEA as a 177-stripe virtual pipeline, key compiled into custom multipliers (2.06 stripes per multiplier on average with canonical signed digit); 126.6 Mbytes/s at 100 MHz, 6.3 clocks per block, over 10x the processors compared and about 40% faster than the custom IDEACrypt chip — at the price of pipelining the cipher so chained modes such as CBC are impractical
+
+- Measured performance (2002 silicon): 40-tap 16-bit FIR at 41.8 MSPS at 120 MHz, in high-end DSP range at a much lower clock and with no multiplier; IDEA encrypt/decrypt at 450 Mbps versus 75.4 Mbps for an 800 MHz Pentium III (5.96x); FIR power at a 33 MHz fabric clock 519 mW without virtualization, about 675 mW with it (about +30%)
+
+- Compiler: DIL single-assignment dataflow language with explicit bit widths; deterministic linear-time greedy place-and-route, two to three orders of magnitude faster than commercial tools; 1D DCT compiled in 2.4 seconds versus 75 minutes for Synopsys Design Compiler with Xilinx Design Manager, at up to four times as many bit operations (CMU Computer text; see fact records for a variant wording)
+
+- Constraints: state in a stage may depend only on that stage's and the previous stage's current state — cyclic dependencies must fit within one stripe, no direct skip or backward connections between stripes (distant connections are virtual, via pass registers and global buses); attached-processor integration limits speedup to high compute-to-bandwidth kernels; unconfigured stripes still switch their pass register files, wasting power the authors propose to clock-gate
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: hardware virtualization by pipeline reconfiguration — an unbounded virtual pipeline scrolled through a smaller physical ring, one stripe per cycle, with throughput proportional to (p-1)/v and no recompilation across chip generations; the pass register file as interconnect, where unwritten registers forward values for free and only R0 carries saveable state; compiler-first parameter selection, sweeping PE width, stripe width and register count with a retargetable compiler over real kernels to land on 8-bit PEs, 128-bit stripes and eight registers; and runtime specialization, compiling constants — up to a full IDEA key — into the fabric itself, fast enough (seconds, linear-time greedy place-and-route) to be part of execution rather than design. Limits and tradeoffs: the computation model is a pipeline with feedback confined to one stripe, so irregular control, data-dependent branching and long cyclic dependencies do not fit; as an attached processor on a bus, only high compute-to-bandwidth streaming kernels profit, and whole-application gains were about 12 percent (PGP) and 7 percent (JPEG) despite kernel speedups up to about 190x; virtualization taxes throughput by the (p-1)/v factor and power by about 30 percent in the measured FIR case, unconfigured stripes waste switching power, registers and interconnect dominate area, and the greedy compiler deliberately sacrifices up to four times the bit operations for speed. Lineage: PipeRench descends from FPGA-based reconfigurable computing (PAM, Splash, DISC) and the pipeline-reconfiguration work of Schmit and Cadambi, and sits alongside Garp, Napa, Chimaera, OneChip, RAW and RaPiD — distinguished from all of them, its authors argue, by the virtual-hardware abstraction none of the others had. Its direct descendants are the coarse-grained reconfigurable array (CGRA) and streaming-dataflow accelerator lines: word-width PEs, compiler-mapped dataflow, and time-multiplexed configurations are now standard vocabulary, even though PipeRench itself remained a research chip rather than a product.
+
+**Honesty / disputes**
+
+Honesty and disputes: three generations of numbers must not be conflated — the 1999 ISCA paper evaluates a parameterized class by synthesis and simulation (100 MHz, 53 stripes, 0.25-micron planning, up to 189.7x kernel speedup over a 300 MHz UltraSPARC-II), the 2000 Computer article adds the compiler and dynamic IDEA compilation, and only the 2002 CICC paper reports fabricated silicon (16 stripes, 256 PEs, 0.18 micron, 120 MHz, measured FIR/IDEA/power). The full crossbar interconnect is the evaluated class architecture; the silicon implements a horizontal-line/vertical-bus form, and the entry keeps the two separate. The compiler-quality figure differs between copies of the Computer article read for this entry — the CMU copy says configurations with at most four times as many bit operations as commercial tools, a university-hosted copy says a comparable number — recorded as disputed in the fact records rather than silently resolved. Secondary claims not asserted here: an EDN Hot Chips report of full-fabric reconfiguration in 133 ns and application switching in 8 ns, and under-3-watt consumption, are trade-press only in the sources read and are recorded unverifiable. Not published in the sources read: controller microarchitecture, configuration-store read bandwidth, synchronizer depth, LUT cell implementation, carry-chain circuit, register-file port counts, and any productization or deployment beyond the research chip and its PCI board plans.
+
+**Fact records**
+
+- [verified] Architecture identity — novel reconfigurable fabric optimized for simple calculations on massive mixed-width data
+
+- [verified] Virtualizes configurations — enables fast robust compilers, forward compatibility, virtualizes configurations removing fixed size constraint
+
+- [verified] Up to 190x kernel speedup claim — up to 190x versus a modern RISC processor on certain kernels (modelled)
+
+- [verified] No instruction bandwidth after configuration — after configuration loaded, no further instruction bandwidth required
+
+- [verified] FPGA configuration time problem — commercial FPGA configuration times hundreds of microseconds to hundreds of milliseconds
+
+- [verified] FPGA hard constraints problem — FPGAs implement only kernels of fixed and relatively small size
+
+- [verified] Pipeline reconfiguration solves three problems — pipeline reconfiguration solves compilability, reconfiguration time, forward-compatibility
+
+- [verified] Attached processor at time of writing — PipeRench currently used as an attached processor (1999)
+
+- [verified] Attached bandwidth limitation — limited bandwidth between PipeRench, main memory and processor limits applications
+
+- [verified] FIR constant multipliers — general multipliers implemented as constant multipliers using tap weights
+
+- [verified] FIR comparison silicon basis — PipeRench chip and Xilinx FPGA both 100mm2, 0.35 micron in FIR comparison
+
+- [verified] FIR clock comparison — FPGA approximately 60MHz, PipeRench clock 100MHz in FIR comparison
+
+- [verified] PopCount adder tree — reconfigurable popCount replaces O(n) loop with adder tree of height O(log n)
+
+- [verified] Pipeline reconfiguration definition — virtualizing pipelined designs by breaking static configuration into pipeline-stage pieces loaded one per cycle
+
+- [verified] Whole configuration never present — computation possible even though whole configuration never present at one time
+
+- [verified] Throughput law — v-stage application on p-stage device, throughput proportional to (p-1)/v
+
+- [verified] No performance loss from reconfiguration — configuration concurrent with execution, no loss due to reconfiguration
+
+- [verified] State dependency restriction — stage state function only of current state of that stage and previous stage
+
+- [verified] Cyclic dependencies within one stage — cyclic dependencies must fit within one pipeline stage; no skip or backward interconnect
+
+- [verified] Pass registers distant connections — pass registers make virtual connections between distant stages possible
+
+- [verified] One-cycle stage configuration challenge — primary challenge configuring a significant pipeline stage in one clock cycle via wide on-chip configuration buffer
+
+- [verified] Stripe terminology — stripe describes both physical stages and configuration words written into them; any virtual stripe into any physical stripe
+
+- [verified] Four global buses — all PipeRench devices have four global busses: two state store/restore, two input/output
+
+- [verified] State store and restore buses — two buses dedicated to storing and restoring stripe state during virtualization
+
+- [verified] Stripe composition — each stripe composed of interconnect and PEs containing registers and ALUs
+
+- [verified] ALU composition — ALU composed of LUTs and extra circuitry for carry-chains, zero-detection
+
+- [verified] Operand access paths — PEs access registered outputs of previous stripe and registered/unregistered outputs of same-stripe PEs
+
+- [verified] No buses to previous stripe — no busses go to a previous stripe; long feedback loops impossible, feedback within one stripe
+
+- [verified] Carry cascade wider ALUs — carry lines may be cascaded to construct wider ALUs
+
+- [verified] ALU chaining complex functions — ALUs chained via interconnect to build complex combinational functions
+
+- [verified] State saved before reconfiguration — resident virtual stripe state must be stored outside fabric before reconfiguration, restored on return
+
+- [verified] PE contains ALU and pass register file — each PE contains one ALU and a pass register file
+
+- [verified] No unregistered inter-stripe interconnect — no unregistered interconnect between stripes
+
+- [verified] Dedicated feedback register — each pass register file has one dedicated register for intra-stripe feedback, state stored/restored
+
+- [verified] Pass register forward rule — ALU writes any one of P registers; unwritten register loaded from corresponding previous-stripe register
+
+- [verified] Pass register distant routing — pass register file routes intermediate results to a stripe down the pipeline without wasting ALUs or interconnect
+
+- [verified] Full crossbar evaluated — interconnect evaluated is a full crossbar
+
+- [verified] Crossbar is PE-to-PE B-bit NxN — B-bit wide NxN crossbar, not (NxB)x(NxB)
+
+- [verified] Interconnect area under half — less than 50 percent of fabric area for interstripe interconnect even with full crossbar
+
+- [verified] Barrel shifter B-1 — each PE barrel shifter shifts inputs up to B-1 bits left
+
+- [verified] Planned physical implementation 1999 — planning 100mm2 silicon in 0.25 micron, half fabric half memory/control/IO
+
+- [verified] Virtual configuration storage plan — 50mm2 provides approximately 500kb virtual configuration storage
+
+- [verified] Architectural parameters N B P — N PEs per stripe, B PE width bits, P B-bit registers per PE
+
+- [verified] Kernels evaluated — nine kernels: ATR, Cordic, DCT, DCT-2D, FIR, IDEA, Nqueens, Over, PopCount
+
+- [verified] IDEA kernel key in configuration — complete eight-round IDEA with key compiled into configuration
+
+- [verified] PCI application assumption — JPEG and PGP assume PipeRench on PCI bus, peak memory bandwidth 132MB/sec
+
+- [verified] Silicon budget methodology — 50mm2 (5mm x 10mm) fabric budget determines physical stripe count
+
+- [verified] DIL language — kernels written in single-assignment C-like DIL; compiler synthesizes places routes largest designs in a few seconds
+
+- [verified] Parameter space swept — B 2/4/8/16/32, stripe widths 64-256 bits, P 2/4/8/16
+
+- [verified] Configuration word size range — 128-bit stripes: configuration bits 1280 for 4-bit PE to 164 for 32-bit PE
+
+- [verified] Register time-multiplexing factors — average factors over 60 at P=2, 12 at P=4, 2 at P=8, 1 at P=16
+
+- [verified] Eight registers best balance — best balance of density with utilization most often at eight registers
+
+- [verified] Chosen fabric point — 128-bit wide fabric, eight-bit PEs, eight registers each
+
+- [verified] UltraSPARC-II comparison basis — performance compared to UltraSparc-II at 300 MHz
+
+- [verified] PGP application speedup — PGP portion time to zero, average speedup almost 12 percent
+
+- [verified] JPEG application speedup — JPEG 2D DCT on PipeRench, average improvement about 7.2 percent
+
+- [verified] PCI bus no serious bottleneck — PCI bus imposes no serious bottlenecks on PGP/JPEG performance
+
+- [verified] Related systems no virtual hardware — PRISC DISC NAPA GARP Chimaera OneChip RAW RaPiD none support virtual hardware abstraction
+
+- [verified] All connections local — all PipeRench connections local, no central logical or physical bottleneck
+
+- [verified] Eight-bit PE best compromise — eight-bit PEs best compromise flexibility/efficiency; 128-bit stripes, up to two orders magnitude improvement
+
+- [verified] PCI board being built — building PCI-based board with one or more PipeRench chips (1999)
+
+- [verified] DARPA support — supported by DARPA contract DABT63-96-C-0083
+
+- [verified] Stream-based suitability — particularly suitable for stream-based media or simple regular computations on large sets of small data elements
+
+- [verified] Compiler trades size for speed — compiler trades off configuration size for compilation speed; fitting limited area not primary
+
+- [verified] DIL arbitrary widths — DIL manipulates arbitrary width integers, infers wire widths
+
+- [verified] Greedy linear-time place and route — deterministic linear-time greedy place-and-route
+
+- [verified] Compiler speed DCT example — 1D DCT 2.4 seconds versus Synopsys/Xilinx 75 minutes
+
+- [disputed] Compiler bit-operation quality disputed — CMU copy: at most four times as many bit operations; Virginia-hosted copy: comparable number
+
+- [verified] Built fabric statement 2000 — built PipeRench as 128-bit-wide fabric, 8-bit PEs, eight registers each
+
+- [verified] IDEA dynamic multiplier generation — controller lookup table converts constant multiplicands to configuration bits; CSD multiplier 2.06 stripes average
+
+- [verified] IDEA pipeline 177 stripes — complete IDEA pipeline only 177 stripes
+
+- [verified] IDEA outperforms processors 10x — PipeRench outperforms compared processors by more than 10 times on IDEA
+
+- [verified] IDEA versus custom chip — raw throughput 40 percent faster than fully custom IDEACrypt chip; CBC impractical due to 177-stage pipelining
+
+- [verified] IDEA table values — PipeRench 100MHz 6.3 clocks/block 126.6 Mbytes/s; IDEACrypt 100MHz 3.0 clocks 90.0 Mbytes/s (table)
+
+- [verified] Silicon identity — programmable datapath accelerating numerically intensive applications, virtualizes via self-managed dynamic reconfiguration
+
+- [verified] Silicon process transistors clock — 0.18 micron, 3.65 million transistors, runs at 120MHz
+
+- [verified] Silicon FIR power abstract — 33MHz FIR without virtualization 519mW, with virtualization approximately 675mW
+
+- [verified] Self-managed reconfiguration — manages own reconfiguration without host or user interaction
+
+- [verified] Configuration bits on chip every cycle — entire virtual hardware configuration bits on chip, moved into physical fabric every cycle
+
+- [verified] Sixteen PEs per stripe silicon — each stripe sixteen processing elements containing logic and registers
+
+- [verified] Eight-bit PE mux selects are configuration bits — all mux/shifter select inputs connected to configuration bits stored in that PE
+
+- [verified] Adjacent PE wider operations — special interconnects combine adjacent PEs for operations more than eight bits
+
+- [verified] Register file eight registers silicon — each PE register file with eight registers; functional unit output written to any one
+
+- [verified] R0 global bus ends — first stripe R0 input from global input bus; last stripe R0 output to global output bus
+
+- [verified] Horizontal interconnect line — PE connects to dedicated horizontal interconnect line to other PEs in stripe
+
+- [verified] Eight 3-LUT functional unit — functional unit eight 3-input LUTs identically configured
+
+- [verified] X input all LUTs — single-bit X input connects to all eight LUTs, useful for multiplexors/multiplier stages
+
+- [verified] Carry chain and zero detector silicon — functional unit includes carry chain and zero detector
+
+- [verified] 42 configuration bits per PE — PE functionality specified by 42 configuration bits; each stripe 672 bits
+
+- [verified] Ring of stripes — stripes connected through register files in interleaved ring; layout extended to 16 stripes in silicon
+
+- [verified] One-cycle stripe configuration silicon — configuring a stripe takes one cycle, configured one cycle before first data arrives
+
+- [verified] R0 state preserve restore silicon — overwritten virtual stripe R0 preserved in R0 state store, restored on return
+
+- [verified] Only one stripe reconfiguring — only one stripe ever being reconfigured, all others executing concurrently
+
+- [verified] FIFO interface — 32-bit data bus with valid and full bit, compatible with most FIFO memory devices
+
+- [verified] Packet interface — data stream packets with header destination/function, marker length, payload configuration/user/state
+
+- [verified] Two decoupled clocks — fabric/virtualization clock and off-chip interface clock fully decoupled, queues and synchronizer crossing
+
+- [verified] Clock design targets — fabric clock designed 120MHz worst-case voltage/temperature; interface clock 60MHz
+
+- [verified] Fabrication — CMU designed, ST Microelectronics fabricated six-metal-layer 0.18 micron CMOS
+
+- [verified] Die area pins supplies — die 7.3x7.6mm2, 132 pins, 3.3V IO and 1.8V core supplies
+
+- [verified] Sixteen stripes fabric — fabric consists of sixteen stripes; virtualization/interface logic standard cells
+
+- [verified] Configuration SRAM geometry — configuration data stored in 22 SRAMs each 256 32-bit words
+
+- [verified] State and queue SRAM geometry — four 256x32 dual-port state SRAMs; sixteen 32x16 dual-port queue SRAMs
+
+- [verified] 256 virtual stripes 16x — stores 256 virtual stripes, virtualizes design sixteen times its own size
+
+- [verified] PE cell dimensions — PE layout cell 325 by 225 microns; sixteen PEs per stripe, 256 PEs in fabric
+
+- [verified] PE area dominated by interconnect — PE area dominated by interconnect multiplexors and bus drivers
+
+- [verified] Measured FIR performance — 120MHz 40-tap 16-bit FIR at 41.8 MSPS, high-end DSP range
+
+- [verified] No multiplier in fabric — FIR performance achieved without an actual multiplier within fabric
+
+- [verified] Measured IDEA performance — IDEA encrypt/decrypt 450 Mbps; 800MHz Pentium III 75.4 Mbps
+
+- [verified] Virtualization power increase — dynamic reconfiguration possible with only 30 percent increase in power dissipation
+
+- [verified] False switching unconfigured stripes — pass register file not disabled in unconfigured stripes, significant false switching; clock gating proposed
+
+- [verified] Power measurement apparatus limit — power measured 33.3MHz fabric / 16.7MHz IO due to apparatus limit
+
+- [verified] Funding silicon — DARPA ITO/TTO DABT63-96-C-0083, Pittsburgh Digital Greenhouse, MARCO/GSRC, ST Microelectronics
+
+- [unverifiable] EDN reconfiguration times unverifiable — full fabric reconfiguration 133ns, application switch 8ns, under 3W (trade press only)
+
+- [unverifiable] Gate-level internals unpublished — no published transistor-level PE, controller, synchronizer or SRAM periphery design
+
+- [unverifiable] Productization unverifiable — commercial product/deployment beyond research chip and PCI board plans not confirmed primary
+
+### UW RaPiD — Reconfigurable Pipelined Datapath (1996)
+
+**One-line summary:** RaPiD (Reconfigurable Pipelined Datapath), from Carl Ebeling, Darren Cronquist and Paul Franklin at the University of Washington (FPL 1996; architecture design paper 1999), is the coarse-grained reconfigurable architecture that threw away the FPGA's two-dimensional sea of bit-level logic and replaced it with a one-dimensional line of word-wide functional units — 16-bit ALUs, 16x16 multipliers, small RAMs and registers — joined by segmented 16-bit routing tracks whose bus connectors can each insert zero to three pipeline registers. It is a datapath you reconfigure, not a gate array you program: a streaming DSP kernel is laid out left-to-right as a deep pipeline, control is split between static configuration bits and a few small instruction generators, and data streams through distributed registers and RAMs instead of a central register file and cache. Added: 2026-12-21.
+
+**The architecture**
+
+The architecture: a horizontal line of identical cells, each cell a small heterogeneous cluster of word-wide units — in the benchmark cell three 16-bit ALUs, three 16-bit-wide RAM blocks, one 16x16 multiplier (32-bit result split into high and low 16-bit halves) and six 16-bit general-purpose registers — tiled end-to-end to make a datapath of hundreds of functional units. Fourteen 16-bit routing tracks run the length of the array, plus a feedback track that may only route a unit output back to unit inputs and a word-sized zero available at every input multiplexer: the top five tracks are short local tracks, the bottom ten are long tracks segmented by bus connectors. Every unit input has a multiplexer choosing any track; every output has a demultiplexer that can drive any track, so a value produced anywhere can be broadcast to many consumers, while each consumer picks exactly one source per input. A bus connector is a buffered bidirectional switch between two long-track segments that can connect them, disconnect them, drive left or right, and insert zero to three pipeline registers — routing and pipelining are the same resource. Control is hybrid: roughly 75 percent of control points are hard field-programmable bits fixed for a configuration (including the output demultiplexers) and 25 percent are soft, generated dynamically by four small parallel instruction generators running microprograms with loops, decoded locally through programmable LUTs in a control path parallel to the datapath (the input multiplexers are soft-controlled, so a unit can take different operands on different cycles). Applications are written in RaPiD-C, a C-like language whose special Datapath loop iterations execute simultaneously as pipeline stages, compiled to a netlist and placed and routed (simulated annealing plus Pathfinder-style negotiated congestion, later PipeRoute for pipelined signals) onto the fixed cell array. Data is streamed from external memory through address generators and FIFOs into the distributed registers and RAMs; there is no data cache, no central register file and no crossbar.
+
+**Why it matters**
+
+Why it matters: RaPiD made the granularity argument concrete. Fine-grained FPGAs spend most of their area and delay routing individual bits and rebuilding multipliers and adders out of lookup tables; for the regular, word-oriented, deeply pipelined computations of DSP, compression and encryption that overhead is the whole cost. By making the reconfigurable element a full 16-bit operator and the wire a full 16-bit bus, and by putting pipeline registers inside the interconnect itself, RaPiD showed a reconfigurable fabric could approach dedicated-ASIC area — in the Totem evaluation its circuits averaged 2.42x the area of standard-cell implementations, against 9.97x for a contemporary Virtex-II FPGA — while keeping post-fabrication flexibility. That one-dimensional, coarse-grained, register-rich template became the starting point for the Totem custom-FPGA generation project and a reference point for every later CGRA.
+
+**Provenance**
+
+Provenance: defined in Carl Ebeling, Darren C. Cronquist and Paul Franklin, RaPiD - Reconfigurable Pipelined Datapath, 6th International Workshop on Field-Programmable Logic and Applications (FPL 1996), pp.126-135 (RaPiD-I); the benchmark architecture is Darren C. Cronquist, Paul Franklin, Chris Fisher, Miguel Figueroa and Carl Ebeling, Architecture Design of Reconfigurable Pipelined Datapaths, 20th Anniversary Conference on Advanced Research in VLSI, 1999, pp.23-40. Programming: Cronquist, Franklin, Stefan G. Berg and Ebeling, Specifying and Compiling Applications for RaPiD, FCCM 1998 (RaPiD-C). Detailed descriptions read live this run: Katherine Compton's 2003 dissertation Architecture Generation of Customized Reconfigurable Hardware, ch.4 (datapath, control, compiler, area evaluation in TSMC 0.18um); Akshay Sharma's 2001 UW master's project on place-and-route for RaPiD; Sharma, Compton, Ebeling and Hauck's exploration of RaPiD-style pipelined FPGA interconnects; Phillips, Sharma and Hauck, FPL 2004 (RaPiD-II template); and Ebeling's UW-CSE-02-06-01 technical report on compiling for coarse-grained adaptable architectures. Generations are kept separate throughout: RaPiD-I (1996, 14 buses, one bus connector per functional unit), RaPiD-Benchmark (1999, the 14-track-plus-feedback cell described in detail), and RaPiD-II (the richer Totem template, 24 buses, three bus connectors per functional unit). No fabricated RaPiD chip with a published process node, die size, clock or power is claimed: the 0.18um figures are manual-layout area models, not silicon measurements.
+
+**Building blocks**
+
+- **1. The one-dimensional cell array — the special piece** — Functional units are grouped into a repeating cell and cells are tiled horizontally into a single linear datapath of hundreds of units. Placement is a one-dimensional ordering problem and routing runs along one axis, so there are no corner-turning switches and no two-dimensional switchbox sea. The price is exact: if the signals crossing any vertical cut exceed the track count, routing fails with no way around — the architecture bets that streaming DSP dataflow is naturally linear enough for that bet to pay.
+
+- **2. Word-wide heterogeneous functional units** — The reconfigurable element is a complete operator, not a lookup table: 16-bit ALUs, a 16x16 multiplier producing a 32-bit result split into high and low halves, 16-bit-wide RAM blocks and 16-bit general-purpose registers in the benchmark cell (three ALUs, three RAMs, one multiplier, six registers). Because composition is static, small operands still pay full word cost — the deliberate trade for near-ASIC efficiency at the native word size.
+
+- **3. Segmented word-width routing tracks** — Fourteen 16-bit tracks run the length of the datapath plus a feedback-only track and a constant zero at every input. The top five are short local tracks for fast neighbour communication; the bottom ten are long tracks built from segments. A whole word travels as one routed object, so routing resources scale with words in flight, not bits.
+
+- **4. Bus connectors — routing that pipelines** — Each long-track segment boundary holds a bus connector: a buffered bidirectional switch that can connect or disconnect the segments, drive left, right or both, and optionally insert one to three pipeline registers (zero to three delays in total). This is the second special piece: the interconnect is itself a pipeline resource, so a long route can be retimed into stages instead of forcing a slower clock, and the total bus-connector count sets how many interconnect registers exist.
+
+- **5. Input multiplexers, output demultiplexers, registered terminals** — Every unit input selects one track through a multiplexer; every output can drive any track through a demultiplexer, giving broadcast for free and exactly-one-source per operand. Unit terminals can be registered through local register banks providing zero to three registers, so pipelined signals can pick up delay at the source or sink instead of hunting for bus connectors in the tracks.
+
+- **6. Hybrid hard/soft control** — About three quarters of control points are hard field-programmable bits, fixed for a configuration — including the output demultiplexers, which decide where results go. The remaining quarter is soft: four small parallel instruction generators execute microprograms with loops and broadcast instructions down a control path parallel to the datapath, where programmable LUTs decode them locally into control signals — including the input multiplexer selects, so operands can change cycle by cycle. Static structure, dynamic operand choice.
+
+- **7. Distributed registers, RAMs and streamed memory** — There is no central register file and no data cache. Values live in the GPRs and small RAMs scattered through the datapath, close to their consumers, and external data is streamed in and out through address generators and FIFOs whose patterns are set at compile time; an empty input FIFO or full output FIFO stalls the datapath. Locality is a compiler obligation, not a cache's job.
+
+- **8. RaPiD-C compiler and place-and-route** — RaPiD-C expresses a kernel as nested loops whose inner Datapath loop iterations are pipeline stages executing simultaneously, with the stage index available for edge-stage special cases. The compiler emits a retimed netlist; simulated-annealing placement minimises maximum and average cutsize against the fixed track count, and Pathfinder-style negotiated-congestion routing (later PipeRoute) assigns track segments and bus-connector registers to pipelined signals. The tools are part of the architecture: without cutsize-aware placement the one-dimensional bet fails.
+
+**Special piece:** The special piece is the combination, but its centre is the segmented one-dimensional word bus with register-inserting bus connectors. A conventional FPGA routes bits in two dimensions and pipelines only inside logic blocks; RaPiD routes whole 16-bit words along one axis and lets the wire itself absorb pipeline stages, zero to three at a time, exactly where a long route would otherwise set the clock. Add operators that are already the right shape for DSP and control that is mostly static with a dynamic fringe, and the reconfigurable fabric stops paying the FPGA tax on the computations it was built for — measured at 2.42x standard-cell area where a contemporary FPGA paid 9.97x.
+
+**Flow**
+
+- **Compile the kernel:** A RaPiD-C program's Datapath loop is unrolled into simultaneous pipeline stages and compiled to a retimed netlist of ALU, multiplier, RAM and register instances plus pipelined signals that must acquire specified numbers of registers.
+
+- **Place against the cut:** Simulated annealing orders instances along the one-dimensional array minimising maximum and average cutsize, because the fixed fourteen tracks are the hard ceiling on signals crossing any vertical partition.
+
+- **Route words, assign delays:** Negotiated-congestion routing assigns each signal to track segments; pipelined signals are routed through bus connectors and registered terminals to collect exactly their required zero-to-three-plus delays.
+
+- **Configure hard, program soft:** Hard configuration bits fix output demultiplexers, bus-connector directions and unit functions; the four instruction generators are loaded with microprograms that will drive the soft input-multiplexer selects and loop control.
+
+- **Stream data in:** Address generators feed input FIFOs from external memory in compile-time patterns; samples enter the left of the datapath and advance stage by stage through operators, GPRs and RAMs.
+
+- **Compute in deep pipeline:** Each cycle every stage works on a different sample: multipliers and ALUs transform words, RAMs hold coefficients or line buffers, bus connectors delay long routes so the clock is set by one operator plus a short wire.
+
+- **Stream results out:** Output FIFOs drain to external memory; if input starves or output backs up, the datapath stalls as a whole rather than dropping data.
+
+**Level 2 — Inside the signature blocks**
+
+**The segmented track and bus connector — one pipelined signal crossing the array**
+
+Sub-blocks: short local tracks (top five, including the feedback track) for neighbour traffic; long tracks (bottom ten) divided into segments spanning about thirteen logic units in the benchmark cell; bus connectors at segment boundaries, each a buffered bidirectional switch with a configurable zero-to-three-register delay; input multiplexers at every unit choosing among all tracks plus zero; output demultiplexers letting a unit drive any track; GPRs that double as track-switching sites when unoccupied, since their input mux and output demux can join arbitrary tracks. The exploration work parameterised exactly this structure: bus connectors per track, registers per bus connector, short/long ratio, registered terminals and GPR count.
+
+- **Stage 0 — produce:** A multiplier finishes a 16x16 product; its low half is driven through the output demultiplexer onto a long track, broadcast to every consumer that selects that track.
+
+- **Stage 1 — enter the segment:** The word travels the first long-track segment toward a consumer several cells away; neighbouring short tracks carry the local operands in parallel.
+
+- **Stage 2 — bus connector delay:** At the segment boundary the bus connector, configured to drive right with two registers inserted, captures the word for two cycles — the long wire's delay is paid as pipeline latency, not clock period, while the next samples follow behind it.
+
+- **Stage 3 — optional track switch:** If the destination track is congested, an unoccupied GPR switches the signal to another track through its mux/demux pair, at the cost of that register's stage.
+
+- **Stage 4 — select and consume:** The destination ALU's soft-controlled input multiplexer selects the track in the cycle the word arrives; a registered input terminal can add the final delay so operands from different distances align.
+
+- **Steady state:** One new word enters the track every cycle; the route's latency is whatever the bus connectors were configured to insert, and throughput is one word per cycle regardless of distance.
+
+**Bottleneck:** Bottleneck relieved: in a fine-grained FPGA a word-wide value crosses dozens of switchboxes bit by bit and long routes set a slow clock; here the word moves as one object and bus connectors convert wire delay into pipeline stages. New bottleneck created: the fixed track count is a hard cut capacity — exceed fourteen simultaneous crossings (plus feedback) at any vertical partition and the design simply does not route, as the OFDM and camera netlists demonstrated; and every bus connector traversed adds area and delay, so over-segmentation (past two per track) makes things slower, not faster.
+
+**Governing numbers:** 14 tracks + feedback track + zero input; 5 short / 10 long; bus connector delay 0-3 registers; long segment span thirteen logic units at one bus connector per track, six or seven at two; area-delay within 1% for one vs two bus connectors per track; three registers per bus connector optimal (area rises past three, delay past four); short-track fraction optimum 0.28, area minimum at 0.14; 45% track-count reduction going from half to two bus connectors per track; registered inputs beat registered outputs and unregistered terminals in area-delay.
+
+**Sources:** Compton dissertation ch.4.1.1 (tracks, feedback, zero, bus connectors); Sharma 2001 thesis sec.2.2 (segmented tracks, drive left/right/disconnect, delay 0-3); Sharma, Compton, Ebeling & Hauck, Exploration of RaPiD-style Pipelined FPGA Interconnects, secs.4 and 7 (parameter sweeps, GPR track switching, registered terminals).
+
+**Hybrid hard/soft control — one loop iteration under four instruction generators**
+
+Sub-blocks: hard configuration points (about 75% of control) fixed per configuration, controlling output demultiplexers, bus-connector direction/delay and unit function; soft control (about 25%) generated by four small parallel instruction generators executing microprograms with loops; a control path running parallel to the datapath carrying broadcast instructions; programmable LUTs at each location decoding the same instruction into different local control signals; soft-controlled input multiplexers as the main dynamic consumer. The split is the design's answer to two failure modes: purely static control can only express static dataflow networks, while fully programmed control would need an impossibly wide instruction every cycle.
+
+- **Configure:** Hard bits are loaded once: each unit's output track, each bus connector's direction and delay, each operator's function. The datapath's shape is now fixed.
+
+- **Microprogram start:** The four instruction generators begin their loop microprograms, each responsible for a region or aspect of the control; loop counters encode the kernel's iteration structure.
+
+- **Broadcast and decode:** Each cycle the generators issue simple instructions down the parallel control path; LUTs at each unit decode the broadcast differently, so one instruction word becomes many distinct local selects.
+
+- **Operand steering:** Input multiplexers, under soft control, pick this cycle's operands — a RAM output on one iteration, a GPR on the next, zero for initialisation — while the hard-wired output routing never changes.
+
+- **Loop and synchronise:** Generators loop for the next sample or tile; parallel loop nests are handled by multiple generators rather than one controller enumerating the cross product.
+
+- **Reconfigure:** A new kernel reloads hard bits and microprograms; nothing in the sources read gives a reconfiguration time, and none is claimed here.
+
+**Bottleneck:** Bottleneck relieved: control bandwidth. A VLIW-style wide instruction for hundreds of units would cost more than the datapath; hard bits carry the static majority for free and four small generators plus local LUT decode carry the dynamic minority. New bottleneck created: expressiveness — behaviour that changes structure during execution (data-dependent routing, irregular control like Viterbi, which Ebeling's compiler report calls very difficult or impossible in the pipelined model) fights the mostly-static control, and the programmer/compiler must schedule cycle by cycle.
+
+**Governing numbers:** Approximately 75% hard / 25% soft control points; four parallel instruction generators in the implementation Compton describes; demultiplexers hard-controlled, multiplexers soft-controlled. Control-bit counts per cell, microprogram memory size and instruction width are not published in the sources read this run.
+
+**Sources:** Compton dissertation ch.4.1.2 (hybrid control, 75/25 split, four generators, LUT decode, mux/demux assignment); Ebeling UW-CSE-02-06-01 (RaPiD-C scheduling burden, Viterbi limitation, scaled-up VLIW framing).
+
+**Level 3 — Down to the primitives**
+
+**Segmented track and bus connector — down to the primitives**
+
+At primitive level the interconnect is wide multiplexers and demultiplexers feeding segmented buses, with small register banks and direction drivers at every segment boundary. Parameters are given only where the UW sources publish them.
+
+- Input multiplexer (per unit input): Selects one of the fourteen tracks, the feedback track or zero for each operand; soft-controlled so the choice can change per cycle. Sixteen bits wide; select width follows from the track count, exact encoding unpublished.
+
+- Output demultiplexer / tri-state drivers: Lets a unit drive any track (broadcast to many consumers); hard-controlled. Implemented as per-track drivers rather than a crossbar — there is no crossbar in RaPiD.
+
+- Segmented bus (short and long tracks): Sixteen parallel wires per track running the array length; short tracks for local traffic, long tracks segmented for distance. Five short (including feedback) and ten long in the benchmark cell.
+
+- Bus connector switch: Buffered bidirectional connection between two long-track segments: connect, disconnect, drive left or right. One per long track per cell in the benchmark; three per functional unit in RaPiD-II.
+
+- Configurable delay register bank: Zero to three pipeline registers selectable inside each bus connector and at unit terminals; the primitive that turns routing into pipelining. Three per connector is the measured sweet spot.
+
+- General-purpose register (GPR): Sixteen-bit pipeline register; six per benchmark cell, nine found better. Unoccupied GPRs double as track-switching primitives through their mux/demux pair.
+
+- Configuration latch / hard control bit: Stores the static choices — demultiplexer selects, bus-connector direction and delay — for the life of a configuration; about 75% of control points.
+
+- Feedback track: A dedicated track permitted only to route a unit output back to unit inputs, giving recurrence (accumulators, IIR) a path that does not consume general routing.
+
+Level-3 honesty: track counts, widths, delay range and GPR counts are published; multiplexer select encodings, driver strengths, segment wire lengths in microns and configuration-bit totals per cell are not published in the sources read and are not invented here.
+
+**Hybrid control and functional units — down to the primitives**
+
+The compute and control side reduces to word-wide arithmetic primitives, small SRAMs, counters and LUT decoders under a mostly-static configuration.
+
+- 16-bit ALU: The general operator; three per benchmark cell. Exact operation set is not enumerated in the sources read this run.
+
+- 16x16 multiplier: One per benchmark cell; 32-bit result split into high and low 16-bit halves on separate outputs. Internal structure (Booth or otherwise) is not specified for RaPiD in the sources read.
+
+- Small RAM block (SRAM): Sixteen-bit-wide local memory for coefficients, line buffers and tables; three per benchmark cell. Depth is not stated in the primary sources read (a secondary slide deck says 64-word; recorded as unverifiable, not asserted).
+
+- Instruction generator (microprogram sequencer): Four small parallel sequencers with loops generating soft control; the dynamic quarter of the control architecture.
+
+- Control-path LUT decoder: Programmable lookup tables along the parallel control path decode broadcast instructions into location-specific control signals.
+
+- Loop counter / repeat control: Counts kernel iterations inside the instruction generators so loop structure costs counter state, not instruction memory per iteration.
+
+- Stream FIFO and address generator: Input/output FIFOs with compile-time address patterns move data between external memory and the datapath; empty/full conditions stall the pipeline. Depths unpublished in sources read.
+
+- Zero source: A word-sized constant zero offered at every input multiplexer, making initialisation and accumulation seeding free of routing cost.
+
+Level-3 honesty: unit counts and widths are published for the benchmark cell; ALU operation list, multiplier internals, RAM depth/ports, FIFO depths and microprogram format are not published in the sources read and are left open.
+
+**Level 4 — Down to the gates**
+
+**Segmented track and bus connector — down to the gates**
+
+Gate-level constructions below are textbook-standard for these primitives, labelled as such; RaPiD-specific published facts stop at the block structure, counts and the manual-layout area models. No RaPiD transistor-level schematic was published in the sources read.
+
+- Input multiplexer — textbook-standard: Sixteen parallel mux trees, one per bit, each selecting among the track inputs: transmission-gate legs (two transistors per input leg) or NAND/NOR trees, with select lines from soft-control decode. With fifteen-plus sources per operand this mux and its drivers are a first-order area cost, as in every CGRA.
+
+- Output drivers — textbook-standard: Per-track tri-state buffers or transmission gates gated by hard configuration latches; only one unit may drive a segment at a time, so configuration correctness replaces arbitration.
+
+- Bus connector switch — textbook-standard: Back-to-back tri-state buffers or transmission gates for the two directions plus a bypass path, with configuration latches choosing connect/disconnect and direction; buffering restores signal levels on long segments.
+
+- Delay register bank — textbook-standard: Up to three 16-bit register stages (48 D flip-flops, each two cross-coupled latch stages, roughly 20-28 transistors in a standard cell) with bypass muxes selecting zero, one, two or three delays.
+
+- GPR — textbook-standard: Sixteen D flip-flops with input mux and output drivers; as a track switch it is simply a register whose input and output selections differ.
+
+- Configuration latch — textbook-standard: Cross-coupled inverter pair (or SRAM-style cell) holding one hard bit, its output wired directly to mux selects and driver enables; reconfiguration is rewriting these latches.
+
+- Segmented bus wires — textbook-standard: Sixteen metal wires per track routed over the logic in upper metal (Compton's area model counts tracks as free because they run above the units in a higher layer); repeaters are the bus connectors themselves.
+
+- Feedback track — textbook-standard: Same wire-and-mux construction as other tracks, restricted by configuration rules to output-to-input paths.
+
+Level-4 honesty: all gate/transistor constructions are textbook-standard. The one RaPiD-specific physical fact in the sources read is methodological: manual layouts in TSMC 0.18um with five metal layers, routing tracks over logic not counted in area.
+
+**Control and functional units — down to the gates**
+
+Textbook-standard constructions for the arithmetic, memory and control primitives; nothing here is claimed as RaPiD's actual circuit design.
+
+- 16-bit ALU — textbook-standard: Sixteen full-adder slices (each two half adders: XOR/AND/OR gates) with carry propagation — ripple, carry-lookahead or carry-select depending on the library — plus logic-operation muxes and a result selector.
+
+- 16x16 multiplier — textbook-standard: An array of AND gates forming partial products, reduced by adder trees (Wallace/Dadda) of full and half adders into a 32-bit result; whether RaPiD's multiplier is Booth-encoded is not stated in the sources read.
+
+- SRAM block — textbook-standard: 6T SRAM cells (cross-coupled inverters plus two access transistors) with row decoder (AND/NAND tree), column muxes, sense amplifiers and write drivers; depth and port count unpublished for RaPiD.
+
+- Instruction generator — textbook-standard: A small program counter (counter plus incrementer), instruction memory (SRAM/ROM array), loop counter with comparator for termination, and decode gates — a miniature sequencer, replicated four times.
+
+- Control LUT decoder — textbook-standard: Small SRAM truth-table cells addressed by broadcast instruction bits, outputting local control lines; reprogramming the table changes the decode without touching wiring.
+
+- Loop counter — textbook-standard: Binary counter of toggle flip-flops or an adder-plus-register, with a comparator (XNOR per bit ANDed together) signalling loop completion.
+
+- Stream FIFO — textbook-standard: Register or SRAM array with read/write pointer counters, full/empty comparators and address generators (adder plus register) stepping through compile-time patterns.
+
+- Zero source — textbook-standard: Tied-off ground rails presented as a mux input; the cheapest primitive in the machine.
+
+Level-4 honesty: textbook-standard throughout. RaPiD-specific circuit facts (adder style, multiplier encoding, SRAM cell, control memory) are not published in the sources read and are not asserted.
+
+**Key numbers**
+
+- Word width (RaPiD-I and benchmark): 16-bit ALUs, registers, RAMs and routing tracks; 16x16 multiplier with 32-bit result split into high/low 16-bit halves.
+
+- Benchmark cell: 3 ALUs, 3 RAM blocks, 1 multiplier, 6 general-purpose registers (figure-level composition; RAM depth is not stated in the primary sources read this run).
+
+- Routing: 14 tracks plus a feedback-only track and a word-sized zero input; top 5 tracks local/short, bottom 10 long and segmented by bus connectors (Compton ch.4).
+
+- Bus connector: buffered bidirectional switch, drive left/right/disconnect, optional pipeline delay of 0-3 registers; one per long track per cell in the benchmark cell, long segments spanning thirteen logic units.
+
+- Control split: approximately 75% hard field-programmable control points, 25% soft dynamically generated; four parallel instruction generators in the implementation Compton describes.
+
+- RaPiD-I vs RaPiD-II: 14 buses and one bus connector per functional unit (RaPiD-I) against 24 buses and three bus connectors per functional unit (RaPiD-II Totem template).
+
+- Area evaluation (Compton, manual layouts, TSMC 0.18um, 5 metal layers): RaPiD circuits averaged 2.42x standard-cell area per netlist (2.34x per application with reuse) against 9.97x (7.20x) for Virtex-II; some netlists (OFDM sync/fft64, camera color interpolation and median filter) could not be routed on the fixed cell at all.
+
+- Interconnect exploration: one to two bus connectors per track within 1% in area-delay product; three registers per bus connector the sweet spot; short-track fraction 0.28 optimal; nine GPRs per cell better than the original six; post-exploration architecture 19% better area-delay product overall, but worse on netlists under 40% pipelined signals.
+
+- Template reduction on RaPiD-II (Phillips et al., FPL 2004): removing unneeded units and routing gave circuits on average 53.4% smaller and 13.9% faster than the unreduced template; functional units reduced 45% on average, routing resources 75%.
+
+- Benchmarks: FIR filters, FFTs (16/32/64-point), sorting, matrix multiplication, edge detection, radar, OFDM, camera image pipeline, speech — regular streaming DSP kernels.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) granularity matched to the domain — word-wide operators and word-wide wires instead of bit-level LUTs; (2) one-dimensional segmented routing, trading routing freedom for area, delay and tool simplicity; (3) pipeline registers inside the interconnect (bus connectors with 0-3 delays), so distance costs latency, not clock rate; (4) hybrid hard/soft control — static structure, dynamic operand steering from four small instruction generators; (5) distributed registers/RAMs and streamed memory instead of cache plus central register file. Limits and tradeoffs: the fixed track count is a hard cut ceiling and some real netlists (OFDM synchronisation and 64-point FFT, camera colour interpolation and median filter) could not be routed on the benchmark cell at all; static composition wastes area on narrow operands and idle unit types; the resource mix is frozen at fabrication, so a kernel needing more multipliers than the cell ratio provides strands the rest; programming demands explicit spatial/temporal scheduling (RaPiD-C), and irregular control such as Viterbi fits badly; no reconfiguration-time, clock, power or silicon results are published in the sources read, so the near-ASIC claim rests on area models. Lineage: RaPiD (1996) stands with Garp (1997), PipeRench (1999) and MorphoSys (1999) in the first CGRA wave, differing from all three — Garp couples a reconfigurable array to a MIPS core, PipeRench virtualises the pipeline itself, MorphoSys broadcasts SIMD context words — while RaPiD bets on a static one-dimensional datapath with dynamic operand control. Its direct descendant is UW's Totem project (Compton, Hauck and colleagues), which turned RaPiD into a template for automatically generating domain-specific reconfigurable architectures, including the richer RaPiD-II cell and template-reduction layout; the coarse-grained, segmented-bus, register-rich interconnect it explored is now standard CGRA vocabulary.
+
+**Honesty / disputes**
+
+Honesty and disputes: RaPiD is a style with several implementations, and this entry keeps them separate — RaPiD-I (1996; 14 buses, one bus connector per functional unit, full-custom cell), RaPiD-Benchmark (1999; the 14-track-plus-feedback cell with 3 ALUs, 3 RAMs, 1 multiplier, 6 GPRs described by Compton and the interconnect exploration), and RaPiD-II (Totem template; 24 buses, three bus connectors per functional unit). Compton's figure 4.1 cell drawing and the exploration paper's figure 6 cell do not show identical unit mixes in text extraction; the 3/3/1/6 composition is taken from the exploration figure and its explicit six-GPR statement, and the discrepancy is recorded rather than silently resolved. RAM depth (64-word in a secondary slide deck), ALU operation set, multiplier internal structure, control-bit totals, microprogram format, FIFO depths, reconfiguration time, clock frequency, power, die size and any fabricated-chip results are not published in the primary sources read this run and are not asserted; the 0.18um TSMC numbers are manual-layout area models. The 2.42x/9.97x area comparison excludes netlists RaPiD could not route, which flatters it, and Compton says so in effect by reporting the failures. One-line summary: RaPiD is the one-dimensional word-wide reconfigurable datapath whose segmented buses pipeline themselves — the CGRA template that showed reconfigurable hardware could come within about 2.4x of ASIC area for streaming DSP.
+
+**Fact records**
+
+- [verified] RaPiD origin paper — Ebeling, Cronquist & Franklin, FPL 1996, pp.126-135
+
+- [verified] Benchmark architecture paper — Cronquist et al., Advanced Research in VLSI 1999, pp.23-40
+
+- [verified] RaPiD is a style, not one chip — RaPiD names an architecture style with multiple implementations
+
+- [verified] Implementations — RaPiD-I and RaPiD-Benchmark are distinct implementations
+
+- [verified] Domain — Coarse-grained reconfigurable architecture for DSP, scientific computing and graphics
+
+- [verified] Motivation — Narrow the FPGA-ASIC performance gap for certain domains
+
+- [verified] Deep pipelines — Coarse-grained field-programmable architecture for deep computational pipelines
+
+- [verified] Granularity mismatch — Coarse computations vs fine-grained FPGAs cause inefficiency
+
+- [verified] ASIC-performance goal — RaPiD-I goal: performance at or above a dedicated ASIC with reconfigurability
+
+- [verified] Cell tiling — Logic units grouped into repeating cells tiled horizontally
+
+- [verified] Hundreds of units, 1-D — Datapath typically hundreds of functional units in linear 1-D arrangement
+
+- [verified] Unit types — ALUs, multipliers, RAM blocks and registers
+
+- [verified] Word width — Functional units operate on 16-bit words
+
+- [verified] Unit widths — 16-bit ALUs, 16x16 multipliers, 16-bit-wide RAMs, 16-bit registers
+
+- [verified] Multiplier result — 32-bit result split into high and low 16-bit halves
+
+- [verified] RaPiD-I cell units — Registers, RAM, ALUs and multiplier all operate on 16-bit values
+
+- [verified] Input multiplexer — Each component has a multiplexer on each input choosing among routing tracks
+
+- [verified] Output demultiplexer — Each component has a demultiplexer on each output to drive any routing track
+
+- [verified] Input/output sides — Inputs on the left side of a unit, outputs on the right
+
+- [verified] One-dimensional routing — RaPiD-I uses one-dimensional routing instead of 2-D FPGA interconnect
+
+- [verified] Routing complexity trade — Lower routing flexibility, lower routing complexity and area
+
+- [verified] Heavily pipelined — Architectures heavily pipelined for fast computation on large data
+
+- [verified] Static composition cost — Coarse units cannot exploit smaller operand sizes
+
+- [verified] Track count — 14 routing tracks plus one feedback-only track
+
+- [verified] Feedback restriction — Feedback wires only route a unit output back to unit inputs
+
+- [verified] Zero input — Word-sized zero provided as a possible input to each multiplexer
+
+- [verified] Short vs long tracks — Top five tracks local, bottom ten longer-distance
+
+- [verified] Bus connector function — Bus connectors optionally connect wire segments into longer wires and provide pipeline delays
+
+- [verified] Track width — Each track 16 bits wide
+
+- [verified] Input driven by any track — An FU data input can be driven by any segmented track
+
+- [verified] Output drives many tracks — An FU output can drive an arbitrary number of tracks
+
+- [verified] Bus connector directions and delay — Buffered bidirectional switch; drive left, drive right or disconnect; variable delay 0-3
+
+- [verified] Up to three register levels — Up to three levels of registers at programmable connection points
+
+- [verified] BC two roles — Buffered bidirectional switch plus optional pipeline registers, up to three delays
+
+- [verified] BC count sets interconnect registers — Total BC count determines registers available in interconnect
+
+- [verified] GPR track switching — GPRs switch tracks via input mux and output demux; unoccupied GPRs are unregistered switches
+
+- [verified] Registered output terminals — FU outputs connect through a register bank providing zero to three registers
+
+- [verified] Short/long track roles — Short tracks local connectivity, long tracks traverse longer distances
+
+- [verified] Routing mux/demux — Separate routing multiplexer per FU input; routing demultiplexer per output
+
+- [verified] Hybrid control — Control is a hybrid of configuration points and dynamically generated signals
+
+- [verified] Hard/soft split — Approximately 75% field-programmable, 25% dynamically generated
+
+- [verified] Hard/soft naming — Hard control fixed per configuration, not permanently
+
+- [verified] Demux hard, mux soft — Demultiplexers hard-controlled, multiplexers soft-controlled
+
+- [verified] Soft operand steering — Soft bits let a multiplexer select different signals at different times
+
+- [verified] Four instruction generators — Four small parallel instruction generators execute microprograms with loops
+
+- [verified] Control path LUT decode — Instructions sent through parallel control path with programmable LUTs, decoded differently per location
+
+- [verified] Configurable control range — Control can vary from simple expensive to highly optimized efficient
+
+- [verified] RaPiD-C — C-like language compiled to circuit netlists with datapath and control information
+
+- [verified] Datapath loop — Special Datapath loop iterations execute simultaneously as stages
+
+- [verified] Stage index conditionals — Conditionals on stage index s for edge-stage behaviour
+
+- [verified] Netlist vs allocation — Netlists describe needs; place-and-route allocates resources
+
+- [verified] Cycle-by-cycle scheduling burden — Programmer schedules when and where each operation occurs
+
+- [verified] Pipelined model restriction — Restricts programs to easily pipelined ones; Viterbi very difficult or impossible
+
+- [verified] Scaled-up VLIW framing — Distributed registers, limited interconnect, configurable control
+
+- [verified] No crossbar/register file — General interconnect like crossbar or multi-ported register file too expensive
+
+- [verified] Distributed memory — Small memories distributed as local data caches near use
+
+- [verified] Streaming ports — Stream variables are streaming I/O ports connected to memory with address generators
+
+- [verified] Placement cost — Simulated annealing; cost from maximum and average cutsize
+
+- [verified] Cutsize definition — Cutsize at a vertical partition is signals routed across it
+
+- [verified] Pathfinder routing — Iterative negotiated-congestion Pathfinder routing
+
+- [verified] PipeRoute — PipeRoute routes pipelined signals on registered interconnect, based on Pathfinder
+
+- [verified] Benchmark set (exploration) — FIR, sorting, matrix multiplication, edge detection, 16-way FFT, IIR, digital camera pipeline
+
+- [verified] Benchmark set (Sharma) — DSP applications: FIR, FFTs, sorting, matrix multipliers, image filters
+
+- [verified] Exploration headline — 19% area-delay improvement over RaPiD from interconnect exploration
+
+- [verified] Registered inputs best — Registered input terminals best in area-delay; registered outputs no delay improvement
+
+- [verified] BC per track optimum — One to two BCs per track within 1% area-delay; one selected
+
+- [verified] Segment span vs BC density — Long segments span thirteen logic units at one BC/track, six or seven at two
+
+- [verified] Track-count reduction with BCs — 45% track-count reduction from half to two BCs per track
+
+- [verified] Registers per BC sweet spot — Three registers per BC is the area-delay sweet spot
+
+- [verified] Short-track fraction optimum — Area-delay minimum at short-track fraction 0.28; area minimum at 0.14
+
+- [verified] GPRs per cell — Original cell six GPRs; nine GPRs per cell minimises area-delay
+
+- [verified] Original GPR count — Six GPRs in the original RaPiD cell
+
+- [verified] Benchmark cell composition (figure) — Benchmark cell figure shows 3 RAM, 1 multiplier, 3 ALU, 6 GPR
+
+- [verified] Post-exploration caveat — Post-exploration worse under 40% pipelined signals, better above 51%
+
+- [verified] Area/delay models — Area from current RaPiD cell layout plus transistor-count models; delay extrapolated from SPICE
+
+- [verified] Area model process — Manual layouts in TSMC 0.18um, 5 metal layers
+
+- [verified] Routing area accounting — Routing area is muxes, demuxes and bus connectors; tracks over logic not counted
+
+- [verified] Fixed cell, variable count — Number of cells variable; resource mix and routing within cell fixed
+
+- [verified] Unroutable netlists — Some circuits could not be implemented; cell would need manual redesign
+
+- [verified] Average area ratios — Per-netlist average: FPGA 9.97x, RaPiD 2.42x standard-cell area
+
+- [verified] Application area ratios — Per-application average: FPGA 7.20x, RaPiD 2.34x
+
+- [verified] FPGA overhead context — Virtex-II implementations just under 10x standard-cell area
+
+- [verified] RaPiD-II resources — RaPiD-II: 24 buses, three bus connectors per FU; RaPiD-I: 14 buses, one per FU
+
+- [verified] RaPiD-I interconnect insufficiency — Original full-custom RaPiD-I cell lacked interconnect for some benchmarks
+
+- [verified] Template reduction result — 53.4% smaller and 13.9% faster than unreduced RaPiD-II template
+
+- [verified] Template reduction detail — Functional units reduced 45% average, routing resources 75%
+
+- [verified] Totem goal — Automatic creation of custom reconfigurable architectures for SoCs
+
+- [verified] RaPiD as Totem starting point — RaPiD chosen as starting point for generated architectures
+
+- [disputed] Cell composition discrepancy — Exploration Fig.6 cell (3 RAM/1 MULT/3 ALU/6 GPR) vs Compton Fig.4.1 extraction showing a different mix
+
+- [unverifiable] RAM depth — 64-word RAMs claimed only in a secondary slide deck
+
+- [unverifiable] Silicon results — No fabricated-chip process, die, clock or power in primary sources read
+
+- [unverifiable] Reconfiguration time — Not published in sources read
+
+- [unverifiable] ALU operation set and multiplier internals — Not enumerated in sources read
+
+- [unverifiable] Control format details — Control-bit totals, microprogram memory size and instruction width unpublished in sources read
+
