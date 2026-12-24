@@ -4,9 +4,9 @@ A categorized, searchable library of the great ASIC architectures and microarchi
 
 **Live site:** https://luckymsk.github.io/silicon-zoo/
 
-571 architecture entries across 14 categories (CPU, GPU, AI accelerators, Video & Media, Imaging & ISP, SoC platforms, DSP & Audio, Networking & DPU, Memory & Interconnect, Security, Automotive, Emerging, Testability & DFT, Low-Power Architecture), plus Foundations, a Silicon Success section (bandwidth, latency, power/PPA, testability, yield), a timeline and a glossary.
+594 architecture entries across 14 categories (CPU, GPU, AI accelerators, Video & Media, Imaging & ISP, SoC platforms, DSP & Audio, Networking & DPU, Memory & Interconnect, Security, Automotive, Emerging, Testability & DFT, Low-Power Architecture), plus Foundations, a Silicon Success section (bandwidth, latency, power/PPA, testability, yield), a timeline and a glossary.
 
-Every entry is broken down into its base building blocks — the fundamental pieces, how they connect, and the one or two pieces that make that architecture special. All 571 of 571 entries carry hand-written, chip-specific breakdowns. The drill-down goes three levels deep: 571 entries decompose into their signature blocks (Level-2), 571 into the fundamental circuit primitives — FIFOs, muxes, crossbars, arbiters, register files, SRAM banks, CAMs, adder trees (Level-3), and 571 all the way down to gates and transistors (Level-4). Every checked fact carries a primary source, an exact quote, and a status in `fact-records/` (52,381 records).
+Every entry is broken down into its base building blocks — the fundamental pieces, how they connect, and the one or two pieces that make that architecture special. All 594 of 594 entries carry hand-written, chip-specific breakdowns. The drill-down goes three levels deep: 594 entries decompose into their signature blocks (Level-2), 594 into the fundamental circuit primitives — FIFOs, muxes, crossbars, arbiters, register files, SRAM banks, CAMs, adder trees (Level-3), and 594 all the way down to gates and transistors (Level-4). Every checked fact carries a primary source, an exact quote, and a status in `fact-records/` (54,092 records).
 
 - `index.html` — the full compendium as a single self-contained page
 - `architecture-corpus/` — the same content as a markdown corpus, split into

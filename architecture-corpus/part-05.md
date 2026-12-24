@@ -15978,3 +15978,4669 @@ Honesty and disputes: peak-performance labelling in Baier et al. Table 2 (single
 **Fact records**
 
 90 fact records appended to fact-records.json in the same run ({'verified': 82, 'corrected': 1, 'unverifiable': 6, 'disputed': 1}); exact quotes live-read from Baier et al. arXiv:0911.2174 (HTML), Nakamura et al. arXiv:1103.1363 and the arXiv:0810.1559 abstract; 2008 status full text, CISE 2008, PRACE and successor items search-extract or unread, quote null.
+
+### Earth Simulator — NEC SX-6 Vector Nodes with a Single-Stage Crossbar (2002)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+The Earth Simulator, completed at the end of February 2002 at the Yokohama Institute for Earth Sciences (JAMSTEC) and opened on March 11, 2002, is the machine that briefly made the vector supercomputer the fastest computer on Earth again. Built by NEC on SX-6 technology for a three-agency Japanese project (NASDA, JAERI and JAMSTEC) aimed at high-resolution global-change simulation, it is a distributed-memory system of 640 processor nodes joined by one single-stage 640 by 640 full crossbar. Each node is itself a shared-memory vector machine: eight one-chip arithmetic processors (APs) at 8 GFLOPS peak each, 16 GB of shared memory, a remote access control unit (RCU) facing the crossbar and an I/O processor - 5,120 processors, 10 TB of main memory and a nominal 40 TFLOPS peak in total. In June 2002 it took the TOP500 No. 1 spot at 35.86 TFLOPS on LINPACK, almost five times the previous leader, IBM ASCI White, and held it for five consecutive lists.
+
+The balance is the architecture. Where commodity clusters of the era paired cache-based processors (about 0.44 bytes/flop of memory bandwidth on the IBM Power4 in the SC 2003 comparison) with multi-hop networks, the Earth Simulator spends its budget at every level on bandwidth: 32 GB/s of memory bandwidth per AP (4 bytes/flop, 256 GB/s per node, about 163 TB/s system-wide by arithmetic), vector registers of 72 by 256 64-bit words with no vector data cache at all, and a non-blocking crossbar giving every pair of nodes a theoretical 12.3 GB/s in each direction with no intermediate switch hop. Parallelism is explicitly three-level - vector processing inside an AP, shared-memory parallelism inside a node, distributed parallelism across nodes - and the programming model (automatic vectorisation and parallelisation, microtasking/OpenMP in-node, MPI and HPF across nodes, globally addressed GMEM accessed only through the RCU) is built to match those three levels exactly.
+
+Why it matters: it is the strongest existence proof that sustained performance is a bandwidth and balance problem, not a peak-flops problem - 87.5 percent of peak on LINPACK, 64.5 to 70.8 percent on the AFES atmospheric model at T1279L96 on half the machine, and 14 to 26 TFLOPS (38 to 66 percent) reported for real applications at Hot Chips 2003, against the small sustained fractions typical of the cache-based clusters it displaced. It also marks the end of an era: the one-chip SX-6 vector processor (0.15 micron CMOS, copper interconnect, about 2 cm by 2 cm) showed vectors could be integrated like microprocessors, yet the system around it - 320 node cabinets, 65 interconnect cabinets, tens of thousands of copper cables, megawatts of power, a purpose-built seismically isolated hall - could not scale the way commodity clusters could, and its successors (SX-9-based ES2 in 2009, SX-ACE-based ES3 in 2015) kept the vector node but abandoned the single-stage 640-node crossbar for fat-tree networks. The shock in the United States was nicknamed Computenik, after Sputnik.
+
+**Building blocks**
+
+- Arithmetic processor (AP) — one-chip SX-6 vector processor (signature): The compute atom, replicated 5,120 times: a vector unit (8 sets of six pipeline types - add/shift, multiply, divide, logical, mask, load/store - 72 vector registers of 256 elements, mask registers), a 4-way superscalar scalar unit (64 KB + 64 KB caches, 128 registers, branch prediction, prefetch, out-of-order issue) and a main-memory access control unit, all on one roughly 2 cm x 2 cm LSI in 0.15 micron CMOS with copper interconnect at 500 MHz, partially 1 GHz. 8 GFLOPS peak per AP. The scalar unit is deliberately only about one eighth the vector peak: it exists to feed and control the vector unit, not to compete with it.
+
+- Processor node — 8-AP shared-memory vector SMP: Eight APs share one 16 GB memory system equally, plus a remote access control unit (RCU) and an I/O processor (IOP): 64 GFLOPS peak and 256 GB/s aggregate memory bandwidth per node. The node is the shared-memory level of the three-level parallelism model - OpenMP/microtasking and compiler auto-parallelisation live here - and two nodes share a cabinet.
+
+- Node memory system — 32 package units, 2,048 banks: 16 GB built from 32 main memory package units (MMU) with 2,048 banks of 128-Mbit high-speed DRAM at 24 ns bank cycle time, delivering 32 GB/s to each AP (4 bytes/flop) with no vector data cache: latency is hidden by pipelined vector streaming and bank parallelism, not by locality. This bandwidth-per-flop ratio, an order of magnitude above contemporary cache-based nodes, is what the sustained fractions are bought with.
+
+- Remote access control unit (RCU) and global memory (GMEM): Each node's gateway to the crossbar, directly connected for sending and receiving, controlling all inter-node communication including three-dimensional sub-array and indirect (gather/scatter-style) transfer modes. Process memory splits into local memory (LMEM) and globally addressed GMEM, which only the RCU can access and which every MPI process on other nodes can share by global address - the hardware basis for one-sided MPI Get/Put/Accumulate and INA-instruction transfers.
+
+- Single-stage 640 x 640 full crossbar (signature): The interconnect as one non-blocking switch stage: 128 separated switch slices (XSW), each 1 byte wide and operating independently, coordinated by inter-node crossbar control units (XCT), every node-to-switch pair connected by electric cables. Any node pair gets a theoretical 12.3 GB/s in each direction with exactly one switch traversal - no topology, no hop count, no bisection falloff with distance, at the price of O(N squared) crosspoints and a cable plant filling a floor of the building.
+
+- I/O processors and cluster control hierarchy: An IOP per node for file and device I/O (700 TB disk, 1.6 PB tape behind it), and a management tree that mirrors the machine: every 16 nodes form a cluster (40 clusters) with a cluster control station monitoring node state and controlling power, one S-cluster for interactive and small jobs, L-clusters for medium and large batch jobs, and a super cluster control station integrating all cluster stations. A flexible job scheduler assigns nodes independent of L-cluster boundaries.
+
+- Software stack matched to the three levels: UNIX-based node OS (SUPER-UX lineage), compilers with automatic vectorisation and in-node auto-parallelisation for Fortran 90 and C, microtasking and OpenMP for shared memory, MPI-2 libraries within and between nodes, and HPF/ES (HPF2 plus JA and ES extensions) as the high-level data-parallel language. The stack is a building block, not an afterthought: the hardware only sustains its fractions when code vectorises, parallelises in-node and decomposes across nodes simultaneously.
+
+- Building, power and cooling plant: 320 node cabinets and 65 interconnect cabinets in a two-story 50 x 65 x 17 m seismically isolated building wrapped in steel plate against external electromagnetic waves, with a dedicated cable floor. At a reported 20 kW per node cabinet the node cabinets alone arithmetic to 6.4 MW; total system power is reported variously around 7 to 10 MW (disputed). The facility is part of the architecture: the crossbar's cable length and the cabinets' heat set the machine's physical scale.
+
+Special piece: The special piece is the pairing, at full scale, of two bandwidth decisions most machines make only one of: a cacheless vector node with 4 bytes/flop of memory bandwidth, and a single-stage non-blocking crossbar that makes all 640 nodes equidistant at 12.3 GB/s each way. Either alone was known - NEC sold SX-6 nodes, crossbars were textbook - but building the crossbar at 640 ports (128 byte-sliced switches, 65 cabinets, tens of thousands of cables) so that a distributed-memory machine behaves like one homogeneous memory-bandwidth domain is the move everything else serves: the RCU/GMEM global addressing, the three-level programming model and the AFES-class sustained fractions all follow from refusing to let either memory or network bandwidth become the scarce resource.
+
+**Inside the signature blocks (Level-2) — Arithmetic processor — vector unit, scalar unit, memory control on one chip**
+
+Inside the AP, three sub-blocks share one die. The vector unit is 8 replicated pipeline sets; each set holds six pipeline types (add/shift, multiply, divide, logical, mask, load/store), so one vector instruction drives the same pipeline type in all 8 sets at once (8 elements per cycle across the sets, multiply-add chaining giving 16 flops per cycle, 8 GFLOPS at 500 MHz), while different pipeline types run concurrently on different instructions. Operands live in 72 vector registers of 256 64-bit elements (about 144 KB of vector register file by arithmetic) plus mask registers for conditional execution; there is no vector data cache. The scalar unit is a complete 4-way superscalar processor - 64 KB instruction cache, 64 KB data cache, 128 general registers, branch prediction, data prefetch, out-of-order execution, about 1 GFLOPS peak - running the OS, control flow and loop overhead and issuing vector instructions. The main-memory access control unit arbitrates the AP's 32 GB/s path into the node's 32 memory package units. Both units implement IEEE 754 floating point. NEC and JAMSTEC publish no pipeline depths, issue-queue sizes, register-file port counts or cache associativities for the AP in the sources read; those parameters are unpublished, not estimated here.
+
+Trace: Trace one vector triad strip, a(i) = b(i) + s*c(i), over a 256-element register block. The scalar unit computes addresses and vector length, issues a vector load of c into a vector register: the load/store pipelines stream 256 doubles from node memory (2 KB per register) at up to 64 bytes per cycle, bank-interleaved across the 2,048 banks so unit-stride elements land in different banks. A vector multiply by scalar s chains into the multiply pipelines as elements arrive; a second load streams b; the add pipelines consume multiply results and b elements concurrently (chaining), so load, multiply and add overlap rather than serialise. The store pipeline writes a back. At full rate the strip retires 8 elements per cycle per pipeline type - 32 cycles minimum for 256 elements once pipes are full - and STREAM triad measurements on SX-6 (SC 2003) show about 31.9 GB/s sustained per processor, essentially the 32 GB/s peak, with negligible degradation from 1 to 8 processors per node, where the cache-based Power3/Power4 fell by almost half.
+
+Relieves: the memory-bandwidth wall that capped cache-based scientific codes - 4 bytes/flop and cacheless streaming mean regular grid codes run at memory speed, not cache-miss speed, and long vectors amortise pipeline startup over 256 elements. Creates: a vectorisation cliff. The scalar unit peaks at about one eighth of vector peak, so any non-vectorisable fraction - irregular control, short loops, gather/scatter-heavy indirect addressing at small sizes - collapses performance toward scalar speed; SC 2003 notes smaller grids are mediocre and indirect access only wins at larger sizes. It also creates a stride sensitivity: strides containing factors of two worsen performance by up to an order of magnitude through DRAM bank conflicts.
+
+Governing numbers: 500 MHz clock, partially 1 GHz; 8 GFLOPS peak per AP (16 flops/cycle); 8 pipeline sets x 6 pipeline types; 72 vector registers x 256 elements; scalar 4-way superscalar, 64 KB + 64 KB caches, 128 registers, about 1 GFLOPS; 32 GB/s memory bandwidth per AP, 64 bytes/cycle, 4 bytes/flop; STREAM triad about 31,900 MB/s single-processor, 31,467 MB/s at 8 processors (SC 2003 Table 2); chip about 2 cm x 2 cm, 0.15 micron CMOS, copper interconnect.
+
+Sources: Sato, Yokokawa & Kitawaki, Earth Simulator Running (JAMSTEC), sections 2.1 and abstract; Oliker et al., SC 2003 (SX-6 section and Tables 1-2).
+
+**Inside the signature blocks (Level-2) — Single-stage crossbar and RCU — one hop between any two nodes**
+
+The interconnection network (IN) has exactly two kinds of unit. The data path is the inter-node crossbar switch (XSW): 128 separated switch slices, each 1 byte wide and operated independently, so the 640 x 640 crossbar is bit-sliced across 128 physical switches (two XSWs per interconnect cabinet, 65 cabinets) and every node-switch pair is joined by electric cables. Coordination - which input connects to which output, and when - belongs to the inter-node crossbar control units (XCT). At each node the RCU terminates the two directions (send and receive) of the 12.3 GB/s link, executes transfer modes including three-dimensional sub-array and indirect accesses, and is the only agent allowed to touch globally addressed GMEM, which is what makes one-sided communication and INA-instruction GMEM-to-GMEM copies possible. NEC/JAMSTEC publish no crosspoint cell design, arbitration algorithm, queue depths or per-slice clock in the sources read; those internals are unpublished.
+
+Trace: Trace one inter-node MPI exchange of a halo block, GMEM to GMEM (Sato Case 4). The sending process issues the transfer; its RCU reads the block from local GMEM through the node memory system, frames it onto the node's send path, and the XCT grants the connection to the destination node's receive path through all 128 XSW slices in parallel, one byte per slice per beat - a single switch traversal, no intermediate node, no routing decision beyond the crosspoint setting. The destination RCU writes the block directly into the receiver's GMEM; no copy through local memory on either side. Measured: maximum inter-node throughput 11.76 GB/s against 12.3 GB/s theoretical, half of peak reached for messages larger than 512 KB, startup cost 8.56 microseconds; one-sided MPI Get and Put both peak at 11.63 GB/s (startups 16.52 and 15.00 microseconds), Accumulate at 3.16 GB/s; barrier synchronisation across nodes takes about 3.3 microseconds independent of node count - the signature of a network whose latency does not grow with system size.
+
+Relieves: topology bottlenecks entirely - no bisection bandwidth falloff, no hop-count latency, no contention hotspots from routing; a spectral-transform transpose or global reduction sees the same 12.3 GB/s between any pair, which is exactly what global climate models need. Creates: quadratic hardware cost. Crosspoints scale as 640 squared per bit-slice, the cable plant reaches tens of thousands of copper cables (83,200 reported at Hot Chips 2003; about 3,000 km reported by HPCwire - figures disputed in detail, not in scale), and the design cannot grow past its built size: doubling nodes would quadruple switch hardware, which is why successors moved to fat trees and accepted topology back.
+
+Governing numbers: 640 x 640 single stage; 12.3 GB/s per node pair each direction; 7.87 TB/s aggregate switching capacity (640 x 12.3 GB/s arithmetic, also the Habata et al. abstract figure via search extract); 128 XSW slices x 1 byte; 65 IN cabinets, 2 XCT + 2 XSW per cabinet; measured MPI inter-node max 11.76 GB/s, half-peak above 512 KB, startup 8.56 microseconds; intra-node max 14.87 GB/s, startup 5.20 microseconds; barrier about 3.3 microseconds.
+
+Sources: Sato, Yokokawa & Kitawaki, Earth Simulator Running (JAMSTEC), sections 2.1 and 3; Habata, Yokokawa & Kitawaki, NEC Res. & Develop. 44(1) 2003 abstract (search extract, aggregate figure).
+
+**Down to the primitives (Level-3) — Arithmetic processor**
+
+Primitives inside the one-chip AP. Parameters are the published Earth Simulator / SX-6 figures; internal queue depths and port counts NEC does not publish are named by role only.
+
+- Vector register file (72 registers x 256 elements): Holds vector operands on chip so pipelines stream from registers, not memory; about 144 KB by arithmetic (72 x 256 x 8 bytes). Port count and banking unpublished.
+
+- Replicated vector pipeline sets (8 sets x 6 types): Add/shift, multiply, divide, logical, mask and load/store pipelines replicated 8 ways; one instruction drives one type across all sets, different types chain concurrently. Pipeline depths unpublished.
+
+- Mask registers and mask pipeline: Per-element predicate storage and logic for conditional vector execution (where-style operations) without scalarising the loop. Mask register count unpublished beyond 'some'.
+
+- Scalar superscalar core (4-way issue): Fetch/decode/issue/complete up to 4 instructions per cycle with branch prediction, prefetch and out-of-order execution; runs control code and issues vector instructions. Window and queue sizes unpublished.
+
+- Instruction and data caches (64 KB each): Scalar-side locality only; the vector unit deliberately has no data cache. Associativity and line size unpublished in sources read.
+
+- General-purpose register file (128 registers): Scalar operands, addresses and vector-length/control state for the scalar unit. Port count unpublished.
+
+- Memory access control unit and load/store pipelines: Arbitrates the AP's 64 bytes/cycle into the node memory, generates strided and indirect (gather/scatter) addresses, and overlaps fetches with vector execution to mask DRAM latency. Queue depths unpublished.
+
+- IEEE 754 floating-point datapaths: 64-bit multiply-add chaining is the peak-rate path (16 flops/cycle); divide is a separate, slower pipeline type that does not chain the same way. Latencies unpublished.
+
+The primitive-level signature is the ratio: a very wide, deep vector register file and replicated pipelines fed by a deliberately modest scalar core - the inverse of a cache-based superscalar, where the cache hierarchy is the large structure.
+
+**Down to the primitives (Level-3) — Node memory, RCU and crossbar**
+
+Primitives of the shared-memory node and the single-stage network. Published parameters are used where they exist; switch-cell and arbitration internals are unpublished.
+
+- DRAM banks (2,048 banks, 128-Mbit devices, 24 ns cycle): Bank parallelism is the latency-hiding primitive: unit-stride vector streams interleave across banks so 32 GB/s per AP is sustainable; power-of-two strides collide in banks and collapse bandwidth.
+
+- Memory package units (32 MMU) and node crossbar: 32 memory ports shared equally by 8 APs plus RCU/IOP traffic; the in-node interconnect that makes 256 GB/s aggregate possible. Arbitration policy unpublished.
+
+- RCU transfer engine (sub-array and indirect modes): DMA-like engine executing three-dimensional sub-array and indirect transfers between GMEM and the crossbar without AP involvement. Descriptor/queue structure unpublished.
+
+- Global address translation (GMEM): Maps global addresses to node plus offset and enforces RCU-only access, enabling one-sided Get/Put/Accumulate. Page/segment structure unpublished in sources read.
+
+- Crossbar switch slices (128 XSW x 1 byte): Bit-sliced 640 x 640 crosspoint array: each slice carries one byte lane of every connection, slices operate independently. Crosspoint cell and buffering unpublished.
+
+- Crossbar control (XCT) arbiters: Coordinate switching operations - grant input-output pairings across all slices coherently. Arbitration algorithm and grant latency unpublished; barrier time of about 3.3 microseconds bounds the system-level effect.
+
+- Electric cable links (node to every switch slice): The physical primitive that dominates cost and building design: every node connects to all 128 slices by copper cable, tens of thousands of cables in total. Per-link signalling rate unpublished in sources read.
+
+- Cluster control and synchronisation network: CCS/SCCS management tree (40 clusters of 16 nodes) for monitoring, power control and job launch, separate from the data crossbar.
+
+At primitive level the machine is two crossbars in series - APs to memory packages inside the node, nodes to nodes outside - with DRAM banks and byte-sliced switch slices supplying the parallelism at each level.
+
+**Down to the gates (Level-4) — Arithmetic processor**
+
+Gate- and transistor-level construction of the AP primitives. NEC publishes process and die size, not gate-level structure; every construction below is textbook-standard for its primitive class, labelled as such, with Earth-Simulator-published parameters kept separate.
+
+- Vector register file (72 registers x 256 elements): Textbook-standard: SRAM/register-file arrays of 6T cells (two cross-coupled inverters plus two access transistors per bit) with row decoders (AND/NOR trees), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers; multi-ported files replicate access transistors per port. ES-published: 72 x 256 x 64-bit organisation only.
+
+- Replicated vector pipeline sets (8 sets x 6 types): Textbook-standard: 64-bit floating-point multiply is a partial-product array (AND gates) feeding a carry-save adder tree (full adders = two half adders = XOR/AND/OR) and a final carry-propagate adder; add/shift uses barrel shifters (mux trees) and adder trees; pipeline registers are D flip-flops (two cross-coupled latch stages, about 20-28 transistors each in standard cells). ES-published: pipeline types and replication only.
+
+- Mask registers and mask pipeline: Textbook-standard: 1-bit-per-element register rows (D flip-flops or SRAM cells) feeding AND/OR gating into pipeline write enables and result muxes. ES-published: existence of mask registers and a mask pipeline type.
+
+- Scalar superscalar core (4-way issue): Textbook-standard: branch predictor tables are SRAM arrays indexed by hashed PC bits with 2-bit saturating counters (flip-flops plus increment/decrement logic); rename/issue structures are CAMs (SRAM cell plus XOR match logic per bit feeding a matchline) and priority encoders; reorder buffering is a FIFO of flip-flop/SRAM entries with head/tail pointer counters and full/empty comparators. ES-published: 4-way issue, prediction, prefetch, out-of-order execution only.
+
+- Instruction and data caches (64 KB each): Textbook-standard: tag and data SRAM banks (6T cells, row decoder, column muxes, sense amplifiers), tag comparators (XOR plus AND reduction), replacement state in flip-flop counters. ES-published: 64 KB capacities only.
+
+- General-purpose register file (128 registers): Textbook-standard: multi-ported register file, each bit a latch/flip-flop cell or multi-port SRAM cell, read muxes as transmission-gate trees, write decoders as AND trees. ES-published: 128 registers.
+
+- Memory access control unit and load/store pipelines: Textbook-standard: address adders (full-adder chains/trees), stride counters, request FIFOs (SRAM array plus pointer counters and full/empty comparators), bank arbiters (priority encoders and grant muxes), gather/scatter index buffers. ES-published: 32 GB/s per AP, strided/indirect support.
+
+- IEEE 754 floating-point datapaths: Textbook-standard: exponent datapath is integer adders/comparators, mantissa path is multiplier array plus normalisation barrel shifter (mux tree), rounding incrementer and sticky-bit OR trees; divide uses iterative subtract-shift or reciprocal logic. ES-published: IEEE 754 support in VU and SU.
+
+Transistor counts: secondary reporting puts the AP at about 60 million transistors in 0.15 micron CMOS with 8-layer copper (Inasaka et al. via search extract; teardown reporting agrees) - recorded as unverifiable, not as an NEC-published chip fact. No gate-level AP structure is published by NEC in sources read.
+
+**Down to the gates (Level-4) — Node memory, RCU and crossbar**
+
+Gate- and transistor-level construction of the memory, RCU and switch primitives. Textbook-standard constructions, labelled as such; the DRAM cell and crosspoint are the two places where the primitive itself is the design.
+
+- DRAM banks (2,048 banks, 128-Mbit devices, 24 ns cycle): Textbook-standard: each DRAM bit is one access transistor plus one storage capacitor (1T1C), read destructively onto bitlines and restored by sense amplifiers (cross-coupled inverter latches); row decoders, column muxes and refresh counters complete the bank. ES-published: 128-Mbit devices, 24 ns bank cycle, 2,048 banks per node.
+
+- Memory package units (32 MMU) and node crossbar: Textbook-standard: a crossbar is, per output, a wide mux (transmission-gate or NAND/NOR tree) over all inputs plus arbiters (priority encoders, grant flip-flops) per output; memory controllers add request queues (FIFOs) and bank-state FSMs. ES-published: 32 units, 256 GB/s per node aggregate.
+
+- RCU transfer engine (sub-array and indirect modes): Textbook-standard: descriptor FIFOs, address generators (adder trees and counters for 3D sub-array strides), gather/scatter index SRAM, credit counters and completion FSMs. ES-published: transfer modes and 12.3 GB/s link rate.
+
+- Global address translation (GMEM): Textbook-standard: translation lookaside structures are CAMs (SRAM plus XOR matchlines) or SRAM tables indexed by address fields, with permission comparators gating RCU-only access. ES-published: GMEM semantics only.
+
+- Crossbar switch slices (128 XSW x 1 byte): Textbook-standard: each crosspoint is a gated pass element - transmission gates (2 transistors per leg) or a tri-state driver - selected by configuration flip-flops; a 640 x 640 slice holds about 410,000 crosspoints per bit lane by arithmetic, replicated across 8 bit lanes and 128 slices. ES-published: 128 independent 1-byte slices; cell design unpublished.
+
+- Crossbar control (XCT) arbiters: Textbook-standard: request matrices in flip-flops, priority encoders and grant logic (AND/OR trees), synchronisers (two-flop chains) where control crosses clock or cabinet boundaries. ES-published: XCT coordination role only.
+
+- Electric cable links (node to every switch slice): Textbook-standard: differential drivers (current-mode or CMOS push-pull transistor pairs), receivers with comparators and synchroniser flip-flops; at cabinet scale the transistors are trivial and the copper is the cost. ES-published: electric cables for all node-switch pairs.
+
+- Cluster control and synchronisation network: Textbook-standard: microcontroller-class control logic, status registers (flip-flops), serial links with shift registers and FSMs. ES-published: CCS/SCCS hierarchy, 16-node clusters.
+
+The Level-4 lesson of the crossbar is arithmetic, not circuitry: crosspoints grow with the square of node count per bit lane, so a textbook-simple transmission-gate cell becomes a building-scale system at 640 ports - which is why no successor repeated it.
+
+**The architecture**
+
+Mechanism in one pass. A climate job is decomposed across nodes (MPI/HPF), within each node across the eight APs (OpenMP/microtasking or compiler parallelisation), and within each AP across vector elements (compiler vectorisation). The scalar unit of each AP - 4-way superscalar, 64 KB instruction and 64 KB data caches, 128 general registers, branch prediction, prefetch and out-of-order issue - runs control code and issues vector instructions to the vector unit: 8 replicated sets of six pipeline types (add/shift, multiply, divide, logical, mask, load/store), the same type across all 8 sets working together under one instruction, different types concurrently (chaining), operands in 72 vector registers of 256 elements plus mask registers, data streamed from the 16 GB node memory through 32 memory package units with 2,048 DRAM banks at 32 GB/s per AP with no vector cache in between. Halo or transpose data for another node is placed in globally addressed GMEM; the RCU moves it through the crossbar - 128 independent 1-byte-wide switch slices (XSW) coordinated by crossbar control units (XCT) - at up to 12.3 GB/s each way, measured 11.76 GB/s maximum inter-node MPI throughput with 8.56 microsecond startup, and barrier synchronisation across nodes takes about 3.3 microseconds independent of node count. I/O processors, cluster control stations (one per 16-node cluster, 40 clusters) and a super cluster control station manage the machine around the compute path.
+
+Dataflow:
+
+- Decompose: A climate or solid-earth job is split across nodes by MPI/HPF domain decomposition; each node receives its sub-domain in its 16 GB shared memory, scheduled through the cluster hierarchy (S-cluster interactive, L-clusters batch).
+
+- Parallelise in-node: Within the node, OpenMP/microtasking or compiler auto-parallelisation spreads loops across the 8 APs sharing the memory system; MPI can also run intra-node, with GMEM as the shared staging area.
+
+- Vectorise: Each AP's scalar unit runs control code and issues vector instructions; the 8 pipeline sets execute one instruction across 256-element vector registers, different pipeline types chaining concurrently, mask registers handling conditional elements.
+
+- Stream: Vector load/store pipelines stream operands from the 2,048-bank memory at up to 32 GB/s per AP with no vector cache; strided and indirect accesses are served by bank parallelism and hardware gather/scatter support.
+
+- Exchange: Halo, transpose or reduction data staged in GMEM is moved node-to-node by the RCUs through the XSW slices under XCT coordination - MPI Send/Recv copies via GMEM, one-sided Get/Put/Accumulate and INA instructions go GMEM-to-GMEM directly - at up to 11.76 GB/s measured, barriers in about 3.3 microseconds.
+
+- Output: IOPs drain results to the parallel file system, 700 TB of disk and 1.6 PB of tape; cluster control stations monitor node health and power throughout.
+
+**Key numbers**
+
+- System (2002): 640 processor nodes, 8 APs and 16 GB shared memory per node; 5,120 APs, 10 TB main memory, nominal 40 TFLOPS peak (40.96 TFLOPS by 5,120 x 8 GFLOPS arithmetic; TOP500 Rpeak 40,960 GFLOPS).
+
+- LINPACK: 35.86 TFLOPS sustained, 87.5 percent of nominal peak (Sato et al.); TOP500 No. 1 June 2002, five consecutive lists, almost 5x IBM ASCI White (7.2 TFLOPS).
+
+- AP chip: one-chip LSI, about 2 cm x 2 cm, 0.15 micron CMOS with copper interconnect, 500 MHz (partially 1 GHz), 8 GFLOPS peak; vector unit 8 pipeline sets x 6 pipeline types, 72 vector registers x 256 elements, mask registers.
+
+- Scalar unit per AP: 4-way superscalar, 64 KB instruction cache, 64 KB data cache, 128 general-purpose registers, branch prediction, data prefetch, out-of-order execution, about 1 GFLOPS peak (SC 2003).
+
+- Node memory: 16 GB shared by 8 APs, 32 memory package units, 2,048 banks, 128-Mbit DRAM, 24 ns bank cycle; 32 GB/s per AP, 256 GB/s per node (4 bytes/flop).
+
+- Interconnect: single-stage 640 x 640 full crossbar, 12.3 GB/s per node pair in each direction (7.87 TB/s aggregate by arithmetic), 128 independent 1-byte switch slices (XSW) plus XCT control; measured inter-node MPI max 11.76 GB/s, startup 8.56 microseconds; barrier about 3.3 microseconds.
+
+- Packaging: 2 nodes per cabinet (140 x 100 x 200 cm), 320 node cabinets; 65 interconnect cabinets (130 x 95 x 200 cm); building 50 x 65 x 17 m, two stories, seismic isolation, steel-plate electromagnetic shielding.
+
+- Storage (TOP500): 700 TB disk (450 TB system, 250 TB user), 1.6 PB tape mass storage.
+
+- Applications: AFES T1279L96 (3840 x 1920, 96 layers) 14.5 TFLOPS main loop / 13.2 TFLOPS one model day on 320 nodes (70.8 / 64.5 percent of peak); HPF/ES IMPACT-3D 12.5 TFLOPS on 512 nodes (39 percent).
+
+- Cost and power (disputed, see honesty note): project cost 60 billion yen (TOP500); about $400M build and about $15M/year operations, about 8 MW (EDN Hot Chips 2003 report); 20 kW per node cabinet (TOP500), 6.4 MW for 320 node cabinets by arithmetic alone.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) balance over peak - 4 bytes/flop of memory bandwidth and a non-blocking network bought sustained fractions (87.5 percent LINPACK, 64-71 percent AFES) that cache-based clusters of the era could not approach; (2) three-level parallelism as an explicit contract between hardware and programming model - vector, shared-memory node, distributed crossbar, each with its own language mechanism; (3) global addressing through the RCU/GMEM, making one-sided communication a hardware primitive rather than a software emulation; (4) one-chip vector integration, proving the vector processor could follow microprocessor economics. Limits and tradeoffs: quadratic crossbar cost in hardware, cables, power and building; a vectorisation cliff at the scalar unit's one-eighth peak; power-of-two stride bank conflicts; fixed 640-node scale with no growth path; cost around 60 billion yen and megawatt-class power for 35.86 TFLOPS, economics commodity clusters soon undercut per flop even at far lower efficiency. Lineage: descends from NEC SX-4/SX-5 multi-chip vector systems (16 pipeline sets, 32 LSIs per CPU in SX-5) through the one-chip SX-6; the Earth Simulator line continued as SX-9-based ES2 (160 nodes, fat tree, 2009) and SX-ACE-based ES3 (2015), keeping vector nodes and dropping the single-stage crossbar; its TOP500 shock (Computenik) helped trigger renewed United States HPC investment, and its balance-first lesson echoes in every later bandwidth-provisioned design. One-line summary: 640 cacheless vector SMP nodes on one 640 x 640 crossbar - the machine that proved sustained performance is bought with bandwidth at every level, and priced that proof in copper, cabinets and megawatts.
+
+**Honesty / disputes**
+
+Honesty and disputes: peak is nominal 40 TFLOPS in Sato et al. and Habata et al., but 5,120 x 8 GFLOPS is 40.96 TFLOPS and TOP500 lists Rpeak 40,960 GFLOPS; 35.86 TFLOPS is 87.5 percent of 40.96 (89.7 percent of 40), so the entry keeps both figures and uses 87.5 percent as published. TOP500's page heading says No. 1 from June 2002 to June 2004 (the last list it headed) while NEC says fastest June 2002 to November 2004 (when Blue Gene/L took over) and TOP500 text says five consecutive lists; all three are consistent readings, recorded as a dispute of phrasing. Power: 20 kW per node cabinet (TOP500) arithmetics to 6.4 MW for node cabinets alone; EDN's Hot Chips 2003 report says about 8 MW total, a Dongarra talk extract says 7 MW, a lecture extract says 10 MW - total power is disputed, entry uses the cabinet figure plus arithmetic. Cost: 60 billion yen project cost (TOP500) versus about $400M build (EDN) versus $350M (secondary) - currency and scope differ, not resolved. Cable counts: 83,200 cables (EDN), 83,000 (NASA talk extract), about 3,000 km (HPCwire) - scale agreed, exact count unverifiable. AP transistor count about 60M is search-extract/teardown reporting, unverifiable. SX-6 commercial nodes allowed up to 64 GB memory and 128-node systems; the Earth Simulator's 16 GB nodes and 640-node crossbar are a custom configuration, not the catalogue maximum. Gate-level structure throughout Level-4 is textbook-standard; NEC publishes no AP or switch gate design in sources read.
+
+**Fact records**
+
+73 fact records appended to fact-records.json in the same run ({'verified': 59, 'unverifiable': 10, 'disputed': 4}); exact quotes live-read from Sato et al. (JAMSTEC PDF), TOP500 Earth Simulator page, Oliker et al. SC 2003, Springer basic-design abstract and NEC success-stories page; Habata abstract, EDN Hot Chips report, transistor count and successors search-extract or secondary, quote null.
+
+### IBM Blue Gene/L — Low-Power SoC Nodes, Five Networks and the Double Hummer FPU (2004)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+IBM Blue Gene/L, built with Lawrence Livermore National Laboratory and first ranked No. 1 on the TOP500 in November 2004 at a quarter of its final size, is the machine that turned the supercomputer inside out: instead of a few thousand fast, hot processors on a powerful switch, it fielded 65,536 deliberately modest dual-processor nodes, each a single system-on-chip ASIC (the BLC) plus nine DDR SDRAM chips, and spent the saved power and money on integration and networks. Each node runs two 700 MHz PowerPC 440 cores, each with a custom Double Hummer floating-point unit good for two double-precision fused multiply-adds per cycle (2.8 GFLOPS per core, 5.6 GFLOPS per node), shares a 4 MB embedded-DRAM L3 and 512 MB of main memory, and talks over five separate networks. The full LLNL machine - 131,072 processors, 367 TFLOPS peak by arithmetic (360 TFLOPS nominal in IBM papers) - sustained 280.6 TFLOPS on LINPACK and led the TOP500 for four consecutive lists at that configuration.
+
+The bet is performance per watt, stated as an equation in the architecture paper: rack performance equals performance per watt times watts per rack, and watts per rack is capped by air cooling at roughly 20 kW, so the only lever is efficiency. A low-frequency embedded core beat high-frequency microprocessors by a factor of 2 to 10 in performance per watt, so Blue Gene/L bought flops with count instead of clock: 1,024 dual-processor nodes in a rack, more than 85 percent of internode wiring contained inside the rack, and a node so simple - one ASIC, soldered DRAM, no disk, no demand paging, one job at a time per partition - that 65,536 of them could be built, partitioned, checkpointed and serviced. The second half of the bet is that at that scale communication, not arithmetic, is the scarce resource, so the chip integrates five networks, each shaped to one traffic class, rather than one general fabric asked to do everything.
+
+Why it matters: Blue Gene/L generalized the QCDOC idea - a supercomputer as one repeated SoC node - from a lattice-QCD special-purpose machine to a broad MPI machine, and in doing so set the template every later leadership system followed: many efficient nodes, a low-diameter torus or dragonfly, hardware collectives, a lightweight compute-node kernel, and power as a first-class architectural budget. It displaced the Earth Simulator at No. 1 not with bandwidth per flop but with flops per watt and per dollar, sustained 76 percent of peak on LINPACK (280.6 of 367 TFLOPS by arithmetic), and ran real applications - molecular dynamics to turbulence to semantic-graph search - with excellent scaling, one code above 100 TFLOPS sustained. Its direct descendants, Blue Gene/P (2007) and Blue Gene/Q (2011, already in this wiki), kept the SoC node, torus and collective-network ideas and scaled them to the petaflop era.
+
+**Building blocks**
+
+- BLC compute ASIC (the whole node on one chip): The signature piece. One 130 nm Cu-11 ASIC holds both PPC440 cores, both Double Hummer FPUs, the full L1/L2/L3 hierarchy, the DDR controller, Gigabit Ethernet, and all torus, collective and barrier network logic with its cut-through buffers. A node is that chip plus nine soldered DDR chips - nothing else - which is what makes 65,536 identical, cheap, low-power nodes buildable and serviceable.
+
+- Two symmetric PPC440 cores (700 MHz, 1 W target each): Embedded 32-bit Book-E cores chosen for performance per watt, not peak: 7-stage dual-issue out-of-order pipelines (load/store, simple integer, complex integer/branch), 32 KB I- and D-caches, branch history table and target cache, 64-entry TLB. Symmetry is architectural - either core can compute, handle messages, or be its own MPI rank, which is what the coprocessor and virtual-node modes exploit.
+
+- Double Hummer FPU (per core): Two coupled standard FPUs with separate register files and crossover paths, driven as a real/imaginary complex pair by new SIMD-like instructions: two double-precision fused multiply-adds per cycle, parallel add/multiply, reciprocal and reciprocal-square-root estimates, and 128-bit quadword loads/stores that move a register pair in one cycle. It doubles floating-point throughput at embedded-core power, at the cost of compiler-visible alignment and pairing.
+
+- Memory hierarchy (L2 prefetch buffer, 4 MB eDRAM L3, DDR): Deliberately flat and bandwidth-matched to the cores: a tiny 2 KB L2 that is really a stream-prefetch and write-back buffer, a shared 4 MB embedded-DRAM L3 about 30 cycles away that can be split between cache and memory-mapped SRAM, a 16 KB shared scratch SRAM with hardware locks for inter-core descriptor exchange, and a 144-bit ECC DDR interface (5.5 GB/s, 86-cycle latency). No L1 coherence - software and the two execution modes manage it.
+
+- 3D torus network (point-to-point): The bulk-data network: six nearest-neighbor bidirectional links per node at 1.4 Gb/s each way, integrated routing and FIFO logic in the ASIC, adaptive minimal-path virtual cut-through routing over four virtual channels (dynamic adaptive, deadlock-free guaranteed, low-latency priority), dimension multicast, and 32-byte minimum packets so small messages stay cheap at extreme scale.
+
+- Collective and barrier networks (global operations): Two extra tree networks for the operations that kill scaling: a collective combining tree with in-network integer arithmetic (min, max, sum, OR, AND, XOR) and broadcast at under 5 microseconds machine-wide, and a barrier/global-interrupt tree - a hardware global OR/AND over four channels - with under 1.5 microsecond round trip. Global operations become wiring, not software protocols.
+
+- Link chips and midplane packaging: At every midplane boundary all networks pass through link ASICs that redrive signals and statically reroute ports under host control. That one mechanism gives space partitioning into independent user machines (each with its own torus, collective and barrier networks), spare-midplane substitution after faults, and checkpoint restart onto a healthy partition - reliability and multi-tenancy as cabling.
+
+- I/O nodes, control network and RAS: I/O nodes are the same ASIC with Gigabit Ethernet wired out (1 per 64 compute nodes at LLNL, over 1 Tb/s aggregate at full scale), running Linux and fielding function-shipped file I/O from CNK compute nodes. A Fast Ethernet/JTAG control fabric reaches every node for load, debug and state dump; ECC or retry on arrays, parity on buses, CRCs and hardware resend on links, DRAM scrubbing and symbol sparing keep 131,072 processors honest.
+
+Special piece: Two pieces make Blue Gene/L special, and they are really one decision seen from two sides. First, the node is an SoC: the entire computer - cores, FPUs, caches, memory controller and five networks - is one ASIC, so the machine scales by stamping out identical 15 W nodes rather than by engineering a bigger switch. Second, the networks are plural and specialized: torus for neighbor traffic, a combining tree with arithmetic in the wires for collectives, a barrier tree for synchronization, Ethernet for I/O, JTAG/Ethernet for control. Most machines of the era had one fabric and software protocols for everything else; Blue Gene/L gave each traffic class its own hardware, because at 65,536 nodes the global operations and small messages, not the flops, set the scaling limit.
+
+**Inside the signature blocks (Level-2) — BLC node ASIC — two cores, Double Hummer FPUs and a flat memory hierarchy**
+
+Inside the chip: two symmetric PPC440 cores face-to-face around their L2 prefetch buffers and a shared SRAM, each core a 7-stage dual-issue out-of-order pipeline (load/store, simple integer, complex integer/branch) with 32 KB I- and D-caches (64-way, 32-byte lines, round-robin replacement, four outstanding load misses), branch history table, branch target cache and a 64-entry fully associative TLB. Each core attaches its Double Hummer FPU at the auxiliary-processor port: primary and secondary FPUs, each with its own arithmetic pipe and 32-entry 64-bit register file, crossover read paths so either pipe can read either file, sign-change logic for complex multiply, and a shared 128-bit load/store datapath. Below the cores sit the per-core 2 KB L2 prefetch/write-back buffers (128-byte lines, multiple simultaneous streams, user-controllable via TLB bits), the shared 4 MB eDRAM L3 in two 2 MB 8-way banks (segmentable into cache and memory-mapped SRAM, ECC protected, about 30 cycles from the registers on an L1/L2 miss), the 16 KB shared scratch SRAM with hardware locks, and the 144-bit ECC DDR controller. The four eDRAM macros flank the controller logic; torus and collective I/O sit in one die quadrant, DDR in the others, on an 11.1 mm x 11.1 mm die at about 90 percent area utilization, only about 10 percent of it custom logic.
+
+Trace: Trace one complex multiply-add step of a lattice or FFT kernel in coprocessor mode. The XL compiler has paired two adjacent doubles into a quadword; a 128-bit load brings the real part into a primary register and the imaginary part into the matching secondary register in one cycle of PLB throughput, prefetched ahead by the L2 stream engine from L3 or DDR. A single SIMD-like instruction then dispatches two fused multiply-adds - real pipe and imaginary pipe - with crossover operands and a sign flip realizing the complex product, retiring four floating-point operations that cycle. Sustained, the core approaches 2.8 GFLOPS only while quadword loads keep both register files fed: sequential bandwidth from L3 is 5.3 bytes per processor cycle per core in the memory table, random quadword access far less, and four outstanding load misses cap miss-level parallelism, so the kernel lives or dies on prefetchable, 16-byte-aligned, alias-free data layout - exactly what the compiler alignment assertions and disjoint pragmas exist to prove.
+
+Bottleneck relieved: floating-point throughput per watt. Doubling the FPU and the core count at 700 MHz bought 5.6 GFLOPS per roughly 15 W node where a high-frequency core would have burned the rack power budget on one socket; the flat, low-latency memory hierarchy (86-cycle DRAM, about 30-cycle L3) suits small per-node working sets. Bottleneck created: everything is small and software-managed - 512 MB per node (256 MB per rank in virtual node mode), no L1 coherence so coprocessor offload needs explicit cache flush/invalidate (about 4,200 cycles to flush the whole L1 D-cache), a 32-bit address space, and peak flops reachable only through compiler-generated paired instructions on aligned data; scalar or irregular code sees a 700 MHz embedded core.
+
+Governing numbers: Governing numbers: 700 MHz cores, some critical circuits at 1.4 GHz; 2.8 GFLOPS per core, 5.6 GFLOPS per node; 32 KB/32 KB L1, 2 KB L2 per core, 4 MB shared eDRAM L3, 16 KB scratch SRAM, 512 MB DDR per node at 5.5 GB/s; latencies 3 cycles L1, about 11 L2, 28/36/40 L3 hit/miss states, 86 main memory; 130 nm Cu-11, 11.1 mm square die, 95 million transistors, 1 W core power target, about 15 W per node in early papers, 27.5 kW per 1,024-node rack as built.
+
+Sources: Sources: Gara et al., Overview of the Blue Gene/L system architecture, IBM J. Res. Dev. 49(2/3), 2005; Almasi et al., Unlocking the Performance of the BlueGene/L Supercomputer, SC 2004; Bright et al., Blue Gene/L compute chip, IBM J. Res. Dev. 49(2/3), 2005; Dossa, An Architectural Tour of BlueGene/L, LLNL, 2004.
+
+**Inside the signature blocks (Level-2) — Five networks — torus, collective tree, barrier tree, Ethernet and control**
+
+Inside the fabric: the torus router is integrated in every BLC - six bidirectional 1.4 Gb/s links, input and output packet FIFOs, adaptive minimal-path virtual cut-through routing, four virtual channels separating dynamic adaptive traffic from guaranteed deadlock-free and low-latency priority traffic, dimension multicast, and 32-256-byte packets in 32-byte steps, all memory-mapped into user space. The collective network is a binary combining tree with three 2.8 Gb/s bidirectional links per node, static routing tables plus a packet class field that virtualizes several logical trees (compute-group-to-I/O-node, whole-partition) on one physical tree, two virtual channels, and arithmetic units in the tree nodes for integer min/max/sum/OR/AND/XOR. The barrier network is four independent global-OR channels up a combining tree and back down, inverted for global AND. At midplane faces, 24 link chips per midplane (four link cards of six) redrive and statically reroute all of it; Gigabit Ethernet leaves only from I/O nodes, and Fast Ethernet plus JTAG form the control back door.
+
+Trace: Trace one timestep of a weakly scaled lattice code at full size. Each rank updates its subvolume, then exchanges halos: a 256-byte packet injected into the torus cut-throughs neighbor nodes at about 100 ns transit each, adapting around congestion on minimal paths, worst case 64 hops and 6.4 microseconds of hardware latency across the 64x32x32 torus, at 175 MB/s per link direction. The global norm reduction does not touch the torus: partial sums enter the collective tree and combine in hardware on the way up, broadcast back down, under 5 microseconds total (a floating-point sum takes two passes, exponent maximum then shifted mantissas, about 10 microseconds). The barrier that closes the timestep is a single signal up and down the barrier tree, under 1.5 microseconds round trip for 65,536 nodes. File output, when it comes, is function-shipped over the collective tree to the I/O node serving each 64 compute nodes and out Gigabit Ethernet to the file system.
+
+Bottleneck relieved: global-operation and small-message latency at extreme scale - the terms that grow with node count while per-node compute shrinks. Hardware collectives and barriers run one to two orders of magnitude faster than software protocols over a general fabric, and 32-byte packets keep strong-scaling messages efficient. Bottleneck created: torus bandwidth per node is modest (2.1 GB/s aggregate against 5.6 GFLOPS, and cut-through transit traffic shares it, so effective bandwidth is pattern-dependent and locality mapping is mandatory); the collective tree is integer-only and narrow, so large broadcasts cross over to the torus; and five networks mean five things to partition, cable and keep fault-free, with link-chip static routing making partitions coarse (multiples of 8 per dimension).
+
+Governing numbers: Governing numbers: torus 1.4 Gb/s per link direction, 175 MB/s, six links, 2.1 GB/s aggregate per node, about 100 ns transit, 64 hops and 6.4 microseconds worst case, 358 GiB/s bisection in Dossa's accounting, MPI latency measured about 5 microseconds; collective 2.8 Gb/s links, under 5 microseconds hardware latency, packets to 256 bytes; barrier under 1.5 microseconds round trip, four channels; I/O 1 node per 64 compute nodes at LLNL (1,024 I/O nodes, over 1 Tb/s aggregate), 30-40 GiB/s usable to disk in Dossa's estimate; control network over 250,000 endpoints.
+
+Sources: Sources: Gara et al. 2005 (networks, link chip, barrier and collective latencies); Almasi et al., Blue Gene/L, a System-On-A-Chip, Cluster 2002 (five networks, virtual channels); Almasi et al. SC 2004 (torus packet sizes and routing); Dossa 2004 (bisection, measured MPI and barrier figures).
+
+**Down to the primitives (Level-3) — BLC node ASIC**
+
+Primitives inside the node chip. Parameters are the published Blue Gene/L geometries; where IBM publishes no depth or width, the primitive and its role are named and the gap is stated.
+
+- PPC440 integer pipelines and issue logic: Dual-issue out-of-order dispatch over three pipelines (load/store, simple integer, complex integer/branch) with branch history table and target cache predictors; queue and reorder depths are not published in sources read.
+
+- General-purpose register file (32 x 32-bit, nine ports, replicated): Six-read, three-write register file feeding all three pipelines; replication trades area for port bandwidth at low clock.
+
+- Double Hummer register files (2 x 32 x 64-bit) and crossover muxes: Primary and secondary FPU register files, each readable by either arithmetic pipe through crossover muxing, with sign-inversion on the complex path; this muxing is what turns two FPUs into one complex/SIMD unit.
+
+- Floating-point multiply-add arrays (two per core): Two double-precision FMA pipes per core, single-cycle throughput for most instructions, dual-issue superscalar FPU with independent load/store unit; pipeline depth unpublished in sources read.
+
+- L1 caches (32 KB I, 32 KB D, 64-way, 32-byte lines): Highly associative SRAM arrays with round-robin replacement counters; D-cache nonblocking with four outstanding load misses (miss-status registers), write-back and write-through modes, no coherence snooping.
+
+- L2 prefetch buffers (2 KB per core, 128-byte lines): Stream-detection FSMs and prefetch FIFOs - 64 L1 lines of buffering per processor - that run ahead of sequential access and absorb write-backs; multiple simultaneous streams, stream count unpublished.
+
+- Embedded-DRAM L3 (4 MB, two 2 MB banks, 8-way): Segmentable eDRAM array with ECC, directory and snoop logic, 128-byte lines, 32,768 lines; part can be carved out as memory-mapped SRAM. Sense-amplifier and refresh organization unpublished.
+
+- DDR controller, scratch SRAM and hardware locks: 144-bit-wide ECC DDR interface (128 data plus check and spare symbol) with scrub counters and symbol-sparing logic; 16 KB shared scratch SRAM plus a hardware lock array for low-latency inter-core descriptor exchange.
+
+The primitive-level signature is replication at low clock: duplicated cores, duplicated FPUs, replicated register files, and wide-but-slow buses (128-bit PLB at half core frequency) instead of deep queues and aggressive speculation.
+
+**Down to the primitives (Level-3) — Five networks and link chips**
+
+Primitives inside the fabric. Link rates, packet sizes and latencies are published; FIFO depths and arbiter details generally are not, and are labelled as such.
+
+- Torus router FIFOs and virtual channels (four per link): Input/output packet queues per direction, split into four virtual channels for adaptive, deadlock-free and priority traffic; depths unpublished in sources read. Packets 32-256 bytes in 32-byte increments.
+
+- Adaptive routing arbiters and crossbar muxes: Minimal-path adaptive route selection choosing among less-congested outputs, with dimension-multicast replication logic; arbiter policy unpublished.
+
+- Serial link drivers/receivers (1.4 Gb/s torus, 2.8 Gb/s collective): Differential 1.5 V drivers and receivers for torus and collective links (2 bits per cycle torus, 4 bits per cycle collective at 700 MHz), CRC generation/checking and hardware packet resend for reliable delivery.
+
+- Collective-tree arithmetic units: Integer adders, comparators and logic gates in tree nodes computing sum, min, max, OR, AND and XOR on the fly as packets combine upward; static routing-table SRAM plus class-field decode virtualizes logical trees.
+
+- Barrier combining tree (four channels): OR/AND reduction gates up the tree and broadcast drivers down it - pure combinational combining with registered stages, no packets, no queues; under 1.5 microsecond round trip at full scale.
+
+- Link-chip port muxes (six ports, four in use): Static any-port-to-any-port redirection muxes plus redrive buffers at midplane boundaries; each port serves 16 unidirectional torus links plus collective, barrier, spare and parity signals. Configuration set by host at partition creation.
+
+- Gigabit Ethernet MAC and control FPGA interface: Ethernet MAC soft core in every BLC, wired out only on I/O nodes; board-level control FPGAs convert 100 Mb/s Ethernet to I2C and serial JTAG for the service node.
+
+- Memory-mapped network interfaces and descriptor queues: User-space mapped FIFO windows for torus and collective networks so MPI fills and drains packets without kernel crossings; shared scratch SRAM and hardware locks pass descriptors between the two cores.
+
+At primitive level the fabric is queues, muxes and combining gates replicated 65,536 times - the barrier network is the purest case, a tree of OR gates whose latency is wire and gate delay, not protocol.
+
+**Down to the gates (Level-4) — BLC node ASIC**
+
+Gate- and transistor-level construction of the node primitives. Textbook-standard constructions, labelled as such; IBM publishes the process, die and transistor count, not cell-level design.
+
+- PPC440 integer pipelines and issue logic: Textbook-standard: issue and dispatch are priority-encoder and CAM wakeup structures (SRAM cell plus XOR matchline per entry), predictors are SRAM tables with saturating counters, pipeline registers are D flip-flops of about 20-28 transistors. BG/L-published: 7 stages, dual issue, three pipelines.
+
+- General-purpose register file (32 x 32-bit, nine ports, replicated): Textbook-standard: multi-ported latch/register-file cells with transmission-gate read muxes (2 transistors per leg) and decoder AND trees; replication duplicates the array to cut port pressure. BG/L-published: 32 registers, nine ports, replicated.
+
+- Double Hummer register files (2 x 32 x 64-bit) and crossover muxes: Textbook-standard: wide register arrays with soft-error-hardened latch cells (IBM states exceptional soft-error rejection for FPU register arrays), crossover read muxes as transmission-gate trees, sign inversion as XOR gates on the sign bit. BG/L-published: two 32-entry files, crossover reads.
+
+- Floating-point multiply-add arrays (two per core): Textbook-standard: 53-bit mantissa multiplier is a partial-product AND array feeding a carry-save full-adder tree (full adder equals two half adders equals XOR/AND/OR) and final carry-propagate adder; exponent path is integer adders/comparators, normalization a barrel shifter of mux stages. BG/L-published: two FMA per cycle per core.
+
+- L1 caches (32 KB I, 32 KB D, 64-way, 32-byte lines): Textbook-standard: tag and data SRAM banks of 6T cells with row decoders, column muxes and sense amplifiers (cross-coupled inverter latches); 64-way tag compare is 64 XOR-plus-AND-reduction comparators feeding way-select muxes; replacement is counter flip-flops. BG/L-published: capacities, associativity, line size.
+
+- L2 prefetch buffers (2 KB per core, 128-byte lines): Textbook-standard: small SRAM/FIFO arrays (pointer counters, full/empty comparators) plus stream-tracking FSMs and address adders that generate prefetch lines. BG/L-published: 2 KB, 128-byte lines, multiple streams.
+
+- Embedded-DRAM L3 (4 MB, two 2 MB banks, 8-way): Textbook-standard: eDRAM bit is one access transistor plus a trench/storage capacitor (1T1C), destructively read onto bitlines and restored by sense amplifiers, with refresh counters and ECC check-bit logic (XOR trees); far denser than 6T SRAM, which is why 4 MB fits beside two cores. Arithmetic: 4 MB is about 33.5 million storage transistors, roughly a third of the 95 million transistor chip. BG/L-published: 4 MB eDRAM, ECC, segmentation.
+
+- DDR controller, scratch SRAM and hardware locks: Textbook-standard: request FIFOs, bank-state FSMs, ECC syndrome XOR trees, scrub and error counters; scratch SRAM is 6T cells, locks are set/reset flip-flop arrays with atomic test-and-set gating. BG/L-published: 144-bit interface, 5.5 GB/s, scrubbing, symbol sparing, 16 KB scratch.
+
+Transistor accounting: 95 million transistors on 123 mm2 of 130 nm CMOS, about 90 percent area utilization and only about 10 percent custom logic - the die is mostly arrays (eDRAM, SRAM, register files) and hard cores, which is the physical form of the low-power SoC bet.
+
+**Down to the gates (Level-4) — Five networks and link chips**
+
+Gate- and transistor-level construction of the fabric primitives. Textbook-standard, labelled as such; link rates and latencies are the published Blue Gene/L figures.
+
+- Torus router FIFOs and virtual channels (four per link): Textbook-standard: FIFO storage is SRAM or register arrays with read/write pointer counters and full/empty comparators, replicated per virtual channel; credit or occupancy counters gate injection. BG/L-published: four virtual channels, packet sizes; depths unpublished.
+
+- Adaptive routing arbiters and crossbar muxes: Textbook-standard: per-output wide muxes (transmission-gate or NAND/NOR trees) over input FIFOs, arbiters as priority encoders with grant flip-flops and congestion counters feeding route-choice comparators. BG/L-published: adaptive minimal-path cut-through, multicast.
+
+- Serial link drivers/receivers (1.4 Gb/s torus, 2.8 Gb/s collective): Textbook-standard: differential driver transistor pairs and receiver comparators with synchronizer flip-flop chains; CRC is an LFSR of XOR gates and flip-flops. BG/L-published: 1.5 V differential torus/collective I/O, 2.5 V DDR I/O, CRC plus hardware resend.
+
+- Collective-tree arithmetic units: Textbook-standard: integer combining is adder trees (full adders), min/max comparator-plus-mux pairs, and bitwise OR/AND/XOR gate rows, registered between tree levels; routing tables are small SRAMs. BG/L-published: operation set, 2.8 Gb/s links, under 5 microsecond latency.
+
+- Barrier combining tree (four channels): Textbook-standard: each combining node is literally OR gates (AND by inversion) with buffer/driver transistor stages sized for cable drive; four channels replicate the tree. Latency is gate plus wire delay up and down - the arithmetic of under 1.5 microseconds round trip over 65,536 nodes is tree depth, about 16 levels, not protocol rounds. BG/L-published: four channels, latency.
+
+- Link-chip port muxes (six ports, four in use): Textbook-standard: wide static muxes selected by configuration flip-flops, plus redrive buffer chains restoring signal amplitude mid-cable; parity generation is XOR trees. BG/L-published: six ports, 16 torus links per port, 24 link chips per midplane.
+
+- Gigabit Ethernet MAC and control FPGA interface: Textbook-standard: MAC is FSMs, CRC LFSRs and FIFO buffers; JTAG is a shift-register chain of boundary-scan cells (multiplexer plus flip-flop per pin). BG/L-published: Ethernet in every ASIC, wired out on I/O nodes; JTAG load/debug of every node.
+
+- Memory-mapped network interfaces and descriptor queues: Textbook-standard: address-decode comparators gate user-space FIFO windows; descriptor rings are SRAM with head/tail counters; hardware locks are atomic flip-flop arrays. BG/L-published: user-space mapped networks, scratch-SRAM descriptor exchange.
+
+The Level-4 lesson mirrors the system lesson: no primitive here is exotic - FIFOs, muxes, OR trees, LFSRs - the architecture is in replicating simple gates 65,536 times and giving each traffic class its own wires.
+
+**The architecture**
+
+Mechanism in one pass. An MPI job is space-shared onto a partition of midplanes (512 nodes each, an 8x8x8 torus mesh) carved out by link chips, which redrive and statically reroute every network at midplane boundaries. Inside a node the two symmetric PPC440 cores run in one of two modes: coprocessor mode, where one core computes and the other empties and fills network FIFOs and runs message-passing services, or virtual node mode, where each core is its own MPI rank with half the memory. Each core issues to its Double Hummer FPU - two coupled FPUs with separate register files, driven by SIMD-like parallel and complex-arithmetic instructions fed by 128-bit quadword loads - through a 32 KB/32 KB L1, a tiny 2 KB L2 prefetch buffer, the shared 4 MB eDRAM L3 and the DDR controller. Point-to-point traffic rides the 3D torus (six 1.4 Gb/s bidirectional links per node, adaptive minimal-path cut-through routing, four virtual channels, 32-to-256-byte packets); broadcasts and integer reductions ride the collective tree (2.8 Gb/s links, hardware min/max/sum/OR/AND/XOR, under 5 microseconds across the machine); barriers and global interrupts ride a dedicated combining-tree network with under 1.5 microsecond round trip; file I/O is function-shipped over the collective network to I/O nodes (the same ASIC with its Gigabit Ethernet wired out, 1 per 64 compute nodes at LLNL) running Linux, while a Fast Ethernet/JTAG control network lets a service node load, debug and monitor more than 250,000 endpoints.
+
+Dataflow:
+
+- Partition: The service node configures link chips to carve a space-shared partition of midplanes; each partition gets independent torus, collective and barrier networks, and CNK is loaded into every compute node over JTAG.
+
+- Decompose: The MPI job maps ranks onto torus coordinates to preserve problem locality - ideally mirroring the physical decomposition - in coprocessor mode (one rank per node, second core on messages) or virtual node mode (two ranks per node, half the memory each).
+
+- Compute: Each core streams data through L1, the L2 prefetch buffer and the eDRAM L3, issuing quadword loads into Double Hummer register pairs and two fused multiply-adds per cycle on SIMD-like or complex instructions generated by the XL compiler.
+
+- Exchange: Halo and neighbor data move as 32-256-byte packets over the torus with adaptive cut-through routing, transiting intermediate nodes in about 100 ns each with no software involvement; the coprocessor core (or the rank itself in virtual node mode) fills and drains the memory-mapped network FIFOs.
+
+- Reduce and synchronize: Global sums, maxima and broadcasts go up the collective tree, combining in the network hardware in under 5 microseconds; barriers collapse onto the barrier tree in under 1.5 microseconds round trip, so a timestep costs microseconds of global latency even at full scale.
+
+- Checkpoint and serve: Periodically the job checkpoints through the collective network to I/O nodes and the parallel file system; on a node failure the partition is reconfigured around the faulty midplane via link chips and restarted from checkpoint, while the control network dumps state for fault isolation.
+
+**Key numbers**
+
+- System (2004-2005): 65,536 dual-processor nodes, 131,072 PPC440 cores at 700 MHz; peak 360 TFLOPS nominal in IBM papers, 367 TFLOPS by 131,072 x 2.8 GFLOPS arithmetic; LINPACK 280.6 TFLOPS at LLNL, TOP500 No. 1 for four lists at full size.
+
+- Node: one BLC ASIC (IBM Cu-11, 130 nm CMOS, 11.1 mm x 11.1 mm die, 95 million transistors) plus 9 DDR SDRAM chips; 512 MB per node as built (256 MB in the 2002-2003 design papers), 32 TB total; about 15 W per node in early papers.
+
+- Core: PPC440, 32-bit Book-E, 7-stage, dual-issue out-of-order, 32 KB I-cache and 32 KB D-cache (64-way, 32-byte lines), 64-entry unified TLB, four outstanding load misses, 1 W power target.
+
+- Double Hummer FPU per core: two coupled FPUs with separate 32-entry 64-bit register files, two double-precision fused multiply-adds per cycle via SIMD-like and complex instructions, 128-bit quadword load/store, 2.8 GFLOPS per core at 700 MHz.
+
+- Memory hierarchy: 2 KB L2 prefetch/write-back buffer per core (128-byte lines), shared 4 MB embedded-DRAM L3 (two 2 MB banks, 8-way per bank, segmentable into cache plus memory-mapped SRAM), 16 KB shared scratch SRAM with hardware locks, 144-bit-wide ECC DDR interface at 5.5 GB/s, 86-cycle main-memory latency.
+
+- Torus network: 64x32x32, six bidirectional links per node at 1.4 Gb/s each direction (175 MB/s per link, 2.1 GB/s aggregate per node), about 100 ns hardware transit per node, 64 hops worst case, adaptive minimal-path cut-through routing, four virtual channels, packets 32-256 bytes.
+
+- Collective network: binary combining tree, three 2.8 Gb/s bidirectional links per node, hardware integer min/max/sum/OR/AND/XOR reductions and broadcast, under 5 microseconds hardware latency machine-wide; global floating-point sum in about 10 microseconds in two passes.
+
+- Barrier network: four independent channels, global OR/AND combining tree, under 1.5 microsecond round trip at 65,536 nodes; also the global interrupt path. Plus Gigabit Ethernet (I/O nodes) and Fast Ethernet/JTAG control - five networks in total.
+
+- Packaging: 2 nodes per compute card, 16 cards per node card, 16 node cards per 512-node midplane (8x8x8), 2 midplanes per rack (1,024 nodes, 27.5 kW total per rack in Gara et al.), 64 racks; 24 link chips per midplane partition the machine and bypass faulty midplanes.
+
+- Software: CNK lightweight kernel on compute nodes (no demand paging, one thread per processor, space sharing), Linux on I/O nodes, MPI over memory-mapped torus and collective networks, XL compilers generating Double Hummer SIMD code via superword-level parallelism.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) performance per watt as the primary architecture equation, answered with many low-frequency SoC nodes instead of few fast ones; (2) the whole node on one ASIC - cores, FPUs, caches, memory controller and five networks - generalizing QCDOC from special-purpose to broad MPI machine; (3) plural specialized networks, with collectives and barriers computed in the wiring rather than in software; (4) the Double Hummer FPU and the two symmetric cores with coprocessor/virtual-node modes, squeezing floating-point and communication parallelism out of an embedded core; (5) link-chip partitioning and checkpoint restart as the reliability mechanism at 65,536-node scale. Limits and tradeoffs: weak single-core performance and a 32-bit, 512 MB-per-node envelope that many codes had to be restructured to fit; no L1 coherence, no demand paging, no OpenMP initially, space sharing only; modest torus bandwidth per flop demanding locality-aware mapping; peak flops gated by compiler pairing of aligned data; and a programming model that rewarded weak scaling and punished everything else. Lineage: descends from IBM QCDSP and QCDOC (in this wiki) through the 1999 Blue Gene protein-folding announcement; succeeded by Blue Gene/P (quad-core, 850 MHz, 2007) and Blue Gene/Q (16-core A2, 5D torus, 2011, in this wiki), and its power-first, SoC-node, hardware-collective template became the default shape of leadership supercomputing. One-line summary: 65,536 identical 15 W SoC nodes and five purpose-built networks - the machine that proved flops per watt, not flops per core, wins at scale.
+
+**Honesty / disputes**
+
+Honesty and disputes: peak is 360 TFLOPS nominal in Gara et al. and the 2003 abstract, but 65,536 nodes x 2 cores x 2.8 GFLOPS is 367 TFLOPS, the figure Dossa and the applications paper use; the entry keeps both. Node memory is 256 MB in the 2002 Cluster paper and 2003 abstract, 512 MB in Gara et al. and Dossa as built (architecturally expandable to 2 GB) - a design-to-build change, recorded as disputed phrasing rather than silently picked. Torus link bandwidth is an expected 350 MB/s per direction in 2002, but 1.4 Gb/s signaling is 175 MB/s per direction as built; the early figure appears to count both directions or a faster link plan. Rack power is an anticipated 15 kW in 2002 versus 27.5 kW total per rack in Gara et al.; node power about 15 W and system about 1.3 MW are Dossa/early-paper figures. Collective latency was expected at 4 microseconds in 2002 and specified under 5 microseconds as built; barrier round trip is under 1.5 microseconds in Gara et al. while Dossa quotes 5 microseconds propagation and about 5 microsecond MPI latency - different measures, kept separate. TOP500 span: full-size machine led four lists (applications paper); the family held No. 1 from November 2004 across configurations, which secondary sources phrase as seven lists - not claimed here. Gate-level structure throughout Level-4 is textbook-standard; IBM publishes process, die size and transistor count, not cell design. FIFO depths, issue-queue sizes and FPU pipeline depth are unpublished in sources read.
+
+**Fact records**
+
+95 fact records appended to fact-records.json in the same run ({'verified': 87, 'disputed': 6, 'unverifiable': 2}); exact quotes live-read from Gara et al. IBM J. Res. Dev. 2005, Almasi et al. Cluster 2002 and SC 2004, Bright et al. 2005, Dossa LLNL 2004, IBM Research abstract page and OSTI applications abstract.
+
+---
+
+### Hitachi SR8000 — Pseudo-Vector Processing on Eight PowerPC SMP Nodes with COMPAS (1998)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Announced in May 1998 and shipped from December 1998, the Hitachi SR8000 is the machine that tried to keep the vector supercomputer alive by faking it with RISC chips. Each node is an 8-way SMP of Hitachi-built 64-bit PowerPC-based processors (250 MHz in the original model, 4 flops per cycle each, 8 GFLOPS per node), extended with 160 floating-point registers, prefetch and preload instructions and a sliding register window so a compiler can software-pipeline a loop until it streams like a vector unit - pseudo-vector processing, PVP. On top of that, COMPAS (Co-operative Microprocessors in a Single Address Space) lets the compiler fork one loop across all eight processors of a node with hardware-assisted start-up, so a single node behaves as one 8 GFLOPS pseudo-vector processor, while nodes - 4 to 128 in the original model, up to 512 in the 375 MHz SR8000-F1 at 12 GFLOPS per node - are joined by a one-, two- or three-dimensional crossbar at 1 GB/s per direction with remote DMA and hardware barrier and broadcast. The F1 at LRZ Munich reached 2.016 TFLOPS peak and about 1.65 TFLOPS LINPACK at 168 nodes.
+
+Why it matters: the SR8000 is the clearest statement of the late-1990s Japanese answer to the death of the vector machine - do not build a vector pipeline, build a wide-register RISC core, give the compiler explicit streaming instructions, and gang eight cores together with fast hardware synchronisation so old vector codes keep their shape. It worked well enough that the SR8000-F1 at LRZ was the largest system outside Japan and a TOP500 top-five machine, and its ideas - huge register files as a latency-hiding buffer, compiler-scheduled prefetch streams, hardware fork/join for fine-grain loops - read today like a preview of GPU register files, software-pipelined accelerators and many-core barrier hardware.
+
+**Building blocks**
+
+- PowerPC-based superscalar RISC core (Hitachi-built): The compute atom, replicated eight per node: a 64-bit PowerPC-architecture superscalar processor designed and built by Hitachi in 0.25-micron CMOS, then stretched with scientific-computing extensions - extra floating-point registers, extended load/store and arithmetic instructions, slide-window control, prefetch/preload, thread start-up/finish and predicate instructions. It is a scalar RISC core that has been given just enough vector machinery to be scheduled like one.
+
+- 160 floating-point registers with sliding window (signature): The latency-hiding buffer that replaces vector registers: 160 FP registers per processor, described by Hitachi as a global part plus a 128-register sliding part whose base moves under compiler control, so successive software-pipelined loop iterations write into fresh physical registers instead of stalling on reuse. A vector machine hides memory latency with long vector registers and chaining; the SR8000 hides it with register count and renaming by window slide.
+
+- Prefetch and preload streaming engine (signature): Two explicit data-movement instructions are the memory system of the pseudo-vector unit. Prefetch pulls a whole 128-byte cache line from main memory into the 128 KB L1 cache, 16 transactions open at once, at the full 16 bytes per cycle; preload pulls one 8-byte word from memory directly into a floating-point register, bypassing cache at 8 bytes per cycle, for indirect or gather accesses with no reuse. The compiler, not a hardware prefetcher, decides which stream each array gets.
+
+- Two floating-point pipelines: Each processor sustains 4 flops per cycle through two FP pipelines (fused multiply-add counted as two flops), 1 GFLOPS at the original 250 MHz and 1.5 GFLOPS at the F1's 375 MHz. There is no vector pipeline and no chaining in hardware; throughput comes from keeping both pipelines fed from the register file by the software-pipelined schedule.
+
+- Eight-processor SMP node plus control processor: The node is the pseudo-vector processor: eight instruction processors sharing one main memory (2 to 8 GB original, up to 16 GB F1) in a single address space, plus a ninth system-control processor that runs management so compute processors are not interrupted. Processing nodes, I/O nodes and one supervisory node make up a system, with a service processor and console on a separate control network.
+
+- COMPAS cooperative-microprocessor mechanism: Hardware support for forking one loop across the node's eight processors and joining it again: compiler-generated thread start-up and finish instructions, fast signalling between parent and child processes and cache-coherent shared memory make the fork/join cheap enough to use at loop granularity. COMPAS is what turns eight scalar cores into one vector-like unit; without it the node is just a small SMP.
+
+- Multidimensional crossbar with remote DMA: Nodes are joined by a crossbar generalised to one, two or three dimensions (up to 8 nodes per dimension, 512 nodes maximum), each link 1 GB/s in a single direction. Remote DMA moves data directly between node address spaces with little processor involvement, and the crossbar's completeness is exploited for hardware barrier synchronisation and broadcast that combine across dimensions instead of gathering to one node.
+
+- Pseudo-vectorizing compiler and HI-UX/MPP: The other half of the architecture is software: Hitachi's compilers at the highest optimisation level perform pseudo-vectorization (software pipelining, prefetch/preload insertion, window management) and automatic COMPAS parallelisation, and the same binary model can fall back to MPI between nodes, OpenMP inside a node or eight MPI ranks per node. HI-UX/MPP presents the machine as one 64-bit UNIX system. If the compiler cannot prove the loop streams, the pseudo-vector unit does not exist.
+
+Special piece: Two pieces make the SR8000 special, and both are ways of obtaining vector behaviour without a vector unit. First, pseudo-vector processing: 160 floating-point registers with a sliding window, explicit prefetch and preload streams and aggressive compiler software pipelining turn a scalar RISC core into a streaming engine whose in-flight iterations play the role of vector elements. Second, COMPAS: hardware-assisted fork/join across the eight processors of a node makes that streaming engine eight wide, so one node is the vector processor and the crossbar of nodes is the parallel machine. Everything else - crossbar, remote DMA, control processor - exists to keep those two mechanisms fed and synchronised.
+
+**Inside the signature blocks (Level-2) — The PVP core — 160 registers, sliding window, prefetch/preload streams**
+
+Inside one processor: a PowerPC-based superscalar front end and integer core; two floating-point pipelines fed from a 160-entry FP register file organised as a fixed global part plus a 128-register sliding window whose base the compiler moves with slide-window control instructions; a 128 KB L1 cache; and a memory switch that serves three distinct paths - ordinary cache loads, prefetch (128-byte lines into cache, 16 open transactions, 16 bytes per cycle) and preload (8-byte words into registers, cache bypass, 8 bytes per cycle, any random access). Extended instructions let arithmetic and load/store address the sliding registers, and predicate instructions let the compiler speculate and flatten conditionals inside pipelined loops. Hitachi publishes the register count, cache size, stream widths and transaction count; it does not publish issue width, pipeline depths, queue sizes or the window-control encoding in the sources read here, and those are not invented.
+
+Trace: Trace one dot-product-style loop iteration stream, S = sum of A(i)*B(i), as the compiler schedules it. Iterations ahead of the arithmetic, prefetch instructions for A and B lines are issued so 128-byte lines land in L1 while earlier data is consumed; ordinary loads move words from cache into sliding-window registers, each iteration renamed to a fresh window position so its multiply-add does not wait on the previous iteration's register reuse. The two FP pipelines retire fused multiply-adds at up to 4 flops per cycle, with the accumulation recurrence - not the pipelines - setting the initiation interval once enough independent partial sums are unrolled. For an indirect gather instead, the compiler emits preloads: each 8-byte element travels memory-to-register directly, no cache line is fetched and no load instruction follows, at half the byte rate. Stores drain results while prefetches for later iterations are already in flight; the loop body the hardware sees is a steady-state software pipeline, which is exactly the vector illusion PVP is selling.
+
+PVP relieves the classic RISC bottleneck of the era - a small register file and demand-miss cache behaviour that starved floating-point units on streaming scientific loops - by giving the compiler a deep register buffer and explicit, overlapped data streams. The new bottleneck is the compiler and the memory balance behind it: 16 bytes per cycle must feed 4 flops per cycle (4 bytes per flop through cache, only 2 bytes per flop on the preload path, which HLRS notes caps indirect-access code near 2 GFLOPS per node), and any loop the compiler cannot prove independent, stream or pipeline falls back to scalar speed. Register-window management and prefetch distance become performance-critical compile-time decisions with no hardware safety net.
+
+Governing numbers: 160 FP registers; 128 KB L1 cache; 2 FP pipelines, 4 flops per cycle; 16 bytes per cycle memory bandwidth per processor; prefetch 128 bytes per transaction, 16 open transactions, 16 bytes per cycle; preload 8 bytes per word, 8 bytes per cycle; 250 MHz original (1 GFLOPS per processor), 375 MHz F1 (1.5 GFLOPS). Issue width, pipeline latencies and prefetch queue structure are not published in the sources read.
+
+Sources: Hitachi SR8000 release, May 19, 1998 (hitachi.com/New/cnews/E/1998/980519D.html); Rabenseifner, Hitachi SR8000 Programming Models and Tuning, HLRS (fs.hlrs.de/projects/par/par_prog_ws/pdf/hitachi_prog_model_1.pdf), CPU architecture, prefetch, preload and PVP slides, citing Simmendinger, SR8000 Pseudo-Vectorization, March 2001; Shimada et al., A superscalar RISC processor with 160 FPRs for large scale scientific processing, ICCD 1999, pp. 279-280 (title and venue verified; full text not obtained); IPSJ Computer Museum SR8000 page (0.25-micron CMOS).
+
+**Inside the signature blocks (Level-2) — The COMPAS node and multidimensional crossbar**
+
+Inside one node: eight instruction processors on shared main memory with cache coherency, a ninth system-control processor, memory control, and a network interface adapter facing the crossbar; COMPAS hardware provides fast start-up and signalling so a compiler-generated parallel loop forks across all eight processors in one address space and joins again at loop end. Between nodes, the multidimensional crossbar is a binary hypercube generalised to n-ary dimensions - up to 8 nodes per dimension, one dimension for small systems, two up to 64 nodes, three up to 512 - with remote DMA for direct address-space-to-address-space transfer, plus hardware barrier and broadcast: barrier state is first completed within each row crossbar, transmitted to all column crossbars simultaneously, completed on the plane, and broadcast back to all nodes without reusing the row crossbars, so synchronisation latency grows with dimensions, not node count. Hitachi and the FMPL paper publish topology, link rate and the barrier algorithm; crossbar switch internals, buffer depths and COMPAS signalling latencies are not published in the sources read.
+
+Trace: Trace one hybrid MPI+COMPAS timestep. Each node holds one MPI rank; inside the node the compiler has COMPAS-parallelised the main loop, so a thread start-up instruction wakes the seven idle instruction processors, each takes its slice of the shared arrays and runs its PVP stream, and thread-finish signalling joins them at the loop barrier - the node has behaved as one 8 or 12 GFLOPS pseudo-vector processor. Halo exchange then leaves the node: remote DMA transfers boundary data directly into the neighbour node's memory over the crossbar at 1 GB/s per direction while processors continue, and a global synchronisation uses the hardware barrier - row crossbars complete first, signal all column crossbars at once, the plane completes, and the release is broadcast to every node - instead of a software tree of MPI messages. Measured on the machine, a fast message library over these mechanisms reached 12.8 microsecond 8-byte latency against 20 microseconds for MPI.
+
+COMPAS relieves the fork/join bottleneck that made fine-grain SMP parallelism useless on ordinary 1990s SMPs: if starting seven extra processors costs an OS thread wake-up, loop-level parallelism never pays. Hardware start-up and signalling make the node act as one wide unit. The new bottlenecks are shared-memory bandwidth inside the node - eight streaming processors contend for one memory system, so PVP streams that are balanced per core can still saturate the node - and the 1 GB/s crossbar link between nodes, roughly an order of magnitude below aggregate node memory bandwidth, which forces the programming model to keep communication coarse (MPI between nodes) and parallelism fine only inside the node.
+
+Governing numbers: 8 instruction processors + 1 control processor per node; node peak 8 GFLOPS original, 12 GFLOPS F1; node memory 2/4/8 GB original, up to 16 GB F1; crossbar up to 8 nodes per dimension, 1/2/3 dimensions, 128 nodes original maximum, 512 F1; link 1 GB/s single direction (x2); FMPL 8-byte latency 12.8 microseconds vs MPI 20 microseconds (SC 2001 measurement). COMPAS fork/join latency and crossbar buffer depths are not published in the sources read.
+
+Sources: Hitachi SR8000 release, May 19, 1998, and SR8000 Model F1 release, September 16, 1999 (hitachi.com); Design and Implementation of FMPL, SC 2001 (node structure, COMPAS mechanism, multidimensional crossbar, hardware barrier algorithm, latency measurement); Rabenseifner HLRS SR8000 deck (node roles, 9th CPU, programming models); HPCwire LRZ SR8000-F1 reports, 1999-2002 (112 to 168 nodes, LINPACK).
+
+**Down to the primitives (Level-3) — The PVP core — 160 registers, sliding window, prefetch/preload streams**
+
+The pseudo-vector core decomposed into primitives. Parameters are given only where Hitachi or HLRS publish them; queue depths and port counts inside the core are not published and are labelled as such.
+
+- Register file (160-entry FP, sliding window): Holds the in-flight iterations that play the role of vector elements: a fixed global part plus a 128-register sliding window renamed by moving the window base, so software-pipelined iterations never wait on register reuse. 160 entries published; read/write port counts are not published.
+
+- SRAM bank (128 KB L1 cache): Landing zone for prefetch streams and reuse buffer for blocked loops; 128 KB published, line size 128 bytes implied by the prefetch transaction. Associativity, banking and port counts are not published in the sources read.
+
+- FIFO / queue (prefetch transaction queue): Tracks the 16 open prefetch transactions so line fills overlap arithmetic; 16 open transactions published. Entry format and completion signalling structure are not published.
+
+- Mux / demux (memory-switch path selection): Selects among the three data paths into the core - cache load, prefetch fill and preload-to-register - and steers returning words to cache or to the register file. Widths follow the published 16 and 8 bytes per cycle; internal structure is not published.
+
+- Multiplier array / FMA pipelines (x2): The two floating-point pipelines retiring 4 flops per cycle; fused multiply-add datapaths fed from the register file. Pipeline depth and forwarding structure are not published.
+
+- Adder tree / accumulation path: Dot-product and reduction recurrences accumulate through the FP pipelines; the compiler unrolls independent partial sums to cover adder latency. No dedicated reduction tree is documented in the sources read.
+
+- Comparator + priority encoder (predicate / speculation logic): Predicate instructions evaluate loop conditions into predicate state so the compiler can flatten branches and issue speculative prefetches inside pipelined loops. Predicate register count is not published.
+
+- FSM / controller (window and stream control): Slide-window control instructions move the register window base and sequence stream state; the control FSM itself is not documented beyond the instruction-level description.
+
+Primitive parameters beyond register count, cache size, line size, transaction count and byte rates are not published by Hitachi in the sources read; the roles above are the documented instruction-level behaviour, not invented microarchitecture.
+
+**Down to the primitives (Level-3) — The COMPAS node and multidimensional crossbar**
+
+The node and network decomposed into primitives. Topology, link rate and barrier algorithm are published; switch buffering, arbitration and signalling internals are not.
+
+- Crossbar (multidimensional, n-ary per dimension): Connects up to 8 nodes per dimension in one, two or three dimensions; a complete crossbar per dimension is what lets barrier state complete row-wise then plane-wise. Link rate 1 GB/s per direction published; switch radix implementation and buffering are not published.
+
+- Switch arbiter: Resolves contention when several nodes target the same crossbar output, including DMA, barrier and broadcast traffic sharing the fabric. Arbitration policy is not published.
+
+- FIFO / queue (network interface buffers): Stage remote-DMA transfers and messages between node memory and crossbar links in the network interface adapter. Depths are not published.
+
+- Credit counter / flow control: Any 1 GB/s link fabric needs receiver-credit or equivalent flow control to avoid overrunning interface buffers; the mechanism is not documented in the sources read and is named here as a necessary primitive, not a documented Hitachi feature.
+
+- FSM / controller (COMPAS fork/join signalling): Thread start-up and finish instructions drive hardware signalling that activates the node's eight processors on a parallel loop and detects join; latency is not published.
+
+- Comparator / reduction logic (hardware barrier and broadcast): Barrier completion is a wired AND across a crossbar dimension, broadcast its dual; the two-phase row-then-plane completion is documented in the FMPL paper. Gate-level form is not published.
+
+- SRAM bank (shared node main memory): 2 to 8 GB original, up to 16 GB F1, shared by eight processors in one address space; the contention point for eight PVP streams. Bank organisation and node memory bandwidth are not published in the sources read.
+
+- CAM / TLB (address translation): Extended translation support (an LTLB is mentioned in the FMPL paper) backs the single-address-space node and remote DMA into other nodes' spaces. Entry counts are not published.
+
+Where a primitive is architecturally necessary but undocumented (flow control, arbitration), it is labelled as such rather than presented as a published Hitachi mechanism.
+
+**Down to the gates (Level-4) — The PVP core — 160 registers, sliding window, prefetch/preload streams**
+
+Gate-level decomposition. Hitachi publishes no gate-level structure for the SR8000 processor; every construction below is textbook-standard CMOS labelled as such, never a fact about this chip. The chip-specific facts are only the counts and widths from Level-3.
+
+- Register file (160-entry FP, sliding window): Textbook-standard: each 64-bit register is a row of D flip-flops (two cross-coupled latch stages each, roughly 20-28 transistors per bit in a standard-cell library) or a latch-based multiport SRAM-style array; the sliding window is an adder on the register index before decode - a base register plus offset feeding row-decoder priority trees - so renaming costs an addition, not data movement.
+
+- SRAM bank (128 KB L1 cache): Textbook-standard: 6T SRAM cells (two cross-coupled inverters plus two access transistors) with row decoders, column muxes and sense amplifiers; a 128-byte line read is a wide column-mux selection across banks.
+
+- FIFO / queue (prefetch transaction queue): Textbook-standard: a small register array with write and read pointer counters and full/empty comparators; 16 entries need 5-bit pointers with a wrap bit.
+
+- Mux / demux (memory-switch path selection): Textbook-standard: transmission-gate muxes (2 transistors per input leg) or NAND/NOR trees steering 64- and 128-bit words between cache, fill path and register file.
+
+- Multiplier array / FMA pipelines (x2): Textbook-standard: a double-precision FMA is a 53x53 multiplier array (Booth recoding plus a Wallace/Dadda adder tree of full adders - two half adders, XOR/AND/OR gates) feeding a wide alignment barrel shifter, adder and normalisation shifter, cut by pipeline registers.
+
+- Adder tree / accumulation path: Textbook-standard: carry-lookahead or carry-select adders built from generate/propagate NAND/NOR networks; recurrence latency is set by this adder plus register write-back.
+
+- Comparator + priority encoder (predicate / speculation logic): Textbook-standard: comparators are XOR/AND reduction trees; priority selection is a tree of AND/OR gates over request lines.
+
+- FSM / controller (window and stream control): Textbook-standard: a state register of D flip-flops with next-state NAND/NOR logic decoding slide-window and stream-control instructions.
+
+All gate and transistor constructions in this block are textbook-standard; Hitachi's published facts stop at counts, widths and instruction behaviour.
+
+**Down to the gates (Level-4) — The COMPAS node and multidimensional crossbar**
+
+Gate-level decomposition. No gate-level structure is published for the COMPAS mechanism or the crossbar switches; constructions below are textbook-standard and labelled as such.
+
+- Crossbar (multidimensional, n-ary per dimension): Textbook-standard: an 8x8 crossbar is, per output, an 8-to-1 mux tree (transmission gates or NAND/NOR) over the input words, replicated across the link width; multidimensional composition cascades such switches per dimension.
+
+- Switch arbiter: Textbook-standard: round-robin or priority arbitration is a rotating priority encoder - a ring counter plus AND/OR mask logic - granting one requester per output per cycle.
+
+- FIFO / queue (network interface buffers): Textbook-standard: SRAM or register arrays with pointer counters and full/empty comparators, width matched to the link word.
+
+- Credit counter / flow control: Textbook-standard: an up/down counter (incrementer/decrementer adder plus zero comparator) gating transmission when credits exhaust.
+
+- FSM / controller (COMPAS fork/join signalling): Textbook-standard: start/finish signalling reduces to set/reset latches per processor plus an AND-reduction tree for join detection, sequenced by a small FSM.
+
+- Comparator / reduction logic (hardware barrier and broadcast): Textbook-standard: barrier completion is a wide AND tree over per-node arrival bits, broadcast a fan-out buffer tree; the documented two-phase row/plane algorithm is two such trees composed.
+
+- SRAM bank (shared node main memory): Textbook-standard at the controller boundary: address decode, bank-select muxes and ECC check logic (XOR trees) in front of commodity DRAM arrays; the DRAM cells themselves are 1T1C, below the architecture floor of this entry.
+
+- CAM / TLB (address translation): Textbook-standard: a CAM cell is a 6T SRAM cell plus XOR match logic pulling on a matchline; a TLB is rows of such cells with a priority encoder choosing the matching entry.
+
+All gate and transistor constructions in this block are textbook-standard; the documented Hitachi facts are topology, link rate, barrier algorithm and measured latencies.
+
+**The architecture**
+
+A loop enters as Fortran or C. The pseudo-vectorizing compiler software-pipelines it: prefetch instructions pull 128-byte lines into the 128 KB L1 cache up to 16 transactions deep, or preload instructions pull 8-byte words directly into the 160 floating-point registers, bypassing cache for indirect accesses; the sliding register window renames a fresh set of registers per iteration so many iterations are in flight at once across the two FP pipelines. COMPAS then splits the loop across the eight instruction processors of the node, each running the same PVP schedule on its slice of the single shared address space, started and joined by hardware signalling rather than OS threads. Between nodes the program is MPI (or OpenMP inside a node, or plain MPP with eight ranks per node); the multidimensional crossbar carries remote DMA transfers directly between address spaces, and hardware barrier and broadcast exploit the crossbar structure so synchronisation does not funnel through one node. A ninth processor per node runs system control, and I/O nodes, a supervisory node and a service processor handle disks, Ethernet, ATM and HIPPI.
+
+Dataflow:
+
+- Compile: The pseudo-vectorizing compiler analyses each loop, chooses prefetch (cache-line streams, reuse expected) or preload (word streams into registers, indirect access), software-pipelines iterations across the sliding register window, and decides whether COMPAS should split the loop over the node's eight processors.
+
+- Stream: Prefetch instructions issue up to 16 open 128-byte line transfers into L1 while preloads land 8-byte words directly in FP registers; arithmetic on earlier iterations proceeds non-blocking, vector-style, as long as the schedule keeps data ahead of use.
+
+- Fork: At a COMPAS parallel loop, thread start-up instructions activate the other seven instruction processors on their slices of the shared arrays; each runs the same PVP schedule on its slice.
+
+- Compute: Two FP pipelines per processor retire 4 flops per cycle from register operands; the window slides so the next iterations rename into fresh registers rather than waiting for stores to drain.
+
+- Join and communicate: Thread-finish signalling joins the node; between nodes, MPI over remote DMA moves halo and reduction data across the multidimensional crossbar, with hardware barrier and broadcast for synchronisation.
+
+- Fall back: Loops the compiler cannot pseudo-vectorize or COMPAS-parallelise run as ordinary scalar, OpenMP or MPI code on the same hardware - the machine degrades to a cluster of 8-way SMPs rather than failing.
+
+**Key numbers**
+
+- Original SR8000 (1998): 4 to 128 nodes, 8 GFLOPS peak per node, 32 GFLOPS to 1,024 GFLOPS (1 TFLOPS) peak system; node memory 2, 4 or 8 GB, up to 1,024 GB system; shipping December 1998.
+
+- Processor: Hitachi 64-bit PowerPC-based superscalar RISC in 0.25-micron CMOS, 250 MHz original model by arithmetic (8 GFLOPS / 8 processors / 4 flops per cycle); 375 MHz in the SR8000-F1 (12 GFLOPS per node, 1.5 GFLOPS per processor).
+
+- Floating point: 2 FP pipelines, 4 flops per cycle per processor; 160 floating-point registers (32 more than the base PowerPC file plus a 128-register sliding window in Hitachi's description; exact numbering differs between secondary decks).
+
+- Memory streaming: 128 KB L1 cache; 16 bytes per cycle memory bandwidth per processor; prefetch loads a full 128-byte cache line with 16 open transactions at 16 bytes per cycle; preload loads an 8-byte word directly to a register at 8 bytes per cycle, bypassing cache.
+
+- Node: 8 instruction processors for computation plus 1 system-control processor, shared memory, COMPAS hardware-assisted loop fork/join; node peak 8 GFLOPS original, 12 GFLOPS F1, 16 GB maximum node memory in F1.
+
+- Interconnect: multidimensional crossbar, one dimension up to 8 nodes, two up to 64, three up to 512; 1 GB/s single direction (x2) per link in Hitachi's table; remote DMA, hardware barrier and hardware broadcast over the crossbar.
+
+- SR8000-F1 (announced September 1999, released February 2000): up to 512 nodes, 12 GFLOPS per node, 6.1 TFLOPS maximum, 16 GB per node, 8 TB per system.
+
+- LRZ HLRB SR8000-F1: 112 nodes at installation in 2000 (1.344 TFLOPS peak, 1.035 TFLOPS LINPACK, TOP500 No. 5), expanded to 168 nodes and 1,344 processors (2.016 TFLOPS peak, about 1.65 TFLOPS LINPACK).
+
+- Software: HI-UX/MPP 64-bit UNIX; pseudo-vectorizing Fortran/C/C++ compilers (the -O4/-OSS level enables PVP and automatic COMPAS parallelisation); MPI between nodes, OpenMP or COMPAS inside a node.
+
+- Lineage numbers: successor to the S-3800 vector machine (1992) and the SR2201 parallel machine (1995), from which PVP was inherited; COMPAS was new on the SR8000.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: pseudo-vector processing (vector behaviour from registers, streams and compiler scheduling instead of a vector pipeline); COMPAS hardware fork/join making an 8-way SMP act as one wide unit; a multidimensional crossbar whose completeness is exploited for hardware barrier and broadcast; and a programming model that degrades gracefully from vector to SMP to MPP on the same hardware. Limits and tradeoffs: everything depends on the compiler - loops it cannot stream, pipeline or parallelise run at scalar speed, and indirect-access code is capped by the half-rate preload path; eight streaming processors share one node memory system; the 1 GB/s node link is thin next to node compute, forcing coarse inter-node parallelism; and the custom processor and compiler could not ride commodity RISC volume, so when commodity clusters and later GPUs took the streaming idea mainstream, the SR line's descendants faded. Lineage: PVP inherited from the SR2201 (1995), COMPAS new here, positioned against Hitachi's own S-3800 vector line (1992); followed by SR8000-F1/E1 and compact models, then the SR11000 generation. One-line summary: a vector supercomputer rebuilt out of eight wide-register RISC cores, explicit data streams and hardware fork/join, ganged together by a multidimensional crossbar.
+
+**Honesty / disputes**
+
+Honesty and disputes: the original model caps at 128 nodes and 1 TFLOPS in Hitachi's 1998 release, while the F1 reaches 512 nodes and 6.1 TFLOPS - a model difference, not a contradiction, kept separate throughout. LRZ LINPACK for the 168-node F1 is about 1.65 TFLOPS in TOP500-derived tables (1,653 GFLOPS) and 1,645 GFLOPS on LRZ's own hardware page; both are kept. Node memory totals for LRZ differ by configuration date (928 GB, about 1.3 TB, 1,376 GB) and are stated per configuration. The processor base is described as PowerPC-based in operator and paper sources, while one journal article calls it a modified IBM POWER3; the entry uses PowerPC-based and records the POWER3 claim as disputed. Sliding-window register numbering differs between secondary decks (global part first vs last), so the entry gives counts, not a numbering map. Later clock speeds beyond 375 MHz and a 7.3 TFLOPS maximum appear only in secondary slides and are recorded unverifiable, not used. Hitachi publishes no issue width, pipeline depths, queue sizes, COMPAS latency or gate-level structure in the sources read; Level-3 parameters stop where publication stops and Level-4 is textbook-standard construction labelled as such.
+
+**Fact records**
+
+48 fact records appended to fact-records.json in the same run ({'verified': 40, 'unverifiable': 6, 'disputed': 2}); exact quotes live-read from Hitachi's 1998 SR8000 and 1999 Model F1 releases, the IPSJ Computer Museum page, the HLRS SR8000 programming-models deck and the SC 2001 FMPL paper.
+
+### Cray X1 — Multi-Streaming Processors and Distributed Shared Memory (2002)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Announced on 14 November 2002 after development as the SV2, the Cray X1 is Cray's attempt to fuse its parallel-vector line (T90, SV1) with its massively parallel line (T3E) in one scalable machine. The building block is the multi-streaming processor (MSP): four single-streaming processors (SSPs), each a 400 MHz two-way out-of-order scalar core coupled to two 800 MHz vector pipes, sharing a 2 MB Ecache on an eight-chip module of four P chips and four E chips. An MSP peaks at 12.8 GFLOPS in 64-bit arithmetic (25.6 in 32-bit); four MSPs plus 16 GB of flat shared memory form a node with about 200 GB/s of local memory bandwidth, and nodes are joined by a globally addressable distributed shared memory in which any processor can load and store remote memory directly, at roughly one byte per flop of interconnect bandwidth. The design scales on paper to 4,096 MSPs and about 52 TFLOPS; the largest unclassified system, Oak Ridge's 512-MSP Phoenix, reached 5.9 TFLOPS on LINPACK with 504 application processors.
+
+Why it matters: the X1 is the clearest statement of the early-2000s vector revival's American answer to the Earth Simulator era - keep the vector pipes and the memory bandwidth that made Crays sustain a high fraction of peak, but get scalability, caches, IEEE arithmetic and a modern ISA from the microprocessor world. It anticipated later designs in several ways: decoupled scalar control running ahead of wide vector execution, huge numbers of outstanding memory references for latency tolerance, a shared cache feeding vector units, and a global-address-space programming model (UPC, Co-Array Fortran, SHMEM) over hardware that makes remote access a load rather than a message. Its limits are equally instructive: scalar code is weak, the compiler carries an unusual burden, and the torus bisection and custom-chip economics could not hold off commodity clusters.
+
+**Building blocks**
+
+- SSP scalar core (P chip): The control atom: a 400 MHz two-way superscalar, out-of-order-issue, in-order-completion core with 64 A (address/integer) and 64 S (integer/floating-point) logical registers, each backed by 512 physical registers through shadowing, plus branch prediction and speculative execution. It dispatches scalar, branch, load/store and vector instructions, and because it is decoupled from the vector pipes it can run ahead computing addresses while vector work drains behind it. Scalar peak is only about an eighth of vector peak, so this core exists to feed the pipes, not to compete with them.
+
+- Vector pipes and register file: Two 800 MHz vector pipes per SSP, each able to issue a floating-point add and multiply per cycle for 3.2 GFLOPS per SSP in 64-bit arithmetic, doubling in 32-bit mode. The 32 vector registers hold 64 elements each, split across the two pipes at 32 elements per pipe, and eight vector mask registers predicate nearly all vector operations, so conditional loop bodies execute without scatter/gather. Chaining and overlap between pipes, plus decoupled load/store, keep the pipes fed; the patent literature describes full-custom register-file and functional-unit logic for speed, area and power.
+
+- Multi-streaming processor (MSP): Four SSPs on one eight-chip multi-chip module (four P chips, four E chips) presented to software either as one 12.8 GFLOPS logical processor or as four separate 3.2 GFLOPS processors. In MSP mode the compiler multistreams: it splits a vectorized loop across the four SSPs (effective vector length 256) or splits an outer loop over vectorized inner loops (vector length 64). The four vector units are independent, unlike a classic single vector pipeline, so parallelism must be found by the compiler at two levels at once - vectorization and streaming.
+
+- Ecache (E chips): A 2 MB cache shared by the four SSPs of an MSP, built from four 0.5 MB E chips that also carry tags, coherency directories, data routing and synchronisation support. A shared data cache feeding vector pipes was unusual for a vector machine; it exists because main-memory bandwidth is roughly half the bandwidth needed to saturate the pipes, so temporal reuse in Ecache closes the gap. Short 32-byte lines keep random-stride scatter/gather within about a factor of two of stride-one access. Ecache bandwidth is reported in the 25-51 GB/s range per MSP.
+
+- Synchronisation hardware (Lsync / Msync / Gsync): Three families of sync instructions order the decoupled machine. Lsync orders scalar against vector references within one SSP; Msync is a combined memory and control barrier among the SSPs of an MSP, with a participant mask and a producer/consumer variant; Gsync orders references across MSPs for lock release/acquire style sharing. Vector store addresses are sent to the E chips long before store data, so loads after an Msync can proceed if they do not match an earlier store address - synchronisation without fully draining the pipelines, which is what makes fine-grain four-SSP parallelism profitable.
+
+- Node memory system (M chips and Rambus): Four MSPs share a flat 16 GB memory sliced round-robin by 32-byte lines across 16 M chips, each holding a memory controller, network interface and coherence directory for its slice. Behind the M chips sit 32 daughter cards with 128 Direct Rambus channels in total, giving about 200-204.8 GB/s of node bandwidth - enough to saturate local MSP paths and still service remote requests. Local latency is uniform across the node, so a node behaves like a conventional SMP whose processors happen to have vector pipes.
+
+- Distributed shared memory interconnect: Each node has 32 full-duplex 1.6 GB/s links; routing-module ASICs are 8-way non-blocking crossbar switches with wormhole routing, adding about 500 ns per hop. Only corresponding M-chip slices talk to each other, so the network is effectively 16 parallel sliced networks and every cache line's coherence activity stays in its slice. The result is a 64-bit global address space: any MSP can load or store any node's memory with ordinary instructions, remote accesses bypassing the local cache, at roughly 50 GB/s aggregate between nodes - about one byte per flop. Topology is a 4-D hypercube up to 512 MSPs and an enhanced 3-D torus beyond.
+
+- Compiler, OS and programming models: UNICOS/mp presents a single system image over the whole machine. The Cray compiler must vectorize, multistream, manage cache allocation and insert the sync instructions that keep decoupled scalar and vector streams coherent - a burden older Crays carried in hardware. Programmers choose per level: vectorization inside an SSP, multistreaming across an MSP, OpenMP or threads across a node, and MPI, SHMEM, UPC or Co-Array Fortran across nodes, where the global address space rewards one-sided put/get style code.
+
+Special piece: Two pieces make the X1 special, and they only work together. Multistreaming turns four modest scalar-plus-vector cores into one wide logical vector processor whose parallelism is a compiler schedule, not a fixed pipeline; the distributed shared memory turns a torus of SMP nodes into one load/store-addressable memory at about a byte per flop. Everything else - Ecache, sync hardware, sliced M chips, 512 outstanding addresses per SSP - exists to keep those two abstractions from collapsing under latency and bandwidth pressure.
+
+**Inside the signature blocks (Level-2)**
+
+#### The MSP: four SSPs, one logical vector processor
+
+Each SSP is a P chip: instruction fetch with branch prediction, a two-way dispatch unit with an active list for speculative out-of-order execution, A-register and S-register units, a decoupled scalar load/store unit, a vector dispatch unit, two vector pipes with their halves of the 32x64-element register file, a vector load/store unit, and an Ecache interface. The four P chips share four E chips (0.5 MB each) holding the 2 MB Ecache plus tags, coherence directories, routing and sync support. Scalar logic runs at 400 MHz; the custom vector register-file/mux/functional-unit logic runs at 800 MHz. The scalar and vector sides are decoupled in both execution and memory ordering, with the compiler inserting syncs where dependence requires them.
+
+Trace: One multistreamed loop iteration block: the compiler has split a 256-element vector operation into four 64-element chunks, one per SSP. Each scalar core computes base addresses and dispatches vector loads; addresses translate and flow to the E chips while up to 512 references per SSP accumulate in flight. Operands land in the vector registers, mask registers select active elements, and the two pipes chain multiply into add at two flops per pipe per 800 MHz cycle. Store addresses are announced to the E chips early; when the block finishes, all four SSPs execute Msync with a common mask, E chips check post-barrier loads against announced store addresses, invalidate stale Dcache lines, and release the SSPs into the next block without a full pipeline drain.
+
+Bottleneck: The MSP relieves the classic vector bottleneck - one rigid pipeline whose startup cost and memory latency dominate short loops - by offering four independent vector units, a shared cache and deep address concurrency. The new bottleneck is the compiler and the shared resources: it must find both vector and streaming parallelism, keep four SSPs balanced, and live within Ecache capacity and the roughly half-saturation main-memory bandwidth, so reuse and locality decide whether peak is approached.
+
+Numbers: 12.8 GFLOPS per MSP (25.6 in 32-bit); 3.2 GFLOPS per SSP; vector clock 800 MHz, scalar 400 MHz; 32 vector registers x 64 elements and 8 mask registers per SSP; 64 A + 64 S logical registers, 512 physical each; 16 KB Icache + 16 KB Dcache per SSP, 32-byte lines; 2 MB Ecache per MSP at 25-51 GB/s reported bandwidth; up to 512 addresses in flight per SSP (2,048 vector load buffers per MSP reported in the DSM paper); STREAM triad measured 23,752 MB/s per MSP.
+
+Sources: Dunigan et al., Early Evaluation of the Cray X1 (SC 2003) for MSP/SSP structure, clocks, Ecache rationale and STREAM; Biswas et al., NAS Experience with the Cray X1 (NASA NAS-05-013, 2005) for register file, masks, 512 addresses in flight and Ecache bandwidth; US Patent 7,519,771 for P/E chip organisation, register shadowing, cache geometry and Msync mechanics. Where sources disagree on vector-pipe staging, both readings are recorded as disputed rather than resolved.
+
+#### The sliced DSM node and interconnect
+
+A node board carries four MSP modules, 16 M chips and two I/O controller chips. Memory is sliced by physical-address bits across the 16 M chips, each owning one slice's controller, network ports and coherence directory; each M chip drives two daughter cards of Direct Rambus DRAM (128 channels per node) and has two 1.6 GB/s network ports. Routing boards hold 8-way non-blocking crossbar routing modules with wormhole routing. Address translation is two-form: source translation through the local TLB, or remote translation where a virtual-node field routes the request and a remote translation table on the home node completes it. Physical addresses carry a 10-bit node field, capping the design at 1,024 nodes.
+
+Trace: One remote load: an SSP issues a vector load whose address names another node. The request is translated, steered by address bits to the correct E chip and M-chip slice, and sent over that slice's network links through routing modules (about 500 ns per hop) to the corresponding M chip on the home node, which reads its Rambus banks and returns the line directly to the requesting processor, bypassing its cache. Because every line's activity stays within its slice, coherence and ordering for that line are handled by one M chip's directory and protocol engine, and sixteen slices proceed in parallel.
+
+Bottleneck: The sliced DSM relieves the MPP bottleneck of explicit message passing for fine-grain sharing: remote data is a load, one-sided libraries and PGAS languages map directly onto hardware, and interconnect bandwidth of about a byte per flop keeps remote access from being purely latency-bound. The new bottlenecks are bisection bandwidth (torus scaling as O(n^2/3) in large configurations), uncached remote access that punishes shared-memory-style code across nodes, and the cost of 128 Rambus channels and custom ASICs per node.
+
+Numbers: Node: 4 MSPs, 16 GB flat memory (32 GB option reported), about 200-204.8 GB/s local bandwidth; 32 links x 1.6 GB/s full duplex per node, roughly 50 GB/s aggregate between nodes, about 1 byte/flop; router hop about 500 ns; measured MPI latency 8.2 us intranode and 8.6 us internode, SHMEM 3.8 us, Co-Array 3.0 us, MPI barrier 3 us at 2-4 MSPs rising to 6 us at 16; scale cap 1,024 nodes / 4,096 MSPs / about 64-65 TB; I/O 4 ports x 1.2 GB/s per node.
+
+Sources: Dunigan et al. (SC 2003) for node bandwidth, byte-per-flop, torus bisection and measured latencies/barriers; Worley et al., Comparative Analysis of Interprocess Communication on the X1, XD1, and XT3 (CUG 2005) for links, routing modules, hop latency and topology regimes; US Patent 7,519,771 for M-chip slicing, Rambus organisation, address formats, translation forms and I/O chips.
+
+**Down to the primitives (Level-3)**
+
+#### The MSP: four SSPs, one logical vector processor
+
+The MSP decomposed into circuit primitives. Parameters are given only where the cited sources publish them; queue depths and arbiter details inside the P and E chips are largely unpublished and are named by role only.
+
+- Vector register-file banks: 32 registers x 64 elements per SSP, physically split so each vector pipe holds 32 elements of every register; full-custom logic per the patent. This is the operand reservoir that lets loads run far ahead of arithmetic. Port counts are not published.
+
+- Floating-point multiplier and adder pipelines: Two pipes per SSP, each retiring an add and a multiply per 800 MHz cycle (2 flops per pipe per cycle, 3.2 GFLOPS per SSP); 32-bit operands pack two per 64-bit element and run at twice the rate. Internal pipeline staging is disputed between sources (see honesty note).
+
+- Mask registers and comparators: Eight vector mask registers per SSP predicate nearly all vector operations element-wise; comparison results write masks, and mask bits gate writeback in the pipes, replacing branches inside vector loops.
+
+- Scalar rename, issue queues and active list: Two-way dispatch, out-of-order issue, in-order graduation through an active list; 64 logical A and 64 logical S registers shadowed onto 512 physical registers each. Issue-queue depths are not published.
+
+- Branch predictor tables: Branch history table, jump target buffer and jump return stack in the fetch unit, predicting up to two branches; scalar instructions execute speculatively, vector instructions do not.
+
+- Icache and Dcache SRAM banks: 16 KB each per SSP, two-way set associative, 32-byte lines; Dcache is write-through and kept coherent by selective invalidations from the E chips, with a separate tag port for vector-write invalidations.
+
+- Ecache SRAM, tag arrays and coherence directories: 2 MB per MSP as four 0.5 MB E-chip slices with tag support and coherency directories; address bits steer each request to one E chip, so the cache is banked by line address across chips. Associativity is reported as two-way in NASA sources.
+
+- Load buffers, request queues and sync FSMs: Up to 512 addresses in flight per SSP hide memory latency; the scalar LSU's initial request queue (8 entries), forced-order queue and 16-entry outstanding request buffer are documented in the patent, as are the Msync marker FSMs in P and E chips that implement barrier release and Dcache bypass.
+
+Note: Primitive parameters beyond those listed - Ecache bank port counts, vector load-buffer organisation, arbiter policies - are not published in the sources read; the roles above are documented, the depths are not invented.
+
+#### The sliced DSM node and interconnect
+
+The node and network decomposed into primitives: address-bit slicing is the organising trick, so decoders, directories and queues replicate sixteen ways and never contend globally.
+
+- Address slice decoders and muxes: Physical-address bits select E chip (bits 5-6), M chip (bits 5-8), memory channel, chip and bank; every request is steered by fixed bit fields, so routing inside the node is decoder-and-mux logic rather than table lookup.
+
+- M-chip coherence directories and protocol FSMs: Each of the 16 M chips holds the directory and protocol engine for its slice; all cache, memory and network activity for a line stays in that slice, bounding coherence state machines to one chip per line.
+
+- Rambus channel controllers and bank arbiters: 128 Direct Rambus channels per node, each 1.6 GB/s peak with 64 banks per channel (16 banks per chip, 4 chips per channel); channel controllers schedule bank accesses to sustain about 200 GB/s aggregate. Queue depths are not published.
+
+- Network link FIFOs and credit counters: 32 full-duplex 1.6 GB/s links per node (two ports per M chip, 16 data bits each direction at 800 Mbaud); wormhole routing implies per-port buffering and flow control, whose depths and credit counts are not published.
+
+- Router crossbar and switch arbiters: Routing-module ASICs are 8-way non-blocking crossbar switches; arbiters resolve output contention per hop at about 500 ns added latency. Arbiter algorithm is not published.
+
+- TLB and remote translation table: Source translation uses the local P-chip TLB (256-entry TLBs per node reported in the DSM paper); remote translation routes on the virtual-node field and completes through a remote translation table on the home node, with eight page sizes from 64 KB to 4 GB.
+
+- Sync and ordering markers: Lsync, Msync and Gsync markers travel through request queues and E-chip port arbiters; early store-address announcement lets the E chips compare post-barrier loads against pending store addresses (a small associative match) instead of draining stores first.
+
+- I/O controller ports and queues: Two I chips per node provide four 1.2 GB/s full-duplex I/O ports (4.8 GB/s per node), each I chip wired to eight M chips (even or odd) plus a 1.6 GB/s link to its twin; I/O is globally addressable like memory.
+
+Note: Link FIFO depths, credit counts, directory entry counts and arbiter policies are not published in the sources read; slice counts, link widths/rates and address-bit fields are documented in the patent and CUG papers.
+
+**Down to the gates (Level-4)**
+
+#### The MSP: four SSPs, one logical vector processor
+
+Gate-level decomposition. The X1-specific facts are the published organisations and parameters; the cell constructions are textbook-standard and labelled as such, not measured facts about Cray's custom layout - the patent notes full-custom logic for register files and functional units, standard-cell elsewhere, in IBM CMOS ASICs.
+
+- Vector register-file banks: Textbook construction: multi-ported SRAM/register-file cells (6T storage core plus read/write access transistors per port) with row decoders (predecode NAND/NOR trees), wordline drivers, column muxes and sense amplifiers; the X1-specific part is the 32x64-element organisation split 32 elements per pipe and its full-custom implementation.
+
+- Floating-point multiplier and adder pipelines: Textbook construction: 64-bit multipliers as partial-product AND arrays feeding Wallace/Dadda adder trees of full adders (each two half adders: XOR/AND/OR gates, about 28 transistors in static CMOS), exponent adders and alignment/normalisation barrel shifters (mux trees), separated by pipeline registers (D flip-flops, about 20-28 transistors each). X1-specific: two pipes per SSP at 800 MHz, add+multiply per pipe per cycle.
+
+- Mask registers and comparators: Textbook construction: mask storage as flip-flop or latch arrays (cross-coupled inverter pairs with transmission-gate access), element comparators as XOR/subtractor trees feeding AND-OR reduction, and writeback gating as AND gates on register write enables. X1-specific: eight mask registers predicating nearly all vector ops.
+
+- Scalar rename, issue queues and active list: Textbook construction: rename/shadow maps as small SRAM or CAM arrays (SRAM cell plus XOR match logic per bit feeding a matchline), wakeup comparators broadcasting result tags to issue-queue entries (CAM match plus priority encoder for oldest-ready selection), active list as a circular FIFO of flip-flop entries with head/tail counters. X1-specific: 64 logical onto 512 physical A and S registers by shadowing.
+
+- Branch predictor tables: Textbook construction: history/target tables as SRAM banks indexed by PC hash bits (XOR folds), 2-bit saturating counters (two flip-flops plus increment/decrement gates) per entry, return stack as a small register FIFO. X1-specific: history table, jump target buffer and return stack predicting up to two branches.
+
+- Icache and Dcache SRAM banks: Textbook construction: 6T SRAM cell arrays with row decoders, column muxes and sense amps; tag arrays with XOR comparators and AND reduction for hit detection; LRU state as flip-flops. X1-specific: 16 KB each, two-way, 32-byte lines, write-through Dcache with selective invalidation.
+
+- Ecache SRAM, tag arrays and coherence directories: Textbook construction: larger SRAM banks (6T cells, decoder trees, sense amps) with tag comparators; directory state as SRAM entries plus protocol FSMs (state flip-flops and next-state gate logic). X1-specific: four 0.5 MB E chips, address-bit bank steering, directories and sync support on the cache chips.
+
+- Load buffers, request queues and sync FSMs: Textbook construction: queues as register/SRAM arrays with read/write pointer counters (adder plus flip-flops) and full/empty comparators (XOR/AND trees); associative address match as CAM cells (SRAM plus XOR) wired-AND matchlines; sync control as FSM state registers and gate logic. X1-specific documented depths: 8-entry initial request queue, 16-entry outstanding request buffer, up to 512 addresses in flight per SSP.
+
+Note: Transistor counts quoted are textbook-standard cell figures, not Cray layout data; no primary source publishes X1 gate counts, and the custom-versus-standard-cell split is the finest implementation detail documented.
+
+#### The sliced DSM node and interconnect
+
+Gate-level decomposition of the node/network primitives, with the same labelling: slice organisation and rates are X1 facts; cell constructions are textbook-standard.
+
+- Address slice decoders and muxes: Textbook construction: fixed address-bit fields feed decoder NAND/NOR trees and transmission-gate muxes (2 transistors per input leg) that steer requests to E and M chips; no CAM lookup is needed because slicing is by bit position. X1-specific: bits 5-6 pick the E chip, bits 5-8 the M chip, higher fields pick channel, chip and bank.
+
+- M-chip coherence directories and protocol FSMs: Textbook construction: directory SRAM (6T cells plus decoders and sense amps) indexed by line address, state bits in flip-flops, protocol transitions as combinational gate networks driving message-queue writes. X1-specific: sixteen independent slice directories, one per M chip, so no directory is ever a global bottleneck.
+
+- Rambus channel controllers and bank arbiters: Textbook construction: per-channel request FIFOs (pointer counters, full/empty comparators), bank-conflict comparators (XOR match on bank fields), priority encoders choosing the next grant, and timing counters (flip-flop chains with terminal-count comparators) enforcing DRAM row timings. X1-specific: 128 channels, 64 banks per channel, 1.6 GB/s per channel.
+
+- Network link FIFOs and credit counters: Textbook construction: wormhole flit buffers as SRAM/register FIFOs, credit counters as up/down counter flip-flops with zero comparators gating transmission, serialiser/deserialiser shift registers (D flip-flop chains) on the 16-bit 800 Mbaud links. X1-specific: 32 links per node at 1.6 GB/s full duplex; FIFO depths unpublished.
+
+- Router crossbar and switch arbiters: Textbook construction: an 8-way crossbar as transmission-gate or mux trees per output (8-to-1 mux per bit slice), arbiters as priority-encoder trees with rotating-priority state flip-flops, grant/accept handshake gates. X1-specific: 8-way non-blocking routing modules, wormhole routing, about 500 ns per hop.
+
+- TLB and remote translation table: Textbook construction: TLB as CAM (SRAM cell plus XOR match per tag bit, matchline sense amps, priority encoder for the hitting entry) beside a physical-address SRAM; remote translation table as indexed SRAM. X1-specific: source versus remote translation forms, eight page sizes 64 KB to 4 GB, 10-bit node field.
+
+- Sync and ordering markers: Textbook construction: marker bits carried in queue entries (flip-flops), pending store-address registers compared by XOR/AND match trees against incoming load addresses, barrier completion as AND reduction over participant-mask bits. X1-specific: Lsync/Msync/Gsync semantics and early store-address announcement to the E chips.
+
+- I/O controller ports and queues: Textbook construction: port FIFOs, DMA address counters (adders plus registers), descriptor rings in SRAM, and mux steering between even/odd M-chip sets. X1-specific: two I chips, four 1.2 GB/s ports, 4.8 GB/s per node, globally addressable I/O.
+
+Note: As with the MSP, gate and transistor figures are textbook-standard constructions; X1-specific content is the published organisation, rates and counts, and unpublished depths stay unpublished.
+
+**The architecture**
+
+A loop enters as Fortran or C. The compiler vectorizes the inner loop into 64-element masked vector operations and, in MSP mode, multistreams it: either one long vectorized loop is split across the four SSPs for an effective vector length of 256, or an unvectorized outer loop is split four ways over vectorized inner loops. Each SSP's scalar core runs ahead doing addressing and control while its decoupled vector pipes stream operands from the shared Ecache; up to 512 addresses per SSP can be in flight, so memory latency is hidden by concurrency rather than by cache hits alone. Msync barriers join the four SSPs inside an MSP. Across the four MSPs of a node, memory is flat and cache-coherent, so OpenMP-style sharing works; across nodes, the same load/store instructions address remote memory through M-chip slices and routing modules, uncached, which suits one-sided put/get models (SHMEM, UPC, Co-Array Fortran) better than fine-grain shared-memory code. MPI remains available for coarse-grain decomposition.
+
+Dataflow:
+
+- Compile: The compiler vectorizes inner loops into masked 64-element operations, decides whether to multistream across the four SSPs of each MSP, allocates data to Ecache or streams it, and inserts Lsync/Msync/Gsync points where decoupled scalar and vector streams must rejoin.
+
+- Stream: Scalar cores run ahead issuing addresses; vector loads pull operands through Ecache into the register files with up to 512 addresses in flight per SSP, while the two pipes per SSP retire add/multiply pairs under mask control.
+
+- Join inside the MSP: Msync markers flow through the E chips; because store addresses were announced early, post-barrier loads that miss those addresses proceed without waiting for store data, and Dcache bypass/invalidation makes other SSPs' writes visible.
+
+- Share inside the node: The four MSPs see flat, coherent, uniform-latency memory through the 16 M-chip slices; OpenMP threads or explicit SSP-mode processes share arrays directly.
+
+- Reach across nodes: A load to a remote node is translated (source TLB or remote translation table), routed slice-to-slice through crossbar routing modules to the home M chip, and returned uncached - communication expressed as memory access.
+
+- Fall back: Code that neither vectorizes nor streams runs on the 400 MHz scalar cores at a small fraction of peak; the machine degrades to an expensive cluster of weak scalar processors rather than failing outright.
+
+**Key numbers**
+
+- Announced 14 November 2002 (developed as SV2); first production system shipped at the end of 2002; ORNL evaluation system installed March 2003
+
+- SSP: 400 MHz two-way out-of-order scalar core plus two 800 MHz vector pipes; 3.2 GFLOPS peak 64-bit (6.4 GFLOPS 32-bit by doubling)
+
+- MSP: 4 SSPs, 8 vector pipes, 12.8 GFLOPS peak 64-bit, 25.6 GFLOPS 32-bit; 32 vector registers x 64 elements per SSP; up to 512 addresses in flight per SSP
+
+- Caches: 16 KB instruction and 16 KB data cache per SSP (two-way, 32-byte lines); 2 MB shared Ecache per MSP in four 0.5 MB E chips, 25-51 GB/s class bandwidth
+
+- Node: 4 MSPs, 16 GB flat shared memory (32 GB option reported), 16 M chips, 128 Direct Rambus channels, about 200-204.8 GB/s local bandwidth
+
+- Interconnect: 32 full-duplex 1.6 GB/s links per node, roughly 50 GB/s aggregate between nodes, about 1 byte/flop; 8-way non-blocking crossbar routing modules, about 500 ns per router hop
+
+- Scale: up to 1,024 nodes / 4,096 MSPs, about 52.4 TFLOPS peak by arithmetic, up to about 64-65 TB memory; topology 4-D hypercube to 512 MSPs, enhanced 3-D torus beyond
+
+- Measured (ORNL, early system): STREAM triad 23,752 MB/s on one MSP, 8,375 MB/s on one SSP; MPI latency 8.2 us intranode / 8.6 us internode, SHMEM 3.8 us, Co-Array 3.0 us
+
+- Measured (ORNL Phoenix): 512 MSPs, 2 TB memory; LINPACK 5.9 TFLOPS on 504 application processors, 11.7 GFLOPS per processor, about 90% of peak
+
+- Successors: X1E upgrade (1.125 GHz vector clock, two MSPs per module, 18 GFLOPS per MSP) from 2005; BlackWidow/X2 follow-on removed multistreaming in favour of one wider processor
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: multistreaming (one logical vector processor as four cooperating SSPs under compiler control); a shared vector cache (Ecache) closing a deliberate half-saturation memory-bandwidth gap; decoupled scalar/vector execution with compiler-inserted synchronisation and hardware Msync that does not drain pipelines; and a sliced distributed shared memory giving load/store access to the whole machine at about a byte per flop. Limits and tradeoffs: scalar performance is about an eighth of vector peak, so unvectorized code collapses; the compiler must find two levels of parallelism and manage locality across register, Ecache, node and remote memory; remote accesses are uncached, punishing fine-grain sharing across nodes; torus bisection scales poorly in the largest configurations; and 128 Rambus channels plus custom P/E/M ASICs made each node expensive against commodity clusters. Lineage: descends from the Cray T90 and SV1 parallel-vector line (multistreaming and vector caches) merged with T3E distributed-shared-memory scalability, under a new ISA (NV1) with IEEE arithmetic and 32-bit support; the X1E upgrade raised clocks and density in 2005, and the BlackWidow/X2 follow-on kept the DSM and vector ISA lineage while removing multistreaming in favour of a single wider processor - an admission that the compiler burden was the tax. One-line summary: four small vector cores pretending to be one big one, in a machine pretending to be one memory.
+
+**Honesty / disputes**
+
+Honesty and disputes: (1) Vector-pipe staging - ORNL papers repeatedly say two 32-stage vector units per SSP, while the NASA NAS report says two 8-stage vector pipes; the patent clarifies each pipe holds 32 elements of every register, so 32 is documented as elements per pipe, and the stage counts are recorded as disputed rather than silently picked. (2) Node bandwidth is quoted as 200 GB/s, 204 GB/s and 204.8 GB/s in different sources; 204.8 is the exact product of the published channel arithmetic and the others read as roundings, recorded as disputed. (3) Topology descriptions differ by configuration size - 4-D hypercube to 512 MSPs, enhanced 3-D torus beyond, modified 2-D torus in some summaries - treated as configuration-dependent, not a single topology. (4) Maximum system peak (about 52.4 TFLOPS) and memory (about 64-65 TB) are design-cap arithmetic for 4,096 MSPs, never a built system; the largest unclassified X1 was ORNL's 512-MSP Phoenix. (5) Introduction year is 2002 by announcement and first production shipment, though some sources say introduced in 2003 when evaluation systems installed. (6) No primary source read publishes the process node, gate counts, Ecache port counts or network FIFO depths; those are omitted or labelled textbook-standard at Level 4, never presented as chip facts.
+
+**Fact records**
+
+65 fact records appended to fact-records.json in the same run ({'verified': 59, 'disputed': 4, 'unverifiable': 2}); exact quotes live-read from Dunigan et al. SC 2003, NASA NAS-05-013, Worley et al. CUG 2005, Bell et al. LBNL, US Patent 7,519,771, the IDC X1 assessment, HPCwire Cray reports, and CUG 2006 X1E/BlackWidow papers.
+
+### SGI Origin 2000 — Directory ccNUMA with Hub and SPIDER Router ASICs (1996)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Announced on 7 October 1996 as the successor to SGI's bus-based Challenge and Power Challenge SMPs, the Origin 2000 (project Lego, architecture SN0) is the commercial machine that took directory-based cache-coherent NUMA mainstream. The building block is a dual-processor node board: one or two MIPS R10000 processors, up to 4 GB of coherent memory with its directory memory, and a custom Hub ASIC that crossbars processors, memory, the CrayLink network port and the XIO I/O port. Nodes are joined by SPIDER router ASICs in a bristled fat hypercube, up to an architectural 512 nodes, 1,024 processors and 1 TB of globally addressable memory. There is no snoopy bus and no SMP cluster in the node: coherence is a hard-wired directory protocol in the Hubs, messages may arrive out of order, remote bandwidth equals local bandwidth by design, and the measured best-case remote-to-local latency ratio is about 2:1. Page migration with hardware reference counters, directory poisoning for cheap TLB shootdown, and fetch-and-op synchronization are built in because NUMA placement, not raw processor speed, is the problem the machine exists to manage.
+
+Why it matters: Origin 2000 is where Stanford DASH research became a product line. Laudon and Lenoski carried DASH's directory protocol into a commercial server, added full MESI clean-exclusive state, upgrade requests, request forwarding, backoff instead of NAK retry, adaptive routing over an order-insensitive protocol, and formal verification of the protocol tables. The design goal was explicit - scale from one processor to a thousand with no bandwidth, latency or cost cliffs, at an entry price approaching a workstation cluster - and the modular node/router/XIO building blocks delivered deskside 8-processor systems and, by 1998, the first 256-processor single-system-image customer machine at NASA Ames. Its limits are the NUMA limits: remote latency is still roughly double local and grows with system size, placement-oblivious code leaves performance on the table, and the hard-wired protocol that buys latency cannot be patched. The lineage runs through Origin 3000/NUMAflex and Altix, and the directory-plus-router pattern is the ancestor of every modern multi-socket and chiplet coherence fabric.
+
+**Building blocks**
+
+- Dual-R10000 node board: One or two four-way out-of-order R10000 processors with secondary caches on HIMM daughter cards, memory DIMMs and one Hub, on a single 16 x 11 inch board. The two processors share a SysAD bus to the Hub but are multiplexed, not a snoopy cluster - coherence between them is the directory protocol's job, which keeps the bus fast and remote access unpenalized.
+
+- Hub ASIC: The node's coherence and interconnect engine in five sections - crossbar (XB), processor interface (PI) with a coherent request buffer per processor, memory/directory interface (MD) with protocol table and fetch-and-op cache, network interface (NI) with routing tables and invalidate-vector expansion, I/O interface (II) with translation, I/O request buffers and two block transfer engines - all communicating through FIFOs into the crossbar. Protocol tables are hard-wired for latency and formally verified.
+
+- Distributed directory memory: Per-line directory state stored beside the home node's DRAM (16-bit vector on the memory DIMMs; expansion directory DIMMs for larger systems), read in parallel with data. States include unowned, shared, exclusive, busy variants and poisoned; sharer tracking is a 16-bit or 64-bit node bit-vector, dynamically switching to a coarse vector (one bit per eight nodes) across octants at large scale.
+
+- SPIDER router ASIC: Six full-duplex ports, non-blocking internal crossbar, wormhole routing at about 41 ns pin-to-pin, four virtual channels per physical channel with credit flow control, DAMQ linked-list receive buffers (one list per output port per virtual channel), a global wavefront-style arbiter choosing up to 6 winners from up to 120 candidates, 256 age-based priority levels, CRC with go-back-n retry, and software-programmed distributed routing tables pipelined one hop ahead.
+
+- Bristled fat hypercube: Two nodes bristle onto each router; hypercube to 32 nodes with express links on spare ports, hierarchical fat hypercube beyond 64 processors, meta-routers replaced by 5-D hypercubes toward 1,024 processors. Bisection bandwidth per endpoint stays roughly constant as the machine grows, which is the scaling property the whole design is bought for.
+
+- Xbow and XIO subsystem: An eight-port I/O crossbar ASIC (2 node ports, 6 XIO card ports in the deskside module), two virtual channels, wormhole routing, allocated-bandwidth arbitration for devices such as video-on-demand, and the same link technology as CrayLink. I/O is globally addressable: any processor can PIO any device, devices DMA coherently to any memory, and a write-invalidate DMA transaction can double I/O bandwidth versus write-allocate plus writeback.
+
+- Page-migration machinery: Per-page hardware reference counters in directory memory (per requesting node up to 64 nodes, shared beyond), threshold comparison against the home count with an OS interrupt on imbalance, two block transfer engines copying at near peak memory bandwidth, and directory poisoning so accesses during migration fault, drop their TLB entry and wait - overlapping shootdown with the copy.
+
+- Synchronization support: MIPS LL/SC plus uncached fetch-and-op primitives executed at memory, accelerated by a small fetch-and-op cache in front of DRAM in the Hub so contended variables serialize at 41 ns network-reply rate instead of SDRAM read-modify-write timing.
+
+Special piece: The special piece is the Hub-plus-directory combination, and the decision it embodies: treat the local access as an optimization of a general distributed-shared-memory reference, not the other way round. Because the node is not an SMP cluster, there is no snoop to wait for and no local bus traversal tax on remote data, so remote bandwidth equals local and remote latency starts at about twice local. Everything else - SPIDER's low-latency adaptive network, order-insensitive protocol, page migration - exists to protect that one property at scale.
+
+**Inside the signature blocks (Level-2)**
+
+#### The Hub ASIC and directory protocol
+
+Five sections around an internal crossbar: PI (per-processor coherent request buffers, protocol table portion, interrupt generation, SysAD flow control), MD (SDRAM sequencing for memory and directory, 4-32 way banked memory, directory protocol table, fetch-and-op cache, per-page reference counters), NI (CrayLink send/receive, outgoing routing tables because SPIDER routing is pipelined one hop, expansion of bit-vector invalidations into unicasts), II (XIO translation, I/O request buffers tracking full and partial line DMA, two block transfer engines), XB (the crossbar every section reaches through FIFOs). Gate counts published by section: XB 246K, IO 296K, NI 56K, PI 133K, MD 77K - most of the chip is I/O interfacing and crossbar, not coherence. Protocol tables in PI, MD and II are hard-wired state machines, formally verified; the authors report no protocol bugs found after verification. Directory entries are converted between standard 16-bit and expanded internal form on entry to and exit from the Hub.
+
+Trace: One remote read-exclusive, step by step: (1) processor issues read-exclusive, tracked in its CRB; (2) request crosses CrayLink and SPIDER routers to the home node; (3) home MD reads memory and directory in parallel; (4a) if unowned, directory goes exclusive and an exclusive reply returns, cache fills dirty-exclusive; (4b) if shared, directory goes exclusive, an exclusive reply with invalidates-pending (carrying the ack count) returns while invalidations fan out to the sharer vector, and the requestor fills only after all invalidate acks arrive; (4c) if exclusive elsewhere, directory goes busy-exclusive naming the requestor, an intervention goes to the old owner and a speculative reply to the requestor, which fills from the owner's exclusive response or, if the owner had silently dropped a clean-exclusive copy, from the speculative data on the owner's ack; (4d) if busy, a NAK returns and the requestor retries. A writeback racing an intervention is bounced off memory as the response to the intervening requestor, with a busy acknowledgment telling the writer to expect and ignore the intervention.
+
+Bottleneck: The Hub/directory relieves the snoopy-bus broadcast bottleneck and the SMP-cluster remote-bandwidth tax: coherence traffic is point-to-point to actual sharers, and remote data never traverses a local bus twice. The new bottlenecks are home-node serialization (one directory entry, busy states and NAK retries under contention), the single Hub crossbar and 0.78 GB/s memory port shared by two processors, and placement: a page homed far from its users pays remote latency on every miss until migration moves it.
+
+Numbers: Ports: SysAD 0.78, memory 0.78, XIO 1.56, CrayLink 1.56 GB/s as tabled. Local memory latency 310 ns, 4P remote 540 ns, 128P average remote 945 ns. Directory: 16-bit or 64-bit sharer vectors, coarse vector beyond 64 nodes, 8 octants of 64 nodes. Cache line 128 bytes; directory read-modify-write inside the line fetch. Fetch-and-op serialization 41 ns. Page copy 16 KB in under 30 microseconds. Hub section gate counts 246K/296K/56K/133K/77K. CRB, IRB and FIFO depths are not published in the sources read.
+
+Sources: Laudon and Lenoski, The SGI Origin: A ccNUMA Highly Scalable Server, ISCA 1997, for node, Hub sections, protocol flows, directory formats, latencies and gate counts; SGI Origin2000 performance tuning documentation for node-board configurations and achievable SysAD bandwidth. Queue depths inside the Hub are not published and are not invented.
+
+#### The SPIDER router ASIC
+
+Layered like a communications chip, all in hardware: physical layer of source-synchronous drivers/receivers (SSD/SSR) moving 20 data bits plus framing at 400 MBaud per direction (200 MHz differential clock, both edges), 4:1 serialization to an 80-bit, 100 MHz core; link layer (LLP) framing 128-bit micropackets plus 8 sideband bits, sequence numbers, 16-bit CCITT-CRC and go-back-n retransmit buffers, with width negotiation down to 10 bits on damaged links; message layer with 4 virtual channels, credit flow control, 256-byte receive buffer per virtual channel per port, header fields for 9-bit destination (512 endpoints), 4-bit next-hop direction, 8-bit age priority and 2 congestion bits; routing by software-programmed distributed tables in two hierarchy levels (48 entries instead of 512), pipelined one hop so arbitration starts before lookup finishes; DAMQ buffers as linked lists per output port per virtual channel; a wavefront-style global arbiter; an administration module with error counters, protection and reset fences; and a real-time clock distribution network on two extra wires per port.
+
+Trace: One coherence request micropacket stream across two routers: the sending Hub's NI stamps destination, direction for the first SPIDER, age and congestion bits; SSD serializes 80-bit core words into 20-bit symbols at 400 MBaud; the first SPIDER's SSR deserializes into alternating 80-bit registers, LLP checks CRC and sequence (squashing speculatively arbitrated state two cycles later if bad, or appending a stomp code if already forwarded), the header's direction field lets crossbar arbitration begin immediately while the table lookup for the next hop proceeds in parallel, the DAMQ list for the chosen output port and virtual channel presents the message to the arbiter among up to 120 candidates, age priority and rotation pick up to 6 winners, the winner crosses the hand-placed mux crossbar, joins precomputed credit/flow-control sideband, gets a fresh CRC and is transmitted - about 41 ns pin-to-pin uncongested, roughly 50 ns per router including board and cable propagation. If the chosen virtual channel is congested and the message allows adaptation, it switches to the least-used of its two permitted virtual channels, possibly arriving out of order, which the coherence protocol is built to tolerate.
+
+Bottleneck: SPIDER relieves the interconnect latency/bandwidth cliff that killed bus and ring ccNUMA designs: wormhole routing, pipelined table lookup, speculative arbitration and head-of-line-free DAMQ buffers keep per-hop latency near 41 ns while bisection bandwidth scales with the fat hypercube. The new bottlenecks are cost and power (about 850K gates, up to 29 W per router), the 20 percent link overhead (32 of 160 bits) that turns 1 GB/s raw into 800 MB/s effective, and software's burden to program cycle-free routing tables and reconfigure around faults.
+
+Numbers: 6 full-duplex ports; 20 data bits + frame bit + differential clock per direction; 400 MBaud; 1 GB/s raw, 800 MB/s effective per direction; 4.8 GB/s sustained aggregate; core 100 MHz, 80-bit words; micropacket 128 data + 8 sideband bits; 4 virtual channels, 256-byte buffer each per port; 512 destinations, 48 table entries per level; up to 120 arbitration candidates, up to 6 winners per cycle; 256 age levels, standard messages capped at 239; pin-to-pin 41 ns per ISCA, 40 ns per the SPIDER paper (disputed); IBM 0.5 micron CMOS 5L, about 850,000 gates, 160 mm2, 624-pin CCGA, 3.3 V, up to 29 W; cables to 5 m.
+
+Sources: Galles, Scalable Pipelined Interconnect for Distributed Endpoint Routing: The SGI SPIDER chip, Hot Interconnects 1996, for layers, buffers, arbitration, physical design and latency table; Laudon and Lenoski ISCA 1997 for SPIDER's role, topology and the 41 ns figure. The 40 versus 41 ns pin-to-pin readings are recorded as disputed.
+
+**Down to the primitives (Level-3)**
+
+#### The Hub ASIC and directory protocol
+
+The Hub decomposed into primitives. Published parameters are the port bandwidths, gate counts by section, directory formats and line size; internal FIFO and request-buffer depths are not published in the sources read and are named by role only.
+
+- Internal crossbar and section FIFOs: Every Hub section (PI, MD, NI, II) reaches the others through FIFOs into the XB crossbar - 246K gates, the second-largest section - so processor, memory, network and I/O traffic arbitrate at one switching point instead of a shared bus. FIFO depths are not published.
+
+- Coherent request buffers (CRB) and I/O request buffers (IRB): One CRB per processor tracks outstanding coherent requests and their ack counts (for example invalidates-pending); IRBs track full and partial cache-line DMA and block-transfer requests. These are the scoreboards that let the protocol be non-blocking; entry counts are not published.
+
+- Hard-wired protocol tables (FSMs): PI, MD and II each hold a portion of the coherence protocol as hard-wired state-machine tables rather than a programmable protocol engine, chosen to minimize latency and avoid directory-cache variability; formally verified before tapeout.
+
+- Directory SRAM/DRAM arrays and bit-vector registers: Directory state lives in DRAM beside main memory, read in parallel with the 128-byte line; 16-bit or 64-bit sharer bit-vectors, octant identifier and coarse-vector mode are manipulated as wide registers in the MD, with format conversion muxes at the Hub boundary.
+
+- SDRAM bank controllers and arbiters: Memory is banked 4-32 way depending on DIMM population; the MD sequences synchronous DRAMs for data and directory together, favoring different-bank and same-page requests for minimum latency at full bandwidth. Queue depths are not published.
+
+- Invalidate expansion unit: The NI turns one compact bit-vector invalidation into the multiple unicast messages the network requires - a priority-encoder walk over set bits feeding message FIFOs - keeping multicast cost off the MD critical path.
+
+- Fetch-and-op cache and atomic ALU: A small cache in front of memory holds hot synchronization variables so fetch-and-op updates serialize at 41 ns reply rate instead of SDRAM read-modify-write timing; the ALU performs the fetch-and-op operation at the home node.
+
+- Reference counters, comparators and block transfer engines: Per-page counters in directory memory increment on each request and compare requestor versus home counts against a programmable threshold to interrupt the OS; two BTEs are DMA copy engines with address counters moving pages at near peak memory bandwidth under directory poisoning.
+
+Note: CRB/IRB entry counts, FIFO depths, crossbar width and arbiter policy inside the Hub are not published in the sources read; section gate counts, port bandwidths and directory formats are.
+
+#### The SPIDER router ASIC
+
+SPIDER decomposed into primitives; unusually for a 1990s router, the paper publishes buffer sizes, candidate counts and header field widths, so most parameters below are documented rather than inferred.
+
+- DAMQ linked-list buffers: Each port's virtual-channel receive buffer (256 bytes per VC) is organized as linked lists, one per possible output port per virtual channel - up to 20 lists per port - so a message blocked on one output never head-of-line blocks messages for another. List pointers and free-list management replace simple FIFO order.
+
+- Global wavefront arbiter: Each cycle the arbiter considers up to 120 candidates (every virtual channel of every port for every destination) and picks up to 6 winners to maximize crossbar utilization, rotating to favor the highest age priority; a fixed-priority bypass mode minimizes latency when there is no contention.
+
+- Non-blocking crossbar: Six ports switch through hand-placed multiplexor cells; with DAMQ buffering and global arbitration the chip sustains 4.8 GB/s aggregate. Crossbar datapath is 80 bits at the 100 MHz core rate.
+
+- Routing table SRAMs: Two-level distributed tables, 48 entries instead of a flat 512, split into local (4-bit) and meta (5-bit) destination fields with a meta-ID comparator; lookup is pipelined one hop ahead, requiring a full table per neighbor but saving a clock of latency.
+
+- Credit counters and virtual-channel flow control: Four virtual channels per physical channel with credit-based flow control sized to the 256-byte buffers, enough to keep 5 m cables full; credit and VC tags ride in the 8-bit micropacket sideband, part of the 20 percent link overhead.
+
+- LLP retransmit buffers, sequence counters and CRC generators: Per-link go-back-n sliding window: micropackets are stored until acknowledged, 16-bit CCITT-CRC is computed with wide parity cells, errors trigger retransmission of the whole window; squash and stomp signals rewind speculative state when a bad packet was already arbitrated or forwarded.
+
+- SSD/SSR serializers and synchronizers: 4:1 serialization between the 80-bit core and 20-bit 400 MBaud pins; receive side deserializes into two alternating 80-bit registers with a board-delayed differential clock centered on the data eye, plus programmable dead cycles to absorb crystal frequency differences.
+
+- Age counters and administration registers: Messages age at a programmable rate inside each chip and carry age in the header, giving 256 network-wide priority levels (top 16 reserved, standard cap 239); the admin module holds error counters, aging/cut-through thresholds, table access, port protection and reset fences.
+
+Note: Buffer sizes, arbitration candidate counts, header widths and link rates are published in the SPIDER paper; exact linked-list pointer widths, credit counts per channel and arbiter gate counts are not.
+
+**Down to the gates (Level-4)**
+
+#### The Hub ASIC and directory protocol
+
+Gate-level decomposition. Hub-specific facts are the published sections, gate counts, formats and rates; cell constructions are textbook-standard and labelled as such, not layout facts about SGI's ASIC, whose process is not stated in the sources read.
+
+- Internal crossbar and section FIFOs: Textbook construction: crossbar outputs as mux trees (transmission-gate legs, 2 transistors per input leg, or NAND/NOR mux trees) per bit slice, arbiters as priority-encoder gate trees with rotating-priority state flip-flops; FIFOs as register/SRAM arrays with read/write pointer counters (adder plus flip-flops) and full/empty comparators (XOR/AND trees). Hub-specific: five sections, XB at 246K gates.
+
+- Coherent request buffers and I/O request buffers: Textbook construction: entry arrays of flip-flops or SRAM cells (6T core plus access transistors) holding tags, state and ack counters; ack counting as down-counters with zero comparators gating completion; tag match by XOR comparators with AND reduction. Hub-specific: one CRB per processor, IRBs for DMA and BTE requests; depths unpublished.
+
+- Hard-wired protocol tables: Textbook construction: protocol state in flip-flop registers (D flip-flop about 20-28 transistors in standard cells, two cross-coupled latch stages), next-state and output logic as combinational NAND/NOR networks - everything reduces to NAND/NOR, 4 transistors for NAND2 - possibly ROM arrays (transistor present/absent per bit) for table form. Hub-specific: tables hard-wired and formally verified; IO section 296K gates is the largest.
+
+- Directory arrays and bit-vector registers: Textbook construction: directory DRAM cells (one transistor plus capacitor per bit, unlike 6T SRAM) with row decoders, column muxes and sense amplifiers; bit-vectors as flip-flop registers, set/clear by decoded write enables, sharer count by adder trees if needed. Hub-specific: 16/64-bit vectors, coarse mode, parallel access with data.
+
+- SDRAM bank controllers and arbiters: Textbook construction: per-bank state FSMs, timing counters (flip-flop chains with terminal-count comparators) enforcing DRAM row timings, bank-conflict comparators (XOR match on bank/page fields) and priority encoders for grant selection. Hub-specific: 4-32 way banking by DIMM population.
+
+- Invalidate expansion unit: Textbook construction: a priority encoder (gate tree) finds the lowest set bit of the sharer vector, a barrel shifter or mask register clears it, and a counter/FSM repeats until the vector is zero, emitting one unicast per set bit. Hub-specific: expansion lives in the NI (56K gates), off the MD path.
+
+- Fetch-and-op cache and atomic ALU: Textbook construction: small SRAM tag/data arrays (6T cells, decoders, sense amps) with XOR tag comparators; atomic update as an adder/logic unit (full adders of XOR/AND/OR, about 28 transistors each in static CMOS) in a read-modify-write loop closed inside the Hub. Hub-specific: 41 ns serialization.
+
+- Reference counters, comparators and block transfer engines: Textbook construction: counters as incrementer-plus-register loops in directory DRAM, threshold comparison by subtractor/comparator trees, BTE address generation by adder-plus-register counters feeding DMA FIFOs. Hub-specific: per-page counters, programmable threshold interrupt, two BTEs, 16 KB page in under 30 microseconds.
+
+Note: Transistor and cell figures are textbook-standard constructions; no source read publishes Hub process, transistor count or internal queue depths, and none are claimed. Section gate counts are the finest published implementation detail.
+
+#### The SPIDER router ASIC
+
+Gate-level decomposition with the same labelling: SPIDER-specific facts are the published 0.5 micron IBM CMOS 5L process, about 850,000 gates, buffer and header parameters; cell constructions are textbook-standard.
+
+- DAMQ linked-list buffers: Textbook construction: buffer storage as SRAM arrays (6T cells, row decoder NAND/NOR trees, column muxes, sense amplifiers) with next-pointer fields per entry, head/tail pointer registers per list, and free-list counters; list selection by muxes indexed on output port and virtual channel. SPIDER-specific: 256 bytes per VC per port, one list per output per VC.
+
+- Global wavefront arbiter: Textbook construction: request matrix as AND-OR gate planes, wavefront priority propagation as diagonal carry-like gate chains, grant encoding by priority-encoder trees, rotation state in flip-flops; age comparison by 8-bit subtractor/comparator trees. SPIDER-specific: up to 120 candidates, up to 6 winners, bypass mode without contention.
+
+- Non-blocking crossbar: Textbook construction: per-output mux trees across 80-bit datapath slices - the paper states hand-placed multiplexor cells - with grant signals gating transmission-gate legs (2 transistors per leg) or NAND/NOR muxes. SPIDER-specific: 6 ports, 4.8 GB/s sustained.
+
+- Routing table SRAMs: Textbook construction: table SRAM banks indexed by destination-ID bit fields, meta-ID equality by XOR/AND comparator, output direction registers pipelined into the header. SPIDER-specific: 48 entries over two levels, one full table per neighbor for one-hop-ahead pipelining.
+
+- Credit counters and virtual-channel flow control: Textbook construction: up/down credit counters (adder/subtractor plus flip-flops) with zero comparators gating transmission, VC tag decode by small decoder trees, sideband packing by muxes. SPIDER-specific: 4 VCs, credit sized to 256-byte buffers, 8-bit sideband per micropacket.
+
+- LLP retransmit buffers, sequence counters and CRC generators: Textbook construction: retransmit storage as circular SRAM FIFO with head/tail counters, sequence numbers as counters with equality comparators, CRC as XOR parity trees - the paper notes wide parity cells - and squash/stomp as combinational kill signals rewinding pipeline registers. SPIDER-specific: 16-bit CCITT-CRC, go-back-n window.
+
+- SSD/SSR serializers and synchronizers: Textbook construction: shift-register chains of D flip-flops (about 20-28 transistors each) for 4:1 serialization, double-edge sampling latches on the differential clock, alternating 80-bit holding registers as ping-pong flip-flop banks, dead-cycle insertion by a programmable counter comparator. SPIDER-specific: 20 bits at 400 MBaud, 100 MHz core, board-delayed clock centering.
+
+- Age counters and administration registers: Textbook construction: age incrementers (adder plus register) with saturation comparators at 239/255, admin registers as flip-flop banks with decoded write enables, error counters as saturating up-counters. SPIDER-specific: 256 age levels, programmable aging and cut-through thresholds, port protection and reset fences.
+
+Note: Gate/transistor constructions are textbook-standard; SPIDER-specific published implementation facts are the IBM 0.5 micron CMOS 5L process, about 850,000 gates, 160 mm2 die, 624-pin package, 3.3 V and up to 29 W.
+
+**The architecture**
+
+A load that misses in the R10000 caches goes to the node's Hub. If the line's home is local, the Hub's memory/directory section reads DRAM and directory in parallel - a full directory read-modify-write fits inside the 128-byte line fetch - and replies. If home is remote, the network interface sends a request over CrayLink through SPIDER routers to the home Hub, which checks directory state: unowned or shared lines are supplied directly with the sharer bit-vector updated; a line owned exclusively elsewhere triggers an intervention forwarded to the owner plus a speculative reply to the requestor, so data can come from memory or owner whichever is valid; a busy directory returns a negative acknowledgment and the requestor retries, while backoff messages let a congested home hand intervention generation back to the requestor instead of deadlocking the request network. Writes upgrade shared lines by invalidating exactly the nodes in the bit vector - the network interface expands the compact vector into unicast invalidates. Requests and replies travel on separate virtual channels, messages can adaptively switch virtual channels under congestion, and the protocol tolerates any arrival order. Meanwhile per-page reference counters watch for pages used mostly from another node and interrupt the OS to migrate them with the block transfer engines, poisoning directory entries so TLB shootdown overlaps the copy.
+
+Dataflow:
+
+- Miss: An R10000 cache miss reaches the Hub over SysAD; the processor interface tracks it in that processor's coherent request buffer while the Hub decides whether home is local or remote.
+
+- Home lookup: The home Hub reads memory data and directory entry in parallel; the directory read-modify-write completes within the 128-byte line fetch, so coherence bookkeeping adds no separate memory round trip.
+
+- Intervene or supply: Unowned/shared lines are supplied directly and the sharer vector updated; an exclusively owned line draws an intervention to the owner plus a speculative reply to the requestor; invalidations go only to nodes named in the bit vector.
+
+- Route: Requests and replies use separate virtual channels through SPIDER routers; headers carry destination, next-hop direction, age priority and congestion bits, and messages may adaptively switch virtual channels and arrive out of order.
+
+- Migrate: Reference counters accumulate per page; on threshold imbalance the OS is interrupted, a block transfer engine copies the page under directory poisoning, and TLB entries are dropped lazily by faulting accesses.
+
+- Synchronize: Contended locks and barriers use fetch-and-op at the home Hub's fetch-and-op cache, serializing at 41 ns, instead of cache-line ping-pong through LL/SC.
+
+**Key numbers**
+
+- Announced 7 October 1996 (project Lego / SN0); successor to Challenge and Power Challenge; NCSA took delivery of a 128-processor system with 32 GB at announcement
+
+- Node: 1-2 MIPS R10000 processors (195 MHz, 4 MB secondary cache in the ISCA configuration; 180 MHz / 1 MB also shipped), up to 4 GB coherent memory plus directory memory, one Hub ASIC, single 16 x 11 inch board
+
+- Architecture cap: 512 nodes, 1,024 processors, 1 TB main memory; directory tracks sharers in 16-bit or 64-bit bit vectors, coarse vector (one bit per 8 nodes) beyond 64 nodes, in 8 octants
+
+- Hub ASIC ports: SysAD 0.78 GB/s, memory 0.78 GB/s, XIO 1.56 GB/s, CrayLink 1.56 GB/s (bidirectional totals as tabled); gate counts by section XB 246K, IO 296K, NI 56K, PI 133K, MD 77K (about 808K total by addition)
+
+- SPIDER router: 6 full-duplex ports, 20 data bits per direction at 400 MBaud, 1 GB/s raw and 800 MB/s effective per direction per link, 4.8 GB/s sustained aggregate, 41 ns pin-to-pin wormhole latency (40 ns in the SPIDER paper; recorded as disputed), 4 virtual channels, 256 priority/age levels, 256-byte VC buffers per port
+
+- SPIDER implementation: IBM CMOS 5L 0.5 micron, about 850,000 gates, 160 mm2 die, 624-pin ceramic column grid array, 3.3 V, up to 29 W with all ports active; core at 100 MHz, 80-bit internal datapath
+
+- Topology: bristled fat hypercube (two nodes per router), express links at 32 processors, hierarchical fat hypercube beyond 64 processors; non-bristled reference table gives 371 ns average latency and 410 GB/s bisection at 512 endpoints
+
+- Measured latency (ISCA Table 4): L1 5.1 ns, L2 56.4 ns, local memory 310 ns, 4P remote 540 ns, 16P average remote 726 ns, 64P 867 ns, 128P 945 ns; best-case remote:local about 2:1
+
+- Synchronization: fetch-and-op serialization 41 ns (24.4 million increments/s ceiling); measured fetch-and-increment 23.0 M/s at 32 processors versus 0.09 M/s for LL/SC on the same contended counter
+
+- Page migration: 16 KB page copied node-to-node in under 30 microseconds by block transfer engine, versus 100 microseconds or more for conventional TLB shootdown in a large system
+
+- Large systems: NASA Ames installed the first customer 256-processor single-system-image Origin 2000 in late October 1998 (250 MHz R10000, TOP500 Rmax 101.4 GFLOPS, Rpeak 128 GFLOPS); ASCI Blue Mountain at Los Alamos was built from Origin 2000 phases
+
+- Reliability: SECDED ECC on cache SRAM, main memory and directory DRAM; CRC plus go-back-n hardware retry on router and I/O links; hot-pluggable cabled links; formally verified coherence protocol, no protocol bugs found after verification per the authors
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: directory coherence with a two-processor non-SMP node, so remote bandwidth equals local and remote latency starts near 2:1; an order-insensitive protocol with request forwarding, speculative replies, backoff instead of NAKs and adaptive virtual-channel routing, letting the network be a real packet network; hard-wired, formally verified protocol tables in a single Hub ASIC per node; and NUMA placement as a hardware feature - reference counters, block transfer engines and directory poisoning make page migration cheap enough for the OS to use aggressively. Limits and tradeoffs: latency still doubles to remote memory and grows to 945 ns average at 128 processors, so placement-oblivious SMP code slows down; the home directory serializes contended lines and busy-state NAKs retry under load; hard-wired protocol cannot be fixed in the field; SPIDER routers cost about 850K gates and up to 29 W each; and the architectural 1,024-processor cap was never a shipping configuration - 256 processors was the large customer system of the era. Lineage: descends from Stanford DASH (Lenoski and Laudon were DASH authors) and SGI's Challenge SMPs; contemporaries Sequent NUMAQ, Data General NUMALiiNE and Convex Exemplar X kept SMP-cluster nodes and paid 5:1 to 8:1 remote latency ratios by the authors' comparison. Origin 3000/NUMAflex, Altix and the NUMAlink generations carry the line forward, and directory-plus-router coherence is now the default fabric pattern from multi-socket servers to chiplet interconnects. One-line summary: make the node small, put coherence in one ASIC, and treat local memory as the optimization - not the architecture.
+
+**Honesty / disputes**
+
+Honesty and disputes: (1) SPIDER pin-to-pin latency is 41 ns in Laudon and Lenoski (ISCA 1997) and 40 ns in Galles (Hot Interconnects 1996), with about 50 ns per router including propagation in the latter; both readings are recorded as disputed rather than averaged. (2) Hub port bandwidths are tabled as SysAD 0.78, memory 0.78, XIO 1.56 and CrayLink 1.56 GB/s; the tuning documentation describes the CrayLink as 780 MB/s in each direction and achievable memory bandwidth near 600 MB/s, so the tabled figures read as bidirectional totals - stated as such, not silently halved or doubled. (3) The 512-node / 1,024-processor / 1 TB figures are the architectural cap; the largest documented customer system of the period is NASA Ames' 256-processor machine, and no claim is made that a 1,024-processor Origin 2000 shipped. (4) Hub gate counts by section sum to about 808K by addition; a later retrospective calls it nearly 1 million gates - the section table is used and the sum is labelled arithmetic. (5) CRB/IRB depths, Hub FIFO depths, crossbar width and Hub process are not published in the sources read; Level-3/4 text names those primitives by role and labels cell constructions textbook-standard. (6) Entry year 1996 is by announcement and first deliveries; the definitive architecture paper is ISCA 1997.
+
+**Fact records**
+
+61 fact records appended to fact-records.json in the same run ({'verified': 58, 'disputed': 1, 'unverifiable': 2}); exact quotes live-read from Laudon and Lenoski ISCA 1997, Galles Hot Interconnects 1996 (SPIDER), HPCwire's NCSA delivery report, SGI Origin2000 tuning documentation, TOP500's NASA Ames system page, and the Laudon/Lenoski retrospective.
+
+### Intel ASCI Red — First Teraflops Mesh of Dual Pentium Pro Nodes (1996)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Built by Intel for Sandia National Laboratories and in production use there from late 1996, ASCI Red (ASCI Option Red, the Intel TFLOPS supercomputer) was the first machine of the US Department of Energy Accelerated Strategic Computing Initiative and the first computer to run MP-LINPACK above one teraflop: 1.06 TFLOPS on about three quarters of the machine on 7 December 1996, then 1.34 TFLOPS when the full system was installed in 1997. The architecture is a distributed-memory, message-passing MIMD mesh of dual-processor nodes: the design table lists 4,536 compute nodes and 9,216 Pentium Pro processors in total, each compute node pairing two 200 MHz Pentium Pros with 128 Mbytes of ECC DRAM as delivered, all joined by a custom Interconnection Facility (ICF) in a 38 x 32 x 2 split-plane mesh. Almost everything except two ASICs is commodity: the Network Interface Chip (NIC) on each node and the Mesh Router Chip (MRC) on the backplanes are the custom silicon, and they are what turn nine thousand desktop processors into one machine with 800 MB/sec bidirectional node-to-node bandwidth and over 51 GB/sec of cross-section bandwidth. A lightweight compute-node kernel (Cougar, Intel's version of Sandia and UNM's Puma) and the Portals communication layer complete the design: no shared memory across nodes, no Unix on the compute partition, and reliability engineered in through hot-swap, spares and routing around failed router chips.
+
+Why it matters: ASCI Red proved the commodity-processor era of supercomputing at full scale. The DOE needed science-based stockpile stewardship without nuclear testing and a path to 100 TFLOPS; Intel's red track bet on densely packaged, highly integrated massively parallel machines built from commercial off-the-shelf microprocessors, against the blue track's clusters of high-end off-the-shelf systems. The bet paid: first past a teraflop in December 1996, 1.34 TFLOPS fully installed, still the fastest machine in the world for several years, and after a 1999 processor and memory upgrade it reached 2.38 TFLOPS before decommissioning in 2006. Its limits are the mesh-MPP limits: performance is bought with explicit message passing and problem decomposition, the second processor in each node is a design tension (ignore it, spend it as a communication coprocessor, or thread across it), memory bandwidth per node (533 MB/sec) is thin next to 400 MFLOPS of node peak, and nine thousand processors make failure a routine event that the whole RAS apparatus exists to absorb. The lineage runs from Intel's iPSC, Delta and Paragon MPPs through ASCI Red to Sandia's Red Storm, and its deeper legacy is the template every later top machine followed: commodity cores, a custom low-latency network, a lightweight compute kernel, and partitions that keep Unix off the nodes doing arithmetic.
+
+**Building blocks**
+
+- Dual-Pentium-Pro compute node: Two 200 MHz Pentium Pro processors share one memory system per node, although the processor bus supports coherency for up to four. Each processor decodes IA-32 into micro-operations executed out of order by data availability, completes up to three uops per cycle with at most one floating-point operation, and peaks at 200 MFLOPS because a floating-point result can retire every cycle. The pair is a deliberate tension: ignore the second CPU, spend it as a communication coprocessor, or thread across both.
+
+- Kestrel board (two nodes per board): Compute and service partitions use Kestrel boards holding two complete compute nodes, four processors total. The outer node's NIC connects to the inner node's NIC, which connects to a backplane MRC, so dense packaging costs one extra NIC hop instead of a second backplane port. Each node keeps its own flash ROM (node confidence tests and BIOS) and simple I/O through a PCI bridge, plus a node maintenance port into the cage Ethernet.
+
+- Eagle board (I/O and system node): I/O and system partitions use Eagle boards: two Pentium Pros, two PCI interfaces at 133 MB/sec each, up to three long-form PCI adapters for Ultra-SCSI, HiPPI, ATM, FDDI and custom I/O, and base RS232, 10 Mbit Ethernet and differential fast-wide SCSI. Eagle memory uses four rows of four interleaved DRAM banks (64 Mbytes to 1 Gbyte) against Kestrel's two rows, because I/O nodes need capacity and adapter bandwidth, not density.
+
+- Interleaved ECC DRAM subsystem: Both boards build memory from Intel's commodity 82453 Pentium Pro chipset: independently controlled, sequentially interleaved DRAM banks, each 72 bits wide (64 data plus 8 ECC for single-bit correction and multi-bit detection), implemented as pairs of 36-bit SIMMs. Up to 533 MB/sec processor-to-memory is the node's real ration: a 400 MFLOPS node with half a gigabyte per second of memory bandwidth lives or dies on cache blocking.
+
+- Network Interface Chip (NIC): The first of the two custom ASICs. One NIC per node interfaces the node's memory bus to the mesh, can chain to another NIC for dense boards, carries the same virtual-lane capability as the router so chained nodes contend less, and holds ten independent performance counters. With the exception of the NIC, the Sandia lessons paper notes, every component on the Kestrel board is a commodity part - the NIC is where commodity ends.
+
+- Mesh Router Chip (MRC): The second custom ASIC, sitting on the system backplane and routing messages across the machine. Six ports (two directions each for X, Y and Z) at up to 800 Mbytes/sec bidirectional per port, four virtual lanes per port sharing bandwidth so four message streams can pass through one port at once. Two MRC cards of four chips per card cage implement a cube and provide the front and back planes of the split-plane mesh.
+
+- Dual-plane 38 x 32 x 2 mesh and disconnect cabinets: Cabinets cable in X to neighbours and in Y under the floor to the next row, forming 38 x 32 x 2. The dual plane doubles aggregate bandwidth and lets Z-X-Y-Z routing step around a failed router chip. Disconnect cabinets at each end let operators physically cut the X-mesh cables, isolating an end block with its own disk system so classified disks are never attached to an outside network, as DOE security rules required.
+
+- Partitioned software: Cougar, Portals, TFLOPS OS, SPS: Compute nodes run Cougar (Intel's version of Puma), under half a megabyte: a Q-Kernel that alone touches communication hardware and interrupts, a user-space process control thread, and the application. Portals give user-accessible windows into remote address spaces so MPI and NX transfers avoid kernel copies. Service, I/O and system nodes run the distributed TFLOPS OS Unix as a single system image, and patch service boards report every cage to the SPS console over a separate RAS Ethernet.
+
+Special piece: The NIC and MRC pair, and what they let Intel not build. Every flop comes from a desktop processor and every byte of DRAM from commodity SIMMs; the only custom silicon is the network interface and the mesh router, plus the discipline of a sub-megabyte compute kernel. That inversion - spend ASIC effort only where commodity parts cannot go, on bandwidth, virtual lanes and fault-tolerant routing - is the piece that made 9,216 processors behave as one 1.34 TFLOPS machine instead of a warehouse of PCs, and it is the template later supercomputers kept.
+
+**Inside the signature blocks (Level-2)**
+
+#### The Kestrel dual-node board and its NIC chain
+
+One Kestrel board is two complete compute nodes. Each node: two 200 MHz Pentium Pros on a bus that could cohere four, an 82453 memory subsystem of two rows of four interleaved 72-bit ECC DRAM banks (32 to 256 MB supported, 128 Mbytes delivered), flash ROM with node confidence tests and BIOS behind a PCI bridge, a node maintenance serial port, and one NIC. The two NICs chain: outer node NIC to inner node NIC to the backplane MRC through the ICF link, so a board presents one mesh attachment for four processors. Virtual lanes on the NIC mirror the router's, so the two nodes' streams share the chained link with the same contention behaviour as a router port. The second processor per node is software-configurable per job: ignored (all memory and bandwidth to one rank), communication coprocessor (the configuration that cut measured MPI round-trip latency from 68 to 41 microseconds), or threaded through compiler parallelism or the COP dispatch interface with shared globals but no system calls from the coprocessor routine. Intel and Sandia publish no NIC internal queue depths, DMA descriptor counts or gate counts in the sources read; the NIC's published internals are its role, its chaining, its virtual lanes and its ten performance counters.
+
+Trace: One halo exchange from a compute rank, step by step: (1) the rank finishes a timestep on local data, its working set blocked for the 256 Kbyte L2 and 533 MB/sec DRAM path; (2) it posts an MPI send of the boundary layer, which the MPI library turns into a Portals put into the neighbour rank's portal window; (3) the Q-Kernel, the only component allowed to touch communication hardware, hands the transfer to the NIC, which reads the buffer from node memory over the memory bus; (4) if the rank sits on the outer node, its NIC forwards through the inner node's NIC on a virtual lane, contending with the inner node's own traffic lane by lane rather than packet by packet; (5) the inner NIC drives the ICF link to the backplane MRC at up to 400 MB/sec unidirectional (360 sustainable in the ICF figure); (6) routers carry it across the mesh and the destination NIC writes it straight into the receiving rank's address space, no kernel copy at either end; (7) completion returns asynchronously while the rank computes the interior. Measured end to end, that path sustained 290 Mbytes/sec unidirectional out of a node under MPI in one published measurement - below the 360 sustainable link figure, the difference being protocol and memory-system cost.
+
+Bottleneck: The Kestrel/NIC design relieves the cost and density bottleneck: commodity processors, chipset and SIMMs, two nodes per board, one backplane attachment per four processors, and a sub-megabyte kernel so almost all of 128 Mbytes belongs to the application. The new bottlenecks are memory bandwidth (533 MB/sec feeding 400 MFLOPS of peak), the chained outer node sharing the inner node's link, and software latency: 41 to 68 microsecond MPI round trips on links whose wire time is a small fraction of that, which is why spending a whole second processor as communication coprocessor was worth 27 microseconds.
+
+Numbers: Two nodes and four processors per Kestrel board; 200 MHz, 200 MFLOPS peak per processor, 400 MFLOPS per node; 8 Kbyte I-cache, 8 Kbyte D-cache, 256 Kbyte L2, 32-byte lines; 128 Mbytes delivered per node (32 to 256 MB supported); 533 MB/sec processor-to-memory; NIC-MRC 800 MB/sec bidirectional peak, 700 sustainable, 400 unidirectional, 360 sustainable; ten NIC counters, two per processor; Cougar under 0.5 Mbyte; MPI measured 290 Mbytes/sec unidirectional, 41/68 microsecond round trip with/without communication coprocessor. NIC queue depths, descriptor counts and gate counts are not published in the sources read.
+
+Sources: Mattson and Henry, An Overview of the Intel TFLOPS Supercomputer, Intel Technology Journal Q1 1998 (Kestrel board, Pentium Pro, Portals, Cougar sections and Table 2); Christon et al., ASCI Red experiences and lessons learned, Sandia 1997 (commodity-parts observation); Warren, Pentium Pro Inside, 1997 Gordon Bell entry (measured MPI bandwidth and latency).
+
+#### The Mesh Router Chip and the dual-plane ICF
+
+The Interconnection Facility is two custom components and a topology. MRCs sit on the backplanes: six ports per chip (two directions each for X, Y and Z), up to 800 Mbytes/sec bidirectional per port, four virtual lanes per port equally sharing bandwidth so as many as four message streams can pass through an MRC on any port at once, reducing contention and using aggregate bandwidth better. Per card cage, two MRC cards of four MRCs implement a cube topology and provide the back and front planes of the split-plane mesh plus the node-board connection points; eight node boards share the cage. Cabinets connect in X to adjacent cabinets and in Y by cables run under the floor, building 38 x 32 x 2. Routing is Z-X-Y-Z: the leading and trailing Z hops move between planes, so a bad mesh router chip can be bypassed without system failure, and on-line spare compute nodes can be mapped in. Disconnect cabinets let the X cables be physically pulled to isolate either end with its own I/O subsystem and SPS station. Intel publishes no MRC buffer depths, arbitration policy, per-hop latency or gate count in the sources read; what is published is port count, bandwidth (peak and sustainable), virtual lanes, routing order and the RAS behaviour built on them.
+
+Trace: One message across the full machine: (1) a NIC injects the message into its cage's MRC on one mesh plane, choosing a virtual lane; (2) the first Z hop may cross to the other plane if that path avoids congestion or a failed router; (3) X hops move cabinet to cabinet along the row, each MRC forwarding on the same virtual lane discipline, four streams interleaving per port; (4) Y hops cross rows through the under-floor cables; (5) the final Z hop lands on the destination plane and cage, and the destination MRC delivers to the inner NIC of the target Kestrel board, which forwards to the outer NIC if the rank lives there; (6) if a router on the natural path has failed, Z-X-Y-Z routing steps around it in the other plane and the job continues, while the patch service board reports the failure to SPS and the backplane is hot-swapped under power. Across the two 32 x 38 planes the aggregate cross-section bandwidth is 51.6 GB/sec bidirectional, against 800 MB/sec at any one node - bisection, not injection, is what the dual plane buys.
+
+Bottleneck: The dual-plane mesh relieves aggregate bandwidth and single-point-of-failure bottlenecks: two planes double cross-section bandwidth to over 51 GB/sec and give every route a detour, and virtual lanes relieve head-of-line contention inside each port. The new bottlenecks are bisection scaling (a mesh's cross-section grows as the square of its linear size while node count grows as the cube of the problem, so global transposes and all-to-all traffic remain expensive), diameter latency across 38 by 32 hops, and the classified/unclassified split, which deliberately wastes the middle of the machine as a switchable buffer between two security domains.
+
+Numbers: 38 x 32 x 2 topology; MRC six ports, 800 Mbytes/sec bidirectional per port, four virtual lanes per port; MRC-MRC links 800 bidirectional and 400 unidirectional, sustainable equal to peak in the ICF figure; NIC-MRC sustainable 700 bidirectional, 360 unidirectional; cross-section 51.6 GB/sec bidirectional; eight node boards and two four-MRC cards per card cage, four cages per cabinet, 85 cabinets, 616 ICF backplanes, 308 patch service boards; 16 on-line hot spare compute nodes. MRC buffer depths, arbitration and per-hop latency are not published in the sources read.
+
+Sources: Mattson and Henry, An Overview of the Intel TFLOPS Supercomputer, Intel Technology Journal Q1 1998 (Interconnection Facility, packaging and RAS sections, Figure 4 bandwidths, Table 2); Benner et al., Capability Computing on Red Storm, Sandia SAND2007-2387C, and Stevenson et al., 7X Performance Results Final Report, CUG 2008 (later production configuration, upgrade and decommissioning).
+
+**Down to the primitives (Level-3)**
+
+#### The Kestrel dual-node board and its NIC chain
+
+The node decomposed into primitives. Published parameters are processor, cache, memory and link rates; NIC internal depths are not published in the sources read and are named by role only.
+
+- Out-of-order micro-operation core (Pentium Pro): Each processor breaks IA-32 instructions into micro-operations and executes them by data availability, completing up to three uops per cycle with one floating-point operation, a floating-point result retiring every cycle at 200 MHz for 200 MFLOPS peak. Two such cores share the node; the bus could cohere four.
+
+- Cache hierarchy and line buffers: 8 Kbyte instruction and 8 Kbyte data L1 caches on chip, 256 Kbyte L2 packaged with the CPU in a dual-cavity PGA, 32-byte lines throughout. With 533 MB/sec of DRAM bandwidth behind them, these SRAM arrays and their fill buffers are where node performance is actually decided.
+
+- DRAM bank interleaving and ECC checkers: Two rows of four independently controlled, sequentially interleaved banks per Kestrel node, each bank 72 bits wide from two 36-bit SIMMs: 64 data bits plus 8 ECC bits giving single-bit correction and multi-bit detection on every access, sequenced by the commodity 82453 chipset.
+
+- Memory-bus interface and DMA engine (NIC): The NIC sits between the node's memory bus and the mesh, moving Portals transfers between application buffers and ICF links without kernel copies. Descriptor counts and queue depths are not published; its published face is bandwidth, chaining, virtual lanes and counters.
+
+- Virtual-lane queues and link arbiters: Four virtual lanes share each link on NIC and MRC alike, so outer-node traffic chained through the inner NIC interleaves with inner-node traffic lane by lane. Lane buffer depths and arbitration policy are not published in the sources read.
+
+- NIC-to-NIC chain port: A second link face on the NIC lets one NIC connect to another instead of to a router, which is what packs two nodes behind one backplane attachment on a Kestrel board. The outer node pays one extra hop and shares the inner node's 800 MB/sec bidirectional link.
+
+- Performance counters: Ten independent counters in the NIC count communication events; each Pentium Pro adds two counters for events such as floating-point operations, cache line loads and data memory references. At 4,536 nodes, counters are how performance work scales.
+
+- Boot, confidence-test and maintenance path: Flash ROM per node holds node confidence tests and BIOS behind a PCI bridge, with a node maintenance serial port into the cage Ethernet and patch service board. This is the primitive that lets a dead node be diagnosed and hot-swapped while the rest of the mesh keeps running.
+
+Note: Node-specific published numbers are the rates and capacities above; NIC queue depths, DMA descriptor counts and gate counts are not published in the sources read, so primitives inside the NIC are named by role, never sized by invention.
+
+#### The Mesh Router Chip and the dual-plane ICF
+
+The router and mesh decomposed into primitives. Published parameters are ports, bandwidths, virtual lanes and topology; buffer depths, arbitration and per-hop latency are not published in the sources read.
+
+- Six-port router crossbar: Each MRC routes among six ports, two directions each for X, Y and Z, at up to 800 Mbytes/sec bidirectional per port. The crossbar is the whole chip's reason to exist: every message in the machine passes through a chain of these switching decisions.
+
+- Virtual-lane input queues: Four virtual lanes per port equally share total bandwidth, so as many as four message streams can pass through an MRC on any given port at any time. Lanes are the contention primitive: a blocked stream stalls its lane, not the port. Depths are not published.
+
+- Dimension-order routing FSM (Z-X-Y-Z): Routing state machines steer messages dimension by dimension, with Z hops at both ends to move between the two mesh planes. The same order that makes routing simple makes fault bypass possible: step to the other plane, route around the bad chip, step back.
+
+- Link interfaces (ICF links): NIC-MRC and MRC-MRC links run 400 MB/sec unidirectional and 800 bidirectional; sustainable figures are 360/700 for NIC-MRC and full rate MRC-MRC in the ICF figure. X links cable cabinet to cabinet, Y links run under the floor between rows.
+
+- Cube of eight MRCs per card cage: Two MRC cards of four chips per cage implement a cube topology and provide the front and back planes of the split-plane mesh plus node-board connection points for the cage's eight boards. The cage, not the cabinet, is the unit of mesh construction and of RAS monitoring.
+
+- Dual-plane topology as a primitive: Two 38 x 32 planes give 51.6 GB/sec of bidirectional cross-section bandwidth and a detour around any single router failure. The plane pair is also the security primitive: disconnect cabinets cut the X cables to isolate a classified end with its own disks.
+
+- Patch service board and RAS Ethernet: One PSB per eight-board card cage monitors boards and reports to the SPS console over a separate Ethernet, driving diagnostics and replacement of failed units. 308 PSBs, 616 ICF backplanes, 1,540 power supplies and 640 disks are all hot-swappable under power.
+
+- Spare-node mapping: Sixteen on-line hot spare compute nodes can be mapped into the system without interruption, so a failed node costs a job restart on a spare, not a machine outage. Combined with checkpointing full memory in about five minutes, spares turn node failure into a scheduling event.
+
+Note: Router-specific published numbers are ports, lanes, bandwidths and topology; MRC buffer depths, arbitration policy, per-hop latency and gate count are not published in the sources read, so internal primitives are named by role only.
+
+**Down to the gates (Level-4)**
+
+#### The Kestrel dual-node board and its NIC chain
+
+Gate-level decomposition. Node-specific facts are the published rates, capacities and counts; cell constructions are textbook-standard and labelled as such, not layout facts about Intel's NIC or the Pentium Pro.
+
+- Out-of-order micro-operation core: Textbook construction: decode ROMs and microcode sequencers (transistor present/absent per ROM bit, FSM counters), reservation-station CAMs (SRAM cell plus XOR match logic per entry) waking uops by tag broadcast, reorder-buffer SRAM arrays with head/tail pointer counters, and ALU/FPU datapaths of full adders (two half adders: XOR/AND/OR gates) and multiplier arrays. Node-specific: up to three uops complete per cycle, one floating-point result retires per cycle at 200 MHz.
+
+- Cache hierarchy and line buffers: Textbook construction: 6T SRAM cells (cross-coupled inverter pair plus two access transistors) with row decoders (priority-encoder trees), column muxes (transmission gates, 2 transistors per input leg) and sense amplifiers; tag arrays with XOR comparators and AND reduction for hit detection; fill buffers as flip-flop registers (D flip-flop about 20-28 transistors, two cross-coupled latch stages). Node-specific: 8 Kbyte I, 8 Kbyte D, 256 Kbyte L2, 32-byte lines.
+
+- DRAM bank interleaving and ECC checkers: Textbook construction: DRAM cells of one transistor plus one capacitor per bit (unlike 6T SRAM), row decoders, column muxes and sense amplifiers in the SIMMs; in the chipset, per-bank timing FSMs with terminal-count comparators, interleave address muxes, and ECC syndrome logic as XOR trees over the 72-bit word feeding correction muxes. Node-specific: two rows of four banks, 64 data plus 8 ECC bits, single-bit correct, 533 MB/sec.
+
+- Memory-bus interface and DMA engine (NIC): Textbook construction: descriptor and data FIFOs as register/SRAM arrays with read/write pointer counters (adder plus flip-flops) and full/empty comparators (XOR/AND trees); bus arbiters as priority-encoder gate trees; address counters incrementing through application buffers. Node-specific: Portals transfers land in user address space with no kernel copy; depths unpublished.
+
+- Virtual-lane queues and link arbiters: Textbook construction: one FIFO per lane (pointer counters, full/empty comparators), credit or occupancy counters per lane, and a rotating-priority arbiter (priority encoder plus state flip-flops) granting the shared link lane by lane. Node-specific: four lanes per link on NIC and MRC; depths and policy unpublished.
+
+- NIC-to-NIC chain port: Textbook construction: a second link interface of output muxes selecting local versus chained traffic, input demuxes steering by destination, and synchronizer flip-flop pairs where clock domains meet. Node-specific: outer NIC chains through inner NIC to one backplane attachment per Kestrel board.
+
+- Performance counters: Textbook construction: binary up-counters (adder chains feeding flip-flop registers, or toggle flip-flop chains) with event-select muxes choosing which signal increments each counter and readback muxes to the processor bus. Node-specific: ten counters in the NIC, two per Pentium Pro.
+
+- Boot, confidence-test and maintenance path: Textbook construction: flash ROM arrays (floating-gate transistors, charge stored per bit), PCI bridge state machines (flip-flop state registers plus NAND/NOR next-state logic, NAND2 being 4 transistors), and serial-port shift registers. Node-specific: confidence tests and BIOS in flash, maintenance port into cage Ethernet.
+
+Note: Gate and transistor constructions above are textbook-standard, labelled as such; Intel publishes no NIC gate count, queue depth or cell-level structure in the sources read, and none is claimed here.
+
+#### The Mesh Router Chip and the dual-plane ICF
+
+Gate-level decomposition. Router-specific facts are the published ports, lanes, bandwidths and topology; cell constructions are textbook-standard and labelled as such, not layout facts about the MRC.
+
+- Six-port router crossbar: Textbook construction: per-output mux trees across the six inputs (transmission-gate legs, 2 transistors per input leg, or NAND/NOR mux trees) replicated per bit slice, with output arbiters as priority-encoder gate trees holding rotating-priority state in flip-flops. Router-specific: six ports, 800 Mbytes/sec bidirectional per port.
+
+- Virtual-lane input queues: Textbook construction: four FIFO arrays per port (SRAM or register arrays, pointer counters, full/empty comparators), occupancy counters, and lane arbiters granting the crossbar so one blocked stream stalls only its lane. Router-specific: four lanes per port equally sharing bandwidth; depths unpublished.
+
+- Dimension-order routing FSM (Z-X-Y-Z): Textbook construction: header field comparators (XOR match plus AND reduction) testing whether each dimension is complete, state flip-flop registers sequencing Z, then X, then Y, then Z, and combinational NAND/NOR next-state logic (everything reduces to NAND/NOR; NAND2 is 4 transistors, NOR2 is 4). Router-specific: Z-X-Y-Z order enables bypass of a bad router chip.
+
+- Link interfaces (ICF links): Textbook construction: output registers and drivers, input synchronizers (paired flip-flops) where link and router clocks meet, and width-conversion mux/demux trees between link width and internal datapath. The electrical layer itself is analogue and bottoms out at transistors, not logic gates. Router-specific: 400 MB/sec unidirectional, 800 bidirectional, sustainable 360/700 NIC-MRC and full rate MRC-MRC.
+
+- Cube of eight MRCs per card cage: Textbook construction at board level: the cube is wiring, not gates - backplane traces and connectors joining eight router crossbars so each cage presents both mesh planes and eight node attachments; the gate content is the MRCs themselves. Cage-specific: two cards of four MRCs, eight node boards, one patch service board.
+
+- Dual-plane topology as a primitive: No gates: the planes are a graph property. Its circuit shadow is duplicated link interfaces and the Z-hop muxing in each router that selects plane. System-specific: 38 x 32 x 2, 51.6 GB/sec bidirectional cross-section, disconnect cabinets physically cutting X cables for classified isolation.
+
+- Patch service board and RAS Ethernet: Textbook construction: sensor comparators (voltage/temperature thresholds as analogue comparators bottoming out at transistors), status registers of flip-flops, an Ethernet MAC of FIFOs, CRC shift registers (XOR feedback) and FSM controllers. System-specific: one PSB per cage reporting to SPS over a separate RAS Ethernet; 308 PSBs.
+
+- Spare-node mapping: Textbook construction: configuration registers (flip-flop arrays) holding the logical-to-physical node map, address comparators and remap muxes steering a logical mesh position to a spare node's NIC. System-specific: 16 on-line hot spares mappable without interruption.
+
+Note: Gate and transistor constructions above are textbook-standard, labelled as such; Intel publishes no MRC gate count, buffer depth, arbitration policy or per-hop latency in the sources read, and none is claimed here.
+
+**The architecture**
+
+The machine is four logical partitions on one mesh: a compute partition of Kestrel nodes running only parallel applications under Cougar; a service partition presenting the single-system-image Unix face to users; I/O partitions of Eagle nodes driving two independent 1 Tbyte RAID disk systems (switchable so classified disks never touch an outside network); and a system partition that boots the machine. Inside a compute node, the two Pentium Pros share the 82453 memory subsystem; the programmer chooses per job whether the second processor is ignored, used as a communication coprocessor, or used through a threads/COP model with shared globals. Between nodes there is no shared memory at all: applications call MPI (a full MPI 1.1) or the NX subset, both layered on Portals, where a portal is a user-accessible window into another process's address space, so transfers land directly in application buffers with no kernel copy. A message leaves node memory through the NIC, crosses to a backplane MRC, and routes dimension by dimension (Z-X-Y-Z, the extra Z hop letting traffic step between the two mesh planes and around a failed router) over links rated 400 MB/sec unidirectional, 800 MB/sec bidirectional, with four virtual lanes sharing each port so up to four message streams can pass through a router port at once. Packaging is part of the architecture: eight node boards and two MRC cards (four MRCs each, implementing the cube and the two mesh planes) per card cage, four cages per eight-foot cabinet, 85 cabinets, X links cabled cabinet-to-cabinet and Y links run under the floor, every major component hot-swappable under power, patch service boards reporting to the SPS console over a separate Ethernet. Measured reality was less than the link rating: one published MPI measurement found 290 Mbytes/sec unidirectional out of a node and 41 to 68 microsecond round-trip latencies depending on whether the second CPU worked as communication coprocessor, which is exactly the gap Portals and Cougar existed to narrow.
+
+Dataflow:
+
+- Compute: A parallel job launched by yod runs one application process per node (or per processor in virtual-node use) under Cougar; each rank computes on its 128 Mbytes of local DRAM, cache-blocked against 256 Kbyte L2 caches and 533 MB/sec of memory bandwidth.
+
+- Send: MPI or NX calls descend to Portals: the send is posted into a portal window in the destination process's address space, the Q-Kernel and NIC move data from node memory onto the mesh without a kernel-space copy, and completion is asynchronous with buffering in application data space.
+
+- Route: The inner Kestrel NIC hands the message to a backplane MRC; routers forward it dimension by dimension in Z-X-Y-Z order over 400 MB/sec unidirectional links, one of four virtual lanes per port, stepping between mesh planes when a router is bad.
+
+- Receive: The destination NIC delivers into the portal window; the receiving rank matches the message from its application buffer. Published MPI round-trip latency was 41 microseconds with a communication coprocessor, 68 without - software path, not wire time, dominates.
+
+- I/O: Checkpoint and file traffic leave the compute partition for Eagle I/O nodes and the two 1 Tbyte RAID subsystems at 1.0 Gbytes/sec per subsystem, enough to checkpoint all of system memory in about five minutes; service nodes carry logins, compilers and batch (NQS).
+
+- Survive: Patch service boards watch each card cage and report to SPS over the RAS Ethernet; failed nodes, disks, power supplies or backplanes are hot-swapped under power, on-line spare compute nodes are mapped in, and only the application using a failed component shuts down.
+
+**Key numbers**
+
+- First teraflop: 1.06 TFLOPS MP-LINPACK on 7 December 1996 with about three quarters of the machine (7,264 processors in the record table); 1.34 TFLOPS in June 1997 fully installed; TOP500 November 1997 lists 9,152 cores, Rmax 1,338 GFLOPS, Rpeak 1,830.4 GFLOPS
+
+- Design table (Intel overview): 4,536 compute nodes, 32 service, 32 disk I/O, 2 system (boot) and 10 network nodes; 9,216 Pentium Pro processors total; 85 cabinets; 1,600 square feet. Later Sandia production accounting counts 4,510 compute nodes (1,166 classified end, 2,176 switchable middle, 1,168 unclassified end) - configurations moved over the machine's life, see honesty note
+
+- Compute node: two 200 MHz Pentium Pro processors (200 MFLOPS peak each, 400 MFLOPS per node), 8 Kbyte I-cache and 8 Kbyte D-cache plus 256 Kbyte L2 per processor, 32-byte cache lines; node memory 32 to 256 MB supported, delivered with 128 Mbytes per node
+
+- Memory system: Intel 82453 chipset, independently controlled sequentially interleaved DRAM banks, 72-bit banks (64 data plus 8 ECC, single-bit correct, multi-bit detect), up to 533 MB/sec processor-to-memory; system RAM is quoted as 594 Gbytes in the abstract and table and 596 Gbytes in the text of the same Intel paper, and 567 GBytes for the compute partition in the Sandia lessons paper - recorded as disputed, not merged
+
+- Interconnect: 38 x 32 x 2 split-plane (dual-plane) mesh; node-to-node 800 MB/sec bidirectional (400 MB/sec unidirectional, sustainable figures in the ICF figure: 700 bidirectional and 360 unidirectional for NIC-MRC, full rate MRC-MRC); bidirectional cross-section bandwidth 51.6 GB/sec
+
+- Mesh Router Chip: six ports (two directions each for X, Y, Z), up to 800 Mbytes/sec bidirectional per port, four virtual lanes per port sharing the bandwidth, Z-X-Y-Z routing to bypass a bad router chip; two MRC cards of four MRCs per card cage implement the cube and both mesh planes
+
+- Network Interface Chip: one per node between the memory bus and the MRC; Kestrel boards chain outer-node NIC to inner-node NIC to backplane MRC; virtual-lane capability on the NIC as on the MRC; ten independent performance counters (Pentium Pro has two per processor)
+
+- Eagle I/O node: two 200 MHz Pentium Pros, two PCI interfaces at 133 MB/sec each, up to three long-form PCI adapters (Ultra-SCSI at 40 MB/sec hardware rate, HiPPI, ATM, FDDI), base RS232, 10 Mbit Ethernet and differential fast-wide SCSI; RAID I/O bandwidth 1.0 Gbytes/sec per subsystem, two 1 Tbyte subsystems
+
+- Software: Cougar lightweight kernel under half a megabyte on compute nodes (Q-Kernel, process control thread, application); TFLOPS OS distributed Unix single system image on service, I/O and system partitions; Portals low-level communication, full MPI 1.1 preferred, NX subset for Paragon codes; yod job launcher, showmesh monitor
+
+- Measured communication (published MPI measurement): 290 Mbytes/sec unidirectional bandwidth out of one node; round-trip latency 68 microseconds, or 41 microseconds with the second CPU as communication coprocessor
+
+- Reliability targets and machinery: application mean time between failure target over 50 hours, over four weeks continuous operation with at least 97 percent of resources available; hot-swappable compute nodes, 16 on-line hot spares, 640 disks, 1,540 power supplies, 616 ICF backplanes, 308 patch service boards; checkpoint of full system memory in about five minutes at the available I/O bandwidth
+
+- Upgrade and retirement: 1999 processor and memory upgrade (333 MHz Pentium II-class processors; Sandia tables say Pentium II Xeon, secondary sources say Pentium II OverDrive - naming recorded as disputed) raised MP-LINPACK to 2.38 TFLOPS; decommissioned in 2006 after completing the 7X acceptance runs for Red Storm
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: commodity processors at teraflop scale with custom silicon spent only on the network (NIC plus MRC); the split-plane mesh whose Z-X-Y-Z routing makes router failure a detour, not an outage; the partitioned software model (sub-megabyte Cougar and Portals on compute nodes, single-image Unix elsewhere) that later lightweight-kernel practice inherited; and RAS as architecture (hot-swap everything, spares, per-cage monitoring, five-minute full-memory checkpoint) rather than as operations folklore. Limits and tradeoffs: explicit message passing puts decomposition and halo exchange on the programmer; 533 MB/sec of node memory bandwidth against 400 MFLOPS of node peak makes cache blocking mandatory; MPI latency of 41 to 68 microseconds shows software path dominating wire time, sometimes worth a whole processor as communication coprocessor; mesh bisection (51.6 GB/sec) throttles global communication patterns; the classified/unclassified split strands the switchable middle section between two security domains; and nine thousand processors guarantee routine component failure. Lineage: descended from Intel's iPSC, Delta and Paragon MPPs (the design was based on the Paragon, and TFLOPS OS is the Paragon OS ported; Cougar descends from Sandia and UNM's SUNMOS and Puma, Portals from the same Sandia/UNM line). It held the world performance record for several years, was upgraded in 1999 to 2.38 TFLOPS, and was decommissioned in 2006 after the 7X runs that accepted its successor, Cray and Sandia's Red Storm, which kept the distributed-memory mesh and lightweight-kernel ideas at larger scale. One-line summary: nine thousand desktop Pentium Pros, two custom network ASICs, a dual-plane mesh and a sub-megabyte kernel - the machine that proved commodity parts could break the teraflop barrier.
+
+**Honesty / disputes**
+
+Honesty and disputes: counts in this entry are configuration- and date-specific and are not merged. The Intel design table lists 4,536 compute nodes and 9,216 total Pentium Pros; the June 1997 MP-LINPACK run used 9,152 processors; later Sandia production accounting counts 4,510 compute nodes (1,166 classified, 2,176 switchable, 1,168 unclassified) and 9,020 compute processors. System RAM is 594 Gbytes in the Intel abstract and table, 596 Gbytes in the same paper's text, and 567 GBytes of compute-partition memory in the Sandia lessons paper; all three are recorded, none silently preferred. The 1999 upgrade processors are Pentium II Xeon 333 MHz in Sandia tables and Pentium II OverDrive in secondary sources; the entry says Pentium II-class and records the naming as disputed. Intel publishes no NIC or MRC queue depths, buffer sizes, arbitration policy, per-hop latency or gate counts in the sources read, so Level-3 primitives inside those ASICs are named by role and Level-4 constructions are textbook-standard, labelled as such, never presented as ASCI Red layout facts. The 290 Mbytes/sec and 41/68 microsecond figures are one published MPI measurement, not an Intel specification. Peak arithmetic: 9,072 compute processors at 200 MFLOPS is 1.81 TFLOPS, consistent with the quoted 1.8 TFLOPS system peak; the 1,830.4 GFLOPS TOP500 Rpeak corresponds to the 9,152 processors in that run.
+
+**Fact records**
+
+56 fact records appended to fact-records.json in the same run ({'verified': 51, 'disputed': 3, 'unverifiable': 2}); exact quotes live-read from Mattson and Henry, Intel Technology Journal Q1 1998, Christon et al. Sandia 1997, Stevenson et al. CUG 2008, TOP500 November 1997, and Warren 1997.
+
+### Fujitsu VPP5000 — Vector-Parallel PEs on a Distributed Crossbar (1999)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Introduced in April 1999 with deliveries slated for December 1999, Fujitsu's VPP5000 series was the last and fastest of the VPP vector-parallel line: a distributed-memory machine of up to 512 processing elements (PEs), each PE a complete vector computer with its own VLIW scalar unit, a 16-lane vector unit peaking at 9.6 GFLOPS, up to 16 GB of SDRAM and a Data Transfer Unit (DTU), all PEs joined by a fully distributed crossbar network carrying 1.6 GB/s in each direction per PE. A standard system ran 4 to 128 PEs (1.229 TFLOPS peak), 512 PEs by custom order for 4.915 TFLOPS, and a single-PE departmental model, the VPP5000/U, sold the same PE as a standalone vector server. Where the commodity-cluster machines of the same years (ASCI Red, Blue Gene) scaled by replicating cheap scalar nodes, the VPP5000 scaled the opposite way: make one node a 9.6 GFLOPS vector engine with 72.8 GB/s of local memory bandwidth, then give every pair of nodes a crossbar path so parallel programs could treat remote memory almost like a slower local bank.
+
+Why it matters: the VPP5000 is the purest statement of the Japanese vector-parallel answer to the massively parallel era, and the direct contemporary rival of NEC's SX-5 and the Earth Simulator's SX-6 nodes. Its numbers show what that answer bought: a single PE ran the order-1000 LINPACK at 8,759 MFLOPS, about 91 percent of its 9.6 GFLOPS peak, and a 56-PE Nagoya system sustained 492 of 537.6 GFLOPS on TOP500, again about 91 percent, efficiencies commodity clusters of 1999 could not approach. The architectural ideas that outlived it are the configurable vector register file (the same total storage reshaped between many short registers and few long ones, an idea RISC-V vector length agnosticism later generalized), the DTU's one-sided strided put/get into a virtual global address space (the RDMA and PGAS pattern, in hardware, in 1999), and the insistence that memory bandwidth per flop, here about 7.6 bytes per flop locally, is the number that decides sustained performance. It also marks the end of a line: after the VPP5000 Fujitsu's HPC flagship moved to scalar SPARC64 systems (PRIMEPOWER HPC2500) and only returned to vectors with the A64FX's SVE units two decades later.
+
+**Building blocks**
+
+- Processing element (PE): The unit of replication: a complete vector computer with its own scalar unit, vector unit, main memory and data-transfer unit, as the IPSJ museum defines it. A system is 1 (VPP5000/U) to 128 of these as standard, 512 by custom order, and nothing is shared between PEs except the crossbar, so scaling is purely a matter of adding identical vector engines and switch ports.
+
+- 16-lane vector unit: The arithmetic heart. Four pipe groups, a single load/store pipe, a multiply and/or add pipe, a divide and/or square-root pipe and a mask pipe, each processing 16 elements per cycle at 300 MHz, twice the 8-wide pipes of the VPP700. Sixteen multiply-add lanes retire 32 flops per cycle for the 9.6 GFLOPS peak; the mask pipe evaluates predicates elementwise so conditional array work stays vectorized.
+
+- Configurable vector register file: Software selects the shape of the same storage: 256 registers of 128 elements at one extreme, 8 registers of 4096 elements at the other, 32,768 elements either way. Long registers cut instruction bandwidth and stripmining overhead on loops with few temporaries; many short registers cut spills on loops with many. The registers are striped across the 16 lanes so each lane owns its slice of every register.
+
+- VLIW scalar unit: A 1.2 GOPS VLIW RISC processor with a 2 MB four-way set-associative secondary cache. It runs UXP/V, executes the scalar and control code, computes addresses and issues vector instructions; VLIW issue puts the scheduling burden on Fujitsu's compiler, which already had to vectorize and parallelize the Fortran, rather than on out-of-order hardware as in NEC's SX-5 scalar unit.
+
+- Local memory system: Up to 16 GB of 45 ns SDRAM per PE with 72.8 GB/s of bandwidth to the CPU, roughly 7.6 bytes per flop, plus a degree of memory caching and special hardware for certain data access patterns. This bandwidth, not the flop rate, is what let a single PE sustain about 91 percent of peak on order-1000 LINPACK; vector machines live or die on feeding the lanes.
+
+- Data Transfer Unit (DTU): Each PE's communication engine. It accesses local memory directly and talks to peer DTUs, performing hardware put and get transfers into remote memory addressed by a virtual global address, zero-copy and without interrupting any CPU. It understands two-dimensional strided access patterns, so a Fortran array section crosses the network as a handful of strided packets rather than element-by-element messages.
+
+- Fully distributed crossbar network: Every PE connects to every other through one switch traversal at 1.6 GB/s in each direction, 3.2 GB/s counting both ways between a pair, up from 570 MB/s in the previous generation. No hops, no routing decisions, no topology-dependent latency; the cost is switch and cable count growing with the square of the PE count, which capped standard systems at 128 PEs.
+
+- Software stack: UXP/V, VPP Fortran, HPF: UXP/V (SVR4 Unix) with full 64-bit addressing, Fortran 95, VPP Fortran and HPF 2.0 compilers doing automatic vectorization within a PE and data distribution across PEs, MPI 2.0 and PVM for explicit parallelism, SSL II numerical library, and DPFS/FPFS parallel file systems. The HPF runtime was written specifically for the VPP800/VPP5000 DTU and crossbar and reached almost the hardware communication peak.
+
+Special piece: Two pieces make the VPP5000 special, one at each level of its parallelism. Inside the PE, the configurable vector register file: the same 32,768 elements of register storage reshaped by software between 256 short registers and 8 very long ones, so the compiler, not the silicon, decides the trade between stripmining overhead and register spills for each loop. Between PEs, the DTU plus distributed crossbar pair: one-sided, strided, zero-copy put/get into a virtual global address space at full crossbar bandwidth without involving the remote CPU, the pattern RDMA and PGAS languages later standardized, delivered here as dedicated hardware in 1999. Everything else, the VLIW scalar unit, the SDRAM banks, the Unix and Fortran stack, exists to feed those two mechanisms.
+
+**Inside the signature blocks (Level-2)**
+
+#### The 16-lane vector unit and configurable register file
+
+The vector unit is organized as 16 identical lanes behind four pipe groups: one load/store pipe, one multiply and/or add pipe, one divide and/or square-root pipe and one mask pipe, a simplification from the seven pipes of the VPP700 generation paired with a doubling of pipe width from 8 to 16 elements per cycle. Each lane holds a striped slice of the vector register file, element i of a register living in lane i modulo 16, so an elementwise operation finds both operands and its destination inside one lane and the lanes never exchange data except through memory. The register file's total storage is fixed at 32,768 elements but its shape is software-configurable from 256 registers of 128 elements to 8 registers of 4096 elements; the compiler chooses per loop. The scalar VLIW unit issues vector instructions and handles addressing, loop control and the non-vector residue, backed by a 2 MB four-way set-associative secondary cache, while the memory system streams operands at 72.8 GB/s and adds caching plus special hardware for awkward access patterns. Fujitsu published no per-pipe latencies, chaining depths or register-file port counts in the sources read; the published internals are the pipe inventory, the lane count, the register configurations and the bandwidths.
+
+Trace: One stripmined DAXPY-like loop, y = a*x + y over a long array, step by step: (1) the compiler selects a long-register configuration, say 4096-element registers, and the scalar unit sets the vector length and base addresses; (2) the load pipe streams x elements from SDRAM into a vector register, 16 elements per cycle striped across lanes, at up to 72.8 GB/s; (3) the multiply-add pipe begins as soon as the first elements land, chaining off the load, each lane computing a*x[i]+y[i] for its slice and retiring 32 flops per cycle across the machine; (4) if the loop body is conditional, the mask pipe has already evaluated the predicate into mask bits and lanes with a clear bit leave their y element untouched; (5) the store pipe writes results back through the same single load/store pipe, which is why load, store and operand traffic share one 72.8 GB/s budget; (6) the scalar unit advances the stripmine pointers and reissues until the array is exhausted, the long registers meaning one instruction covers 4096 elements and loop overhead nearly vanishes. At peak the PE retires 9.6 GFLOPS; order-1000 LINPACK sustained 8,759 MFLOPS, about 91 percent, because dense linear algebra keeps operands in registers and reuses them.
+
+Bottleneck: The bottleneck relieved is instruction and control overhead on array code: one vector instruction does the work of up to 4096 scalar iterations, the lanes need no per-element fetch, decode or branch prediction, and the configurable registers let the compiler match register shape to loop structure instead of spilling or stripmining excessively. The bottleneck created is memory bandwidth and vectorizability: with one load/store pipe and 72.8 GB/s behind 9.6 GFLOPS, a kernel with low arithmetic intensity or gather/scatter access starves the lanes, scalar residue runs on a modest 1.2 GOPS VLIW unit, and short or irregular loops never fill 16 lanes for long enough to amortize startup.
+
+Numbers: 300 MHz, 3.3 ns cycle; 16 lanes, 32 flops per cycle, 9.6 GFLOPS peak; four pipe groups (load/store, multiply-add, divide/square-root, mask) versus seven pipes and 8-wide lanes in the VPP700 generation; vector registers 256 x 128 to 8 x 4096 elements, 32,768 elements total, 256 KB at 8 bytes per element; scalar unit 1.2 GOPS, 2 MB four-way set-associative secondary cache; memory up to 16 GB of 45 ns SDRAM, 72.8 GB/s to the CPU, about 7.6 bytes per flop; single-PE LINPACK 1,125 MFLOPS at order 100, 8,759 MFLOPS at order 1000, about 91 percent of peak; 0.22-micron CMOS, 33 million transistors per integrated circuit.
+
+Sources: van Waveren et al., Code Generator for HPF Library on Fujitsu VPP5000, Fujitsu Scientific and Technical Journal 35(2), December 1999, for pipes, clock, scalar unit, cache, memory and bandwidth; Hennessy and Patterson Appendix G and Asanovic et al. vector processing chapter for lanes, striping and register configurations; IPSJ Computer Museum and Fujitsu launch release via HPCwire for LINPACK and process figures.
+
+#### The DTU and distributed crossbar
+
+Each PE carries a Data Transfer Unit wired both to local memory and to the crossbar. The DTU is a DMA engine with opinions: it recognizes remote data through a virtual global address, so a transfer is specified as source pattern, destination global address and stride pattern rather than as a message to a process. For a put, the local DTU reads local memory with the specified access pattern and sends packets to the remote DTU, which writes them into its local memory using the given global address and stride; for a get, the local DTU sends a request packet and the remote DTU answers with what is effectively a put back. Packets carry two-dimensional stride information, covering at least the two lower dimensions of a Fortran 90 array section, so a section like A(i1:i2:i3, j1:j2:j3, 1:n) moves in n packets, zero-copy, without interrupting any CPU at either end. Behind the DTUs, the network is a fully distributed crossbar: any PE reaches any other in one switch traversal at 1.6 GB/s per direction, 3.2 GB/s counting both directions between a pair. The HPF parallel runtime was written specifically around these features and achieved almost the 1.6 GB/s hardware peak. Fujitsu published no crossbar switch chip organization, packet size limits beyond their existence, queue depths or per-transfer latency in the sources read; the published internals are the put/get semantics, the strided packets and the bandwidth.
+
+Trace: One halo exchange in a distributed stencil code: (1) the HPF runtime on PE 0 determines that a boundary slab of its array section must land in PE 1's memory at a known virtual global address with a known two-dimensional stride; (2) it programs the local DTU with the source pattern and destination descriptor and returns to vector computation, the CPU never touching the data; (3) the DTU reads the strided slab out of local SDRAM, packetizes it with its stride description, and injects it into the crossbar at up to 1.6 GB/s; (4) the crossbar switches the packets directly to PE 1's port, one traversal, no intermediate PEs, no routing table walk; (5) PE 1's DTU receives the packets and scatters them into local memory following the stride pattern, again without interrupting PE 1's scalar or vector units, which keep computing on interior points; (6) completion is signalled to the runtime, which releases the dependent boundary computation. A get runs the same machinery in reverse with a request packet first. The whole exchange is one-sided: only the initiator's software is involved.
+
+Bottleneck: The bottleneck relieved is communication overhead and topology dependence: one-sided strided DMA removes copies, interrupts and per-element packing from both CPUs, and the crossbar removes hop count and bisection collapse, so transpose-heavy and all-to-all phases run at injection bandwidth on any PE pairing. The bottleneck created is cost and injection ratio: crossbar hardware and cabling grow with the square of PE count, capping standard systems at 128 PEs and making 512 a custom order, while 1.6 GB/s against 9.6 GFLOPS is only about 0.17 bytes per flop, so codes that must move a byte for every few flops are network-bound no matter how clean the topology.
+
+Numbers: 1.6 GB/s per direction per PE, 3.2 GB/s bidirectional between a pair, up from 570 MB/s between PEs in the VX/VPP300/VPP700 generation; up to 512 PEs on the crossbar, 128 standard; about 0.17 bytes of injection bandwidth per flop; two-dimensional strided packets, n packets for an n-deep array section unless packet size limits intervene; HPF runtime throughput almost the 1.6 GB/s hardware peak; Nagoya 56-PE system sustained 492 of 537.6 GFLOPS and ECMWF's 100-PE system 886 of 960 GFLOPS on TOP500, evidence the crossbar did not throttle dense linear algebra at those scales.
+
+Sources: Towards a Lightweight HPF Compiler (Fujitsu UXP/V HPF team) for DTU semantics, virtual global address, strided packets and runtime throughput; van Waveren et al., Fujitsu Scientific and Technical Journal 35(2), 1999, for interconnect bandwidth; Strohmaier et al., Parallel Computing 25 (1999), and TOP500 lists for fully distributed crossbar and installed-system figures; IPSJ Computer Museum for the previous generation's 570 MB/s.
+
+**Down to the primitives (Level-3)**
+
+#### The 16-lane vector unit and configurable register file
+
+The vector PE decomposed into primitives. Published parameters are lane count, pipe inventory, register configurations, cache size and bandwidths; internal queue depths, port counts and pipe latencies are not published in the sources read and are named by role only.
+
+- Multiplier and adder arrays (16 lanes): Each of the 16 lanes carries a pipelined floating-point multiply and add path; together they retire 16 multiply-adds, 32 flops, per 3.3 ns cycle for the 9.6 GFLOPS peak. The multiply and/or add pipe is one of only four pipe groups, consolidated from seven pipes in the earlier design.
+
+- Divide and square-root pipe: A separate pipelined unit for the long-latency operations, so divides and square roots stream at lane rate without blocking the multiply-add pipe; its internal iteration count and latency are not published in the sources read.
+
+- Mask registers and comparators: The mask pipe compares vector elements against predicates and records one bit per element position; subsequent operations consult the mask bit per lane and suppress the write where it is clear, keeping conditional array code vectorized instead of scalarized.
+
+- Striped vector register file (SRAM banks): 32,768 elements of register storage striped across the 16 lanes, element i in lane i modulo 16, reconfigurable by software from 256 registers of 128 elements to 8 of 4096. Banking by lane is what lets all 16 lanes read operands and write results every cycle without a crossbar inside the PE.
+
+- Load/store pipe and address generators: The single memory pipe streams operands between SDRAM and the register file, generating strided addresses in hardware; sharing one pipe between loads and stores makes the 72.8 GB/s memory budget the PE's central resource constraint.
+
+- VLIW instruction issue and scalar datapath: The scalar unit fetches wide instruction words whose fields directly steer its functional units, 1.2 GOPS peak, with scheduling done by the compiler; it also issues vector instructions, computes base addresses and strides, and runs UXP/V.
+
+- Secondary cache (tag and data SRAM arrays): 2 MB, four-way set associative, serving the scalar unit; the memory system additionally provides some caching and special hardware for certain access patterns on the vector side, whose organization Fujitsu did not detail in the sources read.
+
+- SDRAM bank array and memory controllers: Up to 16 GB of 45 ns SDRAM per PE behind controllers delivering 72.8 GB/s; bank interleaving across the array is what converts 45 ns devices into a streaming bandwidth matched to 16 lanes, though bank counts are not published in the sources read.
+
+Note: Primitive parameters beyond lane count, register configurations, cache size, memory capacity and bandwidth are not published in the sources read; roles are named, depths and port counts are not invented.
+
+#### The DTU and distributed crossbar
+
+The communication path decomposed into primitives. Published parameters are the 1.6 GB/s per-direction bandwidth, the two-dimensional strided packet format and the put/get semantics; switch internals, queue depths and packet size limits are not published in the sources read.
+
+- DMA engine with strided address generators (DTU): Reads and writes local memory following two-dimensional stride patterns, so an array section is gathered and scattered by hardware at both ends; this is the primitive that makes zero-copy, CPU-free transfer of Fortran sections possible.
+
+- Virtual global address translation: Maps the global address in a transfer descriptor to a destination PE and local offset, letting software name remote data directly instead of addressing a process; the translation table organization is not published in the sources read.
+
+- Packetizer and depacketizer: Frames strided data with its descriptor for crossbar transit and reassembles it at the far DTU; an n-deep array section becomes n packets unless the packet size limit forces subdivision.
+
+- Crossbar switch matrix: The distributed crossbar gives every PE a direct switched path to every other at 1.6 GB/s per direction; as a primitive it is a matrix of crosspoints with per-output arbitration, whose chip partitioning Fujitsu did not publish in the sources read.
+
+- Switch arbiters: Resolve contention when several PEs target the same destination in the same cycle, granting one input per output; the arbitration policy is not published in the sources read, so fairness behaviour is named by role only.
+
+- Link FIFOs and flow control: Buffer packets between DTU, crossbar ports and memory so a busy destination stalls the sender rather than dropping data; depths and credit schemes are not published in the sources read.
+
+- Completion counters and status registers: Track outstanding puts and gets so the runtime can wait for, or poll, transfer completion without interrupts on the data path; the HPF runtime built its near-peak throughput on this one-sided completion model.
+
+- Request packet path (get): A get is implemented as a small request packet to the remote DTU, which then performs the equivalent of a put back; the same DMA, packetizer and crossbar primitives serve both directions.
+
+Note: Switch chip organization, arbiter policy, FIFO depths and packet size limits are not published in the sources read; the primitives are named by their documented roles only.
+
+**Down to the gates (Level-4)**
+
+#### The 16-lane vector unit and configurable register file
+
+Gate-level decomposition. PE-specific facts are the published lane count, pipe inventory, register configurations, cache and bandwidth figures; cell constructions are textbook-standard and labelled as such, not layout facts about Fujitsu's 0.22-micron CMOS.
+
+- Multiplier and adder arrays: Textbook construction: each lane's floating-point multiplier is a partial-product array, Booth-encoded rows compressed by carry-save adder trees of full adders (two half adders each: XOR, AND and OR gates), finished by a carry-propagate adder; the adder path aligns mantissas with barrel shifters (mux trees, transmission gates at 2 transistors per input leg) and normalizes with priority encoders. PE-specific: 16 lanes, multiply and/or add pipe, 32 flops per cycle at 300 MHz.
+
+- Divide and square-root pipe: Textbook construction: iterative or table-assisted units built from multiplier arrays, adder trees and quotient-selection comparators, pipelined so a new element enters each cycle; control is a finite-state machine of flip-flops (D flip-flop about 20-28 transistors, two cross-coupled latch stages). PE-specific: a dedicated divide and/or square-root pipe among the four pipe groups.
+
+- Mask registers and comparators: Textbook construction: per-element comparators are XOR and subtraction networks feeding AND-OR reduction trees, results latched into one-bit-per-element mask registers of flip-flops or SRAM cells; the write-suppress path is an AND gate per lane between result-valid and mask bit. PE-specific: a dedicated mask pipe.
+
+- Striped vector register file: Textbook construction: SRAM banks of 6T cells (cross-coupled inverter pair plus two access transistors) with row decoders (priority-encoder trees), column muxes and sense amplifiers; striping across 16 lanes means 16 banks operate in parallel, and reconfiguring 256 x 128 into 8 x 4096 is address-bit reinterpretation in the decoders, muxes selecting which address bits name the register versus the element. PE-specific: 32,768 elements total, both configuration extremes published.
+
+- Load/store pipe and address generators: Textbook construction: stride adders are full-adder chains with carry lookahead, address registers are flip-flop banks, and the data path is wide mux trees steering between memory ports and lane register banks, pipeline registers between stages. PE-specific: a single load/store pipe serving 16 lanes at 72.8 GB/s aggregate.
+
+- VLIW issue and scalar datapath: Textbook construction: wide instruction registers of flip-flops, fields decoded by NAND/NOR trees directly into functional-unit enables, scalar ALUs of full adders and barrel shifters, register file of multiported SRAM or flip-flop cells. PE-specific: VLIW RISC scalar unit, 1.2 GOPS peak.
+
+- Secondary cache arrays: Textbook construction: tag and data SRAMs of 6T cells, set index decoders, four tag comparators (XOR plus AND reduction) per access for the four ways, and a 4-to-1 mux tree selecting the hitting way; replacement state in small flip-flop counters. PE-specific: 2 MB, four-way set associative.
+
+- SDRAM banks and controllers: Textbook construction: DRAM cells of one transistor plus one capacitor per bit, row decoders and sense amplifiers per bank, refresh and bank-scheduling finite-state machines and counters in the controller, ECC checkers as XOR trees where fitted. PE-specific: up to 16 GB of 45 ns SDRAM, 72.8 GB/s to the CPU; ECC organization not published in the sources read.
+
+Note: All gate and transistor constructions are textbook-standard for these primitives; Fujitsu published no cell-level structure for the VPP5000 PE in the sources read.
+
+#### The DTU and distributed crossbar
+
+Gate-level decomposition. Design-specific facts are the put/get semantics, strided packets and 1.6 GB/s per-direction bandwidth; switch and DTU cell constructions are textbook-standard and labelled as such.
+
+- Strided DMA address generators: Textbook construction: nested counters and adder chains generating the two stride dimensions, comparator trees detecting section boundaries, descriptor registers of flip-flops holding base, strides and counts; the FSM sequences read, packetize and completion states. Design-specific: two-dimensional stride patterns matching Fortran array sections.
+
+- Global address translation: Textbook construction: address field split by wiring into PE number and local offset, or a small SRAM lookup table with XOR comparators if remapping is needed; which form Fujitsu used is not published in the sources read. Design-specific: remote data recognized through a virtual global address.
+
+- Packetizer and depacketizer: Textbook construction: shift registers and wide mux trees assembling header plus payload, CRC or parity XOR trees where fitted, pipeline registers at link width. Design-specific: n packets for an n-deep section unless packet size limits intervene; header format not published.
+
+- Crossbar switch matrix: Textbook construction: each output is a wide mux tree over all inputs, transmission-gate or NAND/NOR implementations, crosspoints enabled by arbiter grant lines; a 128-port crossbar is 16,384 crosspoint paths before width is counted, which is the quadratic cost that capped standard systems at 128 PEs. Design-specific: fully distributed crossbar, 1.6 GB/s per direction per PE.
+
+- Switch arbiters: Textbook construction: request registers, priority encoders or round-robin token counters, grant logic of AND-OR trees ensuring one grant per output per cycle. Design-specific: arbitration policy not published in the sources read.
+
+- Link FIFOs and flow control: Textbook construction: circular SRAM or register arrays with read and write pointer counters, full and empty comparators (XOR plus reduction), credit counters incremented on buffer release and decremented on send. Design-specific: depths and credit counts not published.
+
+- Completion counters: Textbook construction: up/down counters of flip-flops with terminal-count comparators, status bits set by AND-OR decode of counter state, polled or interrupt-generating. Design-specific: one-sided completion the HPF runtime used to reach almost hardware peak throughput.
+
+- Request packet path: Textbook construction: the same packetizer, crossbar mux trees and DTU FSMs reused, the request descriptor latched in flip-flop registers at the remote DTU which then sequences the return transfer. Design-specific: get implemented as request plus remote put, per the HPF compiler paper.
+
+Note: Gate and transistor constructions are textbook-standard; no DTU or crossbar cell-level structure was published in the sources read.
+
+**The architecture**
+
+The machine is two nested levels of parallelism with opposite characters. Inside a PE everything is shared and synchronous: the scalar unit issues vector instructions to 16 lanes working in lockstep on striped slices of the vector registers, fed by a memory system built for streaming at 72.8 GB/s. Between PEs everything is distributed and explicit: each PE owns its memory, and data moves only when a DTU put or get copies it across the crossbar, or when MPI and the HPF runtime do the same on the program's behalf. The crossbar is what makes the second level tolerable: because it is a true distributed crossbar rather than a mesh or tree, any PE reaches any other in one switch traversal at the full 1.6 GB/s, so communication cost depends on volume, not on where the partner sits, and collective patterns like transposes and all-to-all exchanges do not pay a topology tax. The price is quadratic switch hardware and cabling, which is why 128 PEs was the standard ceiling and 512 a custom order. Programming matched the hardware split: VPP Fortran and HPF expressed data-parallel array work that the compiler vectorized within a PE and distributed across PEs, with the runtime turning halo exchanges and redistributions into DTU strided transfers; MPI 2.0 served message-passing codes. System software added partitioning into multiple virtual systems, dynamic PE reconfiguration (disabling PEs to save power), and parallel file systems (DPFS, FPFS) so I/O scaled with the PE count instead of funnelling through a head node.
+
+Dataflow:
+
+- Vectorize: A Fortran loop nest is compiled by VPP Fortran or HPF: the compiler picks a vector register configuration for the loop, stripmines it to the register length, and distributes arrays across PEs so each PE owns a slab of the problem in its local SDRAM.
+
+- Compute: Within a PE the scalar unit issues vector instructions; the load pipe streams operands from SDRAM at up to 72.8 GB/s into the striped register file, the multiply-add pipe retires 16 elements per cycle across the lanes, the mask pipe suppresses lanes where predicates fail, and chaining lets dependent operations overlap element by element.
+
+- Exchange: When a stencil or transpose needs data owned by another PE, the runtime programs the DTU with a virtual global address and a two-dimensional stride pattern; the DTU reads local memory, packetizes the strided section, and the remote DTU writes it into place, neither CPU interrupted.
+
+- Cross: Packets traverse the distributed crossbar in a single switch step at 1.6 GB/s per direction regardless of which pair of PEs is talking, so all-to-all phases run at injection bandwidth rather than degrading with distance as on a mesh.
+
+- Synchronize: PEs rendezvous through the runtime and MPI collectives; because communication is one-sided put/get, the HPF runtime could overlap transfers with vector work and reached almost the 1.6 GB/s hardware peak in practice.
+
+- Scale out: I/O leaves through DPFS/FPFS parallel file systems striped across PEs, jobs are scheduled across partitions of the machine, and idle PEs can be dynamically disabled to save power; adding PEs adds vector engines, memory and crossbar ports in lockstep.
+
+**Key numbers**
+
+- Peak: 9.6 GFLOPS per PE at 300 MHz (3.3 ns cycle); 38.4 GFLOPS at 4 PEs, 1.229 TFLOPS at 128 PEs, 4.915 TFLOPS at the custom-order 512-PE maximum; single-PE VPP5000/U departmental model. Fujitsu's launch release prints 1.288 TFlops for 128 PEs, which arithmetic (128 x 9.6 = 1228.8 GFLOPS) and the Strohmaier marketplace survey both contradict; recorded as disputed
+
+- Vector unit: pipe width doubled from 8 to 16 elements per cycle versus VPP700; four pipe groups (single load/store pipe, multiply and/or add pipe, divide and/or square-root pipe, mask pipe), reduced from seven pipes in the earlier design; 16 lanes x 2 flops (multiply-add) x 300 MHz = 9.6 GFLOPS
+
+- Vector registers: software-configurable, from 256 vector registers of 128 elements to 8 vector registers of 4096 elements; both extremes hold 32,768 elements (256 KB at 8 bytes per element), the configuration trading stripmining overhead against register spills
+
+- Scalar unit: VLIW RISC architecture, 1.2 GOPS peak, 2 MB four-way set-associative secondary cache; runs UXP/V, scalar code and vector instruction issue
+
+- Memory: up to 16 GB of 45 ns SDRAM per PE, 2 TB at 128 PEs, 8 TB at 512 PEs; memory-to-CPU bandwidth 72.8 GB/s per PE, about 7.6 bytes per flop at peak; memory system adds some caching and special hardware for certain data access patterns; full 64-bit addressing in the OS
+
+- Crossbar: fully distributed crossbar, 1.6 GB/s bidirectional per PE (3.2 GB/s counting both directions between a pair), up from 570 MB/s between PEs in the VX/VPP300/VPP700 generation; about 0.17 bytes per flop of injection bandwidth, the ratio that bounds communication-heavy codes
+
+- DTU: hardware put/get between local and remote memory through a virtual global address, zero-copy, without interrupting any CPU; handles two-dimensional strided packets matching Fortran 90 array sections; HPF runtime achieved almost the 1.6 GB/s hardware peak through it
+
+- Silicon: 0.22-micron CMOS LSI, 33 million transistors on a single integrated circuit per Fujitsu's launch release; all VPP series from VPP300 onward CMOS, replacing the VPP500's gallium arsenide
+
+- Single-PE LINPACK: 1,125 MFLOPS at order 100 and 8,759 MFLOPS at order 1000 (IPSJ museum; Fujitsu launch release says 8,758), about 91 percent of peak on the larger problem
+
+- Installed systems: Nagoya University VPP5000/56, 492.0 GFLOPS Rmax of 537.6 GFLOPS Rpeak on TOP500 (about 91.5 percent), later expanded to 64 PEs with 16 GB per PE and 1.024 TB total; ECMWF VPP5000/100 at 886 of 960 GFLOPS; 64-PE systems at JAERI, Kyushu and Meteo-France at 563 of 614.4 GFLOPS
+
+- Software: UXP/V operating system (Unix System V Release 4 based), Fortran 95 and HPF 2.0 with automatic vectorization, VPP Fortran, MPI 2.0, PVM 3.3, SSL II library; DPFS and FPFS parallel file systems; binary and source compatibility with VX/E, VPP300E and VPP700E
+
+- Administration: system partitioning into multiple virtual systems, dynamic PE reconfiguration to disable or enable PEs for power saving, high-level job scheduling across serial and parallel jobs; marketed in Europe by Siemens AG
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a vector computer as the node of a distributed-memory machine, replicated to 512 PEs; a software-configurable vector register file reshaping 32,768 elements between 256 short and 8 long registers; one-sided strided put/get DMA into a virtual global address space, RDMA before the name; a fully distributed crossbar giving every PE pair the same 1.6 GB/s with no topology tax; and memory bandwidth treated as the headline spec, 72.8 GB/s per PE, about 7.6 bytes per flop. Limits and tradeoffs: the crossbar's quadratic cost capped standard systems at 128 PEs with 512 a custom order; injection bandwidth of about 0.17 bytes per flop bounded communication-heavy codes; a single load/store pipe and a modest 1.2 GOPS VLIW scalar unit punished irregular, gather/scatter or scalar-heavy work; and the whole design bet on Fortran array codes that vectorize and distribute cleanly, exactly the codes the commodity-cluster era was learning to run more cheaply per flop. Lineage: descended from Fujitsu's VP series (1982 onward), the VPP500 gallium-arsenide vector-parallel machine of 1992 and its CMOS successors VX, VPP300 and VPP700, binary-compatible with them; contemporary and rival to NEC SX-5 and Hitachi SR8000, and a generation ahead of the Earth Simulator's SX-6 nodes in time if not in scale. After it, Fujitsu's flagship HPC line went scalar with SPARC64 PRIMEPOWER systems; the vector thread resumed two decades later in the A64FX's SVE units powering Fugaku, and the DTU's one-sided strided transfers read today as an early hardware draft of RDMA and PGAS communication. One-line summary: 512 vector computers on a crossbar, each with a register file the compiler could reshape and a DMA engine that moved array sections into remote memory without asking either CPU.
+
+**Honesty / disputes**
+
+Honesty notes: PE-count ranges differ by source and model and are recorded per model rather than merged: IPSJ lists 2 to 512 PEs for the series, Fujitsu's launch release lists 4 to 128 standard plus 512 custom order and a 1-PE VPP5000/U. The launch release's 1.288 TFlops for 128 PEs contradicts arithmetic (128 x 9.6 GFLOPS = 1.229 TFLOPS) and the Strohmaier survey's 1.229 TFlop/s; the entry uses 1.229 and records the dispute. Single-PE order-1000 LINPACK is 8,759 MFLOPS in the IPSJ museum and 8,758 MFlops in Fujitsu's release, a rounding-level difference recorded as disputed. Crossbar bandwidth appears as both 1.6 GB/s bidirectional and 3.2 GB/s between a pair; these are the same figure counted per direction versus both directions, stated explicitly wherever used. Pipe counts need care: van Waveren describes four pipe groups reduced from seven, while Hennessy and Patterson's table lists three arithmetic units plus load and store; both describe the same organization at different granularity. No per-pipe latencies, register-file port counts, DTU queue depths, packet size limits, crossbar switch organization or arbiter policy were published in the sources read; Level-3 and Level-4 treatments name those primitives by role and label gate constructions textbook-standard rather than inventing parameters.
+
+**Fact records**
+
+50 fact records appended to fact-records.json in the same run ({'verified': 45, 'disputed': 3, 'unverifiable': 2}); exact quotes live-read from the IPSJ Computer Museum, Fujitsu's April 1999 launch release via HPCwire, van Waveren et al. in Fujitsu Scientific and Technical Journal 35(2) 1999, the UXP/V lightweight HPF compiler paper, Hennessy and Patterson Appendix G, Asanovic et al. vector processing chapter, Strohmaier et al. Parallel Computing 25 (1999), and TOP500 lists.
+
+### Intel Paragon XP/S — Dual i860XP Nodes on a Self-Timed 2D Mesh (1992)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Delivered to Oak Ridge in September 1992 from a 1991 product overview, Intel's Paragon XP/S was the production machine that turned a decade of Caltech, MIT and Intel-DARPA Touchstone research into the template for massively parallel supercomputing: a scalable heterogeneous multicomputer whose nodes populate a two-dimensional mesh, memory physically distributed, every node carrying at least two 50 MHz i860XP processors, one or more application processors plus a full-speed message processor dedicated to internode communication. Standard configurations spanned 5 to 300 GFLOPS peak and up to 128 Gbytes of main memory, with 200 Mbytes/sec full-duplex node-to-node bandwidth, a self-timed clock-free interconnect, and service, compute and I/O nodes partitioned inside one mesh under a full UNIX on every node. Sandia's XP/S 140, with 3,680 processors, ran Linpack at 143.40 GFLOPS and took No. 1 on the June 1994 TOP500, the first massively parallel machine indisputably the fastest in the world.
+
+Why it matters: Paragon is where three ideas that still run supercomputing were first shipped together at scale. First, spend a whole second CPU on messaging: the message processor kept protocol code resident in its own caches, avoided context switches and pipeline drains on the application processor, and cooperated across nodes to implement broadcast, synchronization and global sum, minimum, AND, OR and string concatenation in the network's own processors, a direct ancestor of NIC offload, smartNICs and collective offload. Second, choose topology by wire efficiency, not hop count: Intel argued a low-dimensional mesh makes the most efficient use of available wires and beats toroidal, hypercube and tree networks for uniform traffic up to several thousand nodes, the argument that ended the hypercube era of the iPSC line and made mesh and torus the default. Third, put heterogeneous roles in one fabric: service, compute and I/O nodes as partitions of a single mesh is the capability-machine layout modern systems still use. Its counter-lesson mattered as much: a full UNIX microkernel on every compute node consumed about 6 MB and enough overhead that Sandia's 256K-byte SUNMOS, with no virtual memory, delivered higher large-message bandwidth, teaching the field to run lightweight kernels on compute nodes.
+
+**Building blocks**
+
+- Dual-processor node: Every node carries at least two i860XP processors: one or more application processors running user code and a message processor dedicated to internode communication. The split is the node's defining choice: messaging software stays resident in the message processor's caches, the application processor avoids context switches, cache turbulence and floating-point pipeline drains, and global operations are implemented by message processors cooperating across the mesh. Its performance is deliberately excluded from aggregate peak ratings.
+
+- i860XP application processor: 42 MIPS and 75 double-precision MFLOPS at 50 MHz with a 20 ns cycle, 2.55 million transistors, four-way set-associative on-chip 16-Kbyte instruction and data caches in Intel's wording, and 800 Mbytes/sec between floating-point unit and cache. ORNL's single-node 100 by 100 Linpack reached 10.9 MFLOPS, about 15 percent of peak, a reminder that peak and delivered scalar-vector performance were far apart on this processor.
+
+- Node memory system: Interleaved dual-bank single-cycle 64-bit memory built from 60 ns DRAM with single-bit error correction and double-bit detection, refilling caches at 400 Mbytes/sec, the same rate ORNL reports for the bus joining processors and memory. Compute and service nodes carried 16 to 128 Mbytes, I/O nodes 16 to 64; ORNL found its initial 16 Mbytes per compute node inadequate and moved to 32.
+
+- Network Interface Controller (NIC): A semi-custom VLSI chip giving a full-bandwidth pipelined electrical interface between node and PMRC, with a parity-checked full-duplex router port and end-to-end error checking on each message transfer. Internal parallel operation permits simultaneous inbound and outbound communication at 200 Mbytes/sec by design, so the node edge is not the bottleneck the mesh must wait on.
+
+- Block transfer engines (two): Because a processor cannot sustain channel speed on long messages, two hardware engines in the memory interface move up to 4,096 bytes at a time at an aggregate speed just short of full node memory bandwidth. They are the DMA heart of the node: packet payloads flow memory to NIC to mesh while both processors do protocol and computation instead of copying.
+
+- PMRC mesh router: The Paragon Mesh Routing Chip sits at each mesh vertex in the same 0.75-micron triple-metal CMOS as the i860XP, simultaneously routing traffic in plus and minus X, plus and minus Y, and to and from its attached node above 200 Mbytes/sec. Routing decisions take under 40 ns, operation is fully parallel, transfers are parity checked, the router is fully pipelined internally and externally, and the routing algorithm is provably deadlock-free.
+
+- Self-timed active backplane: Instead of a passive backplane and cable mat, router chips form a rectangular active backplane whose sections join by flexible printed circuits and connectors. The interconnect is completely self-timed and clock-free, with no critically measured clock lines; bisection bandwidth exceeds 6 Gbytes/sec at 256 nodes and 12 Gbytes/sec at 1,000 nodes, growing with the machine instead of being fixed by a central switch.
+
+- Partitioned system software: Mach microkernel and OSF/1 AD give a full UNIX on every node, services concentrated on service nodes, a single system image, virtual and shared virtual memory, and partitions from one node to the whole machine, so compute, service and I/O roles coexist in one mesh. The lightweight SUNMOS kernel from Sandia and the University of New Mexico, 256K bytes with no virtual memory, later proved how much bandwidth the full-UNIX choice left on the table.
+
+Special piece: Two pieces make Paragon special. The first is spending an entire second, full-speed CPU on communication: the message processor is not an interrupt handler but a peer computer that owns protocol and packetization, receives autonomously, keeps its software cache-resident, and joins its counterparts across the mesh to execute broadcast, synchronization and global reductions, the pattern later standardized as NIC and collective offload. The second is the wire-efficiency mesh realized as a self-timed active backplane of PMRC routers: topology chosen because bisection wires, not hop count, are the scarce resource, then built without cables or a global clock so bandwidth scales with node count. Everything else, the i860XP nodes, ECC DRAM, HIPPI and SCSI I/O nodes, full UNIX partitions, exists to keep those two mechanisms fed and usable as a production system rather than a laboratory prototype.
+
+**Inside the signature blocks (Level-2)**
+
+#### The dual-processor node, NIC and block transfer engines
+
+The node is two computers sharing one memory system and one network edge. The application i860XP executes user code; the second, full-speed i860XP message processor handles all communication traffic to and from the node, autonomously receiving messages and preparing them for the application processor, and handling protocol and packetization on sends. Messaging software is small enough to remain resident in the message processor's code and data caches, so library code never first has to fill caches before running at full speed, and the application processor avoids both cache turbulence and the context switch and pipeline drain that interrupt-driven messaging would cost. Below the processors, the NIC is a semi-custom VLSI full-bandwidth pipelined interface to the PMRC with a parity-checked full-duplex router port and end-to-end error checking, permitting simultaneous inbound and outbound communication at 200 Mbytes/sec by design. Two block transfer engines in the memory interface move up to 4,096 bytes at a time at an aggregate speed just short of the full 400 Mbytes/sec node memory bandwidth, because the node processor cannot sustain channel speed on long messages. Cooperating message processors also implement global operations autonomously: broadcast, synchronization, global sum and minimum in integer and floating point, AND, OR and string concatenation. Intel and ORNL publish no NIC queue depths, transfer-engine descriptor formats or message-processor instruction counts per message; the published internals are the division of labor, the bandwidths and the 4,096-byte block size.
+
+Trace: One 1 Mbyte message between distant nodes, step by step: (1) the application processor posts the send and returns to computation, no context switch into messaging code; (2) the message processor, its protocol already cache-resident, builds headers and packetizes, under OSF into 1,792-byte packets, under SUNMOS reserving channels for the whole message; (3) the two block transfer engines stream payload blocks of up to 4,096 bytes from ECC DRAM through the NIC, parity checked, at aggregate near the 400 Mbytes/sec memory bandwidth while inbound traffic flows simultaneously; (4) the header packet reserves mesh channels hop by hop through PMRC routers at about 40 ns per hop, payload pipelining behind it, end-of-message releasing the channels; (5) at the destination the NIC checks parity end to end, transfer engines write payload into memory, and the message processor autonomously completes receive processing and prepares the message for its application processor; (6) measured end to end by ORNL, that 1 Mbyte moved at 166 Mbytes/sec under SUNMOS and 89 under OSF, with zero-length latency 65 and 45 microseconds respectively, showing housekeeping, not wires, set the floor. With the communication processor disabled, ORNL saw latency rise to 85 microseconds and bandwidth halve, direct evidence of what the second CPU bought.
+
+Bottleneck: The bottleneck relieved is processor involvement in communication: protocol, packetization, copying and collectives move off the application CPU, its caches and pipelines stay hot, and long messages stream at memory bandwidth through DMA engines instead of word-at-a-time processor copies. The bottleneck created is software and serialization at the node edge: a single receive FIFO and single transmit FIFO mean a node receives from one channel at a time, OSF packetization into 1,792-byte pieces and microkernel housekeeping cap delivered bandwidth well below the 175 Mbytes/sec channel maximum, and half the silicon in every node is a processor whose flops are excluded from the peak rating and useless to a code that does not communicate.
+
+Numbers: Two 50 MHz i860XPs per node, 75 double-precision MFLOPS and 42 MIPS application peak, 2.55 million transistors, 0.75-micron triple-metal CMOS; memory bus and cache refill 400 Mbytes/sec, FPU-to-cache 800 Mbytes/sec; node memory 16 to 128 Mbytes compute and service, 16 to 64 I/O, ORNL compute nodes 32 Mbytes after 16 proved inadequate; NIC simultaneous inbound and outbound 200 Mbytes/sec by design; two block transfer engines, up to 4,096 bytes per move, aggregate just short of memory bandwidth; measured zero-length latency 45 microseconds OSF, 65 SUNMOS, 85 with communication processor disabled and bandwidth halved; 1 Mbyte at 89 Mbytes/sec OSF, 166 SUNMOS; OSF segments 1,792-byte packets, SUNMOS does not segment; OSF kernel about 6 Mbytes, SUNMOS under 1 Mbyte, 256K-byte kernel as described by its authors.
+
+Sources: Intel Paragon XP/S Product Overview, 1991, node architecture and node-network interface sections; Dunigan, Early Experiences and Performance of the Intel Paragon, ORNL/TM-12194, August 1994, architecture, operating system and communication performance sections and Table 5.2.
+
+#### The PMRC mesh router and active backplane
+
+The interconnect is a two-dimensional mesh of PMRC router chips, one at each vertex, fabricated in the same 0.75-micron triple-metal CMOS as the i860XP. Each PMRC simultaneously routes traffic in the four network directions, plus and minus X and plus and minus Y, and to and from its attached node, at speeds in excess of 200 Mbytes/sec; it takes under 40 ns to make a routing decision and close the necessary switches, internal operation is fully parallel, all transfers are parity checked, the router is fully pipelined both internally and externally, and the routing algorithm is provably deadlock-free. Routers are not cabled together: they form an active backplane, a rectangular arrangement of router chips whose sections connect to horizontal and vertical neighbors by flexible printed circuits and connectors, eliminating the fragile cable mat of conventional machines. The interconnect is completely self-timed and clock-free, with no measured clock control lines, message traffic pipelined along the wires so speed is independent of distance for practical purposes. The topology argument is explicit: bisection wire count, limited by power, trace, connector and cable density, is the scarce resource, and analytical studies, simulation and the Touchstone DELTA and SIGMA prototypes showed low-dimensional meshes use those wires most efficiently, outperforming toroidal, hypercube and tree networks for uniform traffic up to several thousand nodes, with the advantage growing as traffic localizes. Intel publishes no PMRC port widths, buffer depths or arbitration policy in the sources read; ORNL adds that each node presents a single transmit FIFO and single receive FIFO to the mesh.
+
+Trace: One message crossing a 16 by 32 mesh: (1) the sending NIC presents the header to its local PMRC's node port, parity checked, full duplex; (2) the PMRC makes its routing decision in under 40 ns and closes switches toward the next vertex, the header reserving channels along the path in circuit-switched fashion; (3) payload follows pipelined along the wires, each intermediate PMRC forwarding in parallel in all four directions plus its node port, self-timed handshakes replacing any global clock, so a busy crossing does not stall unrelated directions; (4) contention appears only when flows share channels, ORNL measuring aggregate contention bandwidth above about 160 Mbytes/sec against a 175 Mbytes/sec delivered channel maximum, versus about 11 on the Delta; (5) the destination PMRC delivers to its node's NIC, end-of-message releases the reserved channels, and the whole crossing adds under 2 microseconds over nearest-neighbor delivery on ORNL's 16 by 32 mesh, per-hop delay buried in measurement error; (6) barrier synchronization is the counter-case, ORNL noting gsync time grows with node count on the mesh where a hypercube would grow logarithmically, the diameter tax the wire-efficiency argument accepts.
+
+Bottleneck: The bottleneck relieved is bisection bandwidth per wire and per connector: the mesh spends its wire budget where uniform and local traffic actually crosses, bandwidth grows with node count, bisection exceeding 6 Gbytes/sec at 256 nodes and 12 at 1,000, and expansion is linear, adding a row or column, where hypercubes must double and the iPSC/860 stopped at 128 processors. The bottleneck created is diameter and hot spots: maximum distance grows as the square root of node count rather than logarithmically, barriers and global operations scale worse than on a hypercube, lower connectivity concentrates contention, and the single transmit and receive FIFOs serialize each node's edge regardless of mesh capacity behind it.
+
+Numbers: Channel designed 200 Mbytes/sec full duplex, delivered maximum 175 Mbytes/sec at ORNL; per-hop delay 40 ns, routing decision under 40 ns; bisection above 6 Gbytes/sec at 256 nodes, above 12 Gbytes/sec at 1,000 nodes, aggregate interconnect 12.8 Gbytes/sec quoted for a 300 GFLOPS system; predecessors for scale: Delta mesh channel 22 Mbytes/sec, iPSC/860 hypercube channel 2.8 Mbytes/sec, iPSC/860 maximum 128 processors in seven dimensions; distant versus nearest node under 2 microseconds added across a 16 by 32 mesh; contention aggregate above about 160 Mbytes/sec versus Delta about 11; PMRC and i860XP both 0.75-micron triple-metal CMOS; single transmit FIFO and single receive FIFO per node, receiving from one channel at a time.
+
+Sources: Intel Paragon XP/S Product Overview, 1991, interconnection network section; Dunigan, ORNL/TM-12194, August 1994, architecture and contention sections, for delivered channel rate, per-hop delay, FIFO structure and barrier scaling.
+
+**Down to the primitives (Level-3)**
+
+#### The dual-processor node, NIC and block transfer engines
+
+The node decomposed into primitives. Published parameters are processor and memory bandwidths, the 4,096-byte block size, packet segmentation under OSF and the single transmit and receive FIFOs; NIC queue depths, descriptor formats and arbiter policies are not published in the sources read and are named by role only.
+
+- Application and message processors (i860XP pair): Two full CPUs as the node's control primitives: one runs user code, the other runs cache-resident protocol and collective software; parameters published are 50 MHz, 75 double-precision MFLOPS, 42 MIPS and 2.55 million transistors per chip.
+
+- Instruction and data caches (SRAM banks): Four-way set-associative on-chip caches, 16-Kbyte instruction and data caches in Intel's wording, keeping application code and messaging software separately resident so neither processor suffers cache turbulence from the other; exact split wording is recorded as ambiguous in the fact records.
+
+- DRAM banks with ECC checkers: Interleaved dual-bank 64-bit memory from 60 ns DRAM, single-bit correction and double-bit detection, refilling caches at 400 Mbytes/sec; bank count beyond dual-bank interleaving and ECC width are not published in the sources read.
+
+- Block transfer engines (DMA FSMs): Two finite-state transfer engines move up to 4,096 bytes per operation between memory and NIC at aggregate just short of full memory bandwidth, freeing both processors from payload copying; descriptor and queue parameters are unpublished.
+
+- Transmit and receive FIFOs: A single transmit FIFO and a single receive FIFO at the node edge, ORNL noting a node receives from one channel at a time; depths and widths are not published in the sources read, and this serialization is a measured structural limit.
+
+- Parity checkers and end-to-end error checking: XOR parity logic on the NIC router port and end-to-end checking per message transfer, so mesh and interface faults are detected at the edge rather than corrupting memory silently; parity width is unpublished.
+
+- Packetizer and protocol FSMs: Message-processor software plus NIC hardware frame messages for the mesh, OSF segmenting into 1,792-byte packets while SUNMOS reserves channels for the whole message; header format details are not published in the sources read.
+
+- Performance monitor counters (MultiKron): A NIST-designed VLSI data-capture chip timestamps hardware events at zero overhead and software events at one memory cycle, feeding a separate instrumentation network; counter widths and event counts are unpublished in the sources read.
+
+Note: Primitive parameters beyond bandwidths, block size, packet size and FIFO count are not published in the sources read; roles are named, depths and widths are not invented.
+
+#### The PMRC mesh router and active backplane
+
+The interconnect decomposed into primitives. Published parameters are channel rate, routing-decision time, per-hop delay and bisection bandwidths; PMRC port widths, buffer depths, crossbar organization and arbitration policy are not published in the sources read.
+
+- Crossbar switch matrix (five ports): Each PMRC switches among plus and minus X, plus and minus Y and the attached node, simultaneously in all directions above 200 Mbytes/sec; internal crosspoint organization is unpublished, the five-port simultaneous-routing behavior is the published fact.
+
+- Switch arbiters: Resolve competing requests for an output direction and close the necessary switches in under 40 ns as part of the routing decision; arbitration policy and fairness behavior are not published in the sources read.
+
+- Self-timed handshake synchronizers: The interconnect is completely self-timed and clock-free, so transfers pipeline along wires under local handshake control instead of a global clock; handshake protocol details and synchronizer structure are unpublished.
+
+- Pipeline registers: The router is fully pipelined internally and externally and message traffic is pipelined along the wires, making speed independent of distance for practical purposes; stage counts and register widths are not published.
+
+- Parity checkers: All router transfers are parity checked, each hop verifying what the previous hop sent; parity width and error response beyond detection are not published in the sources read.
+
+- Channel reservation counters and release logic: Circuit switching state: a header packet reserves channels along the path and end-of-message releases them, SUNMOS reserving for the whole message and OSF per 1,792-byte packet; counter widths are unpublished.
+
+- Deadlock-free routing FSM: The routing algorithm is provably deadlock-free, its dimension-ordering discipline implemented as router control state; the exact algorithm and state encoding are not published in the sources read.
+
+- Flexible printed-circuit links: Backplane sections join horizontal and vertical neighbors by flexible printed circuits and connectors instead of cables, the physical primitive behind the clean active backplane; trace counts and signaling rates per link beyond 200 Mbytes/sec are unpublished.
+
+Note: PMRC internal organization beyond simultaneous five-way routing, pipelining, parity and self-timing is not published in the sources read; primitives are named by documented role only.
+
+**Down to the gates (Level-4)**
+
+#### The dual-processor node, NIC and block transfer engines
+
+Gate-level decomposition. Design-specific facts are the published process, transistor count, bandwidths, block size and FIFO count; cell constructions are textbook-standard and labelled as such, not Paragon layout facts.
+
+- i860XP processor pair: Textbook construction: datapath ALUs of full adders (two half adders each, XOR, AND and OR gates), multiplier arrays compressed by carry-save adder trees, barrel shifters as mux trees with transmission gates at 2 transistors per input leg, control FSMs of D flip-flops at about 20 to 28 transistors each, NAND2 at 4 transistors. Design-specific: 2.55 million transistors, 0.75-micron triple-metal CMOS, 50 MHz.
+
+- Cache SRAM banks: Textbook construction: 6T SRAM cells, cross-coupled inverter pair plus two access transistors, row decoders as priority-encoder trees, column muxes and sense amplifiers, four tag comparators of XOR plus AND reduction for four-way associativity. Design-specific: four-way set associative, 16-Kbyte instruction and data caches in Intel wording.
+
+- DRAM banks and ECC: Textbook construction: one transistor plus one capacitor per DRAM bit, row decoders and sense amplifiers per bank, refresh counters and bank-scheduling FSMs in the controller, ECC syndrome as XOR trees feeding correction muxes. Design-specific: 60 ns DRAM, dual-bank interleaved 64-bit unit, single-bit correction and double-bit detection, 400 Mbytes/sec refill.
+
+- Block transfer engine FSMs: Textbook construction: descriptor registers of flip-flops, address counters and adder chains, byte-count comparators detecting block end, state machines sequencing read, transfer and completion. Design-specific: two engines, up to 4,096 bytes per move, aggregate just short of memory bandwidth.
+
+- Transmit and receive FIFOs: Textbook construction: circular register or SRAM arrays with read and write pointer counters, full and empty comparators of XOR plus reduction trees, credit counters where flow control is credit-based. Design-specific: one transmit and one receive FIFO per node; depths unpublished.
+
+- Parity and error-check logic: Textbook construction: XOR trees reducing each word to parity bits, comparators flagging mismatch, sticky error flip-flops. Design-specific: parity-checked full-duplex router port and end-to-end error checking in the NIC.
+
+- Packetizer logic: Textbook construction: shift registers and wide mux trees assembling header plus payload, length counters and terminal-count comparators, pipeline registers at link width. Design-specific: OSF 1,792-byte packets, SUNMOS whole-message reservation.
+
+- MultiKron timestamp counters: Textbook construction: free-running binary counters of flip-flops, event capture registers, comparator and mux trees selecting timestamped events into readout FIFOs. Design-specific: NIST VLSI data-capture chip, hardware events zero overhead, software events one memory cycle.
+
+Note: All gate and transistor constructions are textbook-standard; published Paragon-specific silicon facts are the 0.75-micron triple-metal CMOS process and the i860XP 2.55-million-transistor count.
+
+#### The PMRC mesh router and active backplane
+
+Gate-level decomposition. Design-specific facts are simultaneous five-way routing, under-40-ns decisions, parity checking, full pipelining, self-timing and the shared 0.75-micron triple-metal CMOS process; cell constructions are textbook-standard and labelled as such.
+
+- Crossbar switch matrix: Textbook construction: each output is a wide mux tree over the five inputs, transmission-gate or NAND/NOR implementations, crosspoints enabled by arbiter grant lines, data registers at port width. Design-specific: simultaneous routing in four mesh directions plus node, above 200 Mbytes/sec.
+
+- Switch arbiters: Textbook construction: request flip-flops, priority encoders or round-robin token counters, AND-OR grant trees ensuring one grant per output. Design-specific: routing decision and switch closure under 40 ns; policy unpublished.
+
+- Self-timed handshake circuits: Textbook construction: request and acknowledge lines with Muller C-elements, cross-coupled gates that switch only when inputs agree, completion-detection XOR and AND-OR trees, synchronizers where clock domains meet. Design-specific: interconnect completely self-timed and clock-free.
+
+- Pipeline registers: Textbook construction: banks of D flip-flops, two cross-coupled latch stages each at about 20 to 28 transistors, or latch-based pipelining in self-timed design, valid bits travelling with data. Design-specific: fully pipelined internally and externally, traffic pipelined along wires.
+
+- Parity checkers: Textbook construction: XOR reduction trees per transfer word, mismatch comparators, error flags latched in flip-flops. Design-specific: all PMRC transfers parity checked.
+
+- Reservation and release counters: Textbook construction: up and down counters of flip-flops with terminal-count comparators tracking reserved channels, set and clear logic on header and end-of-message decode. Design-specific: header reserves, end-of-message releases.
+
+- Deadlock-free routing FSM: Textbook construction: state registers of flip-flops, next-state NAND/NOR logic enforcing dimension order, comparators matching destination coordinates against current position. Design-specific: routing algorithm provably deadlock-free; exact algorithm unpublished in sources read.
+
+- Flexible printed-circuit links: Textbook construction: differential or single-ended drivers of inverter chains, receivers with comparators, termination networks; at gate level, output buffers are scaled NAND and NOR stages. Design-specific: flexible printed circuits and connectors join backplane sections, no cable mat, no clock lines.
+
+Note: Gate and transistor constructions are textbook-standard; no PMRC cell-level structure was published in the sources read beyond process and behavior.
+
+**The architecture**
+
+The machine is balanced by construction rather than by peak arithmetic. Inside a node, processor, cache and the 400 Mbytes/sec memory bus are matched, and the two block transfer engines plus NIC can sustain simultaneous inbound and outbound traffic at the 200 Mbytes/sec channel rate without the application processor touching the data. Between nodes, the self-timed mesh pipelines messages along the wires so bandwidth is nearly distance-independent: ORNL measured a distant node nearly as fast as the nearest, with under 2 microseconds added across a 16 by 32 mesh, because the 40 ns per-hop router delay is buried under software housekeeping. That software term is the real architecture story: Intel claimed 25 microseconds process-to-process latency regardless of system size, but ORNL measured 45 microseconds zero-length under OSF and 65 under SUNMOS, 89 and 166 Mbytes/sec respectively on 1 Mbyte messages, and a delivered channel maximum of 175 rather than 200 Mbytes/sec, so latency was dominated by context switch and protocol work, exactly what the message processor and later SUNMOS attacked. Programming was MIMD with sequential, parallel and vector models, iPSC/860 compatibility, message passing plus shared virtual memory, and global operations offloaded to cooperating message processors; I/O scaled by adding SCSI-2, HIPPI and VME nodes to the same mesh, up to a terabyte of internal RAID storage above 6.4 Gbytes/sec aggregate.
+
+Dataflow:
+
+- Partition: The machine is carved into partitions of service, compute and I/O nodes inside one mesh, from a single node upward; users log in through service nodes, jobs load onto compute partitions, and no separate host is required as on the earlier Delta and iPSC systems.
+
+- Compute: Application i860XPs run the user program from local ECC DRAM, caches refilled at 400 Mbytes/sec, while the message processor stays out of the way, its own caches holding the messaging software so neither processor evicts the other's working set.
+
+- Send: To communicate, the application hands the message to its message processor, which handles protocol and packetization; the block transfer engines stream up to 4,096-byte blocks from memory through the NIC at near memory bandwidth, inbound and outbound simultaneously.
+
+- Route: Packets enter the PMRC at the node's mesh vertex and are circuit-switched across the self-timed mesh, header reserving channels and end-of-message releasing them, each hop adding about 40 ns, parity checked and pipelined along the wires so distance barely matters.
+
+- Receive and reduce: The destination message processor autonomously receives and prepares the message for its application processor; for collectives, message processors cooperate directly, broadcasting, synchronizing and computing global sums, minima and logical operations without waking application code at each step.
+
+- Serve I/O: File and network traffic flows through I/O nodes on the same mesh, striped parallel file system over RAID disks, HIPPI at 100 Mbyte/sec and SCSI-2 channels scaling by adding nodes, while PVS instrumentation timestamps hardware events at zero overhead on a separate collection path.
+
+**Key numbers**
+
+- Configurations: 5 to 300 GFLOPS peak, 2.8 to 160 KMIPS, up to 128 Gbytes main memory, aggregate interconnect 12.8 Gbytes/sec for a 300 GFLOPS system; these maxima are configuration-dependent, not all simultaneous in one machine
+
+- Node: at least two i860XP processors, application processor(s) plus a message processor dedicated to internode communication; message-processor performance is not included in aggregate peak ratings
+
+- i860XP: 42 MIPS and 75 double-precision MFLOPS at 50 MHz (20 ns cycle), 2.55-million-transistor, four-way set-associative on-chip 16-Kbyte instruction and data caches in Intel's wording; FPU-to-cache 800 Mbytes/sec
+
+- Node memory: cache refills 400 Mbytes/sec, interleaved dual-bank single-cycle 64-bit memory unit, 60 ns DRAM, single-bit ECC and double-bit detection; compute and service nodes 16 to 128 Mbytes, I/O nodes 16 to 64 Mbytes
+
+- Mesh channel: designed 200 Mbytes/sec full duplex node to node; ORNL delivered maximum only 175 Mbytes/sec, per-hop delay 40 ns; bisection above 6 Gbytes/sec at 256 nodes and above 12 Gbytes/sec at 1,000 nodes
+
+- Latency dispute: Intel claimed 25 microseconds process-to-process regardless of size and configuration; ORNL measured zero-length 45 microseconds under OSF and 65 under SUNMOS, and 1 Mbyte at 89 versus 166 Mbytes/sec
+
+- PMRC router: 0.75-micron triple-metal CMOS, same process as i860XP; routes four directions plus attached node simultaneously above 200 Mbytes/sec, under 40 ns routing decision, fully parallel, parity checked, fully pipelined internally and externally, provably deadlock-free
+
+- NIC and transfer engines: semi-custom VLSI, full-bandwidth pipelined node-to-PMRC interface, parity-checked full-duplex router port, end-to-end error checking; two block transfer engines move up to 4,096 bytes at aggregate just short of full node memory bandwidth
+
+- Global operations by cooperating message processors: broadcast, synchronize, global sum and minimum for integer and floating point, AND, OR and string concatenation, implemented autonomously off the application processors
+
+- I/O: SCSI-2 16-bit at 20 Mbyte/sec, HIPPI 100 Mbyte/sec full duplex, VME; up to a terabyte internal storage above 6.4 Gbytes/sec aggregate, RAID levels 0, 3 and 5, five 1.5-Gbyte disks per SCSI node at 3.5 Mbytes/sec each
+
+- Software: first full UNIX on every node, Mach plus OSF/1 AD microkernel everywhere, services on service nodes, single system image, virtual and shared virtual memory, partitions as little as one node; SUNMOS lightweight kernel 256K bytes, no virtual memory, higher large-message bandwidth
+
+- Installed landmark: Sandia XP/S 140, 3,680 processors, Linpack 143.40 GFLOPS, No. 1 June 1994 TOP500, Rpeak 184 GFLOPS in the TOP500 table for about 78 percent efficiency; ORNL received 66-node and 512-node systems in September 1992
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a whole second CPU spent on messaging, with cache-resident protocol software and cooperating message processors executing global operations; topology chosen by wire efficiency, a 2D mesh beating hypercube, torus and tree at equal bisection wires; a self-timed, clock-free active backplane of PMRC routers with no cable mat; heterogeneous service, compute and I/O partitions inside one fabric under a single system image; and balanced design as doctrine, node, memory, interconnect, I/O and software scaled together. Limits and tradeoffs: delivered channel rate was 175 not 200 Mbytes/sec and measured latency 45 to 65 microseconds not the claimed 25, because software housekeeping dominated; mesh diameter grows as square root of node count, so barriers scale worse than on a hypercube and hot spots form under concentrated traffic; a single transmit and receive FIFO serialize each node edge; OSF full UNIX cost about 6 Mbytes per node and enough overhead that lightweight SUNMOS beat it on large messages; and single-node Linpack at 10.9 of 75 MFLOPS peak showed how little of the i860XP peak ordinary code reached. Lineage: descended from Caltech work under Charles Seitz and MIT work under William Dally through the Intel-DARPA Touchstone DELTA and SIGMA prototypes, replacing the hypercube iPSC/860 line while keeping iPSC/860 compatibility; contemporary rival to the CM-5 generation, and the direct ancestor in spirit and vendor line of Intel ASCI Red, with mesh and torus topologies, NIC offload, collective offload and lightweight compute-node kernels all becoming standard practice afterward. One-line summary: two i860XPs per node, one computing and one communicating, on a self-timed mesh that taught supercomputing to count wires, offload messaging and distrust heavyweight node operating systems.
+
+**Honesty / disputes**
+
+Honesty notes: Intel's 1991 overview is a vendor claim document and ORNL's 1994 report is measurement, and they disagree where it matters: 25 microseconds claimed process-to-process latency versus 45 microseconds OSF and 65 SUNMOS zero-length measured, and 200 Mbytes/sec designed channel versus 175 delivered maximum; both are recorded as disputed with both sources, and the entry uses measured figures for delivered performance. Headline maxima, 300 GFLOPS, 128 Gbytes, 12.8 Gbytes/sec aggregate, are configuration-dependent and not simultaneous; 300 GFLOPS at 75 MFLOPS implies about 4,000 application processors while 128 Gbytes at 128 Mbytes implies 1,000 nodes. Sandia's 3,680 processors with 184 GFLOPS Rpeak implies 50 MFLOPS per counted processor, a basis the sources read do not explain, so no node-count arithmetic is asserted. Intel's cache wording, 16-Kbyte instruction and data caches, is ambiguous about the split and ORNL says 16KB instruction and data cache, twice the i860; the entry quotes the wording rather than asserting 16 plus 16 as certain from these sources. XP/E and XP/S-MP variants are mentioned only cautiously: MP multiple-processors-per-node was in development in the 1991 overview, and later MP listings are secondary. No PMRC port widths, buffer depths, arbiter policy, NIC queue depths or descriptor formats were published in the sources read; Level-3 and Level-4 treatments name those primitives by role and label gate constructions textbook-standard.
+
+**Fact records**
+
+55 fact records appended to fact-records.json in the same run ({'verified': 47, 'disputed': 4, 'unverifiable': 4}); exact quotes live-read from Intel's Paragon XP/S Product Overview (1991), Dunigan's Early Experiences and Performance of the Intel Paragon, ORNL/TM-12194 (August 1994), and TOP500's 25 Year Anniversary history.
+
+### nCUBE 2 — Single-Chip Hypercube Node with On-Chip Wormhole Router (1989)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Launched in June 1989 by secondary accounts, nCUBE's second-generation machine made the boldest integration bet of the hypercube era: the entire node on one chip. Each node is a custom NCUBE 6400 VLSI processor plus DRAM — a 64-bit integer and IEEE floating-point CPU, a simple segmented MMU, a DRAM interface, an on-chip wormhole cut-through router and 14 bidirectional DMA ports, 13 for a 13-dimensional binary hypercube of up to 8,192 nodes and the 14th for distributed I/O. At 20 MHz a node delivered roughly 5 VAX MIPS or about 2 MFLOPS; Sandia's 1,024-processor system carried 4 Gbytes of memory, ran applications at 1 to 2 GFLOPS, and measured 1.9 GFLOPS on a 21,376-order Linpack. Where Intel's Paragon spent a second CPU on messaging and Thinking Machines' CM-5 used workstation nodes behind a fat tree, nCUBE shrank the node until processor, memory controller and network were one piece of silicon with no glue logic.
+
+Why it matters: nCUBE 2 is the purest statement that in a massively parallel machine the node chip is the architecture. First, integration as scaling strategy: because CPU, MMU, DRAM controller, router and 28 DMA engines share one die, a node is one chip and ten DRAMs on a 1.25 by 4 inch board, 64 nodes mount on one motherboard with no glue logic, and the machine scales by stamping out identical silicon — the direct ancestor of every SoC node and SmartNIC that followed. Second, wormhole routing in hardware on every node: a message's first word is its destination address, routers forward flits cut-through in 44 cycles per hop, and latency becomes nearly distance-independent, which is what let Sandia's load-balancing managers shrink from 16 to 4 and made Active Messages and Split-C practical — Berkeley's 1992 paper used this machine to show communication overhead, not bandwidth, was the real enemy. Third, balance over peak: a 2 MFLOPS node sounds tiny, yet 1,024 of them with 4 Gbytes aggregate memory and 13 links each beat vector supercomputers on radar, shock physics and structural codes, the scaled-speedup lesson Gustafson's group had proved on the first-generation nCUBE/ten. The limits are equally instructive: bit-serial 2.75 MB/s links, no real caches, blind DMA reception and kernel-only network access are exactly the bottlenecks later machines — CM-5 user-level network access, Paragon message processors, modern RDMA — were built to remove.
+
+**Building blocks**
+
+- NCUBE 6400 single-chip node: The unit of replication and the whole bet: one VLSI chip holding CPU, MMU, DRAM interface, wormhole router and 14 DMA ports, plus a bank of DRAM chips on a 1.25 by 4 inch daughter board. Sixty-four such nodes mount on a 16 by 20 inch motherboard without glue logic, so scaling the machine is stamping out identical nodes and wiring the hypercube.
+
+- Reduced-VAX CPU: A 64-bit integer unit and IEEE floating-point unit behind a VAX-like orthogonal instruction set: 16 64-bit general-purpose registers shared by integer and floating point, 11 data types, memory-memory three-address forms, repeat mode emulating vector instructions. The fetch state machine decodes at most one operand per clock and runs relatively decoupled from the microcoded execution unit; at 20 MHz it yields roughly 5 VAX MIPS or about 2 MFLOPS.
+
+- Segmented MMU: Deliberately simple protection: each user process has one code segment and four data segments, each relocated via a base register and limited by a size register. Contiguous segment mapping is what makes kernel translation of message buffers to the physical addresses the DMA engines require cheap; there is no paging and no TLB.
+
+- DRAM memory interface: Direct connection to a bank of page-mode DRAM: an external 32-bit wide memory system with ECC over a 39-bit physical path, typically ten 4-bit wide DRAM chips. The hierarchy above it is registers at 1 cycle, an 8-entry fully associative operand cache and 128-byte instruction prefetch buffer at 2 cycles, DRAM page hit 2 cycles, full DRAM access 5 cycles — there are no traditional caches.
+
+- 14-port DMA array: Fourteen input/output DMA engine pairs, one per network port, 28 engines operating independently but sharing access to the DRAM interface with the processor. Each channel state is just an input address, an output address and a send count, loaded by privileged lptr and lcnt instructions; status and interrupt-enable registers are bit vectors with one bit per channel and individually vectored interrupts.
+
+- Wormhole cut-through router: The on-chip router forwards messages automatically among the 14 ports: each 36-bit flit is forwarded 8 cycles after receipt, 44 cycles through the router, under e-cube deterministic routing that corrects the low-order node address bits first and is deadlock-free because it monotonically orders network links. On contention a small buffer holds up to 2 flits, then the message backs up through the network and stalls the source DMA.
+
+- Bit-serial hypercube links: Thirteen bidirectional ports wire the binary hypercube — neighbours differ in exactly one address bit — and the 14th serves I/O. Each port is two unidirectional bit-serial channels at 20 MHz carrying 36-bit flits: 32 bits of data, a parity bit and flow-control information for the reverse channel. Bit-serial keeps pin count survivable when every node needs 28 channels.
+
+- Distributed I/O and system software: The 14th port connects I/O processors, so I/O capacity scales with the number of nodes instead of funneling through a host. A kernel on each node owns the privileged DMA instructions, checks destinations and lengths, pre-posts receive buffers and enforces protection the hardware does not; a Sun front end allocates sub-cubes to users. Forwarding-address peel-off and mask broadcast in the router exist mainly to reach I/O nodes and to boot.
+
+Special piece: Two pieces make nCUBE 2 special. The first is the integration itself: the complete node except DRAM on a single chip, network included, at a time when rivals built nodes from workstation chipsets or spent a whole second processor on messaging. That is what makes 64 nodes a motherboard, 1,024 nodes a cabinet-scale machine and 8,192 the architectural ceiling. The second is the router-plus-DMA array as half the chip: 28 DMA engines and a wormhole router with e-cube routing, hardware broadcast masks and forwarding peel-off turn the hypercube into a memory-to-memory fabric where the CPU never touches message data — the template, with user-level access and wider links added, for every RDMA NIC and on-chip network since.
+
+**Inside the signature blocks (Level-2)**
+
+#### NCUBE 6400 single-chip node
+
+Five sub-blocks share the die. The instruction fetch and decode state machine pulls bytes through a 128-byte prefetch buffer and decodes at most one operand per clock cycle, relatively decoupled from the microcoded execution unit with its 64-bit integer and IEEE floating-point datapaths and 16 64-bit registers. An 8-entry fully associative operand cache sits in front of DRAM. The segmented MMU checks one code and four data segments against base and limit registers. The DRAM interface drives a 39-bit ECC path to page-mode DRAM. And the network half — router plus 28 DMA engines with their address and count registers, status bit vectors and vectored interrupts — shares the DRAM interface with the processor, so every message word crosses the same memory port as computation.
+
+Trace: One floating-point add from memory: fetch decodes the opcode byte and operand descriptor bytes from the prefetch buffer, the operand cache is probed associatively, on a miss the DRAM interface opens or hits a page — 2 cycles in-page, 5 cycles for a full access, 32 bits at a time — the microcoded execution unit performs the IEEE add (about 7 cycles for a floating add in the ISA summary, after operands are fetched), and the result writes back through the same memory path the DMA engines are concurrently using for any message in flight. Repeat mode can re-issue the same instruction with auto-incremented addresses to emulate a vector operation without refetch.
+
+Bottleneck: Integration relieves the board-level bottleneck: no glue logic, no bus between CPU and network interface, nodes cheap and dense enough for thousands. It creates the memory-port bottleneck: CPU, operand cache fills and 28 DMA engines all share one 32-bit DRAM interface, and with no real caches the 5-cycle DRAM latency is exposed to a microcoded core — the node is balanced for message passing, not for single-thread speed.
+
+Numbers: 20 MHz, 50 ns cycle; roughly 5 VAX MIPS, about 2 MFLOPS in the thesis and 1.5 MFLOPS in the Active Messages paper; 16 64-bit registers; 128-byte instruction prefetch buffer; 8-entry fully associative operand cache; registers 1 cycle, operand cache 2 cycles, DRAM page 2 cycles, DRAM 5 cycles; 32-bit external memory with ECC on a 39-bit path, typically ten 4-bit DRAM chips; node board 1.25 by 4 inches, 64 nodes per motherboard. Transistor count and process node are not published in the primary sources read; a secondary source claims about 500,000 transistors in 1-micron CMOS, recorded as unverifiable.
+
+Sources: von Eicken dissertation chapter 3, Communication Micro-Architectures, section 3.1.1, based on the NCUBE 6400 processor manual and experiments with the hardware; von Eicken et al., Active Messages, ISCA 1992 / UCB/CSD 92/675.
+
+#### Wormhole router and DMA channel array
+
+Fourteen bidirectional ports each pair an input and an output DMA engine with bit-serial serializer and deserializer channels running at 20 MHz. Between them sits the wormhole router: it reads the destination address word, applies e-cube routing — correct the low-order differing address bit first — and forwards each 36-bit flit (32 data bits, parity, reverse flow control) 8 cycles after receipt, 44 cycles through the router. Per-channel state is minimal: input address, output address, send count, plus bit-mapped status and interrupt-enable registers. Two escape hatches exist in the address word: a forwarding bit that peels the address and re-routes on the second word, and mask bits that turn address bits into don't-cares for hardware broadcast — both can deadlock and are fenced off for I/O and boot use.
+
+Trace: One message across three hops: the kernel loads the output DMA for the port of the lowest differing address bit with lptr and lcnt; the DMA fetches quadwords from DRAM, serializes the address word first, and injects 36-bit flits at 20 MHz. Each intermediate router forwards flits cut-through with 44 cycles of latency while the tail is still leaving the source; at the destination the router delivers to the input port's DMA, which writes words into the pre-posted buffer until the short end-of-message flit, sets the input-ready and message-ready status bits and interrupts the kernel, which inspects the header — the hardware never told it the source or the length.
+
+Bottleneck: Wormhole cut-through relieves the store-and-forward bottleneck: latency is nearly independent of distance and message length pipelines through the cube, which is why four load-balancing managers sufficed at Sandia where sixteen were needed before. It creates the blocking bottleneck: a contended output port holds only 2 flits of buffer, so a stalled message backs up occupying links across the network and stalls the source DMA, and blind reception with kernel-only access makes software overhead — traps, buffer management, header inspection — the dominant cost for small messages, the exact overhead Active Messages was invented to cut.
+
+Numbers: 14 bidirectional ports, 13 hypercube plus 1 I/O; 28 DMA engines; bit-serial channels at 20 MHz each direction; 36-bit flits, 32 data bits plus parity plus reverse flow control; flit forwarded 8 cycles after receipt; 44 cycles router latency per hop; contention buffer up to 2 flits; point-to-point bandwidth 2.75 MB/s in the 2S survey; maximal system 8,192 processors; parity errors considered fatal; no virtual channels, no programmed I/O access to network FIFOs.
+
+Sources: von Eicken dissertation chapter 3, section 3.1.3 and Figure 3-5 network timing; van der Steen, The nCUBE 2S, netlib advanced-computers survey, 1997; Dosanjh, Massively Parallel Computing at Sandia, SAND-91-0278C.
+
+**Down to the primitives (Level-3)**
+
+#### NCUBE 6400 single-chip node
+
+The node chip decomposed into primitives. Parameters are given only where the thesis, based on the processor manual, publishes them; internal widths of the microcoded execution unit are not published.
+
+- Instruction prefetch buffer (FIFO): 128-byte queue between DRAM and the fetch/decode state machine; decouples byte-token VAX-style decode, at most one operand per cycle, from 5-cycle DRAM latency. Depth 128 bytes published; entry width not published.
+
+- Operand cache (fully associative CAM plus data array): 8 entries, fully associative, 2-cycle access, 32-bit transfers; the only data-side caching on the chip, holding recently fetched operands in front of page-mode DRAM. Entry count and associativity published.
+
+- Register file: 16 general-purpose 64-bit registers shared by integer and floating point, plus separate stack pointer and program counter; 1-cycle access, 64-bit transfer. Port count not published.
+
+- Microcode store and sequencer (ROM plus FSM): The execution unit is microcoded; the fetch state machine is relatively decoupled from it. Repeat mode re-issues one instruction with auto-incremented addresses. Microcode word width and store size not published.
+
+- Segment base/limit comparators: One code and four data segments per process, each relocated via a base register and limited by a size register; an adder forms the physical address and a comparator checks the limit on every access. Segment count published; register widths not published.
+
+- DRAM controller FSM: Drives page-mode DRAM directly: 2-cycle page hits, 5-cycle full accesses, 32-bit data with ECC over a 39-bit path to typically ten 4-bit chips. Arbitrates the memory port among CPU and 28 DMA engines; arbitration policy not published.
+
+- ECC syndrome XOR tree: Generates and checks the error-correcting code on the 39-bit memory path — 32 data bits plus 7 check bits by subtraction, though the code construction itself is not published in the sources read.
+
+- DMA address and count counters: Each of 14 channels holds an input address, an output address and a send count; counters increment per word transferred and the count reaching zero raises completion status and optionally a vectored interrupt. Register count published; counter widths not published.
+
+Note: No traditional instruction or data caches, no TLB, no branch predictor is described in the primary sources; the prefetch buffer and operand cache are the whole on-chip storage story besides registers and DMA state.
+
+#### Wormhole router and DMA channel array
+
+The network half decomposed into primitives. Flit format, port count, buffer depth and router latency are published; crossbar internal organization and arbiter policy are not.
+
+- Bit-serial serializer/deserializer (shift registers): Each port converts 32-bit words to a 20 MHz bit-serial stream and back, framing 36-bit flits with parity and reverse flow-control bits. Twenty-eight channels keep pin count survivable at 14 ports per node.
+
+- Flit buffer (2-entry FIFO): On contention the router can hold up to 2 flits before flow control reaches the upstream router; beyond that the message backs up through the network. Depth published; this tiny buffer is the wormhole blocking mechanism.
+
+- E-cube route computation (XOR plus priority encoder): The router XORs destination and local address and selects the lowest differing bit as the output dimension, correcting low-order bits first; monotonic link ordering makes the scheme deadlock-free. Address width 13 bits for the maximal cube.
+
+- Router crossbar and output muxes: Forwards flits among 14 bidirectional ports and the local DMA engines, cut-through, 8 cycles after receipt and 44 cycles through the router. Internal switch organization — full crossbar or mux tree — is not published.
+
+- Flow-control ack/credit counters: Reverse-direction flow-control information rides in every flit; when acks stop, the source DMA simply stalls. Exact credit scheme and counter widths are not published.
+
+- Parity checker (XOR tree): Every 36-bit flit is parity-checked at each hop; parity errors are considered fatal and the network never drops or misroutes messages. One parity bit per flit published.
+
+- Broadcast mask and forwarding logic (AND/OR mask tree): Mask bits in the address word turn address bits into don't-cares for hardware broadcast to multiple processors; a forwarding bit peels the address word and re-routes on the second word. Both can deadlock and are reserved for boot, program load and I/O.
+
+- Status bit vectors and interrupt encoder: Input-ready, output-ready and message-ready status registers and interrupt-enable registers hold one bit per channel; interrupts are individually vectored per input and output channel, with collective masking in the PSW.
+
+Note: No virtual channels, no adaptive routing and no programmed I/O path to network FIFOs are described; routing is fixed oblivious e-cube, and all data movement is DMA memory-to-memory.
+
+**Down to the gates (Level-4)**
+
+#### NCUBE 6400 single-chip node
+
+Gate-level decomposition of the node primitives. Everything below is textbook-standard construction labelled as such; nCUBE published no gate counts, cell library or process details in the primary sources read, and the often-quoted roughly 500,000-transistor, 1-micron CMOS figure is secondary and unverifiable.
+
+- Instruction prefetch buffer (FIFO): Textbook-standard: a register or SRAM array with write and read pointer counters and full/empty comparators; each stored byte is a row of D flip-flops, each flip-flop two cross-coupled latch stages of NAND/NOR gates, roughly 20 to 28 transistors per bit in a standard-cell library. The 128-byte depth is chip-specific; the cell construction is generic.
+
+- Operand cache (CAM plus data array): Textbook-standard: each of the 8 entries is a CAM row — SRAM cells (6 transistors each: two cross-coupled inverters plus two access transistors) with XOR match logic per bit feeding a wired matchline — beside a small SRAM data array with row decoder, column muxes and sense amplifiers. The 8-entry fully associative organization is chip-specific.
+
+- Register file: Textbook-standard: 16 rows of 64 D flip-flops or latch cells with write-enable decode (a priority-encoder-style decoder tree of NAND gates) and read mux trees built from transmission gates, 2 transistors per input leg, or NAND/NOR mux trees. Register count and width are chip-specific; port structure is not published.
+
+- Microcode store and sequencer (ROM plus FSM): Textbook-standard: a ROM array of programmed transistor connections or a PLA of AND/OR planes, addressed by a sequencer counter and next-address muxes, with state held in D flip-flops and next-state logic reduced to NAND/NOR gates — NAND2 is 4 transistors, NOR2 is 4, an inverter is 2.
+
+- Segment base/limit comparators: Textbook-standard: base addition is a carry-lookahead or ripple chain of full adders, each full adder two half adders of XOR, AND and OR gates (about 28 transistors in static CMOS); limit checking is a subtractor or magnitude comparator tree of XOR and AND/OR gates feeding a fault flip-flop.
+
+- DRAM controller FSM: Textbook-standard: a state register of D flip-flops, next-state and output decode in NAND/NOR logic, row/column address muxes from transmission gates, refresh and page-hit counters as binary counter chains of toggle flip-flops, and an arbiter among CPU and DMA requesters built from priority-encoder trees. Cycle counts are chip-specific; the FSM construction is generic.
+
+- ECC syndrome XOR tree: Textbook-standard: syndrome bits are parity trees of XOR gates, each XOR about 12 transistors in static CMOS or fewer in transmission-gate form, feeding a decoder that identifies the erroneous bit and an XOR correction gate per data bit.
+
+- DMA address and count counters: Textbook-standard: binary up-counters of toggle flip-flops with AND-gate carry chains, a zero-detect NOR tree on the send count to raise completion, and load muxes from transmission gates for the lptr and lcnt instructions. Fourteen channels replicate the structure.
+
+Note: The transistor is the floor: below the latch, SRAM cell, CAM cell and full adder defined in the primer, decomposition leaves architecture for device physics. No gate-level detail specific to the NCUBE 6400 is published in the sources read.
+
+#### Wormhole router and DMA channel array
+
+Gate-level decomposition of the network primitives, textbook-standard throughout; flit format, buffer depth and latencies are the chip-specific facts, cell constructions are generic.
+
+- Bit-serial serializer/deserializer (shift registers): Textbook-standard: chains of D flip-flops clocked at the 20 MHz channel rate, parallel-load muxes of transmission gates at the transmit side, a framing counter and parity XOR tree inserting the parity and flow-control bits into each 36-bit flit.
+
+- Flit buffer (2-entry FIFO): Textbook-standard: two 36-bit register rows of D flip-flops with pointer or toggle state, full/empty comparators of XOR and AND gates, and output muxes; when full, flow-control state flips and reverse acks stop.
+
+- E-cube route computation (XOR plus priority encoder): Textbook-standard: 13 XOR gates compare destination and local address bits, and a priority-encoder tree of AND/OR gates selects the lowest set bit as the output dimension — the deadlock-freedom of e-cube routing reduces to this encoder always picking in the same order.
+
+- Router crossbar and output muxes: Textbook-standard: each output port is a wide mux over input flit streams, built from transmission-gate legs (2 transistors per leg) or NAND/NOR trees, with per-output arbiters of request flip-flops and priority-encoder logic; whether nCUBE built a full crossbar is not published.
+
+- Flow-control ack/credit counters: Textbook-standard: small up/down counters of toggle flip-flops tracking outstanding flits, zero-detect NOR trees gating the serializer, and synchronizer flip-flop pairs where reverse flow-control bits cross into the local clock domain.
+
+- Parity checker (XOR tree): Textbook-standard: a tree of XOR gates over the 36 flit bits, about 12 transistors per XOR in static CMOS, whose output sets a fatal-error status flip-flop on mismatch.
+
+- Broadcast mask and forwarding logic (AND/OR mask tree): Textbook-standard: mask bits AND/OR into the route-computation XOR outputs to force don't-care dimensions, and a peel-off state flip-flop switches the address register load mux to the second message word; the deadlock hazard is a property of the algorithm, not the gates.
+
+- Status bit vectors and interrupt encoder: Textbook-standard: one set/reset flip-flop per channel per status register, AND gates with interrupt-enable bits, and a priority-encoder tree producing the individually vectored interrupt number.
+
+Note: Generic constructions only: nCUBE published no router gate counts or arbiter design in the sources read. The chip-specific facts stop at 36-bit flits, 2-flit contention buffering, 8-cycle forwarding and 44-cycle router latency.
+
+**The architecture**
+
+The machine is a binary hypercube of identical single-chip nodes with physically distributed memory and no shared address space: computation is MIMD message passing, each node running its own program over its own DRAM, communicating only through the 13 hypercube ports and one I/O port. Inside the node the balance is deliberate — a modest microcoded CPU, a 128-byte instruction prefetch buffer and an 8-entry operand cache instead of real caches, page-mode DRAM at 2 cycles in-page and 5 out, and 28 DMA engines that move messages memory-to-memory without programmed I/O. The network is bit-serial and wormhole-routed: messages are arbitrary numbers of 32-bit words, the first word the destination address, carried in 36-bit flits with parity and reverse flow control, forwarded 8 cycles after receipt for 44 cycles of router latency per hop under e-cube routing that corrects low-order address bits first and is deadlock-free by link ordering. Software completes the picture: a kernel on every node owns the privileged DMA instructions, checks destinations and lengths, and pre-posts receive buffers, while a Sun front end and sub-cube allocation carve the hypercube among users; at Sandia the same hardware ran both the vendor microkernel and the lightweight SUNMOS line of kernels.
+
+Dataflow:
+
+- Allocate: A Sun front end carves the hypercube into sub-cubes for users; programs can determine their sub-cube dimensions just before execution, and high-order links of a smaller system are simply left unconnected.
+
+- Compute: Each node runs its own MIMD program from local DRAM: fetch decodes one operand per cycle into the microcoded execution unit, the 8-entry operand cache and 128-byte prefetch buffer hide what little latency they can, and page-mode DRAM serves the rest at 2 to 5 cycles.
+
+- Send: The user composes a message in a memory buffer and traps to the kernel, which checks destination and length and loads the output DMA engine for the port matching the lowest differing address bit with start address and count; the DMA then fetches quadwords autonomously, serializes each word and injects it.
+
+- Route: The first word is the destination address. Each router forwards 36-bit flits cut-through, 8 cycles after receipt, choosing the output port by e-cube routing on low-order bits first; a blocked message backs up flit by flit, holding its links, until flow control stalls the source DMA.
+
+- Receive: The destination router hands the message to the DMA engine of the input port it arrived on, which streams it into a kernel-pre-posted buffer — blindly, with no length limit, source address or length known — then sets a status bit and optionally interrupts; the kernel inspects the header and restarts the DMA.
+
+- Serve I/O: File and network traffic leaves through the 14th port to I/O processors distributed through the machine, so aggregate I/O bandwidth grows with node count; forwarding addresses peel off at I/O nodes and mask broadcast loads programs at boot.
+
+**Key numbers**
+
+- System scale: 13 hypercube ports per node allow a maximal 8,192-processor 13-dimensional binary hypercube; the 14th port is reserved for I/O processors, and van der Steen's survey gives configurations of 8 to 8,192 processors
+
+- Node chip: NCUBE 6400 integrates a 64-bit CPU (integer unit and IEEE floating-point unit), a simple MMU, a DRAM memory interface, an on-chip wormhole cut-through router and 14 DMA ports on one chip; node board 1.25 by 4 inches with 10 DRAM chips, 64 nodes per 16 by 20 inch motherboard, no glue logic
+
+- CPU performance dispute: von Eicken's thesis and the Active Messages paper give 20 MHz, roughly 5 VAX MIPS and 2 or 1.5 MFLOPS respectively; secondary sources claim 25 MHz, about 7 MIPS and 3.5 MFLOPS, later 30 MHz in the 2S — the 20 MHz figure is the one measured systems used
+
+- Memory hierarchy: 16 64-bit general-purpose registers at 1 cycle, fully associative 8-entry operand cache at 2 cycles, 128-byte instruction prefetch buffer, DRAM page hit 2 cycles, DRAM 5 cycles, all 32-bit transfers; no traditional on-chip caches
+
+- DRAM interface: external 32-bit wide memory system with ECC on a 39-bit wide path, typically ten 4-bit wide page-mode DRAM chips; Sandia's 1,024-node machine carried 4 Gbytes total, about 4 Mbytes per node, with up to 64 MB per node and 256 GB system in the later 2S survey table
+
+- MMU: simple segmented protection, one code segment and four data segments per user process, each relocated via a base register and limited by a size register; DMA operates on physical addresses
+
+- Links: each of 14 ports is two unidirectional bit-serial channels at 20 MHz; communication in 36-bit flits holding 32 bits of data, a parity bit and reverse-direction flow-control information; point-to-point bandwidth 2.75 MB/s in the 2S survey
+
+- Router: wormhole cut-through, each flit forwarded 8 cycles after receipt, 44 cycles latency through each router, e-cube deterministic routing correcting low-order address bits first, deadlock-free by monotonic link ordering; contention buffer holds up to 2 flits before backpressure stalls the source DMA
+
+- DMA: 28 independent engines (input and output per port) sharing DRAM access with the processor; each channel state is an input address, an output address and a send count; privileged lptr and lcnt instructions load pointer and count; reception is blind, with no hardware length limit and no source address or length known to the receiver
+
+- Message format: arbitrary number of 32-bit words, first word the destination node address, no further header recognized by hardware; forwarding-address peel-off and don't-care mask broadcast exist but can deadlock and are mainly for I/O and boot
+
+- Sandia landmark: 1,024 processors, 4 Gbytes of memory, applications at 1 to 2 GFLOPS, over 10 GFLOPS projected at 8,192 processors; 1.9 GFLOPS measured on a 21,376-order 64-bit Linpack, about 77 percent of quoted peak
+
+- Software: kernel-only network access, privileged DMA instructions, kernel checks destination and length and pre-posts receive buffers; Sun workstation front end, sub-cube allocation for multiple users; Active Messages and Split-C were implemented and evaluated on this machine in 1992
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the complete node on one chip, network included; wormhole cut-through routing with e-cube deadlock-free ordering on every node; 28 DMA engines making communication memory-to-memory with the CPU never touching message data; a 14th I/O port so I/O scales with the machine; and a hypercube sized to 8,192 nodes by giving every node 13 links. Limits and tradeoffs: the CPU is a microcoded reduced VAX with no real caches, so single-node performance is weak and DRAM latency exposed; bit-serial links cap point-to-point bandwidth at 2.75 MB/s; reception is blind — no source, no length, no hardware bound — and network access is kernel-only, so small-message overhead is dominated by traps and buffer management, the flaw Active Messages and later user-level RDMA attacked; fixed oblivious routing with 2-flit buffers blocks badly under contention, and the broadcast and forwarding escape hatches can deadlock. Lineage: descended from Caltech's Cosmic Cube through nCUBE's first-generation nCUBE/ten, the machine on which Gustafson, Montry and Benner proved scaled speedup in 1988; contemporary and rival to Intel iPSC and Paragon, Thinking Machines CM-2 and CM-5, and MasPar. Its ideas — single-chip nodes, on-chip routers, DMA-everywhere, distributed I/O — flow directly into modern SoC nodes, SmartNICs and RDMA fabrics, even as the hypercube topology itself yielded to meshes, tori and fat trees. One-line summary: nCUBE 2 put the whole hypercube node — CPU, memory controller, wormhole router and 28 DMA engines — on one chip, and scaled it to thousands.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Clock and node performance: the thesis and Active Messages paper, both based on the processor manual and hardware experiments, give 20 MHz with roughly 5 VAX MIPS and 2 or 1.5 MFLOPS; secondary sources claim 25 MHz, about 7 MIPS and 3.5 MFLOPS with a 30 MHz 2S, while the thesis footnote says 2S and 2E use a 25 percent faster clock — 25 MHz — and van der Steen's 2S table gives a 40 ns cycle, 3.0 MFLOPS per processor in 64-bit and 19.7 GFLOPS maximal, which does not reconcile cleanly with either. Channel count: primary sources give 14 bidirectional ports, 13 hypercube plus 1 I/O, 28 DMA channels and an 8,192-node ceiling; Wikipedia-derived secondary text says 13 I/O channels, twelve for interconnect, order-twelve hypercubes and 4,096 CPUs — treated here as a secondary error against three primary sources. Memory per node ranges from about 4 Mbytes at Sandia to 64 MB in the 2S survey maximum, configuration-dependent, not a contradiction. Launch date June 1989, the nCX microkernel size, parallel filesystem striping, transistor count and process node appear only in secondary sources and are recorded unverifiable. The Gustafson scaled-speedup results were on the first-generation nCUBE/ten, not the nCUBE 2, and are cited as lineage only. nCUBE publishes no router crossbar organization, arbiter policy, microcode size or gate counts in the sources read; all Level-4 detail is textbook-standard.
+
+**Fact records**
+
+56 fact records appended to fact-records.json in the same run ({'verified': 49, 'disputed': 4, 'unverifiable': 3}); exact quotes live-read from von Eicken's Communication Micro-Architectures dissertation chapter, von Eicken et al. Active Messages (ISCA 1992), Dosanjh's Massively Parallel Computing at Sandia (SAND-91-0278C), van der Steen's nCUBE 2S survey, and Gustafson et al. 1988.
+
+### Cray T3D — Distributed-Shared Memory on a 3D Torus of Alpha PEs (1993)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Introduced on 27 September 1993, the CRAY T3D was Cray Research's first massively parallel processor and its first machine built around another company's microprocessor: 32 to 2,048 processing elements, each a 150 MHz DECchip 21064 Alpha AXP with 16 or 64 megabytes of local DRAM, paired two to a network node on a bidirectional 3-D torus. Its bet was not peak flops — 4.8 GFLOPS at 32 processors to 307.2 GFLOPS at 2,048 — but balance: physically distributed, logically shared memory that any processor could read or write word by word without the remote processor's help, a shell of Cray circuitry around the commodity Alpha to hide remote latency, and hardware barrier, eureka, fetch-and-increment and atomic-swap synchronization. A 256-processor T3D ran all eight NAS Parallel Benchmarks faster than any other MPP of any size in May 1994, at about a third of the price of the Cray vector machine that still beat it on six of them.
+
+Why it matters: the T3D is where the vector-supercomputer company admitted the future was commodity microprocessors — and then showed what a supercomputer vendor still added. First, the macroarchitecture/microarchitecture split: Cray kept the memory system, interconnect and synchronization as its own proprietary shell, designed to survive three generations, while the instruction set inside could change with whichever microprocessor was fastest; the T3E did exactly that with the Alpha 21164. Second, distributed-shared memory as a latency argument: single-word random access to any PE's DRAM, most remote accesses completing in under a microsecond when rival MPPs were in the tens to hundreds, is the direct ancestor of the global-address-space and one-sided RDMA style — Berkeley's Split-C evaluation found the idea right and the shell's bookkeeping, partial-word stores and source-side translation the weak points the T3E then fixed. Third, heterogeneity as honesty: rather than pretend 2,048 small processors do everything, the T3D coupled the MPP to a vector host for serial and I/O work, and its own SUPERMOLECULE benchmark showed moving 2 percent serial code to the host turning a 1.3x scaling into 3.3x. The limits are equally instructive: no cache coherence, a 16-word prefetch queue, a block engine whose setup cost made it useless for anything but enormous transfers, and a peak of one flop per cycle per PE that left the big vector Cray ahead on absolute performance.
+
+**Building blocks**
+
+- Processing-element pair (network node): Every network node holds two PEs that are independent, with separate memories and data paths, sharing only network bandwidth and the block transfer engine. A 1,024-PE system is therefore a 512-node torus, 8 x 8 x 8. Pairing halves the router count per processor and makes the node, not the PE, the unit the torus wires together.
+
+- DECchip 21064 Alpha core: The bought-in compute: dual-issue RISC at 150 MHz, 8K-byte instruction and data caches, 32 plus 32 64-bit registers, IEEE floating point, about 23 watts. Cray chose it on performance, memory latency and bandwidth, power, schedule, vendor record, cache size and programmability — then deliberately omitted the board-level L2 cache workstations used, trading hit rate for lower latency to DRAM on a miss.
+
+- Distributed-shared memory: Each PE's 16 or 64 megabytes of DRAM is a slice of one global address space addressed as PE number plus offset. Any processor can read or write any word in any remote PE without the assistance or knowledge of the remote processor or operating system. The catch is coherence: hardware does not maintain data-cache coherence against remote memory, so the CRAFT model manages it in software.
+
+- DTB Annex address extension: A 32-entry register set in the shell that extends physical addressing beyond the Alpha's 34 bits to the 37-plus bits a 128-gigabyte machine requires, with extra bits controlling caching and the memory-mapped shell mechanisms. The shell always checks the virtual PE number and converts a self-reference into a local access. Berkeley later faulted source-side translation: an address legal remotely but invalid locally could crash the program.
+
+- Latency-hiding shell (prefetch, remote store, BLT): Three mechanisms because the Alpha's external interface allows only one pending memory reference. The 16-word prefetch FIFO turns FETCH hints into single-word remote reads issued ahead of use; remote stores never wait for a response and a shell counter tracks completion; the block transfer engine redistributes up to 256K words with strides and scatter-gather, its centrifuge unit accelerating CRAFT address calculations. Fine grain uses the first two, bulk uses the third.
+
+- Dimension-sliced 3-D torus router: Three identical ECL gate-array switch chips of about 10,000 gates, one per dimension, run dimension-order wormhole routing with four virtual channels separating torus-cycle deadlock from request/response deadlock. Channels are 16 bits at 150 MHz, 300 megabytes per second each, fourteen independent channels per node; a packet crosses a switch in one cycle. Redundant PEs are switched in by rewriting the routing tag lookup table.
+
+- Synchronization hardware: Sixteen parallel logical AND trees implement pipelined, partitionable barriers and flip to OR for eureka search, propagating in under 50 cycles at full 2,048-PE scale. Fetch-and-increment registers hand out work items exactly once, atomic swap exchanges with possibly remote memory indivisibly, and a messaging facility delivers cache-line writes into a shell-managed queue in the receiver's memory with flow control and interrupt.
+
+- Heterogeneous host and CRAFT software: The MPP is closely coupled to a Cray Y-MP or C90 parallel-vector host: UNICOS MAX runs the bulk of the operating system on the host with microkernels on the PEs, tools and compilers live on the host, and serial or moderately parallel code can stay on the vector side. CRAFT extends Fortran with message passing, data parallelism and work sharing over implicit remote addressing, so one program mixes all three.
+
+Special piece: Two pieces make the T3D special. The first is the shell: Cray's own circuitry wrapped around a commodity Alpha to repair exactly the three weaknesses workstation microprocessors had for shared-address-space MPPs — limited address space, little latency hiding, few synchronization primitives — via the DTB Annex, prefetch FIFO, remote-store counter, block transfer engine and barrier hardware. That split is what let Cray buy compute and keep the architecture. The second is the torus as a memory system, not a message network: dimension-sliced ECL routers with four virtual channels move single-word packets so that a remote load is a load, most completing in under a microsecond, instead of a software message exchange. Everything else — CRAFT work sharing, the heterogeneous vector host, even the benchmark story — is built around those two: make remote memory cheap enough that programmers stop fearing it.
+
+**Inside the signature blocks (Level-2)**
+
+#### The PE shell — DTB Annex, prefetch FIFO and block transfer engine
+
+The shell is everything Cray added around the Alpha. The DTB Annex is a 32-entry register set extending the 34-bit physical address to 37-plus bits, with bits for caching control and memory-mapped shell functions; Berkeley describes it as serving the role of a segment table for remote addresses. The prefetch queue is a 16-word FIFO acting as an external memory pipeline: each FETCH reserves a slot and launches a remote read, returns fill slots in order, and loads from the queue-head register pop successive words, stalling if data has not returned. Remote stores are fire-and-forget, accumulated four words at a time in the Alpha's write buffers, with a shell counter incremented on issue and decremented on completion so software can test when writes have landed. The block transfer engine is an asynchronous DMA controller shared by the node pair, with constant-stride and scatter-gather addressing and a centrifuge unit accelerating CRAFT's distributed-array address math; it contends for memory, datapath and switch resources like another processor. Synchronization registers — barrier, fetch-and-increment, atomic swap, message queue pointers — complete the shell.
+
+Trace: One remote word, prefetched: the compiler, knowing a loop iteration will need an element owned by PE 517, issues FETCH; the shell translates through the DTB Annex, reserves FIFO slot 3, and injects a one-word read packet into the torus. The Alpha continues issuing up to 15 more FETCHes and doing local work. At PE 517 the shell reads DRAM and returns the word; it lands in slot 3. When the processor finally loads from the queue-head register it receives words in fetch order — if slot 3 is filled, no stall; the roughly microsecond round trip has been overlapped with computation. The same word fetched by a plain remote load would have exposed the full latency with only one reference pending, and fetched by the block engine would have paid tens of microseconds of setup for one word.
+
+Bottleneck: The shell relieves the single-outstanding-reference bottleneck of a workstation microprocessor and the address-space ceiling, turning remote access into a pipelined, compiler-scheduled operation. It creates bookkeeping bottlenecks Berkeley measured precisely: Annex management and hazard avoidance almost double the roughly 600 ns prefetch latency at language level, partial-word stores are not correctly supported, source-side translation can crash on remotely-legal addresses, remote writes invalidate cache lines even when uncached, and Annex access consumes the Alpha load-locked/store-conditional opcodes. The T3E's E-registers and destination-side translation exist because of this list.
+
+Numbers: DTB Annex 32 entries; Alpha 43-bit virtual, 34-bit physical (16 gigabytes), system up to 128 gigabytes needing at least 37 bits. Prefetch FIFO 16 words, startup 18-47 cycles in Cray's latency-hiding table; remote store 1-4 words, startup 6-53 cycles, four 4-word write buffers; block transfer up to 256K words, startup over 480 cycles in the table and tens of microseconds of setup in the text, peak bandwidth 150 megabytes per second per Berkeley. Local DRAM 16 or 64 megabytes, 87 to 253 ns, up to 320 megabytes per second. Queue entry widths, Annex entry format and centrifuge internals are not published in the sources read.
+
+Sources: Koeninger, Furtney and Walker, A Shared Memory MPP from Cray Research, Digital Technical Journal vol. 6 no. 2, 1994; Krishnamurthy, Culler and Yelick, Empirical Evaluation of Global Memory Support on the CRAY-T3D and CRAY-T3E, UCB/CSD-98-991, January 1998.
+
+#### Dimension-sliced torus router and barrier trees
+
+The router is sliced by dimension: three identical ECL gate-array switch chips of approximately 10,000 gates each handle X, Y and Z routing for a node, so a corner turn is a chip-to-chip hop inside the node. Routing is dimension-order wormhole with four virtual channels whose stated job is deadlock avoidance between the torus cycle and the request and response cycles. Fourteen independent 16-bit channels at 150 MHz enter and leave each node — one pair to the local PEs, six bidirectional neighbor links — so east-to-west and north-to-south packets cross simultaneously. Packets carry one or four 64-bit words, single-word payloads existing specifically for sparse and strided remote access. Beside the data network, 16 parallel logical AND trees form a separate synchronization fabric: barriers are pipelined and partitionable, the same trees flip to OR for eureka search, and redundant PEs are substituted by rewriting the routing tag lookup table.
+
+Trace: One four-word remote store crossing the torus: the shell injects the packet on the local channel; the X chip selects its output in one cycle, the packet rides 1 to 1.5 cycles of wire to the neighboring node, repeats until the X coordinate matches, turns a corner in three cycles (chip, inter-chip connection, chip) into the Y dimension, then Z, and delivers to the destination shell, which writes DRAM and returns completion credit that decrements the source shell counter. At 1,024 PEs the 8 x 8 x 8 torus keeps average distance short, which is why Cray quotes 1 to 2 microseconds end to end including overhead while the launch release claims demonstrated latency under one microsecond; the difference is what is counted, recorded as a dispute.
+
+Bottleneck: The torus relieves the global-bandwidth and latency bottleneck that made earlier MPPs message-bound: dual paths per dimension raise bisection bandwidth to a disputed 76 or 76.8 gigabytes per second at 1,024 PEs and shorten average distance, and the separate barrier trees remove synchronization from the data network entirely. It creates packaging and balance bottlenecks: three ECL switch chips per node pair, 300 megabytes per second per channel against 320 megabytes per second of local DRAM bandwidth per PE, so a PE cannot stream at full local rate through one link, and dimension-order routing cannot adapt around congestion. A fourth dimension was studied and rejected on cost and packaging, two dimensions on bandwidth and congestion.
+
+Numbers: Switch chips 3 per node, approximately 10,000 ECL gates each; channels 16 bits at 150 MHz, 300 megabytes per second raw, 7 in and 7 out, 4.2 gigabytes per second through a node; packet payloads 1 or 4 64-bit words; switch latency 1 cycle (6.67 ns), wires 1 or 1.5 cycles, corner 3 cycles; bisection 76 gigabytes per second (journal paper) versus 76.8 (launch release) at 1,024 PEs; barrier under 50 cycles, about 330 ns, at 2,048 PEs; two redundant PEs per 128. Virtual-channel buffer depths, arbiter policy and packet header format are not published in the sources read.
+
+Sources: Koeninger, Furtney and Walker, Digital Technical Journal vol. 6 no. 2, 1994 (network design, latency, bandwidth, barrier); Cray Research launch release, 27 September 1993 (76.8 gigabytes per second, under-one-microsecond latency claim); Scott and Thorson, Optimized Routing in the CRAY T3D, 1994, abstract only.
+
+**Down to the primitives (Level-3)**
+
+#### The PE shell — DTB Annex, prefetch FIFO and block transfer engine
+
+Primitives of the shell, with parameters only where Cray or Berkeley publish them; the shell is proprietary circuitry and most internal widths are unpublished.
+
+- Prefetch FIFO queue: 16-word first-in-first-out queue acting as an external memory pipeline between torus returns and the Alpha; slots are reserved at FETCH issue and popped in order by loads from the memory-mapped head register. Depth 16 words published; entry width beyond the 64-bit word not published.
+
+- DTB Annex register file / segment table: 32-entry register set extending physical addressing beyond 34 bits and carrying caching and shell-control bits; Berkeley calls it a segment table for remote addresses. Entry count published; entry format and lookup timing not published.
+
+- PE-number comparator and local/remote mux: Shell circuitry always checks the virtual PE number against the local PE and steers self-references to local DRAM instead of the torus. The check is published; comparator width follows the PE-number field, exact bit count not stated in sources read.
+
+- Remote-store completion counter (credit counter): Incremented on each remote store issue, decremented on each completion; software reads it to learn when all writes have landed. Existence and semantics published; counter width not published.
+
+- Write-buffer line accumulator: The Alpha's four 4-word write buffers accumulate a 32-byte cache line before external store, raising packet payload to four words and effective bandwidth. Buffer count and size published in the Cray paper.
+
+- Block-transfer address generator with centrifuge: Asynchronous DMA address generation for constant-stride and scatter-gather redistribution up to 256K words, the centrifuge accelerating CRAFT distributed-array address calculations. Transfer limit published; register set and centrifuge organization not published in sources read.
+
+- Fetch-and-increment register (atomic counter): Shared register that returns its contents and increments on every read, handing out loop indices or work items exactly once across PEs. Semantics published; count of such registers and width not published.
+
+- Atomic swap register and message-queue pointer pair: Swap exchanges processor data with a possibly remote location indivisibly, latency hideable by prefetch; the messaging facility queues cache-line writes in receiver memory with shell-managed pointers, flow control and interrupt. Mechanisms published; queue depth not published.
+
+Note: No virtual-channel-style parameters exist here to publish: Cray describes the shell functionally, and Berkeley measures its costs from outside. Depths beyond the 16-word FIFO and 32-entry Annex are not in the primary sources read and are not invented.
+
+#### Dimension-sliced torus router and barrier trees
+
+Primitives of the network and synchronization fabric; channel geometry and gate counts are published, buffer and arbiter internals are not.
+
+- Dimension switch crossbar (one per dimension): Each of three identical ECL gate-array chips of approximately 10,000 gates routes one dimension, selecting an output path in 1 clock cycle. Chip count and gate count published; internal crossbar-versus-mux organization not published.
+
+- Virtual-channel queues (four per channel): Four virtual channels separate torus-cycle traffic from request and response cycles to avoid deadlock under dimension-order wormhole routing. Channel count and purpose published; per-channel buffer depth not published.
+
+- 16-bit channel datapath and link registers: Every channel into a switch chip is 16 bits wide at 150 MHz for 300 megabytes per second raw; wires are 1 or 1.5 cycles long, so link registers absorb the flight time. Width, rate and wire lengths published.
+
+- Dimension-order route controller (FSM): Wormhole routing state machine that finishes X travel before Y before Z, turning corners chip-to-chip in 3 cycles. Algorithm and corner cost published; state encoding not published.
+
+- Routing tag lookup table: Per-node table rewritten to substitute a redundant PE for a failed one — two spares per 128 PEs — without rewiring the torus. Function published; table size and entry format not published.
+
+- Barrier AND-tree network (16 parallel trees): Sixteen logical AND trees permit pipelined, partitionable barriers; all PEs setting the same bit satisfies the AND and hardware clears the bit in every PE. Tree count published; fan-in and wiring topology not published.
+
+- Eureka OR-tree mode: The same synchronization fabric computes a logical OR instead of AND, so any one processor finding a result releases the search. Mode and semantics published.
+
+- Packet payload mux (one-word versus four-word): Network packets carry either one 64-bit word for sparse or strided access or four words for dense access, the payload choice made per reference type. Payload sizes and rationale published; header format not published.
+
+Note: Scott and Thorson's routing paper exists but only its abstract was read live; virtual-channel balance details, buffer depths and arbiter policy are therefore recorded as unpublished here rather than reconstructed.
+
+**Down to the gates (Level-4)**
+
+#### The PE shell — DTB Annex, prefetch FIFO and block transfer engine
+
+Gate-level decomposition of the shell primitives, textbook-standard throughout; the chip-specific facts are the depths, counts and latencies, the cell constructions are generic.
+
+- Prefetch FIFO queue: Textbook-standard: a 16-entry register or SRAM array with write and read pointer counters, full/empty comparators and a valid bit per slot set when return data lands; the head mux presents the oldest word to the load path and stalls the Alpha while the head valid bit is clear. The 16-word depth is the T3D fact; the pointer-and-comparator construction is generic.
+
+- DTB Annex register file / segment table: Textbook-standard: 32 registers of address-extension and control bits behind a 5-bit index decoder (priority-encoder tree in reverse: decoder AND gates) and a read mux tree of transmission gates or NAND/NOR stages; each stored bit is a D flip-flop of two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library. The 32-entry count is the T3D fact.
+
+- PE-number comparator and local/remote mux: Textbook-standard: bitwise XNOR gates feeding an AND reduction tree produce the match signal that drives a two-input mux — transmission gates, 2 transistors per input leg, or a NAND/NOR tree — steering the reference to local DRAM or the torus port.
+
+- Remote-store completion counter (credit counter): Textbook-standard: an up/down counter of toggle flip-flops with increment and decrement enables, zero detection by a NOR reduction tree; each flip-flop is two latch stages of cross-coupled NAND or NOR gates. Width unpublished, so no transistor total is claimed.
+
+- Write-buffer line accumulator: Textbook-standard: four 4-word register sets with byte/word-valid bits and address-match comparators (XOR plus AND tree) that merge stores to the same 32-byte line before the external store issues. The four-by-four geometry is published; the merge logic is generic.
+
+- Block-transfer address generator with centrifuge: Textbook-standard: stride adders (full-adder chains, each full adder two half adders of XOR/AND/OR gates), a length down-counter, and scatter-gather index registers feeding an address mux; the centrifuge's published role is accelerating CRAFT address math, its gate structure is not published and not reconstructed.
+
+- Fetch-and-increment register (atomic counter): Textbook-standard: a register whose read path feeds an incrementer — half-adder chain — back into its own D inputs, with arbitration ensuring one reader at a time so each value is handed out exactly once.
+
+- Atomic swap register and message-queue pointer pair: Textbook-standard: swap is a register pair with a read-modify-write interlock FSM; the message queue is a circular SRAM buffer — 6T cells, row decoder, column muxes, sense amplifiers — with head and tail pointer counters, full/empty comparators and an interrupt latch. Queue depth unpublished.
+
+Note: Generic constructions only: Cray published no shell gate counts, process node or cell library in the sources read. Chip-specific facts stop at 16 FIFO words, 32 Annex entries, four 4-word write buffers and the measured latencies.
+
+#### Dimension-sliced torus router and barrier trees
+
+Gate-level decomposition of the router and synchronization primitives, textbook-standard throughout; ECL gate-array implementation is the chip-specific fact, cell constructions are generic.
+
+- Dimension switch crossbar (one per dimension): Textbook-standard: a crossbar is an array of crosspoint muxes, each output a transmission-gate or NAND/NOR mux tree over the inputs, driven by decoded select lines; in ECL the gates are differential pairs with emitter-follower outputs rather than CMOS NAND stacks, which is why a 10,000-gate ECL chip switches in one 6.67 ns cycle. Gate count and ECL implementation are the T3D facts.
+
+- Virtual-channel queues (four per channel): Textbook-standard: four FIFO buffer sets per channel — register arrays with pointer counters and full/empty comparators — plus a round-robin or priority arbiter (priority encoder plus grant latch) choosing which virtual channel drives the shared physical channel each cycle. Four channels published; depths and arbiter policy not.
+
+- 16-bit channel datapath and link registers: Textbook-standard: sixteen parallel D flip-flop lanes, each two cross-coupled latch stages, re-timing data between switch and the 1 to 1.5-cycle wires; 16 bits at 150 MHz is the published geometry giving 300 megabytes per second.
+
+- Dimension-order route controller (FSM): Textbook-standard: a small state register with next-state combinational logic — comparators on X, Y and Z coordinates (subtractor or XNOR-plus-AND-tree) gating dimension transitions in fixed order, which is what makes the routing deadlock-free by construction.
+
+- Routing tag lookup table: Textbook-standard: a small SRAM or register table — 6T cells with row decoder and column muxes, or flip-flop registers with a read mux — indexed by destination tag, rewritable so a spare PE inherits a failed PE's identity. Function published; size not.
+
+- Barrier AND-tree network (16 parallel trees): Textbook-standard: each tree is a reduction of AND gates — in CMOS a NAND gate (4 transistors for NAND2) plus inverter, in ECL a wired-AND of emitter followers — combining one bit per PE through intermediate nodes, then broadcasting the satisfied signal back to clear every barrier bit; sixteen trees run in parallel for pipelined, partitionable barriers under 50 cycles.
+
+- Eureka OR-tree mode: Textbook-standard: the same reduction structure computing OR — NOR plus inverter in CMOS, wired-OR in ECL — so a single asserted input propagates to the root and releases all waiters; mode selection is a mux on the tree output or dual trees with a select gate.
+
+- Packet payload mux (one-word versus four-word): Textbook-standard: a length counter and payload mux tree serializing either one or four 64-bit words onto the 16-bit channel — four channel beats per word — with header fields prepended by the route controller. Payload sizes published; header format not.
+
+Note: Generic constructions only beyond the published facts: three ECL switch chips of about 10,000 gates, 16-bit 150 MHz channels, four virtual channels, 16 barrier trees, 1-cycle switch and 3-cycle corner. No router transistor counts are published and none are claimed.
+
+**The architecture**
+
+The machine is a MIMD multiprocessor with physically distributed memory and a single global address space: a physical address is a PE number plus an offset, local DRAM answers in 13 to 38 cycles at up to 320 megabytes per second, and remote DRAM is directly load/store addressable at 1 to 2 microseconds including overhead, with no action required from the remote processor. Two PEs share each torus node; the router is dimension-sliced into three identical ECL gate-array switch chips of about 10,000 gates, one per dimension, moving one- or four-word packets by dimension-order wormhole routing over four virtual channels that separate torus-cycle traffic from request and response cycles, each 16-bit channel running at 150 MHz for 300 megabytes per second, a switch hop costing one cycle plus 1 to 1.5 cycles of wire. Around each Alpha, the shell repairs the three weaknesses Cray identified in workstation microprocessors — address space, latency hiding, synchronization — with the DTB Annex, the prefetch FIFO fed by repurposing the Alpha FETCH hint, remote stores tracked by a shell counter, the block transfer engine, and barrier/eureka/fetch-and-increment/swap hardware. Software completes the balance argument: UNICOS MAX keeps the bulk of the operating system on the vector host with microkernels on the PEs, and CRAFT lets one Fortran program mix message passing, data parallelism and compiler-managed work sharing with implicit remote addressing.
+
+Dataflow:
+
+- Address: A load or store names a PE number and offset; the DTB Annex supplies the physical-address bits beyond the Alpha's 34, and the shell checks the virtual PE number, turning a self-reference into a local DRAM access at 13 to 38 cycles.
+
+- Prefetch: Ahead of use, the compiler issues FETCH hints; the shell reserves slots in the 16-word prefetch FIFO and sends single-word read packets into the torus, so up to 16 remote reads are in flight while the Alpha computes.
+
+- Route: Packets of one or four 64-bit words wormhole through dimension-order routing, X then Y then Z, on one of four virtual channels; each switch hop costs one cycle plus 1 to 1.5 cycles of wire, corner turns three cycles.
+
+- Serve remotely: The destination shell reads or writes its DRAM with no interrupt and no remote-processor involvement; read data returns to fill the reserved FIFO slot, and the processor pops it with a load from the memory-mapped queue head, stalling only if it arrives early.
+
+- Store and bulk-move: Remote stores accumulate in the Alpha's four 4-word write buffers, issue without waiting, and decrement the shell completion counter as they land; large redistributions are handed to the block transfer engine, which strides and scatter-gathers up to 256K words while both processors keep working.
+
+- Synchronize: At a loop boundary the barrier AND-trees confirm every PE in the partition has arrived in under 50 cycles; fetch-and-increment hands out the next work item, eureka OR lets one finder release everyone, and the vector host absorbs serial sections and I/O.
+
+**Key numbers**
+
+- Scale and peak: offered from 32 processors (4.8 peak gigaflops, from $2.2 million) in powers of two to 1,024 processors (153.6 peak gigaflops, from $31.0 million), with a 2,048-processor 307.2-gigaflop version also offered; memory options 0.5 to 128 gigabytes
+
+- Processing element: DECchip 21064 Alpha AXP at 150 MHz (6.67 ns cycle), 2 instructions issued per clock, 32 integer and 32 floating-point 64-bit registers, 128-bit data bus with 28 check bits, 34-bit address bus, SECDED, about 23 watts typical
+
+- Caches: 8K-byte internal instruction and data caches, 256 32-byte lines each, data-cache hit latency 3 cycles at 64 bits per clock; data cache write-through, direct-mapped, read-allocate; no off-chip L2, omitted to lower memory latency on a miss
+
+- Local memory: 16 or 64 megabytes of DRAM per PE, latency 13 to 38 clock cycles (87 to 253 ns), bandwidth up to 320 megabytes per second; a typical 1,024-processor system carries 64 gigabytes total
+
+- Remote memory: directly addressable by load/store, latency 1 to 2 microseconds including hardware and software overhead in the Cray paper, over 100 megabytes per second measured in software; the launch claim and the paper both say most accesses complete in under 1 microsecond — recorded as a dispute of definitions, not resolved
+
+- Torus network: two PEs per node, so 1,024 PEs form a 512-node 8 x 8 x 8 torus; packets carry one or four 64-bit words; each channel 16 bits at 150 MHz for 300 megabytes per second raw, seven channels in and seven out per node, 4.2 gigabytes per second through a node
+
+- Bisection bandwidth dispute: 76 gigabytes per second for a 1,024-PE system in the Digital Technical Journal paper, 76.8 gigabytes per second in Cray's launch release — both recorded
+
+- Router: dimension-sliced into three identical ECL gate-array switch chips of approximately 10,000 gates, one each for X, Y and Z; dimension-order wormhole routing with four virtual channels; switch latency 1 cycle, wires 1 or 1.5 cycles, corner turn 3 cycles
+
+- Latency hiding: 16-word prefetch FIFO filled by FETCH hints (startup 18-47 cycles in Cray's table); remote stores of 1-4 words accumulated in four 4-word Alpha write buffers and tracked by a shell completion counter; block transfer engine moving up to 256K words with scatter-gather and a centrifuge address unit, setup tens of microseconds
+
+- Synchronization: 16 parallel logical AND barrier trees, pipelined and partitionable, eureka OR mode for search, barrier under 50 cycles (about 330 ns) even at 2,048 PEs; fetch-and-increment shared registers; atomic swap; hardware messaging queue with shell-managed pointers and interrupt
+
+- Address extension: Alpha 43-bit virtual to 34-bit physical (16 gigabytes) extended by a 32-entry DTB Annex to at least the 37 bits a 128-gigabyte system needs, plus caching and shell-control bits; shell checks the virtual PE number and turns self-references local
+
+- Fault tolerance and I/O: two redundant PEs per 128, switched in by rewriting the routing tag lookup table; two high-speed I/O channels per 128 processors, individual channels demonstrated over 100 megabytes per second each direction simultaneously; 256-PE system sustained over 570 megabytes per second to a host solid-state disk and over 360 to physical disks
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: distributed-shared memory with single-word remote load/store and no remote-processor involvement; the macroarchitecture shell around a bought-in microprocessor, designed to outlive three processor generations; latency hiding as a menu — prefetch FIFO, remote store, block engine — chosen per reference pattern by compiler and library; a dimension-sliced ECL torus with four virtual channels tuned for one-word packets; synchronization as hardware, 16 barrier AND-trees with eureka OR, fetch-and-increment and atomic swap; and heterogeneity, coupling the MPP to a vector host instead of pretending small processors do everything. Limits and tradeoffs: no hardware cache coherence, so software manages what later machines automate; source-side address translation and missing partial-word stores made the global address space awkward enough that Berkeley catalogued six correctness and performance problems; Annex bookkeeping nearly doubled effective prefetch latency; the block engine's tens-of-microseconds setup confined it to enormous transfers; one flop per cycle per PE and no L2 left single-PE performance modest, and Cray's own vector C916 still beat a 256-PE T3D on six of eight NAS benchmarks at three times the price. Lineage: descends from Cray's parallel-vector line and the ARPA-supported three-phase MPP program, absorbing ideas from ILLIAC IV-era data distribution via CRAFT's Fortran D and Vienna Fortran ancestry; directly succeeded by the T3E, which kept the torus and shell concept, moved to the 300 MHz Alpha 21164, doubled link bandwidth to 600 megabytes per second and fixed the shell's flaws with E-registers and destination-side translation. One-line summary: Cray bought the processor, built the memory system around it, and made remote DRAM feel almost local.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Remote latency: Cray's launch release says the system demonstrated latency of under one microsecond and the journal paper says the majority of remote accesses complete in less than 1 microsecond, yet the same paper gives remote latency as 1 to 2 microseconds including hardware and software overhead, and Berkeley's table lists 0.55 microsecond network latency while measuring bookkeeping that almost doubles a roughly 600 ns prefetch — these count different things and all are recorded. Bisection bandwidth at 1,024 PEs is 76 gigabytes per second in the journal paper and 76.8 in the launch release. Peak per PE is 150 MFLOPS by division of the launch figures (4.8 GFLOPS at 32 processors), one flop per cycle at 150 MHz, although the dual-issue Alpha could in principle retire more; no source read states a per-PE peak directly. The block engine's startup is over 480 cycles in Cray's table but tens of microseconds of setup in its text, and Berkeley calls it useless for anything but enormous transfers despite 150 megabytes per second peak. Cache behavior is described as no hardware coherence managed by CRAFT in Cray's paper, while Berkeley reports remote writes invalidating cache lines even when uncached — both can be true and neither is smoothed over. Unpublished in sources read: virtual-channel buffer depths, arbiter policy, packet header format, DTB Annex entry format, centrifuge internals, shell gate counts and process node; Level-4 detail is textbook-standard, and ECL switch construction is labelled generic beyond the published gate count.
+
+**Fact records**
+
+66 fact records appended to fact-records.json in the same run ({'verified': 61, 'disputed': 4, 'unverifiable': 1}); exact quotes live-read from Koeninger, Furtney and Walker in Digital Technical Journal vol. 6 no. 2 (1994), Cray Research's 27 September 1993 launch release, and Krishnamurthy, Culler and Yelick UCB/CSD-98-991 (1998).
+
+### IBM SP2 High-Performance Switch — Vulcan Chips, Buffered Wormhole Routing and a Central Queue (1994)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Announced on 6 April 1994 as the heart of IBM's Scalable POWERparallel 2, the High-Performance Switch bound 4 to 128 POWER2 RS/6000 nodes — up to 512 by special request — into one distributed-memory machine. Its building block is the Vulcan switch chip: eight byte-wide bidirectional ports at 40 MHz, a crossbar for uncontended packets that cross in five cycles, and a 1-kilobyte dynamically allocated central queue that absorbs blocked packets whole instead of leaving them strung across upstream links — IBM's buffered wormhole routing. Chips tile into a bidirectional multistage network with at least four redundant paths between most node pairs, one common 40 MHz oscillator giving every node the same time of day, service traffic sharing the data links, and an intelligent i860 adapter in each node moving messages by DMA at about 35 megabytes per second.
+
+Why it matters: the SP2 switch is the interconnect that made a cluster of workstations behave like one supercomputer without giving up the workstation. First, buffered wormhole routing: ordinary wormhole networks leave a blocked packet occupying links across many switches, while Vulcan's central queue lets succeeding flits advance into the chip that holds the blocked head, often swallowing the whole packet and freeing upstream links — output buffering and dynamic allocation from one shared 1-kilobyte pool, which IBM's simulations showed saturating later and at lower latency than the same bytes split into per-input FIFOs. Second, bandwidth that does not decay with size or distance: the bidirectional multistage topology adds stages as nodes are added, so bisection bandwidth scales linearly and any pair of nodes sees roughly the same bandwidth wherever they sit — the property that frees programmers and schedulers from topology-aware placement that meshes and tori demand. Third, one fabric for everything: a common oscillator removes clock boundaries, gives a user-visible global time of day, and lets initialization, diagnostics and fault isolation ride the data links in a synchronous service mode, while an extra stage guarantees at least four paths so routes can be regenerated around failures. The limits are equally instructive: byte-wide 40-megabyte-per-second links, a Micro Channel adapter bottleneck, roughly 39 microseconds of software-visible latency against 125 nanoseconds per switch hop, and 255-byte packets — the switch was never the slow part; everything around it was.
+
+**Building blocks**
+
+- POWER2 RS/6000 node (thin and wide): The unit of compute is a whole workstation: a POWER2 processor with its own memory, disk, Micro Channel slots and a full AIX image, in thin form (62 or 66 MHz, 64 to 512 megabytes) and wide form (66 MHz, up to 2 gigabytes, more slots). IBM deliberately bought compute from its workstation line and spent custom silicon only where commodity technology could not meet parallel requirements — the switch and its adapter. A failed node's operating system image dies alone; the rest of the machine continues.
+
+- Intelligent communication adapter (i860 + MSMU): Each node reaches the fabric through a Micro Channel adapter that is itself a small computer: an Intel i860 with 8 megabytes of four-way interleaved DRAM running protocol code, a memory and switch management unit (MSMU) holding a 2-kilobyte FIFO per network port and controlling the adapter DRAM, a 64-bit-wide 4-kilobyte bidirectional FIFO between the Micro Channel and i860 buses, and left and right DMA engines moving data without the node processor. Address protection allows secure user-mode communication without kernel calls.
+
+- Vulcan switch chip (crossbar + central queue): The basic switching element: eight input and eight output byte-wide ports at 40 MHz, paired into eight bidirectional links. Between the ports sit two paths — a flit-wide crossbar that forwards uncontended packets in five cycles, and a 1-kilobyte dynamically allocated central queue that stores blocked packets as eight logical per-output queues drawn from one shared pool. Input ports deserialize flits into eight-flit chunks to write the queue at full aggregate bandwidth; output ports serialize chunks back to a byte stream.
+
+- Bidirectional multistage topology (switch boards): Chips compose into boards of two fully interconnected stages of four switching elements, 16 nodes on one side and 16 links on the other for growth. Boards interconnect directly up to 80 nodes; beyond that, intermediate switch boards add stages, so aggregate and bisection bandwidth scale linearly with system size and per-pair bandwidth stays roughly constant regardless of where nodes sit. Packets travel up to a least common ancestor element and turn back, along shortest paths that are provably deadlock-free when destinations accept packets.
+
+- Source routing — Worm and route table generator: Switching elements hold no routing tables: the source node embeds route flits in each packet and chips obey them, consuming one 3-bit field per hop. The Worm service software explores the fabric breadth-first from a primary node, initializing chips and adapters, tuning channels and recording faults; the route table generator then computes four balanced shortest paths per node pair, counting output-port usage to spread load, and system software round-robins among them. Routes regenerate around failed links and switches.
+
+- Common oscillator, tuning and global time: The entire network is synchronous on one 40 MHz oscillator, with redundant oscillators and a repowering network so the clock is not a single point of failure. Clock boundaries inside the fabric disappear, and each adapter maintains a time-of-day register in lockstep with every other node — a user-visible global time for event tracing, fault detection and transaction sequencing. Arbitrary cable lengths work through tuning: adjustable delay elements shift data phase per link under software control, up to 15 cycles of flight time.
+
+- Token flow control and time-based error detection: Each channel carries 8 data bits, a tag marking a valid flit, and a returning token signal. An output port starts with 31 tokens matching the 31 flit spaces in the downstream input FIFO, spends one per flit sent and regains one per flit drained, so data and credits pipeline past each other on long links at full bandwidth. Error detection is time-based rather than per-packet: two cycles of every 64-cycle frame carry error codes, catching even dropped packets from severed cables or dead devices, with adapter CRC on top.
+
+- Reliability shell (service mode, acks, redundancy): Data and service share the links in two synchronous modes: run mode for packets, service mode for circuit-switched control messages that can address individual devices, multicast to arbitrary output sets and loop back for verification. An extra network stage guarantees at least four paths between most pairs; the communication subsystem acknowledges every packet end to end and retransmits on timeout, and after a fault the Worm diagnoses, routes regenerate around the failure, and lost packets are resent transparently. Agerwala additionally claims each switching element is shadowed by a duplicate; the switch paper does not mention shadowing, recorded as a dispute.
+
+Special piece: Two pieces make the SP2 switch special. The first is the central queue and the buffered wormhole routing it enables: where classic wormhole switching leaves a blocked packet occupying links across many switches, Vulcan lets succeeding flits advance into the one chip holding the blocked head and parks them in a shared, dynamically allocated pool organized as per-output queues — output buffering without per-output memory, more buffer for busier ports, and upstream links freed for other traffic, all inside a single 1-kilobyte SRAM. The second is the unified synchronous fabric: one oscillator, one global time of day, data and service and diagnostics on the same bidirectional links, and an extra stage of redundancy so the network routes around its own failures. Everything else — source routing, the Worm, the intelligent adapter — exists to feed those two ideas: absorb contention locally, and make hundreds of workstations share one clock, one fabric and one fate-managed whole.
+
+**Inside the signature blocks (Level-2)**
+
+#### The Vulcan switch chip — crossbar, central queue, buffered wormhole routing
+
+Inside the chip, eight input ports each front a 31-byte FIFO and a deserializer that packs arriving flits into eight-flit (64-bit) chunks; eight output ports each hold a serializer that unpacks chunks back to the byte-wide link. Between them are two forwarding paths. The fast path is a flit-wide 8-by-8 crossbar: when a packet header arrives, the current 3-bit route field names the desired output port and the input requests it; a grant holds that output for the whole packet and flits stream through in five cycles. The slow path is the central queue, a 1-kilobyte dual-port memory — 128 chunks of 64 bits in the organization diagram — that can take one write and one read per cycle, which is why chunks are eight flits wide: all eight inputs can be queueing at once and still write in turn at full aggregate rate. The queue is one shared pool logically split into eight FIFO queues, one per output port, allocated dynamically so busy ports borrow space from idle ones; queued packets have priority over new crossbar requests for their output, and simultaneous requests arbitrate least-recently-served both for output ports and for central-queue access. Route handling is minimal by design: each route flit carries two 3-bit fields and a selector, and after the second field is used the flit is discarded and the length decremented, so packets shrink as they travel and arrive with no route residue.
+
+Trace: Trace one 200-flit packet whose output port is taken: the header arrives at input port 3, the route field asks for output 5, and output 5 is mid-packet for another input, so the request is denied. Flits keep arriving at one byte per cycle into the 31-byte input FIFO; the deserializer groups them into eight-flit chunks and arbitrates for central-queue write slots, landing chunk after chunk in output 5's logical queue. Because the central queue holds the packet, the upstream link drains and its tokens return — the previous switch is free to send other packets, unlike wormhole routing where this packet would still occupy it. When output 5's current packet ends, the queued packet has priority: the serializer reads 64-bit chunks and emits bytes at link rate while late flits are still arriving into the queue behind it. Had output 5 been idle at header arrival, none of this would have happened: grant, five cycles, and the packet would have cut through the crossbar flit by flit. The whole packet fits in the queue only if the shared pool has room — 200 of 1,024 bytes here — and if the pool fills, input FIFOs stop draining, tokens stop returning, and backpressure propagates upstream one link at a time.
+
+Bottleneck: The central queue relieves the classic wormhole bottleneck — blocked packets strangling upstream links and head-of-line blocking behind a stalled packet — by converting the chip to effective output buffering with dynamically shared memory; IBM's register-level simulations show the central-queue design saturating at higher load and lower average latency than an equal-total-buffer design with 159-byte input FIFOs, for both 100- and 500-byte messages. It creates new bottlenecks of its own: the single dual-port queue memory is a shared resource every contended packet must arbitrate for, chunking adds deserialization latency before a blocked packet can be stored, there are no virtual channels so one congested output queue can still consume the pool and starve others, and 1 kilobyte total means a few maximum-size packets fill the chip. The byte-wide datapath also caps each link at 40 megabytes per second, so the chip's elegance is spent at modest link rates.
+
+Numbers: Ports: eight input, eight output, one byte (one flit) wide, one flit per cycle each, paired into eight bidirectional links. Clock 40 MHz; up to 320 megabytes per second in and 320 out per chip. Uncontended traversal five cycles (125 nanoseconds). Input FIFO 31 bytes per port; central queue 1 kilobyte as 128 by 64-bit chunks; total storage 1,272 bytes, versus 159-byte input FIFOs in the equal-buffer comparison. Packet maximum 255 flits; route flit packs two 3-bit fields plus selector. Arbitration least-recently-served; queued packets take priority over new requests. Process node, transistor and gate counts for the Vulcan chip are not published in the sources read.
+
+Sources: Stunkel et al., The SP2 High-Performance Switch, IBM Systems Journal vol. 34 no. 2, 1995, pp. 185-204 (chip organization, central queue, simulations); IBM Research abstract, Architecture and implementation of Vulcan, IPPS 1994 (dynamically allocated shared buffer, unified data and service network).
+
+#### The communication adapter — i860 protocol processor, MSMU and twin DMA engines
+
+The adapter is a computer in its own right, split across two buses. On the network side, the memory and switch management unit (MSMU) connects the i860 bus to one input and one output port of the fabric, with a memory-mapped 2-kilobyte FIFO for each port, control and status registers, programmable interrupts for packet reception, FIFO thresholds and errors, and a second job as the adapter's memory controller, generating and checking ECC and refreshing the 8 megabytes of four-way interleaved DRAM. On the node side, the adapter is a Micro Channel bus master with streaming, 80 megabytes per second peak. Between the buses sits a 64-bit-wide 4-kilobyte bidirectional FIFO, 2 kilobytes each way, with independent state machines: the left-hand DMA engine for Micro Channel to FIFO, the right-hand engine for FIFO to i860 bus, plus a bypass letting the node processor address adapter memory directly with programmed I/O. The i860 initiates every DMA by writing a header into the FIFO; headers describe operations, hardware completion counts tell the i860 what has landed, CRC generation and checking and parity protect the FIFO port, and address protection lets user processes communicate without kernel entry. Protocol code lives on the i860 with 8 megabytes for buffering, but designers could split work between i860 and node processor, since the i860's smaller cache and higher cycles per instruction made control-heavy code a genuine trade-off.
+
+Trace: Trace one send: the application calls the message library, which queues the message to the adapter under address protection. The i860 writes a header into the bidirectional FIFO requesting data from the Micro Channel; when the header reaches the FIFO head, the left-hand DMA engine pulls the payload from node memory into the FIFO and increments a hardware completion count. The i860 responds with a second header, and the right-hand engine DMAs the data from FIFO to the MSMU, which streams flits onto the link under tag and token pacing while the node processor is already back to computing — on the fastest nodes about 40 percent of the processor remained available during sends. Reception runs the film backwards: the i860 pre-posts a header, the right-hand engine takes the i860 bus and moves network data into the FIFO — hardware holds the i860 off its own bus until that DMA completes — then the left-hand engine decodes the header at the FIFO head and writes the payload across the Micro Channel into node memory, CRC checked en route. Four activities can overlap: right DMA, left DMA, MSMU switch access and i860 protocol execution, provided the i860 alternates between inbound and outbound code before either FIFO fills or empties, paying a register save and restore on each unpredictable switch.
+
+Bottleneck: The adapter relieves the node processor of protocol and data-movement work and is what makes full link bandwidth reachable from a workstation bus: about 35 megabytes per second unidirectional including packet overhead, up to 48 megabytes per second combined send and receive, with user-mode access avoiding kernel-call latency. It creates the system's real bottleneck instead: the Micro Channel and the switch channel have roughly equal sustainable bandwidth (about 77 megabytes per second each in IBM's accounting) and the i860 bus about double, so half the adapter's internal bandwidth is consumed by DMA and the rest by status polling, header handling and cache traffic; short transfers degrade on the Micro Channel, the i860 must context-switch between directions, and application latency lands near 39 microseconds even though a switch hop costs 125 nanoseconds. IBM chose the stable Micro Channel interface over a faster internal bus explicitly for time-to-market and compatibility across RS/6000 generations.
+
+Numbers: i860 protocol processor with 8 megabytes of four-way interleaved DRAM. MSMU FIFO 2 kilobytes per network port. Bidirectional FIFO 64 bits wide, 4 kilobytes total, 2 kilobytes each direction. Micro Channel streaming 80 megabytes per second peak, about 77 sustainable; i860 bus about 160 megabytes per second. Delivered: about 35 megabytes per second unidirectional, up to 48 combined bidirectional, about 39 microseconds product software latency; roughly 25 percent of the node processor free during bidirectional traffic, 40 percent during sends. The MSMU gate count appears only as a figure annotation in the source and is not claimed as a verified number.
+
+Sources: Stunkel et al., The SP2 High-Performance Switch, IBM Systems Journal vol. 34 no. 2, 1995 (adapter organization, DMA sequence, bandwidth and latency); Agerwala, Mirza and Snir, Designing a Scalable Parallel System — the IBM SP2, 1995 (user-mode protection, CRC, polling, recovery); IBM announcement 194-094, 6 April 1994 (over 30 megabytes per second and under 40 microseconds application to application).
+
+**Down to the primitives (Level-3)**
+
+#### The Vulcan switch chip — crossbar, central queue, buffered wormhole routing
+
+Primitives of the Vulcan chip, with parameters where IBM publishes them; the chip is proprietary and its process and gate counts are unpublished in sources read.
+
+- Input port FIFO queue (31 bytes): Per-input first-in-first-out buffer holding arriving flits before crossbar or central-queue service; its 31 spaces are exactly the token credit the upstream output port spends against. Depth 31 bytes published; entry width is the one-byte flit plus tag.
+
+- Byte-wide 8-by-8 crossbar: The uncontended fast path: any input granted its output streams flits straight through, one byte per cycle, with the output held for the packet's duration and five-cycle first-flit latency. Port count, width and latency published.
+
+- Central queue dual-port SRAM (128 by 64 bits): The shared 1-kilobyte pool storing blocked packets as eight logical per-output FIFO queues allocated dynamically from common space; one write and one read per cycle. Capacity and chunk geometry published in text and organization diagram; allocation data structure not published.
+
+- Deserializer and serializer chunk registers: Input-side packers grouping eight arriving flits into one 64-bit chunk so all eight inputs can queue at full rate through a single write port, and output-side unpackers restoring the byte stream. Chunk size and rationale published.
+
+- Least-recently-served arbiters: Arbitration for output-port grants among requesting inputs and for central-queue write and read access, always favoring the port served least recently, with already-queued packets holding priority over new crossbar requests. Policy published; implementation not.
+
+- Route-field decoder and length counter: Per-input header logic reading the selector bit and current 3-bit route field to name the output port, discarding each route flit after its second field is consumed and decrementing the packet length flit accordingly. Format published.
+
+- Token credit counters (tag and token channel): Per-output credit counter starting at 31, decremented per flit sent and incremented per token returned, gating transmission so long links pipeline data and credit in opposite directions without loss. Initial count and protocol published.
+
+- Frame counter and error-code checker: Network-wide 64-cycle frame timing from the common time of day, with two cycles per frame carrying error detection codes that catch dropped packets and dead devices, not just corrupted flits. Frame length and code cycles published; code polynomial not.
+
+Note: The primitive that defines the chip is the shared central-queue SRAM: one memory doing the work of eight output queues, sized in 64-bit chunks so its single write port matches eight byte-wide inputs.
+
+#### The communication adapter — i860 protocol processor, MSMU and twin DMA engines
+
+Primitives of the adapter, with parameters where IBM publishes them; MSMU internal organization beyond its FIFOs and memory-controller role is not detailed in sources read.
+
+- i860 protocol processor core: On-adapter RISC processor executing communication protocol code, initiating every DMA by writing headers, and alternating between inbound and outbound handling so neither FIFO stalls. Role and 8-megabyte local memory published; clock not stated in sources read.
+
+- Adapter DRAM (8 MB, four-way interleaved): Local memory for protocol code and message buffering, large enough for protocols needing substantial buffering, ECC-protected and refreshed by the MSMU. Capacity and interleaving published.
+
+- MSMU port FIFO queues (2 KB each): Memory-mapped first-in-first-out queues between the i860 bus and each network port, with control and status registers and programmable interrupts on reception, FIFO thresholds and errors. Depth per port published.
+
+- Bidirectional FIFO (64-bit, 4 KB): The bridge between Micro Channel and i860 buses, 2 kilobytes each direction, carrying DMA headers and payload; a bypass path lets the node processor address adapter memory directly by programmed I/O. Width and capacity published.
+
+- Left-hand DMA engine (Micro Channel side): State machine extracting headers at the bidirectional FIFO head and moving payload between node memory and FIFO as a Micro Channel bus master with streaming. Role and 80-megabyte-per-second peak bus rate published.
+
+- Right-hand DMA engine (i860 bus side): State machine monitoring header writes on the i860 bus and moving payload between FIFO and MSMU; on receive it takes the bus while hardware holds the i860 off until the transfer completes. Behavior published.
+
+- CRC generator/checker and ECC logic: Cyclic redundancy check generation and checking on the i860 port of the bidirectional FIFO with parity protection, plus ECC generation and checking for adapter DRAM words in the MSMU. Presence published; polynomials and code widths not.
+
+- Address-protection and completion counters: Hardware protection of sensitive adapter structures enabling secure user-mode communication without system calls, and completion counts incremented in hardware so the i860 knows which transfers wait at the FIFO and their lengths. Mechanisms published; register formats not.
+
+Note: The adapter's defining primitives are the twin DMA engines around one bidirectional FIFO: headers flow one way, payload the other, and the node processor is out of the data path entirely.
+
+**Down to the gates (Level-4)**
+
+#### The Vulcan switch chip — crossbar, central queue, buffered wormhole routing
+
+Gate-level decomposition of the Vulcan primitives, textbook-standard throughout; the chip-specific facts are the depths, widths and latencies, the cell constructions are generic.
+
+- Input port FIFO queue (31 bytes): Textbook-standard: a 31-entry register or SRAM array of byte-wide slots with write and read pointer counters, full and empty comparators and a valid tag bit per slot; occupancy drives the token returned upstream. The 31-byte depth is the Vulcan fact.
+
+- Byte-wide 8-by-8 crossbar: Textbook-standard: for each of eight outputs, eight byte-wide 8-to-1 mux trees — transmission gates at 2 transistors per input leg or NAND/NOR stages — selected by grant decode, 64 byte-wide crosspoints in all, re-timed by output registers. The 8-by-8 byte-wide geometry and five-cycle latency are the chip facts.
+
+- Central queue dual-port SRAM (128 by 64 bits): Textbook-standard: 128 rows of 64 six-transistor SRAM cells with separate read and write row decoders, column muxes and sense amplifiers for the dual ports, plus per-output head and tail pointer registers and a free-space allocator over the shared rows. Capacity and chunk geometry are published; the allocator structure is generic reconstruction, not a chip fact.
+
+- Deserializer and serializer chunk registers: Textbook-standard: eight byte registers loaded in rotation by a 3-bit counter and decoder on the input side, and a 64-bit shift register with a byte mux and down-counter on the output side; each stored bit is a D flip-flop of two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library.
+
+- Least-recently-served arbiters: Textbook-standard: request registers feeding a priority encoder whose priority order rotates — a barrel-shifter or mask register updated by each grant so the just-served port drops to lowest priority — with grant latches holding the winner for the packet or chunk. Policy published; circuit form generic.
+
+- Route-field decoder and length counter: Textbook-standard: a selector mux choosing one of two 3-bit fields, a 3-to-8 decoder of AND gates driving output-request lines, and an 8-bit down-counter of toggle flip-flops with zero detection by NOR reduction tree tracking remaining flits. Format published.
+
+- Token credit counters (tag and token channel): Textbook-standard: a 5-bit up/down counter per output port, decremented on each flit launched and incremented on each returning token, with a zero comparator gating the transmitter; tag is a single valid bit per flit cycle. The 31-token start is the chip fact.
+
+- Frame counter and error-code checker: Textbook-standard: a 6-bit frame counter clocked by the common oscillator, comparators marking the two code cycles, and a linear-feedback shift register of XOR gates and flip-flops accumulating the error code for comparison at the receiver. Frame structure published; polynomial not.
+
+Note: At gate level the chip is mostly memory and muxes: 1,272 bytes of buffering, a byte-wide crossbar, and small counters and arbiters — the architecture is in how the shared queue is allocated, not in exotic cells.
+
+#### The communication adapter — i860 protocol processor, MSMU and twin DMA engines
+
+Gate-level decomposition of the adapter primitives, textbook-standard throughout; capacities and widths are the published facts, cell constructions are generic.
+
+- i860 protocol processor core: Textbook-standard: a RISC pipeline of register file (flip-flop or SRAM cells with read muxes), ALU adder trees of full adders — each two half adders of XOR, AND and OR gates — barrel shifter, and control FSMs; the specific core is Intel's published i860, not IBM custom logic.
+
+- Adapter DRAM (8 MB, four-way interleaved): Textbook-standard: one-transistor one-capacitor DRAM cells in banked arrays with row decoders, sense amplifiers and refresh counters, four banks interleaved so consecutive words land in different banks; ECC check bits stored alongside each word. Capacity and interleaving are the adapter facts.
+
+- MSMU port FIFO queues (2 KB each): Textbook-standard: circular SRAM buffers — 6T cells, row decoder, column muxes, sense amplifiers — with head and tail pointer counters, full and empty comparators, threshold comparators for interrupts, and memory-mapped register decode. Depth per port published.
+
+- Bidirectional FIFO (64-bit, 4 KB): Textbook-standard: two circular SRAM queues of 64-bit entries with independent pointer pairs per direction, header fields decoded by comparators at the head, and a bypass mux path for direct programmed I/O addressing. Width and capacity published.
+
+- Left-hand DMA engine (Micro Channel side): Textbook-standard: an FSM controller with address and length counters — adder chains and down-counters — bus arbitration logic, and streaming data registers pacing bursts onto the Micro Channel. Role and peak rate published.
+
+- Right-hand DMA engine (i860 bus side): Textbook-standard: a header-watch comparator on i860 bus writes, address and length counters, and bus-hold interlock logic that keeps the i860 off its bus until the receive DMA completes. Behavior published; gate form generic.
+
+- CRC generator/checker and ECC logic: Textbook-standard: CRC as a linear-feedback shift register of XOR gates computing the remainder over each word, compared against the transmitted code; ECC as XOR trees forming Hamming check bits on write and syndrome decode on read. Presence published; widths not.
+
+- Address-protection and completion counters: Textbook-standard: range comparators — subtractors or XNOR-plus-AND trees — checking user accesses against protected adapter regions, and hardware increment counters with readable registers reporting completed transfers. Mechanisms published.
+
+Note: The adapter bottoms out as commodity parts — an Intel processor, DRAM, SRAM FIFOs — plus IBM's MSMU glue; its cleverness is the header-driven twin-DMA protocol, not custom datapaths.
+
+**The architecture**
+
+The mechanism is source-routed packet switching over a synchronous bidirectional multistage network. A message is split into packets of at most 255 one-byte flits: a length flit, route flits each packing two 3-bit output-port fields, then data. The source adapter's i860 and DMA engines stream the packet from node memory through a 4-kilobyte bidirectional FIFO and the MSMU onto a link, where tag and token signals pace flits against 31 tokens of downstream buffer credit. Each Vulcan chip inspects the current route field: if the output port is free, flits cut through the byte-wide crossbar in five cycles and the port is held for the packet; if not, flits accumulate in eight-flit chunks into the shared central queue, queued per output port with priority over new arrivals, until the port frees. Packets climb toward a least common ancestor switch and turn back toward the destination along one of four precomputed shortest paths, route flits being consumed two hops at a time so none remain on arrival. The destination adapter DMAs data into memory, acknowledgements and retransmission cover loss, and the whole fabric ticks on one 40 MHz oscillator that also timestamps every node.
+
+Dataflow:
+
+- Compose: The sending application hands a message to user-level communication software; the adapter's i860 splits it into packets of at most 255 flits, prepends a length flit and route flits chosen round-robin from the route table's four shortest paths, and queues DMA descriptors.
+
+- Inject: Left and right DMA engines stream data from node memory across the Micro Channel, through the 4-kilobyte bidirectional FIFO and the MSMU port FIFO, onto the link one byte per cycle, paced by tag and token credit against the downstream 31-flit buffer.
+
+- Route: Each Vulcan chip reads the current 3-bit route field and requests that output port; granted, flits cut through the crossbar in five cycles with the port held for the packet, and every second hop discards the spent route flit and decrements the length.
+
+- Contend: If the output port is busy or reserved by a queued packet, arriving flits deserialize into eight-flit chunks and write the central queue, joining that output port's logical queue with priority over new crossbar requests, freeing upstream links instead of blocking them.
+
+- Deliver: The packet turns at its least common ancestor element, descends to the destination adapter, and is DMAed into node memory under address protection, with CRC checked on the adapter and an acknowledgement returned to the source.
+
+- Recover and timestamp: Loss or corruption triggers timeout and transparent retransmission; hard faults drop the fabric into service mode for Worm diagnosis and route regeneration — while the common oscillator keeps every node's time of day aligned for tracing what happened.
+
+**Key numbers**
+
+- Scale: SP2 announced 6 April 1994 (announcement 194-094), generally available configurations of 4 to 128 POWER2 nodes, systems of up to 512 processors by special request; Agerwala counts generally available systems from 2 to 128 nodes with up to 512 delivered — recorded as a range dispute
+
+- Node: POWER2 RS/6000 thin nodes at 62 or 66 MHz with 64 to 512 megabytes of memory, wide nodes at 66 MHz with 64 megabytes to 2 gigabytes; peak 266 MFLOPS per node in IBM's announcement, 267 MFLOPS at 66.7 MHz in the system paper
+
+- Vulcan switch chip: eight input and eight output ports, one byte (one flit) wide, one flit per cycle per port at 40 MHz — up to 320 megabytes per second received and 320 transmitted per chip
+
+- Central queue: 1 kilobyte dynamically allocated shared buffer (128 chunks of 64 bits in the chip diagram) plus a 31-byte FIFO at each input port, 1,272 bytes total; eight logical queues, one per output port, allocated from the common pool as requested
+
+- Latency through a chip: five cycles, 125 nanoseconds, first flit in to first flit out on the uncontended crossbar path; product message-passing software latency about 39 microseconds application to application
+
+- Packet format: at most 255 flits; first flit is total length, route flits each embed two 3-bit route fields and a selector bit, consumed and discarded after two hops so no route flits remain at the destination
+
+- Link and flow control: bidirectional links, 40 megabytes per second in each direction raw; tag marks a valid flit, each output port starts with 31 tokens matching downstream FIFO spaces, capping cable flight time at 15 cycles
+
+- Adapter: Intel i860 with 8 megabytes of four-way interleaved DRAM, MSMU with a 2-kilobyte FIFO per port, 64-bit-wide 4-kilobyte bidirectional FIFO, left and right DMA engines, Micro Channel bus-master streaming at 80 megabytes per second peak
+
+- Delivered bandwidth: about 35 megabytes per second unidirectional through the adapter for POWER2 nodes including overhead, up to 48 megabytes per second combined send plus receive; IBM's announcement claims over 30 megabytes per second application to application — definitions recorded, not merged
+
+- Topology: single switch element for up to eight nodes; switch boards hold two stages of four chips serving 16 nodes per side; direct board interconnect to 80 nodes, intermediate boards beyond; a 128-way system routes in one, three, five or six hops
+
+- Redundancy: design goal of at least four separate paths from any source to any destination except nodes on the same switching element; eight paths between boards in a 48-way system, sixteen five-hop paths in the larger example
+
+- Synchrony and errors: one common 40 MHz oscillator for the whole network with redundant oscillators and repowering, adjustable-delay tuning for arbitrary cable lengths, global time of day at every node, error detection codes in two of every 64 cycles
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: buffered wormhole routing with a dynamically allocated central queue, absorbing blocked packets inside one chip instead of across links; a bidirectional multistage topology with an extra stage, so bisection bandwidth scales linearly, per-pair bandwidth is distance-independent and at least four paths survive failures; one synchronous fabric for data, service, diagnostics and a user-visible global time of day; source routing with four precomputed balanced paths round-robined by software, keeping switch chips table-free; and an intelligent user-mode adapter that offloads protocol and DMA so workstation nodes sustain link bandwidth. Limits and tradeoffs: byte-wide links cap at 40 megabytes per second and packets at 255 bytes, so overheads matter; the Micro Channel adapter and i860 protocol path stretch 125-nanosecond switch hops into roughly 39-microsecond application latency; no virtual channels, so a congested output can consume the shared queue; deadlock freedom depends on destinations always accepting packets; service mode is a synchronous fabric-wide state change; and the common oscillator demands tuning hardware and redundant clock distribution. Lineage: descends from IBM Research's Vulcan experimental machine, designed to scale to many thousands of microprocessor nodes, whose switch and adapter technology commercialized in the SP1 in 1993 and reached full form in the SP2; IBM followed with a new switch chip for RS/6000 SP systems by 1999, and the SP line carried the architecture into the POWERparallel era. One-line summary: IBM made the switch absorb contention and share one clock, so a room of workstations could act like a single machine.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Bandwidth depends on where it is measured: 40 megabytes per second per link direction raw, about 35 through the adapter including packet overhead, up to 48 combined send plus receive, and over 30 application to application in IBM's announcement — all recorded with their definitions. Latency likewise: five cycles per switch chip, about 39 microseconds product software, under 40 microseconds application to application in the announcement. Element arity is counted two ways: eight input and eight output ports paired into bidirectional links in the switch paper, 4-by-4 bidirectional crossbar elements in the system paper — the same chip viewed per side. Node range is 4 to 128 with 512 by special request in the announcement and switch paper, but 2 to 128 generally available with up to 512 delivered in the system paper. Node peak is 266 MFLOPS in the announcement and 267 at 66.7 MHz in the system paper. Agerwala states each switching element is shadowed by a duplicate; the switch paper never mentions shadowing, so the claim is recorded as disputed rather than repeated as fact. Unpublished in sources read: Vulcan process node, transistor and gate counts, central-queue allocation data structure, arbiter circuit form, error-code and CRC polynomials, i860 clock on the adapter, and MSMU gate count beyond a figure annotation; Level-4 detail is textbook-standard.
+
+**Fact records**
+
+58 fact records appended to fact-records.json in the same run ({'verified': 51, 'disputed': 6, 'unverifiable': 1}); exact quotes live-read from Stunkel et al. in IBM Systems Journal vol. 34 no. 2 (1995), Agerwala, Mirza and Snir's SP2 system paper (1995), IBM announcement letter 194-094 (6 April 1994), and the IBM Research Vulcan abstract (IPPS 1994).
+
+### Meiko CS-2 — Elan Communications Processor and Elite Fat-Tree Switch (1993)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Launched in 1993 by Bristol-based Meiko, founded by members of the Inmos transputer design team, the CS-2 was a distributed-memory massively parallel machine built from commodity SPARC nodes — SuperSPARC or hyperSPARC processors running Solaris, optionally paired with Fujitsu microVP vector processors — bound together by two custom ASICs. Each processing element carried an Elan communications processor on its cache-coherent MBus, offering protected remote read, write and synchronisation in virtual addresses with under 10 microseconds of start-up latency. Elan chips spoke over byte-wide 70 MHz links, 50 megabytes per second usable in each direction, to Elite 8-by-8 crosspoint switches tiled into a dual-layer logarithmic fat tree whose bisection bandwidth grew linearly with machine size — over 50 gigabytes per second at the 1,024-processor design point. The largest system built, 224 processors at Lawrence Livermore, was modest; the interconnect was not: after Meiko folded in 1996 the Elan-Elite technology became Quadrics QsNet, the fabric under some of the fastest machines of the next decade.
+
+Why it matters: the CS-2 is the clearest early proof that in a parallel machine the interconnect, not the processor, is the architecture. First, Elan attacked start-up latency, the term Meiko showed dominates small transfers: a checked system call cost about 50 microseconds on a 40 MHz SPARC, so Elan put a user-mapped command port, hardware process and address checking, separate page tables, DMA in virtual store and a thread processor for protocol code into one ASIC, reducing simple communication to a single read-modify-write by the host. Second, the Elite fat tree attacked bisection bandwidth: constant bandwidth at every stage, full-bandwidth transfers between all pairs, local traffic turning back down without reaching the top, and two independent layers so a failed link or switch is routed around rather than fatal. Third, the division of labour was commercially prescient — buy the CPU, the operating system and even the vector unit, spend custom silicon only on communication — which is why the machine died with Meiko in 1996 but its fabric, reborn as Quadrics QsNet, powered AlphaServer SC clusters and ASCI Q. The limits are equally clear: byte-wide links cap each element at 50 megabytes per second per direction, measured node-to-node bandwidth was nearer 40, the thread processor was only a few MIPS, and a 1,024-processor design point was never approached in production.
+
+**Building blocks**
+
+- SPARC processing element (Solaris node): The unit of compute is bought, not built: SuperSPARC (40 MHz at launch, later 50 MHz) or hyperSPARC (66 to 100 MHz) MBus modules, each running a full port of Solaris, on SPARC/IO boards with SBus, SCSI and Ethernet, multi-SPARC compute boards with up to four processors, or vector boards. Meiko's bet was that commodity RISC plus a Unix ABI would outrun any custom CPU a small Bristol company could design, so custom silicon went only where commodity parts could not go — communication.
+
+- Fujitsu microVP vector co-processors (MK403): The optional vector element pairs its SPARC and Elan with two Fujitsu microVP processors at 50 MHz implementing a VP2000-like vector instruction set: 8 kilobytes of vector registers configurable as 8 to 64 vectors, separate multiply, add and divide pipes delivering 100 MFLOPS double precision or 200 MFLOPS single precision each, scoreboarded chaining, and a 64-bit load-store pipe at 400 megabytes per second into a 16-bank, 128-megabyte memory. It made the CS-2 a transition machine for vector codes moving to message passing.
+
+- Elan communications processor: Meiko's signature ASIC, one per processing element, sharing the cache-coherent MBus with its host SPARC. Inside are command, DMA, reply, thread, input and output units around internal memory: a user-mapped command port taking 32-bit commands encoded partly in the address, an MMU with separate page tables and multiple contexts, process-translation and routing tables, a RISC thread processor running user-level protocol code with hardware lightweight scheduling, and event logic. It supports remote read, write, synchronisation and atomics specified by virtual processor number and virtual address, checked in hardware.
+
+- Byte-wide bidirectional links: Elan and Elite devices join by 50-way ribbon cables carrying byte-wide links in each direction: 20 wires per bidirectional link, 10 each way, clocked at 70 MHz for 50 megabytes per second of user bandwidth per direction after protocol overhead. The interface is asynchronous, tolerant of 200 ppm frequency difference so each end keeps its own clock, and flow-control and acknowledge tokens are multiplexed onto the return link, letting clock rates exceed the round-trip delay. Meiko noted the format could convert to a 630 MHz serial stream for optical fibre.
+
+- Elite network switch: The second ASIC: a VLSI packet switch that is a full 8-by-8 crosspoint of byte-wide links, any permutation of inputs to outputs without contention, with a separate return route per data route so acknowledgements are never congested by data. Routing is byte-steered — the first byte of a packet names the output link or a contiguous broadcast range and is stripped in the switch — data is CRC-checked at every switch with abort and negative acknowledgement on failure, broadcast acknowledge tokens are recombined in hardware, and a diagnostic interface reports error rates and loading to the control network. Latency is 7 cycles for data, 5 for tokens.
+
+- Dual-layer logarithmic fat tree: Elite switches tile into a multistage network Meiko describes as a Benes network folded about its centre line, each chip rolling up eight unidirectional two-way switches, effective radix 4 because links are bidirectional. Bandwidth is constant at every stage, larger networks are built by joining four smaller ones under a higher stage, and local packets turn back down at the first possible switch instead of climbing to the top — the fat-tree property — while upper-level bandwidth is not reduced, preserving Benes and Omega permutation behaviour. Two completely independent layers connect to every PE.
+
+- Routing tables and four alternative routes: Switches hold no routing tables; all intelligence sits in Elan. A lookup table in PE memory, indexed by destination processor, holds four alternative routes per destination, selected to distribute traffic evenly (or made identical when that is undesirable), and each PE's table may differ, so any source-destination routing function can be implemented and changed for reconfiguration or link failure without touching the fabric. A simple policy funnels all traffic for one destination through a single top switch, turning the network into an Omega net with distributed arbitration at the point of contention.
+
+- Control and diagnostics network: A hierarchical, low-bandwidth serial network, based on CAN, runs through every module, board and processor independently of the data network: heartbeat signals, status queries, reset and reconfiguration, remote console access, and per-switch performance and error statistics for the machine manager and Pandora resource manager. Keeping supervision off the data fabric means diagnostics never steal bandwidth from computation, and a sick component can be removed from service — including from every Elan's list of valid destinations.
+
+Special piece: Two pieces make the CS-2 special. The first is Elan: Meiko decomposed communication start-up into checking, translation, copying and device control, then built hardware for each — a user-mapped command port so initiation is one read-modify-write, table-lookup checking and translation of virtual process and address, DMA directly in virtual store over a cache-coherent bus so nothing is copied, and a thread processor so protocol code runs beside the network instead of interrupting the host. The second is the Elite fat tree behind it: constant bandwidth per stage, bisection bandwidth linear in machine size, broadcast and combining inside the switches, and two independent layers, so the fabric's capacity grows with the machine instead of thinning. Together they are the template of the modern HPC interconnect — a programmable, protected network interface plus a fat tree — a decade before that became the industry default, and the direct ancestor of Quadrics QsNet.
+
+**Inside the signature blocks (Level-2)**
+
+#### The Elan communications processor — command, DMA, reply and thread units
+
+Inside Elan, six units share internal memory and the MBus. The command processor fields writes to the user-mapped command port, where 5 bits of the address select the command and the 32-bit data word carries its argument, acknowledged in the same read-modify-write cycle; the kernel controls privilege simply by mapping only part of the port into a user address space. The DMA processor executes queued descriptors, performing destination-process translation through context, virtual-process and routing tables and streaming data between host virtual store and the two network links. Input processors receive packets, the reply processor services remote read and atomic requests against local store, and the output unit formats packets with route bytes. The thread processor is a small RISC core executing user-level C protocol code at the same privilege as its initiator, with hardware and microcode for extremely lightweight scheduling: threads suspend on events — double words in store with wait, set, clear and test operations — and are rescheduled by hardware when the event fires, locally, remotely, or as a host interrupt. An MMU with page tables separate from the host's, supporting multiple simultaneous contexts, checks every virtual address; process checking is a table lookup with exceptions on the rare invalid case, handled by thread code without host intervention.
+
+Trace: Trace one remote write: a user program builds a DMA descriptor naming source and destination virtual addresses and length, then writes its address to the command port with one read-modify-write and checks the non-negative acknowledgement. The command processor reads the descriptor into Elan's DMA queue. The DMA processor translates the destination virtual process number into a physical processor and context, selects one of four routes from the routing table, and begins reading source data over the MBus — cache-coherent, so no flush or copy — prepending route bytes and streaming bytes onto a link at up to 50 megabytes per second. Elite switches strip route bytes hop by hop; the destination Elan's input unit checks the context, writes the payload into the target virtual store through its own page tables, and returns acknowledgements that the source Elan matches against the transfer. If the descriptor named an event, Elan sets it on completion; the sending thread, suspended on that event, is rescheduled by hardware, or the host polls it when it runs out of other work. Total host involvement: one instruction to start, one poll to finish.
+
+Bottleneck: Elan relieves the host start-up bottleneck Meiko quantified: at 10 microseconds of start-up, a 100-byte message over a 50-megabyte-per-second network achieves only 8.3 megabytes per second, and a checked system call alone cost about 50 microseconds on a 40 MHz SPARC. Moving checking, translation, copying and device control into Elan cuts simple communication to a single read-modify-write and start-up to under 10 microseconds. The new bottleneck is Elan itself: its thread processor is a few MIPS at most, so protocol-heavy patterns — active messages, fine-grained synchronisation — queue behind a small core, DMA setup still costs microseconds, and the single MBus shared with the host caps how fast Elan can pull data from memory regardless of link speed.
+
+Numbers: Start-up latency under 10 microseconds; checked system call about 50 microseconds on a 40 MHz SPARC for comparison; command port encodes the command in 5 address bits with a 32-bit data word; two links at 50 megabytes per second usable each direction; events are double words in store; four alternative routes per destination in the routing table; measured node-to-node bandwidth about 40 megabytes per second sustained in university reports, against the 50-megabyte link rating — definitions recorded, not merged. Elan clock rate, internal memory size and queue depths are not published in the manuals read.
+
+Sources: Meiko Communications Processor Overview S1002-10M100.04 (1993) for units, command port, thread processor, events, DMA sequence and start-up analysis; Communications Network Overview S1002-10M105.05 (1993) for routing tables; UCSB CS-2 introduction (1996) for measured 40 megabytes per second.
+
+#### The Elite switch and fat tree — byte-steered wormholes, broadcast and combining
+
+The Elite chip switches eight independent byte-wide links as a full crosspoint: any permutation of inputs and outputs without contention, each data route paired with a separate return route so acknowledge tokens never queue behind data. Routing is byte-steered and stateless — the first byte of an incoming packet names the output link, or a contiguous range of outputs for broadcast, and is stripped inside the switch so the next byte steers the next hop; there are no routing tables to configure or keep coherent. Data is CRC-checked at each switch: on failure the message is aborted, an error counter increments and the packet is negatively acknowledged, removing bad data from the network at the first hop that detects it. Broadcast support includes hardware recombination of acknowledge or not-acknowledge tokens from all destinations, which also lets a broadcast remote-compare collapse into a single combined result. A performance-monitoring interface reports error rates and loading to the control network. Tiled into the folded-Benes fat tree with effective radix 4, the switches give constant bandwidth per stage: 16 processors take 2 stages and 8 switches, 256 take 4 stages and 256 switches, 1,024 take 5 stages and 1,280 switches with a worst-case route of 9 switch stages, and local traffic turns back down early — a message inside a 16-processor cluster crosses 3 switches whatever the machine size.
+
+Trace: Trace one packet across a 256-processor machine: the source Elan prepends route bytes naming, in order, the output link at each switch on the way up to the turning point and back down. The first Elite reads byte one, strips it, and connects the input to that output; the packet wormholes through, its tail still leaving the source Elan while its head is already several switches deep, each switch CRC-checking the stream and passing acknowledge tokens back on the paired return routes. At the highest switch the route turns downward; subsequent bytes steer toward the destination cluster and finally the destination Elan's link. Seven cycles per switch carry the head forward, five cycles per switch return tokens, so a 7-stage worst-case route adds roughly 49 cycles of switch latency — under 200 nanoseconds per switch by Meiko's accounting — before link serialization of the payload dominates. If a CRC fails mid-route, that switch aborts the message and negative-acknowledges; nothing is committed at the destination and the source Elan resends, possibly on one of its three other routes or the second network layer.
+
+Bottleneck: The fat tree relieves the bisection-bandwidth bottleneck of rings, grids and hypercubes, whose cross-section bandwidth grows sublinearly and forces topology-aware placement: here bisection bandwidth grows linearly, over 50 gigabytes per second at 1,024 PEs, and n PEs sustain n simultaneous full-bandwidth transfers between arbitrary pairs. The new bottlenecks are cost and contention management: switch and cable count grows as N log N — 1,280 switches for 1,024 PEs in one layer, doubled by the second layer — and because routes are predetermined by Elan with no adaptive choice inside the fabric, a poor routing function recreates Omega-style blocking; Meiko's own simple policy deliberately accepts that, funneling each destination through one top switch so blocking happens early and cheaply.
+
+Numbers: Elite: 8 byte-wide links, full crosspoint, 7 cycles data latency and 5 cycles token latency per switch, under 200 nanoseconds network latency per switch; links 70 MHz, 50 megabytes per second usable per direction, 20 wires per bidirectional link, 200 ppm clock tolerance. Scaling table: 4 PEs 1 stage 1 switch, 16 PEs 2 stages 8 switches latency 3, 64 PEs 3 stages 48 switches latency 5, 256 PEs 4 stages 256 switches latency 7, 1,024 PEs 5 stages 1,280 switches latency 9, 4,096 PEs 6 stages 6,168 switches latency 11. Bisection bandwidth over 50 gigabytes per second at 1,024 PEs. Buffer depths inside Elite and its CRC polynomial are not published in the manuals read.
+
+Sources: Meiko Communications Network Overview S1002-10M105.05 (1993) for Elite organisation, byte steering, CRC, broadcast combining, scaling table and fat-tree analysis; CS-2 Hardware Overview S1002-10M141.00 (1995) for switch boards and the 4-by-4 description recorded as a dispute.
+
+**Down to the primitives (Level-3)**
+
+#### The Elan communications processor — command, DMA, reply and thread units
+
+Primitives of Elan, with parameters where Meiko publishes them; the chip is proprietary and its internal queue depths and clock are unpublished in sources read.
+
+- Command-port address decoder (5-bit command field): Decodes the command from 5 bits of the memory address written, with the 32-bit write data as argument, acknowledged in the same read-modify-write cycle; which part of the port is mapped into user space is the privilege mechanism. Field width published.
+
+- DMA descriptor queue (FIFO): Holds transfer descriptors read from host store by the command processor until the DMA processor executes them, decoupling host issue rate from network service. Depth not published.
+
+- Context, virtual-process and routing table SRAMs: Table lookups that check and translate: context table to virtual-process table to routing table yields destination processor, destination context and route bytes; four alternative routes stored per destination. Route count published; table sizes not.
+
+- MMU with separate page tables and TLB: Translates Elan's virtual addresses independently of the host, multiple simultaneous contexts so I/O continues for suspended processes, only communication pages mapped. Context count and TLB size not published.
+
+- Thread-processor register file and lightweight scheduler: Small RISC core running user-level protocol code in C; hardware and microcode suspend threads on events and reschedule them rapidly on set, locally or remotely. Performance described only as lightweight; clock and register count not published in manuals read.
+
+- Event double words with wait queues: Synchronisation objects in store: wait suspends and queues the action, set performs the first queued action — reschedule local thread, reschedule remote thread, or interrupt host — clear and test poll. Event size (double word) published.
+
+- Atomic-operation unit (swap, add, test-and-store, compare): Executes remote read-modify-write transactions against local store and returns original values or acknowledge tokens; broadcast compares combine in the switches. Operation set published; datapath width beyond word granularity not.
+
+- Link input and output FIFOs with token flow control: Buffer bytes between Elan's internal units and the two 70 MHz byte-wide links, pacing against acknowledge and flow-control tokens multiplexed on the return path. Link rate and width published; FIFO depths not.
+
+- MBus cache-coherent interface controller: Shares the host memory bus and coherency protocol so DMA reads current data without copies or flushes, and arbitrates with the SPARC for memory bandwidth. Bus type published; queue structure not.
+
+Note: Parameters are Meiko-published figures only; where the manuals describe function without dimensions, the primitive is named and its size left unpublished rather than estimated.
+
+#### The Elite switch and fat tree — byte-steered wormholes, broadcast and combining
+
+Primitives of the Elite switch, with parameters where Meiko publishes them; buffer depths and CRC polynomial are unpublished in sources read.
+
+- Byte-wide 8-by-8 crossbar: Full crosspoint connecting any permutation of eight input links to eight outputs without contention, with paired return routes for tokens. Port count and width published in the 1993 overview; the 1995 overview says 4-by-4, recorded as a dispute.
+
+- Route-byte decoder and stripper: Reads the first byte of each packet to select the output link or contiguous broadcast range, then removes it so the next byte steers the next switch; no routing tables anywhere in the fabric. Mechanism published.
+
+- Broadcast fan-out and token recombiner: Replicates an incoming stream to a contiguous range of outputs and combines the acknowledge or not-acknowledge tokens from every destination into one result, enabling broadcast remote-compare. Range semantics published.
+
+- Per-link CRC checker and error counter: Checks data at every switch; on failure aborts the message, increments an error count and negative-acknowledges so bad data leaves the network immediately. Polynomial and counter width not published.
+
+- Wormhole input buffers with token flow control: Hold packet bytes while the requested output is busy, pacing upstream senders with flow-control tokens on the return link so 70 MHz clocks can exceed round-trip delay. Buffer depth not published.
+
+- Output arbiters: Grant contended outputs among requesting inputs; because routes are predetermined by Elan, arbitration policy inside Elite is not described in the manuals read and is left unpublished.
+
+- Asynchronous link interfaces (200 ppm tolerance): Byte-wide bidirectional ports, 20 wires per link, each end on its own clock with frequency-difference tolerance, simplifying construction of large systems. Wire count, rate and tolerance published.
+
+- Diagnostic and statistics interface: Reports error rates and network loading per switch to the independent control network for the machine manager. Function published; register map not in sources read.
+
+Note: The fat tree itself is a composition of these primitives: constant bandwidth per stage comes from switch count growing with machine size, not from any single chip feature.
+
+**Down to the gates (Level-4)**
+
+#### The Elan communications processor — command, DMA, reply and thread units
+
+Gate-level decomposition of the Elan primitives, textbook-standard throughout; the chip-specific facts are the widths, counts and latencies, the cell constructions are generic.
+
+- Command-port address decoder (5-bit command field): Textbook-standard: a 5-to-32 decoder tree of NAND and NOR gates on the address bits, qualified by the MBus write strobe, latching the 32-bit data word into the selected command register; the acknowledge value is driven back through a mux onto the read data path in the same cycle.
+
+- DMA descriptor queue (FIFO): Textbook-standard: a register or SRAM array with write and read pointer counters, full and empty comparators, and valid bits per slot; descriptor fields fan out to address counters and length comparators in the DMA datapath. Depth is not a published Elan fact.
+
+- Context, virtual-process and routing table SRAMs: Textbook-standard: SRAM banks of 6T cells with row decoders, column muxes and sense amplifiers, addressed by context and virtual-process numbers, with valid and permission bits feeding comparators that raise exceptions on mismatch; four route entries per destination are selected by a 2-bit mux.
+
+- MMU with separate page tables and TLB: Textbook-standard: a CAM array — SRAM cells plus XOR match logic per bit feeding matchlines — for virtual-page tags, priority encoder for hit selection, and permission comparators; misses walk page tables in memory under a small FSM. TLB size is not published.
+
+- Thread-processor register file and lightweight scheduler: Textbook-standard: a multi-port register file of latch or SRAM cells, an ALU of full-adder chains and barrel shifter, and a scheduler built from run-queue pointers, event-wait registers and a priority encoder that swaps thread context pointers instead of copying state.
+
+- Event double words with wait queues: Textbook-standard: 64-bit store locations with set, clear and test implemented as read-modify-write through comparators and muxes, plus linked-list head and tail pointers in registers for queued actions; wake-up is a pointer move onto the run queue.
+
+- Atomic-operation unit (swap, add, test-and-store, compare): Textbook-standard: a word-wide adder tree for atomic add, XOR and magnitude comparators for test-and-store and compare, and a mux selecting old value, new value or sum back to store, all under an FSM that holds the location across the read-modify-write.
+
+- Link input and output FIFOs with token flow control: Textbook-standard: byte-wide FIFO arrays with pointer counters and credit counters; each returning token increments credit, each byte sent decrements it, and a zero-credit comparator stalls the output register. Depths are not published.
+
+- MBus cache-coherent interface controller: Textbook-standard: address and snoop comparators, tag SRAMs, request arbiters as priority encoders, and pipeline registers re-timing data between the MBus clock domain and Elan's internal and link domains through synchronizer flip-flops.
+
+Note: Elan was implemented as a CMOS gate array by GEC Plessey according to secondary sources; no gate count, process node or transistor count is published in sources read, so every cell construction here is labelled textbook-standard.
+
+#### The Elite switch and fat tree — byte-steered wormholes, broadcast and combining
+
+Gate-level decomposition of the Elite primitives, textbook-standard throughout; port count, widths and cycle latencies are the chip facts, cell constructions are generic.
+
+- Byte-wide 8-by-8 crossbar: Textbook-standard: for each of eight outputs, eight byte-wide 8-to-1 mux trees — transmission gates at 2 transistors per input leg or NAND/NOR stages — selected by grant decode, 64 byte-wide crosspoints in all, re-timed by output registers; the paired return crossbar mirrors it for tokens.
+
+- Route-byte decoder and stripper: Textbook-standard: the first byte lands in a header register; a decoder maps its value to an output-select or a contiguous-range mask of comparators, and a counter-driven mux discards the byte so the stream shifts through behind it.
+
+- Broadcast fan-out and token recombiner: Textbook-standard: one input register driving multiple output muxes through the range mask, and a reduction tree of AND and OR gates combining per-destination acknowledge and not-acknowledge tokens into a single verdict register.
+
+- Per-link CRC checker and error counter: Textbook-standard: a linear feedback shift register of XOR gates and D flip-flops accumulating the checksum byte by byte, a comparator against the received residue, and a binary counter with incrementer for the error tally. The polynomial is not published.
+
+- Wormhole input buffers with token flow control: Textbook-standard: FIFO arrays with read and write pointer counters, full and empty comparators, and credit counters returning tokens upstream; occupancy thresholds gate the token generator. Buffer depth is not a published Elite fact.
+
+- Output arbiters: Textbook-standard: request registers feeding rotating priority encoders — mask registers and barrel shifters — whose grant outputs drive the crossbar select lines and hold for the packet duration under a small FSM. Elite's actual policy is unpublished.
+
+- Asynchronous link interfaces (200 ppm tolerance): Textbook-standard: input registers clocked by the link, elastic FIFOs absorbing frequency difference between clock domains, two-flop synchronizers on control signals, and output drivers sized for ribbon-cable signalling at 70 MHz.
+
+- Diagnostic and statistics interface: Textbook-standard: counter registers for errors and utilisation, a serial shift register and FSM speaking the control-network protocol, and muxes selecting which statistic is read out. Register map not published in sources read.
+
+Note: Elite was likewise a CMOS gate array; the 7-cycle data and 5-cycle token latencies are published facts, the gate structures producing them are generic textbook constructions.
+
+**The architecture**
+
+The mechanism is protected remote-memory access over a source-routed wormhole fat tree. A user program builds a DMA descriptor in its own virtual store and issues it with one read-modify-write to Elan's user-mapped command port; Elan's command processor queues the descriptor, the DMA processor translates the destination virtual process through context, virtual-process and routing tables, prepends route bytes, and streams data from host memory over the MBus without copying or kernel involvement. Each Elite switch reads the first byte of the packet, strips it, and steers the wormhole to that output link or contiguous broadcast range, CRC-checking as it goes and returning acknowledge tokens on a separate return route; seven cycles carry data through a switch, five carry tokens back. At the destination Elan, input and reply processors check context and address, write data directly into the target virtual store, and set an event — a double word in memory — that can reschedule a thread on either Elan or interrupt the host. Remote atomic swap, add, test-and-store and compare ride the same path, and broadcast compares combine their acknowledge tokens inside the switches.
+
+Dataflow:
+
+- Initiate: User code builds a DMA descriptor in virtual store and issues it with a single read-modify-write to Elan's user-mapped command port; a non-negative value read back means accepted, and the host is free.
+
+- Translate: Elan's command processor queues the descriptor; the DMA processor translates the virtual destination process through context and virtual-process tables, reads one of four routes, and prepends route bytes.
+
+- Traverse: Each Elite switch strips one route byte, steers the wormhole to the named output or broadcast range, CRC-checks the stream, and returns acknowledge tokens on a separate return route, 7 cycles for data and 5 for tokens per switch.
+
+- Deliver: The destination Elan checks context and virtual address in hardware and writes data directly into the target store; failed transmissions are not committed and are resent.
+
+- Complete: An event double word in memory records completion: it can reschedule a suspended thread on either Elan, queue further actions, or interrupt the host only when the program asks.
+
+- Supervise: The independent control network carries heartbeats, error counts and switch loading statistics; defective links are removed from service and routing tables are regenerated around them.
+
+**Key numbers**
+
+- Scale: launched 1993, systems offered from 4 to 1,024 processing nodes; the network table reaches 4,096 processors in 6 stages with 6,168 switches, but the largest CS-2 built was 224 processors at Lawrence Livermore (40.32 GFLOPS peak on TOP500)
+
+- Node: SuperSPARC at 40 MHz initially, later 50 MHz, then hyperSPARC at 66, 90 or 100 MHz; each SPARC runs a full Solaris port and has its own Elan on a cache-coherent MBus
+
+- Vector option: MK403 vector element with a 40 MHz superscalar SPARC, one Elan and two Fujitsu microVP processors at 50 MHz, each rated 100 MFLOPS double precision and 200 MFLOPS single precision
+
+- Vector memory: 16 banks, 128 megabytes, 1.2 gigabytes per second per port over three ports, 3.2 gigabytes per second total; 64-bit user data per bank with error correction
+
+- Elan: one per processing element, SPARC shared-memory (MBus) interface, two byte-wide data links, remote read, write and synchronisation by virtual processor number and virtual address, both checked in hardware
+
+- Links: byte wide in each direction, 20 wires per bidirectional link, clocked at 70 MHz, 50 megabytes per second usable bandwidth in each direction after protocol overhead; asynchronous interface tolerant of 200 ppm clock difference
+
+- Latency: communications start-up under 10 microseconds, network latency under 200 nanoseconds per switch; Elite latency 7 clock cycles for outgoing data and 5 cycles for returning acknowledge tokens
+
+- Elite switch: full 8-by-8 crosspoint in the 1993 network overview, any permutation of inputs and outputs without contention, effective radix 4 for logarithmic networks because links are bidirectional; the 1995 hardware overview calls the switches 4-by-4 — recorded as a dispute
+
+- Topology: logarithmic multistage network, a Benes network folded about its centre line; 16 processors need 2 stages and 8 switches, 256 need 4 stages and 256 switches, 1,024 need 5 stages and 1,280 switches, worst-case latency 9 switch stages
+
+- Bisection bandwidth increases linearly with processor count; a 1,024-PE machine exceeds 50 gigabytes per second, and the network sustains n simultaneous full-bandwidth transfers between arbitrary pairs in an n-PE machine
+
+- Redundancy: two completely independent network layers, every PE connected to both; per-link CRC, failed transmissions not committed to memory and resent, defective links removable from service
+
+- Routing: byte-steered source routing, route bytes prepended by Elan and stripped one per switch, no routing tables in switches; each Elan table entry holds four alternative routes per destination
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a programmable, protected communications processor with virtual addressing, events and thread code, making remote memory access a user-level operation a decade before RDMA verbs; byte-steered source routing with four alternative routes per destination held in the adapter, keeping switches stateless; a dual-layer folded-Benes fat tree with constant stage bandwidth, broadcast and token combining inside the switches; commodity SPARC nodes and Solaris with custom silicon spent only on communication; and an independent control network for supervision. Limits and tradeoffs: 50-megabyte-per-second byte-wide links and roughly 40 measured, a thread processor of only a few MIPS, DMA setup still costing microseconds, N log N switch and cable cost doubled by the second layer, predetermined routes that can block like an Omega network under a poor routing function, and a 1,024-processor design point never reached — 224 was the largest built. Lineage: descends from Meiko's transputer-based Computing Surface and the CSTools software experience, hedged in 1990 against the delayed Inmos T9000; after Meiko's 1996 collapse the team and technology passed to Quadrics, where Elan and Elite became QsNet and QsNet II, the fabric of AlphaServer SC systems and ASCI Q. One-line summary: Meiko bought the processors and invented the interconnect, and the interconnect outlived the company by a decade.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Elite arity: the 1993 Communications Network Overview describes a full 8-by-8 crosspoint of eight byte-wide links with effective radix 4 in logarithmic networks, while the 1995 Hardware Overview calls the Elite switches 4-by-4 cross-point switches — plausibly counting bidirectional ports per side, but recorded as a dispute rather than merged. Bandwidth: 50 megabytes per second usable per link direction in Meiko's manuals, about 40 megabytes per second node-to-node sustained in university reports, 102.4 gigabits per second aggregate bidirectional in launch coverage — different measures, all recorded. Latency: under 10 microseconds start-up and under 200 nanoseconds per switch in the manuals, 7 cycles data and 5 cycles tokens through Elite, about 25 microseconds active-message round trip in later measurements. Scale: 4 to 1,024 nodes offered and a 4,096-processor network table, but 224 processors the largest built. Vector peak: 100 MFLOPS double precision per microVP in the manual, 200 megaflops nominal double precision in secondary summaries of the pair — per-chip versus per-board accounting. Unpublished in sources read: Elan and Elite process node, gate and transistor counts, Elan clock and internal memory size, queue and buffer depths, TLB and table sizes, arbiter policy, CRC polynomial. Level-4 detail is textbook-standard; gate-array implementation by GEC Plessey is secondary-sourced and flagged as such.
+
+**Fact records**
+
+80 fact records appended to fact-records.json in the same run ({'verified': 74, 'disputed': 1, 'unverifiable': 5}); exact quotes live-read from Meiko's Communications Processor Overview S1002-10M100.04, Communications Network Overview S1002-10M105.05 and Vector Processing Element Overview S1002-10M101.05 (1993), CS-2 Hardware Overview S1002-10M141.00 (1995), January 1993 trade press and TOP500.
+
+### Stanford DASH — Directory Architecture for Shared Memory: Distributed Directories, RAC and Twin Wormhole Meshes (1992)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Stanford's DASH (Directory Architecture for Shared Memory), reported operational in 1992, was the prototype that proved a single shared address space with hardware-coherent caches could scale past the snoopy-bus wall. Sixteen clusters of four 33 MHz MIPS R3000 processors — 64 processors, 1.6 billion instructions and 600 million scalar floating-point operations per second at full configuration — each held a slice of main memory and a directory recording which clusters cached each 16-byte line. Coherence inside a cluster stayed snoopy MESI on a commercial Silicon Graphics bus; between clusters there was no broadcast at all, only point-to-point messages over twin wormhole-routed meshes, one for requests and one for replies, steered by a directory controller, a reply controller with a 128-kilobyte remote access cache, and a pseudo-CPU that impersonated a processor on behalf of remote requesters. A 16-processor system ran for six months before the ISCA report; most of nine applications sped up more than tenfold on it.
+
+Why it matters: DASH is where directory-based coherence stopped being a 1970s paper idea and became measured hardware. First, it showed the scaling argument in silicon: snooping forces every cache to process every request, so bus and caches saturate with a few fast processors, while a directory sends invalidations only to clusters actually caching a line, keeping coherence traffic within a small constant factor of the data traffic that created the copies. Second, it priced the idea honestly — directory logic was about 20 percent of cluster gates, SRAM overhead 13.9 percent and DRAM overhead 13.7 percent in an unintegrated board-level prototype, against caching improving performance by a factor of roughly 3.4 to 4.5 in the applications studied, for about 10 percent added system cost over a non-coherent interconnect. Third, the surrounding machinery — release consistency, prefetch, queue-based locks, update writes, forwarding instead of buffering at the home — became the standard toolkit of every later ccNUMA machine, from SGI Origin to modern chiplet coherence fabrics. The limits are equally instructive: a full bit-vector directory grows with clusters times memory over line size, remote fills cost roughly 100 processor clocks against about 29 locally, the slow cluster bus and retry mechanism made each remote reference cost at least three bus accesses, and applications with poor locality, like MP3D, barely sped up at all.
+
+**Building blocks**
+
+- Commercial cluster node (SGI 4D/340, four MIPS R3000s): The unit of compute is bought: a Silicon Graphics POWER Station 4D/340 bus multiprocessor — four 33 MHz MIPS R3000 processors with R3010 floating-point coprocessors, each pair rated up to 25 VAX MIPS and 10 MFLOPS — with minor board modifications. Stanford deliberately spent its design effort only on the novel part, directory coherence between clusters, and let commodity silicon carry the processors, caches and operating system. The 1990 protocol paper describes the earlier 4D/240 as the base node; by the 1992 reports it is the 4D/340.
+
+- Two-level snoopy caches and the cluster cache: Each processor has a 64-kilobyte instruction cache and a 64-kilobyte write-through data cache feeding a 256-kilobyte write-back second level through a read buffer and a four-word write buffer; both levels are direct-mapped with 16-byte lines, first level synchronous to the 33 MHz processor, second level to the 16 MHz memory bus. Second levels snoop the bus and run the Illinois MESI protocol with inclusion of the first level, so cache-to-cache transfers let the four processor caches plus the RAC act as a five-way, 1.25-megabyte cluster cache for remote memory.
+
+- Cluster bus with retry and arbitration masking (MPBUS): The MPBUS is a pipelined synchronous bus with separate 32-bit address and 64-bit data paths, moving 16 bytes every four bus clocks at six clocks of latency for 64 megabytes per second. It was not split-transaction, so DASH added a bus retry signal and taught the central arbiter to accept a mask from the directory: a processor whose request needs remote service retries later and is held off arbitration until the reply lands in the RAC, turning a blocking bus into a split-transaction one only for remote references.
+
+- Distributed main memory and the home cluster: Physical memory is partitioned among clusters, every address has a home cluster holding its memory and directory entry, and all memory is accessible from every processor in one address space. Private data and well-placed shared data are serviced locally and never touch the network; only references that miss the whole local cluster travel. Clustering also amortises directory and network-interface cost over four processors and lets the directory track sharers per cluster rather than per processor, quartering the presence-vector width.
+
+- Directory controller and directory DRAM (DC): The signature block. On every bus transaction the DC reads the directory entry for the line — one state bit distinguishing shared from dirty, plus a 16-bit presence vector naming the clusters caching it — and combines it with the bus operation, address and snoop result to decide what network messages and bus controls to generate. Directory memory is ordinary DRAM beside main memory, parity-checked, yet completes all actions within a single bus transaction. The DC initiates all outbound requests and replies, forwards requests it cannot satisfy to the dirty owner instead of buffering them, and stores queue-based lock state in the same directory memory.
+
+- Reply controller and remote access cache (RC + RAC): The second signature block: a 128-kilobyte direct-mapped snoopy cache with 16-byte lines whose entries are not data copies but outstanding transactions. One port services the inbound reply network, the other snoops the cluster bus. Entries are allocated when a remote request is issued, merge duplicate requests to the same line from different local processors, buffer reply data until the masked processor retries, accumulate invalidation acknowledgements against a per-line count, tag responsibility per processor for fence enforcement, hold dirty-sharing state the base MESI protocol cannot express, and receive prefetched lines and granted locks. Because reply space is preallocated here, replies can always be consumed — half the deadlock-freedom argument.
+
+- Pseudo-CPU (PCPU): Incoming network requests cannot simply be injected into a snoopy bus protocol, so the PCPU buffers them and issues them on the cluster bus mimicking a local CPU on behalf of remote processors — cache reads, read-exclusives, invalidations, lock grants, sharing writebacks — while responses from the bus are sent out by the directory controller. It is the adapter that lets an unmodified snoopy cluster participate in a directory protocol: remote coherence actions become ordinary local bus transactions that the existing caches already know how to answer.
+
+- Twin wormhole meshes and latency-hiding extensions: Requests and replies travel separate self-timed wormhole-routed meshes with 16-bit channels, based on Caltech mesh routing chips widened from 8 bits, forwarding after the first flit at about 50 nanoseconds per hop and 120 megabytes per second in and out of each cluster. Separation is a correctness feature: replies never queue behind requests, and request-request circular waits are broken by negative acknowledgement and retry. Around the protocol sit release consistency with fences, non-binding prefetch, queue-based locks, single-word update writes, and a performance monitor — FPGA event selection, 32Kx32 count SRAM, 2Mx36 trace DRAM — on over a fifth of the DC board, because the prototype existed to measure as much as to run.
+
+**The piece that makes it special**
+
+Two pieces make DASH special. The first is the distributed directory with forwarding: coherence knowledge lives with the memory, one state bit and a presence vector per line, so a writer invalidates exactly the clusters caching the line and nobody else; and when the home cannot satisfy a request because the line is dirty elsewhere, it forwards responsibility to the owner, which replies directly to the requester while updating the home in parallel. No broadcast, no central serialisation point, no cluster resource held while messages fly — serialization shrinks to a single bus transaction at each hop. The second is the remote access cache, which gives every in-flight remote transaction a tracked, mergeable, acknowledgement-counting home that is neither a stalled processor nor a blocked bus, and whose preallocated reply space is what makes the twin-mesh protocol deadlock-free. Everything else — commodity SGI clusters, snoopy MESI inside the cluster, wormhole meshes from Caltech — is deliberately borrowed; DASH's invention is the addressed, directory-steered conversation between clusters.
+
+**The architecture**
+
+The mechanism is addressed invalidation over a four-level hierarchy: processor cache, local cluster caches, home cluster directory and memory, and remote dirty cluster. A load that misses locally is issued on the cluster bus; if no local cache supplies it, the processor is told to retry and masked from arbitration while a RAC entry is allocated and a request message crosses the request mesh to the home cluster. There the pseudo-CPU replays the request on the home bus, the directory is read in the same bus transaction, and if the line is uncached or shared the home replies with data and records the new sharer; if it is dirty in a third cluster, the home forwards the request there, the dirty cluster replies directly to the requester and sends a sharing writeback home in parallel — no cluster resource is held while messages are in flight. A store needing ownership follows the same path as read-exclusive, except the home also sends invalidations to every cluster in the presence vector, and the requester's RAC entry persists counting invalidation acknowledgements until a release fence can safely proceed. Replies always have preallocated RAC space and travel their own mesh, which is what makes the whole exchange deadlock-free; requests that cannot be forwarded are negative-acknowledged and retried.
+
+**How work flows through it**
+
+- Miss locally: A load misses both cache levels and issues a read on the cluster bus; snooping checks the other local caches and the RAC, and a local shared or dirty copy answers by cache-to-cache transfer with no network traffic.
+
+- Retry and allocate: If the local cluster cannot supply the line, the directory board signals retry, masks the processor from bus arbitration, allocates a RAC entry to own the coming reply, and sends a read request over the request mesh to the home cluster.
+
+- Home lookup: The home PCPU replays the read on its bus; the DC reads the directory entry in the same transaction. Uncached or shared: data returns over the reply mesh and the presence vector gains the requesting cluster.
+
+- Forward to owner: Dirty in a third cluster: the home forwards the request there; the owner's PCPU issues it locally, the dirty cache supplies the line directly to the requester, and a sharing writeback updates home memory and directory state in parallel.
+
+- Complete: The reply lands in the preallocated RAC entry, the waiting processor is unmasked, retries its bus read, and the RAC sources the data by cache-to-cache transfer; the RAC entry is freed once every related transaction has completed.
+
+- Write and fence: A read-exclusive follows the same path, but the home also invalidates every cluster in the presence vector; acknowledgements accumulate in the RAC entry, and a release fence stalls only until that processor's outstanding count reaches zero.
+
+**Inside the signature blocks (Level-2)**
+
+#### The directory controller and distributed directory — forwarding, presence vectors and queue locks
+
+**Internal organisation:** Inside the DC board are three sections: the directory controller itself with directory memory for the cluster's slice of main memory, the performance monitor, and the outbound request/reply network logic with the X-dimension of the mesh. The directory is an array of entries, one per 16-byte line, each a single state bit — shared or dirty — beside a bit vector with one bit per cluster, sixteen in the prototype, stored in DRAM with parity and read on every MPBUS transaction alongside main memory. The DC combines directory state, bus operation type, address and snoop outcome in one bus transaction to decide the outgoing messages: reply with data, forward to the dirty owner, invalidate the sharers named in the vector, grant a queued lock, or negative-acknowledge. Ownership is explicit: nominally the home owns each block, but a cluster holding it dirty is the owner, only the owner completes remote references and initiates directory-state changes, and arrival order at the owner is the global order. Queue-based locks reuse the same storage: the directory records which clusters wait for a lock, so an unlock sends the grant directly to one waiter instead of invalidating every spinner and causing a thundering herd. Error checks — ECC on memory, parity on directory, message length and consistency checks — report through bus errors and capture registers, with back-door paths to clean up line state.
+
+**Trace:** Trace a read of a line dirty in a third cluster, the three-hop case the papers diagram. The requesting processor misses, is retried and masked, a RAC entry is allocated, and a Read-Req crosses the request mesh to the home. The home PCPU issues the read on its bus; the directory entry says dirty-remote, so instead of replying or buffering, the DC forwards the Read-Req to the owning cluster and is immediately free to process other requests — the protocol is multithreaded at the directory precisely because it retains no state about forwarded requests. The owner's PCPU issues the read on the dirty cluster's bus, the dirty cache responds and drops to shared, and its DC sends two messages in parallel: Read-Rply with the data straight to the requester, and Sharing-Writeback to the home, which writes memory and marks the line shared by both clusters. The requester's RC receives the reply into the RAC, unmasks the processor, and sources the line on its retry. If a second request for the same line was forwarded in the meantime, it finds the owner no longer dirty and is negative-acknowledged to retry — the price of forwarding, paid rarely, instead of home buffering paid always.
+
+**Bottleneck relieved / created:** The directory relieves the broadcast bottleneck: snooping makes every cache process every request until bus and caches saturate with a few fast processors, while addressed invalidations keep coherence traffic within a small constant factor of the traffic that fetched the copies, and forwarding removes the home as a serialisation point. The new bottlenecks are directory storage and hot lines. A full presence vector costs clusters times memory divided by line size — 13.7 percent DRAM overhead already at 16 clusters and 16-byte lines — so limited-pointer and sparse directories had to follow. And a heavily shared or synchronisation line concentrates traffic on its home and owner regardless of machine size, which is why queue-based locks, update writes and software tree barriers exist in the design at all.
+
+**Governing numbers:** Directory entry: 1 state bit plus 16 presence bits per 16-byte line, DRAM with parity, accessed every bus transaction, actions completed within one bus transaction. Prototype ceiling 16 clusters, 64 processors, set by 256-megabyte addressability. Directory cost about 20 percent of cluster gates, 13.9 percent SRAM and 13.7 percent DRAM overhead, roughly 33 percent of board area; 32- or 64-byte lines would cut DRAM overhead to 6.9 or 3.4 percent. Remote fill latency 26.0 clocks best case and 101.0 worst in the ISCA table, dirty-remote 33.8 and 132.0, against 8.0 and 29.0 from the local bus; forwarding saves about 20 percent over writeback-then-reply for dirty data. Gate counts per state machine, FIFO depths and directory DRAM organisation beyond the entry format are not published in the papers read.
+
+**Sources:** Lenoski et al., The Directory-Based Cache Coherence Protocol for the DASH Multiprocessor, ISCA 1990, for protocol states, forwarding, exceptions, deadlock and supplemental operations; Lenoski et al., The Stanford DASH Multiprocessor, Computer 25(3), March 1992, for directory organisation and the three-hop read example; Lenoski et al., The DASH Prototype: Implementation and Performance, ISCA 1992, for cost accounting and latencies.
+
+#### The reply controller, remote access cache and twin wormhole meshes
+
+**Internal organisation:** The RC board mirrors the DC: reply controller, pseudo-CPU, and inbound network logic with the Y-dimension of the meshes, splitting inter-cluster logic along outbound and inbound lines. The RAC is a 128-kilobyte direct-mapped snoopy cache, 16-byte lines, one port on the inbound reply network and one snooping the bus, lockup-free across several outstanding requests per processor. An entry is allocated when a remote request issues and persists until all related inter-cluster transactions complete: it merges same-line requests from different local processors so only one network request is sent, buffers the reply, counts invalidation acknowledgements against the number announced in the ownership reply, remembers which processor is responsible so per-processor counters can stall a release fence until its count reaches zero, rejects remote requests to lines with pending invalidations with a NAK, takes dirty ownership to block writebacks of such lines, and holds prefetched lines, dirty-sharing state and granted locks. The PCPU buffers incoming requests and replays them on the bus as a local CPU would. Beneath both, requests and replies run on separate self-timed wormhole meshes, 16-bit channels from Caltech routing chips widened from 8 bits, forwarding on the first flit at about 50 nanoseconds per hop, flits near 30 MHz, 120 megabytes per second in and out of each cluster; input and output FIFOs and a timeout-and-NAK backoff break request-request circular waits.
+
+**Trace:** Trace a store to a line shared by three remote clusters. The store writes through the first-level cache into the four-word write buffer and stalls only the buffer, not the processor; lacking ownership, the second level issues read-exclusive on the bus. No local cache owns the line, so the processor side retries under mask, a RAC entry is allocated, and the request crosses to the home. The home echoes it on its bus, finds shared-remote, and sends data and ownership back over the reply mesh together with the number of invalidation acknowledgements to expect, while invalidation requests go point-to-point to the three sharers. The write buffer retires as soon as ownership arrives — release consistency lets the processor run on — but the RAC entry persists, decrementing its count as each acknowledgement arrives, and only when it reaches zero is the entry freed and the responsible processor's counter decremented. A release fence issued meanwhile stalls in the write buffer until that counter hits zero, guaranteeing every earlier write is visible system-wide before anything after the fence can be.
+
+**Bottleneck relieved / created:** The RAC and twin meshes relieve the stall-and-deadlock bottleneck of distributed coherence: without somewhere to park in-flight transactions, either the processor, the bus or the home directory must block for a hundred-clock remote round trip, and request-reply circular waits deadlock finite buffers. Preallocated reply space, separate request and reply networks, merging and acknowledgement counting remove all three. The new bottleneck is the cluster interface itself: the slow MPBUS and retry scheme make every remote reference cost at least three bus accesses against one request and one reply, so in the prototype the cluster buses, not the mesh bisection, limit aggregate memory bandwidth — bus utilisation ran far above network utilisation in the measured applications, with hot-spot clusters above 65 percent.
+
+**Governing numbers:** RAC 128 kilobytes, direct-mapped, 16-byte lines — 8192 entries by arithmetic — snoopy, lockup-free; four processor caches plus RAC form a five-way 1.25-megabyte effective cluster cache. Mesh: 16-bit channels, about 50 nanoseconds per hop, flits approximately 30 MHz, 120 megabytes per second in and out of each cluster; cluster bus 64 megabytes per second maximum. Read bandwidth falls from 133.3 megabytes per second from the first-level cache to 5.1 best case and 1.3 worst from a remote cluster, 4.0 and 1.0 dirty-remote. A simple remote miss took 53.5 times a local miss in the prototype measurements, dirty forwarding adding about 30 clocks or a microsecond. FIFO depths, RAC tag width beyond the cache organisation, arbiter policy and mesh chip gate counts are not published in the papers read.
+
+**Sources:** Lenoski et al., ISCA 1992 prototype paper, for RAC organisation, mesh parameters, bandwidth and latency tables and bus-versus-network utilisation; Computer, March 1992, for board partitioning, deadlock mechanisms and the read-exclusive acknowledgement flow; ISCA 1990 protocol paper, for release-consistency requirements, NAK handling and prefetch, update-write and lock extensions.
+
+**Down to the primitives (Level-3)**
+
+#### The directory controller and distributed directory — forwarding, presence vectors and queue locks
+
+Primitives of the directory side, with parameters where the Stanford papers publish them; the prototype was board-level logic — PALs, FPGAs, PROM state machines and TTL — not a single ASIC, and internal queue depths are unpublished in sources read.
+
+- Directory DRAM array (state bit + 16-bit presence vector per line): One entry per 16-byte memory line at the home cluster: state bit distinguishes shared from dirty, presence bits name caching clusters, parity protects the entry. Entry format and cluster count published; DRAM organisation not.
+
+- Directory lookup and update datapath: Reads the entry on every bus transaction in parallel with main memory and writes back updated state and presence bits in the same transaction, combining bus operation, address and snoop result. Single-transaction completion published.
+
+- Presence-vector invalidation fan-out: On read-exclusive to a shared line, generates one point-to-point invalidation per set presence bit and announces the acknowledgement count to the requester. Fan-out width is the 16-cluster vector; message format not published.
+
+- Forwarding request queue and NAK generator: Requests the home cannot satisfy are forwarded to the dirty owner with no retained state; requests arriving after ownership moved, or blocked past a timeout, are rejected with negative acknowledgement for retry. Queue depth not published.
+
+- Ownership and state-transition FSM: Implements uncached, shared and dirty directory states, owner-only completion, sharing writebacks and the extra acknowledgement that stops a new owner surrendering a line before the home directory catches up. State set published; encoding not.
+
+- Queue-based lock storage in directory memory: Reuses directory entries to record clusters waiting on a lock; unlock grants directly to one waiter with no further network messages, replacing invalidate-all-and-rush. Queue capacity per lock not published.
+
+- Performance-monitor counters and trace memory: FPGA event selection feeding two banks of 16Kx32 count SRAM and a 2Mx36 trace DRAM capturing addresses, processor number and bus and directory state per transaction, on over 20 percent of the DC board. Sizes published.
+
+- Error-check logic (ECC, parity, length and consistency checks): ECC on main memory, parity on directory memory, network message length checking and inconsistent bus/network message checking, reported via bus errors and capture registers with back-door cleanup paths. Coverage beyond the list not published.
+
+- Outbound network interface and X-dimension mesh ports: Formats request and reply messages onto the twin meshes and carries the X-dimension routing of the local mesh section. 16-bit channels published; FIFO depths not.
+
+Parameters are paper-published figures only; where the papers describe function without dimensions, the primitive is named and its size left unpublished rather than estimated.
+
+#### The reply controller, remote access cache and twin wormhole meshes
+
+Primitives of the reply side and network, with parameters where the Stanford papers publish them; mesh routing chips were Caltech-derived and their internals are not detailed in the DASH papers read.
+
+- Remote access cache SRAM (128 KB, direct-mapped, 16-byte lines): Snoopy cache whose entries track outstanding remote transactions, buffer reply data and hold prefetched or dirty-shared lines; one port to the reply network, one snooping the bus. Size, mapping and line size published.
+
+- Request-merging tag comparator: A second local request to a line with a pending RAC entry merges into it instead of sending another network request; a different line mapping to a busy entry waits. Merging behaviour published; tag width not.
+
+- Invalidation-acknowledgement counter per RAC entry: Loaded with the sharer count announced in the ownership reply and decremented per acknowledgement; the entry persists until it reaches zero, after the processor has already resumed. Count width beyond 16 clusters not published.
+
+- Per-processor outstanding-entry counters: Each RAC entry is tagged with its responsible processor and counted per processor; a release fence stalls until that processor's counter reaches zero. Four processors per cluster published.
+
+- Arbitration mask and bus-retry controller: Masks a waiting processor from bus arbitration while its remote request is in flight and unmasks it when the reply reaches the RAC, creating split-transaction behaviour on a non-split bus. Mechanism published; timing not.
+
+- Pseudo-CPU request FIFO and bus master: Buffers incoming network requests and issues them on the MPBUS mimicking a local CPU — reads, read-exclusives, invalidations, lock grants — while the DC sends bus responses out. FIFO depth not published.
+
+- Twin wormhole mesh routers (request and reply, 16-bit channels): Self-timed wormhole routing forwarding on the first flit, about 50 nanoseconds per hop, flits near 30 MHz, 120 megabytes per second in and out of each cluster; separate networks per message class. Rates published; router buffer depths not.
+
+- Input/output FIFOs with timeout and NAK backoff: Finite message buffering whose request-request circular waits are broken by a directory timeout that rejects blocked requests with NAK for reissue. Existence published; depths and timeout value not.
+
+- Prefetch and update-write issue logic: Read and read-exclusive prefetches fetch into the RAC without blocking the processor and merge with later demand accesses; single-word update writes push a value to memory and all caching clusters without acquiring ownership. Operations published; queueing not.
+
+The deadlock-freedom of the whole machine is a composition of these primitives: preallocated RAC reply space plus separate request and reply meshes plus NAK-and-retry, not any single block.
+
+**Down to the gates (Level-4)**
+
+#### The directory controller and distributed directory — forwarding, presence vectors and queue locks
+
+Gate-level decomposition of the directory primitives, textbook-standard throughout; the prototype used board-level PALs, LSI FPGAs, PROM state machines and TTL, and the chip-specific facts are the widths, counts and latencies, the cell constructions generic.
+
+- Directory DRAM array (state bit + 16-bit presence vector per line): Textbook-standard: DRAM cells — one transistor and one capacitor per bit — in row-decoded banks with sense amplifiers, read in parallel with main memory; each 17-bit entry plus parity is a slice across the array, refreshed and parity-checked by comparators. Entry format is the published fact.
+
+- Directory lookup and update datapath: Textbook-standard: address bits drive row and column decoders, the entry latches into registers, and a mux-and-AND/OR network merges new presence and state bits before write-back within the bus transaction; the state bit gates which update path is taken.
+
+- Presence-vector invalidation fan-out: Textbook-standard: each presence bit enables a message-formatter slot through AND gates, a priority encoder or counter tallies set bits for the acknowledgement count, and destination cluster numbers are encoded from bit positions by encoder trees.
+
+- Forwarding request queue and NAK generator: Textbook-standard: a FIFO of register or SRAM slots with pointer counters and full/empty comparators; a timeout counter per blocked request feeds a comparator that switches the output mux from forward to NAK. Depths are not published facts.
+
+- Ownership and state-transition FSM: Textbook-standard: state flip-flops — cross-coupled latch pairs, roughly twenty-odd transistors each in standard cells — with next-state NAND/NOR logic over bus operation, snoop result and directory state; in the prototype the primary state machines lived in PROMs, minimised by Espresso.
+
+- Queue-based lock storage in directory memory: Textbook-standard: the same DRAM entry bits reinterpreted as a waiter vector, a priority encoder selecting the next grantee, and grant-message formatting shared with the invalidation fan-out path.
+
+- Performance-monitor counters and trace memory: Textbook-standard: SRAM banks of 6T cells with incrementer adder chains on the count path, address muxes selecting event encodings from the FPGA, and a wide DRAM trace array written through pipeline registers each bus transaction. Sizes are published; cell design is generic.
+
+- Error-check logic (ECC, parity, length and consistency checks): Textbook-standard: XOR trees compute parity and ECC syndromes, magnitude comparators check message lengths, and mismatch signals set error-capture registers and raise bus-error lines through OR gates.
+
+- Outbound network interface and X-dimension mesh ports: Textbook-standard: output registers and FIFOs feeding 16-bit channel drivers, request-acknowledge handshake synchronisers for the self-timed links, and crossbar muxes steering flits between local port and mesh dimensions.
+
+No process node, gate count or transistor count for the directory boards is published beyond the papers' equivalent-gate accounting method; every cell construction here is labelled textbook-standard.
+
+#### The reply controller, remote access cache and twin wormhole meshes
+
+Gate-level decomposition of the reply-side primitives, textbook-standard throughout; the published facts are sizes, widths and rates, the gate structures producing them generic.
+
+- Remote access cache SRAM (128 KB, direct-mapped, 16-byte lines): Textbook-standard: SRAM banks of 6T cells — cross-coupled inverters with two access transistors — with row decoders, column muxes and sense amplifiers, duplicated tag arrays for the network and snoop ports, and valid, dirty and pending state bits per line.
+
+- Request-merging tag comparator: Textbook-standard: XOR gates per tag bit feeding a NOR reduction tree for hit detection, qualified by valid and pending bits; a hit steers the new requester into the existing entry's waiter mask through OR gates instead of allocating.
+
+- Invalidation-acknowledgement counter per RAC entry: Textbook-standard: a small down-counter of flip-flops with a decrementer adder, loaded from the reply's sharer count; a zero comparator frees the entry and decrements the per-processor counter.
+
+- Per-processor outstanding-entry counters: Textbook-standard: four up/down counters with increment on allocation and decrement on completion, zero comparators gating fence release, and responsibility tags stored as two-bit fields per RAC entry.
+
+- Arbitration mask and bus-retry controller: Textbook-standard: mask flip-flops per processor ANDed into the arbiter's request lines, retry asserted by comparators on bus operation and directory response, and unmask driven by the RAC reply-arrival signal.
+
+- Pseudo-CPU request FIFO and bus master: Textbook-standard: FIFO array with pointer counters feeding address and control registers that drive the MPBUS through tri-state buffers, sequenced by a small FSM mimicking a processor bus cycle.
+
+- Twin wormhole mesh routers (request and reply, 16-bit channels): Textbook-standard: per-port input FIFOs, a crossbar of transmission-gate muxes between dimensions and the local port, routing comparators on destination coordinates, and self-timed request-acknowledge handshake cells — Muller C-elements of cross-coupled gates — pacing each 16-bit flit. Router internals are Caltech-chip facts not published in the DASH papers.
+
+- Input/output FIFOs with timeout and NAK backoff: Textbook-standard: FIFO pointer counters and full comparators, a watchdog counter per blocked head entry, and a mux that substitutes a NAK reply when the timeout comparator fires.
+
+- Prefetch and update-write issue logic: Textbook-standard: address registers and issue FSMs shared with the demand-request path, a merge comparator against pending RAC tags, and update-value registers broadcast through the invalidation fan-out muxes.
+
+The 50-nanosecond hop, 30 MHz flit rate and 120-megabyte-per-second cluster bandwidth are published measurements; the gate structures behind them are generic textbook constructions.
+
+**Key numbers**
+
+- Scale: prototype limited to 16 clusters and 64 processors by the 256-megabyte physical addressability of the SGI 4D/340; 16 processors operational for six months at the ISCA 1992 report, 32-processor results preliminary, full 64 planned
+
+- Peak: sixty-four 33 MHz MIPS R3000/R3010 processors delivering up to 1600 MIPS and 600 scalar MFLOPS; each processor pair up to 25 VAX MIPS and 10 MFLOPS
+
+- Cluster: four processors per Silicon Graphics 4D/340 node (the 1990 protocol paper describes the earlier 4D/240 base), each with 64-kilobyte instruction cache, 64-kilobyte write-through data cache, 256-kilobyte write-back second level, 16-byte lines, direct-mapped, four-word write buffer
+
+- Cluster bus: MPBUS, separate 32-bit address and 64-bit data buses, pipelined 16-byte transfers every 4 bus clocks at 6-clock latency, 64 megabytes per second maximum, extended with retry and arbitration masking for remote service
+
+- Directory: one entry per 16-byte memory line in DRAM at the home cluster, a single state bit (shared or dirty) plus a bit vector with one bit for each of the 16 clusters; accessed on every bus transaction, all actions within a single bus transaction
+
+- Remote access cache: 128 kilobytes, direct-mapped, snoopy, 16-byte lines, lockup-free with several outstanding remote requests per local processor; merges same-line requests, buffers replies, accumulates invalidation acknowledgements, enforces release consistency
+
+- Network: pair of wormhole-routed meshes, requests and replies separate, 16-bit channels derived from Caltech mesh routing chips widened from 8 bits; about 50 nanoseconds per hop, flits at approximately 30 MHz, 120 megabytes per second in and out of each cluster, asynchronous self-timed links
+
+- Latency (ISCA 1992, no contention, extrapolated to 4x4): read fill from local bus 8.0 clocks best case and 29.0 worst, from remote cluster 26.0 and 101.0, from dirty-remote 33.8 and 132.0; the 1990 protocol paper's earlier figures are 22, 61 and 80 processor clocks — definitions and prototype stage differ, both recorded
+
+- Cost: directory logic about 20 percent of cluster logic gates, 13.9 percent SRAM overhead and 13.7 percent DRAM overhead, about 33 percent by board area; a more ideal integrated DASH estimated at 18-25 percent logic, 2-8 percent SRAM and 3-14 percent DRAM overhead
+
+- Directory scaling: full bit-vector overhead grows as clusters times memory over line size; 32- or 64-byte lines would cut DRAM overhead to 6.9 or 3.4 percent, and limited-pointer or sparse directories were the planned path beyond the prototype
+
+- Performance: almost all of nine applications over ten times speedup on 16 processors, some above fourteen; Barnes-Hut 27.5 and Water 24.5 on the preliminary 32-processor system, LocusRoute 13.2; caching shared data improved performance by a factor of about 3.4-4.5 in Water and LocusRoute
+
+- Extensions: release consistency with full and write fences, read and read-exclusive non-binding prefetch into the RAC, queue-based locks using directory memory as the wait queue, single-word update writes, fetch-and-increment/decrement and efficient spin locks; performance monitor with 32Kx32 count SRAM and 2Mx36 trace DRAM on over 20 percent of the DC board
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: distributed directory coherence with addressed invalidation instead of broadcast, making shared-memory scaling a routing problem rather than a snooping problem; forwarding to the dirty owner so no home resource is held during a transaction; the remote access cache as the tracked home for in-flight coherence transactions, with merging, acknowledgement counting and preallocated reply space; twin request/reply networks as a deadlock-freedom mechanism; and the latency-hiding bundle — release consistency, prefetch, queue-based locks, update writes — designed as part of the coherence protocol rather than afterthoughts. Limits and tradeoffs: full bit-vector directories scale as clusters times memory over line size and needed limited-pointer and sparse successors; remote latency near 100 clocks against 29 local made locality, not processor count, the performance variable, and poor-locality codes barely sped up; the borrowed cluster bus and retry scheme cost at least three bus accesses per remote reference and capped aggregate bandwidth; board-level directory logic added about a fifth more gates before integration; and the 64-processor ceiling was set by a commercial node's addressability, not by the architecture. Lineage: descends from Tang and from Censier and Feautrier's 1978 directory proposal, through Agarwal's directory-scheme evaluations, and against the IEEE Scalable Coherent Interface as the contemporary standardisation attempt; it is the direct ancestor in spirit and personnel of the ccNUMA generation — SGI Origin's Hub and SPIDER, Stanford FLASH's programmable node controller, and every later directory-based chiplet and socket fabric that still sends addressed invalidations and counts acknowledgements. One-line summary: DASH proved shared memory could scale by replacing broadcast snooping with a directory, a forwarding protocol and a cache for transactions in flight.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Base node: the 1990 protocol paper builds each cluster from a Silicon Graphics POWER Station 4D/240, the 1992 Computer and ISCA papers from the 4D/340 — prototype evolution, both recorded. Scale actually run: 16 processors operational for six months at ISCA 1992, 32-processor results preliminary and two weeks old, 64 the planned full configuration and architectural ceiling — never described as a delivered 64-processor result. Latencies: the 1990 paper's figure gives read fills of 22, 61 and 80 processor clocks for local, remote and dirty-remote at 40 nanoseconds per clock, while ISCA 1992 extrapolates a 4x4 system at 30-nanosecond clocks with best and worst cases up to 101 and 132 clocks — different stage, stride and contention definitions, both kept. First-machine claim: Computer calls the prototype the first operational machine with a scalable cache-coherence mechanism — recorded as the authors' claim, not independently adjudicated here. Cost percentages mix board-level prototype accounting (33 percent by area) with gate, SRAM and DRAM shares and an estimated integrated design; they are not a single overhead number. Unpublished in sources read: FIFO depths, state-machine encodings, mesh router internals and gate counts, RAC tag organisation beyond size and mapping, timeout values, and any process node for the directory boards. Level-4 detail is textbook-standard.
+
+**Fact records**
+
+65 fact records appended to fact-records.json in the same run ({'verified': 61, 'disputed': 2, 'unverifiable': 2}); exact quotes live-read from Lenoski et al., ISCA 1990 directory protocol paper, Computer 25(3) March 1992, and ISCA 1992 prototype paper.
+
+### Myricom Myrinet — LANai Programmable NICs, Source-Routed Cut-Through Crossbars and the MCP (1994)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Myricom's Myrinet, first implemented in 1994 and described by Boden and colleagues in IEEE Micro in February 1995, took the message-passing network of a massively parallel processor and sold it as a local-area network for clusters of ordinary workstations and PCs. Its bargain was the opposite of Ethernet's: instead of a shared medium, a standard frame and intelligence in the host kernel, Myrinet used full-duplex point-to-point links, dumb cut-through crossbar switches that obey a source route written into the packet header, and a programmable network interface — the LANai chip, a 32-bit RISC processor with three DMA engines and on-card SRAM running a downloadable Myrinet Control Program (MCP) — so protocol processing, mapping and route selection lived on the card and user processes could talk to the network directly. Generations scaled the same architecture from 640 Mbit/s links through 1.28 Gbit/s Myrinet-LAN and 2 Gbit/s Myrinet-2000 to 10 Gbit/s Myri-10G on 10-Gigabit Ethernet physical layers, with GM and later MX message layers giving protected user-level OS-bypass access; at its peak it was the interconnect of a large fraction of TOP500 clusters.
+
+Why it matters: Myrinet proved that the cluster interconnect, not the processor, was the scarce resource once commodity CPUs got fast, and that MPP network technology — cut-through switching, hardware flow control, user-level messaging — could be productised for workstations years before InfiniBand standardised the same ideas. Three lessons endured. First, move the protocol to a programmable endpoint: because the MCP is firmware, Myricom and its users could ship GM, MX, Active Messages, BIP, Fast Messages and one-sided and collective offloads on the same silicon, the direct ancestor of today's SmartNIC/DPU argument. Second, make switches dumb and routes explicit: a source route consumed byte by byte needs no lookup tables, no address learning and no per-flow state in the fabric, so switch latency and cost stay tiny and any topology — Clos, torus, irregular — is allowed, at the price of pushing mapping, deadlock avoidance and load balance into endpoint software. Third, losslessness by backpressure beats loss recovery: byte-level flow control means packets are blocked, not dropped, so the messaging layer needs no retransmission in the common case and small-message latency is set by firmware and host-bus crossings, not by the wire. The limits are equally clear: a slow control processor (tens to a few hundred megahertz) and small SRAM cap packet rate and protocol complexity; wormhole blocking spreads contention back to senders and a single route per destination wastes Clos redundancy unless software disperses packets; source routes carry no source identity, so protection and accounting must be rebuilt in the MCP/library; and once 10-Gigabit Ethernet and InfiniBand absorbed OS bypass, RDMA and cut-through switching into cheaper, standardised parts, a proprietary fabric — however elegant — lost its reason to exist.
+
+**Building blocks**
+
+- LANai network-interface chip (32-bit RISC + three DMA engines): The endpoint and the only injection/consumption point. A custom 32-bit RISC CPU supervises three DMA units — incoming from the switch, outgoing to the switch, and to/from host memory; the host DMA engine is the LANai's only path into host main memory. Early LANai 4.0 ran at 40 MHz; LANai-7 at 66 MHz, LANai-9 at 133 MHz, LANai-XP and Z8E in the few-hundred-megahertz range. Because the CPU is slow relative to the link, DMA and firmware structure, not instruction rate, set packet rate.
+
+- On-card SRAM — firmware, state and staging in one memory: 256 KB on LANai 4.1-era cards, 512 KB in the Hamlyn prototype, 2 MB on Myrinet-2000/Myri-10G cards. The same SRAM holds the MCP code and data, routing tables, send/receive queues and the packet buffers data is staged through, and is host-addressable by programmed I/O. That unity is the design's economy and its ceiling: code, tables for thousands of routes, and buffering all compete for a megabyte-scale memory.
+
+- Myrinet Control Program (MCP) — downloadable protocol firmware: The special piece. The MCP is loaded into SRAM at boot and implements the communication protocol: network mapping, route selection and translation from node identity to source route, DMA supervision, matching, reliability and collectives if wanted. GM, MX, Active Messages, BIP and custom MCPs all ran on the same hardware; changing protocol behaviour meant shipping firmware, not silicon — the programmable-NIC thesis a decade before SmartNICs.
+
+- Full-duplex links with byte-level flow control and framing: Each link is a pair of opposite unidirectional byte-wide channels. A Block signal stops data bytes at any point, during or between packets, so receivers and switches apply backpressure instead of dropping; a Gap control symbol frames packets; Beat symbols can monitor continuity every 10 microseconds. Cable slack buffers must absorb bytes already in flight when Block is asserted — the spec works the example: 3 m at 160 MB/s still delivers at least 11 more bytes.
+
+- Packet format — source route, type, payload, CRC-8: Header: zero or more route bytes with MSB set, then a four-byte packet type whose first MSB is clear, so route and type are distinguishable by inspection — essential for mapping packets exploring unknown routes. Payload is opaque and may encapsulate IP or Ethernet frames. The one-byte CRC-8 trailer (x^8+x^2+x+1) is checked and recomputed on every link because switches modify the header; a corrupted packet keeps a non-zero trailer residue and stays detectably bad end to end. No addresses: identity is rebuilt by the receiving MCP.
+
+- Cut-through crossbar switches (8x8, Xbar16, 32-port): Near-stateless wormhole crossbars. The leading route byte encodes output-minus-input port as a signed relative offset; the switch strips it, connects the channels and spools the packet through, blocking the input under flow control if the output is occupied. Round-robin service of incoming ports avoids starvation; packets with invalid routes or destined for disconnected/powered-down ports are dropped, never blocked, so a dead node cannot wedge the fabric. Early 8x8: 80 MB/s per port per direction, about 0.5 microsecond latency.
+
+- Mapper, up*/down* routing and Clos topologies: Host interfaces periodically map the network with exploration packets, learning the graph — any topology is allowed, cycles included — then compute deadlock-free routes: up*/down* over a breadth-first spanning tree in general, shortest paths in the standard Clos fabrics built from 16- or 32-port crossbars. Relative port addressing makes routes reversible by negation and reversal without a map. GM dispersed packets round-robin over redundant Clos paths; MX dispersed adaptively when firmware sensed backpressure.
+
+- Host stack — driver, GM/MX library, mapper daemon: The driver pins DMA-able buffers and mediates setup; the user library then talks directly to the card with memory protection between simultaneous applications, about a microsecond of overhead per packet in GM. GM/MX add what the fabric omits: reliable ordered delivery, retransmission, rerouting around faults, two priorities for bounded-memory forwarding, and messages to 2^31-1 bytes. The mapper daemon maintains the topology view. Kernel bypass is total on the data path — and so is the obligation to get buffer management right in user space.
+
+**The piece that makes it special**
+
+Two pieces make Myrinet special, and they are one idea split across the link. The first is the programmable endpoint: a RISC processor, three DMA engines and a megabyte of SRAM running replaceable firmware, so the protocol is software at the wire — mapping, routing, matching, reliability and even collectives could evolve, and be customised per installation, without new silicon. The second is the deliberately dumb fabric that this enables: switches hold no tables and no per-flow state, they consume one relative-port byte from the packet head and cut through, with byte-level backpressure making the fabric lossless by blocking rather than dropping. Intelligence at the edge, statelessness in the middle, explicit routes instead of addresses — that partition, proven in clusters through the 1990s and 2000s, is the template InfiniBand, modern Ethernet RDMA and SmartNIC/DPUs all inherited.
+
+**The architecture**
+
+The mechanism is intelligence at the edge over a backpressured wormhole fabric. A sending process posts a message through the GM/MX library into pinned, DMA-able host memory; the MCP on the LANai looks up the precomputed source route for the destination, builds a packet — route bytes (each encoding the relative output port at one switch, top bit set), four-byte type, payload — and programs the host DMA engine to pull data into SRAM staging buffers and the network-out DMA engine to stream it onto the link, often pipelined so host-to-card, wire and card-to-host transfers overlap. Each switch reads the first route byte, computes output port as incoming port plus the signed relative offset, strips the byte, arbitrates for that output round-robin, and cut-through forwards the rest of the packet as it arrives; if the output is busy, byte-level flow control blocks the incoming channel and the blockage propagates back toward the sender rather than dropping data. The receiving LANai's network-in DMA lands the packet in SRAM, the MCP checks type and CRC-8, matches it to a posted receive or protocol state, DMAs payload into the destination user buffer, and posts a completion event — all without a kernel crossing on the data path. Reliability is layered: the fabric gives flow-controlled, framed, CRC-checked delivery and drops only invalid routes, disconnected or powered-down ports and timeout-expired packets; GM/MX detect loss or corruption, retransmit, maintain order, and reroute around faults using alternate routes from the mapper. Deadlock freedom is a software obligation: routes are chosen up*/down* over a spanning tree (or shortest-path in a Clos) so channel dependencies cannot cycle, with a roughly one-second hardware timeout as the fallback that terminates stuck packets. Scaling is topological: 8- and 16-port crossbars compose into Clos networks (128 hosts from 24 Xbar16s in the textbook example; a 512-node Myri-10G Clos of 32-port crossbars offered 16 routes per pair), and route dispersion — round-robin in GM, backpressure-adaptive in MX — spreads packets over those redundant paths.
+
+**How work flows through it**
+
+- Post: A user process posts a send through the GM/MX library referencing pinned, DMA-able host buffers; no kernel crossing on the data path, and several protected applications can hold ports on one card simultaneously.
+
+- Build and stage: The MCP looks up the destination's precomputed source route, forms the packet (route bytes, four-byte type, payload), and pipelines the three DMA engines: host memory into SRAM staging, then SRAM onto the link, overlapping transfers so the slow control CPU never touches payload bytes.
+
+- Cut through: Each switch reads the leading route byte, adds the signed relative offset to the input port, strips the byte, arbitrates round-robin for the output and spools the packet through wormhole-style; contention asserts Block flow control upstream instead of dropping, and the CRC-8 is checked and regenerated per link.
+
+- Land and match: The receiving LANai's network-in DMA lands the packet in SRAM; the MCP validates type and CRC residue, matches protocol state (posted receive, priority, ordering), DMAs payload into the destination user buffer and posts a completion event.
+
+- Recover above the fabric: Loss, corruption or a faulted route is handled by GM/MX: detect, retransmit, reroute over alternate mapper routes, or return undeliverable packets with an error — catastrophic faults are nonfatal by design.
+
+- Map and rebalance: Mapping packets periodically re-explore the topology; routes are recomputed deadlock-free (up*/down* or Clos shortest path) and dispersed over redundant paths, round-robin in GM or backpressure-adaptively in MX.
+
+**Inside the signature blocks (Level-2)**
+
+#### The LANai endpoint and MCP — a programmable protocol engine at the wire
+
+**Internal organisation:** Internal organisation, as published: a 32-bit RISC core; three DMA engines with distinct jobs (link-in, link-out, host bus) so the four transfers of a message — sender host-to-card, card-to-wire, wire-to-card, card-to-receiver-host — can pipeline; on-card SRAM shared by MCP code/data, route tables, queues and staging buffers, host-mapped for programmed I/O; memory-mapped DMA control registers the MCP (or host) writes, with completion signalled back to the LANai. Generations scale clock and SRAM (40 MHz/512 KB LANai 4.0 in Hamlyn; 66 MHz LANai-7; 133 MHz LANai-9.1 with 2 MB; LANai-XP reported at 225 and 333 MHz on different cards; Z8E about 313 MHz, 2 MB, PCIe x8, XAUI) while the organisation stays constant. No vendor source read publishes the RISC pipeline, cache (if any), DMA queue depths or SRAM banking — those internals are not claimed here.
+
+**Trace:** One GM packet, sender side: the library enqueues a send descriptor in pinned memory and rings the card; the MCP dequeues it, translates destination port to a stored source route, allocates SRAM staging, programs host DMA to pull the payload (or sends small payloads by programmed I/O), prepends route and type, and starts link-out DMA; it then processes completions and receive events in its main loop. Receiver side mirrors it: link-in DMA fills an SRAM buffer, an interrupt/event wakes the MCP loop, which checks CRC residue and type, finds the matching posted receive, programs host DMA into the user buffer, and writes a completion event the process polls — the whole exchange designed for about a microsecond of GM overhead per packet, with measured Hamlyn-era one-way latency of 12.7 microseconds raw, of which the LANai control program accounted for 6.7.
+
+**Bottleneck relieved / created:** Relieves: host CPU and kernel from the data path — no system calls, copies or interrupts per packet in the common case, and protocol evolution becomes a firmware download. Creates: the LANai itself as the packet-rate bottleneck — a tens-to-hundreds-of-megahertz core with megabyte SRAM bounds packets per second, route-table size (8192 routes stored per NIC in one 512-node Myri-10G system), queue depth and protocol complexity, and the host bus (32 MB/s outgoing in Hamlyn's HP prototype) can cap bandwidth far below link rate.
+
+**Governing numbers:** LANai 4.0: 40 MHz CPU, 512 KB SRAM, host-bus incoming DMA 106 MB/s vs outgoing 32 MB/s (Hamlyn). LANai-7: 66 MHz, 160 MB/s (1.28 Gbit/s) links. LANai-9/9.1: 133 MHz, 2 MB SRAM, 250 MB/s (2 Gbit/s) Myrinet-2000 links. LANai-XP: 225 MHz (Liu et al. 2004) and 333 MHz (Balaji et al. 2005) on different dual/single-port cards, 2 MB SRAM, 133 MHz/64-bit PCI-X. Z8E: about 313 MHz, 2 MB SRAM, PCIe x8. GM overhead about 1 microsecond per packet; Hamlyn short-message one-way 12.7 microseconds raw, 14.1 with protocol; receiving interface about 12.9 microseconds per packet in that prototype.
+
+**Sources:** Buzzard et al., OSDI 1996 (Hamlyn on LANai 4.0); Myricom GM documentation (overview); Liu et al., IEEE Micro 2004; Balaji et al., Cluster 2005; Chase et al. (LANai-7/9 figures); CSPi/Myricom adapter naming document (Z8E).
+
+#### The source-routed cut-through crossbar — one byte of state per hop
+
+**Internal organisation:** Internal organisation, as published: per-port channel circuits handling framing (Gap), Block flow control, CRC-8 check/regeneration and continuity (Beat); a crossbar connecting any input channel to any output channel (non-blocking 8x8 early; 16-port Xbar16 single chip for Myrinet-2000; 32-port crossbars in large Myri-10G Clos enclosures); route-byte decode computing output = input + signed relative offset, with validity checks (MSB set, port exists, no wraparound); round-robin arbitration among inputs contending for an output; drop logic for invalid routes and disconnected/powered-down ports; and a timeout (order of a second recommended) that terminates packets stuck by deadlock or faults. Input FIFO/slack-buffer depths, arbiter implementation and crossbar cell structure are not published in sources read.
+
+**Trace:** One packet through a three-switch Clos path: it arrives with route bytes {+3,-2,+5} ahead of its type; switch one reads +3, strips it, connects input to input+3 and begins forwarding the remaining bytes immediately — cut-through, not store-and-forward — while CRC-8 accumulates; switch two consumes -2 likewise, switch three +5, and the packet reaches the destination NIC with only type, payload and trailer left. If any output is occupied, that input blocks under byte-level flow control and backpressure propagates hop by hop to the sending NIC, whose firmware can see the stall and, in MX, choose a different route for later packets. Reverse traffic uses the negated, reversed route {-5,+2,-3} with no map lookup.
+
+**Bottleneck relieved / created:** Relieves: switch cost and latency — no address lookup, learning, tables or per-flow state, about 0.5 microsecond per hop in the early 8x8, and aggregate capacity grows with hosts (16 hosts on one 16-port switch: 20.48 Gbit/s aggregate at 1.28 Gbit/s links). Creates: wormhole blocking and head-of-line contention — a stalled packet holds its path, single-route traffic wastes Clos redundancy, deadlock freedom becomes a software routing obligation, and the absence of addresses/identity in the header pushes protection, accounting and recovery entirely to endpoints.
+
+**Governing numbers:** 8x8 crossbar: 80 MB/s per port per direction, about 0.5 microsecond latency (Hamlyn). Link character periods standardised at 12.5 ns (640 Mbit/s), 6.25 ns (1280), 3.125 ns (2560). Packet: route bytes variable, type 4 bytes, trailer 1 byte CRC-8, MTU at least 4 MBytes. Clos examples: 128 hosts from 24 Xbar16s, three switch traversals between leaves; 512-node Myri-10G Clos, 32-port crossbars, 16 routes per pair. Timeout order of one second; Beat every 10 microseconds if used.
+
+**Sources:** VITA 26 draft 1.1, 31 Aug 1998 (data-link spec, Appendix B routing practice); Buzzard et al., OSDI 1996; Hoefler et al./adaptive-routing HOTI 2008 (512-node Clos); El-Rewini & Abd-El-Barr textbook Clos example (secondary).
+
+**Down to the primitives (Level-3)**
+
+#### The LANai endpoint and MCP — primitives
+
+Primitives of the endpoint, with parameters where sources publish them; queue depths, FIFO sizes and core pipeline details are unpublished in sources read and are not invented.
+
+- 32-bit RISC control processor: Runs the MCP: dequeue descriptors, translate destination to source route, program DMA, match receives, handle errors. 40 MHz (LANai 4.0) to about 313 MHz (Z8E) across generations; pipeline organisation unpublished.
+
+- Three DMA engines (link-in, link-out, host): Move payload without the CPU touching bytes and pipeline the four transfers of a message; host engine is the LANai's only path to host memory. Hamlyn host-bus DMA: 106 MB/s in, 32 MB/s out — the system bottleneck, not the link.
+
+- On-card SRAM (256 KB-2 MB): One memory for MCP code/data, route tables, send/receive queues and packet staging; host-addressable for programmed I/O and descriptor rings. 512 KB Hamlyn, 2 MB Myrinet-2000/Myri-10G.
+
+- Descriptor/event queues in SRAM and pinned host memory: Library-to-MCP send queues and completion event queues; polling these replaces interrupts/system calls on the data path. Depths unpublished; GM supports 8 ports per NIC by default in GM-1.6.3 documentation.
+
+- Route-table storage: Precomputed source routes per destination (and per alternate path) held in SRAM/firmware; 8192 routes stored per NIC in the 512-node Myri-10G Clos reported at HOTI 2008.
+
+- Packet staging buffers / slack FIFOs: Absorb bytes in flight when Block flow control asserts and decouple host DMA, link DMA and MCP processing; spec requires enough slack to prevent loss, sizes per implementation unpublished.
+
+- CRC-8 checker/generator: Validates the trailer residue on receive and generates it on transmit, polynomial x^8+x^2+x+1; corrupted packets remain detectably bad because the residue is preserved through switches.
+
+- Host-bus interface (PCI/PCI-X/PCIe): 133 MHz/64-bit PCI-X on Myrinet-2000 cards, PCIe x8 on Myri-10G; carries DMA and programmed-I/O doorbells, and historically capped delivered bandwidth below link rate.
+
+- Timers and event/interrupt logic: DMA completion signalling to the LANai, timeout and mapping/heartbeat scheduling in firmware; exact timer hardware unpublished.
+
+Parameters above are generation-specific and labelled as such; no single LANai generation has all of them. FIFO depths, queue sizes and core microarchitecture are not published in sources read.
+
+#### The source-routed cut-through crossbar — primitives
+
+Primitives of the switch, with parameters where the VITA draft and papers publish them; buffer depths and arbiter/crossbar implementation are unpublished in sources read.
+
+- Crossbar switch fabric (8x8, 16-port, 32-port): Connects any input channel to any output channel concurrently — as many simultaneous packets as ports; non-blocking in the early 8x8, Xbar16 single chip later, 32-port in Myri-10G Clos enclosures.
+
+- Route-byte decoder and relative-port adder: Reads the leading byte, checks MSB=1 and port validity, computes output = input + signed offset (no wraparound; invalid results drop the packet), then strips the byte. One byte consumed per switch.
+
+- Round-robin arbiter per output: Services contending incoming ports in turn to avoid starvation (Hamlyn switch description); arbitration granularity and implementation unpublished.
+
+- Input slack FIFOs: Hold bytes already in flight when Block asserts; spec formula N=2LR/c'+K, worked example at least 11 bytes for 3 m at 160 MB/s. Implemented depths unpublished.
+
+- Byte-level flow-control (Block) signalling: Receiver asserts Block to stop data bytes mid-packet or between packets; control symbols still pass. This is what makes the fabric lossless-by-blocking and propagates backpressure to senders.
+
+- Framing and continuity logic (Gap/Beat): Gap symbol marks packet boundaries (trailer before, header after); optional Beat every 10 microseconds monitors link continuity and triggers alerts on loss.
+
+- CRC-8 check/regenerate per port: Port circuits compute CRC-8 over the incoming packet, XOR the residue into the trailer, and regenerate on egress — preserving detectability of corruption across header-modifying switches.
+
+- Drop and timeout logic: Drops invalid-route packets and packets to disconnected/powered-down ports without blocking; terminates packets exceeding the timeout (order of a second) to clear deadlocks.
+
+- Link PHY / channel circuits: PECL (640 Mbit/s), LVDS SAN/LAN (1.28 Gbit/s, byte-parallel with data/control and Block bits, NRZI in SAN encoding), fibre/serial Myrinet-2000, 10-Gigabit Ethernet PHY (XAUI) in Myri-10G; character periods 12.5/6.25/3.125 ns for 640/1280/2560 Mbit/s.
+
+The data-link specification deliberately does not restrict switch routing method beyond source-route steering; cut-through/wormhole operation is existing practice described in its Appendix B, not a conformance requirement.
+
+**Down to the gates (Level-4)**
+
+#### The LANai endpoint and MCP — down to the gates
+
+Gate-level decomposition of the endpoint primitives. Myricom publishes no LANai netlist, cell library or gate counts in sources read; every construction below is textbook-standard CMOS labelled as such, not a fact about the specific chip.
+
+- RISC core datapath (textbook-standard): Register file of flip-flop/SRAM cells with read muxes and write decoders, ALU built from full-adder chains (each full adder two half adders: XOR/AND/OR gates, about 28 transistors in static CMOS), barrel shifter as mux layers, program counter as adder plus register, control as FSM or microcode ROM — generic construction, LANai pipeline unpublished.
+
+- DMA engines (textbook-standard): Address counters (adder + register), length counters with zero comparators, descriptor fetch FSMs, data FIFOs (SRAM array plus read/write pointer counters and full/empty comparators), and bus-interface state machines arbitrating for SRAM and host bus — generic DMA construction.
+
+- SRAM array (textbook-standard): 6-transistor cells (two cross-coupled inverters plus two access transistors) in rows/columns, row decoder as NAND/NOR tree, column muxes of transmission gates (2 transistors per leg), precharge and sense amplifiers per column — the standard SRAM bank; Myrinet SRAM is on-card/off-chip by generation and its cell design is unpublished.
+
+- Queues and descriptor rings (textbook-standard): Circular buffers in SRAM with head/tail pointer counters, wrap comparators and full/empty flags; doorbell registers as D flip-flops (two latch stages, roughly 20-28 transistors each in a standard-cell library).
+
+- CRC-8 logic (textbook-standard): Linear feedback shift register: 8 D flip-flops with XOR gates (each XOR about 12 transistors static CMOS, or transmission-gate forms) tapping the x^8+x^2+x+1 polynomial, byte-parallel form unrolled into an XOR tree — generic LFSR construction.
+
+- Host-bus interface (textbook-standard): PCI/PCI-X/PCIe protocol FSMs, address/data registers, burst counters and, for PCIe, SerDes with PLL, CDR and 8b/10b or 128b/130b codec logic — standard interface construction, LANai implementation unpublished.
+
+- Clock/reset and synchronizers (textbook-standard): PLL/divider clock generation, reset synchronizers and two-flop synchronizers where host, LANai and link clock domains cross — generic practice, not a published LANai structure.
+
+- Route-table lookup (textbook-standard): SRAM read addressed by destination index register, output register holding the route-byte string, length counter feeding the link-out DMA — a table read, not a CAM, in the generic construction; Myricom table organisation unpublished.
+
+- Event/interrupt logic (textbook-standard): Completion status flip-flops set by DMA engines, mask AND gates and a priority encoder presenting events to the LANai core or host; polling reads the same status flops through the host interface — generic construction.
+
+No gate counts, process node or cell-level detail for any LANai generation is published in sources read; this level is the textbook floor under the named primitives, labelled as such throughout.
+
+#### The source-routed cut-through crossbar — down to the gates
+
+Gate-level decomposition of the switch primitives. No Myricom switch netlist or process data is published in sources read; constructions are textbook-standard CMOS labelled as such.
+
+- Crossbar fabric (textbook-standard): For an n-port byte-wide crossbar, n output muxes each selecting among n inputs: transmission-gate muxes (2 transistors per leg per bit) or NAND/NOR mux trees, with select decoding per output — an 8x8 byte crossbar is 64 byte-wide crosspoints before control; actual Xbar cell design unpublished.
+
+- Route decoder and relative adder (textbook-standard): MSB check is a single-bit gate; output port computed by a small signed adder (full-adder chain) with range comparators (XOR + priority/AND-OR trees) to detect invalid/no-wrap results and trigger drop logic.
+
+- Round-robin arbiter (textbook-standard): Rotating priority encoder: request register, mask register, priority-encoder tree of AND/OR gates and a one-hot grant decoder, advancing the mask after each grant — generic arbiter construction.
+
+- Slack FIFOs (textbook-standard): Small SRAM or register arrays with write/read pointer counters (adder + register), full/empty comparators (XNOR per bit into AND tree) driving the Block output — depth set by cable/rate formula, implemented depth unpublished.
+
+- CRC-8 per port (textbook-standard): 8-bit LFSR of D flip-flops and XOR gates per port for check, XOR into trailer, and regeneration on egress — identical generic construction to the endpoint, replicated per channel.
+
+- Framing/flow-control logic (textbook-standard): Gap/Beat symbol detectors as comparators against control codes, Block assertion as threshold comparator on FIFO occupancy, timeout as a wide counter with terminal-count comparator (order-of-a-second at link character rates implies a very wide counter or prescaler).
+
+- Link PHY (textbook-standard): Differential drivers/receivers (LVDS/PECL current-steering pairs), NRZI encode/decode as XOR with delayed bit, clock recovery where serial; Myri-10G reuses 10-Gigabit Ethernet PHY conventions (XAUI SerDes, PLL/CDR) — analogue design unpublished.
+
+- Cut-through bypass registers (textbook-standard): Per-input byte registers (D flip-flop banks) that capture the route byte for decode while following bytes stream through the granted crossbar path; a hold FSM keeps the connection until the tail/Gap passes — generic wormhole-router construction.
+
+- Grant/hold state machines (textbook-standard): Per-output FSM (idle, arbitrate, connected, draining) built from state flip-flops and next-state AND/OR logic, locking the grant for the packet duration and releasing on Gap or timeout — generic construction, Myricom FSM unpublished.
+
+Switch process node, gate count and buffer depths are unpublished in sources read; the standard specifies behaviour (flow control, framing, CRC, drop, timeout), not implementation.
+
+**Key numbers**
+
+- Generations: Myrinet (1994, 640 Mbit/s per direction, PECL PHY), Myrinet-LAN/SAN (1996, 1.28 Gbit/s, LVDS), Myrinet-2000 (2000, 2 Gbit/s per direction), Myri-10G (2005, 10 Gbit/s on 10-Gigabit Ethernet PHY, Myrinet or Ethernet layer-2) — year/rate table is secondary-source; the VITA draft standardises 640/1280/2560 Mbit/s character rates
+
+- Link: full-duplex pair of unidirectional byte-wide channels; data-byte-level hardware flow control via a Block signal; Gap symbol frames packets; MTU at least 4 MBytes at the data-link level; SAN cables to 25 m at 640 Mbit/s, 10 m at 1280 Mbit/s (LAN rules)
+
+- Packet: header of zero or more source-route bytes (MSB=1) plus 4-byte packet type (first MSB=0), zero or more payload bytes, 1-byte CRC-8 trailer (polynomial x^8+x^2+x+1, recomputed and checked per link); no source/destination address in the header
+
+- Switch: cut-through (wormhole) crossbar, non-blocking 8x8 early (80 MB/s per port per direction, about 0.5 microsecond latency in the Hamlyn prototype), 16-port Xbar16 for Myrinet-2000, 32-port crossbars in large Myri-10G Clos fabrics; round-robin input arbitration; drops invalid routes and packets to disconnected/powered-down ports
+
+- LANai endpoint: 32-bit RISC CPU (40 MHz LANai 4.0 with 512 KB SRAM in Hamlyn; 66 MHz LANai-7 at 160 MB/s links; 133 MHz LANai-9/9.1 with 2 MB SRAM for Myrinet-2000; LANai-XP 225-333 MHz reported on later cards; LANai Z8E about 313 MHz with 2 MB SRAM on Myri-10G) plus three DMA engines — network-in, network-out, host memory
+
+- Latency/bandwidth (definitions differ, both kept): VITA draft claims short-message user-process latency under 5 microseconds and sustained one-way user rates over 1 Gbit/s on 1.28 Gbit/s links; Hamlyn measured 12.7 microseconds one-way raw and 17.4 microseconds + 32.6 ns/byte (30.7 MB/s) for its protocol on 80 MB/s ports, bottlenecked by a 32 MB/s outgoing host-bus DMA path
+
+- GM layer: about 1 microsecond overhead per packet, simultaneous memory-protected user-level OS-bypass access for several applications, reliable ordered delivery with retransmission and rerouting, two message priorities, messages to 2^31-1 bytes, automatic network mapping, clusters of over 10,000 nodes claimed
+
+- Topology/routing: any graph allowed, cycles expected for redundancy; up*/down* deadlock-free routes over a spanning tree, Clos fabrics standard (128 hosts / 24 Xbar16; 512-node Myri-10G Clos with 16 routes per pair and 8192 routes stored per NIC firmware in the USC system)
+
+- Standard: ANSI/VITA 26-1998 (Myrinet-on-VME); the 31 August 1998 draft 1.1 read here is explicitly unapproved — do not specify or claim conformance to the draft
+
+- Lineage numbers: descended from Caltech Mosaic C and USC/ISI Atomic LAN research; Myricom founded by members of those projects (secondary summary); TOP500 share and CSP acquisition figures are secondary-source only in sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) programmable endpoint, dumb fabric — replaceable MCP firmware on a LANai RISC+DMA+SRAM card carries all protocol intelligence while switches stay stateless crossbars; (2) source routing consumed byte by byte, relative-port encoded and reversible, with no addresses in the header and any topology allowed; (3) lossless-by-backpressure — byte-level Block flow control, Gap framing and per-link CRC-8 make blocking, not dropping, the congestion response; (4) protected user-level OS bypass (GM/MX) with mapping, deadlock-free up*/down* routes and route dispersion done in endpoint software. Limits and tradeoffs: slow control CPU and small SRAM cap packet rate, routes and protocol complexity; wormhole blocking spreads contention and single routes waste Clos redundancy without dispersion; no source identity in packets forces protection/recovery into firmware and libraries; host-bus DMA historically capped bandwidth well below link rate; proprietary fabric lost to standardised InfiniBand and Ethernet once they absorbed its ideas. Lineage: descends from Caltech Mosaic C and USC/ISI Atomic LAN research (Myricom founded by project members, secondary summary), standardised as ANSI/VITA 26-1998, scaled through Myrinet-LAN, Myrinet-2000 and Myri-10G (MX over Myrinet or Ethernet), and absorbed conceptually into InfiniBand verbs/RDMA, Ethernet RoCE and SmartNIC/DPU offload; Myricom assets were acquired by CSP Inc. in 2013 (secondary source). One-line summary: Myrinet put a programmable computer on every network card and made the switches too dumb to need addresses — the cluster interconnect template everything since has copied.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Generations: link rates 640 Mbit/s, 1.28, 2 and 10 Gbit/s are different products sharing one architecture, never a single figure; the VITA draft standardises 640/1280/2560 Mbit/s character rates and is explicitly an unapproved draft (31 Aug 1998) even though ANSI/VITA 26-1998 is the approved standard's designation in secondary sources. LANai figures vary by generation and card — 40 MHz/512 KB (4.0), 66 MHz (LANai-7), 133 MHz/2 MB (9/9.1), LANai-XP at both 225 MHz (2004) and 333 MHz (2005) on different cards, Z8E about 313 MHz — all kept, none averaged. Switch size likewise: 8x8 early, 16-port Xbar16, 32-port in large Myri-10G Clos; an 8-port Myrinet-2000 switch in one 2004 testbed is an enclosure configuration, not the crossbar limit. Latency definitions differ: under-5-microsecond user-process claim (VITA draft, 1.28 Gbit/s era) vs Hamlyn's measured 12.7/17.4 microseconds on 80 MB/s ports with a 32 MB/s host-bus bottleneck — different hardware and definitions, both recorded. TOP500 share (141 of June 2005 systems, per Myricom via secondary source), founding genealogy details and the 2013 CSP acquisition are secondary-source only in sources read. Unpublished in sources read: LANai pipeline/cache, DMA queue depths, FIFO depths, arbiter and crossbar implementation, process nodes and gate counts for LANai and switch chips. Level-4 detail is textbook-standard.
+
+**Fact records**
+
+65 fact records appended to fact-records.json in the same run ({'verified': 59, 'disputed': 3, 'unverifiable': 3}); exact quotes live-read from Boden et al. IEEE Micro 1995 abstract, VITA 26 draft 1.1 (1998), Buzzard et al. OSDI 1996, Myricom GM documentation, Liu et al. IEEE Micro 2004, CMS CHEP 2003, Chase et al., HOTI 2008 adaptive routing, and CSPi/Myricom adapter document.
+
+### Quadrics QsNet — Elan/Elite ASICs, Global Virtual Memory and the Protected Command Queue (1998)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+Quadrics QsNet, announced in 1998 on Elan3/Elite3 ASICs and scaled by QsNetII (Elan4/Elite4, launched 2003) to thousands of nodes, was the interconnect that treated a cluster's memories as one protected global virtual-address space. Each node carried a programmable Elan communication processor — microcode/thread processors in Elan3; in Elan4 a 64-bit RISC thread processor plus command, event, input, DMA and short-transaction (STEN) engines, its own MMU/TLBs, caches and local SDRAM — attached by PCI or PCI-X to commodity SMP nodes. Elites formed a source-routed quaternary (radix-4) fat tree with two virtual channels per link, wormhole flow control, hardware broadcast and link/end-to-end error detection with automatic retransmission. The result was user-level MPI and SHMEM with no kernel on the data path: Elan3 measured 1.9 µs zero-byte latency at the lowest library level and 335 MB/s peak; Elan4 measured 912 MB/s MPI bandwidth and 1.28 µs MPI latency on the best platform in Quadrics' IEEE Micro evaluation. Petrini and colleagues explicitly called QsNet a precursor to InfiniBand. QsNetIII/Elan5 was completed but never released commercially before Quadrics closed in 2009 (secondary sources; figures disputed).
+
+Why it matters: QsNet is the clearest proof that the winning HPC interconnect is a memory system, not a message pipe. By putting a real MMU, context protection, queues and protocol processors in the NIC, Quadrics let a process name a remote buffer with (context, virtual address) and have hardware move data there directly, protected from other jobs, while MPI tag matching, unexpected-message buffering and collective progress happened on the card. That is the template InfiniBand verbs, RoCE queue pairs/memory regions and modern SmartNIC/DPU offload later standardised. It also mattered commercially: descended from the Meiko CS-2 Elan-Elite design (the sibling entry covers that machine), QsNet powered AlphaServer SC and ASCI Q-class systems and, per secondary sources, six of the ten fastest supercomputers in June 2003; Quadrics' own 2005 paper notes 61 percent of the June 2005 TOP500 were clusters, the market QsNetII was built for. Its limits are equally instructive: a proprietary fabric, host-bus (PCI/PCI-X) bandwidth and PIO-write behaviour capping a 1.3 GB/s link at ~912 MB/s delivered, and a company that closed in 2009 with QsNetIII unreleased as Ethernet and InfiniBand absorbed its ideas.
+
+**Building blocks**
+
+- Elan endpoint ASIC (Elan3 / Elan4 communication processor): The only injection/consumption point and a computer in its own right. Elan3 centres on a 32-bit microcode processor (four hardware threads, eight outstanding memory requests) plus a 32-bit RISC thread processor with packet/event/thread instructions, 8 KB cache and 64 MB SDRAM. Elan4 (~6M transistors, <4 W) integrates a 64-bit RISC thread processor (16 KB I-cache, 64x64-bit registers, 65 ns context switch), 32 KB 4-way D-cache, 166 MHz DDR-SDRAM interface with ECC, and dedicated command, event, input, DMA and STEN engines, so protocol progress does not need the host CPU.
+
+- Protected command queues (the submission interface): Each process owns insertion into its queue; the Elan4 command processor owns extraction. A queue appears as a page of PCI-X physical address space mapped into the process, backed by contiguous Elan SDRAM so packets can be resent after network discards without the queue rewriting data. Queue caching keeps up to 8,000 queues active, heads in fast on-chip RAM (empty-queue latency 2-3 cycles), depths programmable 1-512 KB, acceptance up to 1 GB/s; out-of-order relaxed-order writes are recognised and held until gaps fill, and a misbehaving queue enters an error state alone.
+
+- STEN short-transaction engine: The small-message fast path, closely integrated with the command processor. Main, input and thread processors use STEN to assemble short packets; it is optimised for short reads/writes and protocol control, handles two outstanding packets per command queue pipelined, automatic retries, remote Boolean tests and multicast, and closes half-generated packets on timeout. A small remote write written as command+data into a queue can leave the link as a fully formed packet with physical routes and 32-bit CRCs 82 ns after the writes arrive on PCI-X — the packet head routes before the tail has left the CPU.
+
+- DMA engine (large-transfer path): Two packet assemblers and a pipelined prefetcher in Elan4. The prefetcher translates the virtual source address through the MMU and issues reads of up to 512 bytes as split transactions; a packet assembler fetches the physical route by destination virtual process number, byte-realigns the stream and inserts destination virtual address and type. Two DMAs pipeline so one completion overlaps the next startup; up to 920 MB/s from PCI-X, but ~750 ns master-read latency makes DMA the wrong tool below ~2,000 bytes, where STEN wins.
+
+- Elan MMU, contexts and global virtual memory: The signature block. Elan3 translates 32-bit virtual addresses to 28-bit local SDRAM or 48-bit PCI physical via a 16-entry fully-associative TLB and hardware table walker. Elan4 translates 14 bits of context plus a full 64-bit address to any 64-bit PCI-X physical address: two TLBs, 128 page-table entries, automatic fill from hashed tables in local SDRAM (chained conflict lists, pipelined fills), eight page sizes (two active), per-page endianness, page-demand faults serviced by the driver invisibly. Context replaces PID, so cooperating processes' address spaces intersect: remote memory is named by (context/VPID, virtual address), with access rights and partner set chosen by the owner.
+
+- Input queues, event processor and thread processor (receive/progress path): Unmatched MPI sends are buffered in an input queue in Elan local memory — not rejected, not interrupting the host — and the thread processor matches sends to posted receives and performs the final copy; for large sends only a descriptor crosses and the receiving thread processor constructs a DMA descriptor for a rendezvous DMA write. The event processor executes completion descriptors: a copy of up to 2 KB to a user virtual address, possibly into a command queue, chaining scatter/gather and the next operation without starting a thread; >4M packets/s can be constructed this way. Threads start by writing PC plus first six registers to a command queue; context swap 65 ns.
+
+- Elite switch ASICs and the radix-4 fat tree: Elite3: eight bidirectional links, two virtual channels each direction, internal 16x8 full crossbar (two input ports per link for the two virtual channels), 400 MB/s per link direction, 35 ns flow-through latency, two priority levels with aging, hardware broadcast, adaptive routing, 16-bit flits, wormhole flow control, source routing. Elite4: eight bidirectional 1.3 GB/s links, 0.18 µm CMOS, ~6 W, 10 LVDS pairs per direction with per-bit trained deskew, optional 4b5b fibre beyond 12 m. Switches wire as a quaternary fat tree — four links down, one to four up — for alternative routes, linear bisection scaling and easy broadcast; route values are consumed from the packet front hop by hop.
+
+- Reliability and collectives machinery: CRC protects routing and data transactions; every packet elicits exactly one packet-acknowledgement (PA) token and a link is not reused until it returns, making each packet a virtual circuit; broadcast requires positive acknowledgement from all recipients. On error, Elan/Elite emit error messages immediately, the faulty link/switch is isolated per hop, the source retries a default number of times, then reconfigures routing tables around the faulty component. Hardware broadcast over selected node ranges, barrier (3.5 µs at 512 nodes) and reduce execute in a few microseconds; remote Boolean tests, remote input queuing and remote synchronisation let collectives be built from packet primitives.
+
+**The piece that makes it special**
+
+The piece that makes it special is the protected command queue married to the NIC MMU. Submission is just user writes into a mapped page — no system call, no doorbell register shared with strangers — yet every command and every incoming packet is checked against a context and translated through TLBs the driver controls, so thousands of processes (8,000 active queues) share one Elan with hardware isolation, and a remote buffer is addressed by the same virtual address its owner uses. STEN then turns those queue writes directly into routed, CRC'd packets in 82 ns, while the DMA/event/input machinery gives large transfers and MPI matching the same protection without host involvement. Fat trees and wormhole switches were known; a global virtual memory with queue-pair-like protected submission in 1998-2003 silicon is the idea InfiniBand and every RDMA NIC since copied.
+
+**The architecture**
+
+The mechanism is protected virtual memory at the edge over a source-routed fat tree. A process writes commands (and, for short messages, the data itself) into its own command queue — a PCI-X page mapped into its address space; the Elan4 command processor extracts commands in order (recognising and reordering relaxed-order PCI-X writes), caches queue heads on chip, and dispatches each command to STEN for short packets, to the DMA engine for large transfers, to the thread processor for protocol work, or to the event processor for synchronisation. Packets carry source-route tags consumed hop by hop through Elite crossbars, two virtual channels and priority-plus-aging arbitration keeping traffic classes apart and delivery fair; broadcast packets replicate in the fabric and require acknowledgement from every recipient. At the destination, the input processor decodes transactions, the MMU checks (context, virtual address) against its TLBs and writes data straight into the receiving process's memory — or into an input queue in Elan SDRAM if no receive is posted, where the thread processor later matches it. Completion is an event: a descriptor-defined copy (up to 2 KB) to a user address or into another command queue, chaining the next operation without a host interrupt or thread start. Errors are detected by CRC at each hop and end to end; a PA token per packet gates link reuse, faulty components are isolated, packets retried, and routing tables reconfigured around them. Large sends invert the flow: only a descriptor crosses, the receiving thread processor builds a DMA descriptor, and data moves by DMA write — rendezvous without copies.
+
+**How work flows through it**
+
+- Post: A user process writes a command sequence — for a short write, command plus data values — into its own command queue page; no OS intervention, other processes cannot touch the queue.
+
+- Extract: The Elan4 command processor pulls commands in order from the cached queue head, reordering relaxed-order PCI-X writes, and dispatches to STEN, DMA, thread or event engines; a bad queue faults alone.
+
+- Assemble: STEN forms a short packet with physical source route and 32-bit CRC (82 ns write-to-link), or the DMA prefetcher streams host memory through the MMU into a packet assembler that inserts route, destination context/virtual address and type.
+
+- Route: Elite crossbars consume route values from the packet front, arbitrating two virtual channels / priority-plus-aging, replicating broadcasts; CRC is checked per hop and a PA token returns per packet.
+
+- Deliver: The destination input processor decodes transactions; the MMU translates (context, virtual address) and data lands directly in the receiver's memory — or in an input queue in Elan SDRAM if no receive is posted, for thread-processor tag matching.
+
+- Complete / retry: Event descriptors fire at source and destination (copy up to 2 KB, possibly into another command queue, chaining the next op); on CRC/fault, error messages isolate the component, STEN/Elan retries automatically, and routing tables are reconfigured around persistent faults.
+
+**Inside the signature blocks (Level-2)**
+
+#### Elan4 protected command-queue endpoint — STEN, DMA, MMU, input/event progress
+
+**Internal organisation:** Internal organisation (Beecroft et al., IEEE Micro 2005, Table 1 and text): 64-bit RISC thread processor (16 KB I-cache, 64x64-bit registers, eight concurrent PCI reads, one-cycle local load, 65 ns context switch, 3.2 GB/s block load/store); command processor defining the virtual command-queue interface with Q-pointer caching and head-of-queue cache, rich instruction set, up to 1 GB/s; STEN processor for short messages, automatic retries, remote Boolean tests and multicast; event processor for synchronisation, writing command queues or main memory; input processor decoding/executing network transactions; DMA engine with two packet assemblers and a pipelined prefetcher; MMU with two TLBs / 128 PTEs translating 64-bit VA to 31-bit local SDRAM or 50-bit physical (four values for top 14 PCI-X master-address bits, or a local command-queue address); 32 KB 4-way D-cache (2R+1W+1 fill, 1.6 GB/s each, four pipelined fills); 166 MHz DDR SDRAM, 72-bit ECC, 128-byte read/write buffers; 133 MHz PCI-X with 2 KB read buffers, up to 12 split reads, adjacent write-block merging, endian support; communication logic 1.3 GB/s each way. Elan3 predecessor: microcode processor (inputter, DMA, processor-scheduling and command-processor threads), thread processor, 8 KB cache, 64 MB SDRAM, 16-entry TLB (Petrini et al. 2002).
+
+**Trace:** Trace: One 8-byte remote write: Step 1: user code writes the command sequence with the 8 data bytes into its command queue — a mapped PCI-X page, no syscall; Step 2: the command processor extracts it (head cached on chip, relaxed-order writes reordered) and hands it to STEN; Step 3: STEN assembles the packet with physical route and 32-bit CRC — 82 ns from writes arriving on PCI-X to packet leaving the link, head routing before the tail leaves the CPU; Step 4: Elite4 switches consume route values hop by hop (21 ns per switch in the 4,096-node budget; 11 switches = 231 ns, cable 200 ns at 50 m); Step 5: destination input processor decodes, MMU translates (14-bit context + 64-bit VA) via TLB (hash-table fill from SDRAM on miss, driver page-demand fault if unmapped), PCI-X merges 128-byte block transactions and writes the 8 bytes into the receiver's memory; Step 6: event processor executes SetEvent at both ends. Total 8-byte write budget 971 ns on a 4,096-node machine including 300 ns MPI tag matching; measured MPI latency 1.28 µs (Opteron) to 2.73 µs (Itanium 2) depending on host PIO write bandwidth, cache-invalidate time and bridge. The large-message variant replaces steps 2-3 with the seven-step DMA protocol: descriptor to command queue, command processor to DMA registers or run queue, prefetcher split-reads to 512 bytes through the MMU, packet assembler route fetch + byte realign, injection, destination decode/MMU/write-merge, SetEvent both ends.
+
+**Bottleneck relieved / created:** Bottleneck relieved: OS-mediated, copy-heavy communication and unprotected user-level access — protection, multiplexing, tag matching, unexpected-message buffering and completion all move into the NIC, and short messages avoid the ~750 ns PCI-X master-read latency entirely by pushing data through command queues. New bottleneck created: the host I/O bus and its write behaviour — a 1.3 GB/s link delivers 912 MB/s MPI bandwidth because the PCI-X bridge primarily determines DMA-read peak, PIO burst length varies by CPU (128-byte bursts / 600 MB/s relaxed-order on some, 64-byte / 450 MB/s on Opteron), and platform MPI latency spreads 1.28-2.73 µs on identical NICs. Secondary costs: TLB reach (128 PTEs for a global address space, hash fills and driver faults on the critical path), input-queue SDRAM capacity for unmatched sends, and thread-processor linked-list traversal penalising many small elements.
+
+**Governing numbers:** Governing numbers: 8,000 active command queues; queue depths 1-512 KB; command acceptance 1 GB/s; empty-queue latency 2-3 cycles; 82 ns queue-write to packet-on-link; STEN 2 outstanding packets/queue; DMA 920 MB/s, 512-byte split reads, 2 pipelined DMAs, ~750 ns read latency, ~0.5 µs fixed DMA overhead, STEN/DMA crossover ~2,000 bytes; MMU 14-bit context + 64-bit VA, 2 TLBs, 128 PTEs, 8 page sizes / 2 active; D-cache 32 KB 4-way, ports 1.6 GB/s each; event copy ≤2 KB, >4M packets/s; thread context swap 65 ns; Elan4 7.5x7.5 mm, ~6M transistors, <4 W (process unpublished in sources read). Elan3: 4 microcode threads, 8 outstanding requests, 16-entry TLB, 8 KB cache, 64 MB SDRAM.
+
+**Sources:** Beecroft, Addison, Hewson, McLaren, Roweth, Petrini & Nieplocha, 'QsNetII: Defining High Performance Network Design,' IEEE Micro, July-August 2005 (PDF read live); Petrini, Feng, Hoisie, Coll & Frachtenberg, 'The Quadrics Network (QsNet): High-Performance Clustering Technology,' IEEE Micro 22(1), Jan-Feb 2002, pp.46-57 (author PDF read live).
+
+#### Elite fat-tree fabric — source routing, virtual channels, PA-token reliability, hardware collectives
+
+**Internal organisation:** Internal organisation: Elite3 is an 8-link bidirectional switch with two virtual channels per direction feeding an internal 16x8 full crossbar (two input ports per input link, one per virtual channel), 400 MB/s nominal per link direction, 35 ns flow-through latency, CRC-protected routing and data, two priority levels with aging for fair same-priority delivery, hardware broadcast and adaptive routing; packets are source-routed, pipelined with wormhole flow control in 16-bit flits, closed by an End-Of-Packet token sent only after a packet-acknowledgement (PA) token returns. Elite4 keeps eight bidirectional links at 1.3 GB/s each way (two virtual channels sharing bandwidth) in 0.18 µm five-metal CMOS (~6 W, 608-EPBGA); the physical link is 10 LVDS pairs per direction, source-synchronous clocking, per-bit digital delay trained to sample mid-eye, deskew FIFO alignment to local clock; beyond 12 m, 12-bit parallel optical transceivers with optional 4b5b encoding for DC balance (peak 1,066 vs 1,333 MB/s, sustainable 928 vs 1,160 MB/s). Topology is a radix-4 fat tree: four links down, one to four up, chosen for alternative routes, linear bisection scaling and easy global operations.
+
+**Trace:** Trace: One packet across a 4,096-node QsNetII: Step 1: Elan4 injects route values followed by transactions; Step 2: each Elite4 uses and removes the front route value to select the output link, arbitrating virtual channels/priorities, checking CRC per hop — 21 ns switch latency, 11 switches = 231 ns in the published budget, plus 4 ns/m cable (200 ns at 50 m); Step 3: wormhole pipelining means the head advances while the tail is still being written by the host CPU; Step 4: destination Elan receives the 'ACK Now' final transaction and returns a PA token; only then may the source send EOP and reuse the link — exactly one PA per packet, a virtual circuit per packet; Step 5: broadcast variants replicate at switches and complete only when every recipient positively acknowledges; barrier/reduce use the same tree hardware (3.5 µs barrier at 512 nodes, slight steps at power-of-4 node counts as stages are added); Step 6: on error, the detecting Elan/Elite immediately sends error messages to source and destination, the faulty link/switch is isolated per hop, the source retries a default number of times, then reconfigures its routing tables to avoid the component.
+
+**Bottleneck relieved / created:** Bottleneck relieved: bisection bandwidth and collective latency at scale — the fat tree keeps full bisection as it grows (complement-traffic bisection measured near-linear to 512 nodes), alternative routes enable fault bypass, and in-fabric broadcast/barrier/reduce avoid log-step software collectives over point-to-point messages. New bottleneck created: source routing plus per-packet virtual circuits — route state lives in endpoint tables that must be reconfigured on faults, a link is held until its PA token returns (head-of-line exposure under wormhole blocking, mitigated only by two virtual channels and priority aging), and switch radix 8 with radix-4 tree wiring means many switch chips and cables (64 node switches + 64 top switches in the 4,000-node figure) whose cost/power (~6 W per Elite4) and cable plant dominate system packaging; fibre/4b5b trades 20 percent link rate for reach.
+
+**Governing numbers:** Governing numbers: Elite3 8 links x 2 virtual channels, 16x8 crossbar, 400 MB/s/direction, 35 ns flow-through, 16-bit flits, 2 priorities + aging; Elite4 8 links, 1.3 GB/s each way, 21 ns switch latency, 10 LVDS pairs/direction, 1,333 Mbps/wire, peak 1,333/1,066 MB/s (unencoded/4b5b), sustainable 1,160/928 MB/s, copper to ~12-13 m, fibre to 150 m in the system figure; tree radix 4 (4 down, 1-4 up), 4,096 nodes, 11 switches worst path in budget; barrier 3.5 µs @ 512 nodes; bisection near-linear to 512 nodes. Elite4 die 8.2x8.2 mm, 0.18 µm, ~6 W.
+
+**Sources:** Petrini et al., IEEE Micro 22(1), 2002 (Elite3, fat tree, PA-token protocol, fault tolerance); Beecroft et al., IEEE Micro, July-August 2005 (Elite4, LVDS/fibre links, latency budget Table 3, barrier/bisection Figure 8).
+
+**Down to the primitives (Level-3)**
+
+#### Elan4 endpoint primitives
+
+Decomposition of the command-queue endpoint into circuit primitives. Parameters are given only where Beecroft et al. (2005) or Petrini et al. (2002) publish them; FIFO depths, arbiter structures and queue-cache associativity are not published in sources read and are named by role only.
+
+- Command-queue ring buffers in SDRAM + head-of-queue cache SRAM: Each protected queue is a ring in contiguous Elan SDRAM (depths programmable 1-512 KB, up to 8,000 active) with its head held in fast on-chip RAM; Q-pointer caching multiplexes thousands of queues onto one extraction engine. Ring depth per queue is programmable as published; head-cache size/associativity unpublished.
+
+- Queue pointer counters, full/empty comparators and out-of-order write scoreboard: Insertion/extraction pointers per queue; the command processor recognises out-of-order relaxed-order PCI-X writes and waits until gaps fill before consuming, which requires per-queue sequence tracking/comparison. Counter widths and scoreboard depth unpublished.
+
+- STEN packet-assembler FSM + CRC-32 LFSR + route-tag insertion mux: Assembles short packets from command+data, inserts physical route values and destination context/address/type, appends 32-bit CRC computed by a linear-feedback shift register as bytes stream past; two outstanding packets per queue implies at least two assembler contexts or a pipelined FSM with per-queue state. Timeout counter closes half-generated packets.
+
+- DMA descriptor FIFO / run queue + prefetcher address generator + split-read scoreboard: Descriptors queue when both packet assemblers are busy; the prefetcher generates virtual addresses, issues up to 512-byte split reads (up to 12 split reads on PCI-X), and tracks outstanding transactions so data byte-realigns into packets in order. Two assemblers + two pipelined DMAs are published; FIFO depths unpublished.
+
+- MMU TLB CAMs (2 TLBs, 128 PTEs) + hash-table SRAM + chain-walker FSM: Content-addressable match on (context, virtual page) — 14-bit context plus 64-bit address — against 128 page-table entries across two TLBs; on miss, a fill engine hashes into tables in local SDRAM and walks chained conflict lists, pipelining fills while other units keep using the TLBs. CAM organisation (fully vs set associative) for Elan4 unpublished; Elan3's 16-entry TLB is published fully-associative.
+
+- D-cache SRAM banks (32 KB, 4-way) + I-cache (16 KB) + register file (64x64-bit): Thread-processor data cache: four-way set-associative, two read ports, one write port, one fill port at 1.6 GB/s each, up to four pipelined fills to the SDRAM interface; instruction cache 16 KB; 64 registers of 64 bits with 65 ns context switching implying banked/shadowed register state or fast save/restore datapath. Bank/port implementation beyond published port counts is textbook inference, labelled as such.
+
+- Input-queue FIFO in SDRAM + event descriptor table + event counters/comparators: Unmatched sends land in input queues in local memory for thread-processor matching; event descriptors (copy length up to 2 KB, destination virtual address or command queue) are fetched and executed on SetEvent, with counters deciding when an event fires. Queue/descriptor counts unpublished.
+
+- PCI-X interface buffers: 2 KB read buffers, write-block merging buffer, endian byte-swap muxes: Absorbs split-read returns and merges adjacent write blocks to improve effective write bandwidth (destination side merges 128-byte transactions into larger block writes); big/little-endian support is a byte-lane permutation mux network. Read-buffer total 2 KB published; merging-buffer depth unpublished.
+
+Published parameters are used above; where Quadrics publishes no depth/width (queue-cache size, FIFO depths, arbiter policy inside Elan4, CAM associativity), the primitive is named by role and the parameter is stated unpublished — never invented.
+
+#### Elite fat-tree switch primitives
+
+Decomposition of the Elite3/Elite4 switch and links. Crossbar dimensions, virtual-channel counts, flit width and link rates are published; input-buffer depths, arbiter implementation and deskew FIFO depth are not published in sources read.
+
+- Crossbar switch matrix (Elite3: 16x8 full crossbar): Two input ports per link (one per virtual channel) by eight output links; any input can reach any output subject to arbitration. Elite4 internal matrix dimensions are not published in sources read — eight bidirectional links and two virtual channels are.
+
+- Per-virtual-channel input FIFOs + wormhole flit pipeline registers (16-bit flits, Elite3): Flits pipeline through switches under wormhole flow control; virtual channels share link bandwidth and provide the only deadlock/contention separation. FIFO depths unpublished.
+
+- Route-tag decoder / shift register + output-port select mux: Consumes the front route value each hop to select the output link (Elite4: switches 'use and remove route values from the front'); source routing means no destination lookup table in the switch. Tag width/encoding unpublished in sources read.
+
+- Switch arbiter: priority encoder + aging counters (2 priority levels): Two priority levels combined with an aging mechanism ensure fair delivery within a priority level — counters increment while a packet waits and eventually promote it. Arbiter algorithm (round-robin vs matrix) unpublished.
+
+- CRC check/generate LFSRs per hop + PA-token credit counter: Routing and data transactions are CRC-protected and checked per hop; exactly one PA token returns per packet and gates link reuse, implemented as a credit/token counter per link/virtual channel. Elite3 CRC width unpublished in sources read; Elan4 packets carry 32-bit CRCs.
+
+- Broadcast replication fan-out + acknowledgement counter/comparator: Broadcast packets replicate to multiple outputs (selected node ranges) and complete only when positive acknowledgements from all recipients are counted in; barrier/reduce hardware aggregates over the tree. Counter widths unpublished.
+
+- LVDS receiver deskew: per-bit programmable delay lines + alignment FIFO + clock-recovery latch: 10 LVDS pairs per direction, source-synchronous clock; each receiver data bit has a digital delay auto-trained to sample mid-eye, then data aligns to a local clock of same frequency, arbitrary phase — a phase-alignment FIFO function. Delay range/step and FIFO depth unpublished; the LVDS PHY itself is analogue (see Level-4).
+
+- 4b5b encoder/decoder FSM + fibre serialiser interface: Optional encoding for DC-balanced optical links beyond 12 m: 4 data bits to 5 line bits, cutting peak rate 1,333 to 1,066 MB/s; a small state machine / lookup table per lane. 12-bit parallel optical transceivers are off-chip modules, not switch logic.
+
+Published parameters are used above; buffer depths, arbiter internals and tag encoding are unpublished in sources read and are not invented.
+
+**Down to the gates (Level-4)**
+
+#### Elan4 endpoint — down to the gates
+
+Gate/transistor decomposition of the endpoint primitives. Quadrics publishes no gate-level structure for Elan3/Elan4 in sources read (Elan4: ~6M transistors, <4 W, process unpublished; Elite4 process is published, Elan4's is not), so every construction below is textbook-standard CMOS labelled as such, never a fact about the specific chip.
+
+- Command-queue ring + head cache (textbook-standard): Ring storage is SDRAM (off-chip/local memory: 6T cells in the DRAM array are 1T1C — one access transistor plus storage capacitor per bit — with row decoders, sense amplifiers and refresh counters; textbook-standard). The on-chip head cache is SRAM: 6T bitcells (two cross-coupled inverters = 4 transistors plus 2 access transistors), row decoder (NAND/NOR predecode tree), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers (cross-coupled inverter latch).
+
+- Pointer counters, comparators, scoreboard (textbook-standard): Binary counters are T flip-flops or D flip-flops with XOR toggle logic; each DFF is two cross-coupled latch stages (master/slave), ~20-28 transistors in a standard-cell library. Full/empty and sequence-gap detection are XOR/XNOR bit comparators feeding AND/OR reduction trees; scoreboard valid bits are DFFs with set/clear gates.
+
+- STEN assembler FSM + CRC-32 LFSR (textbook-standard): The assembler is a finite-state machine: state register (DFFs), next-state combinational logic (NAND/NOR universal gates; NAND2 = 4 transistors, NOR2 = 4), output muxes steering command/data/route/CRC bytes onto the link datapath. CRC-32 is a 32-bit LFSR: 32 DFFs with XOR gates (each XOR ~6-12 transistors depending on style) at polynomial tap positions, shifting one byte (parallel form: XOR matrix) per cycle.
+
+- DMA descriptor FIFO + address generator + scoreboard (textbook-standard): FIFO = register/SRAM array plus write/read pointer counters and full/empty comparators. Address generation is an adder (full adders: two half adders = XOR/AND/OR gates, ~28 transistors per bit in static CMOS) with incrementer carry chain; split-read scoreboard is tag comparators (XOR + AND-reduction) against outstanding-transaction registers.
+
+- TLB CAM + hash walker (textbook-standard): CAM cell = SRAM cell (6T) plus XOR match logic driving a precharged matchline (NOR-style discharge: any mismatched bit pulls the line down); 128 entries x tag width of matchlines feed priority encoders selecting the hit entry. Hash computation is XOR folding of address bits; the chain walker is an FSM issuing SDRAM reads and comparing next-pointer fields with equality comparators.
+
+- Cache SRAM banks + register file (textbook-standard): 32 KB D-cache / 16 KB I-cache: 6T SRAM arrays with row decoders, column muxes, sense amps; multiport access (2R+1W+fill) is typically banked or replicated arrays with port arbiters rather than true multiport cells — implementation unpublished, textbook options only. 64x64-bit register file: latch/DFF array or 8T+ SRAM cells with read mux trees; context switch in 65 ns suggests shadow banks selected by muxes (transmission-gate trees).
+
+- Input queue + event descriptors (textbook-standard): Input queue is SDRAM ring (1T1C DRAM cells, as above) with pointer counters; event descriptor fetch is an SRAM/SDRAM read sequenced by an FSM, copy length counted down by a decrementer (subtractor = full-adder chain with inverted operand), destination compare and trigger logic in NAND/NOR gates.
+
+- PCI-X buffers + endian swap muxes (textbook-standard): 2 KB read buffers are SRAM FIFO arrays (6T cells, pointer counters, full/empty comparators); write merging compares addresses (XOR equality) and steers bytes with per-byte enable muxes; endian conversion is a byte-lane permutation network of 2:1 muxes (transmission gates or NAND/NOR trees).
+
+All gate/transistor constructions in this section are textbook-standard; Quadrics publishes no Elan gate-level structure, cell library or (for Elan4) process node in sources read. Transistor counts for leaf cells (6T SRAM, NAND2=4T, DFF ~20-28T) are standard-reference values, not chip facts.
+
+#### Elite switch — down to the gates
+
+Gate/transistor decomposition of the switch primitives. Elite4's process is published (0.18 µm five-level-metal CMOS, 8.2x8.2 mm, ~6 W) but its gate-level structure is not; constructions below are textbook-standard. The LVDS/optical PHY is analogue and does not decompose into logic gates — stated plainly rather than forced.
+
+- Crossbar matrix (textbook-standard): A 16x8 crossbar is, per output, a 16:1 mux per bit: transmission-gate trees (2 transistors per input leg) or NAND/NOR mux trees, with select decoding from arbiter grants (decoder = AND/NOR gate array). Datapath width times 8 outputs of such muxes dominates switch area alongside input buffers.
+
+- Virtual-channel input FIFOs + flit pipeline registers (textbook-standard): FIFO = SRAM/register array + pointer counters (DFF toggle chains) + full/empty comparators (XOR/AND trees); 16-bit flit pipeline stages are DFF banks (~20-28 transistors per bit) with valid/ready handshake gates.
+
+- Route-tag decoder/shift register (textbook-standard): Tag consumption is a shift register (DFF chain with muxed inputs) or pointer counter into a header buffer; output-port decode is a small combinational decoder (NAND/NOR gates) producing one-hot crossbar selects.
+
+- Arbiter: priority encoder + aging counters (textbook-standard): Priority encoding is a tree of AND/OR/NOT gates (or NAND equivalents) selecting the highest-priority requesting input; aging counters are incrementers (half-adder chains) with threshold comparators (subtractor sign bit) that promote starved packets; grant registers are DFFs with mutual-exclusion enforced by the encoder structure.
+
+- CRC LFSRs + PA-token credit counter (textbook-standard): Per-hop CRC check/generate: LFSR of DFFs plus XOR tap gates, residue comparator (NOR reduction for zero check). PA-token gating: up/down credit counter (adder/subtractor + DFFs) with zero comparator blocking link reuse until the token returns.
+
+- Broadcast replication + ack counting (textbook-standard): Replication is fan-out buffering: one input register driving multiple output mux selects simultaneously (buffer/inverter trees for drive strength). Acknowledgement completion is a counter incrementing per ack with an equality comparator against recipient count; barrier/reduce aggregation adds adder/comparator trees — exact Elite implementation unpublished.
+
+- LVDS deskew and clock alignment (analogue — no gate decomposition): LVDS drivers/receivers, per-bit programmable delay lines and eye-centring training are analogue/mixed-signal circuits bottoming out at transistors (differential pairs, current mirrors, delay cells), not logic gates; the alignment FIFO behind them is digital (DFF/SRAM array + pointer counters, textbook-standard). No gate count is claimed for the PHY.
+
+- 4b5b codec (textbook-standard): 4b5b encode/decode is a 16-entry lookup: ROM (NOR array: precharged bitlines, transistor pulldowns at programmed positions) or combinational NAND/NOR logic minimised from the code table, plus running-disparity state in DFFs where DC balance is tracked.
+
+All digital constructions are textbook-standard; Elite4's 0.18 µm process, die size and power are published chip facts, its internal gate structure is not. LVDS/optical PHY blocks are analogue and are not decomposed into gates.
+
+**Key numbers**
+
+- Generations: QsNet/Elan3-Elite3 announced 1998 (secondary), PCI 64-bit/66 MHz cards, 400 MB/s nominal per link direction, 35 ns Elite flow-through; QsNetII/Elan4-Elite4 launched 2003 (secondary), PCI-X, 1.3 GB/s links each way, scales to 4,096 nodes; QsNetIII/Elan5-Elite5 completed, never commercially released (secondary, figures disputed)
+
+- Elan3 endpoint: 32-bit microcode processor, 4 hardware threads, up to 8 outstanding memory requests, wake-schedule-sleep in as few as 2 cycles; 32-bit RISC thread processor; 8 KB cache (4 sets of 2 KB, 32-byte lines), 64 MB SDRAM, 64-bit + 8 check-bit ECC interface, 32-byte read/write buffers; MMU 32-bit VA to 28-bit local or 48-bit PCI physical, 16-entry fully-associative TLB with hardware table walk
+
+- Elan3 measured (16 dual-Pentium-III SMPs, dimension-2 quaternary fat tree, 8 Elite switches): 1.9 µs 0-byte latency and 2.4 µs to 64 bytes at Elan3lib, 4.4 µs Tports, 5.0 µs MPI; asymptotic bandwidth 307 MB/s MPI to 335 MB/s Elan3lib (Elan-to-Elan), 321 MB/s read / 317 MB/s write main-memory; bidirectional ~280 MB/s per direction best, 160 MB/s main-to-main
+
+- Elan4 ASIC: 7.5x7.5 mm, approximately six million transistors, <4 W, 512-EPBGA; 64-bit RISC thread processor, 16 KB I-cache, 64x64-bit registers, 65 ns context switch, 8 concurrent PCI reads, one-cycle local load; 32 KB 4-way D-cache, 2 read + 1 write + 1 fill ports at 1.6 GB/s each, up to 4 pipelined fills; 166 MHz DDR SDRAM, 72-bit ECC, 128-byte read/write buffers; process node not published in sources read
+
+- Elan4 queues/engines: up to 8,000 simultaneously active command queues, depths 1-512 KB, command acceptance up to 1 GB/s, empty-queue latency at most 2-3 cycles, 82 ns PCI-X-write to formed packet on link; STEN two outstanding packets per queue; DMA up to 920 MB/s from PCI-X, 512-byte split reads, two DMAs pipelined, ~750 ns PCI-X master-read latency; event copies up to 2 KB, >4M packets/s constructed via event scatter/gather; thread start by writing PC + first six registers, 65 ns context swap, 3.2 GB/s block load/store bandwidth
+
+- Elan4 MMU: 14-bit context + 64-bit virtual address to any 64-bit PCI-X physical address; two TLBs, 128 page-table entries, automatic fill from hashed tables in local SDRAM with chained conflict lists, pipelined fills; eight page sizes, two active simultaneously; driver-defined endianness per page; page-demand fault to driver, invisible to the process
+
+- Elite4 switch/link: eight bidirectional links at 1.3 GB/s each way, two virtual channels sharing bandwidth; 8.2x8.2 mm, 0.18 µm five-level-metal CMOS, 608-ball EPBGA, ~6 W; 10 LVDS pairs per direction, source-synchronous clock, per-bit digital deskew trained to eye centre; fibre option beyond 12 m (12-bit parallel optical, 4b5b); peak 1,333 MB/s unencoded / 1,066 MB/s 4b5b, sustainable after protocol 1,160 / 928 MB/s; 21 ns switch latency in the 4,096-node budget
+
+- QsNetII measured: 912 MB/s unidirectional MPI ping, 900 MB/s bidirectional; MPI short-message latency 1.28 µs Opteron, 1.70 µs Xeon EM64T, 2.73 µs Itanium 2 (platform-dependent); 8-byte remote write 1.0 µs via STEN vs 2.2 µs via DMA on Opteron, DMA wins above ~2,000 bytes, DMA fixed overhead ~0.5 µs; barrier 3.5 µs on 512 nodes; 8-byte write latency budget on 4,096 nodes 971 ns total (cable 200, 11 Elite4 switches 231, Elan4 240, MPI tag matching 300)
+
+- Topology/collectives: radix-4 fat tree, four links down, one to four up; alternative routes, linear bisection scaling, easy broadcast; hardware broadcast over selected node ranges, barrier and reduce in a few microseconds; QDMA queue messages up to 2 KB to remote queues and RDMA read/write of arbitrary size (secondary-paper summary)
+
+- Lineage numbers: descended from Meiko CS-2 Elan-Elite (1994); Quadrics formed 1996, closed 29 June 2009, six of top ten supercomputers June 2003 (secondary); QsNetIII ~2 GB/s each direction / 1.3 µs MPI latency and 4,096 vs 16,384 node scale are disputed secondary figures, never a shipped product
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) global virtual memory in the NIC — context + virtual address naming remote buffers, MMU/TLB protection in hardware, the direct ancestor of RDMA memory regions; (2) protected command queues as the submission interface — user writes into a mapped page, 8,000 queues multiplexed with per-queue fault isolation, ancestor of queue pairs; (3) split small/large paths — STEN pushes short messages in 82 ns while DMA rendezvous moves bulk data, with input queues and event chaining giving MPI progress without the host; (4) reliability as a fabric property — per-hop CRC, PA-token virtual circuits, fault isolation and routing-table reconfiguration, plus hardware broadcast/barrier/reduce on a radix-4 fat tree. Limits and tradeoffs: proprietary fabric and ASICs against standardising InfiniBand/Ethernet; host bus as the real ceiling (1.3 GB/s links, 912 MB/s delivered, latency host-dependent 1.28-2.73 µs); PIO command queues burn CPU copying small data and depend on CPU write-burst behaviour; 128-entry TLB reach and input-queue memory bound global-memory scale; radix-8 switches mean large switch/cable counts and ~6 W per Elite4. Lineage: descends from Meiko CS-2 Elan-Elite (1994, sibling entry) via Elan3/Elite3 (1998) and Elan4/Elite4 QsNetII (2003) to the unreleased Elan5/QsNetIII; Petrini et al. call QsNet a precursor to InfiniBand, and its queue/context/event model reappears in verbs, RoCE and SmartNIC/DPU offload. Quadrics closed 29 June 2009 (secondary). One-line summary: QsNet put a protected MMU and 8,000 command queues in the NIC so a cluster's memories behaved as one virtual address space — the RDMA template, a decade early.
+
+**Honesty / disputes**
+
+Honesty and disputes, not silently resolved. Generations must not be conflated: Elan3/Elite3 (400 MB/s links, 35 ns switch, 16-entry TLB, 64 MB SDRAM) and Elan4/Elite4 (1.3 GB/s links, 21 ns switch latency in budget, 128 PTEs) are different ASICs sharing one architecture; QsNetIII/Elan5 figures are secondary and disputed — approximately 2 GB/s each direction and 1.3 µs MPI latency (Wikipedia) vs 25 Gbit/s per link direction and seven 500 MHz dual-issue RISC cores (insideHPC former-employee account) vs 4,096-node scale (The Register) vs 16,384 nodes (The Register on Bull/Juropa) — and it was never released commercially, so no QsNetIII number is used as a shipped fact. Latency definitions differ: Elan3 1.9 µs is zero-byte at the lowest library level, 5.0 µs at MPI, while secondary summaries quote 350 MB/s at 5 µs MPI latency for QsNetI vs measured 335 MB/s peak / 307 MB/s MPI asymptotic — both kept. QsNetII MPI latency 1.28 µs (IEEE Micro, Opteron) vs 1.26 µs in secondary summary is platform/rounding, recorded disputed. Company history (founded 1996, Elan2 dropped, six of top ten June 2003, closed 29 June 2009) is secondary-source only in sources read. Unpublished in sources read: Elan4 process node, FIFO/queue-cache depths, arbiter algorithms, route-tag encoding, Elite4 crossbar dimensions, gate-level structure for all ASICs. Level-4 detail is textbook-standard; LVDS/optical PHY is analogue.
+
+**Fact records**
+
+74 fact records appended to fact-records.json in the same run ({'verified': 69, 'disputed': 3, 'unverifiable': 2}); exact quotes live-read from Petrini et al. IEEE Micro 22(1) 2002 and Beecroft et al. IEEE Micro July-August 2005, plus Yu et al. IPDPS 2006 for QDMA/RDMA; company/QsNetIII history is secondary (Wikipedia, The Register, insideHPC) and recorded disputed/unverifiable.
+
+### Scalable Coherent Interface (SCI) — IEEE 1596 Ringlets, Distributed Directory Coherence and Dolphin Bridges (1992)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+The Scalable Coherent Interface (SCI), approved as IEEE Std 1596-1992 on 19 March 1992 and later adopted as ISO/IEC 13961:2000, was the bus-replacement standard that asked what a computer bus becomes when the shared wires are removed: a collection of fast unidirectional point-to-point links, joined as small insertion rings (ringlets), meshes of rings, or switch ports, carrying split-transaction packets that still present bus-like services — coherent shared memory for tightly coupled systems, message passing for loosely coupled ones, and atomic lock transactions executed at the responder. Its flat 64-bit address splits 16 bits of nodeId (up to 65,536 nodes) from 48 bits within the node; its coherence line is 64 bytes; its initial links were defined at 1 Gbyte/s over 16 parallel bits and 1 Gbit/s serial, speeds no 1992 CMOS product sustained, which is why Dolphin generations must be read separately (125, 200, then 500 Mbyte/s per link, LC-3 later claimed at 667). Convex/HP Exemplar, Sequent NUMA-Q and Data General NUMALiine built ccNUMA machines on SCI variants, while Dolphin PCI-SCI bridges turned it into a non-coherent shared-memory cluster interconnect whose SISCI API outlived the links on PCIe NTBs.
+
+Why it matters: SCI is the cleanest early proof that coherence and bandwidth both scale only when the serialization point is abolished. A snooping bus gives every cache the same order for free but caps the machine at one transaction and multidrop signalling physics; SCI replaced broadcast with directed packets and a full-map directory with one head pointer at home plus two pointers per cached copy, so directory overhead stays a constant fraction (at most 3.5% of memory and 7.4% of cache in the protocol paper; rounded to about 4% and 7% in secondary summaries) no matter how many of the 65K nodes share a line, and pairwise sharing updates cache-to-cache without touching memory at all (2 subactions / 4 latency units versus 3 / 7 for a central list in the authors' model). Just as important, it standardised the whole stack — packet formats, executable C specification, CSR architecture shared with IEEE 1212, lock primitives, error recovery from arbitrary transmission failures — so Convex, Sequent, Data General, Sun, Siemens Nixdorf and Dolphin could build interoperable pieces. Its descendants are visible everywhere: directory ccNUMA, HT/QPI/UPI-style point-to-point coherent links, ring insertion ideas revisited in resilient packet rings, and Dolphin's own migration of the shared-memory segment model onto PCIe non-transparent bridges, where SISCI still presents remote memory as mapped segments with DMA and remote interrupts. SCI lost the commodity race to Ethernet/InfiniBand/PCIe economics, not because the architecture was wrong.
+
+**Building blocks**
+
+- Unidirectional point-to-point link and symbol stream: The physical atom: one input link and one output link per node interface, continually transmitting 16-bit symbols with a flag bit and clock, idle symbols filling gaps to hold synchronism and to carry flow-control (go) bits. Initial definitions were 1 Gbyte/s bit-parallel over differential wires and 1 Gbit/s serial/fibre; Dolphin CMOS generations ran the same logical symbol stream at 125/200/500 Mbyte/s (LC-3 claimed 667). Because links are point-to-point, many packets move concurrently on different links — the exact opposite of a bus's one-at-a-time bottleneck — and signalling avoids multidrop capacitance and stub reflections.
+
+- Ringlet node interface: stripper, queues and bypass FIFO: Each node must transmit its own packets while accepting packets addressed to it and passing everyone else's. The first header symbol (targetId) lets the parser/stripper decide at wire speed: addressed here, strip into the input queue; addressed elsewhere, forward through the bypass FIFO. A node may inject from its output queue only when its bypass FIFO is empty and allocation permits, so the bypass FIFO must hold at least the longest packet the node originates; idle symbols are merged/consumed to drain it. Dolphin LC-2 implements this as parser, RAM-based bypass FIFO, echo CAM, output control and idle generator across upstream/downstream clock domains with deskew.
+
+- Send/echo subaction engine with busy-retry: Reliability without credits: a transaction is request and response subactions, each a send packet plus an echo packet (four packets total on one ringlet). The producer retains a copy of every send packet in its output queue until a done echo confirms the consumer queued it; a retry (busy) echo means the consumer had no queue space, discarded the packet, and the producer retransmits. Echoes are always accepted — space is pre-allocated — and separate request/response queues plus queue-allocation protocols guarantee forward progress with no deadlock or starvation, at the price of retry traffic under contention.
+
+- Ringlet bandwidth allocation: go bits and fairness: Insertion rings need arbitration that costs nothing when idle. Idle symbols carry low-go (idle.lg) and high-go (idle.hg) bits; round-robin go-bit circulation gives each node in a priority group equal ringlet access, an allocation-count bit tracks rounds, and a transmitting node blocks go-bit forwarding until its packet and bypass FIFO drain. Pass- versus debt-transmission variants trade idle-type fidelity for lower bypass latency, accumulating and repaying idle-consumption debt. Partial fairness bounds busy-retry time, which is what makes the queue protocols and lock progress arguments tractable.
+
+- Agents, bridges and switches between ringlets: Topology is composition: two-node ringlets into a central switch, long rings for low-end systems, meshes/tori of rings, or vendor switches with SCI only at their extremities. An agent holds two or more node interfaces to different ringlets plus routing (LC-2: two 256x1 table-routing RAMs and interval mask/compare on targetId/nodeId); every hop keeps paired request/response queues and retains packet copies until the next agent's echo, so echoes confirm delivery to the next agent, not necessarily the final consumer, and forwarding can pipeline before the echo returns.
+
+- Distributed directory: head pointer plus sharing list: The coherence directory is a data structure threaded through the caches. Home memory per 64-byte line stores only status (home/fresh/gone) and a 16-bit pointer to the head sharer; each cached copy stores status plus 16-bit forward and backward pointers to its neighbours. Storage therefore grows exactly with sharing, overhead is a constant fraction of memory/cache, memory is touched once per access (hot spots are not aggravated), and no full-map bit vector or overflow protocol is ever needed — up to 65,000+ caches can in principle share one line.
+
+- Coherence controller: prepend, delete, purge, pairwise, QOLB: Three list operations do everything: insertion/prepend on a load miss (home swaps head pointers atomically), deletion/roll-out splicing neighbours together without home, and reduction/purge where the head invalidates down the list to become sole owner before writing. Optimisations layer on top: pairwise head_excl/tail_stale states hand write privilege between two sharers cache-to-cache with no memory involvement, QOLB reuses the list as a hardware lock queue with prefetch, DMA coherence checks avoid joining the list unless memory is gone, and responder-side Compare&Swap/Fetch&Add/Masked Swap replace bus locking. Dolphin embodied this in the SCC cache-coherence controller; PCI-SCI adapters omitted it.
+
+- Host bridge and housekeeping: PSB, scrubber, CSR: Dolphin's product split was LinkController (LC-1/LC-2/LC-3) for the ringlet, PSB for the host bus (SBus, then PCI32/PCI64/PSB66), SCC for coherence, joined by the B-Link packet interface (LC-2: 100 MHz, 800 Mbyte/s, embedded SCI packets, multiple outstanding transactions). One node per ring is scrubber: it initialises the ring until every node is addressable (LC-2 does hardware init, automatic scrubber selection and initial nodeId assignment), maintains timers and discards damaged/orphaned packets. IEEE 1212 CSRs, JTAG, performance counters (received/bypassed/transmitted) and hot-pluggable modules complete the serviceability story; SISCI later exposed the bridge as mapped remote segments with DMA and remote interrupts.
+
+**The piece that makes it special**
+
+The special piece is that SCI abolished both serialization points at once and made the replacements duals of each other. Transport: instead of arbitrating for a shared bus, a node inserts packets into an idle-symbol stream on a unidirectional ring and proves delivery with echo packets, retaining copies and busy-retrying — flow control, fairness (go bits in idles) and error containment all ride in-band. Coherence: instead of snooping broadcasts or consulting a central directory table, the directory is a doubly linked list whose nodes are the cache lines themselves, with a single head pointer at home — so the common pairwise case never touches memory, deletion is decentralised, and overhead is proportional to actual sharing. Either idea alone is a good interconnect or a good protocol; together, specified down to executable C and built as Dolphin LC/PSB/SCC chips, they let one standard span a two-node ringlet, a Convex toroidal ccNUMA machine and a PCI cluster card.
+
+**The architecture**
+
+The mechanism is directed packets over insertion rings plus list surgery for coherence. A node with a packet to send waits for its bypass FIFO to empty and for a go-bit fairness opportunity, then inserts the send packet into the idle-symbol stream; intermediate nodes whose targetId does not match pass it through their bypass FIFOs unchanged (except local flow-control bits, excluded from the CRC), while the target strips it, queues it if space allows and returns a done echo, or discards it and returns a retry echo that makes the producer resend from its retained copy — busy-retry with queue-allocation rules guaranteeing eventual acceptance and no deadlock, because request and response queues are always separate. A transaction is two subactions (request send/echo, response send/echo: four packets on one ringlet). For coherence, a load miss prepends: the requester sends a prepend to home, home atomically swaps its head pointer for the requester and returns the old head, the new head notifies the old head and receives the line from it if memory is gone; deletion splices neighbours together (update-backward then update-forward) without involving home; a writer that is head purges down the list, each victim returning its successor's identity, until it is the only entry and may modify, with weak or strong ordering chosen by whether the processor waits for purge completion. Pairwise head/tail excl/stale states let two sharers hand write privilege directly, QOLB turns the list into a lock queue, and atomic locks execute at the responder controller rather than locking any interconnect. Damaged packets are dropped on CRC, timeouts trigger software recovery that extracts dirty lines via non-coherent access, and the scrubber removes orphans so nothing circulates forever.
+
+**How work flows through it**
+
+- Miss: A processor load misses on a line whose home is a remote node. The local coherence controller allocates a cache line (invalid), and the node interface prepares a prepend request subaction addressed by the 16-bit home nodeId plus 48-bit line offset.
+
+- Insert on ringlet: When the bypass FIFO is empty and a go-bit opportunity arrives, the request-send packet (16-byte header, no data, CRC) is inserted into the idle stream; intermediate nodes pass it through their bypass FIFOs, the home node strips it and returns a done echo (or a retry echo if its request queue is full, and the producer resends its retained copy).
+
+- Prepend at home: Home atomically swaps its head pointer with the requester's nodeId and returns the old head pointer (and data, if memory state is fresh) in the response subaction; memory has been touched exactly once and never blocks waiting on cache state.
+
+- Link to old head: The new head sends a new-head request to the old head, which sets its backward pointer, demotes itself (head_fresh to mid/tail valid, or head_dirty toward tail_stale in the pairwise case) and returns the 64-byte line if it held the only valid/dirty copy; the sharing list now has one more entry.
+
+- Use, then write: Reads hit locally. To write, the head purges: it sends purge requests down the forward pointers, each victim invalidates and returns its successor's identity, until the writer is the only entry (only_dirty) and may modify — waiting for purge completion under strong ordering, proceeding early under weak ordering.
+
+- Roll out / recover: On eviction a mid-list node splices itself out (update-backward to successor, update-forward to predecessor) without involving home; a sole dirty copy writes back in two transactions (data first, ownership second) so a dropped packet can never lose dirty data, and timeouts plus scrubber cleanup bound every failure.
+
+**Inside the signature blocks (Level-2)**
+
+#### SCI node / ringlet interface — bypass FIFO, echo and fairness arbitration
+
+**Internal organisation:** Sub-blocks (standard node model; LC-2 as the concrete chip): input link receiver with deskew/elastic buffering; symbol parser/stripper keyed on targetId (first symbol) and flag transitions; input request/response queues and output request/response queues (LC-2: 4 transmit + 4 receive dynamic queues, storing 3 request + 3 response in each direction, 4-entry queue control in the block diagram); RAM-based bypass FIFO (LC-1 register-based, NC FIFO-based) sized at least to the longest originated packet; output multiplexer arbitrating bypass versus output queue; echo CAM matching returned echoes to retained send copies; idle generator/merger (savedIdle) carrying go/allocation bits; CRC-16 checker/generator (LC-2: 32-bit parallel, single cycle, in a 32-bit link pipeline); routing lookup RAMs (two 256x1) plus interval mask/compare; B-Link packet assembler toward PSB/SCC; CSR/init control with automatic scrubber selection and nodeId assignment; performance counters. Request and response paths are duplicated everywhere — that duplication, not any single queue, is the deadlock-freedom mechanism.
+
+**Trace:** Trace: One 64-byte response-send packet crossing a three-node ringlet while the middle node also has traffic: 1. Queue: Responder's output-response queue holds the send packet (targetId = requester, command, sourceId, sequence number, 64 data bytes, CRC); a copy is retained pending echo. 2. Arbitrate: The node waits until its bypass FIFO is empty and flow control permits (go bit for its priority group); only then may the output multiplexer select the output queue over the bypass path. 3. Insert: The packet is inserted symbol-by-symbol (16 bits + flag per symbol) into the idle stream, followed by a postpended idle; go-bit forwarding downstream is blocked until transmission and bypass drain complete. 4. Bypass collision: While transmitting, a packet for another node arrives on the input link; its symbols are stored in the bypass FIFO, consumable idles are merged into savedIdle, and after the send finishes the FIFO drains one symbol per consumed idle until empty. 5. Strip and echo: The requester recognises its targetId, strips the packet into its input-response queue if space allows and returns a done echo; if full, it discards the packet and returns a retry echo, and the responder retransmits the retained copy (busy-retry). 6. Complete: On done echo the responder discards its copy; the requester's controller installs the line and completes the load. A damaged packet instead fails CRC, is discarded, and is recovered by echo absence/timeout; orphans are removed by the scrubber.
+
+**Bottleneck relieved / created:** Relieves: the bus bottleneck and multidrop signalling limit — concurrent packets on independent links, no central arbiter, zero arbitration latency on an idle ringlet, and per-hop echo confirmation containing errors locally. Creates: ringlet bandwidth is shared by every node on the ring and insertion serialises through each node's bypass FIFO, so long rings add per-hop bypass latency (LC-2: 48 ns node bypass; LC-1: 140 ns) and a failed/removed module interrupts its whole ringlet; busy-retry wastes bandwidth under queue contention and fairness is only partial/round-robin within priority groups; retained copies cap outstanding packets by output-queue/CAM size. The escape hatches — short ringlets into switches, multiple rings/tori, agents — all cost extra interfaces and queues.
+
+**Governing numbers:** Published: symbols 16 data bits + flag; send header 16 bytes, echo 8 bytes, data 0/16/64 (256 optional), CRC 16-bit, sequence number 6-bit; initial links 1 Gbyte/s parallel / 1 Gbit/s serial (standard). LC-2: 500 Mbyte/s per link at 125 MHz, 2.5x previous generation, max 2.5 W, 7.3x7.3 mm, 225 PBGA, B-Link 100 MHz / 800 Mbyte/s, node bypass 48 ns, B-Link-to-SCI read-request 72 ns, SCI-to-B-Link 114 ns, queues 4+4 dynamic storing 3 req/3 res each direction, routing RAMs two 256x1. LC-1: 200 Mbyte/s at 50 MHz, max 3.5 W, bypass 140 ns. LC-3 figures (667 Mbyte/s, 30 ns bypass, 8+8 queues, 128-byte packets) are Dolphin-derived secondary slides, not a datasheet read here. Bypass FIFO depth in symbols is not published for LC-2 in sources read; the standard requires only >= longest originated packet.
+
+**Sources:** IEEE Std 1596-1992 (abstract, §1.2.5 node model, §1.4 transactions/queues, §3.6 allocation); Gustavson/James/Wiggers SLAC-PUB-5967 (1992); Gustad, Dolphin LC-2 talk, UCSB 9 Feb 1997 (slides).
+
+#### Distributed directory coherence — sharing list, head/tail pointers and states
+
+**Internal organisation:** Sub-blocks: home directory entry per 64-byte line (status home/fresh/gone + 16-bit head pointer, stored with memory); per-cache-line tag extension (status + 16-bit forward pointer + 16-bit backward pointer, position encoded as only/head/mid/tail and data privilege as fresh/clean/dirty/valid/stale, plus pairwise excl/stale and QOLB idle/need states); coherence controller FSMs for prepend, new-head, update-forward/backward, purge, write-back and DMA-check transactions; responder-side atomic lock unit (Compare&Swap, Fetch&Add, Masked Swap); timeout/recovery path using non-coherent access to extract dirty lines. In Dolphin silicon this was the SCC cache-coherence controller (proto Dec 1996, 11.7x11.7 mm, 388 EPBGA, ~4 W in Gustad's table) paired with LC link controllers; PCI-SCI cluster adapters deliberately had no SCC and no coherence.
+
+**Trace:** Trace: One remote cache-line read, then a write, with home H, existing sharers A (head, dirty) and B (tail, valid), requester C: 1. Prepend request: C load-misses and sends a prepend request subaction to H (nodeId + 48-bit offset) over the ringlet/agent path; H's directory entry says gone, head = A. 2. Head swap: H atomically replaces head with C and responds immediately with old head = A; H does not wait for A or B, and memory data (stale) is not returned. 3. New-head / data fetch: C sends new-head to A; A sets backward = C, transitions head_dirty toward mid/tail-valid (or tail_stale if this collapses to pairwise), and returns the current 64-byte line; C installs it as head_fresh/head_dirty-class state with forward = A, B remains tail. 4. Read completes: C's load completes from the fetched line; A and B keep readable copies, H still points at C. Total: two transactions, memory touched once, no broadcast, no other sharer disturbed. 5. Write purge: C later stores: as head it purges A (A invalidates, returns successor B), then purges B (B invalidates, returns end-of-list); C is now only_dirty and may modify, immediately under weak ordering or after purge completion under strong ordering. 6. Roll-out: Evicting the dirty line, C writes data back to H (transaction 1) then returns ownership (transaction 2), H returns to home; had C been mid-list, it would instead splice A/B pointers directly with no H involvement.
+
+**Bottleneck relieved / created:** Relieves: central-directory and snooping bottlenecks — no broadcast, no full-map vector, no directory overflow, memory touched once and never blocked on cache state, pairwise updates bypass memory entirely, deletions are decentralised and parallel. Creates: list operations are sequential where a vector directory is parallel — purge and insertion-with-distribution are O(sharing-list length), concurrent adjacent deletions/prepends need careful conflict rules and transient/pending states, protocol complexity (dozens of stable states in full SCI, formal verification by Gjessing's Oslo group) is the real cost, and a hot line still serialises at home for prepends. Tree/approximate-pointer extensions for logarithmic purge were research (later P1596.2 direction), not the base protocol most products implemented.
+
+**Governing numbers:** Published: 64-byte coherence line; 16-bit head/forward/backward pointers; up to 64K nodes / 65,000+ sharers per line in principle; directory overhead max 3.5% of memory and 7.4% of cache; pairwise write 2 subactions / 1 node access / 4 latency units vs central-list 3 / 2 / 7 under stated delay assumptions; subaction header 16 bytes vs 64 data bytes. Not published in sources read: SCC tag-array organisation, MSHR/pending-transaction counts, controller cycle latencies, or per-state transition tables beyond the protocol paper's stable-state summary — secondary claims of 29 stable states / 7-bit state field were not verified against the standard text here and are recorded as unverifiable.
+
+**Sources:** Gjessing/Gustavson/Goodman/James/Kristiansen, The SCI Cache Coherence Protocol, in Scalable Shared Memory Multiprocessors (Kluwer, 1992), pp.219-236; IEEE Std 1596-1992 abstract/introduction; Gustad LC-2 slides for SCC existence/package/power.
+
+**Down to the primitives (Level-3)**
+
+#### Ringlet interface primitives
+
+The ringlet node is a small packet switch built from queues and comparators; parameters below are LC-2-published where stated, otherwise standard-required behaviour with unpublished sizing.
+
+- Bypass FIFO (RAM-based in LC-2, register-based in LC-1): Holds symbols of other nodes' packets arriving while this node transmits; drains by consuming idle symbols. Standard minimum depth = longest originated packet; LC-2 depth in symbols unpublished in sources read.
+
+- Input/output queue pairs (request vs response): Strip-and-queue for addressed packets, retain-and-retry for sent packets; separation guarantees responses progress. LC-2: 4 transmit + 4 receive dynamic queues storing 3 request + 3 response each direction.
+
+- TargetId comparator / symbol parser (stripper): Compares first header symbol against local nodeId (and routing intervals) at symbol rate to strip, bypass or route; flag-transition detection frames packets. Comparator width 16-bit nodeId; pipeline depth unpublished.
+
+- Echo CAM: Matches returning done/retry echoes (sourceId + 6-bit sequence) to retained send copies in output queues, freeing on done and scheduling retransmission on retry. Entry count unpublished; bounded by outstanding subactions.
+
+- Output multiplexer + insertion arbiter FSM: Selects bypass FIFO vs output queue vs idle generator per symbol; enforces transmit-only-when-bypass-empty and go-bit permission. This mux is the ringlet's only arbitration point.
+
+- Go-bit / allocation counters and debt counter: Track round-robin fairness (idle.lg/hg), allocation-count rounds and idle-consumption debt in debt-transmission mode; widths are standard-defined fields, counter implementation unpublished.
+
+- CRC-16 generator/checker (parallel): Protects every packet end-to-end (flow-control field excluded so agents can rewrite it); LC-2 computes 32-bit parallel CRC-16 in a single cycle in its 32-bit link pipeline; bad CRC = discard + stomp/echo suppression.
+
+- Routing lookup RAMs + mask/compare interval router: Agent/switch forwarding decision per packet. LC-2 publishes two 256x1 RAM blocks for table routing plus interval routing by mask-and-compare of targetId/nodeId; BxBar crossbar variants in later Dolphin material are secondary.
+
+Elastic/deskew buffering, clock-domain crossing FIFOs (upstream/downstream/B-Link domains in LC-2) and LVDS drivers (IEEE 1596.3) are required by the physical layer; their depths/widths beyond the 18-signal (16 data + flag + clock) symbol interface are not published in sources read.
+
+#### Distributed directory primitives
+
+Coherence is list surgery in SRAM: pointer fields, state FSMs and transaction queues, replicated at every home and every cache.
+
+- Home directory SRAM entry (status + head pointer): One entry per 64-byte memory line: home/fresh/gone status plus 16-bit head nodeId; read-modify-write (head swap) must be atomic per prepend. Array organisation/banking unpublished.
+
+- Cache tag extension (forward + backward pointers): Two 16-bit nodeIds plus status per cached line encode neighbours and list position/privilege; this is the directory storage, supplied by sharers. Overhead max 7.4% of cache size.
+
+- Tag comparator / line-state decoder: Matches incoming coherence transactions (prepend, purge, update-forward/backward, new-head) to resident lines and decodes only/head/mid/tail x fresh/dirty/valid/stale (+excl) privileges before the FSM acts.
+
+- Coherence FSM / transaction sequencer: Sequences prepend (2 transactions), deletion splice (2 neighbour updates), purge walk (1 request per victim, successor returned), pairwise handoff and two-step dirty write-back; handles concurrent-operation conflicts with pending states.
+
+- Pending-transaction queue / MSHR-like trackers: Hold outstanding misses, purges and roll-outs awaiting responses/echoes and timeouts; counts and associativity in SCC/Convex/Sequent controllers unpublished in sources read — do not invent.
+
+- Atomic lock ALU at responder: Executes Compare&Swap / Fetch&Add / Masked Swap indivisibly at the destination controller, returning old data; replaces bus locking. Operand widths follow transaction data sizes (16/64-byte packets, lock fields within).
+
+- Timeout counters + recovery sequencer: Bound subaction lifetimes (timeOfDeath field in send packets), trigger software fault recovery, and delay dirty-line deletion until data is safely copied elsewhere.
+
+- QOLB queue state bits (head/mid idle, tail_need): Optional lock-queue overlay reusing sharing-list pointers: waiters prepend and idle, ownership passes tail-ward on release with prefetch; extra states beyond base protocol.
+
+No CAM is required by the base directory design (pointers are explicit); where products used tag CAMs or directory caches (later Numascale tag memory), that is product-specific and secondary here. Pointer width (16-bit) and line size (64-byte) are the governing published parameters.
+
+**Down to the gates (Level-4)**
+
+#### Ringlet interface — down to the gates
+
+Chip-specific published facts: LC-2 is a CMOS ASIC (LSI LCB500K, 7.3x7.3 mm, 225 PBGA, max 2.5 W, 125 MHz link / 100 MHz B-Link, Verilog RTL synthesised with Synopsys Design Compiler, scan/ATPG inserted per Gustad). Everything below that level is generic textbook construction, labelled as such, not a claim about Dolphin's netlist.
+
+- Bypass/queue FIFOs — textbook: Generic: dual-port SRAM array or register file with write/read pointer counters (binary or Gray), full/empty comparators (pointer equality + wrap bit), and output mux; RAM-based LC-2 bypass implies SRAM cells (6T: cross-coupled inverter pair + 2 access transistors) with row decoder and sense amps, register-based LC-1 implies D flip-flops (~20-28 transistors each, standard-cell textbook range).
+
+- TargetId comparator — textbook: Generic: 16 XNOR gates (each ~6-12 transistors as CMOS complex gate) feeding an AND reduction tree (NAND/NOR + inverters) producing strip/bypass/route in one symbol cycle; interval routing adds mask AND gates before the compare.
+
+- Echo CAM — textbook: Generic: CAM cell = SRAM bit cell + XOR match logic pulling a precharged matchline; priority encoder selects the matching retained-copy entry; matchline sensing is the delay/power bottleneck, which is why entry count stays small.
+
+- Output mux / insertion arbiter — textbook: Generic: 18-bit-wide 3:1 mux from transmission gates (2 transistors per leg) or NAND/NOR trees, driven by an FSM of D flip-flops + combinational next-state gates encoding bypass-empty, go-bit and debt conditions.
+
+- CRC-16 parallel checker — textbook: Generic: linear feedback shift register unrolled combinationally — a XOR-gate matrix (each XOR ~6-12 transistors) computing 32 bits of CCITT-CRC per cycle in LC-2's published design; gate count follows the polynomial, not published.
+
+- Go/debt counters — textbook: Generic: synchronous binary counters (toggle flip-flops with AND carry chain, or carry-lookahead for speed) plus zero/terminal comparators; debt repayment is an up/down counter with saturating logic.
+
+- Routing RAMs (256x1) — textbook: Generic: 256-row 6T SRAM with 8-bit row decoder (predecode NAND/NOR tree), single-bit column mux and sense amplifier; two such blocks published for LC-2 table routing.
+
+- LVDS drivers/receivers — textbook: Generic: differential current-steering output pair with common-mode feedback, input differential pair + comparator; IEEE 1596.3 low-voltage levels (~hundreds of mV class) versus original <1 V differential signalling in the 1992 standard. Transistor sizing unpublished.
+
+Textbook-standard cell constructions only below the published ASIC level: NAND2 = 4 transistors, NOR2 = 4, inverter = 2, transmission gate = 2, 6T SRAM cell = 6, DFF = two latch stages. No gate counts for LC-1/LC-2/LC-3 are published in sources read.
+
+#### Distributed directory — down to the gates
+
+Chip-specific published facts: SCC proto Dec 1996, LEA 500K technology, 11.7x11.7 mm, 388 EPBGA, ~4 W, 16 RAMs, 1 clock domain (Gustad table). Directory SRAM/FSM internals below are generic textbook construction.
+
+- Directory/tag SRAM arrays — textbook: Generic: 6T cells storing status + 16-bit pointers per line, row decoders, column muxes and sense amplifiers; atomic head-swap needs read-modify-write in one array access or a locking FSM around two accesses.
+
+- Pointer registers / neighbour latches — textbook: Generic: 16-bit D-flip-flop registers (master-slave latch pairs) for forward/backward/head values in flight, with muxes selecting prepend/delete/purge update sources.
+
+- State FSM — textbook: Generic: state register (flip-flops, one-hot or encoded) + combinational next-state/output logic (NAND/NOR/XOR networks) implementing only/head/mid/tail transitions and conflict/pending cases; state count is protocol-defined, encoding unpublished.
+
+- Tag comparators — textbook: Generic: XNOR + AND-tree equality comparators on line address/nodeId, as in the ringlet parser, replicated per tag bank/port; associativity unpublished for SCC.
+
+- Purge sequencer counter/address generator — textbook: Generic: successor nodeId returned by each victim is latched and re-issued as the next purge target — a register + mux loop, not an incrementing counter; termination comparator detects end-of-list.
+
+- Atomic lock ALU — textbook: Generic: adder (full adders = two half adders = XOR/AND/OR, ~28 transistors per bit textbook CMOS) for Fetch&Add, equality comparator + mux for Compare&Swap, AND/OR mask logic for Masked Swap, all gated by an indivisibility interlock FSM.
+
+- Timeout counters — textbook: Generic: down-counters with zero-detect NOR trees per outstanding transaction, or a shared timebase counter compared (subtractor/comparator) against timeOfDeath stamps.
+
+- Queue FIFOs for coherence transactions — textbook: Generic: SRAM/register FIFOs with pointer counters and full/empty comparators, duplicated for request/response to preserve deadlock freedom at gate level as at protocol level.
+
+All gate/transistor descriptions in this L4 are textbook-standard constructions of the named primitives, explicitly not measurements of Dolphin SCC, Convex, Sequent or Data General silicon, whose netlists and cell counts are unpublished in sources read.
+
+**Key numbers**
+
+- Standard: IEEE Std 1596-1992 approved 19 March 1992 (ANSI approval later in 1992 in secondary accounts); adopted as ISO/IEC 13961:2000; P1596 working group formed July 1988 from Futurebus+ work begun 1987; specification expressed as executable C programs
+
+- Addressing: flat 64-bit, 16-bit nodeId = up to 65,536 nodes (protocol paper: up to 64K processors / 65,000+ caches sharing one line), 48-bit offset = 256 Tbytes per node, highest 256 Mbytes of each node reserved for CSRs (IEEE 1212)
+
+- Initial link definitions (standard, not shipped CMOS): 1 Gbyte/s 16-bit parallel (Type 18-DE-500 class) and 1 Gbit/s serial / 1-FO-1250 fibre; symbols are 16 data bits plus flag/clock, idle symbols between packets
+
+- Packets: 16-byte send header (targetId first symbol, command/flow-control second, sourceId third, 6-bit sequence number), data 0/16/64 bytes, optional 256-byte transfers and optional 16-byte extended header, 16-bit CCITT CRC, 8-byte echo packets (done/retry), 64-byte coherence line
+
+- Coherence: home states home/fresh/gone; cache states encode list position (only/head/mid/tail) plus fresh/clean/dirty/valid/stale and pairwise excl/stale; directory overhead max 3.5% of memory, 7.4% of cache (protocol paper; ~4%/~7% rounded elsewhere)
+
+- Pairwise-sharing model: SCI 2 subactions, 1 node access, total transaction latency 4 units vs central-list 3 subactions, 2 accesses, 7 units (assuming node delay = 2x subaction delay); purge/insertion on a linear list are O(list length), tree/approximate-pointer extensions were research, not base standard
+
+- Dolphin generations (do not conflate): GaAs NodeChip proto Mar 1993, 500 MB/s link, ~33.7 W (Gustad table; overview paper expected ~15 W for first VLSI chips — see disputes); CMOS NodeChip Dec 1993, 125 MB/s; LC-1 proto Mar 1995, 200 MB/s at 50 MHz, max 3.5 W, 140 ns node bypass; LC-2 proto May 1996, 500 MB/s at 125 MHz, max 2.5 W, 48 ns bypass, 7.3x7.3 mm, 225 PBGA
+
+- LC-2 internals (Dolphin slides): 32-bit link pipeline, single-cycle 32-bit parallel CRC-16, two 256x1 routing RAMs plus interval mask/compare routing, 4 transmit + 4 receive dynamic queues storing 3 request/3 response each direction, echo CAM, RAM-based bypass FIFO, hardware init with automatic scrubber selection, performance counters, IEEE 1212 CSR + 1149.1 JTAG; B-Link 100 MHz, 800 Mbyte/s
+
+- Adapters/systems: Dolphin SCI cards since 1993 (SBus with Sun, then PCI32 33 MHz / PCI64 33 MHz, 64-bit 66 MHz PSB66 following; PSB proto Feb 1996, SCC coherence controller proto Dec 1996); Convex Exemplar four unidirectional SCI rings per hypernode (secondary: 600 MB/s each, 2.4 GB/s aggregate — unverified here); Sequent NUMA-Q and Data General NUMALiine used SCI variants for internode coherence
+
+- LC-3 and after: LC-3 claimed 667 Mbyte/s links, 30 ns bypass, 8+8 queues, 128-byte packets in Dolphin-derived slides (prototype Apr/May 2000 — secondary, dates differ); PCI-SCI in practice was PCI-bound (e.g. ~65 MB/s DMA / ~45 MB/s copy on a 550 MHz Athlon test in 2001 driver announce); SISCI segment API later ran over ASI/PCIe NTB products (DX/IX/PX/INX/MX), non-coherent; Numascale NumaConnect revived directory ccNUMA over HyperTransport/torus (secondary figures)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) bus services without a bus — unidirectional links, insertion ringlets, in-band idle/go-bit fairness; (2) echo-confirmed split transactions with retained copies and busy-retry instead of credits; (3) the directory as a doubly linked list threaded through caches (head pointer only at home); (4) pairwise cache-to-cache handoff and QOLB lock queues reusing that list; (5) responder-side atomic locks and executable-C specification with recovery from arbitrary transmission errors. Limits & tradeoffs: linear purge/insertion on long sharing lists, formidable protocol state complexity, ringlet shared bandwidth and per-hop bypass latency, whole-ringlet failure on module removal, busy-retry inefficiency, and — decisively — economics: GaAs/early CMOS could not hit the standard's 1 Gbyte/s at commodity cost/power while Ethernet, Fibre Channel, InfiniBand and later PCIe/HT/QPI absorbed the volume; PCI-SCI cards were host-bus-bound and non-coherent, so most cluster users bought shared-memory segments, not ccNUMA. Lineage: from Futurebus+/SuperBus study group (1987-88, Sweazey; Gustavson chair, James vice-chair/logical, Katevenis credited in secondary accounts with insertion rings) through Convex Exemplar/HP V-Class, Sequent NUMA-Q, Data General NUMALiine/AViiON, Sun/Siemens/Dolphin clusters and CERN RD24, to Dolphin SISCI over PCIe NTB and Numascale's HyperTransport ccNUMA revival; conceptually ancestral to modern directory ccNUMA and point-to-point coherent fabrics (CXL/CCIX class problems, different solutions). One-line summary: SCI replaced the bus with rings and the directory table with a linked list through the caches — the architecture modern coherent interconnects still argue with.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Link speed is generation-dependent and routinely conflated — standard defines 1 Gbyte/s parallel / 1 Gbit/s serial; Dolphin shipped 125 (CMOS NodeChip) / 200 (LC-1) / 500 (GaAs NodeChip and LC-2) Mbyte/s, LC-3 667 Mbyte/s is from Dolphin-derived secondary slides (prototype Apr vs May 2000 in different decks), and a 2001 driver announce calling adapters 500 MB/s while discussing LC3/D330 at 667 shows even contemporaries mixed generations; entry keeps them separate. (2) Power: 1992 overview expected first VLSI interface chips ~15 W; Gustad's 1997 table gives GaAs NodeChip ~33.7 W and CMOS parts 2.5-5 W — expectation vs measured product, both recorded. (3) Directory overhead 3.5%/7.4% (protocol paper, maximum) vs ~4%/~7% rounded in secondary summaries — not a contradiction. (4) Node count phrasing: 65,536 addressable nodeIds vs 'up to 64K processors' / '65,000+ caches' in the protocol paper. (5) Convex CTI 600 MB/s per ring / 2.4 GB/s, LC-3 internals, 29 stable states/7-bit state field, Katevenis attribution and Numascale performance figures are secondary-only here and marked unverifiable/disputed in facts. (6) Whether PCI-SCI/PSB66 sustained >300 MB/s (slide claim) vs PCI-bound measurements (~65 MB/s DMA on the cited Athlon, 240 MB/s claimed on ServerWorks HE for D330) depends entirely on host bus — entry reports both with platforms. No SCC/LC netlist, queue depth in symbols, or MSHR counts were found in primary sources read; L3/L4 say so instead of inventing.
+
+**Fact records**
+
+75 fact records appended to fact-records.json in the same run ({'verified': 69, 'disputed': 2, 'unverifiable': 3, 'corrected': 1}); exact quotes live-read from IEEE Std 1596-1992 (ISO/IEC 13961:2000), Gustavson et al. SLAC-PUB-5967, Gjessing et al. 1992, Gustad Dolphin LC-2 slides 1997, Liaaen & Kohmann 1999, Dolphin SISCI documentation and Hennessy/Heinrich/Gupta DSM perspectives; secondary-only figures recorded disputed/unverifiable.
+
+### Goodyear MPP — Massively Parallel Processor: 16,384 Bit-Serial PEs and the Staging Memory (1983)
+
+**Added: 2026-12-23**
+
+**What it is / why it matters**
+
+The Goodyear Massively Parallel Processor (MPP), built by Goodyear Aerospace for NASA's Goddard Space Flight Center and delivered in May 1983, was the machine that made 'massively parallel' literal: a 128x128 array of 16,384 one-bit processing elements (PEs), each with 1,024 bits of private RAM, all executing the same broadcast instruction on different data every 100 ns. It was commissioned for Landsat-class satellite imagery — millions of pixels that want the same operation and talk mainly to their neighbours — and it attacked that problem by matching the hardware to the image: one PE per pixel position, arithmetic done bit-serially so precision is a software choice, neighbour communication by sliding whole bit planes north/east/west/south, and a 32-megabyte staging memory whose real job was reformatting (corner-turning) word-oriented host data into the bit planes the array eats. A three-part array control unit ran scalar code, microcoded array routines and I/O concurrently, feeding a VAX-11/780 host through a 5 Mbyte/s channel that users soon identified as the bottleneck. NASA then opened it to a national working group, and the MPP proved the architecture on far more than imagery before its ideas flowed into Blitzen and MasPar.
+
+Why it matters: the MPP is the cleanest early demonstration that parallelism, not clock speed, was the scalable axis — and that the hard part is not the processors but feeding them. Sixteen thousand one-bit PEs at 10 MHz sound absurd until the arithmetic is done in bit planes: 163 billion bit operations, about 6.55 billion 8-bit adds, 430 million 32-bit floating-point adds and 216 million floating-point multiplies per second, from hardware simple enough to build with 1979-83 LSI. Variable precision falls out for free — a 4-bit pixel operation costs roughly half the cycles of an 8-bit one, where a fixed-width machine wastes the difference — and masking (the G register) gives data-dependent control inside a lockstep SIMD array, the ancestor of every GPU predicate and lane mask. Just as important, Goodyear and NASA treated data layout as a first-class architectural problem: the staging memory's corner-turning and multidimensional access are a hardware transpose engine, recognisable today in DMA descriptor engines, tensor-core layout converters and every accelerator that discovers its bottleneck is data movement. The working-group experiment also mattered methodologically: NASA gave an unproven architecture to some forty outside investigators and published the verdicts, including the unflattering ones — 1 Kbit per PE too small, host I/O too slow, compiler overhead large — which is why the MPP reads as evidence, not advertising.
+
+**Building blocks**
+
+- Array Unit (ARU) — 128x128 bit-serial PE mesh: The computational heart: 16,384 processing elements in a square nearest-neighbour grid, each owning one element of a 128x128 data array — one pixel, one grid cell, one key. Every PE receives the same broadcast control and memory address each 100 ns cycle and operates on its own bit slice, so the array is best read as 1,024 stacked bit planes rather than 16,384 little computers. Physically there are 128 rows by 132 columns of PEs (64 by 33 chips): the extra chip-column is spare capacity that can be jumpered out when a fault is found, restoring an exact square. Edge connections are programmable — plane, cylinder or torus in the NASA summary, with spiral/helix forms in other accounts — so boundary conditions are a configuration choice, not rewiring.
+
+- PE chip — eight PEs, HCMOS, RAM off-chip: Eight PEs are packaged as a two-row by four-column subarray on one custom integrated circuit, together with control-signal decode, an eight-input sum-or tree, a parity tree and column-disable gating. NASA's technical summary is explicit that the chip uses high-speed complementary MOSFET (HCMOS) technology and that the 1,024 bits of RAM per PE live on a separate IC — a deliberate split, the PE patent explains, so larger memories could be substituted as RAM technology improved without redesigning the array. Secondary accounts calling the chip silicon-on-sapphire conflict with the NASA summary and are treated as disputed here. At eight PEs per chip the active array needs 2,048 PE chips, which is why fault tolerance is architectural, not an afterthought.
+
+- PE datapath — A/B/C/P/G/S, adder, 30-stage shift register: One PE is a study in minimalism: six single-bit registers, a full adder, a logic unit and a 30-stage variable-length shift register, all tied to private RAM by a one-bit bidirectional bus that moves one bit per cycle from any of six sources to one or more destinations. A and P feed the adder, B takes the sum and feeds the shift register, C holds carry; the shift register recirculates through A so round-trip operand lengths of 4, 8, ..., 32 stages can be selected by multiplexers, accelerating multiply, divide and floating-point alignment. P doubles as logic accumulator and routing register, G is the mask bit, and S is a dedicated I/O shift register. There is no instruction fetch, no program counter, no local addressing in the PE at all.
+
+- NEWS grid, edge topology and the S-register I/O path: Inter-PE communication is plane motion: the P registers of all PEs form a north-east-west-south grid, and one broadcast instruction slides the entire 128x128 bit plane one step in a chosen direction, every PE simultaneously sending and receiving. Masked slides move only G=1 planes' bits, which is how sorting, routing and stencil codes get data-dependent motion out of lockstep hardware. A second, independent shift path through the S registers carries I/O: staging-memory output connects to the western edge, its input to the eastern edge, so bit planes slide in from the west and out to the east — 128 bits per cycle — without disturbing P-register computation. Two shift networks, one for neighbours and one for the outside world, keep communication and I/O from contending.
+
+- Sum-or / parity trees and column-bypass fault tolerance: Global questions collapse through hardware reduction: each chip ORs its eight PEs' data-bus bits, and a 2,048-input external OR tree reduces those to a single wire into the ACU — 'is any PE in this state?' in one cycle, iterated bit-serially for parallel maximum/minimum and responder detection. The same output pin is multiplexed with a parity tree: a ninth RAM holds parity, errors latch a flip-flop per chip, and the ACU can disable chip columns sequentially to localise a fault. Disabling a column jumpers its P- and S-register east-west paths straight through and silences its sum-or/parity outputs, so a faulty column of chips is removed from the logical array while the spare column keeps the machine square.
+
+- Array Control Unit — MCU, PECU and IOCU: Control is three asynchronous controllers, not one. The main control unit executes the application program from its own memory, does scalar arithmetic, and queues calls; the PE control unit runs microcoded routines (over 270 library subroutines define the effective instruction set) broadcasting control signals and addresses to the array, its eight address registers incrementing or decrementing simultaneously so an array instruction issues nearly every cycle; the I/O control unit runs channel programs shifting planes through the S registers. Concurrent queued operation overlaps scalar, array and staging work — Dorband's point that controller parallelism makes the machine efficient. Loop control and branching live here, never in the PEs.
+
+- Staging memory — corner-turning transpose engine: The 32-megabyte staging memory (16 banks of 2 Mbytes, upgradable to 64) is a data-layout machine disguised as a buffer. Host data arrives word-oriented; the array wants bit planes; converting naively costs a factor of 64 in bandwidth, as Batcher's patent works through for a Landsat scene. So the stager reformats in hardware: perfect-shuffle networks permute bits within host words, 16-Kbyte input/output sub-stagers with one-bit words transpose at the microscopic level inside 64-bit words, and the main stager's interleaved banks — addressed by 31 adder-swap circuits generating 32 conflict-free addresses from six parameters — transpose across words and support multidimensional access, reading an array out in a different index order than it was written. Eighty Mbytes/s each way, simultaneously.
+
+- Host, PDMU and software — VAX front end, Pascal/FORTH: The MPP is a back-end processor: a VAX-11/780 (a PDP-11-class program and data management unit in the patent-era description) loads programs, runs development tools, serves files and terminals, and queues the single-user machine among many investigators, connected by a 5 Mbyte/s DR-780 channel. Software had to invent data-parallel programming for a general audience: architecture-independent Parallel Pascal in 1983, then MPP Pascal exposing the grid, an assembler, and MPP Parallel FORTH with array and mask stacks. Bit-plane I/O software treated the stager as 16,384 external bit planes, giving each PE 16K bits of virtual array memory at 25 microseconds per plane versus 0.1 in real array memory — an early, explicit virtual-memory-for-accelerators trade.
+
+**The piece that makes it special**
+
+The special piece is the pairing of bit-plane arithmetic with a hardware corner-turner — data layout is half the architecture. One-bit PEs are what buy 16,384 of them with 1980 LSI, converting word length from a hardware constant into a cycle count chosen per operation: 4-bit pixels, 12-bit integers and 32-bit floats run at natural cost, Boolean logic at 55 billion ops/s. But bit planes are hostile to a word-oriented host, so Batcher's staging memory — sub-stagers transposing inside words, banked main stager across words, adder-swap generators making strided access conflict-free — is a complete layout-conversion pipeline at line rate. The G mask completes the trio: the one bit of per-element autonomy in a lockstep machine, from which conditionals, sorting, routing and extrema are built with the sum-or wire. Modern accelerators rediscover all three — lane masks, variable precision, DMA transpose engines — usually one at a time.
+
+**The architecture**
+
+The mechanism is bit-plane SIMD with a hardware data-layout engine in front of it. Programs live in the ACU, never in PE memory: the MCU executes scalar code and queues calls; the PECU runs microcoded routines that broadcast one control word and one memory address to all 16,384 PEs per 100 ns cycle, so an array instruction issues nearly every cycle; the IOCU independently shifts bit planes through the S registers. Each PE sees its 1,024 bits as 1,024 bit planes shared conceptually across the array — bit i of every element at address i — so adding two 8-bit arrays is nine broadcast cycles of full-adder operation (eight operand bits plus carry-out), with the variable-length shift register recirculating operands for multiply, divide and floating-point alignment/normalisation. The G mask bit, computed from the data itself, gates the arithmetic and routing clocks per PE, so conditional code runs as masked passes over the whole array. Neighbour communication slides the entire P-register plane one step NEWS per cycle (aggregate internal bandwidth quoted at 20 Gbyte/s); global questions — any responder? maximum? minimum? — collapse through the inclusive-OR sum-or tree to a single wire into the ACU, which iterates bit by bit for extrema. Data enters through the staging memory: host words are permuted by perfect-shuffle networks, transposed in the 1-bit-word sub-stagers, stored as 64-bit words (+8 ECC bits) across interleaved banks addressed by adder-swap generators, then read out along a different index ordering and slid into the array from the west, 128 bits per cycle. Computation, staging transfers and host I/O overlap because the controllers are asynchronous.
+
+**How work flows through it**
+
+- Stage: Host data (a Landsat scene, a grid, a key array) is written into staging memory through the input port: perfect-shuffle networks permute bits within host words and the input sub-stager reformats them toward main-stager word format, while the MCU loads the application program and queues its first calls.
+
+- Corner-turn: The main stager stores 64-bit words (+8 ECC bits) across interleaved banks; reading back with different address parameters (A..F) and permutation-network settings re-indexes the array — rows become columns, pixels become bit planes — at 80 Mbyte/s without touching the host CPU.
+
+- Slide in: The IOCU shifts bit planes from the stager's output sub-stager into the array's S registers from the western edge, 128 bits per 100 ns cycle, and stores them into PE RAM at broadcast addresses; a full 128x128 plane lands in 128 cycles, overlappable with computation.
+
+- Masked compute: The PECU broadcasts microcoded routines: bit-serial arithmetic through A/B/C and the shift register, Boolean logic in P, with the G mask gating clocks so only selected PEs participate; the MCU meanwhile runs scalar code and queues the next array and I/O calls.
+
+- Slide and reduce: P-register planes slide NEWS for neighbour exchange (stencils, sorting, routing), edge connections wrapping as plane/cylinder/torus; the sum-or tree answers global questions — any responder, then bit-by-bit maximum/minimum — on one wire into the ACU.
+
+- Slide out: Result planes shift east through the S registers into the output sub-stager, are corner-turned back to word format in the main stager, and return to the VAX host — the 5 Mbyte/s channel, not the array, setting the end-to-end pace users complained about.
+
+**Inside the signature blocks (Level-2)**
+
+#### PE array — bit-serial datapath, G mask and NEWS plane motion
+
+**Internal organisation:** Sub-blocks per PE (patent Fig.2 / NASA Fig.2): P register with input logic (all 16 Boolean functions of P and data-bus bit D, plus neighbour receive via a 4-way multiplexer); arithmetic unit of A, B and C (carry) registers, full adder (gates 94-100 in the patent) and 30-stage variable-length shift register built from 16-, 8- and 4-bit sections plus two flip-flops, with multiplexers selecting lengths 2,6,...,30 (round trips 4,8,...,32 with A and B); G mask flip-flop gating arithmetic clocks (K19) and P clock (K20) separately; S I/O shift flip-flop with west-neighbour/bus input multiplexer; equivalence gate (P XNOR G) for masked negate; one-bit bidirectional data bus with six sources (RAM bit, B, C, P, S, equivalence) and destinations including RAM, A/G/S, P logic, sum-or and parity trees. Per chip: control decode L0-LF to K1-K27, clock gating, 8-input sum-or (three OR gates), 7-XOR parity tree, parity-error latch, column-disable/bypass gates. RAM is off-chip: 1,024 bits per PE plus a ninth parity RAM per group in the patent description.
+
+**Trace:** Trace: Adding two 8-bit integer arrays X and Y (9-bit sums) already resident in PE RAM, then keeping only sums above a threshold — the canonical MPP operation: 1. Broadcast setup MCU queues the add call; PECU microcode clears C (carry) in all PEs (K13) and sets operand addresses; every PE will read bit 0 of X and Y at the same broadcast addresses. Mask G is set to 1 everywhere (unmasked pass). 2. Bit cycle 0 Cycle 1: X bit 0 is read onto the data bus into P (or A via bus input); Y bit 0 enters the adder path. The full adder forms sum = A xor P xor C and carry = AP or PC or AC; sum clocks into B, carry into C. B is written to the result bit-plane address. All 16,384 PEs do this simultaneously on their own pixels. 3. Bits 1-7 Seven more broadcast cycles repeat with addresses incremented by the PECU's address registers — an array instruction nearly every 100 ns cycle, no per-PE fetch. Carry ripples through time (C register), not space, which is why 8-bit adds run at 6,553 MOPS: 16,384 PEs / 9 cycles / 100 ns is about 18.2 billion bit-steps, and the published rate implies roughly 25 cycles per add including operand fetch/store overhead in the microcoded routine. 4. Carry-out and compare A ninth cycle writes the carry-out as sum bit 8. A masked compare routine then computes (sum > threshold) bit-serially from the most significant bit, leaving the Boolean result to be loaded into G: PEs above threshold get G=1, the rest G=0. 5. Masked pass Subsequent instructions run with K19/K20 masking enabled: arithmetic and P clocks reach only G=1 PEs, so e.g. a classification label is written only where the threshold was exceeded; complementing G and re-running handles the else branch. Both branches cost full-array time — the SIMD tax, paid knowingly. 6. Neighbour slide If the algorithm needs neighbour sums (smoothing, contextual classification), the P plane slides one step north/east/west/south per cycle, edges wrapping per the configured topology; four slides fetch four neighbours, each then added bit-serially. Aggregate plane motion is the quoted 20 Gbyte/s internal bandwidth. 7. Global check To ask 'did any PE exceed?' the result bit is driven onto the data bus and the sum-or tree ORs all 16,384 bits to one wire into the ACU in a cycle; maximum/minimum iterate this from the top bit down, masking out losers via G each round.
+
+**Bottleneck relieved / created:** Relieves: the von Neumann / memory-bandwidth bottleneck for regular data — operands never leave the PE, there is no instruction fetch per element, and precision costs exactly its bit count, so image logic and short integers run at rates no 1983 word machine approaches. Creates: three new bottlenecks. First, serial depth — 32-bit floating point pays ~38 cycles per add (430 MOPS) and multiply is quadratic in bits, so wide arithmetic is merely competitive. Second, lockstep divergence — masked-off PEs still consume the cycles, and data-dependent control is paid as whole-array passes. Third, capacity and locality — 1,024 bits per PE was, in the working group's words, the system's major bottleneck, forcing bit-plane paging to the stager; and communication is nearest-neighbour only, so global data motion is O(distance) plane slides with the sum-or wire as the sole global shortcut.
+
+**Governing numbers:** Published: 16,384 active PEs (128x128), physical 128x132; 1,024 RAM bits/PE, 2 Mbytes aggregate; 100 ns cycle; 8 PEs/chip (2x4), HCMOS, RAM separate; shift register 30 stages, selectable round trips 4-32; six 1-bit registers; data bus 1 bit, six sources; control L0-LF in, K1-K27 internal; sum-or 8-input on chip into 2,048-input external tree; array I/O 128 lines, 10 MHz column rate, 1.28 Gbit/s maximum (patent) / 0.64 Gbit/s supported at Goddard (NASA summary); rates 6,553/4,428/430 MOPS adds and 1,861/910/216 MOPS multiplies (8/12-bit int, 32-bit FP); internal plane-motion bandwidth 20 Gbyte/s quoted by Dorband. Not published in sources read: PE chip transistor count, die size, process geometry, power, exact microinstruction width.
+
+**Sources:** US Patent 4,314,349 (PE, sum-or/parity, bypass, shift-register lengths); NASA TM-87819 Appendix E (HCMOS, topology, rates table, sum-or); Dorband 1987 (registers, NEWS, G/S, 20 Gbyte/s, sorting); Dorband N87-26565 (mask stack, variable precision).
+
+#### Staging memory + ACU — corner-turning, sub-stagers and queued control
+
+**Internal organisation:** Sub-blocks: input/output ports with perfect-shuffle A/B networks (128-bit buses, two control bits selecting identity/shuffle/shuffle-squared/inverse) and selection gates steering ARU, host (32-bit interface) or PDMU (16-bit) streams; input and output sub-stagers, each 16 Kbytes as 128 ECL RAM banks of 1,024 bits, one-bit words, flip network permuting 128-bit buses under a 7-bit control, address generator producing 128 ten-bit addresses every 50 ns from page/mode/local parameters (P/M/A) using the XOR bank rule bank = row xor column, giving 128 access modes from column (M=0) to row (M=127); main stager of N=4/8/16/32 interleaved DRAM banks (16 installed, 2 Mbytes each), 64-bit words + 8-bit SECDED ECC, input/output permutation networks (three stages: conditional 16-swap, multiply-by-odd-B modulo 32, end-around shift by A), and the main address generator — 31 adder-swap circuits in five levels computing 32 addresses A+Bi0+Ci1+Di2+Ei3+Fi4 and routing each to its bank, with a 9-bit field generating per-bank enable masks for partial reads/writes. Control: MCU/PECU/IOCU with queued calls; staging-memory manager software exposing up to 28 array indices, read in one order, out in another.
+
+**Trace:** Trace: Loading a Landsat scene (patent example: 2,340 lines x 3,240 pixels, 32 bits/pixel as four 8-bit bands) so the ARU can read 128x128 sub-scenes as bit planes: 1. Host ingress The VAX streams pixels line by line over its 32-bit interface (about 8 Mbyte/s maximum burst in the patent; 5 Mbyte/s DR-780 channel in the installed system). Perfect-shuffle networks permute bits within each byte — six rearrangements are provided — so downstream formats line up. 2. Input sub-stager transpose The input sub-stager stores 128-bit groups into its XOR-banked ECL RAM in one access mode and reads them out in another, transposing inside what will become 64-bit main-stager words; with sub-stagers on both sides the patent's example needs only 1.25 Kbytes of sub-stager capacity versus 64 Kbytes or 1,620 Kbytes with one. 3. Main-stager write Thirty-two 64-bit words at a time pass the input permutation network into 32 banks (16 populated in the installed machine, transfers repeated with flip-control XORs to cover inactive lines). The adder-swap generator computes all bank addresses in 800 ns; ECC check bits are generated by trigger flip-flops as data streams 4 bits per 100 ns phase. 4. Re-indexed read To extract a sub-scene, software sets address parameters for column/bit-plane order; the generator produces the strided address set conflict-free (constraints B odd, C=2B, D=4B, E=8B or 8B+16, F=16 modulo 32 guarantee distinct banks), words emerge through the output permutation network in order, single-error-corrected. 5. Output sub-stager + slide-in The output sub-stager transposes back to 128-bit columns — one bit from each of 128 lines — and the IOCU slides each plane into the S registers from the west at 128 bits per cycle while the PECU may already be computing on earlier planes; input and output staging proceed simultaneously for 160 Mbyte/s aggregate. 6. Overlap and queueing Throughout, MCU scalar code, PECU array routines and IOCU channel programs run asynchronously with queued calls, so the next scene tile stages while the current one computes — until the host channel, an order of magnitude slower than the stager, becomes the pacing item.
+
+**Bottleneck relieved / created:** Relieves: the format mismatch that would otherwise destroy the array — without hardware corner-turning, either host writes or ARU reads access one useful bit per word and bandwidth collapses 64:1 (160 to 2.5 Mbyte/s in the patent's worked example). It also relieves capacity: 32 Mbytes of stager behind 2 Mbytes of array memory, exposed as virtual bit planes. Creates: complexity and a new pacing bottleneck — the staging manager's multidimensional addressing is powerful but, users reported, data I/O remained difficult to program; and the whole 160 Mbyte/s apparatus hangs off a 5 Mbyte/s host channel, so end-to-end throughput for large data sets is host-bound (a 90-second midnight job could take an hour at prime time, per the working group). The stager also cannot do sub-word access in the main banks without destroying ECC — hence the sub-stagers' existence.
+
+**Governing numbers:** Published: 32 Mbytes installed (16 banks x 2 Mbytes), upgradable 64; 80 Mbyte/s per direction, 160 aggregate; 128 lines to ARU; patent family N=4/8/16/32 banks, bank words 16K/64K/256K, 64+8-bit ECC words, each bank 5 Mbyte/s input, major cycle 1.6 us (800 ns write + 800 ns read, refresh inside), address generation 800 ns with 4-bit arithmetic at 100 ns clock, addresses to 32 bits (23 needed); sub-stagers 16 Kbytes each, 128 banks x 1,024 ECL bits, 128-bit buses at 10 MHz, 50 ns write/read oscillation, 128 access modes, 17-bit bit address (3 page + 7 row + 7 column); host interface 32-bit ~8 Mbyte/s burst (patent) / 5 Mbyte/s DR-780 (installed); PDMU interface 16-bit, 20 Mbyte/s path rate; staging manager up to 28 indices; virtual array memory 16K bits/PE at 25 us/plane vs 0.1 us. Not published in sources read: ACU program-memory sizes, microinstruction format/width, queue depths.
+
+**Sources:** EP 0117220 A2 / US priority 468028, Batcher staging-memory patent (banks, adder-swap generator, permutation networks, sub-stagers, shuffles, ECC, Landsat example); NASA TM-87819 App. E (32 MB, 80 MB/s path, corner turning, host channel, virtual memory); Dorband 1987 (16 banks, 160 MB/s aggregate, 28 indices, bit-plane I/O).
+
+**Down to the primitives (Level-3)**
+
+#### PE array primitives
+
+The PE is built from the smallest useful set of primitives, replicated 16,384 times; parameters are patent/NASA-published where stated.
+
+- Full adder (1-bit, carry in C register): Adds A + P + carry each cycle; sum to B, carry to C. Bit-serial arithmetic means this single adder, time-multiplexed over operand bits, replaces a whole ALU — width is cycle count.
+
+- Variable-length shift register (30 stages): Recirculating operand store for multiply/divide/FP alignment; multiplexer taps select 2/6/.../30 stages (round trips 4-32) so operand length matches the data, not a fixed word.
+
+- Single-bit registers A/B/C/P/G/S (flip-flops): A/B/C: arithmetic pipeline; P: logic accumulator + routing; G: mask/predicate; S: I/O shift. Six bits of state per PE is the entire register file.
+
+- Logic unit (16 Boolean functions): Generates all sixteen functions of P and data-bus bit D via J/K input selection on the P flip-flop — AND/OR/XOR/NOT and complements for image logic at full array rate.
+
+- One-bit bidirectional data bus + source multiplexer: Six sources (RAM, B, C, P, S, P-xnor-G equivalence) to multiple destinations per cycle; transmission-gate drivers (K14/K15 in patent) share one wire between RAM and datapath.
+
+- Private RAM, 1,024 bits/PE (off-chip) + parity RAM: Operand/result store addressed by broadcast address — no per-PE address generation; a ninth RAM holds parity for error detection. Aggregate 2 Mbytes as 1,024 bit planes.
+
+- NEWS routing multiplexer + edge switches: 4-way mux selects which neighbour's P bit to receive; edge connections reconfigure plane/cylinder/torus. Plane slide is the only inter-PE primitive — no packets, no arbitration.
+
+- Sum-or OR-tree + parity XOR-tree (reduction): 8-input on-chip OR into 2,048-input external tree = global any-responder wire; 7-XOR parity tree + latched error flip-flop localises faults for column bypass.
+
+No FIFO, CAM, crossbar, multiplier array or barrel shifter exists in the PE — their absence is the design. Parameters not published in sources read: RAM chip organisation/speed grade, bus driver sizing, clock distribution/skew budget across 2,048 chips.
+
+#### Staging memory + ACU primitives
+
+Where the PE minimises, the stager spends: banked DRAM, permutation networks and address arithmetic, all parameterised in Batcher's patent.
+
+- Banked DRAM main stager (16 banks installed; 4/8/16/32 family): Interleaved banks hold 64-bit words + 8 ECC bits; address modulo N selects bank, so 32 strided accesses proceed conflict-free in parallel. Dynamic MOS RAM with refresh inside the 1.6 us major cycle.
+
+- Adder-swap address generator (31 circuits, 5 levels): Each circuit forms X and X+Y and swaps outputs on a test bit; the tree computes 32 addresses A+Bi0+...+Fi4 and routes each to the bank matching its low bits — strided access generation as a sorting-like network.
+
+- Permutation networks (input/output, 3 stages): Route each word to/from its bank: conditional 16-swap, multiply-by-odd-B modulo 32 (via 3^y shift circuits), end-around shift by A. Four-bit-wide paths, 16 phases of 100 ns per 64-bit item.
+
+- Sub-stager ECL RAM banks (128 x 1,024 bits, 1-bit words): XOR bank rule (bank = row xor column) makes any row, column or mixed 128-bit access conflict-free across all 128 banks; flip network permutes the 128-bit bus under 7-bit control. 50 ns write/read oscillation.
+
+- Perfect-shuffle networks A/B (128-bit): Riffle-shuffle permutations built from 4-place end-around shifters, swap circuits and bypass lines; two control bits select identity/shuffle/shuffle^2/inverse for byte-bit rearrangement at the ports.
+
+- ECC generator/checker (8 check bits, SECDED): Check bits are XORs of patterned data-bit subsets, generated by trigger flip-flops streaming 4 bits per phase; single-error correction, double-error detection per 64-bit word.
+
+- Enable-mask generation (9-bit field arithmetic): Spare high bits of address parameters compute per-bank enable masks in the same adder-swap pass, masking partial-block writes and error-checking of unwritten banks.
+
+- ACU counters/queues (PECU 8 inc/dec registers; MCU call queues): Eight simultaneously incrementing/decrementing address registers sustain one array instruction per cycle; queued MCU-to-PECU/IOCU calls decouple scalar, array and I/O control. Queue depths unpublished.
+
+Credit counters, CAMs and packet FIFOs are absent — flow control is synchronous scheduling by the three controllers. Unpublished in sources read: ACU memory sizes, microinstruction width, queue depths, stager control-store organisation.
+
+**Down to the gates (Level-4)**
+
+#### PE array — down to the gates
+
+Unusually, the PE patent publishes gate-level detail (JK flip-flops, transmission gates, NAND clock gating), so chip-specific facts and textbook construction can be separated cleanly.
+
+- Full adder — patent gates 94-100; textbook decomposition: Chip-specific: sum B = A xor P xor C built as (A xor P) xor C; carry uses the JK flip-flop's own recurrence C = APC or (A or P)C, saving feedback gates. Textbook: a full adder is two half adders (XOR+AND) plus OR, ~28 transistors in static CMOS.
+
+- Registers A/B/C/P — JK flip-flops (patent); G/S — D flip-flops (patent): Chip-specific: B, C, P are JK flip-flops whose J/K inputs absorb logic functions (P gets all 16 Boolean functions from J/K selection alone); G and S are D flip-flops. Textbook: a JK/D flip-flop is two cross-coupled latch stages (master-slave), roughly 20-28 transistors in a standard-cell library; HCMOS implementation details unpublished.
+
+- Shift register stages + tap multiplexers — textbook: Generic: each stage is a D flip-flop (two latch stages) or dynamic latch; 16/8/4-bit sections plus two flip-flops make 30 stages, with 2:1 muxes (transmission-gate pairs, 2 transistors per leg, or NAND/NOR trees) selecting bypass taps for lengths 2-30. Patent publishes the sectioning and mux control K1-K4, not cell design.
+
+- Data-bus transmission gates — patent: Chip-specific: P-to-bus and equivalence-to-bus transfers use bidirectional transmission gates enabled by K14/K15 — a complementary NMOS/PMOS pair per gate (textbook: 2 transistors) passing either direction, which is what makes a one-wire bidirectional bus practical.
+
+- Logic/routing input gates — patent: Chip-specific: neighbour data enters P through inverter + NAND gates 130/132 applying true/complement to J/K under K7; K8-K11 select 0/1/D/not-D for J and K independently. Textbook NAND2 = 4 transistors, inverter = 2.
+
+- Mask clock gating — patent: Chip-specific: K19/K20 AND the arithmetic/P clocks with G (clock = enable and main clock, via inverters + NAND as in the patent's S-CLK/G-CLK examples), so masked PEs literally receive no clock edge — clock gating as predication, decades before it was a power technique.
+
+- Sum-or / parity trees — patent gate counts: Chip-specific: on-chip sum-or is three OR gates for eight inputs; parity tree is seven XOR gates; outputs share one pin through a gating matrix multiplexed by K27. Textbook OR = NOR+inverter (6 transistors for 2-input), XOR ~6-12 transistors as a complex gate.
+
+- RAM cells — textbook (chip organisation unpublished): Generic: the off-chip 1,024-bit RAMs and parity RAM are commercial parts; textbook SRAM cell = 6 transistors (cross-coupled inverter pair + 2 access devices) with row decoder, column muxes and sense amplifiers; DRAM cell = 1 transistor + capacitor. Which the PE RAM used is not stated in sources read — do not assume.
+
+Transistor counts above are textbook-standard cell constructions, not MPP chip facts; the patent's gate/flip-flop topology is chip-specific. No netlist, die photo measurements or process geometry were read.
+
+#### Staging memory + ACU — down to the gates
+
+The staging patent is equally concrete — adder-swap circuits, ECL sub-stager RAM, DRAM banks with ECC — with cell-level detail again textbook-generic.
+
+- Adder-swap circuit — patent structure, textbook gates: Chip-specific: an adder forms X+Y while a swap network (2:1 muxes) routes X/X+Y to upper/lower outputs on a test bit; 31 such circuits in five levels. Textbook: the adder is a ripple/carry-lookahead chain of full adders (XOR/AND/OR gates), each mux a transmission-gate pair or NAND tree; 4-bit-wide arithmetic at 100 ns phases is patent-published.
+
+- Main-stager DRAM banks — patent + textbook cell: Chip-specific: dynamic MOS RAM, 64-bit words + 8 ECC bits, refresh within the 1.6 us major cycle, 4 bits per 100 ns phase per bank interface. Textbook DRAM cell = 1 access transistor + storage capacitor, with row decoder (AND/NOR tree), sense amplifiers (cross-coupled inverters) and column muxes.
+
+- ECC check-bit flip-flops — patent: Chip-specific: check bits C0-C7 are trigger (toggle) flip-flops complemented when selected data-bit subsets have odd parity — XOR trees feeding T inputs; C0-C3 patterns are just the binary phase count. Textbook T flip-flop = D flip-flop with XOR feedback, ~24-32 transistors.
+
+- Sub-stager ECL RAM — patent + textbook: Chip-specific: fast ECL RAM chips, 1,024 bits per bank, 128 banks, 50 ns write/read oscillation. Textbook ECL cell/gates use differential pairs with emitter followers — faster and far more power-hungry than CMOS; exact cell unpublished.
+
+- Flip / permutation / shuffle networks — textbook muxes: Generic: every stage is 2:1 swap circuits — pairs of transmission gates or NAND-based muxes — wired in fixed patterns (16-swap, multiply-by-B shifts, end-around shift, riffle shuffle); control bits select straight/cross. Patent publishes the permutation algebra, not gate sizing.
+
+- Address-parameter registers + selector — textbook: Generic: A-F parameters are held in registers (D flip-flop banks) and time-multiplexed between write and read accesses by a selector switch (mux tree); 32-bit values stream 4 bits per phase. Widths patent-published; cell design textbook.
+
+- Write-mask / enable logic — patent: Chip-specific: 8 write-mask lines drive sub-stager bank write-enables in groups of 16, generated from flip-control bits XORed with repetition index; main-stager enables come from the 9-bit mask field. Textbook: XOR = complex gate ~6-12 transistors, AND gating per bank.
+
+- ACU sequencers/counters — textbook: Generic: PECU microcode sequencing is a control store (ROM/RAM array: decoder + stored bits + sense/output muxes) addressed by a micro-PC counter (flip-flops + incrementer adder tree), with eight up/down address counters (flip-flops + adder/subtractor + mux). Actual widths/depths unpublished in sources read.
+
+As with the PE, topology and timing are patent-published; transistor counts and cell structures are textbook-standard and labelled as such, never chip facts.
+
+**Key numbers**
+
+- Identity/dates: Goodyear Aerospace for NASA Goddard; construction begun 1979 to government specification; delivered May 1983; Batcher design papers 1979-1982 (IEEE Trans. Computers C-29, Sep 1980, pp.836-840); Potter (ed.), The Massively Parallel Processor, MIT Press 1985
+
+- Array: 16,384 active PEs, 128x128, nearest-neighbour (NEWS) mesh; physical array 128 rows x 132 columns of PEs (64x33 chips) — one spare chip-column bypassed for fault tolerance; programmable edges: plane / horizontal or vertical cylinder / torus (spiral/helix also described)
+
+- PE: bit-serial, 1,024 bits private RAM per PE (2 Mbytes aggregate = 1,024 bit planes of 128x128); six 1-bit registers A/B/C/P/G/S; 30-stage variable-length shift register (round-trip lengths 4,8,...,32); full adder; all 16 Boolean functions; one-bit bidirectional data bus
+
+- PE chip: 8 PEs as 2x4 subarray on custom HCMOS IC (NASA technical summary; 'silicon-on-sapphire' in secondary accounts is disputed), RAM on separate chips; on-chip control decode (L0-LF in, K1-K27 out), 8-input sum-or tree feeding a 2,048-input external OR tree, parity tree with latched parity-error flip-flop
+
+- Cycle: 100 ns (10 MHz) array clock; array instruction issued nearly every cycle; PECU has 8 registers each simultaneously incrementable/decrementable
+
+- Raw rates (NASA table): 8-bit integer add 6,553 MOPS, 12-bit add 4,428, 32-bit FP add 430; 8-bit multiply 1,861, 12-bit multiply 910, 32-bit FP multiply 216 MOPS; Dorband: 163 billion bit ops/s, 55 billion Boolean ops/s, 12 billion 4-bit adds/s, 5 billion 4-bit multiplies/s, 420M FP adds/s, 215M FP multiplies/s (rounding/generation differences vs table)
+
+- Communication: NEWS plane slide, aggregate internal transfer quoted 20 Gbyte/s (sorting using ~50%, 10 Gbyte/s; 32,768 32-bit keys sorted in 13 ms, 512K 28-bit keys in 1 s, per Dorband); sum-or tree single-wire global reduction into ACU
+
+- Staging memory: 32 Mbytes installed, 16 banks x 2 Mbytes, upgradable to 64 Mbytes; 80 Mbyte/s each direction to/from ARU, 160 Mbyte/s aggregate simultaneous; 128 parallel lines to array (1.28 Gbit/s upper limit, 0.64 Gbit/s supported at Goddard per NASA summary); patent family: N=4/8/16/32 banks, 64-bit words + 8-bit ECC (SECDED), 1.6 us major cycle (800 ns read + 800 ns write), sub-stagers 16 Kbytes each, 128-bit buses at 10 MHz, 50 ns internal write/read oscillation
+
+- Host/control: ACU = MCU (scalar, program memory, queued calls) + PECU (microcoded array routines) + IOCU (S-register I/O channel programs); host VAX-11/780 via 5 Mbyte/s DR-780 channel (patent-era PDMU: PDP-11/34 class; host interface 32-bit, ~8 Mbyte/s max burst in staging patent); single-user machine, queued access
+
+- Software/limits: Parallel Pascal (1983), then architecture-dependent MPP Pascal, assembler, MPP Parallel FORTH (operational Dec 1986); >270 microcoded subroutines define the effective instruction set; bit-plane I/O gives 16K bits virtual array memory per PE at 25 us vs 0.1 us per bit plane; working group: 1 Kbit/PE and host I/O the major bottlenecks
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) bit-plane SIMD at 16,384-wide scale — one-bit PEs, variable precision as cycle count, G-mask predication; (2) data layout as architecture — staging-memory corner-turning, sub-stager transposes and adder-swap multidimensional addressing; (3) plane-motion communication — NEWS slides plus a one-wire sum-or global reduction instead of a network; (4) fault tolerance by column bypass with a spare chip-column, keeping a square array from imperfect LSI; (5) three asynchronous queued controllers (scalar/array/I/O) so control parallelism matches data parallelism. Limits & tradeoffs: 1 Kbit per PE starved real applications and forced bit-plane paging; nearest-neighbour-only communication makes global motion O(distance) slides; masked divergence pays full-array time for both branches; wide/floating arithmetic is only competitive, not dominant; the 5 Mbyte/s VAX host channel throttled the 160 Mbyte/s stager; single-user queued access and an unoptimising Parallel Pascal (overheads measured at 2x FP, 4-5x short integers, 40x logic) taxed programmability. Lineage: from Goodyear's STARAN associative array (4x256 one-bit PEs, flip network) and Batcher's sorting-network work, through the MPP (1979-83) to NASA's Blitzen miniaturisation (128 PEs/chip) and MasPar MP-1/MP-2, which commercialised the same 128x128 data-parallel shape with 4/32-bit PEs and floating point; conceptually ancestral to GPU lane masking, data-parallel languages and accelerator DMA/transpose engines. One-line summary: the MPP proved that 16,384 one-bit processors plus a hardware transpose engine could outrun supercomputers on regular data — and that feeding them, not computing, is the hard problem.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) PE count — 16,384 active (128x128) vs 16,896 physical (128x132 including the spare chip-column); MIT Press blurb's '16,834 processing units' is a typo, and Stanford's survey transposes the spare dimension ('128-row by 132-row', redundant 'rows') where the PE patent says 128 rows x 132 columns with column bypass. (2) PE chip technology — NASA technical summary says HCMOS; Wikipedia/secondary accounts say silicon-on-sapphire; entry follows NASA and flags the conflict. (3) Rates — NASA table 430/216 MOPS FP add/multiply vs Dorband's rounded 420/215; 'over 6 billion 8-bit operations' (MIT) vs table 6,553 MOPS 8-bit adds; billion-ops claims must name operand width. (4) Staging bandwidth — 80 Mbyte/s per direction / 160 aggregate is the stager-ARU rate; Goddard supported 0.64 of the 1.28 Gbit/s line limit, and the host channel was 5 Mbyte/s, so end-to-end figures differ by 32x depending on segment. (5) Landsat classification '18 seconds vs 7 hours on VAX' is secondary (Aviation Week via Wikipedia); NASA Spinoff says 'about 20 seconds' vs 'hours' — entry does not rely on the precise pair. (6) Delivery 1983 (May) vs one 1987 survey's 'delivered to NASA in 1982' and retrospective tables dating MPP 1977/1981 — construction from 1979, delivery May 1983 is the primary-source line. (7) '35 shift registers' (secondary) vs six 1-bit registers + 30-stage shift register (Dorband/patent) — a counting-convention artefact. No PE-chip transistor count, die size, process node or power figure was found in primary sources read; L3/L4 say so.
+
+**Fact records**
+
+86 fact records appended to fact-records.json in the same run ({'verified': 74, 'disputed': 5, 'corrected': 1, 'unverifiable': 6}); exact quotes live-read from Dorband 1987, NASA TM-87819 Appendix E, US Patent 4,314,349, EP 0117220 staging-memory patent, Dorband N87-26565, NASA Spinoff 1991 and Stanford CSL-TR-86-307; secondary-only figures recorded disputed/unverifiable.
+
+### ICL Distributed Array Processor (DAP) — 4,096 Bit-Serial PEs as Intelligent Main Store (1980)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The ICL Distributed Array Processor (DAP), designed at ICL Stevenage by Stewart Reddaway with David Hunt and Peter Flanders, turned main store itself into the computer: a 64x64 array of 4,096 one-bit processing elements (PEs), each with 4,096 bits of private semiconductor store, attached to an ICL 2900 mainframe that saw the whole array as a 2-megabyte bank of ordinary memory. Announced 6 April 1978 with first delivery scheduled for 1979 to Queen Mary College, London, the production machine is dated here to its 1980 installation (the 1979 delivery claim is disputed; see notes). A 32x32 Pilot DAP with 1Kbit per PE had been working for about two years by May 1978. Every PE is almost nothing — Q, C and A one-bit registers around a full adder — yet 4,096 of them in lockstep, fed by nearest-neighbour links plus row and column highways to the Master Control Unit, made word length a software choice and precision a cycle count. Edinburgh ran two for lattice QCD and statistical physics at about 20 megaflops on many problems; the design then lived on through AMT DAP 500/600 workstation machines and Cambridge Parallel Processing Gamma systems into the mid-1990s.
+
+Why it matters: the DAP is the commercial proof that massive fine-grained parallelism was a product, not only a research machine — often called the world's first commercial massively parallel computer, a claim kept here as disputed because 'commercial' and 'massively' do the work in that sentence. Its deeper lesson is balance. Reddaway's 1973 design study argued the store should be adapted to array processing rather than the processor adapted to arrays: serial PEs are so cheap in gates, pins and board types that logic costs little beside the semiconductor store it sits in, and bit organisation lets each variable use exactly the precision it needs — 3-bit exponents, 12-bit differences, one-bit logicals — instead of padding to 32 or 64 bits. That made the DAP unexpectedly strong on 'dirty' problems full of data-dependent decisions: activity masking turns conditionals into single-bit logical operations, the cheapest thing the hardware does, so Monte Carlo, QCD, Ising models, image work and searching ran far better than floating-point ratings suggested. The row/column highways are the other lasting idea: a second, associative-style network over the mesh, anticipating the broadcast/reduction paths every later SIMD and GPU design needs. And its two-decade commercial afterlife — SSI, LSI, then VLSI AMT and Gamma generations, finally adding an 8-bit coprocessor beside each 1-bit PE — shows one architecture scaling by technology while the programming model stayed put.
+
+**Building blocks**
+
+- PE array — 64x64 one-bit processors in lockstep: The computational heart is a square mesh of identical one-bit processing elements, 64 by 64 in the ICL production machine and 32 by 32 in the Pilot DAP and the later AMT DAP 500 range. Each PE owns exactly one element of a DAP FORTRAN matrix, so a whole 64x64 array operation is one broadcast instruction executed 4,096 times on different data. There is no per-PE program counter, instruction fetch or local address generation: the Master Control Unit issues one address and one control word and every PE applies it to its own bit slice. That uniformity is the economy — control logic is paid for once — and also the constraint, since data-dependent behaviour must be expressed as activity masking rather than divergent control flow. Edge size is the machine's defining parameter: AMT model numbers encode it directly, 500-series meaning 2^5 and 600-series 2^6 PEs per side.
+
+- PE datapath — Q, C, A and one full adder: One PE is deliberately almost nothing: three one-bit registers and an adder. Q is the accumulator, C holds carry between bit planes, and A is the activity register whose value can veto writes to store. The adder takes Q and C (either can be forced false) plus a third input chosen by a multiplexor from the PE's own memory via an S register, from Q or A output, from data broadcast by the MCU in row or column orientation, or from a neighbour's carry output, with optional inversion of most sources. Sum and carry-out are clocked back to Q and C or written to memory. Multi-bit arithmetic is a loop over bit planes, LSB first, so precision is a cycle count: a 1-bit logical operation costs one cycle, a 32-bit floating multiply hundreds. The 1973 design also had P operand and B address-bit registers; the commercial PE settled on Q/C/A.
+
+- Array store — bit planes distributed through memory: Each PE has a private column of semiconductor store — 1Kbit in the Pilot, 4Kbit per PE in the ICL machine as delivered at Queen Mary and later 16Kbit there, at least 32Kbit per PE in AMT machines and 128Kbit to 1Mbit in Gamma — and the columns together form a three-dimensional block best read as stacked bit planes. One plane is the same address bit in every PE: a 64x64 sheet. Matrix (vertical) mode stacks a word's bits down one PE's column across successive planes; vector (horizontal) mode lays successive bits along one store row. Because every PE reads or writes its own bit simultaneously, one instruction moves a whole plane — 4,096 bits on the ICL machine — and bandwidth scales with array size instead of funneling through a memory bus. The store is not behind the processors; distributed through it, they are the memory's own logic.
+
+- NEWS mesh — plane shifts with programmable edges: Each PE connects to its four nearest neighbours, north, south, east and west. A shift instruction moves the Q register plane one step in a chosen direction, every PE sending and receiving at once, which is how stencils, lattice updates and image neighbourhoods exchange boundary data. What happens at the array edge is part of the instruction, not the wiring: cyclic geometry wraps the plane around the same row or column, planar geometry feeds zeros in and collects what leaves, and row and column geometry can be set independently. Reddaway's 1973 study described richer geometries still — linear continuation onto the next line, half-row '2-D' geometry, 32 program-set combinations — of which the commercial machine kept the essential cyclic/planar choice. Long-distance movement is repeated shifts, so communication cost grows with distance, the mesh's fundamental tax.
+
+- Row and column highways — broadcast, extract, reduce: Above the mesh sits a second network with no analogue in a plain torus: row and column highways connecting every PE to edge registers in the MCU. Bit n of an edge register can be broadcast to every PE in row n (or column n), copying a 64-element vector across the whole array in one instruction; conversely one row or column can be extracted into the register, or all rows or columns ANDed or ORed together into it — a whole-array associative test in a few cycles. Parkinson stressed these are not buses but multi-way OR gates, which is what gives the DAP associative-processor properties: find any responder, test convergence, select by content. Using the same edge registers for both orientations also corner-turns data between row and column form. This broadcast/reduce layer is half the architecture's character.
+
+- Master Control Unit — broadcast control and edge registers: The MCU is the only conventional processor in the array system: it fetches and decodes APAL instructions, generates the single array-store address broadcast to all PEs, executes scalar and control instructions itself, and holds the registers that face the array. In the ICL machine eight 64-bit MCU registers match rows or columns bit for bit; AMT and Gamma machines standardised on fourteen 32-bit general registers plus an edge register sized to the array edge (64 bits on a 600/4000), with hardware DO loops that step plane, row, column or word addresses each iteration — the loop that walks a word's bit planes. An instruction buffer (60 32-bit instructions in secondary accounts of the ICL machine) keeps inner bit-serial loops from refetching through the array store. Scalar work, loop counts and subroutine linkage live here, never in the PEs.
+
+- Host coupling — intelligent main store, then workstation peripheral: The original DAP's boldest system decision was to be memory: attached to an ICL 2900, the array store appeared as a 2-megabyte bank of main store, so the host loaded programs and data with ordinary stores, shared COMMON blocks with DAP FORTRAN, did all I/O, and could cycle-steal accesses — freezing the array for one clock — even while the DAP ran. When idle, the bank was simply usable memory, and more DAPs could replace more memory banks. The price was captivity: only large 2900s, initially the unpopular 2980, could host it. AMT broke that coupling, putting the array behind a host connection unit on Sun and VAX workstations with separate code memory, a 32-bit DAP bus and high-speed I/O interfaces; CPP Gamma machines kept that shape on VMEbus with fast-I/O controllers feeding array memory directly.
+
+- Software shape — matrix/vector FORTRAN over APAL: DAP FORTRAN made the hardware geometry the language: matrix variables of 64x64 and vector variables of 64, whole-array arithmetic, shift functions for neighbour motion, reductions, and mask indexing — assignment under a logical matrix, compiled to activity-plane control. Types carried their precision explicitly, INTEGER 1 to 8 bytes, REAL 3 to 8 bytes, LOGICAL a single bit, because on bit-serial hardware precision is literally time and store. Array programs ran as subroutines of host FORTRAN, which handled I/O and scalar logic. APAL, the assembly language underneath, exposed planes, highways, activity and DO loops directly, but Queen Mary experience was that floating-point users never needed it. FORTRAN-PLUS on AMT/CPP machines relaxed the fixed 64 shapes, mapping arbitrary array bounds onto the hardware, and Gamma added C++ — the model outliving three host generations.
+
+**The piece that makes it special**
+
+The special piece is processing distributed through the store, addressable in either dimension. A conventional machine adapts the processor to arrays with vector registers and wide words; Reddaway inverted it — adapt the store, sprinkling one-bit logic through semiconductor memory so every stored bit has arithmetic beside it and the array can still serve as main store when idle. Two mechanisms make it work: bit-plane organisation, which turns word length and precision into software choices paid in cycles, and the row/column highways, which give the mesh an associative second network for broadcast, extraction and whole-array reduction. Together they explain the DAP's strange performance profile: mediocre at textbook floating point, where every bit is looped through one adder, and outstanding at logical, masked, short-precision and search-like work, where one cycle does 4,096 useful things. Edinburgh's QCD and Ising results and Queen Mary's 'dirty problems' experience are that profile measured in production.
+
+**The architecture**
+
+The mechanism is bit-plane SIMD under one broadcast instruction stream. The host writes programs and data into the array store as if it were main memory; the MCU then steps through APAL instructions, each naming one bit plane (or row, column or word) and one operation for all 4,096 PEs at once. A matrix variable lives vertically: element (i,j) sits in PE (i,j), its bits stacked down that PE's private column, so a 32-bit matrix is 32 planes and an add is a short DO loop over planes, LSB first, Q holding the running sum bit and C the carry. A vector lives horizontally along a row, where hardware carry propagation between neighbouring PEs simplifies vector-mode addition. The A activity plane gates writes, so masked assignment, boundary conditions and data-dependent selection cost a logical operation, not a branch. Neighbour shifts move Q planes north, south, east or west with cyclic or planar edges chosen per instruction; the highways broadcast an MCU edge register down every row or column, extract a row or column, or reduce the whole array by AND/OR into the MCU — the associative test that ends iterations and finds responders. Precision is therefore time: a 1-bit Boolean op is one cycle at the ICL machine's 200 ns (5 MHz) clock, 16-bit fixed add about ten relative units, 32-bit floating multiply about 280, while logical and short-integer work flies. Later generations keep the model and change the constants: AMT at 100 ns with 32Kbit-1Mbit per PE, Gamma at 30 MHz with an 8-bit processor beside each 1-bit PE.
+
+**How work flows through it**
+
+- Load as memory: The host program writes data and DAP code into the array store through the 2900 memory map (or, on AMT/CPP machines, through the host connection unit), laying matrix variables vertically, one element per PE, bits stacked down each PE's column.
+
+- Broadcast one instruction: The MCU fetches an APAL instruction and broadcasts one plane address and control word; all 4,096 PEs read the same-address bit of their own columns simultaneously — a whole 64x64 bit plane moves in one 200 ns cycle.
+
+- Mask with activity: A comparison plane is loaded into the A activity registers; subsequent writes land only where A permits, so boundaries, singularities and data-dependent branches become masked assignments instead of divergent control flow.
+
+- Loop over bit planes: Arithmetic repeats LSB-first under a hardware DO loop: Q accumulates sum bits, C carries between planes, the input multiplexor selects operand planes, neighbour data or MCU broadcast; precision chosen per variable sets the trip count.
+
+- Shift and highway: Neighbour shifts slide Q planes across the NEWS mesh with cyclic or planar edges for stencil exchange; row/column highways broadcast MCU edge-register vectors to every row or column, extract results, or AND/OR-reduce the array for convergence tests.
+
+- Return through the host: Result planes are read back as ordinary memory by the 2900 (cycle-stealing if the array is still running) or transferred to the workstation host; scalar post-processing and I/O stay on the host, the array never does them.
+
+**Inside the signature blocks (Level-2)**
+
+#### PE array — bit-serial add, activity masking and plane motion
+
+**Internal organisation:** Sub-blocks per PE (AMT APAL manual Fig. 1.4; Gamma overview Fig. 2.2): Q, C and A one-bit registers, each clocked or not per instruction; a full adder fed by Q and C (either forceable false via AND gates) plus a multiplexed third input — own memory via the S register, Q or A output, MCU row/column broadcast, or neighbour carry — with XOR inversion on all sources except neighbour carry; A-register input gating that writes directly or ANDs with existing A; activity-conditional memory write implemented as read-modify-write through S; a U/D register for fast-I/O plane transfer outside the programmer's model; NEWS neighbour ports shifting the Q plane; row/column response outputs feeding the highway OR/AND reduction. The 1973 design additionally had P operand, second activity and B address-bit registers and a half-row fifth neighbour; address bits from PEs were dropped commercially and carry propagation between neighbours was added for vector mode.
+
+**Trace:** Trace: One 32-bit matrix add C = A + B over 4,096 elements, masked to elements where a logical matrix M is true, on the ICL 64x64 machine at 200 ns per cycle. Set activity The mask plane M is loaded into every PE's A register in one broadcast instruction; PEs with A inactive will have their writes vetoed for the rest of the operation. Clear carry C registers are cleared array-wide; Q is loaded with bit 0 (LSB) plane of A, one bit per PE, all 4,096 elements at once. Add plane 0 The MCU broadcasts the address of B's bit-0 plane; each PE's multiplexor selects its own store bit, the adder forms Q + C + B0, sum returns to Q, carry-out clocks into C. Store under mask Q is written to C's bit-0 plane by read-modify-write: active PEs overwrite their bit, inactive PEs keep the old value — masked assignment at plane granularity. Step the DO loop The MCU hardware DO loop increments the plane address; bits 1..31 repeat the load-add-store sequence, C rippling the carry from plane to plane inside each PE, never between PEs in matrix mode. Finish and test After 32 iterations (plus load/store overhead; secondary tables put 32-bit fixed add at about 20 relative units) the final C plane holds overflow; a highway OR-reduction can test array-wide whether any active element overflowed. Vector contrast The same add in vector (horizontal) mode lays bits along a row and uses neighbour carry propagation, so carries ripple PE-to-PE across the row instead of plane-to-plane in C — one adder chain, 64 elements at a time.
+
+**Bottleneck relieved / created:** Bottleneck relieved: memory bandwidth and word-length waste. Distributing one-bit logic through the store gives every element its own arithmetic and a private bit column, so aggregate bandwidth is a plane per cycle and precision is chosen per variable — no padding to 64-bit words, no funnel through a shared bus. Bottleneck created: serial time. Floating point and long words loop bit by bit through one adder, so 32-bit FP multiply costs roughly 280 relative units against 1 for a Boolean op, and any operation whose data is not already laid out one element per PE pays transpose, shift or highway time first. Problems that do not tile onto 64x64 waste PEs or need sheet/crinkle mappings, and masked-off PEs still burn the same cycles — activity saves correctness, not time.
+
+**Governing numbers:** Governing numbers: ICL array 64x64 = 4,096 PEs, 4Kbit store/PE as delivered at Queen Mary (16Kbit after upgrade), 2 Mbytes total, 200 ns cycle (5 MHz) set by RAM cycle time; Pilot 32x32, 1Kbit/PE. Relative instruction costs (secondary table): 1-bit Boolean 1, 16-bit fixed add 10, 32-bit fixed add 20, 32-bit FP add 180, multiply 280, sqrt 250, 64-bit FP multiply 1000. Edinburgh: about 20 megaflops sustained on many problems, over 200M single-spin updates/s, 256 boards, seven cabinets, 25 kW per machine. AMT: 100 ns cycle, at least 32Kbit/PE; Gamma: 30 MHz, 128Kbit-1Mbit/PE, 120 Gbit/s plane transfer on the 4000.
+
+**Sources:** Sources: Reddaway, ISCA 1973 design study; US patent 3,979,728; Datapro May 1978 announcement report; Parkinson, NASA N87-26555 (1987) Queen Mary experience; Physics Today Oct 1987 Edinburgh account; AMT APAL manual man005.03 ch.1; CPP Gamma IIPlus Technical Overview ch.2.
+
+#### MCU, highways and host coupling — broadcast control over intelligent store
+
+**Internal organisation:** Sub-blocks: MCU instruction fetch/decode and address generation broadcasting one plane/row/column/word address to all PEs; scalar integer unit (32-bit in AMT/Gamma) with C/V flags; register file facing the array — eight 64-bit registers on the ICL machine, fourteen 32-bit registers plus an ES-bit edge register on AMT/Gamma, the edge register living in the array support unit on Gamma; hardware DO-loop counter with address stepping of plane, row, column, word or register-bit fields; instruction buffer holding inner bit-serial loops (60 instructions, secondary); row and column highway drivers/receivers implementing broadcast, extract and multi-way AND/OR response; DAP Access Controller arbitrating host cycle-stealing on the column highway (ICL) or host connection unit, DAP bus and fast-I/O interfaces (AMT/CPP); datum/limit protection registers bounding each program's code and array-store blocks.
+
+**Trace:** Trace: A DAP FORTRAN masked stencil iteration with a convergence test, from host call to host return, on the ICL machine. Host writes operands The 2900 host stores the field arrays into the DAP memory segment with ordinary store instructions; from its side this is just writing 2 Mbytes of main store. Call the array A special call instructs the MCU to execute DAP code rather than behave as memory; the host order-code processor is free to do scalar pre/post-processing on other memory banks meanwhile. Broadcast the loop body The MCU steps its instruction buffer, broadcasting plane addresses; neighbour shifts bring north/south/east/west planes into Q, highways broadcast boundary vectors from edge registers down rows or columns. Masked update Activity planes restrict writes to interior points; boundary PEs keep their values, and planar-edge shifts feed zeros where the geometry demands it. Reduce for convergence A difference plane is OR-reduced through the highways into an MCU edge register; the MCU tests it scalarly and either loops or exits — global control decided by one associative response. Host steals results The host reads result planes back through the memory map, cycle-stealing single clocks from the array if it is still running; data integrity for protected segments is enforced by the access controller. Idle as memory When the array program ends, the same 2 Mbytes revert to ordinary main store for the 2900 — the accelerator and the memory bank are one piece of hardware.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the I/O and loading wall that strangled earlier array processors. Making the array a memory segment means loading is storing, sharing is COMMON blocks, and results are already in host address space; highways relieve the mesh's long-distance tax for broadcast and reduction. Bottleneck created: host captivity and scalar serialisation. The ICL DAP only fitted large 2900s, so its market was one unpopular mainframe range; all control, scalar arithmetic and I/O funnel through one MCU and one host, and cycle-stealing trades array cycles for host access. AMT/CPP removed the captivity with workstation hosts and fast I/O, at the cost of explicit transfers the memory-mapped original never needed.
+
+**Governing numbers:** Governing numbers: ICL host view 2 Mbyte memory bank, 64-bit host words matching DAP rows, two 32-bit instructions fetched per row, instruction buffer 60 instructions (secondary), eight 64-bit MCU registers; announced 1978 system prices £1.25M-£3M for a complete 2900 with DAP, claimed 10x array-processing power for 20-50% extra system cost (ICL via Datapro). AMT: code memory at least 0.5 Mbyte / 128K instructions, array store at least ES^2 x 32Kbit (4 Mbytes DAP 500, 16 Mbytes DAP 600 example), 32-bit synchronous DAP bus, up to four high-speed interfaces at 50 Mbyte/s. Gamma: APAL code store up to 4 Mbytes, CPAL store 65,536x32-bit, CPAL start queue depth one.
+
+**Sources:** Sources: Datapro May 1978; Parkinson N87-26555 on highways as multi-way OR gates and corner-turning; Edinburgh DAP introduction on memory-segment coupling and 5 MHz; AMT APAL manual man005.03 §1.1, 1.7-1.11; CPP Gamma overview §2 MCU/ASU/CPAL; secondary M.Phil survey for instruction buffer and cycle-stealing detail.
+
+**Down to the primitives (Level-3)**
+
+#### PE array primitives
+
+The PE is a handful of primitives replicated 4,096 times; parameters are published values per generation, never transferred between generations.
+
+- One-bit full adder (Q + C + multiplexed input): The only arithmetic primitive: sum to Q, carry to C, repeated per bit plane. AMT manual confirms Q and C feed the adder with either forceable false; precision is loop count, so adder cost is paid once per PE.
+
+- Q/C/A one-bit registers (register planes): Accumulator, carry and activity bits; across the array each forms a 64x64 register plane. Each can be clocked or not per instruction, which is how partial updates and carry retention are expressed.
+
+- Input multiplexor with XOR inversion: Selects the adder's third input and A-register source: own store via S, Q or A output, MCU row/column broadcast, or neighbour carry; inversion gives subtraction and complement logic for free on most paths.
+
+- Activity gating (AND-mask on A input, write veto): A can be ANDed with new mask data and vetoes memory writes in activity-controlled instructions, implemented as read-modify-write through S; this is predication as a primitive, one bit per PE.
+
+- NEWS neighbour shift muxes: Four one-bit ports slide the Q plane north/south/east/west; edge muxes select cyclic wrap or planar zero-feed per instruction, row and column geometry independent.
+
+- Carry-propagate chain (vector mode): Neighbour carry input lets carries ripple PE-to-PE along a row for horizontal/vector addition, complementing the plane-to-plane C-register ripple of matrix mode; added commercially to simplify vector adds.
+
+- Bit-plane SRAM column (4Kbit ICL; 32Kbit+ AMT): Private one-bit-wide store per PE, same address broadcast to all: one plane read or written per cycle. Depth is generation-specific — 1Kbit Pilot, 4Kbit then 16Kbit Queen Mary, 128Kbit-1Mbit Gamma.
+
+- Row/column response OR/AND trees: Highway reduction primitive: all rows or columns ANDed/ORed into an MCU edge register in a few cycles — associative any/none testing and responder detection without scanning PEs.
+
+No queues, FIFOs or arbiters exist in the PE: lockstep broadcast removes them. Published parameters are depths, widths and cycle times above; internal gate counts per PE are not published for production machines and are not invented here.
+
+#### MCU, highway and host primitives
+
+Control primitives are conventional but shaped entirely by facing a 64-wide array: edge-matched registers, stepping counters and response trees.
+
+- Edge register (ES bits) + highway broadcast drivers: One register bit per row/column drives the broadcast highways, copying a vector to every row or column in one instruction; 64 bits on 600/4000 machines, 32 on 500/1000.
+
+- MCU register file (8x64-bit ICL; 14x32-bit AMT/Gamma): Scalar operands, addresses, link values and modifier registers for address arithmetic; contents broadcast to or loaded from the array, zero-extended or truncated to edge width.
+
+- Address generator with DO-loop stepping counter: Adds iteration number and modifier contents to plane/row/column/word fields each pass, walking bit planes under hardware loop control; carry-propagating mode for word addressing.
+
+- Instruction buffer / code store: ICL machine buffers inner bit-serial loops (60x32-bit, secondary) to avoid refetch through array store; AMT/Gamma separate code memory, at least 128K instructions, up to 1M on Gamma.
+
+- Datum/limit protection comparators: Hardware bounds on each program's code and array-store blocks (AMT) and protected memory segments against host cycle-stealing (ICL); out-of-range access raises a run-time error.
+
+- Cycle-steal arbiter (DAP Access Controller): Grants the 2900 host single-clock accesses to array store by freezing the PEs, interleaving host transfers with array execution at a small slowdown instead of a full stop.
+
+- Host connection unit + DAP bus (AMT/CPP): 32-bit synchronous multiplexed internal bus, up to three host interfaces and four 50 Mbyte/s high-speed I/O paths on AMT; VMEbus mapping and fast-I/O controllers on Gamma.
+
+- CPAL sequencer + depth-one start queue (Gamma): Separate sequencer issuing 8-bit coprocessor instructions autonomously once started by APAL, with one queued start; APAL polls idle/queued state — the one published queue depth in the family.
+
+Queue depths beyond the Gamma CPAL start queue (one) and buffer sizes beyond those cited are not published in the sources read; none are estimated. Highway electrical detail beyond 'multi-way OR gates' is likewise unpublished here.
+
+**Down to the gates (Level-4)**
+
+#### PE array — down to the gates
+
+Production gate-level schematics are not published; what follows separates documented structure from textbook-standard cell construction, labelled as such, across SSI, LSI and VLSI generations.
+
+- Full adder — textbook gates: Textbook-standard: sum = Q xor C xor in (two XOR gates), carry = majority (three ANDs into an OR, or two half adders). The DAP-specific fact is only that one such adder per PE, with Q/C registers, is the whole ALU.
+
+- Q/C/A registers — textbook flip-flops: Textbook-standard: each one-bit register is a D flip-flop, two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library, with clock-enable gating for the per-instruction clock-or-not behaviour the manuals specify.
+
+- Input multiplexor + inversion — textbook mux: Textbook-standard: a 5-to-1 mux is transmission gates (2 transistors per leg) or a NAND/NOR tree under decoded selects, followed by an XOR gate (about 12 transistors) for optional inversion; AMT documents the XOR and AND force-false gates explicitly.
+
+- Activity write veto — documented gating: Documented: A-input AND-masking and activity-conditional write via read-modify-write. Textbook-standard realisation is an AND of write-enable with A (or its complement by convention) gating the SRAM write driver, plus the S holding register.
+
+- Bit-plane SRAM column — textbook 6T cell: Textbook-standard: each stored bit is a 6-transistor SRAM cell (or DRAM cell in some generations, unpublished which) with row decoder, column mux and sense amplifier per PE column; 4,096 columns share one broadcast address, so decoders are replicated, not shared.
+
+- NEWS shift ports — textbook mux/wiring: Textbook-standard: neighbour input is another mux leg into Q's D input; cyclic-vs-planar edge selection is a 2-to-1 mux at edge PEs choosing opposite-edge Q or zero. The wires themselves are the network — no switch fabric.
+
+- Highway response tree — documented OR gates: Documented as multi-way OR gates by Parkinson; textbook-standard form is a wired-OR or tree of OR gates (NOR+inverter in CMOS, 6 transistors per 2-input OR) collapsing 64 response bits to one edge-register bit per row/column.
+
+- Generation scaling — SSI to VLSI: Documented generations: SSI boards (256 boards, seven cabinets, 25 kW at Edinburgh), LSI second generation (1985, secondary), AMT VLSI chips housing 64 PEs each, Gamma adding the 8-bit processor. Gate counts per PE stay near-constant; integration, not logic, is what changed.
+
+Transistor counts above are textbook-standard cell constructions, not measurements of any DAP chip; no production PE schematic was found in the sources read. Reddaway's 1973 study estimated about 60 TTL gates per serial PE against about 12,000 fast ECL gates for ILLIAC IV — a design-study figure, labelled as such.
+
+#### MCU, highway and host — down to the gates
+
+The MCU is a conventional scalar control processor; its gate-level interest is the width-matched interface to 64 highways and the stepping address arithmetic.
+
+- Edge register + broadcast drivers — textbook: Textbook-standard: 64 D flip-flops with fanout buffers driving one highway line each; broadcast is a wired distribution, every PE in the row sampling the same driven bit through its input mux.
+
+- MCU register file — documented ports: Documented on Gamma: triple-port register file, 14x32-bit plus privileged register. Textbook-standard cell is a latch/flip-flop array with read muxes (transmission-gate trees) and write decode; exact cell unpublished.
+
+- Address stepping adder — textbook: Textbook-standard: a binary counter (toggle flip-flops with AND carry chain) plus an adder (full-adder chain, carry-lookahead in faster generations) adding iteration and modifier values to plane/row/column fields each DO pass.
+
+- Scalar ALU + flags — documented behaviour: Documented: 32-bit two's-complement add/subtract with C carry and V overflow flags, multiply variants on Gamma via scalar coprocessor chip. Textbook-standard ALU is 32 full adders with logic muxing and flag XOR/AND trees.
+
+- Instruction decode / microcode store: Documented: most APAL instructions single-cycle on Gamma, longer ones under microcode that also decodes part of every array instruction. Textbook-standard form is a ROM/PLA control store addressed by opcode and state counter.
+
+- Datum/limit comparators — textbook: Textbook-standard: magnitude comparators are subtractor carry-outs or XOR-plus-priority-encoder trees; documented behaviour is only that out-of-block code or array access faults.
+
+- Cycle-steal arbiter — textbook FSM: Textbook-standard: a small finite-state controller (state flip-flops plus next-state NAND/NOR logic) that freezes the array clock enable for one cycle and multiplexes the store address between MCU and host.
+
+- 8-bit coprocessor ALU (Gamma) — documented blocks: Documented: 8-bit ALU (add/subtract/logic), 32-bit Q shift register, M multiplier register, S operand register, 32-byte internal memory, carry into the 1-bit C register. Textbook-standard: 8 full adders with carry chain, barrel/byte shift muxes, small SRAM array.
+
+As with the PE, transistor-level detail for MCU, highway drivers and the Gamma coprocessor is textbook-standard construction unless marked documented; CPP/AMT manuals publish block diagrams and behaviour, not schematics, in the sources read.
+
+**Key numbers**
+
+- Identity/dates: ICL Stevenage design by Stewart F. Reddaway with David J. Hunt and Peter M. Flanders; 1973 ISCA design study and US patent 3,979,728 (filed 1974, granted 1976); announced 6 April 1978, first unit scheduled for 1979 delivery to Queen Mary College on an ICL 2980; entry year 1980 = production installation, with the 1979 delivery claim disputed (see fact records)
+
+- Pilot/commercial arrays: Pilot DAP 32x32 PEs, 1Kbit store per PE, working about two years by May 1978; ICL production DAP 64x64 = 4,096 one-bit PEs, 4Kbit per PE as delivered at Queen Mary, later enlarged to 16Kbit per PE there when static RAM prices allowed; 2 Mbytes total as announced
+
+- PE: three one-bit registers Q (accumulator), C (carry) and A (activity/mask) around a one-bit full adder; third adder input via multiplexor from own store (S register), Q or A output, MCU row/column broadcast, or neighbour carry, with optional inversion; activity-controlled writes use read-modify-write; no local instruction fetch or addressing in the PE
+
+- Clock/performance (ICL): 200 ns cycle, 5 MHz, RAM-cycle limited; relative costs 1-bit Boolean 1, 16-bit fixed add 10, 32-bit fixed add 20, 32-bit FP add 180, 32-bit FP multiply 280, 64-bit FP multiply 1000; Edinburgh sustained about 20 megaflops on many problems, over 200 million single-spin updates/s in Ising work; 25 kW, 256 boards, seven cabinets per Edinburgh machine
+
+- Networks: NEWS nearest-neighbour mesh, whole-plane shifts, cyclic or planar edges set per instruction (row and column geometry independent); plus row and column highways to MCU edge registers — broadcast, extract, AND/OR reduce, corner-turn; highways are multi-way OR gates, giving associative-processor properties, not ordinary buses
+
+- MCU/host (ICL): MCU fetches/decodes, broadcasts address+control, eight 64-bit registers matched to rows/columns, instruction buffer up to 60 32-bit instructions (secondary source), two instructions fetched per row; DAP appears to the 2900 as a 2 Mbyte memory bank, host cycle-steals accesses, DAP Access Controller on the column highway; only 2900 hosts initially, which limited sales
+
+- Software: DAP FORTRAN matrix 64x64 and vector 64 modes, mask indexing, INTEGER 1-8 bytes, REAL 3-8 bytes, LOGICAL 1 bit, shift functions and reductions; APAL assembly underneath, actively discouraged for floating-point users; FORTRAN-PLUS (FORTRAN 77 based, flexible shapes) on AMT/CPP machines, plus APAL and later C++ on Gamma
+
+- Applications/installations: Queen Mary national service; two Edinburgh machines for lattice QCD (1982-87), Ising/condensed matter, molecular dynamics, meteorology, image processing, prime searching, information retrieval; counts of six SSI plus two LSI ICL machines are secondary-only and unverified here
+
+- AMT generation: spun out October 1986 (ICL minority stake, patents to AMT); DAP 500 = 32x32, DAP 600 = 64x64, model digits encode edge size 2^5/2^6, clock MHz and memory Mbytes; DAP 510/610 at 10 MHz (100 ns), at least 32Kbit per PE, up to 1Mbit per PE on 510 (610 maximum disputed); 64 PEs per VLSI chip; Sun/VAX hosts; duplicate-bank checking on early DAP-3
+
+- CPP Gamma coda: fourth generation, Gamma IIPlus 1000 (32x32) and 4000 (64x64), announced November 1995 per secondary survey; each PE pairs the 1-bit Q/C/A processor with an 8-bit processor (32-byte internal memory, 32-bit Q) and 128Kbit-1Mbit array memory; 30 MHz, CPP ratings up to 2.4 GFLOPS (32-bit) and 123 GOPS (8-bit integer) for the 4000; MCU 14x32-bit registers plus edge register, APAL/CPAL code stores
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) processing distributed through main store — the array is a memory bank that computes, loadable by ordinary stores; (2) bit-plane organisation making precision a software choice paid in cycles, with activity masking as predication; (3) row/column highways as an associative broadcast/reduce network over the NEWS mesh; (4) a programming model — matrix/vector FORTRAN over APAL — stable across SSI, LSI and VLSI generations and three host eras. Limits and tradeoffs: floating point and long words are slow by construction, looping through one adder; fixed 64x64 geometry wastes PEs on ill-fitting problems and demands tiling or crinkling; masked-off PEs burn full cycles; mesh communication taxes distance; the ICL machine's 2900-only host captivity strangled its market despite technical success, and only a handful of ICL machines were built (exact count unverified). Edinburgh's 25 kW, seven-cabinet SSI machines show the physical cost before VLSI. Lineage: SOLOMON and ILLIAC IV are the named ancestors — Reddaway cites SOLOMON I similarity and compares gate counts with ILLIAC IV — and the DAP is the commercial contemporary of Goodyear MPP and ancestor in spirit to Connection Machine CM-2, MasPar and every bit-plane/masked SIMD since, including GPU predication. One-line summary: 4,096 one-bit processors distributed through main store, programmed as matrices, proved massive parallelism could be a product. The balance argument Parkinson made against replacing bit PEs with floating-point units — equal-cost silicon buys far less parallelism, and the network then starves it — remains the cleanest statement of the fine-grained SIMD bet, and the DAP's applications record is its evidence.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Year — announced April 1978 with delivery scheduled 1979 (Datapro, contemporary) and several histories say delivered to Queen Mary in 1979, while a 1985 Glasgow thesis, an M.Phil survey and lecture sources say first delivered/installed in 1980; no primary delivery record was found, so the entry is dated 1980 (installation) with 1979 recorded as disputed, not silently chosen. (2) 'World's first commercial massively parallel computer' is a secondary-source claim whose truth depends on definitions; kept as disputed. (3) Counts — six SSI and two LSI machines, instruction-buffer size, and 1985 LSI generation rest on one secondary survey: unverifiable here. (4) Memory per PE must not be conflated across generations: 1Kbit Pilot, 4Kbit ICL as delivered, 16Kbit after Queen Mary upgrade, 32Kbit minimum AMT, 128Kbit-1Mbit Gamma; DAP-610 maximum (64Kbit in one paper vs larger figures elsewhere) is disputed. (5) Physics Today OCR garbles the DAP-3 chip sentence; the 64-PEs-per-chip figure rests on BCS minutes and a 1989 DTIC report instead. (6) Gamma II vs IIPlus performance figures differ between surveys (4.8 vs 2.4 GFLOPS); CPP's own 2.4 GFLOPS / 123 GOPS for IIPlus 4000 is used. Where sources conflict the entry follows primary manuals and contemporary reports over later surveys, and every number that rests on a single secondary source is recorded as unverifiable rather than repeated as fact in the key numbers.
+
+**Fact records**
+
+88 fact records appended to fact-records.json in the same run ({'verified': 70, 'disputed': 5, 'unverifiable': 12, 'corrected': 1}); exact quotes live-read from Reddaway ISCA 1973, US Patent 3,979,728, Datapro May 1978, AMT APAL manual man005.03, Physics Today Oct 1987, Parkinson N87-26555, BCS Apr 1987 minutes, CPP Gamma IIPlus overview and NeurIPS 1989 DAP-510/610 paper; secondary-only figures recorded disputed/unverifiable, OCR-garbled quotes withheld as null.
+
+### Caltech Cosmic Cube and Intel iPSC — The Hypercube Message-Passing Machine (1983)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Caltech Cosmic Cube, built by Charles Seitz's computer-science group with Geoffrey Fox's physics group and in use from October 1983, was the machine that proved a supercomputer could be an ensemble of small complete computers: 64 nodes, each an Intel 8086/8087 with 128K bytes of private DRAM on one board, wired point-to-point as a binary 6-cube and coordinating only by messages. There was no shared memory and no switching network between processors and storage; each node ran a copy of a message-routing kernel, and programs were concurrent processes whose placement on nodes was an explicit embedding problem. Intel commercialised the idea as the iPSC (Personal SuperComputer) line — iPSC/1 (1985, 80286 nodes, store-and-forward), iPSC/2 (1987, 80386 nodes, Direct-Connect hardware routing) and iPSC/860 (1990, i860 nodes) — carrying the same hypercube-plus-messages architecture from a five-foot Caltech card frame to 128-node commercial systems, and seeding the programming model that MPI later standardised. Its descendants are still recognisable in every MPI cluster: ranks, typed messages, explicit decomposition, and a network whose topology the programmer is told to forget only after the hardware learned to route.
+
+Why it matters: the Cosmic Cube changed what a supercomputer was allowed to be. Against the shared-memory and vector mainstream it argued — and with lattice QCD at 95% efficiency, demonstrated — that many demanding computations are naturally concurrent processes with sparse or predictable interaction, that commodity microprocessors plus local memory beat a bespoke central processor on price/performance by an order of magnitude, and that internode communication should be engineered to scale to thousands of nodes rather than hidden behind a memory hierarchy. Seitz framed the board-level node explicitly as a hardware simulation of a future single-chip node. The hypercube itself proved a transitional topology — wiring cost grows as N log N and later machines (including Intel's own Paragon, covered separately in this wiki) moved to 2-D meshes once wormhole routing made diameter cheap — but the multicomputer model, dimension-order routing, wormhole/cut-through switching and typed message passing all descend from this lineage. Contrast the wiki's nCUBE 2 entry (the other commercial hypercube, custom CPU per node) and CM-1/CM-2 (SIMD, hypercube as control network): here every node is an autonomous MIMD computer and the cube is the whole machine. It also fixed the vocabulary: node, channel, process structure, embedding, crystalline versus general computation, and the overhead-factor style of performance accounting all enter the literature here. The later history of the field is largely an argument with this entry — shared memory returning inside the node, meshes replacing cubes, collectives and one-sided communication softening explicit send/receive — which is the mark of a founding architecture rather than a dead end.
+
+**Building blocks**
+
+- Node — a complete small computer: The atom of the architecture: instruction processor, floating-point coprocessor, private DRAM and channel interfaces, with no access to any other node's memory. Caltech: 8086/8087 at 5 MHz, 128K bytes parity DRAM, 8K ROM, one board per node, chosen because the 8086 was then the only microprocessor with a floating-point coprocessor. Intel kept the shape and swapped the silicon: 80286/80287 + 512K (iPSC/1), 80386/80387 + 4 Mbyte (iPSC/2), i860 + 8 Mbyte (iPSC/860). Seitz designed the board as a hardware simulation of a future one-or-two-chip node.
+
+- Hypercube channel network: Nodes are corners of a binary d-cube: addresses differ in one bit across each link, every node has d neighbours, diameter is d=log2(N), and bisection bandwidth grows with N. The 6-cube embeds 3-D meshes (the QCD lattice that motivated it), rings and trees, so regular process structures map with locality. Cost: N log N links and backplane wiring — the property that later pushed Intel to meshes.
+
+- Channel hardware and packet queues: Caltech channels are asynchronous, full-duplex, about 2 Mbit/s, with queues for a 64-bit hardware packet in sender and receiver in each direction — the minimum decoupling between sending and receiving processes. iPSC/1 put an 82586 communication coprocessor on each of eight channels. iPSC/2/860 replaced software forwarding with the Direct-Connect router: eight bit-serial full-duplex channels at 2.8 Mbyte/s, routed independently, eighth channel reserved for host/I/O.
+
+- E-cube routing rule: Routing is arithmetic, not table lookup: XOR destination with current address; the set bits are the dimensions still to traverse; take them in fixed (increasing) order. Every hop reduces Hamming distance by one, routes are shortest, and because channel dimensions only increase, no cyclic wait can form — deadlock-free without virtual channels on a hypercube. Sullivan & Bashkow proposed the scheme in 1977; Dally & Seitz later generalised the proof via channel dependency graphs.
+
+- Node kernel / NX: A copy of the kernel runs in every node: it spawns and schedules processes (round-robin), manages storage, builds message headers from descriptors, fragments long messages, queues arrivals, and forwards transit traffic. Sends and receives do not block; completion is tested via a lock variable, so a process can keep many message activities pending. Intel's NX and NX/2 are the commercial descendants — typed send/receive, synchronous and asynchronous calls, interrupt-driven handling, intertask protection.
+
+- Process model and virtual channels: Programmers write sequential C/Fortran/Pascal processes extended with send/receive; each process has a global ID (physical node embedded in it, since processes never migrate), messages carry destination, sender, type and length, order is preserved per process pair, and semantics are placement-independent. Performance is not: embedding the process graph into the cube graph to balance load against message locality is the central programming act.
+
+- Host / Cube Manager: One conventional computer fronts the cube: Caltech's intermediate host connects through a channel to node 0, spawns processes and supplies initial state; Intel's Cube Manager (System 310AP, later System Resource Manager) runs Xenix/System V, holds disks and compilers, loads node OS and applications over the global channel, and is the only path to the outside world — a bottleneck and debugging pain that Cubix and later concurrent I/O nodes attacked.
+
+- CrOS, Cubix and crystalline programming: Above the kernel, Caltech physics users built CrOS — simple polled send/receive for computations so regular they need no routing (one process per node, direct channel I/O) — and Cubix, which reversed the host relationship: node programs call printf/fopen and a standard host file-server intercedes. CrOS III + Cubix + Plotix became the basis of most Caltech Concurrent Computation Program codes and, via ParaSoft Express, of commercial message-passing environments.
+
+**The piece that makes it special**
+
+The special piece is the contract between node and channel: make the processor-storage path short and private, make interprocess communication explicit messages over a direct network whose aggregate bandwidth scales with node count, and accept programmer-visible placement as the price. Everything else — hypercube topology, e-cube routing, kernel forwarding, Direct-Connect hardware, CrOS/NX — is engineering in service of that contract. Seitz's framing was explicitly VLSI-driven: the board-sized node simulated the single-chip node he expected within five years, so the architecture was designed for the technology curve, not the parts bin. The 64-node machine's $80,000 cost, 700 watts and 5-10x VAX-11/780 application performance were the demonstration; the scalable model was the invention. Intel's three generations show the contract surviving two CPU architecture changes and a complete routing-hardware redesign unchanged.
+
+**The architecture**
+
+The mechanism is distributed-memory MIMD with explicit messages. A computation is decomposed into processes; each process lives in one node, owns its data in that node's DRAM, and communicates over virtual channels. The kernel in each node turns a send into packets with destination/sender/type/length headers, routes them hop by hop through intermediate nodes (in software at Caltech and on iPSC/1; in Direct-Connect hardware on iPSC/2/860), queues them at the destination, and preserves order between any pair of processes. Because a d-cube embeds rings, meshes and trees, regular problems map by Gray-code embedding; because bisection bandwidth grows with N, aggregate communication scales with the machine. The price is programmer-visible everything: decomposition, placement, load balance and message granularity are the application's problem, small messages pay full kernel latency, and there is no efficient code/data sharing. Intel's generations kept the model and attacked the constants — faster node CPUs, more memory, hardware routing that made distance nearly invisible, concurrent I/O nodes and a concurrent file system — until the i860 node's compute outran the 2.8 Mbyte/s channel and the lineage folded into Touchstone/Paragon. Two programming styles coexisted from the start and still do: crystalline codes that know the cube exactly and bypass routing for speed, and general process codes that pay kernel overhead for placement freedom. Intel's NX, with typed messages and asynchronous calls, is the bridge between Seitz's kernel descriptors and MPI's communicators, datatypes and non-blocking requests.
+
+**How work flows through it**
+
+- Decompose: The programmer formulates the computation as concurrent processes with a process structure graph — who sends to whom — choosing granularity so each process has enough work to amortise message latency.
+
+- Embed: Processes are placed on cube nodes (statically; they never migrate), embedding the process graph into the hypercube to balance load and keep heavy channels short.
+
+- Load: The host/intermediate host initialises the cube (nodes discover their addresses by message waves), loads the kernel into every node, spawns processes and sends initial state.
+
+- Compute locally: Each node crunches on its private DRAM at full local bandwidth; the von Neumann path never leaves the board.
+
+- Send and route: A send builds a headed message; the kernel (or Direct-Connect hardware) routes it dimension by dimension toward the destination, queueing at intermediate nodes in store-and-forward generations, streaming through reserved circuits in Direct-Connect.
+
+- Receive and synchronise: Messages queue at the destination kernel; receives match by type, completion is polled via lock variables or interrupts, and the cycle repeats — synchronisation is the message arrival itself.
+
+**Inside the signature blocks (Level-2)**
+
+#### Cosmic Cube node and channel hardware — kernel-routed message passing
+
+**Internal organisation:** Sub-blocks per node board: 8086 instruction processor; 8087 floating-point coprocessor (the reason the 8086 was chosen — the only microprocessor then with one); 128K bytes parity DRAM; 8K ROM (initialisation, bootstrap, refresh, diagnostics); six asynchronous full-duplex channel interfaces, each with sender and receiver queues for one 64-bit hardware packet; backplane wiring forming the 6-cube; intermediate host attached to node 0. Software sub-blocks: inner kernel (8086 assembly; send/receive system calls via shared message descriptors, header construction, fragmentation, round-robin scheduling) and outer kernel (privileged processes for spawn/kill and a spy/debug process), 9K code + 4K tables; crystalline CrOS path bypassing routing for regular codes. No routing hardware: forwarding is kernel work on the node CPU, deliberately — Seitz wanted to experiment with routing algorithms in software and to simulate single-chip-node latencies.
+
+**Trace:** Trace: One message, node 010101 to node 101010 (all six bits differ) in the 64-node cube. Send call Process issues non-blocking send with a descriptor (destination ID, type, length, buffer); inner kernel builds the header and queues the message in the sending process, not copied unless local. Fragment Long messages are automatically fragmented into hardware packets; each 64-bit packet enters the sender queue of the lowest-dimension channel that still differs (e-cube order). Hop Packet crosses the asynchronous channel at about 2 Mbit/s into the neighbour's receiver queue; that node's kernel interrupts, reads the destination from the header, and re-queues it on the next dimension's channel — store-and-forward, paying CPU overhead comparable to channel latency per packet. Repeat Six hops flip bits 0..5 in order; intermediate nodes do no computation on the payload but burn kernel cycles forwarding it. Deliver Destination kernel matches type, copies into the receive buffer (or queues in kernel message buffer if no receive is posted), sets the lock variable; order versus other messages from the same sender is preserved.
+
+**Bottleneck relieved / created:** Relieves: the shared-memory switching bottleneck — processor-to-storage latency is board-local and aggregate channel bandwidth scales with N, so a $80,000 machine outran a VAX-11/780 five-to-tenfold on real codes. Creates: kernel forwarding overhead and message latency as the governing costs; small messages and irregular codes pay per-packet CPU tax at every hop, the host link serialises all I/O, and 128K/node forces decomposition granularity. Fox's group named the two shortcomings directly: too much time in communications, no high-speed external I/O.
+
+**Governing numbers:** 64 nodes, 6 channels/node, about 2 Mbit/s peak per channel (about 0.8 Mbit/s sustained one direction); 64-bit hardware packets; 5 MHz node clock (8 MHz design); 128K DRAM + 8K ROM per node; kernel 9K code + 4K tables; up to 3 MFLOPS aggregate; single node one-sixth VAX-11/780 speed, measured overhead factor sigma about 0.025-0.500; QCD run 2,500 hours at 95% efficiency (Fox et al.); 560,000 node-hours first year, two hard failures. Channel queue depth beyond one hardware packet and exact per-hop latency are not published in Seitz 1985.
+
+**Sources:** Seitz, The Cosmic Cube, CACM 28(1), Jan 1985, pp.22-33 (full text read); Fox et al., Birth of the Hypercube, in Solving Problems on Concurrent Processors (netlib text read); Caltech Submicron Systems Architecture semiannual report 5078:TR:83 (search-result text).
+
+#### Intel iPSC/2 Direct-Connect router — probe-reserved hardware routing
+
+**Internal organisation:** Sub-blocks per node: 80386/80387 compute module with 4 Mbyte DRAM; Direct-Connect Module (router) implemented in programmable gate arrays, separate from compute circuitry; eight independent routing elements, one per incoming channel 0-7, each able to drive any outgoing channel; a round-robin arbiter resolving simultaneous requests for the same outgoing channel; serializer/deserializer pair connecting router to node over two unidirectional parallel buses (node source and node sink); status-route logic multiplexing RDY/EOM status onto channels; destination FIFO buffers; channel 7 routing element as external I/O gateway (host on node 0, disk farms elsewhere). Channels are bit-serial, full-duplex, four conductors each (strobe out, data out, strobe in, data in), clock transmitted with data so each router runs on the incoming strobe, not a global clock.
+
+**Trace:** Trace: One message across three hops under Direct-Connect, per Nugent's patent description of the iPSC/2 embodiment. Probe Source node hands its router a 32-bit word whose low 16 bits are the routing probe: low 8 bits = XOR of source and destination addresses, high 8 bits zero; eighth bit addresses the external I/O channel. Reserve Serializer requests the outgoing channel of the lowest set probe bit; arbiter grants round-robin; probe travels to the neighbour router, which strips the zero byte and repeats — examining only bits above the arrival dimension (e-cube order) — reserving each channel segment. No data has moved yet. Acknowledge Destination router pads the probe back to 16 bits, and if it can accept, returns RDY status over the status route: the same intermediate nodes in reverse, status multiplexed with any data on those channels, or as status nibbles when idle. Stream Source serializer transmits continuously in 20-bit frames (2 start bits, EOM, RDY, 16 data bits) at 2.8 Mbyte/s; intermediate routers forward bit-serially without buffering or interrupting their node CPUs; odd/even bits are processed independently to raise gate-array throughput. Throttle If the destination FIFO fills, not-ready propagates back over the status route; source pauses and sends status nibbles; in-flight bits drain into the destination FIFO — nothing is stored in intermediate routers. Release Source appends a checksum word with EOM set; each channel is released as the EOM word is retransmitted through it; destination strips and checks the checksum.
+
+**Bottleneck relieved / created:** Relieves: store-and-forward latency and intermediate-node CPU/memory-bandwidth theft — distance becomes nearly invisible, any pair of nodes communicates at near-neighbour performance, bidirectional traffic is simultaneous, and topology is transparent to the programmer. Creates: circuit-reservation blocking (channels held for the whole message, probe cost must amortise — poor for tiny messages), a hard 128-node ceiling from the 8-channel router, and a compute/communication imbalance that by iPSC/860 left 2.8 Mbyte/s channels feeding 40-MFLOPS nodes.
+
+**Governing numbers:** 8 channels/router, 7 cube dimensions, 128 nodes max; 2.8 Mbyte/s per channel; 16-bit routing probe (8-bit relative address); 20-bit frames (16 data + EOM + RDY + 2 start); up to 8 messages routed simultaneously per router; short-message latency about 350 microseconds on iPSC/2, about 90 microseconds on iPSC/860/Touchstone Gamma with identical interconnect (Bailey et al.); aggregate node communication about 10.7 Mbyte/s asynchronous in Daresbury measurements (secondary). FIFO depths and gate counts are not published in the sources read.
+
+**Sources:** Nugent, US Patent 5,347,450 (priority 18 Jan 1989; describes iPSC/2 Direct-Connect embodiment, citing Nugent's Jan 1988 Hypercube Conference paper pp.51-60); Athas & Seitz, Multicomputers, IEEE Computer 21(8), Aug 1988; Bailey et al., RNR-90-007; Pierce, The NX/2 Operating System, Hypercube Conf. 1988 (abstract read).
+
+**Down to the primitives (Level-3)**
+
+#### Cosmic Cube node primitives
+
+The node is commodity parts organised around queues; parameters below are published values, and unpublished depths are said so.
+
+- FIFO packet queues (64-bit hardware packet): Sender and receiver queue on each of six channels in each direction; the decoupling primitive between processes — depth beyond the one-packet description is not published.
+
+- Asynchronous channel interface: Full-duplex point-to-point link at about 2 Mbit/s; no global clock, so nodes are truly independent computers.
+
+- DRAM bank with parity (128K bytes): Private store; parity checking but no error correction; soft errors surfaced as parity errors every several days.
+
+- ROM (8K bytes): Initialisation, bootstrap loader, DRAM refresh and diagnostics — the machine-intrinsic environment.
+
+- 8086 + 8087 processor pair: Instruction processor plus floating-point coprocessor at 5 MHz; the pair that made the node a scientific computer.
+
+- Message descriptor + lock variable: Shared kernel/process structure; non-blocking send/receive completion tested by polling the lock — many pending activities per process.
+
+- Kernel message buffer: All node storage not used by kernel/processes becomes queue space for arriving messages; fragmentation/reassembly state lives here.
+
+- Round-robin scheduler FSM: Inner-kernel process scheduling: fixed quantum or until a defer system call; spawn/kill/spy as outer-kernel message processes.
+
+No CAMs, crossbars or shared buses exist in this design by intent: the primitives are queues, links and private memory. Routing state is the destination address in the header plus the e-cube rule, not a table.
+
+#### Direct-Connect router primitives
+
+The iPSC/2 router moves forwarding from CPU software into gate-array primitives; parameters from Nugent's patent unless noted.
+
+- Routing elements x8: One per incoming channel, each independently able to drive any outgoing channel; up to eight messages routed simultaneously.
+
+- Crossbar-like channel switch: Routing elements request outgoing channels; the connection is held for the message duration — a reserved circuit, not per-packet switching.
+
+- Round-robin arbiter: Resolves simultaneous requests for the same outgoing channel, granting one at a time.
+
+- Serializer / deserializer: Node-parallel to bit-serial conversion; source serializer generates the strobe clock that follows data across the whole route.
+
+- Priority encoder (lowest set bit): Each router scans probe bits above the arrival dimension for the first set bit — the e-cube next-hop decision in hardware.
+
+- Destination FIFO buffers: Absorb in-flight data when not-ready throttles the source; intermediate routers have no message buffering.
+
+- Status multiplexor / status nibbles: RDY and EOM bits interleaved into 20-bit data frames or sent as status-only nibbles when idle; reverse status route carries flow control.
+
+- Checksum generator/checker: Appended checksum word with EOM set verifies integrity and triggers channel release hop by hop.
+
+Odd/even bit lanes are processed independently in the gate arrays to double throughput — a published implementation detail. FIFO depths, arbiter timing and gate counts are not published in the sources read.
+
+**Down to the gates (Level-4)**
+
+#### Cosmic Cube node — down to the gates
+
+No node schematic was published in the sources read; documented structure is separated from textbook-standard cell construction, labelled as such.
+
+- DRAM cells — textbook-standard: 128K bytes of period DRAM is built from 1-transistor/1-capacitor cells with row decoders, column muxes and sense amplifiers (textbook-standard); the specific chips and organisation are not published in Seitz 1985.
+
+- Parity logic — textbook-standard: Byte parity is an XOR tree over data bits feeding a comparator against the stored parity bit (textbook-standard); Seitz documents parity checking without correction, not its gate structure.
+
+- Packet queue registers — textbook-standard: A 64-bit hardware-packet queue is a register array or small SRAM with write/read pointer counters and full/empty comparators (textbook-standard); depth and implementation are unpublished.
+
+- Asynchronous handshake — textbook-standard: Self-timed channel control reduces to request/acknowledge latch pairs (Muller C-elements: output follows inputs when they agree, holds otherwise) in textbook asynchronous design; the Caltech channel circuit itself is not published in the sources read.
+
+- 8086/8087 internals: Vendor chips; their gate/transistor structure is Intel's, not this design's, and is not claimed here.
+
+- Address XOR for routing — textbook-standard: E-cube next-hop in kernel software is XOR gates in the ALU plus a priority scan; as gates, XOR is 12 transistors in static CMOS textbook form, but here it executed as instructions, not dedicated logic.
+
+- Lock variable / semaphore: A memory word polled by processes; atomicity comes from kernel control, not a hardware test-and-set primitive, per Seitz's description.
+
+- Backplane wiring: Six channels per node wired on the underside backplane — the hypercube is literally copper; no switch silicon exists to decompose.
+
+Gate-level claims for this machine stop at textbook-standard constructions; anything more specific would be invention.
+
+#### Direct-Connect router — down to the gates
+
+Nugent documents the router as programmable gate arrays; internal gate structure below that is textbook-standard and labelled.
+
+- Programmable gate array fabric: Documented implementation medium for the routers; logic is programmed into gate-array cells rather than a custom ASIC — gate counts unpublished.
+
+- Channel switch muxes — textbook-standard: Each outgoing channel is driven through a mux selecting among requesting routing elements; a transmission-gate mux leg is 2 transistors per input (textbook-standard).
+
+- Round-robin arbiter — textbook-standard: A rotating priority encoder: request mask register, priority-encode, grant one-hot, rotate mask on grant (textbook-standard construction).
+
+- Lowest-set-bit encoder — textbook-standard: Priority encoder over probe bits above arrival dimension; built from OR/NOR trees and AND masking (textbook-standard).
+
+- Serializer shift register — textbook-standard: Parallel-to-serial shift register of D flip-flops (each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library, textbook-standard) clocked by the transmitted strobe.
+
+- Destination FIFO — textbook-standard: Register/SRAM array plus pointer counters and full/empty comparators (textbook-standard); depth unpublished.
+
+- Status mux/demux — textbook-standard: RDY/EOM bits inserted into frames by muxes at the serializer and extracted by demuxes/comparators at receivers (textbook-standard).
+
+- Checksum — textbook-standard: An LFSR/XOR accumulator over data words (textbook-standard); polynomial and width are not published in the patent text read.
+
+The patent is the primary source for structure and protocol; transistor counts are generic textbook values, never claimed as Intel's implementation.
+
+**Key numbers**
+
+- Identity/dates: Caltech Cosmic Cube — 4-node wirewrap prototype winter 1981-82; 64-node machine assembled summer 1983, in use since October 1983 (Seitz, CACM Jan 1985); entry year 1983 = first operation of the 64-node machine.
+
+- Cosmic Cube node: Intel 8086 + 8087 at 5 MHz (designed for 8 MHz), 128K bytes DRAM with parity, 8K bytes ROM, one circuit board per node (Seitz 1985).
+
+- Cosmic Cube network: binary 6-cube, 64 nodes, six bidirectional asynchronous channels per node, about 2 Mbit/s peak per channel (about 0.8 Mbit/s sustained one direction, Fox et al.), 64-bit hardware packets queued at sender and receiver.
+
+- Cosmic Cube system: 5 feet long, 6 cubic feet, 700 watts, $80,000 manufacturing cost; up to 3 MFLOPS aggregate, five to ten times a VAX-11/780 on demanding applications (Seitz 1985).
+
+- Cosmic Cube software: per-node kernel 9K bytes code + 4K bytes tables (inner/outer kernel), non-blocking send/receive with lock-variable completion; CrOS crystalline routines and later Cubix host-free I/O above it.
+
+- Intel iPSC/1 (announced 1985): 32/64/128 nodes (d5/d6/d7), each 80286+80287, 512K bytes DRAM, 64K PROM, eight 82586-managed channels (seven cube, one global Ethernet to Cube Manager); store-and-forward routing in node software (Intel Technical Description, Sep 1987).
+
+- Intel iPSC/2 (announced 1987): 8-128 nodes, 80386+80387 at 16 MHz, 4 Mbyte/node in base configurations, NX/2 node OS, Direct-Connect Module routing in hardware.
+
+- Direct-Connect: eight full-duplex bit-serial channels per router, 2.8 Mbyte/s per channel, up to seven dimensions / 128 nodes, eighth channel for host/I/O; probe-reserved circuit, status route for flow control, no buffering at intermediate routers (Nugent patent US5347450).
+
+- Intel iPSC/860 (launched Jan 1990; Touchstone Gamma prototypes delivered Dec 1989): up to 128 i860 nodes at 40 MHz, 8 Mbyte/node, same Direct-Connect network, about 7.5 GFLOPS theoretical peak at 128 nodes (Bailey et al., RNR-90-007).
+
+- Message latency: iPSC/2 about 350 microseconds short-message latency falling to about 90 microseconds on Touchstone Gamma/iPSC/860 with the same interconnect (Bailey et al.); Cosmic Cube deliberately had large latency, processor overhead per 64-bit packet comparable to channel latency (Seitz).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the multicomputer contract — autonomous nodes, private memory, explicit messages — as a scalable supercomputing architecture; (2) hypercube topology with e-cube dimension-order routing, embedding meshes/rings/trees and guaranteeing deadlock freedom by arithmetic; (3) hardware simulation of the future single-chip node, designing for the VLSI curve; (4) Direct-Connect probe-reserved routing making topology transparent, the commercial form of wormhole/cut-through ideas. Limits: programmer-visible decomposition and placement, message latency taxing fine grain, host I/O bottleneck, N log N wiring, 128-node ceiling in Intel's router, and node compute outrunning channel bandwidth by the i860 generation. Lineage: Sullivan & Bashkow's homogeneous machine (1977) and Hoare's CSP / Hewitt's actors behind it; Caltech Mark II (128 nodes, 1985) and Mark III (68020, wormhole) beside it; nCUBE, Ametek/Symult and FPS commercial hypercubes around it (nCUBE 2 and CM-1/CM-2 covered in their own entries — SIMD and custom-CPU contrasts, not re-derived here); Intel Touchstone Delta and Paragon (own entry) abandoning the cube for a mesh; CrOS/Cubix to Express, NX to the typed send/receive model MPI standardised. One-line summary: 64 small computers wired as a cube and talking only in messages proved the multicomputer, and Intel's iPSC sold it for a decade. The honest verdict is that the hypercube lost and the multicomputer won: wiring economics killed the topology within a decade, while distributed memory plus explicit messages became the default organisation of large-scale computing, absorbed into clusters and MPI. The iPSC line's own end — superseded by Touchstone Delta and Paragon meshes — is part of the entry, not an embarrassment to it.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Year — 1983 dates the 64-node machine entering use (October 1983, Seitz); the 4-node prototype ran winter 1981-82 and Seitz's paper is January 1985, so '1981' and '1985' datings in secondary sources name other milestones. (2) The 128-node machine was Caltech/JPL Mark II (completed June 1985), not a Cosmic Cube — secondary claims of a 128-node Cosmic Cube conflate them. (3) Direct-Connect classification: Athas & Seitz and much literature call it wormhole routing; Nugent's patent calls it a variation — route reserved by probe before data moves, closer to circuit switching; both labels recorded, mechanism described instead of adjudicated. (4) iPSC/1 channels: secondary sources say eight Ethernet ports; Intel's manual says eight 82586-managed channels, seven point-to-point cube links and one global Ethernet — entry follows the manual. (5) iPSC/2 memory: 4 Mbyte/node base; 8/16 Mbyte figures in surveys are options/configurations, not base. (6) iPSC/860 dating: fall 1989 announcement/Touchstone Gamma deliveries versus January 1990 launch — both recorded. (7) 'First hypercube' / 'first commercial' superlatives are definition-dependent and kept disputed. Unpublished: channel queue depths, router FIFO depths and gate counts, exact per-hop latencies. Performance figures are application measurements from the builders (Seitz, Bailey), not independent benchmarks, and are labelled as such; peak GFLOPS for iPSC/860 is theoretical. Where sources disagreed the entry states the mechanism and records both labels rather than picking a winner silently.
+
+**Fact records**
+
+95 fact records appended to fact-records.json in the same run ({'verified': 84, 'corrected': 2, 'disputed': 4, 'unverifiable': 5}); exact quotes live-read from Seitz CACM Jan 1985, Fox et al. Birth of the Hypercube and Cubix chapters, Intel iPSC Technical Description Sep 1987 (175278-004), Nugent US Patent 5,347,450, Dally & Seitz IEEE Trans. Computers May 1987 and Bailey et al. RNR-90-007; Athas & Seitz 1988 and Pierce NX/2 1988 read via abstract/search text with quotes withheld where OCR interleaved; secondary-only figures recorded disputed/unverifiable, OCR-garbled quotes withheld as null.
+
+### Sequent Symmetry — Snooping-Cache SMP and the SLIC Interrupt Controller (1987)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Sequent's Symmetry, introduced in May 1987 as the S27 (2-10 processors) and S81 (2-30 processors), was the machine that turned symmetric multiprocessing from a research topic into a commercial Unix product: up to thirty identical Intel 80386 processors, each with its own 64-Kbyte two-way set-associative copy-back cache, plugged into one 64-bit system bus with up to 240 Mbytes of shared memory, all running a single copy of Dynix, Sequent's multiprocessor Unix. No processor was the master; any CPU could run kernel code, take an interrupt or execute any process, and hardware cache coherence — snooping controllers watching every bus transaction — made the shared memory behave as one memory. It succeeded the Balance 8000 (1984, up to twelve 10-MHz National Semiconductor NS32032s, 8-Kbyte write-through caches, 32-bit bus) and Balance 21000 (1986, up to thirty NS32032s), keeping their board-level compatibility, their SLIC (System Link and Interrupt Controller) sideband network and their software model while replacing the processor and quadrupling effective memory bandwidth. The first Symmetry shipments in November 1987 still used the older write-through cache (Model A) because the new copy-back cache VLSI had production problems; the copy-back Model B followed in 1988 and is the configuration the literature measured. Symmetry's descendants — 80486 Symmetry 2000, Pentium Symmetry 5000 and the ccNUMA NUMA-Q — carried the same shared-memory, single-OS-image contract until IBM bought Sequent in 1999, by which time every server vendor sold some version of what Sequent had pioneered.
+
+Why it matters: Symmetry (with Encore's Multimax, its NS32032 contemporary) proved that a pool of cheap, identical microprocessors plus coherent caches plus a symmetric Unix could replace a proprietary minicomputer — the template every SMP server, and later every multicore chip, follows. Three ideas did the work. First, symmetry itself: orthogonal resources, dynamically allocated, with a processor pool instead of a master/slave split, so throughput scaled by adding boards and the OS never had a bottleneck CPU. Second, coherence as bus engineering: the Balance-to-Symmetry redesign attacked bandwidth on four levels at once — bigger caches, copy-back instead of write-through, doubled bus width, interleaved memory controllers — and Lovett and Thakkar's measurements showed write-through saturating the bus below sixteen processors while copy-back scaled to the full thirty, the empirical case for ownership protocols that textbooks still cite. Third, the SLIC: Sequent recognised that interrupts, semaphores and configuration are a separate communication problem from data, and gave them a dedicated serial message network a decade before sideband fabrics became standard. The machine also became the shared-memory testbed of its era — MCS locks, Graunke-Thakkar queuing locks, Anderson's thread-management and backoff studies, Eggers' cache work and Baer's synchronization traces were all measured on Symmetry — so its influence runs through the synchronization literature as much as through products. Contrast the wiki's BBN Butterfly and NYU Ultracomputer (distributed memory, combining networks, no coherent caches), KSR1 (cache-only directory coherence at larger scale) and Cosmic Cube/iPSC (explicit messages): Symmetry bet the opposite way, that hardware should hide distribution entirely behind one coherent address space, and the industry followed. Its limits were the bus itself — thirty processors and 53 Mbyte/s was a ceiling, not a waypoint — which is why Sequent's own successor, NUMA-Q, kept the model and replaced the interconnect.
+
+**Building blocks**
+
+- Processor board — two peer CPUs: Two complete processors per board, fifteen boards for a 30-CPU S81 (five for a 10-CPU S27). Each processor: 16-MHz Intel 80386, 80387 floating-point unit, optional Weitek accelerator, private cache and bus-interface logic; contemporary reporting describes an eight-layer board with three VLSI chips managing cache and bus (cache-memory controller and bus-interface controller as CMOS gate arrays, bus data-path controller as CMOS standard cells). Balance boards were the same shape with two 10-MHz NS32032s plus FPU and MMU. Only at startup/diagnostics did a master CPU concept apply.
+
+- Private snooping cache: 64 Kbytes per processor, two-way set-associative, 16-byte lines, copy-back with private/modified/shared/invalid states — a modified Illinois-family write-invalidate ownership protocol. The controller snoops every bus transaction, supplies modified lines to requesters, invalidates shared copies on first write, and can be configured write-through so Symmetry boards worked in Balance systems (the Model A configuration). Balance caches were 8 Kbytes, write-through, 8-byte blocks, with duplicate tag sets for processor and snoop access reported in board teardowns.
+
+- System bus (SSB): The single broadcast interconnect joining CPU, memory and I/O boards: 10-MHz synchronous, 64-bit data path with the 32-bit address multiplexed on the lower lines, split-transaction and pipelined, queueing multiple outstanding requests. 80 Mbyte/s theoretical, about 53 Mbyte/s sustained — double the Balance bus (32-bit, 40/26.7 Mbyte/s) while remaining compatible with Balance I/O controllers. Its broadcast nature is what makes snooping coherence cheap; its fixed bandwidth is what caps the machine at thirty processors.
+
+- Global memory controllers: Up to six memory boards, each a controller with up to 40 Mbytes of DRAM (1-Mbit chips at introduction; designed for 4-Mbit parts and near-gigabyte totals), two-bank interleaving so memory matches bus bandwidth, error detection/correction and automatic initialisation. Balance memory was up to four modules totalling 28 Mbytes, 300-ns read response, interleaved when equal-sized. All memory is equidistant from all processors — uniform access, the defining SMP simplification.
+
+- SLIC sideband network: A System Link and Interrupt Controller chip on every board, joined by an independent 1-bit synchronous serial bus. Three jobs: distribute interrupts dynamically to the processor running the lowest-priority task; provide hardware semaphore gates (single-bit test-and-set flags, 64 reported) so spin locks need not touch global memory; and act as supervisory agent for configuration, diagnostics, error reporting and hot reconfiguration. It is a message-passing coprocessor subsystem inside a shared-memory machine, deliberately off the data bus.
+
+- Atomic operations: Hardware fetch-and-store (swap) plus atomic logical and arithmetic updates, applicable to 1-, 2- or 4-byte quantities, returning condition codes rather than old values for the arithmetic forms. No compare-and-swap, no fetch-and-add. These primitives, with coherent caches to spin on, are the substrate for Dynix kernel locks, the parallel library's m_lock/barriers, and the era's queuing-lock research (Graunke-Thakkar, Anderson, MCS) measured on this machine.
+
+- I/O boards as bus peers: SCED board (SCSI, Ethernet, console serial, startup/diagnostics), dual-channel disk controllers (ZDC/DCC) and Multibus adapter boards for legacy peripherals, each with its own SLIC and full access to global memory. Orthogonality was the point: all memory, I/O and interrupt resources accessible to all processors and allocated dynamically, rather than owned by a master CPU.
+
+- Dynix — symmetric Unix: 4.2BSD-derived multiprocessor Unix (Dynix 3.0 in May 1987 adding System V universes and NFS; later Dynix/ptx merging System V and BSD). One kernel image, processes scheduled from a common pool onto any processor, interrupt and housekeeping duties distributed, demand-paged virtual memory, and a parallel programming library (shared memory, m_fork, m_lock/m_unlock, m_sync barriers, processor affinity) that exposed the hardware model to applications.
+
+**The piece that makes it special**
+
+Two pieces make Symmetry special, and they are complements. The snooping copy-back cache is the data-plane invention: by tagging lines private/modified/shared/invalid and only using the bus on misses, invalidations and write-backs, Sequent cut global-memory writes roughly in half versus write-through and made thirty commodity processors share one memory over one bus — Lovett and Thakkar measured write-through saturating below sixteen processors where copy-back scaled to thirty. The SLIC is the control-plane invention: interrupts, semaphores and configuration are not data, so they got their own serial message network with a coprocessor per board, keeping lock spinning and interrupt storms off the memory bus entirely. Together with Dynix's symmetric kernel they define the commercial SMP contract — identical processors, one coherent address space, one OS image, scale by adding boards — that Balance pioneered in 1984 and Symmetry made fast enough to sell against minicomputers. Everything later (bigger caches, Pentium boards, NUMA-Q directories) is engineering to defend that contract against rising processor speeds.
+
+**The architecture**
+
+The mechanism is uniform-memory-access SMP with snooping coherence. Every processor sees the same physical address space; a load that hits in the private cache never touches the bus, and only misses, invalidations, write-backs and I/O generate bus transactions. Each cache controller snoops all bus addresses: on a read miss the line arrives from memory or, if another cache holds it modified, is supplied and written back in one transaction and both copies become shared; a first write to a shared line broadcasts an invalidation, after which the owner writes locally with no bus traffic until the line is requested or evicted. Write misses fetch the line first (write-allocate), exploiting the bus's cheaper reads. The bus queues multiple outstanding requests (contemporary reporting says three reads, two writes and an I/O request) and refuses new requests when full instead of wasting cycles on denials. In parallel, the SLIC chips run a second, independent protocol: interrupts are assigned dynamically to the processor running the lowest-priority task, semaphore gates give hardware test-and-set without touching global memory, and boards announce themselves for automatic reconfiguration. Dynix completes the symmetry in software — one kernel, processes scheduled from a common pool, kernel data structures protected by spin locks built on fetch-and-store, and a parallel library exposing shared memory and barriers to applications. The price is exactly what the design cannot hide: aggregate bandwidth is fixed while processor count grows, coherence traffic rises with sharing, false sharing on 16-byte lines punishes fine-grained data structures, and a single bus is a single point of contention and failure. Sequent's later history is the controlled retreat from that price — bigger caches and faster CPUs (Symmetry 2000/5000), then directory-based ccNUMA (NUMA-Q) — while keeping the one-address-space, one-OS-image contract that Symmetry established.
+
+**How work flows through it**
+
+- Schedule: Dynix picks a runnable process from the common pool and dispatches it on any free processor; no CPU owns the kernel or the run queue.
+
+- Hit locally: Instruction and data references hit in the 64-Kbyte private cache at zero wait states; the bus sees nothing.
+
+- Miss and snoop: On a miss the cache controller arbitrates for the system bus and broadcasts the request; every other controller snoops the address against its tags.
+
+- Supply or fetch: If another cache holds the line modified, it supplies the data and updates memory in one transaction and both copies become shared; otherwise memory (interleaved controllers) supplies it, tagged private if no other copies exist.
+
+- Write and invalidate: First write to a shared line broadcasts one invalidation; thereafter the owner writes locally, tag modified, with no bus traffic until sharing or eviction forces a copy-back.
+
+- Synchronise and interrupt: Locks use fetch-and-store on coherent lines or SLIC semaphore gates; device interrupts arrive via SLIC and are assigned to the processor running the lowest-priority task, keeping control traffic off the data bus.
+
+**Inside the signature blocks (Level-2)**
+
+#### Snooping copy-back cache and system bus — coherence as bandwidth engineering
+
+**Internal organisation:** Sub-blocks per processor: 64-Kbyte two-way set-associative data/tag arrays (16-byte lines, LRU), line-state bits (private/modified/shared/invalid — the Illinois valid-exclusive/valid-shared/dirty/invalid family under Sequent names), snoop comparators watching bus addresses in parallel with processor access, cache-memory controller and bus-interface controller (CMOS gate arrays) plus bus data-path controller (CMOS standard cells) per contemporary reporting, request queues in the bus interface, and a write-through mode retained for Balance compatibility. Bus sub-blocks: 64-bit multiplexed address/data path at 10 MHz, split-transaction pipelining, queued outstanding requests (three reads, two writes, one I/O request reported), refusal-when-full flow control, and up to six interleaved memory controllers as responders. Model A (first shipments) ran the same boards write-through; Model B enabled copy-back. Balance form: 8-Kbyte write-through cache, 512 rows x two 8-byte blocks, duplicate tag memory for snooping reported in teardowns, 32-bit bus.
+
+**Trace:** One shared counter line, written by CPU 3, then read and written by CPU 17, on a Model B S81. Private write: CPU 3 misses, fetches the 16-byte line (no other copies, tagged private), writes repeatedly: tag becomes modified, zero bus transactions per write. Remote read: CPU 17 read-misses and broadcasts; CPU 3's snoop comparator hits on a modified line, intercepts, copies the line to CPU 17 and updates memory in a single bus transaction; both tags become shared. Shared write: CPU 17 writes: one bus invalidation turns CPU 3's copy invalid, CPU 17's tag becomes modified; subsequent writes are local. Spin locally: Waiters on a lock in that line spin reading their shared cached copies — no bus traffic until the holder's release write invalidates them, the behaviour queuing locks exploit by giving each waiter its own line. Evict: A modified victim chosen by LRU is copied back to memory over the bus; clean shared/private victims are dropped silently.
+
+**Bottleneck relieved / created:** Relieves: write-through bus saturation — every store no longer crosses the bus, cache-to-cache supply avoids stale-memory reads, and 64-Kbyte caches raise hit rates so 53 Mbyte/s sustained serves thirty processors (write-through saturated below sixteen in Lovett-Thakkar's measurements; copy-back scaled to the full machine, near-linear throughput to 28 processors on multiprogrammed workloads). Creates: coherence traffic as the new ceiling — invalidations and line ping-pong on shared writable data, false sharing within 16-byte lines, snoop tag bandwidth on every controller, and a hard aggregate-bandwidth cap that no cache size removes; the copy-back VLSI itself was the schedule risk, delaying Model B shipments from late 1987 to April 1988.
+
+**Governing numbers:** 64 Kbytes/processor, two-way, 16-byte lines, LRU (Baer & Zucker model of Model B; line size and replacement from their simulation description, labelled as such); bus 64-bit, 10 MHz, 80 Mbyte/s theoretical, 53-53.5 Mbyte/s sustained; up to 30 processors, 240 Mbytes memory (six controllers x 40 Mbytes); Balance cache 8 Kbytes write-through, 8-byte blocks, about 95% hit ratio claimed, bus 40/26.7 Mbyte/s; copy-back claimed to cut global-memory writes by 50% (Sequent via contemporary press). Snoop latency, queue depths beyond the reported request counts, and exact state-transition table are not published in the sources read.
+
+**Sources:** Mellor-Crummey & Scott, ACM TOCS Feb 1991 (Model B description); Baer & Zucker, UW TR 91-04-01 (Model B traces, Illinois protocol in simulation); Ngo & Snyder, UW TR 93-06-08 (modified Illinois protocol); Stenstrom, IEEE Computer June 1990 (write-invalidate); Hennessy & Patterson 1st-ed. section 10.8 (Lovett & Thakkar 1988 measurements); Tech Monitor 28 Sep 1987 (states, bus, queues); DEC Multi/Parallel Processing report Dec 1987 (models, schedule).
+
+#### SLIC — the sideband control network and synchronization substrate
+
+**Internal organisation:** Sub-blocks: one SLIC chip per board (every CPU, memory controller, I/O channel and bus controller in the Balance description; each CPU and module in Symmetry), a 1-bit synchronous serial multi-drop bus (two-wire, wired-OR, collision-detect circuitry in the Balance form; high-speed synchronous bit-serial protocol, one operation at a time, priority arbitration with ties broken by CPU number and priorities aged once per second in the Texas A&M thesis), per-chip semaphore cache of single-bit gates (64 global test-and-set variables reported by SGI in 1986; 32-bit atomic message registers also reported), interrupt-distribution logic comparing current task priorities across processors, and supervisory/configuration logic announcing board insertion/removal for automatic reconfiguration. Balance SLIC was a 3-micron CMOS gate array; Symmetry boards carry LIA2945-marked SLICs per museum teardown. Full internal organisation (message formats, gate counts, timing) was not published in the sources read — Beck, Kasten & Thakkar's ASPLOS-II 1987 paper is the primary description and was read only via abstract and citations.
+
+**Trace:** One disk interrupt and one kernel lock acquisition, Balance/Symmetry SLIC behaviour as documented. Interrupt raised: The disk controller's SLIC posts the interrupt onto the serial SLIC bus instead of asserting a line to a fixed CPU. Assign: SLICs compare the priorities of tasks currently running; the interrupt is dynamically assigned to the processor executing the lowest-priority task. Lock attempt: A processor needing a kernel semaphore tests its local SLIC gate copy; if closed, it fails locally without bus traffic. Gate close: If open, its SLIC arbitrates for the serial bus (priority, then CPU number) and broadcasts the gate-closing message; all SLICs update their gate copies atomically with respect to other SLIC operations. Release and reconfigure: Unlocking broadcasts the gate opening; separately, a newly inserted board's SLIC announces itself and the system reconfigures without physical modification.
+
+**Bottleneck relieved / created:** Relieves: control traffic on the data bus — spin locks, interrupt distribution and configuration no longer consume memory bandwidth or serialise on a master processor, and interrupt load follows task priority instead of wiring. Creates: a serial bottleneck of its own (one SLIC operation at a time, bit-serial messages), a fixed small gate count that forces hashing/mapping of software locks onto hardware gates (Balance also had Atomic Lock Memory on Multibus adapters for user locks), and busy-waiting itself, which SLIC bandwidth savings do not cure — the gap queuing locks and backoff algorithms later filled in software.
+
+**Governing numbers:** 1-bit serial bus, one operation at a time; 64 test-and-set gate variables and 32-bit atomic message registers (SGI 1986 description of Balance SLIC); priority update once per second (thesis); Balance Atomic Lock Memory up to 64K hardware locks, 16K per Multibus adapter, hashed from software-lock addresses (thesis); fetch-and-store atomics on 1/2/4 bytes, no compare-and-swap (Mellor-Crummey & Scott). SLIC clock rate, message length and gate implementation timing are not published in the sources read.
+
+**Sources:** Edinburgh shared-memory notes on Balance 8000/SLIC (secondary synthesis); Davenport, Texas A&M thesis 1987 (SLIC bus, ALM); SGI IRIX locking specification Sep 1986 (64 gates); Beck, Kasten & Thakkar, ASPLOS-II Oct 1987 (abstract read); TCD S27 catalogue (Symmetry SLIC per module, LIA2945); Mellor-Crummey & Scott 1991 (atomics).
+
+**Down to the primitives (Level-3)**
+
+#### Cache/bus primitives
+
+The coherence engine decomposed; parameters are published values, unpublished depths are said so.
+
+- Tag SRAM + snoop comparators: Address tags checked simultaneously for processor access and bus snooping; Balance boards reportedly duplicated tag memory (TMS2150 tag chips with built-in comparators) so snooping never stalls the CPU — teardown-sourced, labelled secondary.
+
+- Data SRAM banks (64 Kbytes, two-way): Two sets checked in parallel, 16-byte lines; zero-wait-state hits at 16 MHz claimed; SRAM part numbers on surviving S27 boards are museum-catalogued, organisation beyond two-way/16-byte unpublished.
+
+- Line-state bits (2 bits/line): Private/modified/shared/invalid encoding per line — the Illinois-family state machine in two flip-flops per line; exact transition table unpublished.
+
+- LRU replacement state: Per-set recency bit(s) choosing copy-back victims; Baer & Zucker model LRU for Model B.
+
+- Bus arbiter + request queues: Split-transaction bus queueing multiple outstanding requests (three reads, two writes, one I/O reported); refuse-when-full instead of retry storms; arbitration policy for the data bus unpublished in sources read (round-robin in Baer's simulation only).
+
+- Write-back / intervention buffer: Holds modified lines being supplied to requesters or copied back to memory; depth unpublished (four-element cache-bus buffer is Baer's simulation parameter, not claimed as hardware).
+
+- Address/data multiplexor + bus transceivers: 32-bit address multiplexed onto lower 32 of 64 data lines, 10-MHz synchronous timing; the electrical primitive every board shares.
+
+- Memory-controller interleave + ECC: Two-bank interleaving per controller, up to six controllers; SECDED-class error correction on memory boards (IDT 49C460 EDC chips catalogued on S27 memory module).
+
+No crossbar, directory or network switches exist here by design: one broadcast bus plus per-cache comparators is the whole coherence fabric, which is why it stops at thirty processors.
+
+#### SLIC/synchronization primitives
+
+Control-plane primitives; counts published where noted, internals largely unpublished and said so.
+
+- Semaphore gate bits (64 reported): Single-bit test-and-set flags replicated in every SLIC; closing a gate is a broadcast serial message, spinning on a closed gate is local.
+
+- Serial message link (1-bit, wired-OR): Synchronous bit-serial multi-drop bus with collision detection; one operation at a time, priority-arbitrated.
+
+- Priority comparator / arbiter: Compares running-task priorities to assign interrupts and SLIC-bus access; tie-break by CPU number, aging once per second (thesis).
+
+- Atomic message registers (32-bit reported): Transferred between processors atomically for interrupt distribution and interprocessor communication (SGI description); count unpublished.
+
+- Fetch-and-store datapath: Bus-level atomic swap on 1/2/4-byte operands via cache/bus controllers; the primitive under queuing locks; no compare-and-swap.
+
+- Atomic Lock Memory (Balance): Up to 64K hardware test-and-set locks on Multibus adapters, software locks hashed onto them; user-level mutual exclusion substrate.
+
+- Configuration/diagnostic FSM: Board presence announcement, offline/online control, error reporting and automatic reconfiguration over the SLIC bus; state machine unpublished.
+
+- Interrupt mask/priority registers: Per-processor current-priority state the SLIC network reads to route interrupts; widths unpublished.
+
+SLIC internals beyond these behaviours were not published in the sources read; Beck et al. 1987 is the primary paper and only its abstract was accessible.
+
+**Down to the gates (Level-4)**
+
+#### Cache/bus — down to the gates
+
+No cache-controller schematic was published in the sources read; documented structure is separated from textbook-standard cell construction, labelled as such.
+
+- Tag/data SRAM cells — textbook-standard: Cache arrays are 6-transistor SRAM cells with row decoders, column muxes and sense amplifiers (textbook-standard); specific SRAM chips are catalogued on surviving boards but cell design is the vendor's, not Sequent's.
+
+- Snoop comparators — textbook-standard: Address match is an XOR-per-bit tree feeding an AND/NOR reduction (textbook-standard); Balance tag chips integrated the comparator (TMS2150, teardown-sourced).
+
+- State-bit flip-flops — textbook-standard: Two D flip-flops per line (each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library, textbook-standard) plus next-state combinational logic implementing the protocol FSM.
+
+- LRU bits — textbook-standard: One recency flip-flop per set for two-way associativity, set/reset by hit way (textbook-standard).
+
+- Bus transceivers — analog/bus note: Wired bus drivers/receivers are analog-tuned output stages, not gate logic; termination and drive strength, not transistor counts, govern the 10-MHz backplane — no values published in sources read.
+
+- Arbiter priority encoder — textbook-standard: Request masking plus priority-encode and grant flip-flops (textbook-standard rotating-priority construction); Sequent's exact arbiter unpublished.
+
+- ECC check logic — textbook-standard: SECDED is an XOR parity-check matrix over data+check bits with syndrome comparators (textbook-standard); implemented in catalogued IDT EDC chips on memory boards.
+
+- Gate-array / standard-cell controllers: Documented implementation media: CMOS gate arrays for cache-memory and bus-interface controllers, CMOS standard cells for bus data-path (contemporary press); gate counts unpublished.
+
+Gate-level claims stop at textbook-standard constructions; anything more specific would be invention.
+
+#### SLIC — down to the gates
+
+Balance SLIC is documented as a 3-micron CMOS gate array; below that, textbook-standard construction labelled as such.
+
+- Gate-array fabric: Documented medium for Balance SLIC (3-micron CMOS gate array); Symmetry SLIC marking LIA2945 catalogued; gate counts unpublished.
+
+- Gate-bit latches — textbook-standard: Each semaphore gate is a set/reset latch replicated per SLIC, updated by decoded broadcast messages (textbook-standard); 64 gates reported.
+
+- Serial shift register + framing FSM — textbook-standard: Bit-serial messages imply shift-register serializers/deserializers (D flip-flop chains) and a framing/arbitration FSM (textbook-standard); frame format unpublished.
+
+- Wired-OR bus drivers — analog/bus note: Open-drain style drivers with collision detection are analog/bus electrical design, not gates; two-wire multi-drop link documented, electrical parameters unpublished.
+
+- Priority comparator — textbook-standard: Magnitude comparators (subtractor/carry-lookahead trees) over task-priority registers (textbook-standard).
+
+- Test-and-set atomicity: Achieved by serial-bus mutual exclusion — one SLIC operation at a time — rather than a single-cycle gate primitive; the atomicity is protocol-level.
+
+- Message registers — textbook-standard: 32-bit registers with load-enable muxes, transferred atomically over the serial link (textbook-standard construction; count unpublished).
+
+- Synchronizers — textbook-standard: Board-local clocks versus synchronous SLIC bus imply two-flop synchronizers at domain crossings (textbook-standard); not documented for this chip.
+
+Transistor counts are generic textbook values, never claimed as Sequent's implementation.
+
+**Key numbers**
+
+- Identity/dates: Sequent founded 1983 (Beaverton, Oregon); Balance 8000 introduced September 1984, Balance 21000 February 1986, Symmetry S27/S81 introduced May 1987, first shipments November 1987 with write-through cache, copy-back cache shipments from April 1988 (DEC competitive report, Dec 1987). Entry year 1987 = Symmetry introduction.
+
+- Balance 8000: 2-12 NS32032 processors at 10 MHz (two per board), each with FPU, MMU, 8-Kbyte local memory and 8-Kbyte two-way set-associative write-through cache (8-byte blocks, 512 rows x 2), up to 28 Mbytes memory, 32-bit bus 40 Mbyte/s channel / 26.7 Mbyte/s sustained.
+
+- Balance 21000: up to 30 NS32032 processors, same cache and (per Hennessy & Patterson) same memory system and bus as the 8000; some contemporary papers report an 80-Mbyte/s maximum bus transfer rate — recorded as disputed, not resolved.
+
+- Symmetry S27/S81: 2-10 / 2-30 Intel 80386 processors at 16 MHz (two per board, 80387 plus optional Weitek accelerator), rated 6-27 / 6-81 MIPS, memory 8-80 / 8-240 Mbytes, prices $89k-450k / $164k-800k at introduction (DEC report).
+
+- Symmetry cache (Model B): 64 Kbytes per processor, two-way set-associative, 16-byte lines, copy-back/write-back, LRU replacement, private/modified/shared/invalid states, modified Illinois write-invalidate protocol; Model A was write-through (8-Kbyte caches reported in one study).
+
+- Symmetry system bus: 10-MHz synchronous, 64-bit data path, 32-bit address multiplexed on lower 32 lines, 80 Mbyte/s theoretical, about 53 Mbyte/s sustained (53.2-53.5 in contemporary sources); up to six memory controllers, 40 Mbytes each, two-bank interleaving.
+
+- SLIC: one chip per board (CPU, memory, I/O), 1-bit synchronous serial bus (two-wire multi-drop, wired-OR, collision detect in Balance description), dynamic interrupt assignment to lowest-priority-task processor, hardware semaphore gates (64 test-and-set variables reported by SGI), configuration/diagnostics; 3-micron CMOS gate array in Balance form.
+
+- Atomics and synchronization: hardware fetch-and-store and atomic logical/arithmetic operations on 1, 2 or 4 bytes; no compare-and-swap and no fetch-and-add (Mellor-Crummey & Scott, measured on Model B); Graunke-Thakkar array queuing lock built on fetch-and-store outperformed test-and-set beyond three contending processors.
+
+- Software: Dynix, 4.2BSD-derived multiprocessor Unix (Dynix 3.0 May 1987 with System V support and NFS; later Dynix/ptx), single kernel image, symmetric scheduling/interrupts, parallel programming library with shared memory, m_fork/m_lock/barriers; process creation over 25 ms pushed fine-grained parallelism to thread libraries such as Presto.
+
+- Lineage: Symmetry 2000 (1991, 80486), Symmetry 5000 (1994, 66-MHz Pentium, up to 30 CPUs), NUMA-Q (1996, SCI-based ccNUMA, internal name STiNG); IBM acquired Sequent in 1999 for about $810 million (secondary sources; coda only).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) commercial symmetric multiprocessing — identical peer processors, one coherent address space, one OS image, scale by adding boards; (2) snooping copy-back ownership coherence engineered as bandwidth management, with measured write-through-versus-copy-back scaling; (3) the SLIC sideband — interrupts, semaphores and configuration on their own message network; (4) commodity-microprocessor economics against proprietary minicomputers, with board compatibility across an ISA change (NS32032 to 80386). Limits: single-bus bandwidth ceiling (53 Mbyte/s for thirty processors), coherence/false-sharing traffic, no compare-and-swap, coarse Dynix process granularity, and a cache-VLSI schedule slip that split Model A/B. Lineage: Balance 8000/21000 before it; Encore Multimax as contemporary rival; Symmetry 2000 (80486) and 5000 (Pentium) after; NUMA-Q replacing the bus with SCI directory ccNUMA while keeping the model; IBM acquisition 1999 and absorption into x86 server lines. Research lineage is equally direct: MCS, Anderson and Graunke-Thakkar locks, Presto threads and Eggers/Baer cache studies were measured on Symmetry. Cross-references, not re-derived: Cache Coherence MESI/MOESI entry for protocol theory, BBN Butterfly and NYU Ultracomputer for the distributed-memory alternative, KSR1 for directory cache-only scaling, Cosmic Cube/iPSC for explicit message passing. One-line summary: thirty commodity 386s, coherent copy-back caches on one bus, a serial SLIC sideband and a symmetric Unix — the SMP server template, shipped in 1987. The honest verdict: the bus lost and the model won; every multicore is Symmetry's contract with the interconnect moved on-die.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Year — 1987 is Symmetry introduction (May 1987, DEC report); Balance dates (1984/1986) and copy-back shipments (April 1988) name other milestones, so the entry is Symmetry-dated with Balance as predecessor. (2) Protocol naming: sources call Model B coherence modified Illinois (Ngo & Snyder), Illinois in simulation (Baer & Zucker), write-invalidate (Stenstrom, Hennessy & Patterson) and private/modified/shared/invalid states (contemporary press); Mellor-Crummey & Scott describe writes passing through only for replicated lines — entry describes the mechanism and records all labels rather than forcing plain MESI. (3) Balance 21000 bus: Hennessy & Patterson say same bus as 8000 (40/26.7 Mbyte/s); two contemporary papers report 80 Mbyte/s maximum — disputed, both recorded. (4) Cache size conflicts: 64 Kbytes/processor is consistent for Model B, but one 1997 paper reports 32-Kbyte caches on an S81 and Model A studies report 8-Kbyte write-through — generation/configuration differences, recorded not averaged. (5) Processor counts: 30 maximum is consistent; a secondary source saying 24 and MIT lecture notes saying 32 are recorded as errors/disputed. (6) 80287 versus 80387 in one May 1987 report is treated as a typo against multiple 80387 sources. (7) SLIC gate count (64) rests on SGI's 1986 description plus later slides, not a Sequent manual — labelled accordingly. Unpublished: SLIC message format/clock, exact coherence transition table, snoop latency, queue depths beyond reported counts, gate counts. Performance figures are vendor/contemporary ratings (MIPS, 50% write reduction) or named measurements (Lovett-Thakkar), labelled as such.
+
+**Fact records**
+
+98 fact records appended to fact-records.json in the same run ({'verified': 83, 'disputed': 6, 'unverifiable': 6, 'corrected': 3}); exact quotes live-read from DEC Multi/Parallel Processing report Dec 1987, Tech Monitor May/Sep 1987 Symmetry reports, TCD S27 catalogue, Edinburgh Balance/SLIC notes and Beck et al. abstract; Davenport thesis, Baer & Zucker, Mellor-Crummey & Scott, Stenstrom, Ngo & Snyder, Hennessy & Patterson section 10.8, Anderson et al. and UTK report read as OCR PDFs with quotes withheld where garbled; SGI 1986 SLIC description and NASA Balance 21000 paper read via extracted/search text; secondary-only coda figures recorded unverifiable, disputes recorded not resolved.
+
+### Alliant FX/8 — Concurrency Control Bus and Shared-Cache Vector/Concurrent Multiprocessor (1985)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Alliant's FX/8, announced in July 1985 with first commercial shipment that September, was the minisupercomputer that bet a whole machine on a compiler: up to eight Computational Elements (CEs), each a scalar-plus-vector processor rated at 11.8 MFlops, sharing one cache and one memory, tied together by a dedicated concurrency control bus so that an ordinary Fortran DO loop could be split across all eight processors automatically. Where Convex sold vector speed in one processor and Sequent sold symmetric multiprocessing without vectors, Alliant combined both — vector registers inside each CE, concurrency between CEs, and a Fortran compiler (developed with Dave Kuck's group, per DEC's 1987 competitive report) that generated the concurrent code without the programmer rewriting the program. Interactive Processors (IPs) ran Unix, I/O and timesharing so the CEs could concentrate on computation. A full eight-CE system was rated near 94 MFlops peak (precision-dependent; see disputes) at prices from about $270,000 to about $1M. Its cluster became the building block of Illinois's Cedar multiprocessor, and its real legacy is the now-ordinary idea that hardware synchronization should be cheap enough for a compiler to parallelize loops by itself.
+
+Why it matters: the FX/8 attacked the programming problem, not just the speed problem. In 1985 a vector machine demanded vectorizable code and a multiprocessor demanded explicit tasking; Alliant's claim was that existing Fortran, recompiled, would run concurrently and vectorized at once — NRAO's December 1985 benchmark memo called its compiler the first commercially available Fortran compiler supporting automatic parallel execution. That required synchronization far cheaper than operating-system fork/join: hence a separate concurrency bus whose whole job is starting, stopping and synchronizing CEs fast enough to share a single DO loop, and a single shared cache so cooperating CEs see each other's data without coherence traffic between private caches. The design is the direct ancestor of two modern defaults: compiler autoparallelization (today's OpenMP-style loop distribution) and the shared-cache multicore cluster — Illinois literally built Cedar from modified FX/8 clusters. It also shows the cost: performance depended on cache residency and memory bandwidth, scalar code did not overlap vector pipelines, and when cheap RISC workstations and commodity multiprocessors arrived, the custom CE had nowhere to go; Alliant went bankrupt in 1992 (secondary histories; see honesty notes).
+
+**Building blocks**
+
+- Computational Element — scalar core: Each of the 1-8 CEs is a complete scalar computer: NRAO describes a CMOS gate-array implementation of the Motorola 68020 architecture with vector and concurrency instructions added, IEEE floating point including square root, sine, cosine, logarithm and exponential, bit/bit-field instructions and full virtual memory (2 GB space). Ferretta's thesis likewise calls each CE a CMOS gate-array scalar architecture with added IEEE FP, vector, concurrency and VM hardware. Scalar rate about 4.45 MIPS per CE; scalar operations generally do not overlap vector pipeline activity, a real limit. Exact scalar ISA naming (68000 vs 68012 vs 68020) varies by source and is recorded as disputed.
+
+- Computational Element — vector unit: Eight vector registers of 32 elements each per CE, pipelined floating point built around Weitek chips (DEC: 'Weitek (Computational Element)') plus custom support logic. The instruction set implements operator combinations explicitly rather than by chaining, includes gather, scatter, comparison, mask, compress and merge, reductions DOT, SUM, PRODUCT, MAX, MIN, AND, OR, EOR plus a polynomial reduction, and population/leading-zero/trailing-zero counts on the mask register, which is effective in almost all vector instructions. Peak 11.8 MFlops per CE; vector startup times cut achievable rates (triad maximum 68 MFlops system-wide in Gallivan et al.).
+
+- Concurrency control bus: The signature block: a dedicated bus interconnecting only the CEs, separate from the data path to cache and memory. NRAO: it 'permits starting, stopping, and synchronizing CEs on a microsecond time scale' and even dependent loop iterations are supported. Gallivan et al. call it a fast synchronization facility enabling CEs to cooperate on a single program unit at small granularity, e.g. one Fortran loop, with hardware self-scheduling allocating iteration blocks at run time. No protocol timing, width, queue depth or gate count was published in the sources read; those internals are stated as unpublished rather than invented.
+
+- Shared system cache and crossbar: One write-back cache shared by all CEs — the opposite choice from Sequent's private snooping caches. Early/Illinois descriptions give 128 Kbytes (16K 64-bit words, four banks), direct-mapped with four-way interleaving, connected to the eight CEs via a crossbar switch and able to service up to eight simultaneous accesses per cycle. It caches vector references, then rare: Berkeley's survey lists the FX/8 with the IBM 3090 VF as among the few machines that do. In January 1987 a 512-Kbyte cache with prefetching logic replaced it, four times the old size. Because the cache is shared, cooperating CEs need no inter-cache coherence protocol for CE-to-CE data.
+
+- Main memory and memory bus: Shared physical memory behind the cache: four-way interleaved, connected by a main memory bus delivering up to four words per cycle — 23.5 Mwords/sec, half the 47 Mwords/sec cache bandwidth (Gallivan et al.), i.e. 188 MB/sec total with two 94 MB/sec paths, one for the CE complex and one for IPs and I/O (NRAO). Capacity grew with DRAM: up to 80 Mbytes with 256K chips in 1985, 8-256 Mbytes in DEC's 1987 table. Stride-1 vector loads from main memory ran about 12 Mwords/sec in practice, well under the hardware peak — the saturation point of the whole design.
+
+- Interactive Processors and Multibus I/O: Up to twelve IPs — 68012 computers in 1985, 68020 later — each controlling one Multibus, executing device drivers and timesharing utilities on a separate path to main memory; one IP runs OS code managing queues for the CEs and the other IPs. Pure scalar code can run on either a CE or an IP. This split is why an FX/8 could be both a batch vector engine and a responsive Unix timesharing system, and why the CEs are never interrupted by terminal or disk work. IP cache organization (three IPs per cache in some secondary descriptions) was not confirmed in primary sources read and is recorded unverifiable.
+
+- FX/Fortran compiler: The other half of the architecture. Alliant's Fortran compiler automatically generates vector and concurrent code, using as many CEs as are available, with directives to control loop compilation modes and Fortran-8x vector notation; DEC credits its development to Dave Kuck and calls the vectorizing compiler plus parallel processing Alliant's unique feature. NRAO called it the first commercially available Fortran compiler supporting automatic parallel execution. Version 3.0 (January 1987) broadened the constructs it could parallelize. C and Pascal initially ran on a single CE only — Fortran was the parallel language.
+
+- Concentrix operating system: Alliant's 4.2BSD Unix derivative running across IPs and CEs with multiprocessor support, TCP/IP on Ethernet, and later four-way disk striping (400% disk I/O throughput claim) and a job scheduler: a large parallel job runs on a group of CEs while remaining processors handle smaller tasks, at the cost of reduced cache capacity for the parallel job and only one parallel task at a time (1987 trade press). The OS manages the CE complex as a schedulable resource rather than as eight independent Unix processors — the software mirror of the concurrency bus.
+
+**The piece that makes it special**
+
+Three pieces make the FX/8 special, and none works alone. The concurrency control bus makes synchronization cheap enough — microsecond-scale start/stop/synchronize, hardware self-scheduling — that sharing one Fortran loop across eight processors is profitable. The single shared write-back cache makes that sharing coherent for free: cooperating CEs read and write the same cached lines through a crossbar, with no private-cache invalidation traffic, and vector references are cached so the eight vector units are fed at 47 Mwords/sec rather than starved by the 23.5 Mwords/sec memory bus. The FX/Fortran compiler is the customer for both: automatic vectorization plus automatic parallelization means the hardware concurrency is exercised by recompiled existing code, not by hand-written tasking. Remove any leg and the machine collapses into a contemporary: without the bus it is a Sequent with vectors, without the shared cache it is coherence-bound, without the compiler it is an interesting multiprocessor nobody can program. That compiler-hardware contract — synchronization as an instruction-set feature — is the idea that survived into OpenMP-era loop parallelism.
+
+**The architecture**
+
+The mechanism is three nested levels of parallelism. Innermost, each CE pipelines vector instructions over eight 32-element vector registers, with explicit operator combinations instead of Cray-style chaining and a mask register effective in almost all vector instructions. Middle, the CEs cooperate on one program: the compiler emits concurrency instructions, the concurrency control bus starts and synchronizes the CE complex, and iterations are self-scheduled — a CE that finishes a block of iterations takes the next block from hardware rather than waiting for a static assignment, which absorbs load imbalance. Dependent loop iterations are also supported by the hardware, and shared variables in the coherent shared cache plus 68000 test-and-set provide a software fallback. Outermost, IPs timeshare interactive and OS work and, from 1987, a job scheduler could carve the CE complex into a parallel group plus detached processors for smaller jobs. Data flows CE to shared cache through a crossbar (47 Mwords/sec peak cache bandwidth in the Illinois characterization; 376 MB/sec in later descriptions), cache to interleaved main memory at half that rate (23.5 Mwords/sec, 188 MB/sec), so the cache is not an accelerator detail but the bandwidth bridge that makes eight vector processors shareable at all. When vector data fits in cache, measured speedups from caching were large; when it streams from memory, the memory bus saturates and peak MFlops collapse — the central tradeoff of the machine.
+
+**How work flows through it**
+
+- Compile: FX/Fortran analyzes a Fortran DO loop, proves iterations independent (or takes a directive), and emits vector instructions for the inner work plus concurrency instructions that distribute iteration blocks across however many CEs the complex has.
+
+- Enter concurrent mode: At the loop head the CEs enter concurrent execution over the concurrency control bus with little overhead; preamble code (address computation for load/store streams) runs once per CE.
+
+- Self-schedule blocks: Iterations are divided into blocks; each CE takes a block via the hardware self-scheduling mechanism, executes it with vector instructions over its eight 32-element registers, then takes the next block — fast CEs simply take more blocks.
+
+- Share through cache: All CEs load and store through the one shared write-back cache via the crossbar, up to eight accesses per cycle; hits run at cache bandwidth, misses refill from four-way interleaved memory at half the rate.
+
+- Synchronize: At loop exit (or at a dependent iteration boundary) the concurrency bus stops and synchronizes the complex on a microsecond timescale; shared variables and test-and-set cover software-level coordination.
+
+- Resume and serve: Sequential code resumes, typically on one CE, while IPs handle terminals, files and the next job; the OS queue manager on an IP dispatches the next concurrent program to the complex.
+
+**Inside the signature blocks (Level-2)**
+
+#### Concurrency control bus and shared cache — synchronization as a hardware service
+
+**Internal organisation:** Sub-blocks as published: per-CE concurrency hardware (Ferretta: 'dedicated hardware on each CE is used to control the scheduling and synchronization of multiple CEs'), the bus itself interconnecting the CEs, and the shared cache complex — four cache banks (16K words total in the Illinois description), crossbar switch to the eight CEs, write-back data/tag arrays, and the memory-bus interface delivering four words per cycle. Organization is deliberately asymmetric: control travels on its own bus, data travels CE-crossbar-cache-memory, so synchronization never queues behind vector loads. What is NOT published in the sources read: bus width and protocol, self-scheduling counter/queue structure, cache line size, tag organization beyond direct-mapped/four-way interleaved, and any cycle-level timing of a synchronization operation. Those are stated plainly as unpublished.
+
+**Trace:** Compiler-generated concurrency instruction puts the CE complex into concurrent mode; NRAO notes starting/stopping/synchronizing on a microsecond timescale, Gallivan et al. that entering concurrent mode 'has little overhead on the Alliant FX/8 due to its hardware concurrency support'. Preamble: Each CE executes preamble code once — mostly address computations for its load/store streams — before taking iteration blocks. Block allocation: The vector is divided into blocks; in self-scheduling mode blocks are allocated to processors at run time via the hardware self-scheduling mechanism, so a CE delayed by cache misses automatically takes fewer blocks. Vector execution on shared data: Each CE vector-loads its block through the crossbar from the shared cache (eight simultaneous accesses per cycle possible), computes in its 32-element registers, and stores back through the same cache; another CE's later iteration sees the stored values because there is one cache, not eight. Miss and refill: On a cache miss the four-way interleaved memory refills over the memory bus at up to four words per cycle; with all eight CEs streaming, memory bandwidth saturates and performance falls about 3-to-1 from in-cache peak (Gallivan et al.), worse for stores because of write-back. Join: CEs reach the loop exit and synchronize over the concurrency bus; sequential execution resumes. Dependent iterations, where supported, synchronize at finer grain through the same hardware.
+
+**Bottleneck relieved / created:** Relieves: the fork/join and coherence bottlenecks that made fine-grained parallelism unprofitable — synchronization drops from OS/library timescales to a microsecond-scale hardware service, and shared data needs no invalidation protocol. Creates: a single shared cache and a half-rate memory bus become the system bottleneck; eight vector units can demand 47 Mwords/sec from cache but only 23.5 Mwords/sec from memory (about 12 Mwords/sec achieved on stride-1 loads), so working-set size versus the 128/512-Kbyte cache decides whether the machine is a 94-MFlops engine or a memory-bound one. Cache-size-limited iterative methods on one cluster were exactly what Cedar researchers later reported.
+
+**Governing numbers:** Governing numbers: up to 8 CEs; synchronization on a microsecond timescale (NRAO, no exact latency published); cache 128 Kbytes early (16K words, four banks) and 512 Kbytes from January 1987; cache bandwidth 47 Mwords/sec peak / 376 MB/sec, memory 23.5 Mwords/sec / 188 MB/sec, two 94 MB/sec paths; up to eight cache accesses per cycle, four memory words per cycle; stride-1 load from memory about 12 Mwords/sec achieved; in-cache to from-memory falloff about 2-to-1 for one CE, about 3-to-1 for eight. Bus width, queue depths and protocol timing unpublished in sources read.
+
+**Sources:** Sources: Hilldrup, Wells & Cotton, AIPS Memo 38 (NRAO, 24 Dec 1985) §7.1.2; Gallivan, Jalby, Malony & Wijshoff, Performance Prediction of Loop Constructs (ACM, 1989) §2-3; Ferretta, UC Davis thesis (1989) §1.1; Gee & Smith, Vector Processor Caches, UC Berkeley CSD-92-707 (1992); Tech Monitor, 13 Jan 1987 cache upgrade report; DEC, Emerging Technologies: Multi/Parallel Processing (Dec 1987), Alliant profile pp.31-33.
+
+#### Computational Element — scalar/vector datapath
+
+**Internal organisation:** Sub-blocks as published: CMOS gate-array scalar core implementing the 68020 architecture (NRAO; 68000-family in other sources) with virtual-memory support and IEEE floating point including transcendentals; Weitek floating-point chips plus custom support logic for the vector unit (DEC lists Weitek as the CE chip; model numbers 1064/1065 appear only in secondary sources and are recorded unverifiable); eight 32-element vector registers and a mask register; concurrency-control hardware per CE; cache/memory interface through the crossbar. Cedar descriptions call each CE microprogrammed with a five-stage unit — that is a description of the slightly modified Cedar cluster processor, recorded as such, not asserted of the stock FX/8 CE. Pipeline stage counts, issue widths, register-file port counts and gate counts for the stock CE were not published in the sources read (DEC's '8,000 gate CMOS gate arrays' is a single competitive-report figure).
+
+**Trace:** A CE executes scalar 68020-architecture code — loop control, address computation, scalar floating point — at about 4.45 MIPS; scalar work generally does not overlap vector pipeline activity. Vector load: A vector load streams up to 32 elements from the shared cache into a vector register, honoring the mask register; gather forms collect non-contiguous elements. Pipelined arithmetic: Vector add/multiply pipelines process elements at a peak of two floating-point operations per cycle per CE in the Illinois characterization (11.75 Mflops double precision), with explicit combined operators (e.g. triad w = v + a*z) instead of chaining. Masked and reduction ops: Masked instructions suppress inactive elements; reductions (DOT, SUM, MAX, polynomial, etc.) collapse a vector register to a scalar, with population/zero counts on the mask for compress-style code. Vector store: Results store back through the crossbar into the shared write-back cache; dirty lines reach memory later, which is why store-heavy kernels fall off harder when memory-bound. Concurrency boundary: At a concurrent-loop boundary the CE's concurrency hardware signals over the concurrency bus — taking the next self-scheduled block or joining the complex — without an OS intervention.
+
+**Bottleneck relieved / created:** Relieves: the scalar bottleneck of array processors and the vector bottleneck of SMP minicomputers in one processor — each CE is roughly a VAX-8600 plus an FPS AP-120B (NRAO), so mixed scalar/vector codes run without a host/accelerator split. Creates: vector startup overhead on short vectors (triad ceiling 68 MFlops versus 94 peak), no scalar/vector overlap, and a hard dependence on cache residency; a single CE's 11.8 MFlops also had to compete with Convex's 40/20 MFlops uniprocessor, so Alliant needed concurrency to win and lost when code would not parallelize.
+
+**Governing numbers:** Governing numbers: 11.8 MFlops and about 4.45 MIPS per CE (NRAO); 11.75 Mflops double precision, two operations per cycle (Gallivan et al.); eight vector registers x 32 elements; data types 8/16/32-bit integer and 32/64-bit IEEE floating point; system peak about 94 MFlops (32-bit per NRAO, about 47 MFlops for 64-bit per NRAO — disputed against the Illinois double-precision figure); triad maximum 68 MFlops; 170 ns cycle in Cedar-cluster descriptions (modified FX/8), recorded as Cedar-specific. Stock-CE pipeline depth and issue rate unpublished in sources read.
+
+**Sources:** Sources: Hilldrup, Wells & Cotton, AIPS Memo 38 (NRAO, 1985) §7.1.2; Gallivan et al. (ACM, 1989) §2; Ferretta thesis (UC Davis, 1989) §1.1; DEC Multi/Parallel Processing (Dec 1987) Alliant profile; Meier & Eigenmann, Cedar conjugate-gradient paper (cluster description); Gallivan et al., Cedar memory-system report RUU-CS-91-15 (1991) for cycle/peak characterization of the modified cluster.
+
+**Down to the primitives (Level-3)**
+
+#### Concurrency/cache primitives
+
+The synchronization and shared-cache engine decomposed into primitives; parameters are published values only, unpublished depths are said so.
+
+- Self-scheduling counter/queue: Hardware allocation of iteration blocks to whichever CE asks next; the primitive that absorbs load imbalance. Counter width, block-size encoding and queue depth are not published in the sources read.
+
+- Concurrency bus arbiter and broadcast: Arbitrates CE start/stop/synchronize signalling on the dedicated bus, separate from data traffic; microsecond-timescale operation is published, bus width and arbitration policy are not.
+
+- Crossbar switch (CE to cache banks): Connects eight CEs to four cache banks, up to eight simultaneous accesses per cycle; secondary sources describe an 8x4 crossbar to four cache ports, recorded unverifiable, while DEC lists 176 MB/sec crossbar bandwidth against 376 MB/sec elsewhere — disputed.
+
+- Cache tag/data SRAM banks: Four banks, 16K words total in the early 128-Kbyte cache, direct-mapped with four-way interleaving, write-back; 512 Kbytes after the 1987 upgrade with prefetching logic. Line size and tag width unpublished in sources read.
+
+- Address comparators and bank decoders: Tag comparison and bank selection on every CE access; direct mapping makes this a single comparator per bank rather than a set-associative array, trading conflict misses for speed and simplicity.
+
+- Memory-bus interface and interleaving muxes: Four words per cycle from four-way interleaved memory, 23.5 Mwords/sec; muxes steer refills and write-backs between cache banks and memory banks, and split the 188 MB/sec into CE and IP/I/O paths of 94 MB/sec each.
+
+- Test-and-set / shared-variable synchronization: 68000 test-and-set on shared variables in the coherent cache as the software-level lock primitive beside the hardware concurrency instructions.
+
+- Prefetch logic (1987 cache): Added with the 512-Kbyte cache, with a more efficient multiprocessor memory-access algorithm (Tech Monitor); prefetch distance and buffer depth unpublished.
+
+Primitive parameters beyond bank counts, access-per-cycle figures and bandwidths were not published in the sources read; no queue depths or line sizes are invented.
+
+#### CE datapath primitives
+
+The scalar/vector CE decomposed; register counts and rates are published, pipeline internals largely are not.
+
+- Vector register file: Eight registers x 32 elements per CE, the operand store for all vector instructions; port count and banking unpublished in sources read.
+
+- Mask register and mask logic: Per-element predicate effective in almost all vector instructions, with population count and leading/trailing zero count primitives for compress-style code.
+
+- Floating-point adder/multiplier pipelines: Weitek-chip-based pipelined FP delivering two operations per cycle per CE at peak in the Illinois characterization; stage counts unpublished for the stock CE.
+
+- Gather/scatter address generators: Indexed vector memory access for sparse and IF-heavy loops, the operator NRAO's authors used to vectorize the CLEAN algorithm.
+
+- Reduction tree: DOT, SUM, PRODUCT, MAX, MIN, AND, OR, EOR and polynomial reductions collapse 32 elements to a scalar; tree organization unpublished.
+
+- Scalar ALU and barrel shifter: 68020-architecture integer datapath with bit/bit-field instructions; CMOS gate-array implementation (DEC: proprietary 8,000-gate CMOS gate arrays, a single-source figure).
+
+- Transcendental unit: Scalar square root, sine, cosine, logarithm and exponential instructions (NRAO); implementation (table vs iterative) unpublished in sources read.
+
+- Virtual-memory / TLB logic: Full virtual memory, 2 GB space in CEs and IPs; TLB size and page-table format unpublished in sources read.
+
+Where Alliant published no internals — pipeline stages, ports, TLB entries, gate counts beyond DEC's single figure — the entry says so rather than filling textbook numbers in as chip facts.
+
+**Down to the gates (Level-4)**
+
+#### Concurrency/cache — down to the gates
+
+Implementation technology as sourced: CMOS gate arrays for the CE (NRAO, Ferretta, DEC); cache and bus chip technology not specified in sources read. Generic constructions below are textbook-standard, labelled as such, not Alliant schematics.
+
+- Self-scheduling counter — textbook-standard: An up-counter of remaining iteration blocks plus comparators for exhaustion, built from D flip-flops (two cross-coupled latch stages each, roughly 20-28 transistors in standard-cell form) and a ripple/carry-lookahead adder of full adders (two half adders: XOR/AND/OR gates). Actual Alliant counter design unpublished.
+
+- Bus arbiter — textbook-standard: Request/grant priority encoder and grant register: NAND/NOR trees (NAND2 = 4 transistors, NOR2 = 4) feeding flip-flops; wired-OR request lines are the era-typical alternative. Alliant's arbitration scheme unpublished.
+
+- Crossbar switch — textbook-standard: A grid of transmission-gate muxes (2 transistors per input leg) or NAND/NOR mux trees, one mux per output selecting among CE inputs under arbiter control; 64-bit-wide paths multiply the gate count by width. Actual backplane implementation unpublished in primary sources read.
+
+- Cache SRAM banks — textbook-standard: 6-transistor SRAM cells with row decoders, column muxes and sense amplifiers; direct-mapped tags are a parallel SRAM plus XOR-based equality comparators feeding AND trees. Cell type in the FX/8 cache is not stated in sources read, so 6T is textbook-standard only.
+
+- Write-back dirty logic — textbook-standard: Per-line dirty/valid flip-flops set on CE stores, cleared on write-back; a small FSM (next-state NAND/NOR logic plus state flip-flops) sequences refill and eviction. Alliant state machine unpublished.
+
+- Interleaving muxes/demuxes — textbook-standard: Address-bit decoders (AND/NOR trees) steering words among four memory banks; transmission-gate or gate-tree muxes on the data path.
+
+- Test-and-set — textbook-standard: Atomic read-modify-write sequenced by the cache/memory controller FSM so no second CE access interleaves; the lock bit itself is an SRAM cell or flip-flop.
+
+- Prefetch buffer — textbook-standard: FIFO of prefetched lines: register/SRAM array plus read/write pointer counters and full/empty comparators. Depth unpublished; FIFO structure is the generic construction.
+
+No Alliant schematic, gate count for the bus/cache, or cell library was published in the sources read; every gate-level construction above is labelled textbook-standard.
+
+#### CE datapath — down to the gates
+
+Sourced technology: CMOS gate-array scalar logic plus Weitek floating-point chips; DEC reports proprietary 8,000-gate CMOS gate arrays. Leaf-cell constructions are textbook-standard unless noted.
+
+- Vector register file — textbook-standard: 8x32 element array of latch/flip-flop or SRAM cells with read/write decoders and output muxes; in a gate-array era design, register cells are cross-coupled NAND/NOR latches. Actual cell choice unpublished.
+
+- Mask register — textbook-standard: 32 flip-flops with per-element AND gating into datapath enables; population count is an adder tree of full adders.
+
+- FP adder/multiplier — textbook-standard: Weitek silicon, not Alliant gates: internally, multiplier arrays of AND partial-product gates feeding adder trees, exponent comparators and barrel-shifter alignment. Chip-internal design is Weitek's and unpublished here.
+
+- Barrel shifter — textbook-standard: Log-stage transmission-gate mux network shifting by 1/2/4/8/16 under control bits, for alignment, normalization and bit-field instructions.
+
+- Reduction tree — textbook-standard: Log-depth tree of FP adders/comparators (32 to 16 to 8 to 4 to 2 to 1) with pipeline registers between stages; Alliant's exact tree unpublished.
+
+- Scalar ALU — textbook-standard: Gate-array NAND/NOR logic: full-adder chains with carry lookahead, XOR arrays for logic ops, comparator trees for branches — the universal-gate construction the primer defines.
+
+- TLB CAM — textbook-standard: Content-addressable entries: SRAM cell plus XOR match logic per bit feeding a matchline AND, priority encoder selecting the hit; TLB size unpublished, CAM construction generic.
+
+- Concurrency instruction decode — textbook-standard: Microprogrammed or hardwired FSM (state flip-flops plus next-state gate logic) translating concurrency instructions into bus signalling; Cedar descriptions call the modified CE microprogrammed, stock-CE control style unpublished.
+
+Transistor counts for leaf cells (6T SRAM, 4-transistor NAND2/NOR2, 2-transistor transmission-gate leg, ~20-28 transistor DFF) are textbook-standard references, not measured Alliant figures.
+
+**Key numbers**
+
+- Identity/dates: Alliant formed 1982 (as Dataflow Systems; name changed 1985 per DEC); FX/8 and FX/1 announced July 1985, first commercial unit shipped September 1985 (DEC competitive report, Dec 1987; NRAO AIPS Memo 38, 24 Dec 1985).
+
+- Processors: 1-8 Computational Elements (CEs), each scalar+vector, 11.8 MFlops and about 4.45 MIPS per CE (NRAO); up to 12 Interactive Processors (IPs), 68012 originally, 68020 in later configurations.
+
+- Peak: about 94 MFlops for eight CEs (94.4 in DEC's table; 11.75 MFlops/CE double precision in Gallivan et al.); NRAO rates 94 MFlops for 32-bit and about 47 MFlops for 64-bit data — precision dependence disputed, see honesty notes.
+
+- Vector registers: eight per CE, 32 elements each (64-bit elements in Cedar descriptions); gather/scatter, mask, compress, merge, DOT/SUM/PRODUCT/MAX/MIN/AND/OR/EOR and polynomial reductions (NRAO).
+
+- Shared cache: write-back, direct-mapped with four-way interleaving (Berkeley survey); 128 Kbytes in early/Illinois descriptions, 512 Kbytes after January 1987 upgrade (four times the old cache, Tech Monitor); 16K-word cache in four banks (Gallivan et al.).
+
+- Bandwidth: cache-to-CE 47 Mwords/sec peak, memory-to-CE 23.5 Mwords/sec (Gallivan et al.); 376 MB/sec cache and 188 MB/sec memory in byte terms; DEC lists a 176 MB/sec crossbar — disputed, see honesty notes.
+
+- Memory: 8-256 Mbytes (DEC 1987 table); up to 80 Mbytes with 256K chips in 1985 (NRAO); four-way interleaved main memory; 2 GB virtual space per process in both CEs and IPs (NRAO).
+
+- Concurrency: dedicated concurrency control bus; starting/stopping/synchronizing CEs on a microsecond timescale (NRAO); hardware self-scheduling of loop blocks (Gallivan et al.); dependent iterations supported.
+
+- Software: Concentrix (4.2BSD Unix derivative); FX/Fortran 77 automatic vectorizing/parallelizing compiler, version 3.0 in January 1987; C and Pascal initially single-CE only (DEC).
+
+- Price/scale: FX/8 about $270,000-$1M, average system about $750,000 (DEC); 142 units installed for more than 62 customers by mid-1987 (DEC); FX/1 outsold FX/8 about 4 to 1 (DEC, citing IDC).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) compiler-driven concurrency — automatic parallelization of ordinary Fortran as the product, with hardware self-scheduling and a dedicated concurrency bus making loop-level sharing profitable; (2) one shared write-back cache for all vector processors, caching vector references when Cray-class machines did not, so coherence is structural rather than protocol-based; (3) the CE/IP split — vector/scalar compute processors insulated from Unix, I/O and timesharing by cheap 68000-family interactive processors; (4) nested parallelism (vector within CE, concurrent across CEs, timeshared across jobs) under one OS. Limits and tradeoffs: peak required cache residency and parallelizable Fortran — memory streaming saturated at half cache bandwidth, short vectors paid startup costs, scalar code did not overlap vector pipelines, C/Pascal were single-CE, and only one parallel task ran at a time until the 1987 scheduler, which itself shrank effective cache. A full FX/8 in practice ran about five times an FX/1 on parallelizable problems (secondary histories), not eight. Lineage: founded as Dataflow Systems in 1982 by Gruner, Mundie and McAndrew (secondary/DEC personnel listings), drawing on Illinois parallel-processing work through Dave Kuck; FX/1 and FX/4 siblings, 512-Kbyte cache and compiler upgrades in 1987, ACE-based FX/40/FX/80, i860-based FX/2800 and CAMPUS/800 followed (secondary histories), bankruptcy in 1992. Illinois Cedar clusters were slightly modified FX/8s, making the FX/8 a research-supercomputer building block as well as a product. One-line summary: the FX/8 is where automatic loop parallelization stopped being a compiler research topic and became a machine you could buy — concurrency bus, shared cache and compiler designed as one mechanism.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Cache size is generation-dependent, not a single number: 128 Kbytes (16K words, four banks) in Illinois/Berkeley descriptions of the original machine, 512 Kbytes after the January 1987 upgrade that Tech Monitor calls four times the old cache; DEC's 1987 table lists 512. A 64-Kbyte data-cache figure in Berkeley's summary of Abu-Sufah & Malony may reflect a configuration or a data/instruction split and is recorded disputed. (2) Peak precision: NRAO rates 94 MFlops for 32-bit and about 47 for 64-bit, while Gallivan et al. give 11.75 Mflops per CE for double precision (about 94 system) and Ferretta 11.8 for both precisions — recorded disputed, entry quotes both. (3) Crossbar bandwidth: 376 MB/sec (47 Mwords/sec) in Illinois/Berkeley-derived figures versus DEC's 176 MB/sec crossbar line — disputed. (4) Scalar ISA naming: 68020 (NRAO, DEC for IPs), 68012 IPs (NRAO 1985), 68000-family and 68010 in other reports — treated as family plus revisions, exact CE/IP chip per year disputed. (5) Memory maximum 80 Mbytes (1985, 256K chips) versus 256 Mbytes (DEC 1987) is DRAM growth, not contradiction. (6) MIPS: about 35 scalar-concurrent (NRAO) versus 32 (DEC table) versus 40 in secondary/Qlisp-era claims — disputed. Unpublished internals: concurrency-bus width/protocol/timing beyond microsecond scale, self-scheduling queue structure, cache line size, CE pipeline stages and ports, TLB size, gate counts beyond DEC's single 8,000-gate figure. Secondary-only lineage figures (FX/80, FX/2800, CAMPUS/800, 1992 bankruptcy, five-times speedup) are recorded unverifiable and labelled as secondary in text.
+
+**Fact records**
+
+95 fact records appended to fact-records.json in the same run ({'verified': 74, 'disputed': 9, 'corrected': 2, 'unverifiable': 10}); exact quotes live-read from NRAO AIPS Memo 38 (1985), Gallivan et al. (1989), Ferretta thesis (1989), DEC Multi/Parallel Processing report (Dec 1987), Berkeley CSD-92-707, Tech Monitor Jan 1987 and Cedar papers; table/list facts carry null quotes with notes; secondary-only lineage figures recorded unverifiable, disputes recorded not resolved.
+
+### Encore Multimax — Dual-Processor Cards, Shared Cache and the Nanobus (1985)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Encore's Multimax, described at the 1985 National Computer Conference and in Encore's May 1985 Technical Summary, formally announced in September 1985 (secondary histories; DEC's 1987 competitive report dates Multimax 120 shipment to February 1986 — see disputes), was Gordon Bell's 'Multi' made real: up to twenty commodity National Semiconductor NS32032 microprocessors, two per Dual Processor Card sharing one 32-Kbyte cache, all sharing one memory over a single synchronous backplane bus, the Nanobus, moving 64 bits of data with a separate 32-bit address every 80 nanoseconds for 100 Mbytes/sec. Where a minicomputer family scaled by redesigning the processor, the Multimax scaled by plugging in more identical cards — 1.5 to 15 MIPS in 1.5-MIPS increments, memory in 4-Mbyte increments to 32 Mbytes originally. Coherence came from write-through caches plus bus-watching: every card watches every write on the Nanobus and invalidates its own copy, one of the first commercial snooping designs (secondary histories). UMAX, a symmetric-multiprocessing Unix, ran one copy of the OS across all processors. It is the template of the modern SMP server, built a decade early out of other people's chips.
+
+Why it matters: the Multimax attacked the cost curve, not the speed record. Bell's argument, in Science in April 1985 and the NCC paper, was that 32-bit CMOS microprocessors had reached mid-range superminicomputer performance at negligible cost, so the winning machine was not a faster bespoke processor but many commodity ones behind a memory system that made them one computer — caches handling roughly 95% of requests so a single bus could feed them all. That required solving cache coherence commercially: write-through plus bus-watching invalidation, the snooping scheme that, with Sequent's, became the default for shared-memory multiprocessors for the next two decades. It also required an OS that was genuinely symmetric — one UMAX image, any processor running kernel or user code — and a product shape (add a card, add 1.5 MIPS) that is now simply how servers are sold. Universities made it a research platform (CMU Mach and parallel OPS5, Stanford SPLASH, Yale/NYU Buckwheat), which is why its numbers are unusually well documented. Its limits were equally prophetic: one bus is a ceiling, write-through burns bandwidth on every store, and betting on National's NS32000 line left Encore stranded when that line died.
+
+**Building blocks**
+
+- Dual Processor Card (DPC) — two commodity CPUs: The unit of scaling: two National NS32032 processors on one card, 10 MHz and about 0.75 MIPS each in contemporary ratings, with the chipset Bell chose because it was then the only complete one — CPU, MMU, floating point and timing unit. Up to ten DPCs give 2-20 processors and 1.5-15 MIPS in 1.5-MIPS steps. Successor cards kept the two-per-card shape: NS32332 Advanced Processor Cards in the Multimax 320 (claimed 4 MIPS per card), NS32532 XPC cards later (secondary histories). The card, not the chip, is Encore's product.
+
+- Shared card cache — one cache per pair: Two processors share a common 32-Kbyte cache on the original DPC — shared, not private, a point secondary shorthand often gets wrong. It is write-through, so memory is always current, and bus-watching logic on each card invalidates local copies when another card writes that address. SPLASH describes its NS32332 machine's pair cache as direct-mapped with 4-byte lines; whether the 320 generation grew the cache to 64 Kbytes is disputed across sources. Sharing halves the number of coherence agents and lets a cooperating pair exchange data without bus traffic.
+
+- Nanobus backplane: The signature interconnect: a synchronous backplane for 20 cards with separate 32-bit address and 64-bit data paths, transferring every 80 nanoseconds for 100 Mbytes/sec — four to ten times contemporary multi buses by Encore's comparison. Bell called the design memory- and bus-centred, said transactions are pipelined, and explicitly said no prefetching; no source read describes split transactions, so the entry does not claim them. The sub-one-foot bus length is both the speed trick (a nanosecond of light-travel, per secondary histories) and the scaling ceiling DEC flagged.
+
+- Shared Memory Cards (SMC): Main memory as plug-in cards: 4 Mbytes each, two independent banks with error detection and correction, built from 256-Kbit DRAM originally; eight cards give the original 32-Mbyte maximum, and later denser cards take the 320 generation to 128 Mbytes. Bell described four-way module interleaving for eight-way total with the on-card banks; a later report says memory boards interleaved in eight banks — generation wording, recorded as such. An on-card computer can check and diagnose memory offline.
+
+- Ethernet/Mass Storage Card (EMC): I/O gets its own processors: each EMC carries a 32032 managing Ethernet and disk transfers and diagnostics, capable enough to act as a LAN file-service computer. Processor plus I/O cards together are capped at eleven, so I/O bandwidth is bought with the same slots as compute — 1.5 Mbyte/sec increments to 15 originally, up to 60 Mbytes/sec aggregate with the 320's mass-storage cards. Bell's version: an I/O card with SCSI and Ethernet channels, one to ten of them, and no other peripherals.
+
+- System Control Card (SCC): The referee and caretaker: performs bus arbitration, logs errors, provides system diagnosis, and communicates with operator and remote console (Bell et al.); Bell's interview adds initialization and time. Centralized arbitration on the SCC is what makes the synchronous bus simple — one arbiter, one clock domain, every card watching every transaction. All cards can run online, offline or standalone for self-diagnosis, part of the availability story: replicated module types, faulty ones taken out of service.
+
+- UMAX — symmetric-multiprocessing Unix: One copy of the operating system supports all processors, memory and I/O computers; any processor can execute any user process or part of the OS. UMAX 4.2 (BSD) and UMAX V (System V) add data-sharing and synchronization calls, spin locks for short critical sections, Dijkstra semaphores, and read/write locks, with kernel tables split and hashed to reduce lock contention. Mach ran on university machines. The software contract — shared memory, locks, barriers, task queues — is what SPLASH, OPS5 and Buckwheat all programmed against.
+
+- Annex concentrators and the Continuum: The machine around the machine: Annex intelligent concentrators (32016, 128 Kbytes) attach up to 16 terminals each over 10 Mbit/sec Ethernet, doing character processing locally so terminal I/O never reaches the Multimax; roughly one Annex per Multimax processor. HostStations and workstations complete Bell's Continuum. Architecturally this is the same move as the EMC repeated at system scale — push everything that is not shared-memory computation off the shared bus.
+
+**The piece that makes it special**
+
+Two pieces make the Multimax special, and they are really one mechanism seen from two ends. The Nanobus is a deliberately over-built bus — 64-bit data, separate 32-bit address, a transfer every 80 ns, 100 Mbytes/sec when standard buses offered a tenth to a fourth of that — sized not for the first processors but for their successors, so the backplane outlived three processor generations (NS32032 DPC, NS32332 APC, NS32532 XPC). The shared write-through, bus-watching cache is what makes that bus sufficient: caches absorb roughly 95% of references, every store is broadcast where all cards can see it, and invalidation is immediate and total, so coherence needs no directory, no ownership states and no cache-to-cache transfers. Sharing one cache between the two processors on a card halves the coherence agents again. Remove the fast bus and write-through traffic strangles twenty processors; remove snooping and the shared memory is incoherent; together they turn commodity chips into one symmetric computer — the exact structure, at larger scale and with write-back refinements, that SMP servers still use.
+
+**The architecture**
+
+The mechanism is uniformity. Every processor sees the same physical memory at the same latency over one synchronous bus; there is no local/remote distinction to program around. A load that hits in the card's shared 32-Kbyte cache never touches the Nanobus; Bell's design point was caches absorbing about 95% of requests. A miss, and every store, goes on the bus: stores write through to shared memory while every other card's bus-watching logic compares the address against its cache tags and invalidates any matching copy, so no processor can read stale data. Synchronization is equally plain — atomic test-and-set, any byte usable as a lock, spin locks for short critical sections, semaphores and read/write locks in UMAX for longer waits. Memory is interleaved (Bell: four-way module-interleaved, eight-way total with the two banks per card; later descriptions say eight banks — generation-dependent) so back-to-back 80 ns bus cycles find a ready bank. I/O is pushed off the compute cards onto EMCs with their own processors and off the machine entirely onto Annex concentrators. Scaling is literally card-count scaling until the bus saturates: SPLASH's authors note the processors were slow enough relative to the 100 Mbyte/sec bus that memory was not a significant bottleneck, which is both the design's success and its expiry date — faster successor cards (NS32332 APC, NS32532 XPC) spent that headroom.
+
+**How work flows through it**
+
+- Hit in the shared cache: A processor load hits in its card's common 32-Kbyte cache — the design point is about 95% of requests ending here — and never touches the Nanobus; its pair-mate sees the same cached copy for free.
+
+- Miss or store goes to the bus: On a miss, and on every store (write-through), the card requests the Nanobus from the System Control Card's arbiter and broadcasts address and data in an 80 ns synchronous cycle.
+
+- Every card watches: All other processor cards compare the broadcast address against their cache tags; any matching copy is invalidated immediately, while the addressed memory bank accepts the write or returns the read data.
+
+- Memory answers, interleaved: The Shared Memory Card bank responds with ECC-checked data; interleaving across banks and cards lets the next bus cycle proceed to a different bank without waiting.
+
+- Synchronize in memory: Processes coordinate through shared memory itself: atomic test-and-set on any byte as a lock, spin locks for short waits, UMAX semaphores and read/write locks for long ones, barriers and task queues above that.
+
+- Scale by plugging in cards: More DPCs add MIPS in 1.5-MIPS steps, more SMCs add memory, more EMCs add I/O — until slots (eleven processor/I/O cards) or the 100 Mbyte/sec bus itself becomes the ceiling.
+
+**Inside the signature blocks (Level-2)**
+
+#### Dual Processor Card and shared cache — coherence by watching
+
+**Internal organisation:** Sub-blocks as published: two NS32032 processors (later NS32332/NS32532 pairs) with MMU and floating-point support, one common cache (32 Kbytes write-through on the original DPC; direct-mapped, 4-byte lines in SPLASH's machine; 320 size disputed), bus-watching tag-compare logic facing the Nanobus, and the Nanobus interface itself — DEC estimated about a third of the roughly 20-by-20-inch card was bus logic. Organization is two-level: inside the card, coherence between the pair is structural (one cache); between cards, it is protocol (write-through plus invalidation on snooped writes). What is NOT published in sources read: cache tag width, replacement policy beyond direct-mapped, write-buffer depth, snoop pipeline timing, or how the two processors arbitrate for the shared cache port.
+
+**Trace:** Processor A loads a shared counter already in the card cache; the pair-mate B would hit the same copy. No bus cycle is spent — this is the 95% case the whole design is budgeted around. Store broadcasts: A increments the counter: write-through forces the store onto the Nanobus with its 32-bit address and 64-bit data in one 80 ns cycle, updating shared memory. Snoop invalidates: Every other card's bus-watching logic matches the address against its tags; cards holding the counter invalidate their copy immediately, in Bell's words, because all the other caches are looking at the bus. Remote load misses: Processor C on another card next loads the counter, misses (its copy was invalidated), arbitrates for the bus, and refills from memory — never from A's cache, because write-through kept memory current. Lock test-and-set: To update safely, C executes atomic test-and-set on the lock byte; any byte can be a lock, and the interlocked bus transaction serializes contenders. Spin or sleep: Losers spin on the lock for short critical sections or block on a UMAX semaphore; winners release by storing, which snoops invalidate everywhere again.
+
+**Bottleneck relieved / created:** Relieves: the coherence bottleneck that made earlier multiprocessors need crossbars or software cache flushing — one broadcast bus plus invalidation gives every processor a consistent shared memory with commodity chips. Creates: write-through bandwidth burn (every store costs a bus cycle and invalidates remote copies, so shared writable data ping-pongs), pair-cache contention and mapping collisions (SPLASH notes speedup loss beyond six processors from two processors sharing a cache), and a hard ceiling when faster cards outgrow 100 Mbytes/sec.
+
+**Governing numbers:** 32-Kbyte shared cache per pair originally (Bell et al.; DEC); 0.75 MIPS per NS32032, 1.5 MIPS per card, 15 MIPS maximum original system; NS32332 at 2 MIPS each in SPLASH, APC claimed 4 MIPS per card, 40 MIPS system maximum (DEC/Tech Monitor); 4-byte cache lines and direct mapping (SPLASH, NS32332 machine); about 95% cache hit design point (Bell). 320 cache size disputed: 64 Kbyte (DEC table, per card unclear), pair-shared 32 Kbyte (SPLASH), 64 Kbyte per processor (two university reports).
+
+**Sources:** Bell, Burkhart, Emmerich et al., The Encore Continuum, National Computer Conference 1985; Gupta et al., Parallel Implementation of OPS5 on the Encore Multiprocessor, Int. J. Parallel Programming 1988; Singh, Weber & Gupta, SPLASH, Stanford CSL-TR-91-469 (1991) §5.1; Bell interview, UNIX Review Feb 1986; DEC Multi/Parallel Processing, Dec 1987, Encore profile pp.51-53.
+
+#### Nanobus and System Control Card — one synchronous broadcast medium
+
+**Internal organisation:** Sub-blocks as published: the 20-slot backplane with separate 32-bit address and 64-bit data paths; per-card bus interfaces (about a third of each large card, per DEC); the System Control Card performing arbitration, error logging, diagnosis, initialization, time and console communication; memory cards as bus targets with two ECC banks each. Transactions are synchronous and, per Bell, pipelined, with no prefetching; no source read describes split transactions, retry protocols or queue depths, and none are claimed. The bus is the coherence medium as well as the data path: because every transaction is visible to every card, snooping is free.
+
+**Trace:** A card with a cache miss, a store, or an EMC DMA transfer requests the bus; processor and I/O cards together number at most eleven, bounding the requester set. Arbitrate: The SCC's arbiter grants one requester; arbitration policy (priority, fairness, latency) is not published in sources read and is stated as such. Broadcast cycle: In one 80 ns synchronous cycle the winner drives the 32-bit address and up to 64 bits of data; every card sees both, memory banks decode whether they are addressed. Snoop and respond: Processor cards invalidate matching cache copies; the addressed SMC bank performs the ECC-checked read or write, interleaving letting consecutive cycles target different banks. Complete: Read data returns over the same data path (exact cycle count unpublished); the requesting processor resumes, its cache now holding the line until a remote write invalidates it. Repeat at line rate: Back-to-back cycles sustain 100 Mbytes/sec peak; SPLASH found the slow processors left this mostly unspent, while I/O cards could in principle DMA at full bus bandwidth.
+
+**Bottleneck relieved / created:** Relieves: interconnect cost and complexity — one backplane replaces a crossbar, broadcasts coherence for free, and its 100 Mbytes/sec headroom (four to ten times contemporary buses) lets processor cards be upgraded twice without redesigning the system. Creates: a single shared ceiling every store, miss and DMA transfer must cross; a physical length limit (DEC: under one foot, limiting card count without couplers); and centralized arbitration whose policy and latency were never published in the sources read.
+
+**Governing numbers:** 20 backplane cards; 32-bit address, 64-bit data, 80 ns cycle, 100 Mbytes/sec (Bell et al.; Gupta et al.); maximum 11 DPC+EMC+VBA cards (Bell et al. figure note); real-time DMA at full bus bandwidth with up to 40,000 programmed-interrupt events per processor per second (Bell et al.); I/O 15 Mbytes/sec original aggregate, 60 in 320 generation (Bell et al.; DEC/Tech Monitor); card size about 20x20 inches, one third bus logic (DEC, table-adjacent text).
+
+**Sources:** Bell et al., NCC 1985 (Multimax section and Figure 2); Encore Multimax Technical Summary, May 1985 (contents and preface read); Bell interview, UNIX Review Feb 1986 (pipelining, interleaving, card counts); DEC Dec 1987 Encore profile; Gupta et al. 1988 (synchronous bus, 8 bytes per 80 ns).
+
+**Down to the primitives (Level-3)**
+
+#### DPC/shared-cache primitives
+
+The card decomposed into circuit primitives; parameters only where sources publish them (32-Kbyte cache, 4-byte lines in SPLASH's machine), otherwise roles only.
+
+- Cache data/tag SRAM arrays: Hold the pair's common 32 Kbytes and their tags; direct-mapped in SPLASH's description, so one tag compare decides hit or miss. SRAM chip type and access time not published in sources read.
+
+- Tag comparators (processor side): Compare each processor's address against the indexed tag; a match serves the load without a bus cycle — the 95% path. Port arbitration between the two processors is not published.
+
+- Snoop tag comparators (bus side): A second compare path watching every Nanobus address; a match on a remote write clears the valid bit. This duplicate comparator set is the hardware price of snooping.
+
+- Valid-bit array: One bit per line recording whether the cached copy is current; cleared by snooped writes, set on refill. No dirty bit is needed — write-through means memory is never stale.
+
+- Write-through store path / write buffer: Every store is driven onto the bus to memory; whether a write buffer decouples the processor from bus arbitration is not published, so no depth is claimed.
+
+- Test-and-set interlock logic: Makes the lock byte's read-modify-write atomic across the bus, serializing contenders; any byte can serve as a lock (Goldberg).
+
+- MMU / TLB: Per-processor translation (NS32082-class chipset; 32382 MMU named for the APC); Bell insisted TLBs be treated exactly like caches for coherence. TLB size not published in sources read.
+
+- Address-expansion logic (120): Secondary histories say Encore added hardware expanding the NS32032's 24 address lines to the 32-bit system address; recorded unverifiable, mechanism unpublished.
+
+Primitive parameters beyond cache size and SPLASH's 4-byte line are not published in the sources read; depths, widths and port counts are therefore not invented.
+
+#### Nanobus/SMC/SCC primitives
+
+The backplane and memory decomposed; published parameters are the bus widths, 80 ns cycle, card counts and memory bank organization.
+
+- Bus drivers/receivers and backplane wiring: Drive 32 address plus 64 data lines to 20 slots in an 80 ns synchronous cycle; the sub-one-foot length keeps propagation near a nanosecond (secondary histories).
+
+- Central arbiter (SCC): Grants the bus to one of at most eleven processor/I/O requesters per cycle; policy and grant latency not published in sources read.
+
+- Address decoders (SMC): Each memory card decodes its slice of the 32-bit system address and selects one of its two independent banks; interleaving spreads consecutive cycles across banks/cards.
+
+- DRAM arrays: 256-Kbit chips originally, 4 Mbytes per card, eight cards to 32 Mbytes; later cards reach 128 Mbytes system total. Row/column timing not published.
+
+- ECC check-bit logic: Error detection and correction codes on each bank (Bell et al.); check-bit count for the original SMC not published — a later 16-Mbyte board's 7-check-bit EDAC is secondary-history detail.
+
+- DMA engines (EMC): Move disk/Ethernet data to and from shared memory over the bus under the EMC's own 32032, up to full bus bandwidth in principle.
+
+- Error-logging and diagnostic registers (SCC): Record bus/memory errors and support standalone card self-test and remote console diagnosis; register map not published.
+
+- Clock distribution: One synchronous bus clock (12.5 MHz by arithmetic from the 80 ns cycle — derived, labelled as such); later XPC boards ran processors asynchronously to the bus (secondary histories).
+
+Arbitration policy, queue depths, retry/split-transaction behaviour and ECC width for the original cards are not published in the sources read and are not claimed.
+
+**Down to the gates (Level-4)**
+
+#### DPC/shared-cache — down to the gates
+
+Generic textbook-standard constructions, labelled as such; sourced chip technology is commodity National CMOS-era microprocessors and board-level logic — no gate counts for Encore's card logic were published in sources read.
+
+- Cache SRAM arrays — textbook-standard: 6T SRAM cells (cross-coupled inverter pair plus two access transistors) with row decoder, column muxes and sense amplifiers; tag array the same at smaller width.
+
+- Tag comparators — textbook-standard: XOR gates per compared bit feeding a NOR/AND reduction tree: all bits equal asserts hit; the snoop comparator is a second such tree on the bus address.
+
+- Valid bits — textbook-standard: One D flip-flop or SRAM cell per line, set on refill, cleared by the snoop-match signal — a gated clear input on a latch.
+
+- Direct-mapped index decode — textbook-standard: Address bits drive a decoder tree selecting exactly one line; no replacement-policy state exists to build, which is why direct mapping is cheap.
+
+- Write-through path — textbook-standard: Store data muxed onto bus drivers through tri-state buffers enabled by the arbiter grant; no dirty-state logic anywhere.
+
+- Test-and-set interlock — textbook-standard: Bus-cycle lockout: request/grant handshake flip-flops hold the bus across the read-modify-write so no other card can interleave.
+
+- TLB — textbook-standard: CAM cells (SRAM cell plus XOR match logic on a matchline) for virtual-page tags beside SRAM for physical page numbers; size for this design unpublished.
+
+- Processor/MMU/FPU chips — sourced, not textbook: Bought-in National NS32032/32332/32532, MMU and NS32081 floating-point chips; their internal gate structure is National's, not Encore's, and is not decomposed here.
+
+All gate/transistor constructions above are generic textbook-standard forms, not claims about Encore's actual board implementation; no Encore gate counts were published in sources read.
+
+#### Nanobus/SMC/SCC — down to the gates
+
+Generic textbook-standard constructions, labelled as such; sourced facts are the bus widths, cycle time, bank organization and ECC presence.
+
+- Bus transceivers — textbook-standard: Tri-state driver stages (series PMOS/NMOS pairs with enable) per line, one enabled driver at a time under arbiter control; receivers are Schmitt-trigger input buffers.
+
+- Arbiter — textbook-standard: Priority encoder or rotating token ring of flip-flops over request lines, grant lines decoded from the winning index; which form Encore used is unpublished.
+
+- Address decoders — textbook-standard: NAND/NOR decoder trees comparing high address bits per card and bank-select bits per bank; match enables the bank's row decoder.
+
+- DRAM arrays — textbook-standard: 1T1C cells (one access transistor, one storage capacitor) with row decoder, sense amplifiers and refresh counter/FSM; 256-Kbit generation sourced, cell detail generic.
+
+- ECC logic — textbook-standard: XOR trees generating check bits on write and syndrome on read, correction muxes flipping the erroneous bit; original check width unpublished.
+
+- DMA address counters — textbook-standard: Binary counters (T flip-flop chains with carry lookahead) stepping source/destination addresses, terminal-count comparators ending transfers.
+
+- Diagnostic/error registers — textbook-standard: D flip-flop banks latched on error signals, read out over the console path; contents unpublished.
+
+- Clock distribution — textbook-standard: Buffered clock tree with matched trace lengths to 20 slots; 80 ns period sourced, jitter/skew figures unpublished.
+
+Gate-level forms are textbook-standard generics; Encore published widths, cycle time and organization, not schematics or gate counts, in the sources read.
+
+**Key numbers**
+
+- Identity/dates: Encore founded 1983 (DEC competitive report, Dec 1987); Multimax described at National Computer Conference 1985 and in Encore's Technical Summary (first printing May 1985); formally announced September 1985 (secondary histories citing Computerworld, 16 Sept 1985); DEC dates Multimax 120 shipment to February 1986 and first sales to 2Q86 — shipment date disputed, see honesty notes.
+
+- Processors: 2-20 CPUs on 1-10 Dual Processor Cards; original NS32032 at 10 MHz, about 0.75 MIPS per processor, 1.5 MIPS per card, 1.5-15 MIPS system range in 1.5-MIPS increments (Bell et al., NCC 1985; DEC 1987).
+
+- Nanobus: synchronous backplane interconnecting 20 cards; separate 32-bit address (4-billion-byte system address) and 64-bit data paths; one transfer every 80 ns; 100 Mbytes/sec data capacity (Bell et al. 1985; Gupta et al. 1988).
+
+- Cache: one common 32-Kbyte write-through cache shared by each processor pair on the original DPC (Bell et al. 1985; DEC 1987), kept consistent across cards by bus-watching invalidation (Gupta et al. 1988; Bell interview, UNIX Review Feb 1986); direct-mapped with 4-byte lines in SPLASH's NS32332 machine — 320-generation cache size disputed (32 vs 64 Kbyte), see honesty notes.
+
+- Memory: Shared Memory Cards of 4 Mbytes in two independent ECC banks using 256-Kbit chips; up to eight cards, 32 Mbytes originally (Bell et al. 1985); 4-128 Mbytes by the 320 generation (DEC 1987; Tech Monitor Jan 1987).
+
+- Configuration limits: maximum 11 processor plus I/O cards (DPC+EMC+VBA) in the 20-slot backplane, the rest being memory and system control (Bell et al. figure note; Bell interview 1986); DEC warns the sub-one-foot bus limits systems to 12 cards without bus couplers — card-count wording disputed, see honesty notes.
+
+- Software: UMAX 4.2 (BSD 4.2) and UMAX V (System V) symmetric-multiprocessing Unix; spin locks, Dijkstra semaphores, read/write locks (Bell et al. 1985); Mach also ran on university Multimaxes (Gupta et al. 1988); Fortran 77, COBOL, Pascal, C, Basic (DEC 1987).
+
+- Successor cards: Multimax 320 (announced Jan 1987, shipped Aug 1987 per DEC) with Advanced Processor Cards, NS32332 plus MMU, claimed 4 MIPS per card, 4-40 MIPS system, up to 128 Mbytes, $131,000 to over $750,000 (Tech Monitor; DEC); NS32532 XPC cards and Multimax 510/520 later (secondary histories, labelled as such).
+
+- Price/scale: Multimax 120 entry about $100,000 (DEC 1987); 59 systems sold to 38 customers by late 1987, average revenue about $160,000 per system (DEC); installed base 101 systems at 1 Dec 1987 (secondary history citing Encore).
+
+- I/O: Ethernet/Mass Storage Cards with their own 32032; I/O throughput expandable in 1.5 Mbyte/sec increments to 15 Mbytes/sec originally (Bell et al. 1985), up to 60 Mbytes/sec aggregate in the 320 generation (DEC 1987; Tech Monitor); Annex concentrators attach up to 16 terminals each over Ethernet.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the Multi itself — scale by replicating commodity processor cards behind one shared memory, in 1.5-MIPS increments, instead of redesigning processors per price point; (2) commercial bus snooping — write-through shared caches plus bus-watching invalidation making coherence a property of the broadcast medium; (3) two processors sharing one cache as the coherence unit, halving agents and making the card the atom of scaling; (4) an over-built 100 Mbyte/sec bus bought ahead of need, surviving three processor generations; (5) symmetric Unix with I/O and terminals pushed onto intelligent cards and concentrators. Limits and tradeoffs: one bus is a hard ceiling and write-through spends it on every store; shared writable data invalidates and refills repeatedly; the pair-shared cache collides under load; single-stream performance was whatever one National chip gave (0.75 MIPS originally), so sequential code gained nothing; and dependence on the NS32000 line, then Motorola 88000, then Alpha (secondary histories) meant repeated redesigns. Lineage: Bell's Carnegie-Mellon C.mmp/Cm* research made commercial; contemporary and rival to Sequent's snooping Symmetry and Alliant's vector FX/8; ancestor in structure to every bus-based SMP server and, via Mach/SPLASH/OPS5, a platform that shaped shared-memory parallel software research. One-line summary: the Multimax is where the modern SMP server — many commodity cores, snooping caches, one shared memory, one OS — first became a product you could buy by the card.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Dates: described May/July 1985 (Technical Summary, NCC), announced September 1985 (secondary, citing Computerworld), yet DEC dates 120 shipment to February 1986 and first sales to 2Q86, while a December 1985 trade snippet says one Multimax had shipped uninstalled — announcement 1985 is solid, first shipment disputed. (2) 320-generation cache: DEC table 64 Kbyte (per card unclear), SPLASH pair-shared 32-Kbyte direct-mapped, two university reports 64 Kbyte per processor — recorded disputed, entry quotes all three; the original DPC's pair-shared 32 Kbytes is not in dispute. (3) Card counts: 20-slot backplane vs maximum 11 processor/I/O cards vs DEC's 12-card bus-length warning — different counts (slots, requesters, electrical limit), wording disputed. (4) Memory maximum 32 Mbytes originally vs 128 by 1987 is DRAM/card growth, not contradiction; interleaving wording (eight-way total vs eight banks) is generation-dependent. (5) APC expansion: Advanced Processor Card (Tech Monitor) vs Advanced Dual Processor Card (secondary). (6) No source read supports split transactions on the Nanobus; Bell says synchronous, pipelined, no prefetch — entry claims exactly that. Unpublished internals: arbitration policy/latency, snoop timing, write-buffer and queue depths, cache tag width and port arbitration, TLB size, ECC width on original SMC, gate counts. Secondary-only figures (XPC/510/520 details, installed base 101, first-snooping priority, later Encore history) are recorded unverifiable and labelled secondary in text.
+
+**Fact records**
+
+99 fact records appended to fact-records.json in the same run ({'verified': 82, 'unverifiable': 10, 'disputed': 5, 'corrected': 2}); exact quotes live-read from Bell et al., The Encore Continuum (National Computer Conference 1985), Encore Multimax Technical Summary (May 1985, contents/preface), Bell interview in UNIX Review (Feb 1986), DEC Multi/Parallel Processing report (Dec 1987, Encore profile pp.51-53), Gupta et al. parallel OPS5 paper (1988), Goldberg Buckwheat paper (1988), Stanford SPLASH report CSL-TR-91-469 (1991) and Tech Monitor (Jan 1987); DEC table and OCR-garbled facts carry null quotes with notes; secondary-only lineage figures recorded unverifiable, disputes recorded not resolved.
+
+### Convex C1/C2 — Vector Minisupercomputer with Integrated Scalar/Vector Architecture (1985)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Convex's C1, whose first production machine shipped in March 1985 (Convex's own applications profile and Tom Jones's IEEE Computer design history agree), was the machine that created the minisupercomputer class: a Cray-like 64-bit vector processor built from cheaper, slower technology — FAST TTL MSI/SSI plus 8,000-gate CMOS gate arrays for the vector units, a 100 ns major cycle — and sold as supercomputer performance at minicomputer prices in a five-foot, air-cooled rack. Where Cray spent money on cycle time and memory bandwidth, Convex spent it on length and software: eight vector accumulators of 128 64-bit elements each (twice the Cray-1 register length, secondary comparison), demand-paged virtual memory under a Berkeley 4.2-derived Convex UNIX instead of Cray-style static memory, and an automatically vectorizing Fortran compiler so existing programs sped up without vector syntax. Peak rates were modest — about 20 MFLOPS double precision and 40 MFLOPS single precision in secondary ratings, 60 million operations per second counting all three vector functional units in Convex's own brochure — but the price/performance opened vector computing to departments that could never buy a Cray. The 1988 C2 kept the architecture binary-compatible, shrank the cycle to 40 ns in ECL/CMOS, and scaled to four CPUs behind a memory crossbar with ASAP self-allocating processors.
+
+Why it matters: Convex proved the supercomputer's ideas were separable from the supercomputer's price. The C1 deliberately accepted a 100 ns cycle and a single 80-Mbyte/sec memory path — roughly one operand per cycle where a Cray had two or three (secondary analysis) — and recovered the performance architecturally: vector registers twice as long so each memory trip feeds more arithmetic, chaining so three functional units work one stream at once, a P-cache with bypass so scalar and streaming data stop evicting each other, and above all a compiler that vectorized ordinary Fortran, because departmental users would not rewrite codes in vector syntax. Virtual memory and Unix mattered as much: a 4-Gbyte virtual space, 4-Kbyte pages with hardware referenced/modified bits, and VAX-compatible Fortran made it a usable departmental computer, not a batch accelerator. The C2 then showed the same architecture could go parallel without breaking binaries: four ECL/CMOS CPUs, a crossbar memory system at 200 Mbytes/sec per port, write-through caches with hardware invalidation, and ASAP — processors dynamically allocating themselves to compiler-created threads through shared communication registers, an early hardware answer to fine-grain thread scheduling. Convex became the most successful minisupercomputer vendor (secondary histories); its C3/C4 GaAs successors and PA-RISC Exemplar line ended in HP's 1995 acquisition, but the C1's formula — commodity technology, long vectors, virtual memory, Unix, and compiler-found parallelism — is the template every later departmental accelerator followed.
+
+**Building blocks**
+
+- Instruction Processing Unit (IPU): Fetches, pre-decodes and dispatches instructions every 100 ns from a 1,024-byte logical instruction cache (System Overview: up to 512 instructions), maintains the program counter(s), and executes unconditional and usually conditional branches itself in one cycle so control flow never waits for the scalar unit.
+
+- Address and Scalar Unit (ASU): The 64-bit microprogrammed scalar heart: eight 32-bit address and eight 64-bit scalar registers, 4,096-word writable control store, most scalar/address instructions in one 100 ns cycle, hazard detection letting scalar operations overlap; original C1-XL had no scalar FP and forwarded those operands to the vector unit.
+
+- Vector Processing Subsystem (VPS: VCU + two VPUs): One Vector Control Unit with three independent microcoded controllers (load/store, multiply/divide, add/logical-edit) driving two identical VPUs holding even and odd elements of eight 128-element vector accumulators; static-dataflow dispatch, per-unit input queues and chaining overlap multiply, add and store on one stream.
+
+- Address Translation Unit (ATU): The central switch, arbiter and aligner: translates logical to physical addresses via a 1,024-entry address cache, aligns byte-addressable operands, stages data between source and destination buses, generates successive vector addresses autonomously, and queues up to nine concurrent memory accesses.
+
+- Physical Cache Unit and P-cache (C1): 64-Kbyte physically addressed write-back cache (16,384 x 36 bits, direct-mapped data store in the brochure) with dual 32-bit ports and desired-word-first refill; contiguous vectors bypass it so streaming does not evict scalar data, while strided/gather accesses use it. Deleted on the C2.
+
+- Main memory system: Up to 16 Mwords (128 Mbytes) of ECC DRAM in up to eight array units, four-way interleaved (400 ns array cycle, sequential access every 100 ns), single-bit correction/double-bit detection, one 80-Mbyte/sec path demand-multiplexed between CPU and I/O on C1; C2 replaces it with five paths and per-board crossbars at 200 Mbytes/sec per port.
+
+- I/O processors and Service Processor: Up to five autonomous 68000-based IOPs (512 Kbytes local memory, 32-Kbyte cache, SPOKE executive) run device drivers over the 80-Mbyte/sec P-bus to Multibus cages, so the CPU never handles mundane I/O; the Unix-running SPU boots the system, logs errors and scans about 2,200 register bits for diagnostics (C1).
+
+- Convex UNIX / ConvexOS and vectorizing compilers: Berkeley 4.2-derived demand-paged Unix (4-Gbyte virtual space, disk striping, asynchronous I/O) plus the globally optimizing, automatically vectorizing Fortran 77 compiler — no vector syntax, VAX Fortran compatibility, strip-mining loops to 128-element chunks; C2 compilers add automatic parallelization for ASAP.
+
+**The piece that makes it special**
+
+The special piece is the compensation strategy made concrete in the VPS plus compiler: Convex could not afford Cray cycle time or Cray memory bandwidth, so it made vectors longer (128 elements, split even/odd across two boards), made three independently microcoded functional units chain on a single stream with queued, dataflow-style dispatch, and made the Fortran compiler find the vectors automatically in unmodified code. Each choice covers the others' weakness — long registers amortize the single 80-Mbyte/sec memory path, chaining keeps all three units busy from one instruction stream, and automatic vectorization means the long registers actually fill on real departmental codes. The C2's ASAP communication registers extend the same philosophy to parallelism: hardware thread allocation so compiler-parallelized code claims processors dynamically instead of waiting for an OS scheduler. Integrated scalar/vector execution in one instruction stream, under virtual memory and Unix, is what turned a slower Cray imitation into a new class of machine.
+
+**The architecture**
+
+The mechanism is overlap at every level. One instruction stream enters the IPU, which pre-decodes ahead and dispatches each cycle to whichever autonomous unit owns the instruction: branches resolve in the IPU, address and scalar work runs in the ASU, vector work goes to one of three microcoded controllers in the VCU, each with its own input queue, so up to eight operations can execute at once. The ATU sits in the middle as switch, aligner and address generator: it translates logical to physical addresses, stages operands between the source and destination buses, and autonomously walks vector elements (stride, gather/scatter via index vectors) while ASU and VPS compute. Vector data lives in eight 128-element accumulators split even/odd across two VPUs; 64-bit elements process one per 100 ns cycle, 32-bit elements two per cycle, and chaining routes multiply output straight into the adder and then the store unit — how three units at 10 MHz become Convex's claimed 60 MOPS peak while floating-point peak is 20 MFLOPS double or 40 single (secondary ratings). Memory is the admitted constraint: four-way interleaved ECC DRAM behind one 80-Mbyte/sec path shared with I/O, softened by the 64-Kbyte write-back P-cache for scalar/strided data and bypassed by contiguous vectors. The C2 removes that ceiling with five memory paths, per-board crossbars with staging FIFOs at 200 Mbytes/sec per port, no P-cache, per-CPU 4-Kbyte write-through caches with invalidation tag stores, and communication registers (eight frames of 128 64-bit registers with intrinsic semaphores) through which ASAP threads claim processors dynamically.
+
+**How work flows through it**
+
+- Compile: Ordinary Fortran 77 is globally optimized, then vectorized: DO loops become vector instructions strip-mined to at most 128 elements, with vector length, stride and merge registers set up; no source changes or vector syntax required.
+
+- Fetch and dispatch: The IPU pre-decodes from its instruction cache and dispatches one instruction per 100 ns cycle to the ASU or to a VCU controller, resolving branches itself; hazard checks on registers and controllers gate vector issue.
+
+- Generate addresses: The ASU computes base addresses while the ATU autonomously generates successive element addresses from stride or index vectors, translating through its address cache and queuing up to nine memory accesses.
+
+- Load vectors: Contiguous loads bypass the P-cache straight from interleaved memory; strided or gather loads go through the P-cache. Elements land even/odd across the two VPUs, two 32-bit elements per cycle or one 64-bit element.
+
+- Chain the arithmetic: Multiply starts; as soon as its first results emerge they feed the adder, whose output feeds the store unit — three microcoded controllers, three streams or one chained stream, while scalar code and branches proceed concurrently in ASU and IPU.
+
+- Store and continue: Results store through the same bypass/cache choice, write-back P-cache lines flush only when overwritten or when I/O needs the data, and IOPs move files over the P-bus without interrupting the CPU.
+
+**Inside the signature blocks (Level-2)**
+
+#### Vector Processing Subsystem — long vectors, three controllers, chaining
+
+**Internal organisation:** Sub-blocks as published: one Vector Control Unit (VCU) holding three independent microcoded controllers — Load/Store, Multiplier/Divider, Adder/Logical (edit) — each with its own 4,096-word RAM control store (48-bit words for add and multiply, 56-bit for load/store in the brochure specification) and an input operation queue; two identical Vector Processor Units, VPU0 holding even elements and VPU1 odd elements of the eight 128-element vector accumulators; vector length, stride and 128-bit merge registers; hazard checking in instruction dispatch before a controller accepts work. Dispatch is described by Convex as static dataflow: operations initiate as soon as operands arrive at the designated functional unit. What is NOT published in sources read: pipeline depths or start-up latencies of the functional units, input queue depths, accumulator port counts, or chaining register/bypass structure.
+
+**Trace:** Compiler strip-mines a 1,000-element loop into 128-element chunks and emits load, multiply, add, store vector instructions with VL=128 and unit stride. Dispatch: IPU presents each instruction to the VCU; dispatch checks register/controller hazards and signals ready when the target controller and registers are free, so instructions queue without operands present. Load: Load/store controller streams elements through the ATU, bypassing the P-cache for the contiguous case; even elements land in VPU0, odd in VPU1, one 64-bit element per 100 ns cycle. Multiply: Multiplier controller starts on the first elements while later elements are still loading; 32-bit operands would process two per cycle, doubling the element rate. Chain: After multiplier start-up delay (value not published), first products route directly to the adder to add the third vector, and sums route to the store unit — three operations concurrent on one stream. Overlap scalar: Meanwhile the ASU executes scalar loop overhead and the IPU resolves the strip-mine loop branch, so the vector pipes never wait for control code.
+
+**Bottleneck relieved / created:** Relieves: the memory-bandwidth and instruction-issue bottlenecks of a cheap implementation — 128-element registers amortize each memory trip and each instruction over twice the Cray-1 element count, and chaining plus queued controllers extract three operations per element from one instruction stream. Creates: dependence on vector length and compiler success (short or unvectorizable loops leave the units idle), a single shared memory path that chained load-multiply-add-store streams still must share with I/O, and scalar floating point contention in the original C1-XL, where scalar FP operands queue into the same VPUs.
+
+**Governing numbers:** Eight accumulators x 128 x 64-bit elements; VL 0-128; 100 ns per 64-bit element, 50 ns effective per 32-bit element; three functional units, peak 60 MOPS (Convex), about 20 MFLOPS double / 40 MFLOPS single (secondary); control stores 4,096 words each; up to eight operations executing concurrently system-wide. Pipeline start-up latencies and queue depths not published in sources read.
+
+**Sources:** Convex C-1 Computer System brochure (1985, pub. 570-000180-000), VPS section and specifications; Convex C-1 System Overview ch.2 (VCU/VPU, chaining); Convex Architecture Reference Manual (C Series) ch.3 registers; Jones, Engineering Design of the Convex C2, IEEE Computer Jan 1989 (C1-XL/C1-XP history).
+
+#### C2 crossbar memory and ASAP communication registers
+
+**Internal organisation:** Sub-blocks as published (Jones 1989; Tech Monitor Mar 1988): one to four C2 CPUs, each a binary-compatible descendant of the C1 CPU at 40 ns cycle with integrated vector processor and a 4-Kbyte logically addressed write-through data cache; memory organized as pairs of 39-bit (32+7 ECC) memories with eight independent banks per board and five discrete paths into the memory system; a crossbar built in gate arrays on each memory board, buffering the backplane and containing staging FIFOs to and from memory users, each port 25 MHz / 200 Mbytes/sec; hardware invalidation tag stores enforcing cache coherence between CPUs; a shared communication register file of eight frames of 128 64-bit registers with intrinsic semaphores, processes mounted to frames and processors dynamically allocating themselves to frames — the ASAP mechanism. No P-cache analog. What is NOT published in sources read: crossbar dimensions/arbitration policy, staging FIFO depths, invalidation latency, or ASAP claim/release timing.
+
+**Trace:** The C2 Fortran/C compiler automatically parallelizes a loop nest into threads plus vector code inside each thread; no special programming technique is required (Tech Monitor). Post work: A running thread mounts a communication-register frame and posts fork/parallel work there; registers carry intrinsic semaphores for send/receive synchronization. Self-allocate: Idle CPUs dynamically allocate themselves to the frame and begin executing threads — ASAP — instead of an OS scheduler assigning a whole job statically to one processor. Compute: Each CPU runs its scalar/vector stream at 40 ns cycle, vector references bypassing its data cache straight to memory; scalar hits complete in the 4-Kbyte cache while translation proceeds. Cross memory: CPU and I/O accesses proceed simultaneously through per-board crossbars and staging FIFOs at 200 Mbytes/sec per port, eight banks per board absorbing conflicts. Join: Threads signal completion through communication-register semaphores; processors release back to other frames or jobs, keeping all CPUs busy across parallel and multiprogramming work.
+
+**Bottleneck relieved / created:** Relieves: the C1's single demand-multiplexed 80-Mbyte/sec memory path and the static-allocation waste of early multiprocessors, where a job pinned to one CPU left others idle awaiting parallel code. Creates: coherence traffic and invalidation-tag complexity between per-CPU caches, crossbar/bank contention as four vector CPUs stream at once (memory bandwidth remained the family's liability in secondary analysis), and dependence on compiler parallelization quality for speedup.
+
+**Governing numbers:** 1-4 CPUs; 40 ns cycle (25 MHz); 50 MFLOPS double precision per CPU, C240 over 200 MFLOPS (Tech Monitor); five memory paths, eight banks/board, 200 Mbytes/sec per port; 4-Kbyte write-through data cache per CPU, one-cycle hit chosen over larger two-cycle cache (Jones); communication registers 8 frames x 128 x 64-bit. FIFO depths, crossbar arbitration and ASAP latencies not published in sources read.
+
+**Sources:** Jones, Engineering Design of the Convex C2, IEEE Computer Jan 1989, pp.36-44 (abstract and C1-C2 comparison read in archive.org full text); Tech Monitor, Convex gets first crack at hot new Fujitsu ECL arrays, 2 Mar 1988; Convex Fortran Optimization Guide (1991) ASAP description via search extract.
+
+**Down to the primitives (Level-3)**
+
+#### VPS primitives
+
+The vector subsystem decomposed into circuit primitives; parameters only where Convex/Jones publish them (128-element accumulators, 4,096-word control stores), otherwise roles only.
+
+- Vector accumulator register files: Eight 128-element x 64-bit accumulators split even/odd across VPU0/VPU1; the storage that lets one instruction amortize 128 elements. Port count and cell type not published.
+
+- Functional-unit pipelines (add/logical, multiply/divide, load/store-edit): Three independently microcoded datapaths that can run three streams or chain on one; 64-bit element per 100 ns, 32-bit pair per cycle. Pipeline depths not published.
+
+- Input operation queues: Per-functional-unit queues letting instructions dispatch before operands arrive, the static-dataflow mechanism. Queue depths not published in sources read.
+
+- Microcode control stores: Writable RAM control stores, 4,096 words each (ASU 80-bit, add/multiply 48-bit, load/store 56-bit words per brochure), sequencing each controller independently.
+
+- Hazard comparators / scoreboard logic: Dispatch checks register and controller busy state before accepting an instruction and signals ready to the IPU; exact scoreboard structure not published.
+
+- Vector length/stride counters: VL counter bounds operations to 0-128 elements; 32-bit stride register and ATU address generator step element addresses, including negative and zero (broadcast) strides.
+
+- Merge-mask register and compress/merge logic: 128-bit VM register, one bit per element, records compares and controls compress/expand/merge and masked operation in the edit unit.
+
+- Chaining bypass muxes: Route functional-unit outputs directly to the next unit's input (multiply to add to store) without waiting for accumulator writeback; mux structure not published.
+
+Primitive roles are from Convex's brochure/System Overview and the Architecture Reference Manual; queue depths, pipeline latencies, port counts and bypass structure are not published in sources read and are not claimed.
+
+#### C2 crossbar/ASAP primitives
+
+The multiprocessor layer decomposed; parameters where Jones publishes them (200 Mbytes/sec ports, 8x128 communication registers), otherwise roles only.
+
+- Memory-board crossbar switches: Gate-array crosspoints on each memory board letting CPUs and I/O access memory simultaneously, replacing the C1's single multiplexed path. Dimensions/arbitration not published.
+
+- Staging FIFOs: Buffer data between backplane and memory users inside the crossbar arrays, absorbing bank conflicts. FIFO depths not published in sources read.
+
+- DRAM banks with ECC: Eight independent banks per board, memories paired as 39-bit (32 data + 7 ECC) halves; bank count and width published, device type/cycle not in sources read.
+
+- Write-through data caches: 4-Kbyte logically addressed cache per CPU, one-cycle hit, accessed while translation proceeds; a hit kills the memory reference before it starts.
+
+- Invalidation tag stores: Hardware tag stores enforcing coherence between per-CPU caches by invalidating copies on remote writes; tag width/latency not published.
+
+- Communication register file: Eight frames of 128 64-bit registers shared by all CPUs, the rendezvous medium through which threads post work and processors claim it.
+
+- Intrinsic semaphore bits: Per-register semaphore state implementing primitive send/receive and fork/join synchronization without OS intervention; exact bit encoding not published here.
+
+- Address-translation cache: Per-CPU translation cache (1,024 entries on C1 ATU) converting 30-bit logical addresses with protection segments to physical addresses in parallel with cache access.
+
+Roles and the stated parameters are Jones (1989) and Tech Monitor (1988); crossbar arbitration, FIFO depths, invalidation and ASAP claim latencies are not published in sources read.
+
+**Down to the gates (Level-4)**
+
+#### VPS primitives down to gates
+
+Gate/transistor construction of the VPS primitives. Convex published technology (FAST TTL MSI/SSI bulk, 8,000-gate CMOS gate arrays for vector units, 20,000-gate CMOS FP in C1-XP) but not cell-level design; constructions below are textbook-standard, labelled as such, not Convex chip facts.
+
+- Vector accumulator register files: Textbook-standard: SRAM/register-file arrays of 6T cells (cross-coupled inverter pair plus two access transistors) with row decoders, column muxes and sense amplifiers; even/odd board split is Convex-specific, cell design is not published.
+
+- Functional-unit pipelines: Textbook-standard: floating-point adders/multipliers from full-adder trees (each full adder two half adders: XOR/AND/OR gates), barrel shifters from transmission-gate mux stages, pipeline registers from D flip-flops (two latch stages, roughly 20-28 transistors in standard-cell libraries).
+
+- Input operation queues: Textbook-standard FIFO: register/SRAM array plus read/write pointer counters and full/empty comparators; depth unpublished, so no gate count is claimed for Convex's queues.
+
+- Microcode control stores: Textbook-standard: RAM arrays (6T cells) addressed by micro-PC counters with branch muxes; the published Convex fact is size/width (4,096 words), not cell construction.
+
+- Hazard comparators / scoreboard: Textbook-standard: busy-bit flip-flops per register/controller feeding AND/OR comparator trees that gate dispatch; NAND2 = 4 transistors, NOR2 = 4, in static CMOS.
+
+- Length/stride counters: Textbook-standard: binary counters from toggle flip-flops and carry-lookahead adder gates, terminal-count comparators stopping at VL; stride addition is a 32-bit adder tree.
+
+- Merge-mask and edit logic: Textbook-standard: 128 mask flip-flops, per-element comparators (XOR plus priority/AND-OR reduction), compress/merge as mux trees steered by mask bits.
+
+- Chaining bypass muxes: Textbook-standard: transmission-gate muxes (2 transistors per input leg) or NAND/NOR trees selecting accumulator vs forwarded functional-unit output.
+
+All gate/transistor constructions in this block are generic textbook-standard forms; Convex-specific published facts stop at gate-array sizes and logic families. No Convex gate or transistor counts are claimed.
+
+#### C2 crossbar/ASAP primitives down to gates
+
+Gate-level forms for the C2 layer. Published Convex facts: 100K ECL bulk logic, 20,000-gate CMOS vector datapaths, gate arrays of 3,000/7,000/10,000 gates, over 150 arrays of 14 types (Jones). Cell constructions below are textbook-standard, not Convex design data; ECL gate internals differ from CMOS and are not decomposed as Convex facts.
+
+- Crossbar switches: Textbook-standard: crosspoint mux arrays — each output a wide mux (transmission gates in CMOS, current-steering differential pairs in ECL) with arbiter FSMs granting inputs; Convex arbitration unpublished.
+
+- Staging FIFOs: Textbook-standard FIFO: storage array plus pointer counters and full/empty comparators, credit/flow-control counters where used; depths unpublished.
+
+- DRAM banks with ECC: Textbook-standard: 1T1C DRAM cells with row decoders, sense amplifiers and column muxes; ECC check-bit generation is XOR trees over data bits (7 check bits per 32 published).
+
+- Write-through data caches: Textbook-standard: SRAM data/tag arrays (6T cells), tag comparators (XOR plus AND reduction), valid bits; write-through needs no dirty bit.
+
+- Invalidation tag stores: Textbook-standard: CAM-like tag arrays — SRAM cell plus XOR match logic feeding a matchline — or indexed tag SRAM with comparators; which form Convex used is not published.
+
+- Communication register file: Textbook-standard multiport register file: 6T-cell arrays with multiple read/write port access transistors and per-port decoders/muxes; port structure unpublished.
+
+- Semaphore bits: Textbook-standard: set/reset latch or flip-flop per register with atomic test-and-set gating (AND/OR interlock) so exactly one claimant wins.
+
+- Address-translation cache: Textbook-standard CAM/TLB: match array (SRAM cell plus XOR match per bit) beside a data SRAM array, priority encoder selecting the hitting entry.
+
+Constructions are generic textbook-standard; ECL implementation details, crossbar arbitration, FIFO depths and semaphore encoding are not published in sources read and no transistor counts are claimed for Convex silicon.
+
+**Key numbers**
+
+- Identity/dates: Convex founded September 1982 in Richardson, Texas (Convex applications profile, Feb 1987); C1 first production shipment March 1985 (Convex profile; Jones, IEEE Computer Jan 1989); a university biography dates C1 introduction to 1984 — announcement vs shipment disputed, see honesty notes. C2 range announced 2 March 1988 (Tech Monitor).
+
+- C1 processor: single CPU, 100 ns major / 50 ns minor cycle (10 MHz); FAST TTL MSI/SSI bulk logic with vector functional units in 8,000-gate CMOS gate arrays (Jones 1989; Convex C-1 brochure 1985); original C1-XL had no scalar floating-point hardware and sent operands to the vector processor; C1-XP added 20,000-gate CMOS FP units and became the C120 (Jones).
+
+- Vector unit: eight vector accumulators of up to 128 64-bit elements (Convex brochure; Architecture Reference Manual), split even/odd across two VPUs; three functional units (add/logical/shift, multiply/divide, load/store/edit), each with its own 4,096-word RAM control store, chaining and input operation queues; peak 60 million operations/sec (Convex brochure), rated about 20 MFLOPS double / 40 MFLOPS single precision (secondary histories).
+
+- Registers/ISA: eight 32-bit address registers, eight 64-bit scalar registers, eight vector accumulators, plus vector length (0-128), stride and merge (128-bit mask) registers (Architecture Reference Manual, C Series); instructions 16/32/48/64 bits on halfword boundaries (manual, via secondary summary of p.9).
+
+- Memory/virtual memory: 0.5 to 16 Mwords (128 Mbytes) ECC DRAM, four-way interleaved, 400 ns array cycle with sequential accesses every 100 ns; 64-Kbyte write-back P-cache, dual 32-bit ports, vector bypass; 1-Kbyte logical data cache and 1,024-entry address cache (Jones; brochure; System Overview); 4-Gbyte virtual space, 2-Gbyte user space, 4,096-byte pages, hardware referenced/modified bits.
+
+- I/O/service: up to five IOPs, each a 10 MHz 32-bit processor (68000 in System Overview) with 512 Kbytes local memory and 32-Kbyte cache, on an 80-Mbyte/sec P-bus; up to 160 Multibus device controllers; Service Processor runs its own Unix, scan-bus diagnostics over about 2,200 register bits on C1 (Jones), remote diagnostics, error logging.
+
+- Software: Convex UNIX derived from Berkeley 4.2 BSD (later ConvexOS, secondary), demand-paged virtual memory, disk striping and asynchronous I/O; ANSI Fortran 77 globally optimizing and automatically vectorizing compiler, no vector syntax required, VAX/VMS Fortran compatibility; C compiler; over 200 utilities (brochure).
+
+- C2 (1988): 40 ns cycle (25 MHz), 100K ECL plus 20,000-gate CMOS vector datapaths, over 150 gate arrays of 14 types (Jones); one to four CPUs (C210-C240), 50 MFLOPS double precision per CPU, over 200 MFLOPS for C240 (Tech Monitor; secondary single-precision 100 MFLOPS/CPU); prices $275,000 (C120) to $1.35m (C240) at announcement (Tech Monitor).
+
+- C2 memory/parallelism: five discrete memory paths, eight independent banks per memory board, per-board crossbar with staging FIFOs, each port 25 MHz / 200 Mbytes/sec, no P-cache (Jones); per-CPU 4-Kbyte write-through data cache with hardware invalidation tag stores; communication registers eight frames x 128 64-bit registers with intrinsic semaphores enabling ASAP dynamic processor allocation.
+
+- Package/power (C1): 19-inch RETMA rack, 5 feet high, air-cooled; about 3,200 W standard, under 4,500 W fully configured with 128 Mbytes and five IOPs (brochure; System Overview); lineage C3 (1991, GaAs, up to eight CPUs) and C4, Exemplar PA-RISC line, HP acquisition 1995 (secondary histories; merger agreement 21 Sept 1995 in SEC filing).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: integrated scalar/vector execution in one instruction stream under demand-paged virtual memory and Unix; 128-element vector accumulators and chaining compensating for cheap CMOS/TTL technology and a single memory path; automatic vectorization (later parallelization) as an architectural component, not an afterthought; intelligent I/O and scan-based service processing keeping the CPU computing; and, on the C2, ASAP hardware thread self-allocation through communication registers. Limits: the C1's single 80-Mbyte/sec path and P-cache thrashing on mixed scalar/vector codes (Jones's own post-mortem), no scalar floating point in the original C1-XL, dependence on compiler vectorization and long vectors, and a memory-bandwidth liability that grew through C3/C4 even as GaAs raised clocks. Lineage: descended directly from the Cray-1 vector-register model (Convex said Cray-like itself), via Wallach's Data General Eclipse experience (secondary); competed with Alliant, SCS and other minisupercomputer vendors; binary-compatible C1 to C2 to C3/C4, then Exemplar PA-RISC/CC-NUMA machines whose technology HP carried into S/X/V-Class after acquiring Convex in 1995. One-line summary: the C1/C2 made vector supercomputing a departmental, Unix-running, compiler-fed commodity — a slower Cray on purpose, priced and programmed so ordinary labs could own one.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Dates — Convex's profile and Jones agree first production C1 shipped March 1985; a University of Illinois biography says the C1 was introduced in 1984 (announcement vs shipment, not resolved here), and one 1989 newspaper snippet dates founding to 1981 against Convex's September 1982. (2) Performance bases differ and must not be conflated: Convex's 60 MOPS counts three vector units; 20/40 MFLOPS double/single are secondary ratings; C2 50 MFLOPS/CPU is Tech Monitor (precision unstated there, double in secondary histories). (3) Technology shorthand corrected: C1 was not pure CMOS — FAST TTL MSI/SSI bulk with 8,000-gate CMOS vector arrays (Jones); C2 was 100K ECL plus 20,000-gate CMOS vector datapaths, not simply 10,000-gate ECL. (4) ASAP expansion disputed: Automatic Self Allocating Processors (Tech Monitor, Fortran guide) vs asynchronous self-allocating processors (Jones). (5) HP acquisition year: 1995 (SEC merger agreement 21 Sept 1995; secondary histories) vs 1994 in one secondary history. (6) C1 price: only secondary/anecdotal figures found (about $400,000 for one configured system in a 1998 recollection; $800,000 in a later essay) — recorded unverifiable, not a list price. Unpublished internals, stated plainly: functional-unit pipeline depths/start-up latencies, queue and FIFO depths, accumulator/cache port structures, crossbar arbitration, invalidation and ASAP claim latencies, gate/transistor counts beyond published gate-array sizes. L3 parameters only where published; L4 constructions textbook-standard labelled.
+
+**Fact records**
+
+108 fact records appended to fact-records.json in the same run ({'verified': 89, 'disputed': 5, 'unverifiable': 12, 'corrected': 2}); exact quotes live-read from Convex C-1 Computer System brochure (1985), Convex C-1 System Overview ch.2/4, Convex Architecture Reference Manual (C Series, 1992) ch.3, Convex Applications Profile (Feb 1987) and Tech Monitor C2 report (2 Mar 1988); Jones, Engineering Design of the Convex C2 (IEEE Computer Jan 1989) read in archive.org OCR full text, so its facts carry null quotes with notes, as do two-column brochure OCR, spec-table and list facts; secondary-only ratings/lineage recorded unverifiable, disputes recorded not resolved.
