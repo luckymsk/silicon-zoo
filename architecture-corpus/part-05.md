@@ -20644,3 +20644,5057 @@ Honesty/disputes: (1) Dates — Convex's profile and Jones agree first productio
 **Fact records**
 
 108 fact records appended to fact-records.json in the same run ({'verified': 89, 'disputed': 5, 'unverifiable': 12, 'corrected': 2}); exact quotes live-read from Convex C-1 Computer System brochure (1985), Convex C-1 System Overview ch.2/4, Convex Architecture Reference Manual (C Series, 1992) ch.3, Convex Applications Profile (Feb 1987) and Tech Monitor C2 report (2 Mar 1988); Jones, Engineering Design of the Convex C2 (IEEE Computer Jan 1989) read in archive.org OCR full text, so its facts carry null quotes with notes, as do two-column brochure OCR, spec-table and list facts; secondary-only ratings/lineage recorded unverifiable, disputes recorded not resolved.
+
+### Tandem NonStop — Fault-Tolerant Process Pairs and the Guardian Operating System (1976)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Tandem's NonStop I — introduced in 1976 as, in Tandem's own later words, the first commercial fault-tolerant computer system, and first shipped to Citibank in May 1976 (secondary history) — attacked a problem conventional computers handled by stopping: online transaction processing that must never lose or corrupt data and never go down. Its answer was not a faster processor but an architecture with no single point of failure: two to sixteen independent 16-bit stack-processor modules, each with its own memory, I/O channel and power supply, joined by dual Dynabus interprocessor buses, dual-ported controllers and optionally mirrored discs. On that hardware the Guardian operating system (first called T/TOS, secondary) ran everything as processes communicating only by messages — no shared memory — and structured every critical service as a process pair: a primary doing the work and a backup in another processor receiving checkpoint messages, ready to take over mid-conversation with sequence numbers suppressing duplicate work. Nothing sat idle as a hot spare and nothing ran in lockstep in the original design; redundancy was active, modular and priced to compete with ordinary systems. The same process/message/transaction model then carried NonStop through NonStop II, TXP, VLX and Cyclone, MIPS Himalaya, Itanium and x86 generations (secondary lineage) — arguably the most durable fault-tolerant architecture ever shipped.
+
+Why it matters: NonStop proved fault tolerance was an architecture, not an accessory. Earlier approaches bolted channel switches and hot spares onto monolithic machines, leaving single points of failure everywhere; Tandem designed hardware and software together from December 1974 (Bartlett) around one rule — any single module may fail, stop cleanly (fail-fast), and have its function taken over in milliseconds-to-seconds while the rest keeps serving and the failed module is repaired online. Because processors share nothing — not memory, not an OS image, not a bus, not a power supply — faults cannot contaminate neighbours, and because all communication is messages, the same structure scales from two processors to sixteen in a node and, via Expand networking, to thousands (TR 86.2 claims a 4096-processor network). Jim Gray's 1985 failure analysis of over 2000 systems found administration and software, not hardware, dominated outages — exactly what process pairs, transactions and reliable storage were built to tolerate, including transient software bugs (Heisenbugs). The commercial consequence (secondary) was dominance of ATM, banking, card and exchange transaction processing, and the intellectual consequence was the shared-nothing, message-passing, checkpoint-and-transaction template that later distributed databases and clustered systems reinvented. Its limits were real: checkpoint programming was hard enough that TMF transactions largely replaced hand-coded pairs for applications, message passing costs CPU and memory, and the 16-bit stack ISA needed extended addressing almost immediately.
+
+**Building blocks**
+
+- Independent processor modules: 2-16 self-sufficient modules, each a complete computer: microprogrammed 16-bit stack CPU (8-register wraparound stack, memory stack with L/S registers), private paged memory (core or SECDED semiconductor), I/O channel, Dynabus interface and own power supply with battery backup. No shared memory, so a failing module cannot contaminate another; all modules do useful work, none is an idle spare.
+
+- Dual Dynabus interprocessor buses: Two independent buses with separate dual-powered controllers distributing clocks and transmission grants, so no failed processor can dominate or kill both. Each processor has two 16-word incoming queues and one switchable outgoing queue; transfers are sequenced, checksummed packets with acknowledgement and alternate-bus retransmission, about 13-13.5 Mbytes/sec.
+
+- Dual-ported I/O controllers and ownership: Every controller connects to two processors' I/O channels (up to 256 devices per channel, 4 Mbyte/sec DMA) through physically separate port chips. An ownership bit marks the primary port; on path failure Guardian issues TAKE OWNERSHIP and the alternate processor drives the device, spreading a failed CPU's I/O over the survivors.
+
+- Mirrored disc volumes and disc process pairs: A volume may be mirrored on a second spindle, maintained identical by software: writes go to both, reads take the nearer arm (split seeks), and dual-ported drives plus dual-ported controllers give eight paths to the data. A process pair manages each disc, caching pages and holding locks, so disc, controller, channel, power or CPU failure still leaves data reachable.
+
+- Guardian kernel: processes and messages: A copy of Guardian runs in every processor: Monitor (process management, message control, fault recovery) and memory manager, up to 256 processes each with private data space. All interaction is request/reply messages — six parameter words plus optional buffer, queued FIFO or by priority, positively acknowledged, cancellable — never shared storage, so location is transparent.
+
+- Process pairs and checkpointing: Each I/O device and application server is a named primary/backup pair in different processors. The primary checkpoints requests, state changes and completion status with sequence numbers; on failure the name table/DCT entries swap, messages reroute to the backup, and saved status suppresses duplicate non-retryable work. Checkpoint forms evolved from state images to deltas/functions (TR 86.2).
+
+- Fail-fast checking, regroup and online repair: Parity/parity-prediction in datapaths, parity, illegal-state and self-checking in control, ECC memory, checksummed buses and end-to-end checksums make modules stop rather than corrupt. I'm-alive packets and the regroup algorithm decide who is up; diode-ORed dual power, battery-backed memory and modular packaging let failed units be replaced and reintegrated while service continues.
+
+- Enscribe, TMF and Pathway transaction stack: Enscribe is the record manager (key-sequenced, relative, entry-sequenced and unstructured files, alternate keys, locking, partitioned files); TMF tags work with a transaction id, writes undo/redo audit trails and commits/aborts atomically with two-phase protocols; Pathway structures applications as terminal requesters (SCREEN COBOL) calling server classes that scale and migrate across processors.
+
+**The piece that makes it special**
+
+The special piece is process-pair checkpointing over Guardian's message system, running on deliberately ordinary, active hardware. Tandem rejected both idle hot spares and lockstep duplication for the original design: every processor computes, every critical function exists twice as software in two processors, and the primary keeps its backup current with explicit checkpoint messages carrying requests, state deltas and completion status, sequence-numbered so takeover is exactly-once rather than at-least-once. That one mechanism simultaneously tolerates a dead processor, a dead bus or controller (reroute the message, flip ownership), and transient software faults (the backup re-executes from a clean checkpoint) — while the message abstraction hides where anything lives, so the same protocol scales from two processors to an Expand network. Hardware's job is reduced to containment: shared-nothing modules, dual paths everywhere, fail-fast checking so faults stop instead of spreading. TMF transactions later hid the checkpoint programming from applications, but they are implemented with process pairs underneath; the pair-plus-message kernel is the invention everything else stands on.
+
+**The architecture**
+
+The mechanism is containment plus takeover at every level. A transaction arrives at a requester process, which sends a sequenced message — six parameter words plus an optional buffer, via Guardian's LINK/LISTEN/READLINK/WRITELINK primitives — to a named server process pair; the kernel routes it to the primary wherever it lives, across the Dynabus in 16-word packets (sender/receiver, sequence number, information words, checksum) with positive acknowledgement, retransmission on the other bus after a one-second timeout, and up to three logical transfers outstanding. The primary checkpoints the request and its state changes to its backup in another processor before/while performing non-retryable work such as a disc write; completion status and sequence numbers are checkpointed too, so if either side fails the survivor returns the saved result instead of repeating the operation — exactly-once semantics built from messages. Disc writes go to both mirrored volumes through dual-ported controllers whose ownership bit flips to the alternate processor on failure; TMF tags work with a transaction identifier, writes undo/redo audit records, and commits or aborts atomically via two-phase locking/commit. Every second each processor broadcasts an I'm-alive packet on each bus; missing packets for about two seconds trigger regroup, message cancellation with a uniform cancel flag, backup takeover, and later reintegration of the repaired module, whose processes restart as backups and receive fresh state checkpoints. No shared memory anywhere means every one of these steps is location-transparent — the same protocol works within a processor, across Dynabus, or across an Expand network.
+
+**How work flows through it**
+
+- Request: A terminal/ATM request reaches a Pathway requester process, which begins a TMF transaction (obtaining a transid) and sends a sequenced message to a named server process pair; Guardian routes it to the primary in whatever processor hosts it.
+
+- Checkpoint: Before performing non-retryable work, the primary server checkpoints the request and relevant state to its backup process in another processor over the Dynabus; the backup applies the state image/delta and stays dormant but current.
+
+- Execute: The primary reads/writes Enscribe records through the disc process pair; writes go to both mirrored volumes via dual-ported controllers, locks are tagged with the transid, and undo/redo audit records are written.
+
+- Reply: Completion status and sequence numbers are checkpointed to the backup, then the reply returns to the requester, which checkpoints its own result to its backup — closing the exactly-once loop on both sides.
+
+- Commit: TMF commits the transaction with two-phase commit across all participating volumes/nodes, making effects durable; any participant may instead abort, and audit trails undo partial work.
+
+- Fail and take over: If a processor, bus or process fails, I'm-alive timeouts and regroup declare it down, outstanding messages are cancelled with the cancel flag, name-table entries swap, and backups become primaries — resuming from the last checkpoint, returning saved status for duplicates, while the failed module is repaired and reintegrated online.
+
+**Inside the signature blocks (Level-2)**
+
+#### Process-pair checkpointing over the Guardian message system and Dynabus
+
+**Internal organisation:** Sub-blocks as published: per-processor Guardian kernel (Monitor process for creation/deletion, message control and fault recovery; memory-manager process; counting semaphores and event flags); Link Control Blocks (LCBs, reserved + pool allocation, 10-second LINK failure timeout) queued on each process's message queue; LINK/LISTEN/READLINK/WRITELINK/BREAKLINK primitives with six parameter words; name table (Bartlett) / Destination Control Table (1985 manual) mapping a symbolic name to primary+backup processids; Dynabus interface with two incoming and one outgoing 16-word queues, Bus Receive Table entries (buffer address, transfer count, expected sequence), WACK (wait-acknowledge) list, SEND instruction; primary and backup processes with sequence-number and saved-status state. Not published in sources read: LCB counts/sizes, checkpoint message size limits, regroup message formats, Dynabus arbiter fairness policy.
+
+**Trace:** Requester R (seq 0) LINKs a write request to server pair S/S'; kernel queues an LCB on S's message queue, crossing the Dynabus as sequenced 16-word packets if S is remote, acknowledged end to end. Duplicate check: S compares requester sequence with its own; if older, it returns saved status without re-executing — the exactly-once guard for non-retryable operations. Checkpoint: S reads the disc block, checks the record, and checkpoints the request plus new block to backup S' before writing. Write and checkpoint status: Block is written to mirrored disc(s); completion status is saved, checkpointed to S', and both increment sequence to 1. Reply and close loop: Result returns to R (seq becomes 1); R checkpoints the result to its backup R', returning all four sequence numbers to agreement with no request in progress. Failure branch: If S fails mid-operation, S' becomes primary and completes or returns saved status from checkpointed information; if R fails, R' resends with seq 0 and receives the saved result without duplicate execution.
+
+**Bottleneck relieved / created:** Relieves: the single-point-of-failure and data-corruption bottlenecks of monolithic online systems — any one processor/bus/controller/process failure is masked with takeover in milliseconds-to-seconds, and fail-fast containment plus sequence numbers prevent both loss and duplication. Creates: checkpoint programming complexity (Gray/TR 86.2 note most customers moved to TMF transactions instead), message-system CPU/memory overhead (2.1-7.0 ms measured round trips), backup capacity that must be provisioned, and detection latency (about two seconds of I'm-alive silence) before regroup acts.
+
+**Governing numbers:** 2-16 processors/node, up to 255 nodes (Bartlett); 256 processes/processor, 0.5 ms switch; six parameter words/message; 16-word packets, 13-13.5 Mbytes/sec Dynabus (disputed), up to three logical transfers outstanding, 1-second retransmit timeout, I'm-alive every 1 second, down after about 2 seconds; message round trips 2.1/2.6 ms empty intra/inter-CPU, 4.6/7.0 ms at 2000+2000 bytes.
+
+**Sources:** Bartlett, A NonStop Kernel, SOSP 1981 / Tandem TR 81.4 (hardware, messages, bus protocol, process-pair trace); Bartlett/Gray/Horst, Fault Tolerance in Tandem Computer Systems, TR 86.2, Mar 1986 (checkpoint forms, regroup, TMF); Tandem System Description Manual 82507 A00, Mar 1985, sections 1 and 11 (DCT, process pairs).
+
+#### Mirrored discs, dual-port ownership and the TMF audit trail
+
+**Internal organisation:** Sub-blocks as published: dual-ported disc drives on independent controllers, each controller dual-ported to two processors with ownership bit, PON (power-on) clamp circuit and separate port chips; disc process pair per volume (cache of recently accessed pages, file/record locks, split-seek read choice); mirrored volume pair maintained by software (primary+mirror written together, either read); Enscribe file structures (key-sequenced/relative/entry-sequenced/unstructured, alternate keys, partitioned files) over the disc processes; TMF transid tagging, undo/redo audit-trail records, two-phase locking and two-phase commit, non-blocking commit implemented with process pairs; Pathway server classes above. Not published in sources read: disc cache size/policy in the original system, audit-trail record format, lock table sizes, mirror resync (revive) rate for the original discs.
+
+**Trace:** Application calls BeginTransaction; TMF allocates a network-unique transid tagging all subsequent messages, locks and audit records. Update: Server updates Enscribe records; disc process writes undo/redo audit records and updates both mirrored volumes through the owning controller port. Read path: Reads may be served from disc-process cache or from whichever mirrored arm is nearer/idle (split seeks), spreading read load over both spindles. Commit: CommitTransaction runs two-phase commit across participating volumes/nodes; effects become durable, locks release. Abort/failure: Any participant may abort; audit before-images undo partial work. If the primary disc process or its CPU fails, the backup disc process assumes the mirrored volume and service continues; ownership flips to the alternate controller port. Media failure: If both mirrors are lost, transaction log plus archive copy restores data (temporary unavailability, not loss); replaced discs are brought up to date online in later V8 systems (TR 86.2).
+
+**Bottleneck relieved / created:** Relieves: the database-down bottleneck — single disc/controller/channel/CPU/power failures no longer stop or lose the database, mirrored reads actually improve seek performance, and TMF makes multi-record, multi-node updates atomic without hand-coded checkpoints (about 10% cost, TR 86.2). Creates: doubled disc cost per megabyte and doubled write channel/controller time, audit-trail write overhead, lock contention, and operational complexity of configuring fully dual-pathed Mackie diagrams correctly.
+
+**Governing numbers:** Four paths to a dual-ported device, eight to mirrored data (TR 86.2); string of up to 8 drives (4 mirrored pairs) per controller pair, disc controller 4K-byte buffer, Fire-code correction of 11-bit bursts (Katzman, OCR); I/O channel 4 Mbytes/sec, 256 devices; duplexed-disc MTBF 5000 years theoretical / 1500 measured vs 3-year single-disc rating (TR 86.2); TMF cost about 10% more (TR 86.2).
+
+**Sources:** Katzman, A Fault-Tolerant Computing System, 1977 (rev. Jan 1979) / HICSS 1978 (disc subsystem, ownership, buffering); TR 86.2 (paths, mirroring economics, TMF, files); System Description Manual 82507 (mirrored volumes, dual-port controllers); Enscribe Programming Manual 82583 A00, Mar 1985 (file structures, TMF auditing support).
+
+**Down to the primitives (Level-3)**
+
+#### Process-pair/message/Dynabus primitives
+
+The signature mechanism decomposed into circuit/system primitives; parameters only where Bartlett/Katzman/TR 86.2 publish them (16-word queues, six parameter words, timeouts), otherwise roles only.
+
+- Message queues and Link Control Blocks: Per-process queues (FIFO or priority) of LCBs holding six parameter words, requester/server processids and buffer addresses; reserved+pool allocation prevents deadlock. LCB count/size not published.
+
+- Name table / Destination Control Table: Associates each symbolic name/device with primary+backup processids; entries swap on failure so the name always reaches the current primary. Table size not published.
+
+- Sequence-number counters and saved-status registers: Per-opener sequence numbers on requester and server plus saved completion status implement exactly-once; width not published.
+
+- Checkpoint message buffers: Carry state image, delta or function from primary to backup at critical points; size limits not published in sources read.
+
+- Dynabus packet queues (FIFOs): Two incoming 16-word queues (one per bus) and one outgoing 16-word queue switchable to either bus; all transfers cache-to-cache in 16-word packets.
+
+- Bus Receive Table and WACK list: BRT entry per sender (buffer address, transfer count, expected sequence); WACK list holds unacknowledged transfers, resent on the other bus after 1 second; up to three logical transfers outstanding.
+
+- Checksum/LRC generators and comparators: Packet checksum verified as data moves to memory; routing, sequence and checksum errors flush the packet, sender owns recovery.
+
+- I'm-alive timers and regroup FSM: Unsequenced alive packet every second on each bus; two-second silence marks a processor down, two broadcast regroup rounds decide membership (TR 86.2).
+
+Primitive roles from Bartlett 1981 and Katzman 1977/1979; LCB/table sizes, sequence widths and arbiter policy are not published in sources read and are not claimed.
+
+#### Mirrored-disc/TMF primitives
+
+The data-durability layer decomposed; parameters where published (4K-byte disc buffer, eight paths, ownership bit), otherwise roles only.
+
+- Ownership bit and TAKE OWNERSHIP logic: One bit per dual-port controller selects primary vs alternate port; Guardian command swaps it with controller reset; use by non-owner raises ownership violation.
+
+- PON clamp and high-impedance transceivers: Power-on circuit clamps outputs and disables bus transceivers until supply is in regulation (works down to about 2 volts, Katzman), so a dying controller cannot corrupt either I/O channel.
+
+- Disc controller buffer and Fire-code ECC: 4K-byte buffer (maximum record) makes the controller immune to overruns; Fire code corrects 11-bit bursts in-buffer before channel transfer (Katzman, OCR).
+
+- Mirror write fan-out and split-seek read mux: Writes duplicated to both volumes; reads steered to nearer/idle arm, optionally split by cylinder halves via SYSGEN parameter.
+
+- Disc-process page cache and lock tables: Cache of recently accessed pages plus file/record locks tagged by transid; original cache size/policy not published in sources read.
+
+- Audit-trail log (undo/redo records): Append-only before/after images tagged by transid enabling abort undo, commit redo, rollforward from archive; record format not published here.
+
+- Two-phase commit coordinator FSM: Prepare/commit/abort across volumes and nodes, non-blocking commit implemented using process pairs (TR 86.2); participant limits not published.
+
+- Diode-OR power combining and battery backup: Controllers draw current from two supplies simultaneously; battery holds semiconductor memory 1.5-4 hours; power-fail warning guarantees at least 5 ms for orderly shutdown (Katzman).
+
+Roles from Katzman, TR 86.2 and the 1985 manuals; cache/lock/log internals of the original system are not published in sources read and are not claimed.
+
+**Down to the gates (Level-4)**
+
+#### Process-pair/message/Dynabus primitives down to gates
+
+Gate/transistor construction of the primitives above. Published Tandem facts: Schottky TTL implementation, about 306 IC packages per CPU board pair (Katzman, OCR), roughly 20k gates for NonStop I (TR 86.2 table via secondary extract). Cell constructions below are textbook-standard, labelled as such, not Tandem chip facts; much of this layer is software, whose gates are the CPU/memory gates it runs on.
+
+- Message queues and LCBs: Textbook-standard: queue storage in main-memory SRAM/DRAM arrays (6T SRAM cells: cross-coupled inverters plus two access transistors; DRAM 1T1C) with head/tail pointer counters and full/empty comparators; LCB fields are memory words, not dedicated gates.
+
+- Name/DCT tables: Textbook-standard: SRAM table rows addressed by name hash/index decoders (AND/NOR decoder trees), primary/backup fields swapped by muxes under kernel control; no CAM is claimed for Tandem's table.
+
+- Sequence counters and status registers: Textbook-standard: binary counters from D flip-flops (two latch stages, roughly 20-28 transistors in standard-cell CMOS; TTL equivalents differ) with adder carry logic and equality comparators (XOR plus AND-OR reduction).
+
+- Checkpoint buffers: Textbook-standard: memory buffer arrays plus DMA-style copy FSMs; the checkpoint semantics are software, the gates are buffer RAM, address counters and bus drivers.
+
+- Dynabus packet queues: Textbook-standard FIFO: 16-word register/SRAM array plus read/write pointer counters and full/empty comparators, output mux selecting bus X or Y; bus drivers must be well-behaved unpowered (TR 86.2) — a transistor-level requirement on the buffer part.
+
+- BRT/WACK state: Textbook-standard: table RAM plus countdown/transfer counters, sequence comparators and timeout counters clocked at one-second granularity in software/hardware; exact partition unpublished.
+
+- Checksum/LRC logic: Textbook-standard: LRC is XOR trees (each XOR from NAND/NOR gates, NAND2 = 4 transistors in static CMOS); CRC/Fire-style codes use LFSR shift registers with XOR feedback taps.
+
+- Alive timers and regroup FSM: Textbook-standard: watchdog counters reset by received packets, terminal-count comparators, and an FSM of flip-flops plus next-state NAND/NOR logic; regroup rounds themselves are message software.
+
+All gate/transistor constructions are generic textbook-standard forms; Tandem-specific published facts stop at Schottky TTL, board/package counts and gate estimates. No Tandem gate or transistor counts beyond those are claimed.
+
+#### Mirrored-disc/TMF primitives down to gates
+
+Gate-level forms for the durability layer. Published facts: dual-port controllers in TTL-era logic, diode-OR power, PON clamp behaviour (Katzman). Constructions below are textbook-standard, not Tandem design data.
+
+- Ownership bit: Textbook-standard: a single set/reset latch or D flip-flop gating port-enable AND gates; TAKE OWNERSHIP decodes as a command comparator match that toggles the latch and pulses reset.
+
+- PON clamp and transceivers: Textbook-standard: voltage comparator with hysteresis (Schmitt trigger) driving open-collector/tristate bus transceivers whose output transistors go high-impedance when disabled, even at low supply.
+
+- Disc buffer and Fire-code ECC: Textbook-standard: SRAM buffer array (6T cells, row decoders, column muxes, sense amplifiers) plus LFSR-based burst-error syndrome generators/correctors (XOR networks and correction muxes).
+
+- Mirror fan-out and read steering: Textbook-standard: write data broadcast through duplicated drivers; read path is a 2:1 mux (transmission gates, 2 transistors per leg in CMOS, or NAND/NOR tree in TTL) steered by seek-position comparators in software/controller logic.
+
+- Page cache and lock tables: Textbook-standard: SRAM tag/data arrays with tag comparators (XOR plus AND reduction) for cache; lock table entries are memory words with transid comparators — sizes unpublished, so no gate counts claimed.
+
+- Audit-trail log: Textbook-standard: sequential disc writes; gates are the disc controller buffer, DMA address counters and checksum XOR trees, semantics are software.
+
+- Two-phase commit FSM: Textbook-standard: coordinator state held in process memory (flip-flops/RAM cells) with timer counters; the protocol is software, no dedicated commit gates are claimed.
+
+- Diode-OR and battery backup: Diode-OR is literal: two power diodes (or MOSFET ideal-diode circuits in modern form) ORing supplies so either can carry the load; battery switchover and power-fail comparator with hysteresis complete the cell-level picture.
+
+Generic textbook-standard constructions throughout; Tandem-specific facts are the published behaviours (ownership, PON, diode-OR, buffering), not cell designs.
+
+**Key numbers**
+
+- Identity/dates: Tandem founded 1974 in Cupertino by Jimmy Treybig, Mike Green, James Katzman and Jack Loustaunou (secondary; Katzman's biography puts his tenure from November 1974); Tandem/16 design completed 1975 and first system shipped to Citibank May 1976 (secondary); Tandem TR 86.2 calls NonStop I, introduced 1976, the first commercial fault-tolerant computer system.
+
+- System shape: 2 to 16 processor modules per node (Bartlett; System Description Manual 1985), each with own power supply, memory, backup battery and I/O channel; network up to 255 nodes (Bartlett 1981), Expand later to a claimed 4096 processors (TR 86.2).
+
+- Processor: microprogrammed 16-bit stack CPU, 100 ns internal cycle, register-register add 0.6 us, load 1.1 us (Bartlett); 8-register wraparound stack, 113 basic 16-bit instructions plus decimal/floating-point options, microcode ROM in 512-word sectors of 32-bit words, two-stage pipelined microprocessor (Katzman, OCR); about 0.7 MIPS (secondary/TR 86.2 table via extract).
+
+- Memory: up to 2 Mbytes per processor (Bartlett; Katzman); core boards 32K/128K 17-bit words or semiconductor boards 48K/192K 22-bit words, SECDED 6 check bits, 1K-word pages, four 64K-word virtual spaces with 64-entry maps in 55 ns bipolar RAM (Katzman, OCR); secondary histories give smaller early maxima (384 Kbytes) — see disputes.
+
+- Dynabus: dual independent interprocessor buses, separate dual-powered controllers, 16-word packet buffers/queues (one outgoing switchable, two incoming), about 13.5 Mbytes/sec (Bartlett) or 13 Mbytes/sec on 2-8 processor systems and 10 Mbytes/sec larger (Katzman) — disputed; packet = sender/receiver + sequence + 13 (Bartlett) or 14 (Katzman) information words + checksum/LRC — disputed.
+
+- Guardian/messages: up to 256 processes per processor, about 0.5 ms process switch (Bartlett); messages request/reply with six parameter words, FIFO or priority queues, positive acknowledgement, cancel flag; message round trip 2.1 ms intra-CPU / 2.6 ms inter-CPU empty, 4.6/7.0 ms with 2000-byte buffers both ways (Bartlett measurements).
+
+- Process pairs/failure detection: primary checkpoints request/state/status to backup; sequence numbers give exactly-once for non-retryable requests; I'm-alive packet every second per bus, processor declared down after about two seconds (Bartlett; TR 86.2 regroup about 2 seconds, two broadcast rounds); takeover mean time to repair measured in milliseconds (TR 86.2 principle).
+
+- I/O/discs: I/O channel up to 256 devices, 4 Mbytes/sec DMA at memory speed, IOC table two words per device, disc controller 4K-byte buffer with Fire-code burst correction (Katzman, OCR); dual-port controllers with ownership bit; mirrored volumes maintained by software; four paths per dual-ported device, eight when mirrored (TR 86.2).
+
+- Power/packaging: cabinet up to 4 processors, 32 I/O controller slots, 4 power supplies and 4 fans; diode-OR current sharing to controllers; battery keeps memory 1.5-4 hours depending on memory size; over 30 ms ride-through, power-fail warning with at least 5 ms regulated power (Katzman, OCR); fan/supply replacement under 5 minutes, no tools for supply.
+
+- Reliability/lineage: Gray 1985 — over 2000 systems, over 10 million system-hours, 166 reported failures in seven months, MTBF years vs about a week conventional; duplexed-disc MTBF 5000 years theoretical / 1500 measured (TR 86.2). Lineage NonStop II (1980 per TR 86.2 text, 1981 per its table/secondary — disputed), TXP 1983, VLX 1986, Cyclone 1989, MIPS Cyclone/R 1991 and Himalaya 1993, Compaq 1997, HP 2002, Itanium, x86 2014 (secondary except TXP/VLX years in TR 86.2).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: single-fault tolerance as a system architecture (modularity, fail-fast, dual paths, online repair) rather than duplicated boxes; shared-nothing processors cooperating only by messages; process pairs with checkpointing and sequence numbers for exactly-once takeover, tolerating transient software faults as well as hardware; mirrored discs with dual-ported everything and eight paths to data; and transactions (TMF) plus Pathway server classes hiding fault tolerance from applications while scaling linearly. Limits: hand-coded checkpointing was difficult and error-prone, message passing costs processor time and memory (Bartlett concedes the penalty), backups and mirrored discs must be provisioned and paid for, detection takes about two seconds, the 16-bit stack ISA and 128-Kbyte segments (secondary) constrained software until NonStop II extended addressing, and operations/administration remained the dominant outage source in Gray's data. Lineage: descended from HP 3000 stack-machine and SPL practice (secondary; TAL derived from SPL) and Dijkstra/Brinch Hansen process/message ideas (Bartlett); competed with Stratus lockstep/hot-spare designs (secondary); evolved through NonStop II/TXP/VLX/Cyclone, MIPS Himalaya with ServerNet (later InfiniBand, secondary), Compaq and HP ownership, Itanium NSAA and x86 NonStop X, carrying applications forward by object-code translation at each ISA change (secondary). One-line summary: NonStop made a computer out of failure-sized modules and checkpointed conversations, so any single part could die mid-transaction and the transaction — and the bank — never noticed.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Dates — NonStop I introduced/shipped 1976 is firm (TR 86.2; secondary Citibank May 1976), but NonStop II is 1980 in TR 86.2's text and 1981 in its table (via extract) and secondary histories; both listed. (2) Dynabus rate 13.5 Mbytes/sec (Bartlett) vs 13 Mbytes/sec small / 10 Mbytes/sec large systems (Katzman), and packet information words 13 (Bartlett) vs 14 (Katzman) — primary sources disagree, entry gives both. (3) Memory maxima differ by source/era: up to 2 Mbytes per processor (Bartlett/Katzman) vs 384 Kbytes early maximum in secondary histories and TR 86.2 table memory-per-board figures; virtual memory 512 Kbytes (table) vs gigabyte per processor (Bartlett, NonStop II era) — era matters. (4) Corrected misconceptions: original NonStop is not lockstep and has no idle hot spares; mirroring is primarily software, not hardware (Bartlett); TMF expands as Transaction Monitoring Facility in TR 86.2/Pathway manual, later Management in secondary usage. (5) Pathway manual original printing December 1980 vs secondary 1983 launch claims. Unpublished internals, stated plainly: LCB/table/cache/lock sizes, checkpoint limits, regroup formats, arbiter policy, audit record format, gate/transistor counts beyond published estimates. L3 parameters only where published; L4 constructions textbook-standard labelled.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'verified': 84, 'unverifiable': 15, 'corrected': 4, 'disputed': 7}); exact quotes live-read from Katzman, Bartlett, Bartlett/Gray/Horst, Tandem manuals and other sources listed in the run notes; OCR/manual/list/table and secondary-only facts carry null quotes with notes, disputes recorded not resolved.
+
+### Cray X-MP / Y-MP — Shared-Memory Vector Multiprocessors (1982/1988)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Cray Research introduced the dual-processor CRAY X-MP in 1982 and expanded it to one- and four-processor models in 1984; the CRAY Y-MP followed in 1988 (secondary release date; Cray's May 1988 Theory of Operations manual is the primary anchor) with up to eight processors. Together they turned the Cray-1's single vector CPU — already in the wiki — into a tightly coupled shared-memory multiprocessor: identical scalar/vector/address CPUs, each with eight 64-element vector registers and segmented functional units, all accessing one interleaved central memory through four parallel ports per processor (two fetches, one store, one I/O/instruction path), coordinating through dedicated clusters of shared address (SB), shared scalar (ST) and one-bit semaphore (SM) registers, interprocessor interrupts and a shared real-time clock. Flexible chaining let two vector loads, arithmetic and a vector store overlap in one linked stream — fixing the Cray-1's single memory path — while multitasking (macrotasking, then microtasking and autotasking) applied several CPUs to one Fortran program, vectorizing innermost loops and multiprocessing outer loops. A Solid-state Storage Device (SSD) — Cray's name, not 'solid-state disk' — added a fast MOS secondary store between central memory and disk, standard at 128 million words on the original Y-MP/832. The Y-MP kept X-MP software compatibility, widened addressing to 32 bits, cut the clock to 6 ns with 2500-gate ECL macrocell arrays, and grew memory to 32 million words in 256 banks.
+
+Why it matters: the X-MP/Y-MP pair is where shared-memory parallel programming became production practice on the fastest machines of their day. The Cray-1 proved vector registers; its successors proved that several vector CPUs could share one memory and one program without giving the bandwidth back — provided every CPU got multiple memory ports, banks were interleaved finely enough (256 on Y-MP) that eight CPUs rarely collided, conflicts were resolved in hardware with published priority rules, and synchronization cost register operations rather than memory traffic or OS calls. Chen, Dongarra and Hsiung (1984) measured the payoff and its limits: 1.8-1.9x speedups on two processors for large-granularity codes, near-optimal small-granularity LU/Cholesky when synchronization used hardware instructions directly (O(1) clocks) instead of the general multitasking library (O(100)-O(1000) clocks). Cray reported multitasked speedups of 1.8-1.9x on X-MP/2 and 3.5-3.8x on X-MP/4. The programming model — shared variables, fork-join tasks, compiler directives marking parallel loops, autotasking — is the direct ancestor of later shared-memory practice, and the hardware balance lesson (ports and banks before peak flops; SSD/IOS so I/O does not starve CPUs) recurs in every later entry in this wiki. Limits were equally instructive: no data cache in the modern sense (B/T registers and instruction buffers instead), bank conflicts on strided access, scalar synchronization overhead against vector-speed inner loops, and ECL power/cooling that capped scaling at eight CPUs.
+
+**Building blocks**
+
+- Identical vector CPUs: X-MP 1/2/4 CPUs at 9.5 ns, Y-MP up to 8 at 6 ns. Each: A/B address registers, S/T scalar registers, eight 64-element V registers with VL/VM, instruction buffers and segmented address/scalar/vector/floating-point functional units accepting new operands each clock. Y-MP fits a whole CPU plus memory-conflict, I/O-channel and semaphore logic on one module of 2500-gate ECL arrays.
+
+- Shared interleaved central memory: One SECDED memory for all CPUs: X-MP 1-16M words (original /2: 2M/16 banks or 4M/32 banks), Y-MP 32M words in 256 banks (4 sections, 32 subsections), 72-bit words (64+8 check). Low address bits interleave sections/subsections/banks so sequential vector streams step through banks; bank cycle 38/76 ns X-MP by model, 30 ns Y-MP.
+
+- Four memory ports and conflict resolution: Per CPU: two fetch ports, one store port, one I/O/instruction port (Y-MP Ports A/B read, C write, D fetch/I/O). Ports reserve for a block/vector transfer and suspend on conflict. Y-MP hardware resolves section, subsection, simultaneous-bank and bank-busy conflicts with fixed priorities, holding losers 1-4 clocks; Port D fetch preempts I/O, promoted after 32 held clocks.
+
+- Flexible chaining, gather/scatter, compressed index: Results chain element-by-element into the next functional unit or memory at any point, and memory-to-register and register-to-memory chaining overlap arithmetic — removing Cray-1 chain-slot time and unidirectional transfers. Gather/scatter (1984 X-MP models onward) vectorizes randomly organized data; compressed index vectorizes unpredictable conditionals; Cray claims up to 5x on sparse segments.
+
+- Interprocessor communication clusters: Dedicated shared registers, not memory locations: X-MP/2 three clusters, X-MP/4 five; each eight SB shared-address, eight ST shared-scalar and thirty-two 1-bit SM semaphore registers. OS allocates a cluster to a job's CPUs; test-and-set waits, SB/ST pass addresses/scalars, interprocessor interrupts redirect CPUs, hardware detects cluster deadlock; shared 64-bit real-time clock times segments.
+
+- Multitasking software stack: COS then UNICOS; symmetric CPUs run independent jobs (multiprocessing) or cooperating tasks in one address space (multitasking). Macrotasking library (TSKSTART/TSKWAIT, EVPOST/EVWAIT/EVCLEAR, LOCKON/LOCKOFF), microtasking compiler directives at DO-loop level with self-scheduling, and CFT77 autotasking. Hardware sync O(1) clocks vs library O(100)-O(1000) (Chen et al.).
+
+- I/O Subsystem and channels: IOS with 2-4 I/O processors (Y-MP one or two IOS, 4-8 IOPs), local memories and common MOS buffer memory acts as data distribution point; 6/100/1000-Mbyte/sec channels link mainframe, IOS, SSD and front ends. DD-39/DD-49 disks (1200 Mbytes, 5.9/9.8 Mbytes/sec sustained) with optional striping keep peripherals from interrupting CPUs.
+
+- SSD Solid-state Storage Device: MOS random-access secondary store between central memory and disk, SECDED, dataset assigned by one control statement, also job-swap/system-program store and (Y-MP) disk cache. X-MP 64M-1024 Mbytes by era over one/two high-speed channels; Y-MP 128M words (1 Gbyte) standard, 256/512M words optional, up to 2000 Mbytes/sec aggregate, direct IOS-SSD path bypassing central memory.
+
+**The piece that makes it special**
+
+The special pieces are the shared-register clusters and the multiport banked memory, working as one mechanism. Shared memory alone would make synchronization a memory-traffic and contention problem; Cray instead gave each cooperating job a cluster of SB/ST/SM registers that CPUs test-and-set, signal through and exchange addresses in at register speed, with hardware interlock so only one waiter wins a cleared semaphore, waiting-state detection, and deadlock detection when every CPU in the cluster holds issue. Shared memory alone would also starve vector units; Cray instead gave every CPU two fetch ports, a store port and an I/O port into finely interleaved banks, with published conflict-priority hardware, so flexible chaining can keep loads, multiply, add and store in flight simultaneously on every CPU at once. That pairing — synchronize in registers, stream through ports and banks, vectorize innermost loops and multitask outer loops — is what let one Fortran program use two, four, then eight vector CPUs at 1.8-3.8x measured/claimed speedups instead of merely running independent jobs side by side.
+
+**The architecture**
+
+The mechanism is multilevel parallelism with hardware synchronization. Inside a CPU, instruction buffers feed an issue network coordinating address, scalar and vector modes; segmented functional units accept a new operand pair each clock, and flexible chaining forwards results element-by-element into the next unit or to memory, so a triad A(I)=B(I)+S*C(I) runs as two simultaneous vector reads, multiply, add and store chained together. Across CPUs, a multitasked program is partitioned into tasks sharing one address space: the OS allocates a shared-register cluster to the participating CPUs, tasks signal and wait with SM test-and-set, pass addresses and scalars through SB/ST, interrupt each other when needed, and rely on hardware deadlock detection if every CPU in the cluster holds issue on a semaphore. Memory is the shared rendezvous and the contention point: low address bits select section/subsection/bank so sequential streams step through all banks, each CPU has one path to each Y-MP section, and four conflict types (section, subsection, simultaneous bank, bank busy) hold losing references for 1-4 clock periods under fixed priority rules — odd increments and earlier-issued instructions win intra-CPU, fixed per-section CPU priorities win inter-CPU, and I/O on Port D yields to instruction fetch but is promoted after holding 32 clocks. Complete-memory-reference and bidirectional-transfer controls restore ordering when overlapped ports could read before a write lands. Around the mainframe, the IOS moves data through buffer memory on 100-Mbyte/sec channels while the SSD stages prestaged/intermediate files at up to 1000 Mbytes/sec per channel, so out-of-memory algorithms swap to MOS, not disk.
+
+**How work flows through it**
+
+- Partition: Compiler/library splits a program into tasks (macrotasking subroutines, microtasked DO-loop iterations, or autotasked loops); OS assigns CPUs and a shared-register cluster, tasks share one address space in central memory.
+
+- Stream operands: Each CPU issues vector loads on two fetch ports into V registers; low address bits spread elements across sections/subsections/banks, conflicts hold references 1-4 clocks under priority rules.
+
+- Chain arithmetic: Segmented functional units consume elements each clock; multiply results chain into add, add results chain toward the store port, while the next loads proceed — no chain-slot wait.
+
+- Synchronize: At task boundaries CPUs signal/wait via SM test-and-set, pass loop bounds/addresses in SB and scalars in ST, or interrupt each other; deadlock hardware fires if all cluster CPUs wait.
+
+- Store and stage: Vector stores drain through the store port; IOS moves datasets through buffer memory and the SSD stages prestaged/intermediate files at up to 1000 Mbytes/sec per channel, overlapping computation.
+
+- Join: Tasks join (TSKWAIT/event clear), cluster is released for another job, and CPUs return to independent jobs or the next multitasked program — symmetric, no master CPU.
+
+**Inside the signature blocks (Level-2)**
+
+#### Interprocessor communication clusters and multitasking synchronization
+
+**Internal organisation:** Sub-blocks as published: clusters of shared registers (X-MP/2 three, X-MP/4 five; Y-MP count not stated in sources read), each eight SB shared-address registers (24-bit X-MP, 32-bit Y-MP), eight 64-bit ST shared-scalar registers, thirty-two 1-bit SM semaphores; per-CPU cluster-number (CLN) selection and OS allocation to zero-to-all processors; test-and-set with hardware interlock (secondary textbook account), set/clear and bulk SM transfer to/from S register; interprocessor interrupt (monitor-mode CPU can force another to monitor mode); waiting-state and primary-deadlock detection; shared 64-bit real-time clock and per-CPU 32-bit programmable clock; exchange package augmented with cluster/processor numbers. Above hardware: multitasking library queues, events and locks. Not published in sources read: Y-MP cluster count, cluster arbitration fairness beyond secondary 'rotate in successive memory cycles', semaphore wait queueing/reassignment policy details, library queue sizes.
+
+**Trace:** OS assigns cluster 1 to CPUs 0-3 running one job; each CPU's CLN selects that cluster, other jobs use other clusters or none. Fork: Main task TSKSTARTs three worker tasks (or microtasking self-schedules loop iterations); workers read shared bounds/addresses from SB/ST and shared arrays from central memory. Work: Each CPU vectorizes its chunk: two fetch ports stream operands, chained multiply-add, store port drains results, all four CPUs concurrently. Signal: Finishing worker sets its SM semaphore / EVPOSTs; a consumer test-and-sets the semaphore — interlock ensures one winner if several wait on a cleared bit. Wait or deadlock: Waiters hold issue on test-and-set; if every CPU in the cluster is waiting, hardware deadlock detection interrupts so software can resolve instead of hanging silently. Join: Main task TSKWAITs, reads partial results from shared memory/ST, clears semaphores/events, and either forks the next phase or releases the cluster.
+
+**Bottleneck relieved / created:** Relieves: synchronization and communication cost of shared-memory multiprocessing — register-speed signalling instead of memory locks/OS calls, measured O(1)-clock CAL synchronization vs O(100)-O(1000)-clock library mechanisms, enabling microsecond-granularity multitasking (Chen et al.). Creates: finite clusters/semaphores to allocate, scalar-mode sync overhead measured against vector-speed inner loops, load imbalance and granularity sensitivity (small-n LU/Cholesky speedups collapse under the library), and deadlock/lock-programming burden pushed to software.
+
+**Governing numbers:** X-MP clusters 3 (/2) / 5 (/4); per cluster 8 SB + 8 ST + 32 SM; SB 24-bit X-MP / 32-bit Y-MP, ST 64-bit, SM 1-bit; real-time clock 64-bit incrementing each 9.5 ns X-MP; programmable clock 32-bit; multitasked speedups 1.8-1.9x (/2) and 3.5-3.8x (/4) Cray-claimed; Chen et al. LU n=600 1.86x CAL, Cholesky n=600 1.92x CAL on 2 CPUs.
+
+**Sources:** Cray X-MP brochures 1983/1985 (clusters, allocation, deadlock, clocks); Chen/Dongarra/Hsiung, J. Parallel Distrib. Comput. 1984 (shared registers, library, granularity measurements); Cray Y-MP brochure + Theory of Operations May 1988 (retained dedicated registers, clustering); Edinburgh textbook page (secondary: arbitration, interlock, waiting-state detail).
+
+#### Multiport banked memory with flexible chaining (vector triad)
+
+**Internal organisation:** Sub-blocks as published (Y-MP Theory of Operations): Ports A/B read-only, C write-only, D instruction-fetch/I/O; port reservation for block/vector transfers, issue holds if port busy, reference suspends on conflict; central memory 4 sections x 32 subsections x 256 banks, address bits 2^0-2^1 section, 2^2-2^4 subsection, 2^5-2^7 bank; one path per CPU to each section; conflict logic split between CPU modules (SECDED, intra-CPU) and memory modules/inter-CPU logic, each CPU module handling four subsections; four conflict types with priority rules (fetch > data, odd increment > even, earlier issue wins, fixed CPU priority table by section/subsection, I/O promoted after 32 clocks); complete-memory-reference (002700) and bidirectional-transfer flag for ordering; gather/scatter address stacking during conflicts. X-MP same four-port idea, 16/32+ banks, 38/76 ns bank cycle. Not published: exact crossbar/switch topology in brochures (textbook 'crossbar' is secondary), queue depths beyond port reservation, gather/scatter stack depth.
+
+**Trace:** Triad A(I)=B(I)+S*C(I): vector loads of B and C issue on fetch ports A/B, reserving them; elements stream one word/clock/port from interleaved banks into V registers. Chain multiply: As C elements land, scalar-vector multiply consumes them element-by-element; result vector is usable immediately as add operand — flexible chaining, no slot wait. Chain add: Add unit consumes B elements and multiply results in flight; short vectors benefit because startup overlaps loads instead of serializing fetch-compute-store. Store overlaps: Add results chain to store port C writing A while later B/C elements still load — two reads and one write per clock when banks allow. Conflict branch: If ports hit same section/subsection/bank, priority rules pick a winner; losers hold 1 clock (section/simultaneous) or 1-4 clocks (subsection/bank-busy, 5-clock bank occupancy), stream resumes. Order guard: A following read of A either waits via complete-memory-reference or relies on bidirectional-transfer flag clear, preventing read-before-write across overlapped ports.
+
+**Bottleneck relieved / created:** Relieves: the Cray-1 single-path memory bottleneck — simultaneous fetch/arithmetic/store, per-CPU bandwidth 4x Cray-1 (X-MP), system maximum 16x (/4) to over 50x (Y-MP) by Cray's scoped claims, balanced for memory-to-memory Fortran. Creates: bank/section conflicts on strided or gather/scatter access, ordering hazards between overlapped ports needing explicit completion controls, fixed-priority unfairness possibilities, and enormous ECL memory cost/power to keep 256 banks at 30 ns.
+
+**Governing numbers:** 4 ports/CPU (2R/1W/1 I/O); Y-MP 256 banks, 32 subsections, 4 sections, bank cycle 30 ns = 5 clocks, conflict holds 1 or 1-4 clocks, I/O promotion after 32 clocks; X-MP bank cycle 38 ns (/4) / 76 ns (MOS /1,/2); textbook X-MP transfer 315 Mwords/sec/CPU vs 80 Cray-1 (secondary); instruction buffers load 8 words/clock X-MP.
+
+**Sources:** Cray Y-MP Theory of Operations May 1988 section 2 (ports, addressing, conflict types/priorities, ordering); Cray X-MP brochures 1983/1985 (four ports, triad chaining, bank cycles); Chen et al. 1984 (ports, flexible vs fixed chaining); Bucknell textbook chapter (secondary: 315 Mwords/sec, crossbar wording).
+
+**Down to the primitives (Level-3)**
+
+#### Shared-register cluster primitives
+
+Cluster mechanism decomposed; parameters where Cray brochures/manuals publish them (cluster/register counts and widths), otherwise roles only.
+
+- SB shared-address registers: Eight per cluster, 24-bit X-MP / 32-bit Y-MP; pass addresses, loop bounds and indices CPU-to-CPU without memory traffic. Y-MP cluster count not published in sources read.
+
+- ST shared-scalar registers: Eight 64-bit per cluster; pass scalar data, partial results and status between cooperating CPUs at register speed.
+
+- SM semaphore bits with test-and-set interlock: Thirty-two 1-bit semaphores per cluster; set/clear, bulk transfer with S register, wait-and-set holds issue until clear then sets atomically — interlock detail secondary.
+
+- Cluster-number (CLN) selector and allocation state: Per-CPU CLN register selects which cluster its SB/ST/SM instructions address; OS allocation state decides which CPUs share a cluster. Encoding/allocation table size not published.
+
+- Cluster access arbiter: Arbitrates simultaneous cluster accesses from contending CPUs; secondary account says accesses rotate in successive memory cycles — fairness policy not in Cray sources read.
+
+- Interprocessor interrupt lines/registers: CPU-to-CPU interrupt request/clear (SIPI/CIPI in reference cards, OCR); monitor-mode CPU can force another CPU into monitor mode.
+
+- Deadlock and waiting-state detectors: Combinational/sequential detection that all cluster CPUs hold issue on test-and-set (deadlock) or a CPU is waiting, raising interrupt for software resolution/reassignment.
+
+- Real-time and programmable clock counters: Shared 64-bit real-time counter incrementing per clock (9.5 ns X-MP) for segment timing; per-CPU 32-bit programmable clock for timed interrupts/time-sharing.
+
+Roles/counts from Cray brochures and reference-card extracts; arbiter/interlock internals are secondary textbook accounts and labelled as such; Y-MP cluster count and queueing policy unpublished in sources read.
+
+#### Multiport memory and chaining primitives
+
+Memory/chaining mechanism decomposed; parameters where Theory of Operations/brochures publish them (banks, ports, conflict holds), otherwise roles only.
+
+- Interleaved SRAM banks: X-MP 16/32+ banks bipolar or MOS by model; Y-MP 256 banks of 64Kx1 15-ns bipolar chips, 72-bit words with SECDED. Bank cycle 38/76 ns X-MP, 30 ns Y-MP.
+
+- Memory ports A/B/C/D with reservation state: Two read, one write, one fetch/I/O port per CPU; reservation flip-flops hold a port for a block/vector transfer, issue holds while busy (Y-MP manual).
+
+- Section/subsection/bank address decoders: Low address bits decode 4 sections, 32 subsections, 256 banks (Y-MP) so sequential streams rotate through banks; one path per CPU per section.
+
+- Conflict detectors and priority encoders: Section/subsection/simultaneous-bank/bank-busy detection with fixed priority rules: fetch first, odd increment over even, earlier issue, per-section CPU priority table.
+
+- Hold/suspend and promotion counters: Losing references hold 1 or 1-4 clocks against 5-clock bank/subsection occupancy; Port D I/O promoted after holding 32 clocks (counter published, implementation not).
+
+- SECDED encoder/checker-corrector: 8 check bits per 64-bit word in central memory, SSD and buffer memory; generation/checking on Y-MP CPU module per Theory manual.
+
+- Vector register files and chaining muxes: Eight 64x64-bit V registers plus VL/VM; operand muxes forward functional-unit results element-by-element into next unit/store without waiting for full vector completion.
+
+- Gather/scatter address generators and conflict stack: Index-vector addressing for random access, compressed-index generation; Y-MP manual mentions stacking gather/scatter addresses during conflicts — stack depth not published.
+
+Bank/port/conflict parameters from Cray Theory of Operations and brochures; switch topology ('crossbar') and stack/queue depths are secondary or unpublished and not claimed as Cray facts.
+
+**Down to the gates (Level-4)**
+
+#### Shared-register cluster primitives down to gates
+
+Gate/transistor construction. Published Cray facts stop at ECL gate arrays (X-MP 16-gate, 300-400 ps; Y-MP 2500-gate macrocell, 300-350 ps) and register counts/widths. Cell constructions below are textbook-standard, labelled as such, not Cray chip facts; ECL implementations differ from CMOS textbook cells.
+
+- SB/ST registers: Textbook-standard: arrays of D flip-flops/latches (two cross-coupled latch stages; roughly 20-28 transistors per CMOS DFF, ECL latch differs) with write-enable decode and read muxes per accessing CPU.
+
+- SM semaphore bits: Textbook-standard: one latch/flip-flop per bit plus set/clear/test-and-set gating; atomicity from interlock logic preventing two winners, exact Cray gate form unpublished.
+
+- CLN selector and cluster muxes: Textbook-standard: small register plus decoder/mux tree (transmission-gate or NAND/NOR mux legs) steering SB/ST/SM accesses to the selected cluster.
+
+- Cluster arbiter: Textbook-standard: request latches, priority/round-robin encoder (AND-OR/NAND trees) and grant flip-flops; Cray fairness circuit unpublished.
+
+- Interrupt request/clear logic: Textbook-standard: set/reset latch per target CPU, OR-tree into exchange/interrupt control; monitor-mode forcing is control FSM state, not a distinct cell.
+
+- Deadlock detector: Textbook-standard: AND-reduction over per-CPU waiting signals in the cluster (NAND/NOR tree) feeding an interrupt latch; waiting-state bits are issue-hold flip-flops.
+
+- Clock counters: Textbook-standard: binary counter flip-flops with carry adder logic (full adders = XOR/AND/OR gates) for 64-bit real-time and 32-bit programmable clocks, terminal-count comparators for timed interrupts.
+
+- ECL gate-array fabric: Published: 16-gate arrays X-MP, 2500-gate macrocell arrays Y-MP, 300-400/300-350 ps delays. Textbook ECL gate is a differential pair with emitter-follower outputs — faster, power-hungry; transistor counts per Cray macro unpublished.
+
+All cell constructions textbook-standard; Cray-specific published facts are gate-array sizes, delays and register geometry only. No Cray transistor counts claimed.
+
+#### Multiport memory/chaining primitives down to gates
+
+Gate/transistor construction. Published Cray facts: bipolar/MOS SRAM technologies, 64Kx1 15-ns Y-MP memory chips, SECDED widths, bank/port geometry. Cell constructions below are textbook-standard, labelled as such, not Cray chip facts.
+
+- SRAM bank cells: Textbook-standard 6T SRAM cell (cross-coupled inverters + two access transistors) with row decoder, column muxes and sense amplifiers; Cray bipolar/MOS cell transistor counts unpublished.
+
+- Port reservation and hold flip-flops: Textbook-standard: set/reset latches per port plus issue-hold gating (AND/NOR) suspending reference advance during conflicts.
+
+- Address decoders: Textbook-standard: NAND/NOR decoder trees from low address bits selecting section/subsection/bank; predecode sharing is implementation detail, unpublished for Cray.
+
+- Priority encoders and comparators: Textbook-standard: AND-OR priority trees implementing fetch/odd-increment/issue-order/CPU-table rules; increment-parity is a single address bit, issue order needs age comparators (XOR + AND-OR reduction).
+
+- Occupancy/promotion counters: Textbook-standard: small binary counters (flip-flops + carry logic) timing 5-clock bank occupancy and 32-clock I/O promotion, terminal-count comparators releasing holds.
+
+- SECDED logic: Textbook-standard: XOR trees generating 8 check bits, syndrome XOR trees plus correction muxes flipping the erroneous bit; Hamming-code basis cited in Y-MP manual.
+
+- V register files and chaining muxes: Textbook-standard: latch/flip-flop register arrays (8x64x64 bits) with element counters, VL comparator, VM mask gating and forwarding muxes selecting unit output vs register output per element.
+
+- Functional-unit pipelines: Textbook-standard: segmented adder/multiplier arrays (full-adder trees, partial-product AND arrays) with pipeline registers each clock; reciprocal approximation via table/iteration logic — Cray segment internals unpublished in sources read.
+
+All gate/transistor constructions generic textbook-standard; Cray facts stop at memory chip size/speed, SECDED width, geometry and ECL delays. No invented depths or transistor counts.
+
+**Key numbers**
+
+- Identity/dates: dual-processor X-MP introduced 1982, one-/four-processor models 1984 (Cray 1985 brochure); Y-MP 1988 (secondary; Cray Theory of Operations original printing May 1988, Cray Channels Spring 1988). Designers Steve Chen (X-MP) and Steve Chen/Les Davis (Y-MP) are secondary-only.
+
+- X-MP CPUs/clock: 1, 2 or 4 processors, 9.5 ns clock (105 MHz), 16-gate ECL gate arrays, 300-400 ps propagation; EA series 8.5 ns/32-bit A/B (secondary). Peak about 200 MFLOPS/CPU, over 800 MFLOPS X-MP/48 (secondary/brochure burst claims differ in scope).
+
+- Y-MP CPUs/clock: up to 8 processors (2/4/8 configurations secondary), 6 ns clock (167 MHz), 2500-gate ECL macrocell arrays, 300-350 ps delays, whole CPU plus conflict/I/O/semaphore logic on one module; peak 333 MFLOPS/CPU, 2.667 GFLOPS at 8 CPUs (secondary arithmetic).
+
+- Registers: eight A (24-bit X-MP, 32-bit Y-MP), 64 B, eight 64-bit S, 64 T, eight V of 64x64-bit elements, VL and 64-bit VM; X-MP four instruction buffers x 128 16-bit parcels (512 total), loaded 8 words/clock; 16-word exchange package, exchange at 2 words/clock (X-MP).
+
+- Memory X-MP: 1/2/4/8/16 million 64-bit words by model, 64 data + 8 check bits SECDED; original X-MP/2 2M words/16 banks or 4M/32 banks bipolar; bank cycle 38 ns X-MP/4, 76 ns MOS X-MP/1,/2.
+
+- Memory Y-MP: 32 million words directly addressable, 256 banks = 4 sections x 32 subsections x 8 banks, 32 memory modules of 1M words, 64Kx1 15-ns bipolar chips, 30 ns bank cycle (5 clocks), SECDED; larger 64/128-Mword figures are later models (secondary) — era matters.
+
+- Ports/bandwidth: four ports/CPU (2 fetch, 1 store, 1 I/O) on both; X-MP per-CPU bandwidth 4x Cray-1, dual-processor system over 8x, X-MP/4 maximum 16x; Y-MP maximum memory bandwidth over 50x Cray-1 (Cray claims, scopes differ). Textbook rate 315 Mwords/sec/CPU X-MP vs 80 Cray-1 (secondary).
+
+- Shared registers: X-MP/2 3 clusters, X-MP/4 5 clusters; each 8 SB (24-bit; 32-bit on Y-MP per Theory table OCR), 8 ST 64-bit, 32 SM 1-bit; OS allocation, user/monitor access, interprocessor interrupt, deadlock detection, shared 64-bit real-time clock. Y-MP cluster count not stated in sources read.
+
+- SSD/IOS: SSD = Solid-state Storage Device, MOS, SECDED; X-MP 64/128/256 Mbytes (1983) growing to 256/512/1024 Mbytes (1985), 1250-Mbyte/sec channel (1983) vs 1000-Mbyte/sec channels (1985/Y-MP), access under 25 microseconds (X-MP brochure; Y-MP brochure OCR 'msec' disputed). Y-MP SSD 128M words standard, 256/512M words optional. IOS 2-4 IOPs, buffer memory 8/32/64 Mbytes X-MP, 4-8 Mwords Y-MP.
+
+- Measured multitasking: Chen/Dongarra/Hsiung 1984 — 1.8-1.9x two-processor speedups large granularity; LU n=600 speedup 1.80 library / 1.86 CAL, Cholesky n=600 1.80/1.92; CAL sync O(1) clocks vs library O(100)-O(1000). Cray claims 1.8-1.9x X-MP/2, 3.5-3.8x X-MP/4 multitasked.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: shared-memory multiprocessing of vector CPUs (multiprocessing for throughput, multitasking for turnaround, same symmetric hardware); synchronization in dedicated shared-register clusters with test-and-set, interrupts and deadlock detection instead of memory locks; four memory ports per CPU into finely interleaved banks with hardware conflict priorities, making flexible chaining stream loads, arithmetic and stores concurrently; gather/scatter and compressed index for sparse/conditional vector work; and system balance — IOS, buffer memory and SSD so I/O and out-of-memory staging match CPU speed, under COS/UNICOS with macrotasking/microtasking/autotasking. Limits: ECL power, liquid cooling and cost capped CPU count (4, then 8) and memory; bank conflicts punish strided/gather access; no modern data cache, so scalar locality relied on B/T registers and instruction buffers; synchronization and load imbalance ate small-granularity parallelism, especially through the general library; 24-bit addressing constrained X-MP until EA/Y-MP 32-bit widening; software compatibility preserved Cray-1 quirks (signed-magnitude floating point, reciprocal-approximation divide). Lineage: descended from Cray-1/Cray-1S vector architecture (see its entry), competed with CDC Cyber 205 and Japanese vector machines (secondary), diverged from the Cray-2 big-memory design, and evolved through X-MP EA, Y-MP Model E/M90/EL and C90 toward T3D/T3E distributed-memory and X1 entries already in the wiki — the shared-memory fork-join model outliving the ECL hardware. One-line summary: X-MP/Y-MP made several vector CPUs share one memory, one program and one set of synchronization registers — and paid for the bandwidth to make sharing fast.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) SSD expands as Solid-state Storage Device in Cray brochures, not 'Solid State Disk' (secondary and even Chen et al.'s wording); Y-MP SSD was standard 128M words on the original /832, not merely optional 256MB-4GB as secondary summaries imply — capacity/channel figures are era- and model-specific. (2) Gather/scatter was not in the 1982 original X-MP; 1984 models introduced it. (3) Bandwidth multipliers have scopes: 4x per CPU, over 8x dual system, 16x X-MP/4 maximum, over 50x Y-MP maximum — not interchangeable. (4) SSD channel 1250 Mbytes/sec (1983) vs 1000-Mbyte/sec channels (1985/Y-MP), and SSD access under 25 microseconds (X-MP) vs Y-MP brochure OCR '25 msec' — recorded disputed, microseconds used. (5) X-MP clock 9.5 ns vs EA 8.5 ns/117 MHz secondary/textbook conflation; Y-MP memory 32M words original vs 64/128M later models; Wikipedia Y-MP infobox predecessor 'Cray C90' is wrong (C90 succeeded Y-MP) and 'two functional units each' misstates many units/two FP ops per clock. Unpublished internals, stated plainly: Y-MP cluster count, arbiter fairness, queue/stack depths, crossbar topology, functional-unit segment internals, gate/transistor counts beyond ECL array sizes/delays. L3 parameters only where published; L4 textbook-standard labelled.
+
+**Fact records**
+
+120 fact records appended to fact-records.json in the same run ({'verified': 100, 'corrected': 5, 'disputed': 4, 'unverifiable': 11}); exact quotes live-read from Cray X-MP brochures 1983/1985, Chen/Dongarra/Hsiung JPDC 1984, Cray Y-MP brochure and Y-MP Theory of Operations May 1988; OCR/list/table and secondary-only facts carry null quotes with notes, disputes recorded not resolved.
+
+### Denelcor HEP — Fine-Grain Multithreading and Full/Empty Memory (1982)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Denelcor introduced the Heterogeneous Element Processor (HEP) in 1982 (first systems shipped about 1981; six delivered 1981-1985), architect Burton J. Smith's answer to a problem vector machines handled badly: irregular, branchy, latency-bound scientific code, first for Ballistic Research Laboratory fluid dynamics. A HEP is built from heterogeneous elements on a packet-switched network: up to 16 Process Execution Modules (PEMs), up to 128 data-memory modules and I/O/support processors, all sharing one data memory. Each PEM is itself a multiprocessor in miniature: an eight-stage, 100 ns instruction pipeline fed by a hardware queue of program status words, so instructions from many independent processes interleave cycle by cycle and no process waits in the pipe for its own result. Every register and data-memory word carries a full/empty state bit, making producer-consumer synchronization a hardware property of the data itself. Peak was 10 MIPS per PEM and 160 MIPS fully configured, but only with enough concurrent processes; a lone process got about 1.25 MIPS. Cost-performance was poor and Denelcor folded in 1985, yet HEP is the first commercial fine-grain multithreaded MIMD machine: its latency-tolerance idea runs, scaled up, in the Tera MTA / Cray XMT entry and, in diluted form, in every SMT core and GPU warp scheduler since. Contemporary users at Los Alamos, Argonne and BRL used it to learn how parallel algorithms should be structured, which may have mattered more than any single run.
+
+Why it matters: HEP proved, in shipped hardware, that latency is a resource-scheduling problem rather than a waiting problem. Where the Cray-1 (already in the wiki) hid arithmetic latency with vector registers and chaining, Smith hid everything — functional-unit latency, switch latency, memory latency and synchronization latency — by keeping dozens of independent instruction streams resident and switching among them every cycle, so the pipeline never needed interlocks, bypassing or speculation for correctness. The full/empty bit completed the idea: synchronization stopped being locks in memory or OS calls and became state attached to each datum, checked by hardware at the point of use, which is why fine-grain parallel algorithms (self-scheduling loops, pipelined Givens rotations, Monte Carlo histories) ran with near-linear speedup to about twelve processes on one PEM in Los Alamos and Argonne experiments. Commercially it failed — CDC 7600-class delivered performance in the Cray-1 era at supercomputer prices, six systems, company gone by 1985 — but architecturally it is the head of the line that runs through Horizon to the Tera MTA / Cray XMT, and the conceptual ancestor of SMT and GPU latency hiding. Different beat famous: nothing else orderable in 1982 looked like it. It also reframed the programming question: instead of vectorizing inner loops for lockstep hardware, HEP programmers parallelized outer structure — columns, histories, modules, rotations — and let hardware absorb the irregular timing that followed.
+
+**Building blocks**
+
+- Process Execution Modules (PEMs): Up to 16 per system, four in the largest delivered machine. Each is an ECL eight-stage pipelined MIMD processor: 100 ns cycle, 10 MIPS peak, many independent processes interleaved, no data memory of its own — data lives in shared modules across the switch. A PEM alone is already a parallel computer; PEMs add coarse-grain parallelism.
+
+- PSW / control-tag queues: Hardware queues holding resident process states. Each cycle one ready process is selected and one instruction started; the process is unavailable until that instruction completes, so the pipe holds instructions from eight different processes. Counts disputed (50 user / 64 / 128 streams by source and scope); queue discipline and exact depth unpublished in sources read.
+
+- Program, register and constant stores: Per PEM: local program memory (1 megaword MITRE account; 256K words at Los Alamos) so instruction fetch never crosses the switch; 2,048 shared 64-bit general registers — shared, not replicated per process, unlike Horizon/MTA; 4,096 constant registers only supervisor processes may write. Relocation/protection registers isolate jobs (brochure).
+
+- Segmented functional units: Eight-segment instruction-processing pipe: integer add, floating add, multiply, several divides and process-creation hardware (McGrath et al.); most instructions complete in eight cycles, floating divide and memory references excepted. No vector instructions — vector-like throughput came from many scalar processes or register buffering (5.8 MFLOPS secondary).
+
+- Storage functional unit (SFU): Asynchronous memory path beside the execution pipe. A process whose instruction references data memory is waved off into the SFU queue; the SFU sends the request through the switch, holds the process state while other processes compute, and readmits it when the operand returns. Full/empty blocking also happens here, never stalling the pipe (Dongarra et al.).
+
+- Shared data-memory modules: Up to 128 modules of up to one million 64-bit words (about 1 GB), each PEM with a directly attached bank plus switch access to the rest (Moore). Every word carries a full/empty state bit; physical words 72 bits with parity/tag/state in secondary accounts. Partial-word and byte addressing supported (brochure).
+
+- Pipelined packet-switched network: Connects PEMs, memory modules, OS/disk processors and I/O. Nodes have three links and routing tables (secondary, citing Moore); congested nodes pass packets on unrouted with raised priority. Denelcor claimed 20M words/s per PEM including switch. Some papers loosely call it a crossbar — it was a packet network, and its latency grew with system size.
+
+- Process model and HEP Fortran: User/supervisor processes, hardware CREATE/terminate by single instruction in 100 ns (brochure), seven user and seven supervisor tasks (secondary). HEP Fortran: CREATE like CALL-but-parallel, $-prefixed asynchronous variables for full/empty synchronization, later replaced by callable subroutines; HEPOS, then Unix, C, Pascal, SISAL (secondary).
+
+**The piece that makes it special**
+
+The special piece is the pairing of the PSW queue with the full/empty bit: latency tolerance and synchronization as one mechanism. The queue makes waiting free — a process blocked on memory, a divide or an empty word simply is not selected, while other resident processes fill every pipeline stage, so the machine needs no interlocks, forwarding or speculation and a context switch costs nothing because context lives in the queue. The full/empty bit makes waiting meaningful — the datum itself announces whether it may be consumed or overwritten, checked by hardware in the SFU/register path with no lock word, no atomic instruction sequence and no OS involvement. Either half alone is a curiosity (a barrel processor still needs locks; full/empty bits on a serial machine just stall it); together they let parallelism be expressed at instruction grain, created and destroyed by single instructions, and synchronized at the granularity of one word. That is the idea Smith carried to Horizon and the Tera MTA, and the one SMT/GPU designers later rediscovered in weaker form.
+
+**The architecture**
+
+The mechanism is two queues and a state bit. Inside a PEM, ready process states circulate through the instruction-execution queue: each 100 ns cycle the hardware selects a process, fetches its next instruction from local program memory, reads register/constant operands, and sends it down the eight-stage functional-unit pipe; because that process cannot re-enter until its instruction completes, dependent instructions from one stream never collide, and eight or more streams keep every stage busy — in practice about twelve, since memory references leave the pipe. A memory reference is waved off to the SFU queue: the SFU issues a packet through the switch to the owning data-memory module, the process state waits asynchronously while other processes compute, and on return the state rejoins the execution queue with its operand. Synchronization rides the same path: an asynchronous ($-prefixed) fetch waits until the word is full and leaves it empty; an asynchronous store waits until empty and leaves it full, so reads and writes of a shared variable alternate with no lost updates and no software lock. Across PEMs the identical model scales: more PEMs, more memory modules, same shared address space and full/empty discipline — only switch latency grows, demanding still more resident processes per PEM to stay full. Self-scheduling shows the model at its best: processes claim work indices through a full/empty-guarded counter, each updating the index before releasing it, so faster processes automatically take more segments and load balance needs no scheduler. Fork-join is the same trick at larger grain: the main stream blocks fetching a $ join variable that the last finishing process fills. Processes need not be alike, synchronous or from the same job — what made HEP general-purpose MIMD, not an accelerator.
+
+**How work flows through it**
+
+- CREATE processes: Program forks work with CREATE (later a subroutine call): hardware creates process states in 100 ns by single instruction; processes may be created wherever parallelism appears and terminate on RETURN, distributed over one or several PEMs without changing program design.
+
+- Select and fetch: Each 100 ns cycle the PEM selects a ready process from the PSW queue and fetches its instruction from local program memory; register/constant operands come from the shared 2,048/4,096-entry stores. The process then leaves the ready pool until its instruction completes.
+
+- Execute or wave off: Arithmetic/logical instructions flow through the eight functional-unit stages among seven other processes' instructions. A data-memory reference is waved off to the SFU queue instead, freeing the pipe slot for another process.
+
+- Cross the switch: The SFU packets the request through the three-link-node packet network to the owning data-memory module (or the PEM's own bank directly); routing tables steer it, congestion deflects it with raised priority. Other processes compute throughout.
+
+- Synchronize on the datum: If the access is asynchronous ($ variable), hardware checks full/empty: fetch waits for full and leaves empty, store waits for empty and leaves full; the process waits in the SFU, not the pipe. Ordinary accesses ignore the bit.
+
+- Rejoin and join: Returned operand readmits the process state to the execution queue for its next instruction. Completion is signalled by filling a $ join variable; the main stream, blocked on fetching it, proceeds — fork-join with no lock manager.
+
+**Inside the signature blocks (Level-2)**
+
+#### Multithreaded PEM: PSW queue, eight-stage pipe and SFU wave-off
+
+**Internal organisation:** Sub-blocks as published: ready/unavailable process-state queues (PSW queue in secondary wording, control tags in MITRE's diagram; exact queue organization unpublished); eight-stage instruction-execution pipeline (stage 0 instruction fetch from local program store, stage 1 register/constant operand fetch, next stages segmented functional units, final stage result store, then instruction-counter increment and requeue — MITRE reconstruction); asynchronous SFU with its own queue for data-memory references and full/empty blocking (Dongarra et al.: suspension only in the SFU); shared 2,048-register and 4,096-constant stores; relocation/protection registers; arithmetic trap detection. One instruction per process in the pipe; later survey claim that only one memory/branch/divide instruction could be in the pipe at once is secondary and unverified against primary sources read. Not published: queue depths beyond process-count claims, selection/arbiter policy and fairness, PSW format, stage-by-stage unit assignment, divide latency.
+
+**Trace:** Cycle t: hardware picks a ready process (say a Monte Carlo history) from the PSW queue; seven other processes' instructions already occupy the remaining pipe stages. Fetch: Its instruction is fetched from the PEM's local program memory — never across the switch — and decoded; the process state is marked unavailable. Operands: Register/constant operands read from the shared stores. If the instruction instead references data memory, the tag is waved off to the SFU queue here and the pipe slot passes to another process. Execute: The operation traverses the segmented functional units over the following cycles, overlapped with unrelated adds, multiplies and branches from other streams; no forwarding needed since no dependent instruction is in flight. Complete: Result stored to register (full/empty state updated if synchronized); after eight cycles total the process becomes eligible again — a lone process therefore issues at most once per 800 ns, about 1.25 MIPS. Requeue: Instruction counter incremented, state rejoins the ready queue behind other waiting processes; with about twelve resident processes the PEM sustains near 10 MIPS despite memory references leaving the pipe.
+
+**Bottleneck relieved / created:** Relieves: functional-unit, memory and synchronization latency without caches, speculation or interlocks — measured near-linear speedup to 11-12 processes per PEM and order-200 linear-algebra speedups of 6.84-8.53x against a factor-10 single-PEM ceiling. Creates: a hard single-stream speed cap (about 1.25 MIPS), total dependence on exposed parallelism (scalar/serial phases run at one-eighth rate), shared-register programming discipline, and process-count hunger that grows with switch latency — Moore estimated about 20 processes per PEM needed in a 4-PEM system.
+
+**Governing numbers:** 8 stages; 100 ns cycle; 10 MIPS/PEM peak, 160 MIPS at 16 PEMs; about 12 processes for full utilization (8 theoretical), about 20 estimated at 4 PEMs; process counts disputed 50 user / 64 / 128 streams; 2,048 registers, 4,096 constants; create/terminate 100 ns; Dongarra/Hiromoto speedups 8.53/7.07/6.84/7.82x at order 200.
+
+**Sources:** Denelcor HEP brochure (CIA Reading Room copy: PEMs, registers, create time, bandwidth); Moore, Los Alamos Science Fall 1983 (selection rule, 12-process utilization, switch latency); Hayes, LA-UR-84-3118 (50 user processes, queues, 100 ns); Dongarra et al., Parallel Computing 1986 (SFU); MITRE Introduction to Parallel Computing 1992 (stage reconstruction, secondary); Wikipedia/Ungerer survey (secondary counts).
+
+#### Packet-switched network, shared data memory and full/empty synchronization
+
+**Internal organisation:** Sub-blocks as published: data-memory modules (up to 128 x 1M words, one bank directly attached per PEM, rest via switch — Moore/brochure); pipelined packet switch of three-link nodes with routing tables, congestion deflection and priority escalation (secondary account citing Moore; node internals, packet format, buffer depths and arbiter policy unpublished in sources read); SFU request queue per PEM; full/empty state bit per data word (72-bit physical word secondary) and per register, with two instruction sets — ordinary (ignore bit) and asynchronous (wait-and-flip); I/O system with own memory and DEC UNIBUS buses (secondary), initially inadequate and redesigned at BRL. Denelcor claimed 20M words/s per PEM including switch and up to 80 MB/s switch input rate on the I/O path; some contemporary papers call the network a crossbar switch, which misdescribes the packet mechanism.
+
+**Trace:** A process executes an asynchronous fetch of $X (producer-consumer hand-off): the tag leaves the execution pipe for the SFU queue; other processes keep computing. Packetize: SFU forms a memory-request packet addressed to the module holding X and injects it into the switch; the process state waits asynchronously. Route: Each three-link node consults its routing table and forwards the packet toward the destination; if congested, the packet is passed on unrouted with priority raised, to be routed preferentially later. Check state: At the memory module, hardware examines X's full/empty bit: if empty, the fetch cannot complete — the process stays suspended in the SFU while the producer runs elsewhere. Transfer and flip: Once full, the word returns through the switch and the location is left empty, guaranteeing the next store cannot overwrite unconsumed data and reads/writes alternate. Resume: Operand delivered, process state readmitted to the execution queue; the consumer's next instruction issues in a later cycle. Synchronization cost was queue residence, not lock contention.
+
+**Bottleneck relieved / created:** Relieves: shared-memory synchronization and communication cost — producer-consumer hand-off at word granularity with no locks, atomics or OS calls, and a uniform shared address space over up to 16 PEMs and 128 memory modules. Creates: switch latency that grows faster than PEM count (node count grows superlinearly, Moore), demanding more resident processes; deadlock and lost-update hazards if $ discipline is misapplied (forgetting $ silently breaks synchronization, secondary); and an I/O path whose startup latency was initially, in secondary wording, woefully inadequate.
+
+**Governing numbers:** Up to 16 PEMs, 128 memory modules x 1M words (about 1 GB); 20M words/s per PEM including switch (brochure claim); 80 MB/s maximum switch input rate (brochure I/O claim); three links per node (secondary); full/empty check in one machine cycle (secondary history); Los Alamos system 512K words data memory (Hayes).
+
+**Sources:** Denelcor brochure (modules, bandwidth, full/empty discipline); Moore 1983 (packet switch, latency growth, synchronization); Hayes 1984 ($ variables, status bit, rescheduling); Dongarra et al. 1986 (SFU suspension, 'crossbar' wording); Wikipedia (three-link nodes, routing/priority, I/O system — secondary, citing Moore).
+
+**Down to the primitives (Level-3)**
+
+#### Multithreaded PEM primitives
+
+PEM mechanism decomposed; parameters only where brochure/contemporary papers publish them, otherwise roles only — queue depths and arbiter policy are unpublished in sources read.
+
+- PSW/control-tag FIFO queues: Hold resident process states between instructions; ready queue feeds one process per cycle to the pipe, unavailable states wait for completion or SFU return. Depth equals process-count claims (50/64/128 disputed); exact organization unpublished.
+
+- Pipeline registers (8 stages): Separate fetch, operand, functional-unit and store stages so eight processes' instructions coexist; each stage register carries its process tag so results return to the right stream. Stage assignment is MITRE's secondary reconstruction.
+
+- Shared register file (2,048 x 64-bit): One register store shared by all processes in the PEM (not replicated per stream, unlike Horizon/MTA); full/empty state per register enables register-level producer-consumer synchronization. Port count unpublished.
+
+- Constant store (4,096 entries): Read-mostly operand source; only supervisor processes may modify entries (secondary). Width/count published; banking and ports unpublished.
+
+- Program-memory SRAM bank: Local instruction store per PEM (1 megaword MITRE; 256K words Los Alamos) so fetch never crosses the switch; addressed by the selected process's instruction counter each cycle.
+
+- Segmented adder/multiplier/divider arrays: Pipelined functional units accepting a new operation per cycle from a different process; integer/floating add, multiply, several divides (McGrath). Segment counts per unit unpublished; most instructions complete in eight cycles.
+
+- SFU request queue: FIFO of waved-off memory references and their process tags; decouples asynchronous switch/memory latency from the synchronous pipe. Depth and reordering policy unpublished.
+
+- Selection arbiter / priority encoder: Chooses which ready process issues each cycle and readmits SFU completions; fairness and priority rules (user vs supervisor) unpublished in sources read — named as a role, not a published circuit.
+
+Published parameters: 8 stages, 100 ns, 2,048/4,096 stores, process-count claims. Unpublished: queue depths as circuits, arbiter policy, register-file ports, unit segment counts, PSW width.
+
+#### Switch and full/empty memory primitives
+
+Network/memory mechanism decomposed; module counts and bandwidth are brochure claims, node internals are secondary or unpublished.
+
+- Data-memory SRAM banks: Up to 128 modules of up to 1M 64-bit words; one bank directly attached per PEM, others reached via switch. Bank cycle time and interleaving unpublished in sources read.
+
+- Full/empty state bit per word: One extra bit per data word (and register): store sets full, fetch clears to empty; asynchronous accesses wait-and-flip, ordinary accesses ignore it. The synchronization primitive itself.
+
+- State comparator / wait logic: At memory module and SFU, compares requested access against full/empty state and either completes the transfer or holds the process suspended. Exact placement (module vs SFU) varies by account; circuit unpublished.
+
+- Packet buffers (node queues): Hold request/response packets at three-link switch nodes between routing decisions; depths unpublished. Congestion deflects packets onward instead of blocking (secondary).
+
+- Routing-table lookup: Per node, maps destination module to outgoing link; table size, encoding and update mechanism unpublished in sources read.
+
+- Priority counter / escalation: Deflected packets gain priority so they win later node contention (secondary); counter width and arbitration rule unpublished.
+
+- Crossbar/mux at node ports: Steers packets among three links plus local element port; contemporary papers' 'crossbar switch' wording describes the system loosely, not this node mux — topology beyond three links unpublished.
+
+- Relocation/protection comparators: Per-PEM registers relocate and protect each job's memory so multiprogrammed users are isolated (brochure); register count and granularity unpublished.
+
+Published: 128 modules, 1M words/module, 20M words/s/PEM claim, three links/node (secondary). Unpublished: packet format, buffer depths, routing-table size, arbiter/priority widths, memory cycle time.
+
+**Down to the gates (Level-4)**
+
+#### Multithreaded PEM primitives down to gates
+
+Gate/transistor construction. Published HEP facts stop at ECL implementation (secondary; Motorola 10800 ECL in a participant account) and architectural counts. Cell constructions below are textbook-standard, labelled as such, not Denelcor chip facts; ECL differential-pair logic differs fundamentally from CMOS textbook cells.
+
+- PSW queue registers: Textbook-standard: FIFO as register array plus read/write pointer counters and full/empty comparators, or shift-register chain; each entry a latch/DFF array (two cross-coupled latch stages; roughly 20-28 transistors per CMOS DFF, ECL latch differs). HEP queue circuit unpublished.
+
+- Pipeline registers: Textbook-standard: banks of D flip-flops with clock distribution; tag bits ride beside datapath bits. ECL implementation would use differential latch pairs with emitter-follower outputs, not CMOS transmission-gate muxes.
+
+- Register file 2,048 x 64: Textbook-standard: SRAM/register array of 6T cells (cross-coupled inverters plus two access transistors) or latch cells, row decoder (AND/NOR tree), column muxes and sense amplifiers; full/empty bit is one extra column with set/clear logic. HEP cell type unpublished.
+
+- Constant store 4,096: Textbook-standard: SRAM bank as above with write-enable gated by supervisor-mode signal (AND of decode and privilege bit). Banking unpublished.
+
+- Adders/multipliers: Textbook-standard: full adder = two half adders = XOR/AND/OR gates (NAND2 = 4 transistors CMOS); carry-lookahead/prefix trees of AND-OR gates; multiplier = AND partial-product array plus adder tree, segmented by pipeline registers. HEP unit circuits unpublished.
+
+- Divider: Textbook-standard: iterative subtract/shift loop of adder, muxes, quotient register and FSM counter, or SRT radix stages with comparators and priority selection; explains divide exceeding eight cycles. HEP algorithm unpublished.
+
+- SFU queue: Textbook-standard: FIFO register/SRAM array with pointer counters, full/empty comparators and tag-matching wakeup comparators for returning operands. Depth and match logic unpublished.
+
+- Arbiter/priority encoder: Textbook-standard: priority-encoder tree of OR/AND gates or round-robin token ring of DFFs feeding grant muxes. HEP selection policy unpublished, so no circuit is claimed.
+
+No gate/transistor counts for HEP are published in sources read; every construction above is textbook-standard and labelled, with ECL-vs-CMOS distinction explicit.
+
+#### Switch and full/empty memory primitives down to gates
+
+Gate/transistor construction. Published facts: ECL era implementation (secondary), module/word counts, full/empty semantics. Constructions below are textbook-standard, not Denelcor facts.
+
+- Memory bank cells: Textbook-standard: 6T SRAM cells (two cross-coupled inverters = 4 transistors plus 2 access) or DRAM 1T1C cells, row decoder tree, column muxes (transmission gates, 2 transistors per leg CMOS), sense amplifiers (cross-coupled latch pair). HEP memory cell technology unpublished in sources read.
+
+- Full/empty bit cell: Textbook-standard: one SRAM/latch cell beside each word with set-on-store, clear-on-fetch gated by access-type decode (AND/OR of request and asynchronous-mode bits); save/restore path secondary.
+
+- State comparator: Textbook-standard: XOR/XNOR gate comparing stored state bit with requested precondition, ANDed with request-valid to generate complete-vs-wait; wait output gates the SFU queue entry's valid bit.
+
+- Packet buffer FIFO: Textbook-standard: register/SRAM FIFO with pointer counters and full/empty comparators per node port; widths/depths unpublished.
+
+- Routing lookup: Textbook-standard: SRAM table read by destination-address bits through decoder and column muxes, or CAM array (SRAM cell plus XOR match logic per bit feeding a matchline AND) if associative. HEP table organization unpublished.
+
+- Priority escalation counter: Textbook-standard: binary counter (toggle DFFs with AND carry chain) incremented on deflection, compared by magnitude comparator (XOR/AND tree) during arbitration. Width unpublished.
+
+- Node crossbar muxes: Textbook-standard: per-output mux trees (transmission-gate or NAND/NOR) steered by arbiter grant lines; three-link node implies small muxes, exact port count unpublished.
+
+- Protection comparators: Textbook-standard: magnitude comparators (subtractor borrow chain or XOR/AND prefix) checking address against base/limit registers, ANDed into access-valid. Granularity unpublished.
+
+Textbook-standard throughout; HEP-specific published facts are counts, semantics and ECL implementation only — no node, buffer or cell circuits are claimed for the machine.
+
+**Key numbers**
+
+- Identity/dates: introduced 1982 (Wikipedia/SIGARCH); first shipped about 1981 and six systems delivered 1981-1985 (Smith talk abstract via HPCwire) — year dispute recorded, 1982 used. Architect Burton J. Smith; first developed for Army Ballistic Research Laboratory fluid dynamics.
+
+- Configuration: up to 16 PEMs and up to 128 data-memory modules of up to 1M words each (Denelcor brochure); largest delivered system 4 PEMs (BRL, secondary); six systems total 1981-1985.
+
+- PEM pipeline: eight stages, 100 ns basic cycle, 10 MIPS peak per PEM, 160 MIPS maximum system (brochure/Moore/Hayes); one instruction per process in pipe, so a single process caps near 1.25 MIPS (secondary arithmetic).
+
+- Processes per PEM (disputed): 50 user processes (Hayes 1984, Wikipedia), 64 concurrent (Moore 1983; brochure 64 user plus equal supervisor), 128 streams/threads (Stanford 1986 survey, Ungerer et al. 2002). About 12 needed for full PEM utilization, about 20 estimated for a 4-PEM system (Moore).
+
+- Local stores: 2,048 64-bit general registers and 4,096 constant registers per PEM (brochure/Wikipedia/MITRE figure); program memory 1 megaword (MITRE) / 256K words on Los Alamos system (Hayes); constants writable only by supervisor processes (secondary).
+
+- Memory: 64-bit data and instruction words, partial-word/byte addressing on data references (brochure); maximum about 1 GB data memory (128 modules x 1M words); 72-bit physical data words with state/parity/tag bits (secondary); Los Alamos data memory 512K words (Hayes, OCR-checked).
+
+- Bandwidth/latency: 20 million words/second per PEM including switch (brochure); switch input rate up to 80 MB/s claimed for I/O path (brochure); memory references take substantially more than eight cycles (Moore); exact switch latency vs PEM count unpublished in sources read.
+
+- Synchronization: full/empty bit per register and data-memory location; asynchronous fetch waits for full/leaves empty, store waits for empty/leaves full (brochure/Moore/Hayes); ordinary accesses ignore the bit; $ prefix in HEP Fortran.
+
+- Measured use: near-linear speedup to about 11-12 processes on one PEM (Moore SIMPLE, Hayes codes); Dongarra/Hiromoto order-200 speedups 8.53x matrix multiply, 7.07x Cholesky, 6.84x LU, 7.82x QR vs sequential on one PEM (factor-10 ceiling); up to 5.8 MFLOPS buffered matrix-vector (secondary abstract).
+
+- Implementation/software: ECL PEM (secondary; Motorola 10800 ECL in a participant account); hardware process create/terminate in 100 ns single instruction (brochure); HEP Fortran CREATE + $ variables, later callable-subroutine form; HEPOS first OS, Unix port at BRL (secondary); HEP-2/HEP-3 started, never completed (secondary).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: fine-grain multithreading as latency tolerance (switch processes every cycle; waiting is free); full/empty bits on every register and memory word (synchronization as data state, not locks); hardware process creation/termination by single instruction; uniform shared memory over a packet-switched network of heterogeneous elements; and programming-model honesty — CREATE plus $ variables exposed exactly the hardware mechanism in Fortran. Limits: single-stream performance capped near 1.25 MIPS, so serial code and small problems ran slowly; delivered performance was CDC 7600-class in the Cray-1 era with poor cost-performance (secondary and contemporary alike); switch latency grew with configuration, demanding ever more processes; the $ discipline was fragile (omitted $ silently corrupted synchronization; deadlock possible); initial I/O startup latency was inadequate; software/compiler maturity lagged (assembly needed for peak linear algebra). Six systems delivered 1981-1985, largest four PEMs of a possible sixteen; Denelcor folded in 1985, HEP-2/HEP-3 unfinished. Lineage: CDC 6600 peripheral-processor barrel idea scaled to main processors (secondary); Smith carried the design to Horizon at the Supercomputing Research Center and then Tera MTA / Cray XMT (already in the wiki, 128 streams, full/empty memory); conceptually ancestral to SMT (wiki entry), GPU warp-level latency hiding, and full/empty scratchpad/stream-buffer designs. One line: HEP traded single-thread speed for the first commercial machine that never had to wait. Cross-references: Cray-1 for the vector alternative, BBN Butterfly and Kendall Square KSR1 for later shared-memory switch designs, MIT J-Machine for message-as-function-call fine grain, and the SMT entry for the diluted mainstream descendant.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Year: introduced 1982 vs first shipped about 1981 / six delivered 1981-1985 vs one secondary claim of operational 1979 — recorded as dispute, 1982 used for the entry year. (2) Processes per PEM: 50 user (Hayes/Wikipedia) vs 64 (Moore/brochure user count) vs 128 streams (later surveys counting supervisor streams) — scopes differ, not resolved. (3) Later surveys conflate Horizon/MTA details into HEP: replicated 32-register sets per thread and 128 threads describe Horizon/MTA; HEP registers were one shared 2,048-entry store — corrected. (4) 'Crossbar switch' in contemporary papers vs packet-switched three-link-node network in Moore-derived accounts — packet network used, wording recorded. (5) Instruction-memory maximum (128 MB secondary) appears to aggregate per-PEM stores; per-PEM figures are 1 megaword/256K words by source. (6) Customer/lease lists and largest-system details are secondary and partly inconsistent (leased vs bought). Unpublished in sources read: PSW format, queue depths/arbiter policy, switch packet format, node buffers, routing-table organization, memory cycle time, functional-unit segmenting, divide latency, gate/transistor counts, ECL part-level design beyond a participant's Motorola 10800 mention. Smith/Jordan primary papers located bibliographically, not read in full.
+
+**Fact records**
+
+107 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 64, 'unverifiable': 33, 'corrected': 2}); exact quotes live-read from the Denelcor HEP brochure (CIA Reading Room copy), Moore Los Alamos Science Fall 1983, Hayes LA-UR-84-3118, Dongarra et al. Parallel Computing 1986 and McGrath et al. 1985; OCR/list/table and secondary-only facts carry null quotes with notes, disputes recorded not resolved.
+
+### CDC STAR-100 — Memory-to-Memory Vector Supercomputer (1974)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Control Data's STAR-100, first delivered in 1974 (one textbook says shipped in 1973; dispute recorded), was with the Texas Instruments ASC one of the first two vector supercomputers, and the purest statement of the memory-to-memory idea: there are no vector registers at all. A vector lives in main memory, is named by a register-held descriptor (a 16-bit field length plus a 48-bit base address in the usual secondary description), and one instruction streams up to 65,535 elements from memory, through segmented arithmetic pipelines, and back to memory. STAR stood for STring ARray — bit and byte strings mattered as much as floating-point arrays, under APL's influence — and 100 named the nominal peak of 100 million results per second, which CDC's own 1972 proposal scopes to 32-bit vector operands, not 64-bit. Chief designer Jim Thornton, Seymour Cray's former collaborator on the 6600, built it around a huge (for the era) interleaved core memory: 524,288 64-bit words standard, twice that optional, read in 512-bit superwords. Only three systems reached customers — two at Lawrence Livermore, one at NASA Langley — because the same long memory-to-memory pipeline that gave tremendous throughput on long vectors imposed startup costs and weak scalar performance that the register-vector Cray-1 (already in the wiki) soon punished. Its architecture nevertheless lived on in CDC's Cyber 203/205 line.
+
+Why it matters: STAR-100 is the controlled experiment that defined vector architecture. It proved a single instruction could amortize fetch, decode and address generation over 65,535 elements and that memory bandwidth — wide superwords, deep interleaving, operand prefetch along predictable address sequences — could feed arithmetic at 100 million 32-bit results per second in 1974. Its APL-derived control/order vectors (predicate masks), sparse-vector instructions, and compress/merge/mask, indexed transmit (gather/scatter-like), compare-to-bit-vector and dot-product macros anticipated masked SIMD, sparse accelerators and modern vector ISAs by decades. It also proved the converse: when operands must travel memory-to-memory, startup latency, no register reuse/chaining, page-fault exposure mid-instruction and sacrificed scalar speed dominate real codes unless vectors are long — secondary accounts put break-even against the CDC 7600 near 50 elements. Cray-1's answer (vector registers, short pipes, strong scalar core) won the market, but CDC's Cyber 203/205 kept STAR's memory-to-memory model, and every later debate about streaming versus register-resident vectors, descriptor-based DMA, and mask/sparse support replays this machine's trade. Compare ILLIAC IV (already in the wiki), which parallelized across 64 processing elements instead of pipelining one stream, and the TI ASC (backlog, not yet a wiki entry), STAR's memory-to-memory twin.
+
+**Building blocks**
+
+- Stream unit (instruction + operand streaming control): Fetches/decodes instructions, generates all source/result addresses from descriptors, buffers, pairs and aligns operand streams, positions results, and controls both FP pipes and the string unit. Contains the register file, 16x128-bit instruction stack, input/output stream and buffer control, transmit bypass network. The machine's conductor: arithmetic units never address memory themselves.
+
+- Storage Access Control (SAC): Memory gateway: virtual-to-absolute translation via 16 associative address registers plus space table in MCS, lock-and-key protection (12-bit locks, four job keys, usage lockouts), parity generate/check, and selection networks arbitrating three read and two write accesses among stream, I/O channels and the 40 MB/s direct-access channel.
+
+- Magnetic core storage (MCS) and superwords: 32 multiphased banks in eight sections; 524,288 64-bit words standard, double optional. Each bank reference moves a 528-bit superword (eight 64-bit words + parity) in four 132-bit quarters; 1.28 us cycle, ~280 ns access, bank busy 31 minor cycles but phased so requests issue every 40 ns. Bandwidth, not latency, is the design point.
+
+- Floating-point pipe 1: Segmented pipeline for register add/subtract/multiply and all vector arithmetic except divide/square root. Exponent compare, coefficient alignment shift, add, normalize-count/shift, high-speed multiply, transmit out; result shortstopping back to its own inputs for scalar chains. Splits into twin 32-bit lanes.
+
+- Floating-point pipe 2 + 26-segment multipurpose unit: All vector instructions plus register divide/square root. Add pipe mirrors pipe 1; single-segment divider also does binary/BCD conversion; 26-segment multipurpose unit does square root, vector divide and half of vector multiply (the other half in pipe 1, recombined via a four-superword buffer in stream).
+
+- String unit (bit/byte/decimal + control/order vectors): Processes byte edit/mark, bit-string logic, binary/decimal arithmetic, moves/compares/pack-unpack — and, architecturally decisive, control and order bit vectors for normal and sparse FP vectors. This is where masks, compress/merge selection and sparse expansion are sequenced.
+
+- Register file, descriptors, sparse/order fields: 256 addressable 64-bit registers (128 locations x 128 bits of high-density logic, also mapped as first 256 words of storage). Registers hold scalars or field descriptors: length + base address (plus offset/index and order-vector registers in wider formats), so one instruction can name up to six memory fields. There are deliberately no vector registers.
+
+- Stations (distributed I/O) and maintenance: Peripheral stations — service, paging, storage, batch, display, communications, maintenance — each a buffer-controller minicomputer with its own core and microdrum, attached by 16-bit channels. Maintenance station also reads hardware counters (incl. vector set-up time), parity-fault registers and environmental monitors; freon-cooled integrated-circuit sections.
+
+**The piece that makes it special**
+
+The special piece is descriptor-named, memory-to-memory streaming governed by bit vectors: a vector is not data in a register but a (length, base, offset, order/control-vector) description of a memory field, and the stream unit + SAC + interleaved superword memory turn that description into a perfectly phased river through segmented pipes. Control/order vectors — grown, in the Edinburgh account, from the per-32-bit write enables needed to update partial superwords — make predication, compression, merging and sparse expansion first-class hardware, a decade before masked vector ISAs normalized them. Everything else (weak scalar path, huge core, stations) is in service of, or sacrificed to, keeping that river full.
+
+**The architecture**
+
+The mechanism is a river, not a register file. A three-address vector instruction names registers holding field length and base address for source fields A and B and result field C, with optional offset/index registers and, for sparse or controlled operations, order/control bit-vector fields. The stream unit turns those descriptors into sequential virtual addresses; SAC translates them (512-word or 65,536-word pages, 16 associative registers, lock-and-key checks) and issues storage requests as fast as one per 40 ns minor cycle, phasing 32 core banks so a bank busy for 31 minor cycles never stalls the stream. Superwords arrive in four 128-bit quarters on read buses 1 and 2 (bus 3 carries instructions, I/O and control vectors in secondary wording); input shift networks and a front-end pre-count align vectors that start at arbitrary element boundaries, buffers (32 or 64 locations of 128 bits) pair the two operand streams, and both floating-point pipes consume 128 bits per clock — two 64-bit or four 32-bit results per 40 ns at peak. Results return through output shift/alignment logic with per-32-bit write enables, so partial superwords are read-modify-written in the bank's 512-bit holding register; control vectors generalize those write enables into masks for MASK/COMPRESS/MERGE, while the string unit walks order vectors to expand sparse operands. Scalar code runs register-to-register through the same pipes (pipe 2 for divide/square root), with shortstopping forwarding in pipe 1. Nothing is cached for reuse: the next instruction re-streams its operands from core, which is exactly the strength and the flaw. Broadcast/sign-control/32-64-bit selection ride in sub-function bits; sparse forms add order-vector streams interleaved by the string unit, and macros keep the river running through recurrences (dot product, polynomial evaluation) without refetch between steps.
+
+**How work flows through it**
+
+- DESCRIBE fields: Program loads registers with length+base descriptors for A, B, C (and offset/index or order/control-vector registers for sparse/controlled forms); scalar setup code runs register-to-register through the pipes.
+
+- ISSUE one instruction: Stream unit fetches the 32/64-bit instruction from its 16x128-bit stack (refilled a superword at a time via read bus 3), decodes type/format, and starts address generation for up to 65,535 elements — one fetch for the whole vector.
+
+- TRANSLATE and phase memory: SAC matches virtual addresses against 16 associative registers (512/65,536-word pages, lock/key check), falls back to the space table on miss, and issues requests up to one per 40 ns across 32 phased core banks.
+
+- ALIGN and pair streams: Superword quarters arrive on read buses 1/2; input shift networks plus front-end pre-count discard leading elements before the vector start, buffers hold one stream until its partner aligns, control/order bits arrive via string-unit sequencing.
+
+- COMPUTE in segmented pipes: Both FP pipes consume 128 bits/clock (two 64-bit or four 32-bit results per 40 ns peak); divide/square-root/sparse work diverts through pipe 2's 26-segment multipurpose unit and string unit. First result emerges only after the long memory-to-memory pipeline fills — the startup cost.
+
+- WRITE BACK with enables: Output shift network positions results; four-bit write-enable field per 128-bit result selects 32-bit lanes to update in the bank's 512-bit holding register (read-modify-write), generalized by control vectors for masked/compressed results. Next instruction re-streams from memory; no register reuse.
+
+**Inside the signature blocks (Level-2)**
+
+#### Stream unit + SAC: descriptor-to-river conversion
+
+**Internal organisation:** Sub-blocks as published (CDC April 1972 proposal): instruction control with 16-word x 128-bit HDL instruction stack; register file 128x128-bit HDL (=256x64-bit addressable, mapped as first 256 storage words); input stream and buffer control with two HDL buffers (32 locations x 128 bits usual, 64 optional) holding either input stream until pairing, one doubling as write-bus-1 output buffer; transmit bypass network; output stream control (address generation, result positioning/assembly, four-superword multiply-recombination buffer); SAC selection networks (three read, two write accesses), 16 associative address registers, space-table fallback, lock/key + usage-lockout protection, parity logic. Edinburgh excerpt adds input/output shift networks, front-end pre-count, per-32-bit write enables and one-page output look-ahead for page faults. Exact arbiter policy, buffer-as-FIFO organization and shift-network topology are not published in sources read.
+
+**Trace:** Vector instruction names A/B/C registers; transmit path pulls base addresses, offsets and field lengths from the register file during issue. 2. Address generation: Output stream control forms sequential virtual starting addresses, modified by offsets/lengths, and hands requests to SAC; order/control-vector fields get their own address streams. 3. Translation: SAC compares each virtual address with 16 associative registers; hit converts to absolute and checks one of four job keys against the page's 12-bit lock; miss reads associative words from the space table in MCS. 4. Phased issue: Requests issue up to every minor cycle (40 ns); each superword transfers in four minor cycles on a bus, banks busy 31 minor cycles, sections four — phasing hides core cycle time if streams do not conflict. 5. Align/pair: Read buses 1/2 deliver operand quarters; shift networks align arbitrary starts, pre-count discards unwanted head elements, buffers absorb skew between A and B streams (and control bits) before pairing into pipes. 6. Result return: Results assembled/positioned in output stream control, buffered for write bus 1, sent with write enables; destination addresses generated after results exist, so output page look-ahead must keep the pipe drainable across faults.
+
+**Bottleneck relieved / created:** Relieves: instruction fetch/decode and address generation per element, and core latency (280 ns access / 1.28 us cycle) via superword width + 32-way phasing + prefetchable sequential addresses. Creates: startup latency (whole river must fill before first result; ~50-element break-even vs 7600 in secondary accounts), bank/bus conflicts when streams collide, page-fault and protection checks in the inner loop, alignment buffering, and zero reuse — every operation pays full memory round-trip, so chained operations re-stream instead of chaining register-to-register as in Cray-1 (wiki).
+
+**Governing numbers:** 40 ns minor cycle; request issue up to 1/minor cycle; superword 528 bits in 4x132-bit quarters; banks 32, sections 8, bank busy 31 minor cycles, section busy 4; MCS 524,288 words standard / 1,048,576 optional, 1.28 us cycle; instruction stack 16x128 bits; stream buffers 32 (or 64) x128 bits; associative registers 16; pages 512 or 65,536 words; locks 12-bit, keys 4; direct-access 40 MB/s, I/O channels 8x16-bit at 5 MB/s (all CDC proposal unless noted). Arbiter priorities, queue depths beyond buffer sizes, and fault-restart timing unpublished in sources read.
+
+**Sources:** Primary: CDC, A Proposal to the Atlas Computer Laboratory for a STAR Computer System, April 1972, sections 2.1-2.2.1.2, 2.2.2 (pre-delivery proposal — configuration as proposed, not as-shipped audit). Secondary: Edinburgh vector-architecture pages (Ibbett/Topham-style excerpt) for shift networks/write enables/page look-ahead; Wikipedia for simplified bus summary (disputed wording).
+
+#### Dual FP pipes + string unit: arithmetic, sparse and control-vector execution
+
+**Internal organisation:** Pipe 1: exponent compare, coefficient alignment, add section, normalize count + shift network, high-speed multiply, transmit, input shortstopping; used for register add/subtract/multiply and all vector arithmetic except divide/square root. Pipe 2: mirror add pipe, single-segment divider (also binary/BCD conversion), 26-segment multipurpose unit (square root, vector divide, half of vector multiply). Each pipe is one 64-bit or twin 32-bit lanes; together 128 bits/clock. String unit: byte edit/mark, bit logic, binary/decimal arithmetic, move/compare/pack/unpack, and control/order bit-vector processing for normal and sparse vectors. Instruction repertoire (proposal tables): vector add/sub/mul/div, transmit/abs/floor/ceiling/exp/truncate/pack/extend/contract/sqrt; sparse-vector arithmetic (format 2, order vectors per field); macros select/sum/product/delta/adjacent-mean/average/poly-eval/interval/indexed transmit both ways/dot product; non-typical mask/compress/arith-compress/merge/bit-compress/bit-merge/bit-mask/compare-to-order-vector/search-to-index-list/max/min/transpose. Segment counts for add/multiply pipes, divide latency and sparse expansion rate are not published in sources read.
+
+**Trace:** Paired 128-bit operand groups enter from stream; format G-designator bits select 32/64-bit, normal or broadcast source, sign control where offered. 2. Sparse/control gating: For sparse (SV) forms, string unit walks order bit vectors for A/B/C fields so only present elements are paired; for controlled forms, control bits become write enables / compress-merge selection (MASK, COMPRESS, MERGE per Edinburgh; proposal opcodes BB/BC/BD). 3. Exponent path: Add/subtract: exponents compared, difference drives right-shift of smaller coefficient in alignment section (barrel-shift function; exact network unpublished). 4. Coefficient path: Coefficients added, or multiplied in high-speed multiply unit (vector multiply split across both pipes, halves recombined in stream's four-superword buffer); divide/square root divert to pipe 2 multipurpose segments. 5. Normalize: Normalize-count circuit counts leading zeros/ones, controls normalize shift network and exponent adjustment, where instruction specifies normalization (U/L/N variants); otherwise raw result transmits. 6. Exit and reuse limit: Result returns to stream for write-back; scalar pipe-1 results may shortstop to pipe inputs, but vector results must land in memory before the next vector instruction can consume them — no chaining.
+
+**Bottleneck relieved / created:** Relieves: per-element loop overhead and functional-unit idle time — segmented pipes accept new operands every clock once full, twin-32-bit splitting doubles rate, sparse/control hardware skips or selects elements without scalar branching, macros (dot product, poly-eval, transpose) collapse library loops into one instruction. Creates: very long fill/drain (26-segment multipurpose unit is emblematic), asymmetric pipes (divide/sqrt serialize through pipe 2), compiler-hostile semantic density (Espasa et al.: doubtful a compiler could target many instructions; assembly libraries instead), and scalar starvation — NASA measured STAR scalar speed at about one-seventh of Cyber 203.
+
+**Governing numbers:** Peak 4x32-bit results/40 ns = 100M/s (CDC proposal + Edinburgh); 2x64-bit/40 ns = 50M/s derived; FP formats 32-bit 8/24 and 64-bit 16/48 exponent/coefficient (proposal); multipurpose unit 26 segments; register divider single-segment; vector length max 65,535 (NASA) vs 65,536 (Edinburgh) disputed; scalar ~1 MIPS secondary; break-even ~50 elements vs 7600 secondary. Add/multiply segment counts, latencies, sparse throughput unpublished in sources read.
+
+**Sources:** Primary: CDC Atlas proposal April 1972 sections 1.1, 2.2.1.3-2.2.1.4, 2.2.3 instruction tables. Contemporary/user: NASA TM-84604 (1983) scalar/vector comparison; LLNL vector-programming papers for compress/merge/indexed transmit usage. Secondary: Espasa/Valero/Smith 1998; Edinburgh excerpt; Wikipedia.
+
+**Down to the primitives (Level-3)**
+
+#### Stream/SAC primitives
+
+Decomposition of the descriptor-to-river path; parameters only where CDC proposal/Edinburgh publish them, otherwise role only. Queue depths as circuits, arbiter policy and shift-network topology unpublished in sources read.
+
+- Descriptor registers (register file): 256x64-bit addressable (128x128-bit HDL) holding length+base+offset fields; read via transmit path at issue. Ports/banking unpublished.
+
+- Instruction stack (buffer/FIFO-like): 16 words x128 bits HDL; one superword of instructions per refill, branch within stack, cleared on branch-out. Exact pointer discipline unpublished.
+
+- Operand pairing buffers: Two HDL buffers, 32x128 bits usual (64 optional), hold either input stream until alignment/pairing; one reusable as output buffer. FIFO vs addressed-buffer organization unpublished.
+
+- Input/output shift networks (barrel shifters): Align vectors starting at arbitrary element boundaries and reposition results; front-end pre-count discards head elements. Shift stages/width beyond 128-bit groups unpublished.
+
+- Address generators (counters/adders): Sequential virtual address + remaining-length counting per field (A/B/C, order/control), offsets applied in output stream control. Counter widths inferred from 16-bit length/48-bit address secondary description only.
+
+- Associative registers (CAM-like TLB): 16 entries compare virtual-address portion in parallel, supply absolute address + 12-bit lock; miss walks space table in MCS. Replacement policy unpublished.
+
+- Bus selection networks (muxes/crossbar-like): SAC selection networks connect three read / two write accesses to eight (16 optional) MCS section buses; stream read 2/write 2 exclusive, read 3/write 1 shared with I/O/direct-access. Arbiter priority unpublished.
+
+- Write-enable / holding register: 512-bit bank holding register updated per 32-bit lane under 4-bit enable per 128-bit result: read-modify-write of partial superwords, seed of control-vector idea (Edinburgh).
+
+Primitive roles are architectural inference from published block descriptions where labelled; only sizes/counts above are sourced. No credit counters, synchronizers or queue-depth parameters are published in sources read — none invented.
+
+#### FP pipes + string-unit primitives
+
+Arithmetic and bit-vector machinery decomposed; segment count published only for multipurpose unit (26). Internal pipeline register placement, multiplier array structure and sparse-expansion datapath unpublished in sources read.
+
+- Exponent comparator + subtractor: Compares exponents, difference becomes alignment shift count in both add pipes. Widths follow 8/16-bit exponent formats (proposal).
+
+- Alignment barrel shifter: Right-shifts smaller-exponent coefficient by exponent difference before add. Stage count unpublished.
+
+- Coefficient adder tree / adder: Adds aligned 24/48-bit coefficients (twin 32-bit lanes when split). Adder topology (carry-lookahead etc.) unpublished.
+
+- Multiplier array: High-speed multiply unit per pipe; vector multiply split across pipes and recombined in four-superword stream buffer. Array/Booth structure unpublished.
+
+- Normalize counter + shifter (priority encoder): Counts leading zeros/ones, drives normalize shift network and exponent correction for normalized variants. Encoder structure unpublished.
+
+- Segmented pipeline registers: 26 segments in multipurpose unit (sqrt/vector divide/half multiply); add/multiply segment counts unpublished. Registers clocked at 40 ns minor cycle.
+
+- Control/order bit-vector sequencer (FSM + counters): String unit walks mask/order bits, generating enables and compress/merge/mask selection and sparse pairing; count-ones/select/search macros share this sequencing. Bit rate unpublished.
+
+- Broadcast / sign-control muxes: G-designator selects operand length, normal vs broadcast source, sign control on starred instructions: muxing at pipe inputs. Exact encoding per instruction in proposal tables.
+
+Roles from CDC proposal block text; parameters only as published. Gather/scatter terminology is modern gloss: proposal names TRANSMIT INDEXED LIST / TRANSMIT LIST TO INDEXED C.
+
+**Down to the gates (Level-4)**
+
+#### Stream/SAC primitives down to gates
+
+Published STAR-100 implementation facts stop at integrated circuits, high-density logic (HDL) register/buffer storage, freon-cooled sections of 160 modules with 60 packages per module (CDC proposal) — logic family (ECL or other), gate counts and cell designs are NOT published in sources read. Constructions below are textbook-standard generic forms, labelled as such, not STAR-100 facts; a 1974 IC/HDL design would realize them in its era's bipolar logic, not CMOS standard cells.
+
+- Register file / HDL buffers: Textbook: addressed SRAM/register array = cells + row decoder (AND/NOR tree) + column muxes + sense/write drivers; 6T CMOS cell is the modern textbook atom, not a claim about HDL cells.
+
+- Instruction stack: Textbook: small register array + head/tail counters (incrementer = half/full-adder chain) + full/empty comparators (XOR/AND reduction).
+
+- Pairing buffers: Textbook: FIFO = array + read/write pointer counters + comparator for full/empty; or addressed buffer + valid bits (latches) + priority encoder for free slot.
+
+- Barrel shift networks: Textbook: log stages of 2:1 muxes; mux = transmission gates (2 transistors/leg, CMOS) or NAND/NOR tree in bipolar logic; shift count from counter/comparator.
+
+- Address counters/adders: Textbook: ripple/carry-lookahead adder = full adders (two half adders = XOR/AND/OR) feeding D flip-flops (two cross-coupled latch stages, ~20-28 transistors CMOS textbook).
+
+- Associative registers (CAM): Textbook: CAM cell = storage cell + XOR match logic onto precharged matchline; 16-entry match feeds priority encoder + mux for absolute address/lock. STAR cell design unpublished.
+
+- Selection networks / arbiters: Textbook: mux trees (transmission-gate or NAND/NOR) steered by arbiter FSM (latches + NAND/NOR next-state logic); priority encoder = AND/OR chain. STAR policy unpublished.
+
+- Write-enable holding register: Textbook: per-lane mux (old vs new data) into D flip-flops/latches, enable decoded by AND gates; core bank itself is ferrite cores with sense/write drivers, not transistor cells.
+
+Transistor counts, where given, are CMOS textbook-standard for the generic cell and explicitly not STAR-100 measurements; core memory bottoms out at ferrite cores, below gate abstraction.
+
+#### FP pipe + string primitives down to gates
+
+Same honesty boundary: pipe segment counts (26 multipurpose), formats and block names are CDC-published; gate-level structure, multiplier topology, logic family and transistor counts are not in sources read. Below is textbook-standard construction, distinguished from this chip throughout.
+
+- Exponent comparator/subtractor: Textbook: subtractor = full-adder chain with inverted input (XOR gates); sign/zero detection = NOR/AND reduction trees.
+
+- Alignment/normalize barrel shifters: Textbook: mux stages controlled by shift-count bits; normalize count from priority encoder (leading-zero detector = AND/OR tree over inverted bits).
+
+- Coefficient adder: Textbook: carry-lookahead = generate/propagate AND/OR gates + full adders (XOR sum, AND/OR carry); twin-lane split = carry-chain break muxes.
+
+- Multiplier array: Textbook: partial-product AND array + adder tree (full/half adders, Wallace/Dadda reduction) + final adder; STAR array structure unpublished, do not attribute.
+
+- Pipeline registers: Textbook: D flip-flop = master/slave cross-coupled latch stages (NAND/NOR or transmission-gate), clocked every 40 ns minor cycle in STAR timing.
+
+- Divider / multipurpose segments: Textbook: iterative division = subtractor + quotient register + FSM (latches + gate next-state logic) unrolled across segments; STAR algorithm unpublished.
+
+- Bit-vector sequencer: Textbook: shift register (DFF chain) or counter-addressed bit array + FSM + population counter (adder tree of half/full adders) for count/select.
+
+- Broadcast/sign muxes: Textbook: 2:1 mux per bit (transmission gates or NAND/NOR), sign control = XOR gates on coefficient bits under G-designator decode (AND tree).
+
+ECL is documented for the later Cyber 205 (secondary), not asserted here for STAR-100; sources read say only integrated circuits/HDL/freon cooling. Generic cells labelled textbook-standard, never chip facts.
+
+**Key numbers**
+
+- Identity/dates: first delivered/released 1974, three systems to customers (two LLNL, one NASA Langley) per Wikipedia/Hockney; five built incl. two at CDC Arden Hills; one textbook says shipped 1973 and another history four built — disputes recorded, 1974 used. Designer Jim Thornton (Wikipedia/Espasa et al.).
+
+- Name/peak: STAR = STring ARray; 100 = nominal 100M results/s, scoped by CDC's April 1972 Atlas proposal to 32-bit vector operands ('peak rate of one hundred million results per second for 32-bit operands in vectors'); 64-bit peak is therefore ~50 MFLOPS by pipe arithmetic — secondary '100 MFLOPS 64-bit' claims disputed.
+
+- Clock/pipes: 40 ns minor cycle (25 MHz), synchronous logic (CDC proposal); two segmented FP pipes, each one 64-bit or twin 32-bit lanes, accepting 128 bits/clock together (Edinburgh/Ibbett-Topham excerpt); pipe 2 multipurpose unit 26 segments (CDC proposal).
+
+- Memory: MCS 524,288 64-bit words standard, 1,048,576 optional; 32 banks/eight sections, 528-bit superwords (512 data + 16 parity), 1.28 us core cycle, 280 ns access (CDC proposal/Edinburgh); Wikipedia's 'access time 1.28 us' corrected to cycle time.
+
+- Buses: SAC with three 128-bit read accesses and two write accesses for stream (proposal; secondary summaries simplify to two read + one write + one instruction/I/O/control bus — wording dispute recorded); direct-access channel 40 MB/s, eight 16-bit I/O channels at 5 MB/s (proposal).
+
+- Vectors: up to 65,535 elements per instruction (NASA TM-84604; Edinburgh says 65,536 — off-by-one dispute); descriptors length+base in registers, three-address format, optional order/control vectors; no vector registers (Espasa et al./Cyber 205 history).
+
+- Instruction set: 195 instructions, 65 vector (Wikipedia, secondary/unverifiable); proposal lists ten types (index, register, branch, vector, sparse vector, vector macro, string, logical string, non-typical, monitor), 32/64-bit instructions, macros incl. polynomial evaluate, dot product, transpose/move, compress/merge/mask.
+
+- Formats/registers: 64-bit word (vs CDC 60-bit past), FP 64-bit = 16-bit exponent + 48-bit coefficient, 32-bit = 8 + 24 (proposal); 256x64-bit addressable register file, physically 128x128-bit HDL in stream unit; 16-word x 128-bit instruction stack (proposal).
+
+- Virtual memory: Atlas-style paging, 512- or 65,536-word pages, 16 associative address registers in SAC, 12-bit lock codes vs four job keys (proposal); long vector instructions can page-fault mid-stream, needing one-page look-ahead on output (Edinburgh excerpt).
+
+- Performance reality: scalar ~1 MIPS (Wikipedia, secondary); NASA: STAR scalar speed about one-seventh of Cyber 203 at similar vector speed; break-even vs CDC 7600 at about 50 elements, 40 ns vs 7600's 27.5 ns cycle (Wikipedia secondary); successors Cyber 203 (announced/delivered 1979) and 205 (1980/81) per CDC 1980 technical description.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: memory-to-memory vector streaming from descriptors (no vector registers); control/order bit vectors as predication + sparse representation (mask/compress/merge, sparse arithmetic, compare-to-order-vector); superword-wide phased core memory with alignment/write-enable machinery; semantic macros (dot product, polynomial evaluation, transpose, indexed transmit) and bit/byte string processing in the same ISA; virtual memory with lock/key protection inside the streaming path. Limits & tradeoffs: startup latency and ~50-element break-even, no chaining/reuse, weak scalar performance (~1 MIPS secondary; one-seventh of Cyber 203 per NASA), compiler-hostile instruction semantics, page faults mid-instruction, huge expensive core and freon-cooled logic, only three customer systems. Lineage: descended from CDC 6600/7600 (Thornton; cf. Scoreboarding (CDC 6600) in wiki) and Atlas virtual memory + APL operators; contemporary rival TI ASC (backlog) and ILLIAC IV (wiki) took other paths; succeeded by Cyber 203/205 retaining memory-to-memory vectors with improved scalar units, then ETA-10 (backlog); the market lineage that won was Cray-1 (wiki) register vectors. One-line summary: STAR-100 turned memory itself into the vector register — magnificent bandwidth and masks, paid for in startup, scalar speed and reuse.
+
+**Honesty / disputes**
+
+Honesty/disputes: (1) Year/systems: 1974 delivery and three customer systems (Wikipedia) vs shipped 1973 (Bucknell textbook chapter) vs five built incl. two at CDC vs four built (Dongarra marketplace history) — built vs delivered scopes differ, recorded not resolved. (2) Peak: CDC proposal scopes 100M results/s to 32-bit vectors; secondary '100 MFLOPS' unqualified and '50 per pipe 64-bit' claims conflict with pipe arithmetic (~50 MFLOPS 64-bit). (3) Vector max 65,535 (NASA) vs 65,536 (Edinburgh). (4) Memory: standard 524,288 words vs optional 1,048,576; Wikipedia capacity/bus/access wording simplified or wrong (1.28 us is cycle, not access; three read/two write accesses in proposal vs two-read/one-write summary). (5) Microcode: STAR-100 hardware macro instructions in proposal; microcode emulation describes STAR-1B — Wikipedia conflates. (6) Instruction counts 195/65 and scalar 1 MIPS, first-IC-supercomputer and Thornton-vs-Lincoln architect credit are secondary/unverifiable in sources read. (7) Proposal is pre-delivery (April 1972): as-proposed configuration may differ from as-shipped. Unpublished internals: logic family, gate/transistor counts, add/multiply segment counts and latencies, arbiter policy, buffer organization, CAM replacement, sparse throughput, exact startup cycles. Hintz & Tate Compcon 1972 and STAR-100 Hardware Reference Manual (bitsavers) located bibliographically but not read in full text this run — quotes are not taken from them.
+
+**Fact records**
+
+120 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 95, 'unverifiable': 12, 'corrected': 3}); exact quotes live-read from CDC's April 1972 Atlas proposal, Espasa/Valero/Smith ICS 1998 and NASA TM-84604 (1983); table/list/OCR-extract and secondary-only facts carry null quotes with notes, disputes recorded not resolved, Hintz & Tate and the Hardware Reference Manual located bibliographically only with no quotes taken.
+
+### Cray-2 — Liquid-Immersed Multiprocessor Vector Supercomputer (1985)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Seymour Cray's Cray-2, first delivered in 1985 after some nine years of development, was the fastest computer in the world at release (about 1.9 GFLOPS peak) and his first design to successfully use multiple CPUs: four identical Background Processors, each a Cray-1-derived vector machine on a 4.1 ns clock, sharing one enormous Common Memory of 256 million 64-bit words (2 gigabytes; later models 64–512 Mwords, dynamic or static MOS), supervised by a single Foreground Processor that ran the system and its I/O. The first machine delivered held more physical memory than all previously delivered Cray machines combined, which changed how large scientific problems were attacked: whole 3-D simulations could live in real memory instead of paging through virtual memory or out-of-core files. That density was only possible by packing ECL integrated circuits into eight-layer three-dimensional modules and immersing the whole mainframe in Fluorinert fluorocarbon liquid forced through the circuitry — the famous 'Bubbles' machine with its waterfall heat exchanger. The trade was severe: the huge memory was slow DRAM behind a single port per processor, there was no vector chaining, and real codes often ran worse per processor than on the contemporary Cray X-MP (already in the wiki), so only about 25–27 systems sold before the Cray Y-MP surpassed it in 1988.
+
+Why it matters: the Cray-2 is the extreme statement of two ideas that still structure HPC. First, memory capacity as architecture: by making main memory two orders of magnitude larger than a Cray-1's, Cray bet that eliminating out-of-core and virtual-memory traffic would beat raw clock speed — problems moved from 2-D or coarse 3-D to fine 3-D because the data simply fit, and many jobs could be co-resident for interactive multiprogramming. Second, packaging as architecture: the 4.1 ns clock (roughly triple the Cray-1's 12.5 ns) was bought not with a new logic family but with physical density — ECL gate arrays in 3-D stacks with signal paths so short the whole mainframe shrank to a 16-square-foot footprint, and liquid immersion to remove the heat air could not. It was Seymour Cray's first successful multiprocessor, redeeming the failed CDC 8600 concept of the early 1970s, and it forced shared-memory vector multiprocessing — semaphores, multitasking libraries, autotasking — into production use. Its failure mode matters as much: one memory port per CPU, no chaining, and slow DRAM bank cycle times (tens of clocks) meant bandwidth- and latency-bound codes could lose to the X-MP despite the faster clock, a permanent lesson that peak GFLOPS without memory-system balance is marketing. Compare the Cray-1 and Cray X-MP/Y-MP (both already in the wiki) for the register-vector lineage it bent, and the ETA-10 (backlog, not yet a wiki entry) for the rival cryogenic answer to the same density problem.
+
+**Building blocks**
+
+- Background Processors (x4 vector CPUs): Identical Cray-1-derived engines: 8 A, 8 S, 8 V (64x64-bit) registers, mask/length registers, FP add and multiply/reciprocal/sqrt pipelines, integer/logical/shift/popcount/IOTA units, instruction buffers and reservation-flag issue. Each is more powerful than a Cray-1 processor; they run separate jobs or cooperate on one problem.
+
+- Common Memory (256 Mwords): The defining store: 268,435,456 64-bit words (+8 SECDED bits) of dynamic MOS in four quadrants of 32 banks (2 Mwords/bank), directly addressable by all processors and channels; 512 Mword dynamic and 64/128 Mword static variants. Holds code, data, system tables and disk buffers for many co-resident jobs.
+
+- Common Memory ports + phased access: One bidirectional port per Background Processor — its only memory path — with every bank wired to every port. A processor may access a given quadrant only in its phase, every fourth clock; quadrant buffers (two references each), bank-busy flags, pseudobanks and retry/back-up absorb conflicts. Aggregate 64 Gbit/s.
+
+- Local Memory (16K words per CPU): Explicitly managed staging store replacing the Cray-1 B/T registers: 16,384 64-bit words treated as a register file for scalar operands and reused vector segments, four-clock access overlapping Common Memory traffic. Not a cache — placement is the programmer's/compiler's job.
+
+- Foreground Processor: Separate 32-bit supervisor with its own instruction and data memory, integer unit and real-time clock. Loads program-address/base/limit registers, starts and monitors Background Processors, runs the system software and coordinates all external data flow synchronously with computation.
+
+- Foreground channels + I/O controllers: Four 4-Gbit/s synchronous channels, each tying one Background Processor, one Common Memory port, a group of disk controllers (up to 36 drives total) and external/HSX controllers to the Foreground Processor; data moves directly between controllers and Common Memory.
+
+- Semaphores + field protection: Eight shared one-bit semaphore flags interlock processors cooperating on one job (test-and-branch/set/clear instructions, one flag per active job); 32-bit base/limit registers bound each job's Common Memory field, checked on every reference.
+
+- 3-D modules + Fluorinert immersion: 320 pluggable modules of eight stacked boards (8x8x12 ECL/memory package array, ~750 packages, 300–500 W each) in 14 columns over power supplies, immersed in inert fluorocarbon forced through at ~1 in/s to chilled-water exchangers. Density bought the 4.1 ns clock; immersion removed its heat.
+
+**The piece that makes it special**
+
+The special piece is the pairing of an enormous, slow, shared Common Memory with packaging density bought by liquid immersion — capacity and clock speed pursued together while per-processor memory bandwidth was allowed to lag. Everything else (Cray-1 register vectors, foreground supervision, semaphores) is inherited or supporting; what no rival offered was 256 million words directly addressable by four 4.1 ns vector processors in a 16-square-foot tank of Fluorinert. The same pairing is also the flaw: one phased port per CPU into DRAM with tens-of-clocks bank-busy times, and no chaining to hide it, so the machine that removed the capacity wall exposed the latency/bandwidth wall in its purest form.
+
+**The architecture**
+
+The mechanism is four vector engines drinking from one huge, slow lake through four narrow, time-phased straws. A job's code and data sit in Common Memory inside a base/limit field; the Foreground Processor loads the program-address, base and limit registers and starts one or more Background Processors, which fetch 16-bit instruction parcels (four per word) into eight instruction buffers and issue in order through reservation-flag interlocks, at most one instruction every two clock periods. Vector instructions stream up to 64 elements from the eight V registers through the FP add or multiply pipelines at one element pair per clock, governed by the 6-bit vector-length and 64-bit mask registers; gather/scatter forms address Common Memory through a vector of indices. Crucially there is no chaining: a result must land in a V register before the next operation consumes it, and each processor has exactly one port to Common Memory, so loads, stores and instruction fetch all contend for the same phased path — sequential addresses cycle through the four quadrants and successive banks to sustain one word per clock, but a stride that is a multiple of four pins accesses to one quadrant and slows them, and DRAM bank-busy times of roughly 42–57 clocks (model-dependent) make conflicts expensive; pseudobanking, quadrant buffers and retry/back-up logic paper over this. The 16K-word Local Memory is the pressure valve: explicitly staged scalar operands and reused vector segments sit four clocks away instead of across the port, but only assembly-level or compiler-managed placement gets them there — it is not a cache and nothing is fetched into it automatically. Cooperating processors synchronize coarsely through the eight semaphore flags and the multitasking library under UNICOS (UNIX System V based), while the Foreground Processor and its 4-Gbit/s channels keep disks and front-ends streaming into Common Memory without interrupting arithmetic.
+
+**How work flows through it**
+
+- SET UP field: Foreground Processor loads code/data into a Common Memory field, sets base/limit and program-address registers, assigns a semaphore flag if the job is multitasked.
+
+- FETCH parcels: Background Processor pulls 16-bit instruction parcels (four per word) through its single memory port into eight instruction buffers; loops run from buffers without refetch.
+
+- ISSUE with reservations: In-order issue checks reservation flags for registers, functional units and Local Memory; at most one instruction issues per two clocks, constants riding through the queue untested.
+
+- STREAM vectors: Up to 64 elements stream from V registers through FP add/multiply pipelines at one pair per clock under length/mask control; results land in V registers — no chaining into the next operation.
+
+- CROSS the port: Loads/stores/gather/scatter cross the one phased Common Memory port: sequential addresses rotate quadrants/banks for one word per clock, strides and bank conflicts stall and retry.
+
+- SYNC + I/O: Processors interlock via semaphore flags; Foreground channels stream disk/front-end data directly into Common Memory while arithmetic continues; exit returns control to the Foreground Processor.
+
+**Inside the signature blocks (Level-2)**
+
+#### Common Memory quadrant/port phased-access system
+
+**Internal organisation:** Four quadrants x 32 banks (16 per quadrant on the 64-Mword model), each bank 2 Mwords of 72-bit words (64 data + 8 SECDED) occupying one circuit module, wired to all four Common Memory ports. Each port serves one Background Processor plus one foreground channel, arbitrates operand requests above instruction requests above channel transfers (Edinburgh account), and holds four quadrant buffers of two references each. Addressing puts the quadrant in the low 2 bits and bank in the next 5, so sequential words rotate quadrants then banks. Dynamic-memory banks carry two bank-busy flags and split into two or four pseudobanks (long busy for the half actually accessed, short for the other); a busy bank rejects the reference and the port retries, escalating to a back-up procedure that stops instruction issue and holds vector streams when buffers fill. Static-memory models need one busy flag and no pseudobanks. Data crosses bank-to-port in narrow multi-clock packets (1982 description: 24-bit, three clocks bank-to-port, four port-to-bank with address first), exploiting logic much faster than the DRAM to save pins and paths.
+
+**Trace:** Vector load issues with base in an A register and stride; successive element addresses increment, low bits cycling quadrant 0-1-2-3 and bank within quadrant. 2. Phase gate: Each reference waits for its processor's phase for that quadrant — a given quadrant is open to this CPU only every fourth clock; out-of-phase references sit in the port's quadrant buffer. 3. Bank arbitration: In its phase slot the reference claims the bank's data path to the port; if the bank/pseudobank is busy (another CPU, channel, or refresh-era cycle), the quadrant rejects it and the port retries. 4. DRAM access: The bank module reads the 72-bit word from 256K-bit DRAMs (1982 figures: ~100 ns access, ~160 ns cycle); SECDED is checked at the port, correcting single-bit errors. 5. Packet return: The word returns to the port in a narrow multi-clock packet, is buffered, and passes to the CPU at up to one word per clock when successive elements come from successive quadrants — possibly out of request order. 6. Register fill / stall: Elements land in the destination V register (four-banked, so consecutive elements write on consecutive clocks); if buffers fill or conflicts persist, back-up stops issue and holds the vector stream.
+
+**Bottleneck relieved / created:** Relieves: the capacity/out-of-core bottleneck — 256 Mwords resident means no paging or file staging for whole 3-D problems, many co-resident jobs, and aggregate 64 Gbit/s (1 Gword/s) when all four CPUs stream sequentially through distinct quadrants/banks. Creates: a latency/conflict bottleneck — one port per CPU shared by loads, stores, fetch and I/O; stride multiples of four collapse onto one quadrant; DRAM bank reservation of roughly 42–57 clocks (source/model dependent) versus ~4 clocks on the X-MP makes bank conflicts, even strides and multitasking contention first-order performance terms, only partly softened by pseudobanking and padding arrays by one element.
+
+**Governing numbers:** 256 Mwords standard (268,435,456 words; 512 dynamic / 128 / 64 static variants); 128 banks, 2 Mwords/bank, 72-bit words; 64 Gbit/s total, one word/clock/CPU sequential; quadrant phase every 4 clocks; quadrant buffers 4 per port x 2 references; address low 2 bits quadrant + 5 bits bank; bank-busy ~57 CP early/NAS, ~42–45 CP faster-memory (disputed by source); 1982 chip figures 100 ns access / 160 ns cycle, 256K-bit DRAMs, 516 memory + 192 logic ICs per bank module. Exact per-model latency to first word and refresh behaviour are not published in sources read.
+
+**Sources:** Cray HR-2000-01 Functional Description change package (1988) §1, §4, App. B; Cray-2 Description, 20 Dec 1982 (pre-delivery); Edinburgh CRAY-2 architecture page; Calahan & Bailey memory-conflicts chapter (1987, search extract); Kruskal & Smith, J. Supercomputing 1988 (search extract); NASA chemical-calculations review (search extract).
+
+#### Background Processor vector streaming core (registers, units, issue, Local Memory)
+
+**Internal organisation:** Computation section: 8x32-bit A, 8x64-bit S, 8x64-element V registers (each V four-banked, 16 elements per bank, 16x4 register chips with two-clock cycle, so streams read/write one element per clock), 64-bit vector mask and 6-bit length registers. Functional units: FP add/subtract (49-bit adder window, leading-zero normalize), FP multiply/reciprocal/sqrt (48x48 coefficient product matrix summed by three-input adders; reciprocal via 4096x26-bit ROM table plus interpolation iteration), integer add/shift/population/leading-zero, logical, compressed IOTA, address add/multiply — vector units accept one element pair per clock and are reserved for the whole stream, locking out scalar use. Control section: eight instruction buffers (128/256 words), parcel queue, reservation-flag issue (max one instruction per two clocks; destination tags delayed through a shift register by unit transit time), 64-bit real-time clock, base/limit/status registers, semaphore interface. Local Memory: 16,384 words (1982 design: 1,024 words, four banks of 256, 256x1 register chips, three-clock chip cycle), reserved like a functional unit (scalar 3 CP, vector 4 CP + length in the 1982 account; shipped access quoted as four clocks). No chaining path exists between units or from memory.
+
+**Trace:** A 16-bit parcel (7-bit opcode, i/j/k register designators) reaches issue position; reservation flags for its V/S/A registers and functional unit are tested — it waits until all are free, issuing at most every second clock. 2. Operand readout: Source V registers stream elements from their four banks one per clock (scalar operand, if any, is read once and held in the unit); identical source/destination registers are allowed, write priority delayed by unit transit. 3. Pipeline transit: Element pairs enter the FP multiply or add pipeline one per clock, stopping at an internal register each clock boundary; transit time is constant per mode (exact stage counts unpublished in sources read). 4. Mask/length control: The 6-bit length register (0 = 64) bounds the stream; mask bits formed by compare streams merge/select elements for conditional vector code. 5. Result landing: Results write back into the destination V register element by element; only then can a dependent instruction issue — without chaining, the consuming unit idles during producer drain and any intervening store. 6. Refill across the port: The next strip of 64 elements must be loaded through the single Common Memory port (or staged earlier in Local Memory); bottom-loading/prefetch scheduling in assembly or libraries overlaps this with arithmetic where compilers could not.
+
+**Bottleneck relieved / created:** Relieves: instruction-issue and scalar bottlenecks of memory-to-memory designs — one parcel amortizes over 64 elements, register reuse avoids re-streaming, Local Memory staging keeps reused scalars/segments four clocks away, and four such cores plus semaphores give coarse MIMD parallelism. Creates: a serialization bottleneck — no chaining plus one memory port means load, compute and store phases of a loop tend to take turns instead of overlapping, functional units idle while results drain/store, scalar and short-vector code pays the fast clock's relatively longer latencies (Local Memory four clocks, issue every two), and only eight V registers force frequent trips across the port; measured Fortran kernels could trail the X-MP per processor despite double the clock.
+
+**Governing numbers:** 4.1 ns clock; 8 V x 64 x 64-bit, 8 S x 64-bit, 8 A x 32-bit; mask 64-bit, length 6-bit (max 64); FP format sign + 15-bit biased exponent + 48-bit coefficient; multiply 48x48 product matrix, reciprocal table 4096x26-bit; add 49-bit window; issue 1 per 2 CP; Local Memory 16,384 words, 4-CP access (1982: 1,024 words, scalar reservation 3 CP, vector 4 CP + length); instruction buffers 8 fields, 128/256 words; peak 2 flops/CP/CPU derived, ~488 MFLOPS/CPU, ~1.9 GFLOPS system quoted. Functional-unit transit/stage counts and exact startup latencies are not published in sources read.
+
+**Sources:** Cray-2 Description, 20 Dec 1982 (pre-delivery, register/unit/issue detail); Cray HR-2000-01 (1988) §1–2, App. A–B; Cray brochure architecture pages via Darkwave transcription; Edinburgh CRAY-2 page; NASA chemical-calculations review and BLAS implementation paper (search extracts, no-chaining/one-port).
+
+**Down to the primitives (Level-3)**
+
+#### Common Memory quadrant/port system — primitives
+
+The memory system is a phased, banked SRAM/DRAM array behind narrow packet paths: quadrant/bank decoders, per-port quadrant FIFO buffers, bank-busy flag registers with retry arbiters, SECDED encode/check logic, and phase counters locked to the 4.1 ns clock. Parameters below are published values only; arbiter internals are not.
+
+- Banked DRAM arrays: 128 banks x 2 Mwords x 72 bits (64+8 SECDED) of dynamic MOS (256K-bit chips in 1982 account); static variants 64/128 Mwords. One bank per circuit module.
+
+- Quadrant/bank address decoders: Low 2 address bits select quadrant, next 5 select bank (4 on 64-Mword model), rotating sequential streams across quadrants/banks; upper bits address within bank. Decoder structure unpublished.
+
+- Phase counters / time-slot arbiters: Each CPU locked to a quadrant phase, admitted every 4th clock; port priority operand > instruction > channel (Edinburgh). Counter width follows the 4-phase scheme; arbiter circuit unpublished.
+
+- Quadrant reference buffers (FIFOs): Four per port, one per quadrant, two references deep each (HR-2000); absorb out-of-phase references, trigger back-up (issue stop) when full. Width/implementation unpublished.
+
+- Bank-busy flags + pseudobank counters: Two busy flags per dynamic bank, bank split into 2 or 4 pseudobanks with long/short busy counts; rejection + retry on conflict. Busy durations ~42–57 CP by model/source; static banks one flag.
+
+- SECDED encoder/checker: 8 check bits generated at the port on write, interpreted on read for single-error correction/double-error detection over 64 data bits. Polynomial/matrix unpublished in sources read.
+
+- Narrow packet data paths: Bank-to-port 24-bit packets over 3 clocks, port-to-bank 4 clocks with address first (1982 description); port buffering reconstitutes one 64-bit word per clock. Shipped widths not re-verified in HR-2000 excerpt.
+
+- Retry/back-up controller (FSM): On buffer-full or repeated conflict, stops Background Processor issue, holds vector streams, resubmits references for retry, releases issue; conflict during retry restarts back-up at that point. State encoding unpublished.
+
+Published: bank/quadrant counts, word width, buffer depth (2), phase period (4 CP), aggregate 64 Gbit/s. Unpublished in sources read: port arbiter circuit, FIFO widths, SECDED matrix, refresh scheduling, exact first-word latency per model.
+
+#### Background Processor streaming core — primitives
+
+A reservation-scoreboarded register-vector pipeline: banked V-register SRAM, scalar/address register files with single read/write paths, pipelined FP adder/multiplier arrays, mask/length registers, parcel queue and reservation flags, and a banked Local Memory SRAM — all ECL, issued at half clock rate.
+
+- V-register banked SRAM: 8 registers x 64 elements x 64 bits; each register 4 banks x 16 elements with per-bank address registers and shared read/write register (1982), 16x4 register chips, 2-CP chip cycle — streams one element/clock.
+
+- S/A register files + path arbiters: 8x64-bit S and 8x32-bit A, each group one readout and one destination path usable per clock; two-operand instructions read sources over two clocks; destination path reserved for arrival clock.
+
+- Reservation flags / scoreboard: Per-register and per-unit busy flags tested at issue, set on issue; destination tags delayed via issue-control shift register by unit transit time. Flag count/encoding unpublished beyond function.
+
+- Instruction buffers + parcel queue: Eight buffer fields, 128 or 256 words total (16/32 words per field, HR-2000; 1982: 512-parcel stack, 4 banks x 32 words); parcels queue for translation, constants pass untested.
+
+- FP multiplier array: 48x48 coefficient logical-product matrix formed in one clock, summed by three-input adder circuits (1982); exponent adder, normalize shift, truncation/round-bit logic; reciprocal ROM 4096x26-bit + interpolation.
+
+- FP adder + normalize shifter: Exponent subtractor/comparator, alignment barrel shift of smaller coefficient, 49-bit adder window, complement second-result path, leading-zero counter and normalize barrel shift (up to 47-bit correction).
+
+- Mask/length registers + merge muxes: 64-bit mask (one bit/element, MSB = element 0) formed by compare streams, drives merge/select muxing; 6-bit length counter bounds streams at 64. Merge mux width follows 64-bit datapath.
+
+- Local Memory banked SRAM: 16,384x64-bit shipped (1982 design 1,024 words: 4 banks x 256, 256x1 chips, 3-CP cycle, shared read/write registers); reserved like a unit, 4-CP access quoted, one word/clock in vector mode.
+
+Published: register geometry, banking, parcel format, issue rate, multiplier/adder organization (1982), ROM size. Unpublished: pipeline stage counts/transit times, crossbar/mux topology between registers and units, Local Memory shipped banking, gate counts per unit.
+
+**Down to the gates (Level-4)**
+
+#### Common Memory system — down to the gates
+
+Gate-level view, separating Cray-2 specifics (ECL gate arrays, DRAM banks, published counts) from textbook-standard constructions, which are labelled as such and are not claims about Cray's circuits. ECL is bipolar current-steering logic, not CMOS: gates are differential pairs with emitter-follower outputs, wired-OR capable, always drawing current — hence the heat immersion had to remove.
+
+- ECL gate-array logic (chip-specific): Logic built from 16-gate array ICs (brochure); 1982 description: 20 package types, emitter-coupled gates up to six inputs, two gate levels per package, 16 pins. Textbook ECL gate = differential pair + reference + emitter followers, ~tens of transistors — generic, not a Cray cell count.
+
+- DRAM bank cells (chip-specific + textbook): 256K-bit dynamic MOS chips (1982), 516 memory + 192 logic ICs per bank module. Textbook DRAM cell = 1 transistor + 1 capacitor with row decoder, column muxes and sense amplifiers, needing periodic refresh — generic construction; Cray's cell/refresh design unpublished.
+
+- Quadrant/bank decoders: Textbook-standard: 2-bit quadrant and 5-bit bank fields feed AND/NOR decode trees (in ECL, wired-OR/NOR trees) generating one-hot bank selects; published fact is only the address-bit assignment.
+
+- Phase counter + slot comparators: Textbook-standard: 2-bit binary counter (toggle flip-flops = cross-coupled latch pairs) compared against per-CPU phase constants by XOR/AND equality gates to gate port requests every 4th clock.
+
+- Quadrant buffer FIFOs: Textbook-standard: two-entry register FIFO = two latch/register stages with full/empty flag flip-flops and mux steering; published depth is two references per quadrant buffer, cell design unpublished.
+
+- Bank-busy counters: Textbook-standard: down-counters (full-adder/subtractor chains + zero comparators) per pseudobank flag; long/short counts implement the published two-flag pseudobank scheme, durations ~42–57 CP by model/source.
+
+- SECDED XOR trees: Textbook-standard: 8 check bits are parity (XOR) trees over subsets of the 64 data bits; syndrome XORs on read locate single-bit errors for correction muxes. Cray's parity matrix unpublished in sources read.
+
+- Clock distribution (chip-specific): 1982 description: 250 MHz oscillator, square wave over 120-ohm twisted pairs, wire lengths controlled to 100 ps, 800 ps strobe pulse gating register latches simultaneously machine-wide. Shipped clock 4.1 ns; distribution network is the gate-level price of density.
+
+Chip-specific published: ECL gate arrays (16 gates, ≤6 inputs), DRAM chip size/counts, clock/strobe distribution (1982). Everything else is textbook-standard ECL/DRAM construction, labelled generic; no transistor counts for Cray cells are published in sources read, and CMOS cell figures (6T SRAM, NAND2=4T) do not describe this bipolar machine.
+
+#### Background Processor core — down to the gates
+
+The streaming core bottoms out in ECL register chips and gate arrays, not CMOS standard cells: published chip geometries (16x4 register chips, 256x1 Local Memory chips in the 1982 design) sit above textbook latch, adder and shifter constructions, labelled generic where Cray published no cell design.
+
+- V-register cells (chip-specific + textbook): 16x4 register chips, 2-CP cycle (address soak, then read/write strobe), four banks per register (1982). Textbook register cell = D latch pair (master/slave cross-coupled NOR/NAND or ECL latch) per bit with wordline gating — generic; ECL latch transistor count unpublished.
+
+- Multiplier product matrix: Published organization: all 48x48 coefficient bit products formed in one clock (AND-gate matrix, textbook), summed by three-input adder circuits (carry-save full-adder trees: full adder = two half adders = XOR/AND/OR, textbook) plus exponent adder and normalize mux.
+
+- FP adder datapath: Textbook-standard under published organization: exponent subtractor (adder + complement), alignment barrel shifter (mux tree, log stages), 49-bit carry-propagate adder (full-adder chain with carry lookahead/generate-propagate gates), leading-zero priority encoder, normalize barrel shifter.
+
+- Reciprocal ROM + interpolation: Published: 4096-word x 26-bit table addressed by top coefficient bits, read as 2A and -A*A halves, interpolation R = 2A - A*A*B through the multiplier pyramid. Textbook ROM = decoder + wired OR-plane; Cray cell design unpublished.
+
+- Reservation-flag flip-flops: Textbook-standard: one set/reset latch per register/unit resource, set by issue decode (AND of opcode fields), cleared by transit-delayed tag shift register; issue test is a NOR/AND reduction over required flags — the two-clock issue cycle is the published consequence.
+
+- Parcel queue / instruction buffers: 1982: 16x4 register chips, four banks x 32 words, shared read/write registers. Textbook queue = register stages with valid-bit latches and mux steering; shipped buffer geometry 8 fields x 16/32 words (HR-2000).
+
+- Mask merge muxes: Textbook-standard: per-bit 2:1 muxes (transmission-gate or NAND/NOR tree in CMOS terms; ECL current-steering mux in this machine) steered by mask flip-flops, one per element position in the stream.
+
+- Local Memory cells: 1982 design: 256x1 register chips, 3-CP cycle, four banks sharing read/write registers; shipped 16,384 words, banking unpublished. Textbook SRAM/register cell constructions (CMOS 6T etc.) are generic references only and do not describe these ECL register chips.
+
+Chip-specific published: register-chip geometries/cycles, multiplier/adder/ROM organization, issue timing. Generic textbook constructions labelled as such; functional-unit stage counts, ECL cell transistor counts and total gate count per processor are unpublished in sources read.
+
+**Key numbers**
+
+- Identity/dates: released/first delivered 1985 (serial 1 to the National Magnetic Fusion Energy Computer Center at LLNL; month given as May or June in secondary sources — dispute recorded), discontinued 1990, nine years in development (Computer History Museum); designer Seymour Cray, Cray Research.
+
+- Processors/clock: four Background Processors standard (two-processor models sold; a single 8-processor special delivered to NERSC/NMFECC in 1990), one Foreground Processor, 4.1 ns clock (~244 MHz) in all models (Edinburgh/Cray manual HR-2000); the Dec 1982 pre-delivery description still says 4 ns/250 MHz.
+
+- Peak: about 1.9 GFLOPS aggregate quoted (Wikipedia); derived ceiling 4 CPUs x 2 flops/clock / 4.1 ns = 1.95 GFLOPS, ~488 MFLOPS per processor (NASA chemical-calculations review calls 488 MFLOPS theoretical); 8-processor special quoted at 4 GFLOPS (NERSC/press).
+
+- Common Memory: 256 Mwords (268,435,456) of 64-bit words + 8 SECDED bits standard, four quadrants x 32 banks x 2 Mwords, dynamic MOS; later 512 Mword dynamic, 128/64 Mword static (Cray HR-2000); total bandwidth 64 Gbit/s = 1 Gword/s; address 32 bits, low 2 bits quadrant, next 5 bank.
+
+- Memory timing: phased access — a processor may enter a given quadrant only every 4th clock; DRAM bank-busy/reservation about 57 clocks on early/NAS machines, about 42–45 on faster-memory revisions (Calahan & Bailey 1987; Kruskal & Smith 1988 — figures differ by source/model, recorded); 1982 description: 100 ns access, 160 ns cycle at chip level.
+
+- Per-processor state: 8x32-bit A, 8x64-bit S, 8x64-element V registers, 64-bit vector mask, 6-bit vector length (0 = 64), 16,384-word Local Memory (4-clock access; 1982 design said 1,024 words), eight instruction buffers (128 or 256 words total), 64-bit real-time clock, eight semaphore flags, 32-bit base/limit field registers.
+
+- Functional units/issue: FP add/subtract and FP multiply/reciprocal/square-root (one element pair per clock each), integer/logical/shift/population/leading-zero/compressed-IOTA, address add/multiply; 16-bit parcels, 7-bit opcode + 3x3-bit register designators; issue at most one instruction per two clocks; NO vector chaining and one memory port per CPU (BLAS/NASA reviews) — unlike Cray-1/X-MP/Y-MP.
+
+- Packaging/cooling/power: 320 pluggable modules, eight boards each, 8x8x12 package array, 1x4x8 in, 2 lb, 300–500 W per module, ~750 IC packages/module, ~240,000 chips (~75,000 memory), 16-gate ECL arrays; 14 columns in a 300-degree arc, 45 in high, 53 in diameter, 16 ft2 footprint; Fluorinert immersion ~1 in/s, 200-gallon closed system; power 150–200 kW quoted (1982 design: 180 kW).
+
+- System/software: Foreground Processor (32-bit, own instruction/data memory) over four 4-Gbit/s channels; up to 40 I/O devices, 36 disk units (10 Mbyte/s each in Edinburgh account), HSX/external controllers; UNICOS (AT&T UNIX System V based), CFT/CFT77 vectorizing Fortran, multitasking/microtasking/autotasking libraries.
+
+- Sales/installations/lineage: 27 made at $12–17M each (CHM) vs 25 units sold (Wikipedia) — dispute recorded; LLNL/NMFECC, NASA Ames, University of Minnesota early; DoD/DoE, Ford/GM finite-element users; preceded by Cray X-MP in the market, surpassed by Cray Y-MP 1988, intended successor Cray-3 (GaAs) sold one partially completed machine; spiritual descendant Cray X1 (already in the wiki).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) capacity-first shared memory — 256 Mwords directly addressable by four vector processors, abolishing out-of-core staging for a generation of 3-D simulation; (2) density-first packaging — 3-D ECL modules plus Fluorinert immersion buying a 4.1 ns clock and a 16 ft2 mainframe; (3) foreground/background split — a dedicated supervisor processor and synchronous channels so I/O never steals arithmetic cycles; (4) explicitly managed Local Memory replacing spill registers, an ancestor of scratchpad/local-store thinking. Limits: one memory port per CPU and no chaining serialized load-compute-store; slow DRAM bank cycles made conflicts and even strides punishing; scalar/short-vector performance lagged the clock; compilers and multitasking libraries struggled to extract the peak, and per-processor Fortran kernels could lose to the X-MP; immersion cooling, 150–200 kW power and $12–17M price confined it to national labs and large industrials (25–27 sold). Lineage: Seymour Cray's successor to the Cray-1 (already in the wiki), developed in parallel rivalry with Steve Chen's Cray X-MP (Cray X-MP/Y-MP entry in the wiki), surpassed by the Y-MP in 1988; its intended GaAs successor Cray-3 sold one partially completed machine, and Wikipedia names the Cray X1 (in the wiki) its spiritual descendant. One-line summary: four 4.1 ns vector processors around a 2-gigabyte shared memory in a tank of Fluorinert — the machine that removed the capacity wall and exposed the bandwidth wall.
+
+**Honesty / disputes**
+
+Honesty notes: the full HR-2000 manual was not read — only the 1988 HR-2000-01 change package (sections 1, 2 excerpts, 4, appendices) plus the pre-delivery 20 Dec 1982 Cray-2 Description, whose numbers differ from shipped machines (4 ns clock, 1,024-word Local Memory, 43-inch cabinet, 180 kW, 512-parcel instruction stack) and are flagged as 1982-design values wherever used; brochure text was read via a Darkwave transcription, not the CHM original. Disputes recorded, not resolved: units 27 made (CHM) vs 25 sold (Wikipedia); first-delivery month May vs June 1985 in secondary sources; peak 1.9 vs derived 1.95 GFLOPS (488 MFLOPS/CPU theoretical); bank-busy 57 vs 45 vs 42 clocks by source/model; power 150–200 kW range vs 180 kW design figure; cabinet height 45 in (HR-2000) vs 43 in (1982); foreground channel rate 4 Gbit/s (brochure/Edinburgh) vs Wikipedia's 'Gbit/s channel per CPU' shorthand and its claim that the foreground fed Local Memory and drove CPUs via eight 16-word buffers, which primary sources read do not support (buffers are the CPUs' own instruction buffers; Local Memory is CPU-staged) — corrected in entry. Wikipedia's scatter/gather-in-foreground wording likewise conflicts with brochure/manual placement in the Background Processor. Unpublished in sources read: functional-unit stage counts/latencies, first-word memory latency per model, arbiter/SECDED/refresh internals, ECL cell transistor counts, shipped Local Memory banking. Cross-references verified in growth-state level2_deepened: Cray-1, Cray X-MP/Y-MP, Cray X1, CDC STAR-100, Scoreboarding (CDC 6600), SIMD & Vector Processing; ETA-10 and Texas Instruments ASC are backlog only, Cray-3/CDC 8600 have no wiki entry — scoped as such in text.
+
+**Fact records**
+
+115 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 87, 'unverifiable': 17, 'corrected': 5}); exact quotes live-read from Cray HR-2000-01 change package (1988, excerpt only, full manual not read), the Dec 1982 Cray-2 description (pre-delivery, design numbers flagged) and the 1985 brochure via Darkwave transcription; Edinburgh/CHM secondary; table/extract/derived facts carry null quotes with notes, disputes recorded not resolved.
+
+### ETA-10 — Liquid-Nitrogen-Cooled Vector Supercomputer (1986)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+ETA Systems' ETA-10, first shipped in December 1986 (serial 1 installed at Florida State University from 5 January 1987; formally announced April 1987), was Control Data's last and most radical supercomputer: up to eight Cyber 205-compatible processors, each a memory-to-memory vector machine with no vector registers, sharing a huge DRAM shared memory, and implemented not in the era's fast, hot ECL but in dense CMOS gate arrays on a single 44-layer board per CPU. In the liquid-nitrogen-cooled E and G models that board was immersed at about -196 C, roughly doubling CMOS speed to 10.5 ns and then 7 ns cycle times; air-cooled P (Piper) and Q models ran the same architecture at 24 and 19 ns, giving one product family a 27:1 performance range from 375 MFLOPS to a quoted peak above 10 GFLOPS. Each CPU had 4 million 64-bit words of private SRAM local memory, 256 scalar registers, and two vector pipelines streaming operands directly from memory under descriptor control, with linked-triad chaining, bit-vector data-motion instructions (compress, expand, mask, merge, gather, scatter) and a shortstop buffer to cut vector startup. It was arguably the first all-CMOS supercomputer and remains the canonical cryogenically cooled one, but immature EOS software, a late UNIX port and CDC's collapse killed it: CDC closed ETA Systems on 17 April 1989, with sources disagreeing on whether 25 systems were delivered or 34 sold.
+
+Why it matters: the ETA-10 is the great counterfactual of supercomputing made real. Every rival assumed speed meant bipolar ECL (or exotic GaAs); ETA bet that CMOS density - 20,000 gates a chip when commercial parts were 3-5 micrometres - would shrink a whole CPU onto one board with signal paths so short that wire delay, not gate delay, stopped dominating, and that liquid nitrogen would buy back CMOS's speed deficit (about 2x in practice, not the hoped 4x). That bet is how the industry eventually went: dense CMOS, one-board then one-chip processors, self-test everywhere, fiber-optic I/O, and a 27:1 family sharing one architecture and software base. Architecturally it is the culmination of the CDC memory-to-memory line from the STAR-100 (already in the wiki) through the Cyber 205: vectors of up to 65,535 elements described by descriptors and streamed from a very large memory, bit vectors and data-motion instructions for irregular problems, and 32-bit half-precision at double rate. Its failure is equally instructive: the hardware largely worked, but EOS shipped late and poor, the UNIX port arrived in 1988 as a single-processor kernel, the Fortran compiler lagged, and CDC ran out of money - peak GFLOPS and price/performance did not save a machine whose software and parent company failed. Compare the Cray-1, Cray X-MP/Y-MP and Cray-2 (all already in the wiki) for the register-vector rival answer, and the Texas Instruments ASC (backlog only, not yet a wiki entry) for the other early memory-to-memory design.
+
+**Building blocks**
+
+- CPU board (x1-8, supercomputer on a board): Each CPU is one 44-layer, 16.5 x 22.5 inch board of CMOS gate-array chips carrying scalar unit, vector pipelines, registers and memory ports. Air-cooled in P/Q models, immersed in liquid nitrogen in E/G cryostats; adding boards (to eight) and shared memory scales the same architecture across a 27:1 range.
+
+- Scalar unit + 256-register file: Register-to-register scalar processor around 256 64-bit general registers, with instruction stack/issue control that overlaps successive vector instructions. Runs in parallel with the vector unit and I/O, handles addressing, descriptors, control flow and the scalar residue vectorization leaves behind.
+
+- Vector streaming unit (2 pipes, no vector registers): Two pipelines (logically four for 32-bit operands), all executing the same instruction, fed operand streams directly from local memory through input buffers and returning results through an output buffer. Linked triads chain multiply-add in one pass; a shortstop buffer forwards short results to the next operation.
+
+- Descriptors + data-motion/bit-vector logic: Vectors are named by 64-bit descriptors (length 1-65,535 plus address) over contiguous memory, typed bit, half- or full-precision. Compress, expand, mask, merge, gather and scatter under bit control vectors or index vectors densify irregular data into streams the pipes can consume at full rate.
+
+- Local memory (4 Mwords SRAM per CPU): Private, contention-free 4 million 64-bit words (32 Mbytes) of SRAM per CPU, the store vectors stream from and to at 512 bits per clock, SECDED-protected per 32 bits. Paged from shared memory/disk under bit-addressable virtual memory; no other CPU contends for it.
+
+- Shared memory (DRAM, to 256 Mwords): Large common DRAM pool (64 Mbytes to 2 Gbytes selectable in the ETA manual; up to 256 million words in early accounts) holding large models, the UNIX buffer cache and inter-CPU data. All CPUs and I/O units reach it; published CPU-shared bandwidth figures disagree by 10x and are recorded as disputed.
+
+- Communication buffer + fiber-optic I/O units: A 0.5-1 million-word communication buffer synchronizes CPUs and I/O processors, passes messages and caches small transfers. One to eighteen I/O units, each with up to five channel processors, attach disks, tapes and networks and stream into shared memory over fiber-optic data pipes.
+
+- CMOS gate arrays + B.E.S.T. self-test + cryostat: The special piece: 20,000-gate Honeywell VHSIC CMOS arrays (1.25 micrometres) with built-in evaluation/self-test in every chip - pseudo-random stimulus plus checksum capture pinpointing bad chips and wires - on a board sealed in a vacuum-jacketed liquid-nitrogen cryostat with closed-loop recondensing refrigeration.
+
+**The piece that makes it special**
+
+The special piece is the technology inversion: instead of buying speed with hot, sparse ECL, ETA bought density with CMOS - 20,000-gate arrays packing a whole Cyber 205-class CPU onto one board with short wires - then bought back CMOS's speed deficit with liquid nitrogen, roughly doubling clock rate in the E/G models while the identical board, air-cooled, became a sub-$1M departmental machine. Density forced supporting inventions that outlived it: B.E.S.T. self-test in every chip (you cannot probe a board sealed in nitrogen) and fiber-optic I/O. The architecture it carried - descriptor-driven memory-to-memory streaming - was deliberately conservative; the implementation was the revolution.
+
+**The architecture**
+
+The mechanism is eight Cyber 205s sharing memory, rebuilt in cold CMOS. A program's arrays live in a CPU's 4-Mword local SRAM (paged from shared memory and disk under a bit-addressable virtual memory of 2^45 bytes); scalar code runs register-to-register on the 256-register scalar unit while a vector instruction names its operands by descriptors - a 64-bit length-plus-address pair for each contiguous vector of up to 65,535 elements, typed bit, 32-bit half-precision or 64-bit. The stream unit pulls operand elements from local memory through input buffers at up to 512 bits per clock and pushes them through the two vector pipelines (four logical pipes at 32 bits), each pipe producing a 64-bit result per clock, results streaming back through the output buffer to memory; linked triads fuse a multiply and an add so one pass does two operations per element, and half-precision doubles the element rate again. Crucially, unlike the Cyber 205 - where the next vector instruction waited for the previous to finish, paying 50-60 cycles of startup each time - the ETA-10 overlaps startup: it buffers the next operation's data while the current one runs, initiates the next instruction early (effective startup 16 cycles or less after a first startup of 70 or less, per Barkai et al.), and a shortstop buffer holds short results so a dependent operation can consume them without a memory round trip. Irregular work is first densified by the data-motion instructions: a bit control vector drives compress/expand/mask/merge, index vectors drive gather/scatter, so sparse or conditional data becomes a contiguous stream the pipes can run at full rate. Across CPUs, work is split by multitasking calls, synchronized through semaphores and the communication buffer, with shared memory as the common pool and fiber-optic I/O units keeping disks and networks feeding it; the same board, air-cooled at 24/19 ns or nitrogen-immersed at 10.5/7 ns, spans the whole family.
+
+**How work flows through it**
+
+- 1. Stage the problem: Arrays are paged into a CPU's 4-Mword local SRAM from shared memory (buffer cache) and disk; other CPUs take other slices or other jobs, synchronized via the communication buffer.
+
+- 2. Describe the vectors: Scalar code builds 64-bit descriptors - length up to 65,535 plus base address - for each contiguous operand; bit control vectors are built by tests for conditional work.
+
+- 3. Densify if irregular: Compress/gather/mask instructions first restructure sparse or conditional data into dense contiguous vectors, so the arithmetic pipes never wait on scattered accesses.
+
+- 4. Stream through the pipes: Operand elements flow from local memory through input buffers into the two vector pipelines (four logical pipes at 32 bits); linked triads fuse multiply-add, two 64-bit results emerge per clock.
+
+- 5. Overlap and shortstop: While one vector runs, the next instruction's data is buffered and startup overlapped (effective startup 16 cycles or less); short results held in the shortstop buffer feed a dependent operation directly.
+
+- 6. Write back and share: Results stream back to local memory; partial results cross to other CPUs through shared memory/communication buffer under semaphore multitasking, and I/O units refill shared memory over fiber-optic pipes.
+
+**Inside the signature blocks (Level-2)**
+
+#### Memory-to-memory vector streaming unit (descriptors, pipes, shortstop, data motion)
+
+**Internal organisation:** Sub-blocks (Barkai et al. fig. 3 and ETA PUB-1232; finer internal partitioning unpublished): stream unit moving operand/result elements between local memory and the pipes through input/output buffers; two vector pipelines (logically four when 32-bit operands are used), all pipes performing the same instruction, each producing a result every cycle; string unit and vector logical/control-vector logic handling bit vectors and data-motion operations; scalar unit with 256 64-bit registers, five functional units (four segmented, per Barkai's OCR'd figure), load/store unit moving eight 64-bit words per cycle, instruction stack of 64 64-bit words and issue control overlapping vector startups; descriptor registers holding length-plus-address per operand; shortstop buffer retaining short results for immediate feedback. Local memory presents 512 bits per clock, more than peak vector demand, with SECDED per 32 bits; 16 associative page registers (CAM-like, one-cycle search) translate virtual addresses in Barkai's account. No vector registers exist anywhere in the design - the buffers and memory are the operand store.
+
+**Trace:** A vector instruction issues with descriptors for its operands: contiguous arrays in local memory, length 1-65,535, typed 64-bit, 32-bit or bit; scalar unit computes addresses while the previous vector still streams. 2. Startup overlap: Input buffers prefetch the new operands alongside the current operation's data; the next instruction is initiated before the previous completes, cutting effective startup to 16 cycles or less (first startup 70 or less). 3. Stream in: Elements flow from local SRAM banks through the input buffer at up to 512 bits per clock - eight 64-bit words - split across the two pipes (four logical pipes for half-precision), stride/contiguity handled by the stream unit. 4. Pipe arithmetic: Each pipe runs the same operation on its element subsequence, one result per clock; a linked triad chains multiply into add so a single pass computes a*x+b per element, doubling operations per streamed word. 5. Shortstop or write back: Results stream through the output buffer to local memory; if the vector is short and the next instruction consumes it, the result stays in the shortstop buffer and is fed straight back into the pipeline. 6. Densify next iteration: Conditional or sparse follow-up work first passes through compress/gather under a bit control vector, producing a dense vector; expand/scatter later restores the original layout.
+
+**Bottleneck relieved / created:** Relieves: the register-capacity and instruction-issue bottlenecks of register-vector machines - one descriptor instruction covers up to 65,535 elements, operands never need staging through a small vector register file, and huge local/shared memories keep whole problems resident; overlapped startup and shortstop attack the Cyber 205's 50-60-cycle startup penalty that made short vectors uneconomic. Creates: total dependence on memory bandwidth and contiguity - every operation round-trips through memory, so chained expressions re-stream intermediates (linked triads and shortstop only partly hide this), non-contiguous access needs gather/scatter or data-motion preprocessing, scalar performance and compiler quality bound real codes, and page faults mid-vector seriously degrade performance (Barkai et al.).
+
+**Governing numbers:** Two 64-bit results/clock/CPU; four 32-bit results, up to eight half-precision linked-triad operations/cycle (ETA manual); descriptor length 1-65,535; local bandwidth 512 bits/clock, SECDED/32 bits; 256 scalar registers; instruction stack 64 words, load/store 8 words/cycle, scalar five functional units (Barkai fig. 3, OCR); effective vector startup 16 cycles or less, first 70 or less, vs Cyber 205 50-60 (Barkai); clocks 24/19/10.5/7 ns by model. Pipe segment counts and buffer depths unpublished in sources read.
+
+**Sources:** ETA Systems PUB-1232 Rev. A, ETA10 System Overview: ETA System V (1988), High Performance Processing and System Architecture sections; Barkai, Campostrini, Moriarty & Rebbi, Applications development on the ETA-10, Computer Physics Communications 46 (1987) 13-33, sections 4-7 and figs. 2-3 (OCR text, figures garbled); BCS Fortran Specialist Group minutes, 25 July 1986, Appendix C (CDC talk).
+
+#### Single-board CMOS CPU in liquid nitrogen (gate arrays, B.E.S.T., cryostat)
+
+**Internal organisation:** Sub-blocks: about 240-250 chips on one 44-layer, 16.5 x 22.5 x 0.25 inch board (chip-count basis disputed; first-hand account recalls fewer than 150 logic chips of fewer than 20 types, clock chips included). Logic chips are Honeywell VHSIC CMOS gate arrays: 1 cm die, 23,100 total gates allocated 18,100 logic / 2,500 B.E.S.T. / 2,500 I/O in Vacca's first-hand summary (marketed as 20,000-gate arrays), 284 pins, designed for 15,000 usable gates per chip. B.E.S.T. logic in each array generates pseudo-random operands, chains input/output pins, and accumulates internal state into a checksum shifted each clock, capturing over 90% (measured average over 97%) of internal nodes. In E/G models two CPU boards sit in a vacuum-jacketed circular cryostat immersed in liquid nitrogen at 77 K, several thousand signal wires crossing the vacuum wall with minimal heat leak; a closed-loop refrigeration system recondenses boiled nitrogen and controls flow, pressure, warm-up and cool-down. Memories stay at ambient temperature. Air-cooled P/Q boards use the same design without the cryostat.
+
+**Trace:** Each gate array is tested at the foundry using its own B.E.S.T. logic: pseudo-random stimulus in, checksum out, accepting or rejecting the die for function and performance before packaging. 2. Board checkout: Populated boards are checked the same way - B.E.S.T. also tests interconnect between chips and to I/O - which is why the first prototype ran diagnostics in five days versus nine months for the Cyber 205 (1986 CDC talk). 3. Cool-down: For E/G models the cryostat is sealed and cooled to 77 K under automatic control; CMOS gate speed roughly doubles (electron mobility up by a factor 1.8), taking the board from air-cooled rates to 10.5 or 7 ns cycles. 4. Run immersed: The board computes immersed in boiling liquid nitrogen; nucleate boiling removes heat up to a validated peak flux of about 12 W/cm2, boil-off gas is recondensed by the closed-loop refrigerator, CPU power about 700-750 W per board. 5. Remote diagnosis: A fault is localized without opening the cryostat: B.E.S.T. pinpoints the specific chip and wire, the service unit runs diagnostics and ETA's Remote System Support connects over a high-speed link. 6. Warm-up and swap: Replacement requires cycling the cryostat from 77 K to ambient and back; the 1986 talk claims a CPU could be replaced within three hours including the thermal cycle, with redundancy keeping the system running meanwhile.
+
+**Bottleneck relieved / created:** Relieves: the wire-delay, power and cost bottlenecks of ECL supercomputers - CMOS density puts a whole CPU on one board with short paths and about 700 W instead of a room of cabinets, nitrogen restores the clock rate, and one board design spans departmental to flagship models. Creates: a cryogenic plant as part of the computer (vacuum cryostats, recondensing refrigeration, thermal cycling for service, materials that survive 77 K), dependence on a single VHSIC gate-array source and its yield (the 7 ns target slipped to a 10.5 ns first delivery), and testability that only works because B.E.S.T. was designed in - plus a hard ceiling: about 2x from cooling, not the hoped 4x, so CMOS had to win on density alone.
+
+**Governing numbers:** Gate array 20,000 gates marketed (23,100 total: 18,100 logic, 2,500 B.E.S.T., 2,500 I/O; 284 pins; 1 cm die; 1.25 micrometres); board 44 layers (42 in 1986 talk), 16.5 x 22.5 in, about 240-250 chips (basis disputed); 77 K / -196 C operation, chips below 90 K, up to 2,000 packaged chips system-wide (Carlson et al.); heat-flux limit about 12 W/cm2; CPU about 700 W (1986 talk) / 750 W or less per board (Barkai); system 160 KVA including cryogenics (1986 talk); B.E.S.T. node capture over 90%, average over 97%.
+
+**Sources:** Carlson, Sullivan, Bach & Resnick, The ETA10 liquid-nitrogen-cooled supercomputer system, IEEE Transactions on Electron Devices 36(8), Aug 1989 (abstract via OSTI); Vacca (with Resnick), First-Hand: The First CMOS and the Only Cryogenically Cooled Supercomputer, ETHW; ETA PUB-1232 (1988) Product Family/Special ETA Technology; BCS minutes 25 July 1986 Appendix C.
+
+**Down to the primitives (Level-3)**
+
+#### Vector streaming unit - primitives
+
+A descriptor-driven streaming pipeline: address counters and stream buffers in front of two arithmetic pipes, bit-vector control logic beside them, and a large scalar register file - deliberately no vector register file, CAM-heavy page translation, and FIFO buffering everywhere data changes rate. Parameters only where sources publish them.
+
+- Input/output stream buffers (FIFOs): Buffer operand elements between local memory and the pipes and results on the way back; prefetching the next instruction's data here is what overlaps vector startup. Depths and widths unpublished in sources read.
+
+- Shortstop buffer (small FIFO/register array): Holds a short vector result so a dependent next operation consumes it directly instead of round-tripping memory. Capacity unpublished; ETA manual describes function only.
+
+- Descriptor registers + address counters: Hold each operand's length (1-65,535) and base address; counters step element addresses through contiguous memory, decrementing remaining length to terminate the stream. Descriptor is one 64-bit word, two fields (Barkai).
+
+- Multiplier/adder pipeline stages (linked triad): Two pipes, each producing a 64-bit result per clock; linked-triad mode chains multiply output into the adder so one pass does two operations per element, four logical pipes at 32-bit. Segment counts unpublished.
+
+- Scalar register file (256 x 64-bit): Register-to-register scalar operands, descriptor construction, addressing and control; five scalar functional units (four segmented) per Barkai's figure. Port counts unpublished.
+
+- Bit-vector control + compress/expand mux network: Bit control vectors gate element selection: compress packs selected elements densely, expand/mask/merge interleave them back, gather/scatter route by index vectors. Mux/arbiter structure and rates beyond one stream unpublished.
+
+- Associative page registers (CAM): Sixteen associative registers searched in one clock cycle translate virtual to real page addresses, with a space table in memory as continuation; LRU ordering moves hits to the front (Barkai). Entry format partly published (16+3+12+32 bits).
+
+- Instruction stack + issue FSM: 64-word instruction stack and issue control initiate the next vector instruction before the previous completes, sequencing scalar, vector and I/O in parallel. Issue rate and interlock structure unpublished.
+
+Published: pipe count/throughput, descriptor format/length range, register count, instruction-stack size, page-register count/search time, local bandwidth 512 bits/clock. Unpublished in sources read: buffer/shortstop depths, pipe segment counts, register-file ports, arbiter circuits, exact startup cycle accounting.
+
+#### CMOS board + cryostat - primitives
+
+At primitive level the CPU is gate-array logic plus self-test scan/checksum machinery, clock distribution, and a thermal subsystem: cryostat, recondenser and control FSMs. The logic primitives are ordinary CMOS; what is special is their environment and testability. Parameters only where published.
+
+- CMOS gate arrays (20,000 gates): All CPU logic - scalar, vector, control - partitioned into Honeywell VHSIC arrays of 18,100 logic gates (23,100 total with test/I/O), 284 pins, 1 cm die, 1.25-micrometre process. Fewer than 20 chip types recalled first-hand.
+
+- B.E.S.T. pseudo-random generator (LFSR-like): Generates test operands inside each array from a seed, exercising logic without external vectors; also chains input pins for interconnect test. Generator polynomial/width unpublished in sources read.
+
+- Checksum accumulator (MISR-like register): Captures internal node states and output-pin chains into an accumulating checksum shifted each clock so multiple errors do not self-cancel; over 90% node capture required, over 97% average measured. Width unpublished.
+
+- Clock distribution network: Distributes the 24/19/10.5/7 ns clock across a 44-layer board whose delays were tuned per manufactured board with the logic technology; clock chips counted among the fewer-than-20 types. Skew/jitter figures unpublished.
+
+- SRAM banks (local memory): 4 Mwords per CPU from 64K static RAM chips (Barkai), 512 bits/clock to the CPU, SECDED per 32 bits; bank organization and chip count unpublished. Not nitrogen-cooled.
+
+- DRAM banks (shared memory): Shared pool to 256 Mwords from 256K DRAM chips in 1-Mword modules of about a 4-inch cube (1986 talk); bank count, refresh and arbiter unpublished. Not nitrogen-cooled.
+
+- Fiber-optic data pipes (serial links): Carry I/O-unit traffic to shared memory, up to five channel processors sharing one pipe per I/O unit; novel for 1980s system interconnect. Line rate unpublished in sources read (I/O aggregate 440x10^6 bit/s per Barkai).
+
+- Cryostat + recondenser control FSM: Vacuum-jacketed vessel (two CPUs), liquid feed at the bottom, gas escape at the top, closed-loop recondensing refrigeration controlling flow/pressure and automatic warm-up/cool-down. Sensor/actuator detail unpublished beyond Carlson et al. abstract.
+
+Published: gate counts/allocation, pins, die size, process, board layers/size, B.E.S.T. coverage, temperatures, heat-flux limit, memory chip sizes. Unpublished: LFSR/checksum widths, clock skew, SRAM/DRAM banking, fiber line rate, cryostat control detail, per-chip power.
+
+**Down to the gates (Level-4)**
+
+#### Vector streaming unit - down to the gates
+
+Gate-level view separating ETA-10 specifics (CMOS gate arrays, published counts) from textbook-standard CMOS construction, labelled as such. ETA published no cell-level design for the pipes, buffers or register file in sources read; everything below the gate-array level is generic.
+
+- CMOS gate-array logic (chip-specific): Logic is 1.25-micrometre CMOS gate arrays, 18,100 logic gates per chip, operating at 77 K in E/G models where gate speed roughly doubles. Cell library, gate types and transistor counts per function unpublished.
+
+- Stream/shortstop buffers (textbook-standard): Textbook construction: FIFO register arrays of D flip-flops (two cross-coupled latch stages each, about 20-28 transistors in a standard-cell library) with read/write pointer counters and full/empty comparators; or small SRAM arrays. Which form ETA used is unpublished.
+
+- Descriptor/address counters (textbook-standard): Textbook construction: synchronous binary counters of toggle flip-flops with AND-gate carry chains (or carry-lookahead adder trees), plus a zero comparator (XOR/NOR tree) detecting length exhaustion. ETA counter widths beyond the 16-bit length field unpublished.
+
+- Multiplier array (textbook-standard): Textbook construction: partial-product AND array reduced by full-adder trees (each full adder two half adders: XOR/AND/OR gates), final carry-propagate adder; pipelined with registers between stages. ETA multiplier organization unpublished.
+
+- Floating-point adder (textbook-standard): Textbook construction: exponent comparator/subtractor, barrel shifter (mux tree, transmission gates at 2 transistors per input leg) for alignment, wide adder, leading-zero priority encoder and normalization shifter, rounding incrementer. ETA stage breakdown unpublished.
+
+- Scalar register file (textbook-standard): Textbook construction: SRAM-like array of 6T cells (cross-coupled inverter pair plus two access transistors) with row decoder, column muxes and sense amplifiers, or latch-based cells for multi-porting. ETA cell type and ports unpublished.
+
+- Page-register CAM (textbook-standard): Textbook construction: each entry an SRAM cell plus XOR match logic per bit feeding a wired matchline, priority encoder selecting the hit; 16 entries searched in one cycle is the published ETA fact, cell design unpublished.
+
+- Compress/expand mux network (textbook-standard): Textbook construction: per-element 2:1 muxes (transmission-gate pairs or NAND/NOR trees, NAND2 = 4 transistors) steered by bit-vector bits, with population-count adder trees computing destination positions. ETA implementation unpublished.
+
+Chip-specific published: CMOS gate-array technology, counts, temperatures, throughputs. All gate/transistor constructions above are textbook-standard CMOS, labelled as such, never ETA facts; no ETA cell library, pipe stage list or buffer circuit was published in sources read.
+
+#### CMOS board + cryostat - down to the gates
+
+The bottom layer here is genuinely CMOS, so textbook cells apply as the generic construction - but ETA's own cell designs, B.E.S.T. circuits and cryostat controls were not published at gate level in sources read. Chip-specific facts and textbook-standard constructions are kept separate throughout.
+
+- CMOS gates at 77 K (chip-specific + textbook): Chip-specific: 1.25-micrometre CMOS arrays below 90 K, speed about doubled. Textbook-standard: NAND2 is two series NMOS plus two parallel PMOS (4 transistors), NOR2 the dual, inverter 2 transistors; everything reduces to such gates.
+
+- B.E.S.T. generator/checksum (textbook-standard): Textbook construction: LFSR of D flip-flops with XOR feedback taps for pseudo-random stimulus; MISR checksum register XORing captured state into flip-flops each clock. ETA polynomials, widths and seed handling beyond seed/checksum concept unpublished.
+
+- SRAM cell (textbook-standard): Textbook 6T cell: cross-coupled inverter pair (4 transistors) plus two access transistors, row decoder (AND/NOR tree), column muxes (transmission gates) and sense amplifiers. ETA local memory used 64K SRAM chips; their cell design unpublished.
+
+- DRAM cell (textbook-standard): Textbook 1T1C cell: one access transistor plus storage capacitor, refreshed periodically, sensed by differential sense amplifiers. ETA shared memory used 256K DRAM chips in 1-Mword modules; cell/refresh design unpublished.
+
+- SECDED logic (textbook-standard): Textbook construction: XOR trees generating check bits per 32 data bits (published ETA granularity), syndrome XOR tree and correction mux on read. ETA parity matrix unpublished.
+
+- Clock buffers/tree (textbook-standard): Textbook construction: cascaded inverter buffer trees sized for fanout, balancing path delays across the board. ETA clock-chip design and skew unpublished; per-board delay tuning is the published fact.
+
+- I/O pads and fiber drivers (chip-specific + textbook): Chip-specific: 284 pins per array (98 input-only, 140 selectable I/O, 4 B.E.S.T., 2 clock, 40 power/ground) and fiber-optic data pipes to I/O units. Textbook pad: ESD diodes, output inverter pair sized for line drive; optical device design unpublished.
+
+- Cryostat control (chip-specific, no gates published): Vacuum-jacketed vessel, several thousand feedthrough wires, closed-loop recondenser, automatic warm-up/cool-down and flow/pressure control (Carlson et al.). Controller logic, sensors and setpoints unpublished in sources read - stated plainly, not reconstructed.
+
+Chip-specific published: process, gate/pin counts, temperatures, heat-flux limit, memory chip sizes, SECDED granularity, cryostat architecture. Gate/transistor counts are textbook-standard CMOS labelled as such; ETA cell library and B.E.S.T./controller circuits unpublished.
+
+**Key numbers**
+
+- Identity/dates: ETA Systems (CDC spin-off announced 18 April 1983, spun off September 1983; chief architect Neil Lincoln); prototypes mid-1986, first delivery December 1986 (serial 1 shipped 31 Dec 1986 per FSU history, installation began 5 Jan 1987), formal announcement April 1987 at Florida State University; CDC closed ETA Systems 17 April 1989.
+
+- Models/clocks: four models, one architecture - air-cooled ETA-10P Piper 24 ns and ETA-10Q 19 ns (1-2 CPUs, single cabinet), liquid-nitrogen ETA-10E 10.5 ns (~95 MHz) and ETA-10G 7 ns (~143 MHz); E CPU count disputed (ETA overview says up to eight, 1986-88 tables say 1-4; G up to eight); 27:1 family performance range, over 40 configurations.
+
+- Peak performance (counting disputed): single-processor P 375 MFLOPS (ETA PUB-1232); eight-processor G quoted above 10,000 MFLOPS by ETA and 10.3 GFLOPS by Wikipedia, but about 9.1 GFLOPS in the ETA Systems account, which calls the 10 GFLOPS goal technically missed; per-CPU figures imply different ops/cycle conventions (linked triads, half-precision, scalar counted or not) - recorded as disputed, not resolved.
+
+- CPU board/technology: whole central processor on one 44-layer PCB, 16.5 x 22.5 in, 0.25 in thick (ETA manual; a 1986 CDC talk says 42 layers); about 240 chips per ETA/BCS packaging accounts vs 250 CMOS gate arrays in Wikipedia/BCS technology account, each 20,000 gates, 1.25-micrometre Honeywell VHSIC CMOS (commercial norm 3-5 micrometres); first-hand account recalls fewer than 150 logic chips of fewer than 20 types - chip-count basis disputed.
+
+- Cooling: E/G CPU boards immersed in liquid nitrogen at 77 K / -196 C (1986 talk says -194 C) in vacuum-jacketed cryostats (two CPUs per cryostat per first-hand account), closed-loop recondensing refrigeration, nucleate-boiling heat-flux limit about 12 W/cm2 (Carlson et al., IEEE 1989); speed gain about 2x over air (electron mobility factor 1.8 per Barkai et al.), not the potential 4x; memories not nitrogen-cooled.
+
+- Per-CPU state: 256 64-bit general/scalar registers, scalar unit register-to-register, vector unit memory-to-memory with two pipelines (logically four at 32-bit), instruction stack 64 x 64-bit words (Barkai fig. 3, OCR), 4 million 64-bit words (32 Mbytes) local SRAM, 512 bits/clock local bandwidth, SECDED per 32 bits; scalar and vector units and I/O operate in parallel.
+
+- Vector model: no vector registers; 64-bit descriptors (length 1-65,535 elements + address), contiguous vectors, bit/32-bit/64-bit types, two 64-bit results per clock per CPU (four 32-bit results, up to eight half-precision linked-triad operations per cycle per ETA manual); linked triads, shortstop buffer, overlapped startup (effective 16 cycles or less vs Cyber 205 50-60; first startup 70 or less, Barkai et al.).
+
+- Memory system: local 4 Mwords/CPU SRAM; shared DRAM selectable 64-2,048 Mbytes (ETA manual) / up to 256 million words (Barkai, Wikipedia), model ranges differ; communication buffer 0.5 or 1 million words; virtual address space 2^45 bytes, bit-addressable, page sizes 16/64 Kbyte small and 512 Kbyte large (ETA System V) - Barkai gives different page-size options and 2.2 trillion words; CPU-shared bandwidth 9.1 Gbit/s (BCS 1986) vs 91x10^9 bit/s (Barkai) - disputed.
+
+- I/O and software: 1-18 I/O units (model-dependent maxima 3/4/9/16 in one table), up to five channel processors each, fiber-optic data pipes to shared memory, Ethernet/TCP/IP/NFS; EOS (VSOS-binary-compatible, widely criticized, late) and ETA System V UNIX (AT&T System V Release 3 port, 1988, initially single-processor kernel); Fortran 77 with VAST-2 vectorizer, C compiler, multitasking library.
+
+- Sales/price/lineage: systems count disputed - 25 delivered (Wikipedia ETA10/Purdue) vs 7 liquid-cooled + 27 air-cooled = 34 sold at shutdown (Wikipedia ETA Systems); P priced under $1M (ETA manual; $995,000 P / $1.2M Q in a Reuters extract), 1986 UK pricing E series 3.6-8M pounds, G series 8.6-14.6M pounds (planned); installs FSU, John von Neumann Center, Purdue, Tokyo Institute of Technology (8-CPU, 1988), Meiji, Deutscher Wetterdienst; predecessor Cyber 205, planned ETA-30 (30 GFLOPS) never built.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) density-first CMOS - a whole supercomputer CPU on one board, years before CMOS was respectable for high performance, with liquid nitrogen as the speed multiplier and the same board spanning a 27:1 family; (2) descriptor-driven memory-to-memory streaming at scale - 65,535-element vectors, bit-vector data motion, linked triads, shortstop forwarding and overlapped startup fixing the Cyber 205's startup penalty; (3) testability as architecture - B.E.S.T. in every chip, fiber-optic I/O, huge shared memory with a communication buffer. Limits and tradeoffs: cooling bought only about 2x, not 4x, and imposed a cryogenic plant, thermal-cycle servicing and single-source VHSIC yield risk (7 ns slipped to 10.5 ns first delivery); memory-to-memory streaming re-streams intermediates and demands contiguity and compiler quality; scalar performance lagged Cray; EOS shipped late and poor, UNIX arrived in 1988 as a single-processor kernel, Fortran tooling lagged Japanese and Cray rivals, and some customers withheld payment or failed acceptance. Lineage: STAR-100 to Cyber 203/205 to ETA-10, the last CDC supercomputer; planned ETA-30 never built; CDC exited supercomputing in April 1989, remaining machines donated via SuperQuest. Successor systems at FSU and elsewhere were Cray Y-MPs, often in negotiated exchanges. One-line summary: the cold-CMOS culmination of CDC's memory-to-memory vector line - right technology, right density bet, failed software and parent company.
+
+**Honesty / disputes**
+
+Honesty notes: no ETA principles-of-operation or instruction-set manual was read - the primary vendor source is the 1988 PUB-1232 System Overview (marketing-level architecture, OCR-garbled in places, product table partly illegible), plus a 1986 CDC talk summarized in BCS minutes (pre-delivery, planned pricing/performance), Barkai et al. 1987 (two-column OCR, figures garbled; numbers taken from it are flagged), Carlson et al. 1989 abstract only, and Vacca's first-hand ETHW account (recollection, explicitly hedged). Disputes recorded, not resolved: peak GFLOPS and ops/cycle counting (10.3 vs about 9.1 vs above 10,000 MFLOPS), Model E CPU maximum (eight vs four), systems delivered/sold (25 vs 34), chips per board (240 vs 250 vs fewer than 150 logic), board layers (44 vs 42), nitrogen temperature (-196 vs -194 C), CPU-shared bandwidth (9.1 vs 91 Gbit/s), shared-memory and page-size ranges, first-delivery date (December 1986 shipment vs 5 January 1987 installation), and whether the 10 GFLOPS goal was met. Unpublished in sources read: pipe segment counts, buffer/shortstop depths, register-file ports, memory banking/refresh/arbitration, fiber line rate, B.E.S.T. circuit widths, cell library and transistor counts, cryostat controller detail, instruction encodings. Search-extract-only figures (Reuters pricing, IEEE slide table, Monte Carlo architecture summary) are recorded with null quotes and labelled as extracts, never upgraded to verified. Where this entry derives a number (clock frequencies from cycle times, Mbyte conversions), the fact record says derived and the quote is null. L3 parameters only where published; L4 textbook-standard CMOS labelled, never presented as ETA fact.
+
+**Fact records**
+
+129 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 97, 'unverifiable': 16, 'corrected': 4}); exact quotes live-read from ETA PUB-1232 Rev. A System Overview (1988, bitsavers, primary; OCR-garbled in places), BCS Fortran Specialist Group minutes 25 July 1986 App. C (pre-delivery CDC talk), Carlson et al. IEEE TED 1989 abstract via OSTI and Vacca ETHW first-hand account; Barkai et al. Computer Physics Communications 46 (1987) OCR mostly null-quote; FSU RCC history and Wikipedia secondary; table/list/search-extract/derived facts carry null quotes with notes, disputes recorded not resolved.
+
+### Texas Instruments ASC — Advanced Scientific Computer (1972)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Texas Instruments' ASC, first delivered in 1972 and placed into operational status during 1973, was with the CDC STAR-100 (already in the wiki) one of the first two vector supercomputers - and the first to reach a customer. Born in 1966 as the Advanced Seismic Computer for TI's Geophysical Service seismic work, it paired a central processor of one to four reconfigurable, eight-section arithmetic pipelines (60 ns design cycle, one result per cycle per pipe) with a peripheral processor of eight time-shared virtual processors running the operating system and I/O, both wrapped around a single shared central memory reached through a 256-bit octet crossbar memory control unit. Vector instructions were memory-to-memory: a vector parameter file described up to three dimensions of addressing, memory buffer units streamed operand octets in and result octets out, and the same pipes executed scalar instructions, up to twelve in flight per pipe. An auto-vectorizing Fortran compiler (NX) was part of the bet from the start - a DO loop was meant to become a vector instruction with no source change. Only a handful were built (sources disagree: six produced per architect Harvey Cragon, seven installed in secondary accounts), for seismic processing, ballistic-missile defense, weather forecasting and plasma physics, before the Cray-1 (already in the wiki) reset the market in 1975-76 and TI exited.
+
+Why it matters: the ASC is where vector processing starts as a delivered product. TI's 1966 insight, in Cragon's telling, was that the Fortran DO loop was an automatic invocation of a vector instruction - so the machine and an auto-vectorizing compiler were designed together, years before that pairing became the industry template. Architecturally it made three choices that echo ever since: memory-to-memory streaming vectors described by a parameter file (the ancestor of descriptor-driven streaming in the STAR-100 and, much later, the ETA-10, both already in the wiki); a single reconfigurable arithmetic pipeline whose eight sections are reconnected per operation instead of Cray-style dedicated pipes; and a hard split between a number-crunching central processor and eight small virtual processors absorbing operating-system and I/O overhead around one shared, crossbar-connected memory, in the CDC 6600 tradition (see Scoreboarding (CDC 6600) and SIMD & Vector Processing, both already in the wiki). Its limits instruct too: every operand round-tripped through memory, startup and software immaturity hurt (Holland seismic throughput rose from 0.01 to about 100 miles per hour on compiler/OS fixes), ECL packaging reliability plagued checkout, and only six or seven systems (sources disagree) were built. The Cray-1's vector registers then showed the faster answer. Compare the CDC STAR-100 for the rival first-generation memory-to-memory design, the Cray-1, Cray X-MP/Y-MP and Cray-2 for the register-vector line, and the ETA-10 for memory-to-memory streaming's last, cryogenic stand - all already in the wiki.
+
+**Building blocks**
+
+- Central processor pipes (1-4 x MBU + AU): The number cruncher: one instruction processing unit feeding one to four identical pipes, each a memory buffer unit paired with a 64-bit arithmetic unit and its own memory port. Scalar and vector instructions share the pipes; up to twelve scalar instructions in flight per pipe, one vector result per 60 ns cycle per pipe.
+
+- Reconfigurable arithmetic unit (8 sections): The special piece: receiver register, exponent subtract, align, add, normalize, multiply, accumulate and output sections reconnected per instruction into the pipeline that operation needs - floating add and fixed multiply traverse different section chains in the same hardware, instead of dedicated pipes per operation.
+
+- Memory buffer units (octet double buffers): Per-pipe streaming engines: X and Y input and Z output double buffers of eight 32-bit words, operand look-ahead requesting memory ahead of need, address generation from the vector parameter file, and Z-to-X/Y forwarding so scalar operands already buffered skip the memory round trip.
+
+- Instruction processing unit (IPU): Fetches instructions in 8-word octets through its own memory port (two octet buffers), decodes, develops effective and branch addresses, resolves scalar hazards and register conflicts, routes instructions to pipes, and transmits vector parameters to the MBUs. Four of the 12/20/36 instruction positions live here.
+
+- Registers + vector parameter file: 48 32-bit registers (16 base address, 16 arithmetic, 8 index, 8 vector parameter per Watson; split disputed) and a compiler-built parameter table describing each vector: starting addresses, signed increments, 16-bit lengths to 65,535, three dimensions of addressing in a single instruction.
+
+- Memory control unit + central memory: One shared memory for everything: a two-way 256-bit octet crossbar between eight processor ports and nine memory buses, eight-way interleaving, map/protect registers and SECDED; fast bipolar memory (160 ns cycle) in front of a slower MOS extension, 24-bit address space.
+
+- Peripheral processor (8 virtual processors): The master: eight virtual processors time-sharing one execution unit in sixteen 85 ns slots, each with its own registers and program counter, running GPOS, I/O and job control by polling through a 64-register communications file, while the central processor crunches as its slave.
+
+- Storage, channels and NX compiler: Head-per-track disks (25M words, about 500K words/s per module, shortest-access-time-first scheduling), positioning-arm disks, TI-980 data concentrator for terminals and remote links - and the NX auto-vectorizing Fortran compiler that turned unmodified DO loops into vector instructions and split them across pipes.
+
+**The piece that makes it special**
+
+The special piece is the reconfigurable arithmetic pipeline married to a vectorizing compiler: one eight-section pipe whose sections are reconnected for each operation (floating add, fixed multiply, dot product each traverse a different chain), fed memory-to-memory octet streams described by a compiler-built vector parameter file, so an unmodified Fortran DO loop becomes a single streaming instruction. TI chose this over both ILLIAC IV-style replicated processors and Cray-style dedicated pipes, betting that hardware generality plus compiler intelligence would beat both - the bet that defines the ASC and anticipates reconfigurable and descriptor-streaming designs decades later.
+
+**The architecture**
+
+The mechanism is a compiler-visible streaming machine. A Fortran DO loop (or nest of up to three loops) is compiled by NX into one vector instruction plus a vector parameter file entry holding starting addresses, signed increments and lengths (16-bit fields: length to 65,535, increment magnitude effectively to 32,767); VECTL loads the parameter file, VECT reuses it. The instruction processing unit, fetching 32-bit instructions in 8-word octets through its own memory port, decodes the instruction, checks scalar hazards, and hands vector parameters to the memory buffer units; software, not hardware, partitions the vector across the installed pipes, with FORK/JOIN directives marking parallel and sequential regions and the compiler - not the hardware - responsible for vector hazards. Each memory buffer unit then generates addresses from the parameters, requests operand octets ahead of need (look-ahead), and double-buffers them in X and Y octet buffers while results collect in Z; scalar operands already sitting in Z can be forwarded straight back to X or Y without a memory trip. Inside the arithmetic unit the eight sections are configured for the operation: floating add runs receiver register -> exponent subtract (7-bit) -> align (hexadecimal floating point, shifts in multiples of four) -> add -> normalize -> output, while fixed multiply runs receiver -> multiply (32x32 in one cycle, carry-save pseudo-sum and pseudo-carry) -> add -> accumulate -> output, and dot product keeps its running total in the accumulate section so the read-after-write chain never leaves the pipe. After a startup of roughly as many cycles as sections in use, one result emerges per 60 ns cycle per pipe and streams back through the memory control unit crossbar into shared memory, while the eight peripheral-processor virtual processors - time-sliced in 85 ns slots, polling rather than taking interrupts - run GPOS, schedule jobs, drive head-per-track disks and keep the pipes fed.
+
+**How work flows through it**
+
+- 1. Compile the loop: NX Fortran recognizes array operations in standard Fortran DO loops (nests to three deep) and emits one vector instruction plus a vector parameter file entry: starting addresses, signed increments, lengths; FORK/JOIN directives mark what may run across pipes.
+
+- 2. Peripheral processor stages the job: Eight virtual processors run GPOS, schedule the job, drive head-per-track disks and channels, and dispatch the central processor as slave; coordination flows through the 64 communications registers, by polling, essentially without interrupts.
+
+- 3. IPU fetches and routes: The instruction processing unit pulls 32-bit instructions in 8-word octets, decodes, develops addresses, resolves scalar hazards, and routes scalar instructions to pipes while handing vector parameters to the memory buffer units (VECTL loads, VECT reuses).
+
+- 4. Octets stream in: Each MBU generates addresses from the parameters, looks ahead, and double-buffers operand octets in X and Y buffers through the 256-bit MCU crossbar from interleaved central memory, sustaining the pipe without exposing memory latency.
+
+- 5. Reconfigured pipe computes: The arithmetic unit's eight sections are connected for the operation - receiver, exponent subtract, align, add, normalize, output for floating add; multiply, add, accumulate for dot product - and after startup one result emerges per 60 ns cycle per pipe.
+
+- 6. Results stream back: Result octets collect in Z buffers and write back through the crossbar to shared memory (or forward Z-to-X/Y for scalar reuse); the compiler has already partitioned the vector across pipes, and the PP overlaps the next job's I/O meanwhile.
+
+**Inside the signature blocks (Level-2)**
+
+#### Reconfigurable arithmetic pipeline with octet streaming (AU + MBU)
+
+**Internal organisation:** Sub-blocks (Watson 1972; Watson and Carr 1974; Edinburgh pipeline account): per pipe, a memory buffer unit with three double octet buffers - X and Y for input, Z for output, eight 32-bit words per buffer - plus address-generation counters driven by the vector parameter file and operand look-ahead logic; and a 64-bit arithmetic unit of eight exclusive sections, each able to output every 60 ns: (1) receiver register (cable delay from MBU forms an effective extra stage), (2) exponent subtract (7-bit, also reused for comparisons), (3) align (right shifts in multiples of four for hexadecimal floating point; fixed-point shifts take two passes), (4) add, (5) normalize (finds the most significant hex digit group, updates exponent), (6) multiply (32x32 in one cycle, carry-save pseudo-sum/pseudo-carry out), (7) accumulate (running total for dot product), (8) output. Sections are connected per instruction configuration established at vector start; the instruction processing unit holds four pipeline levels and each MBU-AU pair eight, 12/20/36 instruction positions for 1/2/4 pipes. Vector parameter fields: 16-bit loop length (to 65,535), 16-bit signed address increment, at most 511 vector instructions per program (NRL guide, OCR). Finer internal partitioning, buffer control and section interconnect switching detail are unpublished in sources read.
+
+**Trace:** A VECTL instruction loads the vector parameter file entry the compiler built for, say, a 5,000-element floating add Z(I,J,K)=X(I,J,K)+Y(I,J,K): three nested loops collapsed into one instruction with three dimensions of addressing. 2. Look-ahead fetch: The MBU computes operand addresses from base plus signed increments and requests X and Y octets ahead of need through its own MCU port; double buffers fill while the previous instruction still drains. 3. Receiver and exponent subtract: Operand pairs enter the receiver register one per 60 ns cycle; the exponent subtract section computes the 7-bit exponent difference (hexadecimal floating point, bias 64) and determines the larger mantissa. 4. Align and add: The align section shifts the smaller mantissa right by a multiple of four bits in one cycle; the add section sums the aligned fractions - meanwhile the next pairs are already in receiver and exponent subtract. 5. Normalize and output: Normalize locates the most significant hexadecimal digit, shifts, and adjusts the exponent; results pass through output into the Z octet buffer, one per cycle after a startup of about as many cycles as sections used. 6. Write back / accumulate variant: Z octets stream back through the crossbar to central memory. For dot product the chain instead runs multiply -> add -> accumulate, the running total staying in the pipe so no read-after-write memory chain forms; matrix multiply is one dot-product instruction with complex indexing.
+
+**Bottleneck relieved / created:** Relieves: instruction-issue and scalar-loop overhead - one instruction plus parameter file replaces load/operate/increment/test/branch per element, operand look-ahead and octet double buffering hide central-memory latency, and one reconfigurable pipe serves every operation instead of idle dedicated units. Creates: total dependence on memory bandwidth and compiler quality - every operand and result round-trips through shared memory (no vector registers, no chaining in the later Cray sense), short vectors pay pipeline startup plus parameter setup, vector hazards are the compiler's problem, conditional loops often refuse to vectorize, and early software immaturity, not hardware, was the binding constraint (Holland seismic throughput improved about 10,000x through OS and compiler fixes alone, per Cragon).
+
+**Governing numbers:** 60 ns design cycle (80 ns in the 1979 NRL two-pipe guide - disputed); one result/cycle/pipe, 15 ns average per result at four pipes; eight AU sections, 64-bit datapath, 7-bit exponent subtract, 32x32 multiply in one cycle, double-length multiply one result per three cycles (Edinburgh), division iterative; X/Y/Z double octet buffers (8 words each); vector length to 65,535, signed increment field 16 bits, max 511 vector instructions/program; 12 scalar instructions in flight per pipe, 12/20/36 positions at 1/2/4 pipes; peak counting disputed (16.7M results/s/pipe derived vs about 20 MFLOPS secondary, 48M flops/s two-pipe NRL).
+
+**Sources:** Watson, The TI ASC: A Highly Modular and Flexible Super Computer Architecture, AFIPS Fall Joint Computer Conference 1972, pp. 221-228 (reprinted in Bell et al., Computer Structures, ch. 45); Watson and Carr, Operational Experiences with the TI Advanced Scientific Computer, National Computer Conference 1974; Edinburgh pipeline account of the ASC arithmetic unit; Brooks, Brock and Miller, NRL Memorandum Report 4102 (1979), OCR text.
+
+#### Memory control unit octet crossbar and shared central memory
+
+**Internal organisation:** Sub-blocks (Watson 1972; Watson and Carr 1974): the memory control unit as a two-way, 256-bit-per-channel (8-word octet) parallel access traffic net - in museum wording an eight-way full crossbar - between eight independent processor ports (IPU, one per pipe, peripheral processor, channel controllers) and nine memory buses, the first eight providing eight-way interleaving and the ninth serving the central memory extension; a patch board sets address decoding and the interleaving pattern; port expanders give 1:4 expansion at about 10 percent bandwidth degradation (80M to about 72M words/s) for low-bandwidth devices, priorities fixed or distributed by patch-card wiring. Map registers translate per-program page addresses (page sizes 4K to 256K words, four sizes per system, page zero denied for protection) and protect registers (three bounds pairs for read/write/execute) enforce intra-user protection, both without execution-time penalty. Behind the crossbar: high-speed semiconductor (bipolar, per Cragon) modules, 160 ns cycle / 140 ns read, 16K-128K words per module, 128K to 1M words configured, Hamming single-error-correct/double-error-detect per 32-bit word; and an optional MOS extension (about 1 microsecond) in the same 24-bit address space, block-transferred at 40M words/s under PP control. Watson describes the MCU as asynchronous by design; Cragon records the asynchronous plan was regretted and redesigned for synchronous operation - recorded as disputed. Arbiter circuits, queue depths and crossbar switch implementation are unpublished in sources read.
+
+**Trace:** A pipe's MBU, the IPU, the peripheral processor or a channel controller presents an octet request on its own 256-bit port; every port can reach all of central memory. 2. Map and protect: The program's page address is translated by map registers to a physical page (discontiguous pages are normal; page zero references are denied and the processor notified), and bounds registers check read/write/execute permission. 3. Interleave decode: The patch-board-set decoding steers the octet to one of eight interleaved memory modules (or the ninth extension bus), spreading consecutive octets across modules so streams do not serialize on one bank. 4. Crossbar transfer: The two-way traffic net moves the full 256-bit octet - eight 32-bit words with Hamming check bits - between port and module; at the design maximum a port sustains 80M words/s, 640M words/s aggregate, beyond contemporary memory speed. 5. Error check: Hamming code corrects single-bit and detects double-bit errors per 32-bit word on every transfer (extension memory: single-bit correction at the 8-word level). 6. Extension staging: Cold data lives in the MOS extension inside the same address space; the peripheral processor initiates block transfers to high-speed memory at 40M words/s, specifying source, destination and length, and is notified on completion.
+
+**Bottleneck relieved / created:** Relieves: the shared-memory contention bottleneck of a multiprocessor - eight full-bandwidth ports, octet transfers, eight-way interleaving and look-ahead buffering let pipes, instruction fetch, OS processors and channels all stream concurrently, with mapping/protection making the shared store safe for multiprogramming. Creates: a very wide, expensive crossbar and memory system whose 640M words/s design capacity outran the memories behind it (160 ns modules), patch-board-configured interleaving, and a single shared store every subsystem contends for - the bandwidth wall that memory-to-memory vector machines never escaped and that Cray-1 vector registers were designed to avoid.
+
+**Governing numbers:** 8 processor ports, 9 memory buses, 256-bit octet channels, 80M words/s per port maximum, 640M words/s total; port expander 1:4 at about 10 percent degradation (about 72M words/s); 24-bit address space (16M words); high-speed memory 160 ns cycle, 140 ns read, modules 16K-128K words, configured 128K-1M words, typically eight modules; extension about 1 microsecond MOS, block transfer 40M words/s; page sizes 4K-256K words (four per system); SECDED per 32-bit word. Crossbar arbiter/queue parameters unpublished.
+
+**Sources:** Watson, AFIPS FJCC 1972 (Bell et al. reprint, Central Memory section); Watson and Carr, NCC 1974; Cragon, The History of the Advanced Scientific Computer, 21 May 1984 (bitsavers text, OCR artifacts retained); Computer History Museum catalogue entry 102691713 (secondary, crossbar wording).
+
+**Down to the primitives (Level-3)**
+
+#### Reconfigurable arithmetic pipeline with octet streaming (AU + MBU)
+
+A streaming pipe built from octet FIFO buffers, address counters, a sectioned arithmetic pipeline and bypass muxing: parameters only where Watson, the Edinburgh account or the NRL guide publish them; the vector parameter file is the descriptor store and there is deliberately no vector register file.
+
+- X/Y/Z octet double buffers (FIFOs): Three double buffers per pipe, one 8-word octet per buffer: X and Y stage input operand streams, Z collects results; double buffering sustains full-rate flow despite memory conflicts. Exact depth beyond double-octet and control unpublished.
+
+- Operand look-ahead + address counters: MBU counters step addresses by signed 16-bit increments across up to three dimensions from parameter-file bases, requesting octets before need; length counters run to 65,535. Counter widths beyond the published fields unpublished.
+
+- Vector parameter file (descriptor store): Compiler-built table per vector instruction: starting addresses, increments, lengths; VECTL loads it, VECT reuses it; at most 511 vector instructions per program (NRL). Entry format beyond 16-bit length/increment fields unpublished in sources read.
+
+- Section interconnect mux network: Muxing that reconnects the eight arithmetic sections per instruction configuration - floating add, fixed multiply and dot product traverse different chains through the same sections. Switch implementation and reconfiguration time unpublished.
+
+- Align/normalize barrel shifters: Align shifts mantissas right by multiples of four in one cycle (hexadecimal floating point); normalize finds the most significant hex digit group and shifts left, updating the exponent with its own adder. Fixed-point shifts take two passes.
+
+- Multiplier array + carry-save adder tree: 32x32 multiplication in one clock, emitting 64-bit pseudo-sum and pseudo-carry that the add section resolves; double-length multiply needs three such passes, one result per three cycles. Array organization unpublished.
+
+- Accumulate register + feedback adder: Holds the dot-product running total inside the pipe, adding each product in proper bit position and avoiding scalar read-after-write stalls; also serves other running-total instructions. Width beyond 64-bit datapath unpublished.
+
+- IPU hazard scoreboard + routing FSM: Four IPU levels decode, develop addresses, resolve scalar hazards/register conflicts and route instructions to pipes (12/20/36 positions at 1/2/4 pipes); Prepare-to-Branch gives advance branch targets. Scoreboard structure unpublished.
+
+Published: buffer count/size, section list and rates, exponent width, multiplier rate, parameter-field limits, instruction positions. Unpublished in sources read: interconnect switch design, hazard-scoreboard structure, counter widths beyond parameter fields, startup cycle accounting per operation, divide iteration detail.
+
+#### Memory control unit octet crossbar and shared central memory
+
+A wide crossbar in front of interleaved semiconductor banks, with map/protect translation, Hamming check logic and patch-configured decode: the primitive-level picture is arbiters, mux trees, SRAM-like banks and comparators, parameters only where published.
+
+- Octet crossbar / traffic net (8 ports x 9 buses): Two-way 256-bit-per-channel network giving every processor port full access to all memory; museum wording: eight-way full crossbar, all ports simultaneous. Switch/arbiter circuit design unpublished.
+
+- Port arbiters + expanders: Resolve contention at memory ports; expanders fan one port to four lower-bandwidth devices at about 10 percent bandwidth cost, priority fixed or distributed by patch-card wiring. Arbiter algorithm detail unpublished.
+
+- Interleaved memory banks (8 modules): High-speed modules typically eight equal units for eight-way interleaving, 160 ns cycle / 140 ns read, 16K-128K words each; patch board sets decode/interleave pattern. Bank-internal organization unpublished.
+
+- MOS extension banks: About 1-microsecond semiconductor extension in the same address space (early Intel 1103-class devices per Cragon), block-transferred at 40M words/s. Capacity limits and refresh detail unpublished.
+
+- Map registers (page translation): Per-program page maps convert program page addresses to physical pages with no execution-time penalty; page sizes 4K-256K words, four sizes per system; page zero denied. Register count/format unpublished.
+
+- Protect bounds comparators: Three pairs of bounds registers delimit read, write and execute areas; out-of-bounds references are denied and the processor notified. Comparator implementation unpublished.
+
+- Hamming SECDED check logic: Single-bit correction and double-bit detection per 32-bit word on every octet transfer; extension memory corrects at the 8-word level. Check-bit count/layout unpublished.
+
+- Communications register file (64 x 32-bit): The coordination primitive the crossbar serves: 2,048 bits of status/control state sensed and manipulated by the eight virtual processors, coupling CP, VPs and channel controllers by polling. Access arbitration unpublished.
+
+Published: port/bus counts, channel width, bandwidth maxima, memory timings/capacities, page-size range, ECC strength, CR file size. Unpublished in sources read: arbiter circuits, queue depths, map-register count, crossbar switch cells, memory chip organization.
+
+**Down to the gates (Level-4)**
+
+#### Reconfigurable arithmetic pipeline with octet streaming (AU + MBU)
+
+Gate-level view separating ASC specifics (a new ECL family, published section structure) from textbook-standard ECL construction, labelled as such. This is a 1972 bipolar machine: no CMOS cells, no 6T SRAM in the logic; TI published no gate-level design for the pipe in sources read.
+
+- ECL logic family (chip-specific): Logic is emitter-coupled logic: Cragon records a new ECL family developed for the ASC whose power dissipation and packaging caused major reliability problems; secondary shorthand says 20-gate ECL ICs originally developed for ILLIAC IV (disputed). Gate counts, delays and power per gate unpublished in sources read.
+
+- ECL OR/NOR gate (textbook-standard): Textbook construction: a differential pair of bipolar transistors steering a near-constant tail current between input side and reference side, collector resistors setting a small (about 0.8 V) swing that never saturates, emitter-follower outputs giving OR and NOR simultaneously. Extra inputs are parallel transistors. Not an ASC-published cell design.
+
+- Octet buffer registers (textbook-standard): Textbook construction: banks of ECL latches/flip-flops - cross-coupled differential pairs with emitter-follower outputs - organized as double-buffered octet registers with pointer/control FSMs. ASC buffer cell design unpublished.
+
+- Address/length counters (textbook-standard): Textbook construction: synchronous binary counters of ECL toggle flip-flops with AND-OR carry gating, plus zero/limit comparators (XOR/NOR trees) terminating streams; signed-increment addition is a two's-complement adder. ASC counter design unpublished.
+
+- Align/normalize shifters (textbook-standard): Textbook construction: mux trees of ECL current switches selecting shifted mantissa versions (multiples of four bits for hex alignment), priority-encoder logic finding the leading hex digit for normalize. ASC shifter circuit unpublished.
+
+- Multiplier array (textbook-standard): Textbook construction: partial-product AND array (in ECL, wired current-switch AND-OR) reduced by carry-save full-adder trees - each full adder XOR/AND/OR functions - emitting pseudo-sum/pseudo-carry. ASC multiplier organization unpublished.
+
+- Exponent subtractor/comparator (textbook-standard): Textbook construction: 7-bit two's-complement subtractor (full-adder chain) whose sign/magnitude outputs both set alignment shift and serve greater/less/equal comparisons, as the Edinburgh account describes functionally. Circuit detail unpublished.
+
+- Section interconnect switches (textbook-standard): Textbook construction: ECL mux/current-switch networks steering 64-bit section outputs to the next configured section, control state loaded at vector start. Whether ASC switching was electronic muxing or fixed per-operation paths is unpublished in sources read.
+
+ASC-specific: ECL technology, eight-section structure, published widths/rates, reliability history. Everything gate-level below that is textbook-standard ECL construction, labelled as such, never an ASC fact; no transistor counts for ASC cells are published in sources read.
+
+#### Memory control unit octet crossbar and shared central memory
+
+Gate-level view of the crossbar and memory: ASC specifics are the published widths, timings and memory technologies (bipolar high-speed, MOS extension); switch, arbiter and cell constructions below are textbook-standard for the era, labelled as such.
+
+- Crossbar switch cells (textbook-standard): Textbook construction: per-bit ECL current-switch muxes selecting among port/bus sources, 256 bits wide per channel, with arbiter FSMs granting octet transfers. ASC switch-cell and arbiter design unpublished.
+
+- Bipolar memory banks (chip-specific technology): High-speed central memory is semiconductor, bipolar per Cragon (first installed May 1972), 160 ns cycle / 140 ns read, replacing the originally planned thin-film memory. Cell design, chip size and sense-amplifier detail unpublished in sources read.
+
+- MOS extension memory (chip-specific technology): Extension memory is MOS, about 1 microsecond, among the earliest uses of the 1K Intel 1103 device per Cragon. Textbook construction of such DRAM: one-transistor/one-capacitor cells with row decoders, sense amplifiers and refresh - labelled generic, not ASC-published.
+
+- Map/protect registers (textbook-standard): Textbook construction: register arrays of ECL latches holding page translations and bounds, magnitude comparators (subtractor sign logic) checking each reference against read/write/execute limits. ASC register counts and circuits unpublished.
+
+- Hamming check logic (textbook-standard): Textbook construction: XOR trees generating/checking Hamming parity over each 32-bit word, syndrome decoder (AND-OR network) locating and flipping a single erroneous bit. ASC code layout unpublished.
+
+- Patch-board decode (chip-specific): Interleaving pattern and address decoding are set by a patch board inside the MCU, and expander priority mode by patch-card wiring - configuration by physical wiring, era-typical and published. Wiring detail unpublished.
+
+- CR file registers (textbook-standard): Textbook construction: 64x32-bit latch array with per-virtual-processor read/write muxing and bit set/clear/sense logic for polling coordination. ASC cell/access design unpublished.
+
+- Clock and cable interface (textbook-standard): Textbook construction: ECL emitter-follower line drivers/receivers over terminated cables; cable delay between MBU and AU effectively forms a pipeline stage (Edinburgh). ASC clock distribution and termination detail unpublished; MCU synchronous/asynchronous history disputed.
+
+ASC-specific: octet widths, port/bus counts, bipolar/MOS memory technologies and timings, patch-board configuration. Gate/cell constructions are textbook-standard era practice, labelled as such; ASC published no cell-level memory or crossbar design in sources read.
+
+**Key numbers**
+
+- Identity/dates: Texas Instruments ASC, begun early 1966 (task force January 1966; Harvey Cragon, Joe Watson et al.), originally Advanced Seismic Computer, renamed Advanced Scientific Computer; prototype checkout completed spring 1971, first delivered 1972 (Watson and Carr, 1974), operational status during 1973; System 2 shipped to Holland November 1972, GFDL four-pipe system delivered April 1974.
+
+- First-vector claim: with the CDC STAR-100 (introduced 1974), one of the first two vector supercomputers; ASC reached delivery first (1972). Secondary shorthand that the STAR-100 was introduced in the same year as the ASC is wrong - recorded as corrected.
+
+- Pipes/clock: one to four execution pipes (Watson allows three; a museum account says 1, 2 or 4, most two-pipe, only one four-pipe built - GFDL); 60 ns design cycle, one vector result per cycle per pipe, average 15 ns per result four-pipe; a 1979 NRL guide gives 80 ns for its two-pipe machine - clock recorded as disputed/evolved, not flattened.
+
+- Peak performance (counting disputed): one result per 60 ns is 16.7M results/s per pipe (66.7M four-pipe, matching Watson and Carr's table figure of 64M within OCR uncertainty); secondary accounts quote about 20 MFLOPS one-pipe and the NRL guide up to 48M floating-point operations/s for a two-pipe machine - operation counting (dot product, double length) differs, recorded as disputed.
+
+- Arithmetic unit: 64-bit parallel, eight reconfigurable sections (receiver register, exponent subtract, align, add, normalize, multiply, accumulate, output), each outputting every 60 ns; hexadecimal floating point, exponent biased by 64; 32x32 multiply in one cycle with carry-save output; double-length multiply three cycles per result (Edinburgh account), division iterative and slower.
+
+- Registers/instructions: 48 32-bit registers - 16 base address, 16 arithmetic, 8 index, 8 vector parameter (Watson; museum account says 16 arithmetic, 16 base, 16 vector - disputed); 32-bit instructions, 16/32/64-bit operands; VECT/VECTL vector entry, three dimensions of addressing in one vector instruction, parameter-file length field 16 bits (to 65,535), at most 511 vector instructions per program (NRL guide).
+
+- Memory system: MCU two-way 256-bit (8-word octet) crossbar, eight processor ports, nine memory buses, eight-way interleaving, 24-bit address space (16M words), maximum 80M words/s per port and 640M words/s total (beyond contemporary memories); high-speed semiconductor memory 160 ns cycle / 140 ns read, 128K to 1M words configured, Hamming SECDED per 32-bit word; MOS extension about 1 microsecond, block transfer 40M words/s; page sizes 4K-256K words, map and protect registers.
+
+- Peripheral processor: eight virtual processors sharing one execution unit, ROM and memory buffer, time distributed in sixteen 85 ns cycles (two slots per VP per about 1.4 microseconds when equal), typical instruction two 85 ns cycles; up to 4K words of ROM; 64 communications registers (2,048 bits) coordinating CP, VPs and channels; polling-based, essentially interrupt-free by design (Cragon).
+
+- Technology/software: new ECL circuit family developed for the ASC (Cragon) - secondary shorthand says 20-gate ECL ICs originally developed for ILLIAC IV, recorded as disputed; ECL power/package reliability was a major checkout problem (153 of 378 failures in one 1971 period). Software: GPOS operating system in the PP, NX optimizing auto-vectorizing Fortran (about 1,500 lines/min in the NRL guide), FX fast compiler (about 20,000 lines/min), vector math library.
+
+- Systems/lineage: count disputed - six produced, three still in service in May 1984 (Cragon) vs seven installed/built in secondary accounts; known systems: #1/1A TI Austin seismic, #2 Shell Holland, #3 Army ABMDA Huntsville (later Vicksburg), #4 NOAA GFDL Princeton (only four-pipe), #5/#6 TI Austin seismic, #7 Naval Research Lab (secondary list). Last bid lost to Cray spring 1976; TI exited. Lineage: CDC 6600 peripheral-processor idea and ILLIAC IV considered and rejected; rival STAR-100, successor paradigm Cray-1 vector registers.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the vector instruction as a compiler target - NX auto-vectorized unmodified Fortran DO loops into parameter-file-described streaming instructions, with software partitioning work across pipes; (2) one reconfigurable eight-section arithmetic pipeline serving scalar and vector, add and multiply and dot product, instead of dedicated pipes; (3) system balance around shared memory - octet crossbar MCU, eight polling virtual processors absorbing OS/I/O, head-per-track disks, so the pipes rarely starve. Limits and tradeoffs: memory-to-memory streaming pays a full memory round trip per operation with no vector registers or chaining, so bandwidth and startup bound real codes; short or conditional loops vectorize poorly; the compiler/OS took years to mature (Holland seismic throughput rose about 10,000x on software fixes); ECL power and packaging reliability hurt checkout and cost (a $40M AEC bid lost to CDC's $22M; the STAR contract went at $6.6M, per Cragon); and the market was tiny - six systems produced per Cragon, seven installed per secondary accounts - so when the Cray-1's registers and 12.5 ns cycle arrived, TI exited after a final lost bid in spring 1976. Lineage: descends from CDC 6600 peripheral processors and seismic-processing needs, ILLIAC IV considered and rejected; rival and fellow first-generation vector machine CDC STAR-100, then the register-vector Cray-1 line and, at the far end of memory-to-memory streaming, the ETA-10 - all already in the wiki.
+
+**Honesty / disputes**
+
+Honesty notes: primary sources read live are Watson's 1972 AFIPS architecture paper (Bell et al. reprint), Watson and Carr's 1974 operational paper (Scribd OCR of the CHM copy), Cragon's 1984 first-hand history (bitsavers OCR text), the Edinburgh arithmetic-pipeline account, and the 1979 NRL vectorization guide (DTIC OCR, heavily garbled); no TI principles-of-operation or instruction-set manual was read, so instruction encodings, parameter-file entry format beyond published fields, hazard-scoreboard and arbiter circuits, ECL gate counts/delays and memory chip organization are stated as unpublished. Disputes recorded, not resolved: systems built (six per Cragon vs seven secondary), clock (60 ns design vs 80 ns NRL machine), peak MFLOPS counting (16.7M results/s/pipe derived vs about 20 MFLOPS secondary vs 48M flops/s two-pipe NRL), register split (16/16/8/8 vs 16/16/16), pipe configurations (three allowed vs 1/2/4 only, most two-pipe), ECL origin (new family for ASC vs 20-gate ILLIAC IV parts), MCU asynchronous design vs synchronous redesign, System 2 delivery (shipped November 1972 vs delivered early 1973), and first-delivery shorthand (1970/1971 claims vs first delivered 1972, operational 1973). Corrections vs secondary shorthand: STAR-100 was not introduced the same year (1974, not 1972); the MCU is not a cache controller over core memory - it crossbars ports to bipolar/MOS semiconductor memory; the 48 registers include no vector data registers; look-ahead is in the MBUs, not a scalar-register prefetcher.
+
+**Fact records**
+
+127 fact records appended to fact-records.json in the same run ({'disputed': 9, 'verified': 98, 'unverifiable': 16, 'corrected': 4}); exact quotes live-read from Watson AFIPS 1972 architecture paper (Bell reprint, primary), Watson & Carr NCC 1974 operational paper (Scribd OCR of CHM copy), Cragon 1984 first-hand history (bitsavers OCR), Edinburgh AU pipeline account and NRL Report 4102 (1979, DTIC OCR); CHM catalogue and Wikipedia secondary; table/list/search-extract/OCR/absence facts carry null quotes with notes, disputes recorded not resolved. L4 is era-appropriate bipolar ECL textbook construction labelled as such, no CMOS cells claimed.
+
+### CDC Cyber 205 — Memory-to-Memory Vector Pipelines, Second Generation (1981)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Control Data's Cyber 205, announced in 1980 and first received by the UK Meteorological Office at Bracknell in 1981, was the second-generation form of CDC's memory-to-memory vector idea: no vector registers, operands described by length-and-address descriptors and streamed from a large banked central memory through one, two or four segmented floating-point pipelines and straight back to memory. It fixed the STAR-100's two famous weaknesses, a slow scalar unit and slow memory, with a 20 ns clock, a strong five-unit scalar processor with 256 general registers and shortstop forwarding, 80 ns bipolar semiconductor memory in 512-bit superwords, and data-motion instructions (gather, scatter, compress, merge, control-store) up to 32 times faster than before. A two-pipe machine peaked at 100 MFLOPS on 64-bit linked triads' single operations, 200 MFLOPS counting the linked multiply-add, and 400 MFLOPS at 32 bits; four pipes doubled those figures. The price was startup: about 51 cycles before a vector add streamed, so short vectors and scalar-heavy codes fell far below peak, as FSU's 17 MFLOPS LINPACK on a 200 MFLOPS machine showed. Renamed Series 400 in 1983 beside a Series 600, it seeded ETA Systems and the ETA-10, and stands as the mature, commercially real form of the architecture Cray's register vectors beat. Added: 2026-12-24. Its two-pipe form was the common installation; the four-pipe catalogue maximum was rarely, perhaps once, installed.
+
+Why it matters: the Cyber 205 is the controlled experiment in vector architecture. CDC and Cray agreed vectors were the future and disagreed on where vectors should live: Cray put 64-element chunks in registers close to the functional units, CDC left whole arrays in memory and built a streaming engine to feed pipes directly from banked memory. The 205 shows that bet at its best - enormous vectors in one instruction, no register-capacity strip-mining, a rich Iverson-style data-motion set for sparse and conditional work, virtual memory and a serious scalar processor beside the pipes - and at its limit: every operation round-trips through memory, startup is about fifty cycles, and real Fortran with short inner loops, strides and scalar fractions ran at a small fraction of peak. Weather centres that restructured codes around long contiguous vectors (the Met Office global model above all) got transformative speed; general workloads did not. It also matters as lineage: STAR-100 to Cyber 203 to Cyber 205 to ETA-10 is one continuous descriptor-streaming architecture, and the 205's ECL LSI, banked bipolar memory and stream arbitration are the engineering that made that line commercially credible before CMOS density ended it. Compare the CDC STAR-100, Texas Instruments ASC, Cray-1, Cray X-MP/Y-MP, SIMD and vector processing, and ETA-10 entries already in the wiki. Scoreboarding (CDC 6600) shows the scalar-dependency ancestry its shortstop logic inherits.
+
+**Building blocks**
+
+- Scalar processor and instruction issue: Decodes all instructions from the 64-word stack at up to one per 20 ns cycle, executes scalar operations in five segmented units, directs vector/string instructions to the vector processor and continues issuing scalar work in parallel when conflicts allow. It is the conductor and the Amdahl insurance.
+
+- 256-register file and descriptors: 256 x 64-bit general registers, two reads and one write per cycle, hold scalar operands, addresses, indexes, field lengths, constants and the origin/length information naming vectors. Fortran block-transfers locals here. No vector registers exist by design.
+
+- Stream unit and stream addressing: Vector control centre: receives function and register contents, adds offsets to origins, generates each stream's sequential 512-bit store addresses independently, aligns unaligned starts and ends, buffers inputs and outputs and arbitrates bank conflicts by stream priority.
+
+- Segmented vector pipelines (1/2/4): Parallel 64-bit pipes for add/subtract, multiply and divide/square root, segmented to accept new operands every cycle; 32-bit operands double the element rate and linked multiply-add triads fuse two operations into one pass over memory.
+
+- String unit and control vectors: Processes bit and byte vectors: logical operations, control-vector generation, compress/merge and conditional store. This is where branches become data - a bit per element decides whether a result is stored, densified or merged.
+
+- Associative unit and virtual memory: 48-bit virtual addressing through 16 associative page registers backed by an ordered page table and space table in central memory; selectable small pages, 65,536-word large pages, lock-and-key protection and implicit paging from disk.
+
+- Central memory and memory interface: 1/2/4 million 64-bit words of bipolar semiconductor memory, 80 ns access, SECDED per half-word, eight-way phased banks and 512-bit superwords; five ports with one-superword buffers feed scalar, vector and I/O streams concurrently.
+
+- I/O ports, front ends and maintenance: 6-16 ports at 200 Mbit/s each to CDC 819 disks, tape and station/front-end processors that absorb peripheral work; a maintenance control unit handles diagnostics, fault logging, microcode and deadstart. ECL LSI logic is Freon-cooled.
+
+**The piece that makes it special**
+
+The special piece is the stream unit turning memory itself into the vector register file: a descriptor names up to 65,535 contiguous elements, and independent stream-address generators, alignment buffers and bank-conflict arbitration keep two inputs, a control vector and one output flowing through segmented pipes at full memory bandwidth. Everything else - the strong scalar unit, virtual memory, data-motion instructions - exists to keep that streaming bet fed and to cover the cases where contiguity or length fails. It is the opposite of a cache or register file: instead of bringing data close and reusing it, the machine guarantees a river of fresh operands and asks the program to arrange its work as a riverbed.
+
+**The architecture**
+
+The mechanism is descriptor streaming under one instruction stream. A vector operand is a contiguous run of 1-bit, 8-bit, 32-bit or 64-bit elements in virtual memory, up to 65,535 elements, named by register-held origin, length and offset information; the scalar issue pipe decodes the 64-bit vector instruction and passes function plus register contents to the stream unit, then keeps issuing scalar instructions. Startup sets up buffering so the stream phase meets no memory conflicts and fills the segmented pipes - about 51 cycles for add/subtract, 52 for multiply, 84 for a linked triad, 80 for divide/square root in CDC's timing table - after which results emerge at up to one 64-bit element per pipe per 20 ns cycle, two at 32 bits, with linked triads counting two operations per element. Two input streams, an optional bit control vector and one output stream move in 512-bit superwords through phased banks; the stream addressing pipeline generates each stream's addresses independently, stalls streams around 80 ns bank-busy windows, and prioritises input operands over vector writes over string writes over control reads (secondary account). Non-contiguous data is first made contiguous: periodic and random gather/scatter, compress/merge under a bit vector, or control-store that computes everywhere and stores only where bits are set, trading redundant arithmetic for simplicity. Scalar code runs register-to-register on five pipelined units with shortstop forwarding, so the serial fraction is not abandoned; virtual memory pages arrays from disk implicitly, which is powerful and dangerous mid-vector. Everything depends on contiguity, length and memory bandwidth - the architecture in one sentence. That is why Cyber 205 codes were restructured, not merely recompiled: data layout was performance.
+
+**How work flows through it**
+
+- 1. Describe the vectors: Fortran arrays or descriptor assignments place origin, length and offset information in registers; a vector is contiguous memory, typed 1/8/32/64-bit, at most 65,535 elements. Non-contiguous data must first be gathered or compressed into a temporary.
+
+- 2. Issue from the scalar pipe: The instruction issue unit decodes the vector instruction from the stack, sends function and register contents to the vector processor, reserves registers it may update, then resumes issuing scalar instructions in parallel if no conflict.
+
+- 3. Start up the streams: Offsets adjust origins and lengths; stream addressing begins generating 512-bit store addresses per stream, buffers fill to a conflict-free rhythm and pipes fill. Add startup is about 51 cycles, independent of vector length.
+
+- 4. Stream through the pipes: Input stream units align elements from superwords into one, two or four segmented pipes; each pipe emits a 64-bit result per cycle, two 32-bit results, or a linked multiply-add pair, while a control bit can suppress each store.
+
+- 5. Write back and overlap: Results collect in the output stream unit and return to banked memory as superwords, with input requests prioritised over writes. Once inputs are consumed, the next instruction can begin before final results land.
+
+- 6. Fault, page, resume: A page fault or interrupt mid-vector preserves operand addresses and field lengths in central memory; after service they are copied back and the interrupted instruction restarts, making virtual memory transparent but not free.
+
+**Inside the signature blocks (Level-2)**
+
+#### Stream/string unit and segmented vector pipelines
+
+**Internal organisation:** Sub-blocks: vector control (receives function plus register-file contents from scalar issue and sequences setup and execution); stream addressing pipeline (independent address generation per stream, incrementing origins and decrementing field lengths, stalling around bank-busy windows); input stream units (per-stream buffers and alignment from 512-bit store words, including unaligned vector ends); output stream unit (result buffering back to superwords); one, two or four segmented floating-point pipelines (add/subtract, multiply, divide/square root, linked triads, magnitude/complement operand modifiers at no extra time); string unit (bit/byte logicals, control vectors, compress/merge, conditional store); data-motion paths for periodic/random gather and scatter. Buffer depths and pipe segment counts are not published in sources read; startup constants are.
+
+**Trace:** Scalar issue sends a 64-bit vector add's function and descriptor registers to vector control; scalar instructions continue behind it if they touch neither memory operands nor reserved registers. Setup: Offsets fold into origins and lengths; stream addressing starts two input streams, an optional control stream and one output stream as independent sequential address generators. Prime: Superwords arrive through the associative unit into input buffers; alignment logic discards leading elements before the vector start and the pipes begin filling, about 51 cycles in all. Stream: Each cycle, two pipes consume two 64-bit element pairs and emit two sums; at 32 bits four sums, and a linked triad would emit multiply-add pairs counting four operations a cycle. Suppress: Control bits arriving with the stream inhibit stores for zero positions at no extra time; compress instead would pack only the selected elements into a shorter temporary. Drain: Input field-length registers hit zero and signal vector control; the next instruction can start while the last results still drain through the output buffer into memory banks.
+
+**Bottleneck relieved / created:** Relieves: instruction-issue and register-capacity bottlenecks - one instruction covers 65,535 elements, operands never stage through a small vector register file, and banked memory bandwidth is spent directly on arithmetic. Creates: a startup and contiguity bottleneck - roughly fifty cycles before streaming, every intermediate round-trips through memory unless a linked triad fuses it, strided or sparse data pays gather/compress passes, and short vectors run at a fraction of peak, which is why restructuring codes for long vectors was the whole programming game.
+
+**Governing numbers:** Governing numbers: 20 ns cycle; 1/2/4 pipes; one 64-bit or two 32-bit results per pipe per cycle; startup add 51, multiply 52, linked triad 84, divide/square root 80, gather 39, scatter 71, compress 52, merge 58 cycles (CDC table); max 65,535 elements; 512-bit store words; bank busy 80 ns, four clock periods (secondary). Pipe segment counts and stream buffer depths unpublished in sources read.
+
+**Sources:** Primary: Rothmund and Murphy, Programming Methodology for CDC CYBER 205 Vector Processor, CDC, 27 Aug 1980; CDC CYBER 200/Model 205 Technical Description, Oct 1980. Secondary detailed: Edinburgh comp-arch Cyber vector page (stream addressing, priorities, buffers) - labelled secondary wherever used.
+
+#### Scalar processor, associative unit and central memory banks
+
+**Internal organisation:** Sub-blocks: branch/pre-fetch unit and 64-word instruction stack (eight superwords, up to 128 32-bit or 64 64-bit instructions, sixteen-word read-ahead in CDC's description); three-stage instruction issue pipe (secondary) decoding and dispatching one instruction per cycle; five functional units - add/subtract, multiply, logical, single-cycle, divide/square-root/convert - all but divide pipelined at one operand pair per cycle, with shortstop forwarding to any unit input while also writing the register file; 256 x 64-bit register file at two reads/one write per cycle; load/store unit (one load per cycle or one store per two, six-entry circular request buffer, about 300 ns random load); associative unit (16 page registers compared in one cycle, space-table search at two entries per cycle); memory interface (five ports, one-superword buffers, quarter-superword transfers per cycle) over phased bipolar banks.
+
+**Trace:** Branch/pre-fetch keeps the instruction stack filled two superwords ahead (secondary); loops resident in the stack execute without repeated memory references for instructions. Issue: Issue decodes a scalar multiply, checks source registers against in-flight results (16 result address registers in the secondary account) and dispatches it to the multiply unit. Shortstop: Five cycles later the product is forwarded directly to a waiting add unit's input and simultaneously written to the register file, saving the store-and-reload round trip. Translate: A load's virtual address is checked against all 16 associative registers in one cycle; on a miss the ordered space table is searched two entries per cycle and the winner promoted. Fetch data: The load/store unit queues the request in its six-entry buffer; the memory interface returns a superword from phased banks, SECDED-checked per 32-bit half. Overlap: While a vector instruction streams, scalar instructions with register-only operands keep issuing; a scalar memory reference or register conflict stalls issue until the stream allows it.
+
+**Bottleneck relieved / created:** Relieves: the STAR-100's scalar and memory bottlenecks - a 7600-derived pipelined scalar unit with a large register file covers the serial fraction, and 80 ns banked semiconductor memory with superword transfers feeds both scalar loads and vector streams. Creates: shared-resource contention - one register-file write port, one issue slot, sixteen associative registers shared across jobs and finite bank bandwidth mean scalar memory references, page-table misses and I/O all compete with the vector streams the machine exists to run.
+
+**Governing numbers:** Governing numbers: issue one per 20 ns; scalar shortstop latencies increment 1, shift/logical 3, add/multiply 5, divide 54, square root 53 cycles (CDC table); register file 256 x 64, 2R1W; instruction stack 64 words; load/store buffer six requests; random load about 300 ns, memory busy adds 80 ns; 16 associative registers; memory 1/2/4 Mwords, 512/1024/2048 bits per cycle, 80 ns access.
+
+**Sources:** Primary: CDC Technical Description, Oct 1980 (scalar, associative unit, memory interface, central memory) and Rothmund and Murphy, Aug 1980. Secondary detailed: Edinburgh comp-arch Cyber scalar page (issue pipeline, result address registers, timing chain) - labelled secondary wherever used.
+
+**Down to the primitives (Level-3)**
+
+#### Stream/string unit and segmented vector pipelines
+
+Primitives of a streaming engine: address generators, alignment muxes, buffers and segmented arithmetic, with parameters only where CDC or the secondary Edinburgh account publishes them; depths CDC did not publish are said so.
+
+- Stream address counters: One incrementing origin counter and decrementing field-length counter per stream (two data inputs, control, output), generating sequential 512-bit store addresses independently so streams stall and resume around bank conflicts. Counter widths unpublished; lengths cap at 65,535 elements.
+
+- Input/output stream buffers (FIFOs): Per-input-stream buffers hold requested-but-unused superword data; counters track 128-bit units requested versus consumed and hold off requests when full (secondary). Depths unpublished in sources read - sized to absorb bank-busy jitter.
+
+- Alignment barrel shifters / muxes: Select the correct element lanes from 512-bit store words for vectors starting or ending off superword boundaries and re-pack results on output. Shift granularity follows 1/8/32/64-bit element types; circuit form unpublished.
+
+- Segmented FP adder/multiplier pipes: One, two or four 64-bit pipelines, each accepting new operands every 20 ns once filled; 32-bit mode processes two elements per pipe per cycle and linked triads chain multiply into add. Segment counts unpublished; startup constants published.
+
+- Control-vector mask gates: A bit stream ANDed into the output path: zero bits inhibit the store of that element at no extra time, turning conditionals into data. Compress/merge instead pack or interleave selected elements under the same bit vector.
+
+- Gather/scatter address path: Index-vector elements (random) or a periodic stride generate non-sequential element addresses to densify sparse data into contiguous temporaries; CDC claims data-motion up to 32x faster than STAR-100/Cyber 203. Gather/scatter rates are pipe-count independent in user accounts.
+
+- Bank-conflict arbiter / priority encoder: Checks each request against same-bank requests up to three cycles ahead and behind (secondary), granting input operands first, then vector writes, string writes, control reads. Timing-chain mechanism; exact encoder form unpublished.
+
+- Field-length termination comparators: Per-input field-length registers decrement as data enters functional units; zero comparators signal vector control that the next instruction may begin before results drain. Also the restart state saved on page faults.
+
+Published parameters: pipe counts, element widths, startup cycles, superword width, bank cycle. Unpublished in sources read: buffer depths, pipe segment counts, arbiter and shifter circuit forms. Edinburgh-only details are secondary and labelled as such in the fact records.
+
+#### Scalar processor, associative unit and central memory banks
+
+Primitives of a pipelined scalar core over banked memory: a multiport register file, forwarding muxes, an associative page table and phased SRAM-style banks, parameters from CDC's description where published.
+
+- 256 x 64-bit register file, 2R1W: Holds scalars, addresses, field lengths and descriptors; two reads and one write every 20 ns. The single write port is the scalar bottleneck: only one result, shortstopped or not, lands per cycle (secondary).
+
+- Shortstop forwarding muxes: Route any functional unit's result directly to either input of any unit in the same cycle it is written to the register file, cutting dependent-operation latency to the unit's shortstop time (add/multiply five cycles).
+
+- Result-address comparators: Sixteen result address registers hold destinations of in-flight instructions; issue compares both source addresses against all sixteen simultaneously and stalls on a match (secondary). A small scoreboard in CAM form.
+
+- Instruction stack (8 superwords): 64-word, eight-superword associatively addressed instruction buffer holding up to 128 32-bit instructions with read-ahead, so resident loops fetch without memory traffic. Replacement policy unpublished in sources read.
+
+- Load/store request FIFO: Six-entry circular buffer holding up to six load requests, three stores or a mixture; initiates one load per cycle or one store per two cycles absent memory-busy or write-bus conflicts (CDC).
+
+- Associative page registers (CAM): Sixteen entries compared in one clock cycle for virtual-to-physical translation; misses search the ordered space table in memory at two entries per cycle and promote hits toward the top. Entry width unpublished.
+
+- Phased memory banks + superword buffers: Per million words: 16 modules of eight phased banks; streaming reads the same address in all 16 modules for a 512-bit superword. Five memory ports each buffer one superword, transferring a quarter-superword per cycle.
+
+- SECDED check/correct logic: Seven check bits per 32-bit half-word (78-bit memory words) correct single-bit and detect double-bit errors, checked in the scalar processor for scalar/I/O data and in the vector processor for vector operands.
+
+Published parameters: register count and ports, stack size, FIFO depth, associative entries, bank/module counts, superword width, SECDED width. Unpublished: CAM entry format, stack replacement, arbiter circuits. Edinburgh-only scoreboard detail is secondary.
+
+**Down to the gates (Level-4)**
+
+#### Stream/string unit and segmented vector pipelines
+
+Gate-level view separating Cyber 205 facts from textbook construction: logic is ECL LSI gate arrays (secondary; CDC says LSI, 168 gates a chip, subnanosecond switching), so cells are ECL current-switch gates, not CMOS. Generic constructions below are labelled textbook-standard.
+
+- Stream address counters: Textbook construction: ECL D-latch counter stages with carry-lookahead adder trees for origin increment and field-length decrement, zero-detect NOR trees for termination. Cyber 205 counter circuit and width unpublished in sources read.
+
+- Input/output stream buffers (FIFOs): Textbook construction: register-array FIFO - ECL latch cells written and read by pointer counters with full/empty comparators, or small bipolar RAM banks with address muxes. Buffer depth and cell type unpublished; no CMOS SRAM claim is made.
+
+- Alignment barrel shifters / muxes: Textbook construction: trees of ECL mux/current-switch stages selecting shifted versions of the 512-bit superword, control decoded from the vector start offset. Cyber 205 shifter organisation unpublished.
+
+- Segmented FP adder/multiplier pipes: Textbook construction: exponent subtractor/comparators, alignment shifter, mantissa adder tree or partial-product multiplier array reduced by carry-save full-adder trees, normalize shifter and rounding, separated by ECL pipeline latches. Segment counts unpublished.
+
+- Control-vector mask gates: Textbook construction: per-element AND gating of the output write enable by the control bit, fanned out across the superword lanes. Whether masking gated writes or substituted old data in the 205 is unpublished.
+
+- Gather/scatter address path: Textbook construction: index registers feeding address adders and bank-select muxes, with comparators for bounds and conflict detection serialising same-bank accesses. Cyber 205 gather datapath unpublished beyond rates.
+
+- Bank-conflict arbiter / priority encoder: Textbook construction: request-history shift registers (the timing chain) feeding comparator and priority-encoder trees that grant the highest-priority stream per bank per cycle. Encoder form unpublished; priorities are secondary-sourced.
+
+- Field-length termination comparators: Textbook construction: decrementing counters with NOR-tree zero detection generating the empty signal to vector control. The saved-on-fault address/length state implies readable counter registers; circuit form unpublished.
+
+Cyber 205-specific: ECL/LSI technology class, 168-gate chips, 20 ns cycle, published widths and startup constants. Everything below that is textbook-standard ECL construction, labelled as such, never a chip fact; no transistor counts for 205 cells are published in sources read.
+
+#### Scalar processor, associative unit and central memory banks
+
+Gate-level view with the same discipline: ECL gate-array logic and bipolar central memory are the documented technology classes; cell-level detail below is textbook-standard ECL/bipolar construction, not Cyber 205 fact.
+
+- 256 x 64-bit register file, 2R1W: Textbook construction: bipolar latch/RAM cells with decoded write wordlines and two read mux trees per bit, 256 entries deep. CDC publishes count, width and ports only; cell circuit unpublished, and it is not a CMOS 6T array.
+
+- Shortstop forwarding muxes: Textbook construction: wide ECL mux trees at each functional-unit input selecting among register-file reads and in-flight unit outputs, select lines from issue-unit dependency comparators. Mux sizes unpublished.
+
+- Result-address comparators: Textbook construction: sixteen 8-bit register addresses each XOR-compared against both source addresses, match lines OR-reduced into an issue-stall signal - a small CAM. Secondary-sourced function; circuit unpublished.
+
+- Instruction stack (8 superwords): Textbook construction: eight 512-bit latch/RAM entries with associative tag comparators on superword address, hit mux feeding the issue pipe. Tag width and replacement logic unpublished in sources read.
+
+- Load/store request FIFO: Textbook construction: six-entry circular register buffer with head/tail pointer counters and full/empty comparators, entries holding address and register destination. CDC publishes depth and rates; entry format unpublished.
+
+- Associative page registers (CAM): Textbook construction: sixteen CAM entries - storage cells plus per-bit XOR match logic feeding matchlines, priority-encoded to select the translation - backed by the in-memory space table. Entry width unpublished.
+
+- Phased memory banks + superword buffers: Documented: bipolar integrated-circuit memory, 80 ns access, 16 modules x eight banks per million words. Textbook construction: bipolar RAM cells with row decoders, column muxes and sense amplifiers; cell design unpublished, not MOS DRAM or CMOS SRAM.
+
+- SECDED check/correct logic: Textbook construction: XOR parity trees generating seven syndrome bits per 32-bit half, syndrome decoder driving correction muxes that flip the erroneous bit. CDC publishes the code width and placement, not the circuit.
+
+Cyber 205-specific: bipolar memory, ECL/LSI logic class, published counts, widths, ports and timings. Gate and transistor detail is textbook-standard for ECL current-switch and bipolar RAM construction, labelled as such; Freon cooling and coax-tuned clocks are secondary accounts.
+
+**Key numbers**
+
+- Identity/dates: Control Data Corporation Cyber 200 Model 205, announced 1980 (secondary), first customer UK Meteorological Office, Bracknell, received 1981; renamed Cyber 205 Series 400 in 1983 when Series 600 appeared; design team spun off as ETA Systems September 1983 toward ETA-10. Year used is first delivery, 1981.
+
+- Clock/logic: 20 ns minor cycle (50 MHz) for scalar and vector operations; LSI throughout, 168 gates per chip and fewer than 30 pluggable LSI types in CDC's description; ECL gate arrays and Freon cooling in secondary accounts; STAR-100 clock was 40 ns.
+
+- Vector pipes: one, two or four parallel segmented 64-bit pipelines in CDC's 1980 description (basic model one pipe); secondary summaries often say two or four, and one installed four-pipe system is reported, other sites two-pipe - offered versus installed counts differ.
+
+- Peak rates: per pipe 50 MFLOPS 64-bit add or multiply, 100 MFLOPS linked triad, 100/200 MFLOPS at 32 bits; four pipes 200/400 MFLOPS single-operation and 400/800 MFLOPS linked-triad at 64/32 bits. Divide/square root far lower, 8 MFLOPS per pipe at 64 bits before the high-speed option.
+
+- Startup/timing: CDC table cycles at 20 ns - add/subtract 51 + N/2 (two pipes, 64-bit), multiply 52 + N/2, linked triad 84 + N/2, divide/square root about 80 plus a slower stream term; gather 39, scatter 71, compress 52, merge 58 cycles of startup in the same table.
+
+- Vectors/descriptors: contiguous elements only, 1-bit, 8-bit, 32-bit or 64-bit, up to 65,535 elements per operand; origin/length/offset from the register file; control bit vector can inhibit stores element by element; no vector registers.
+
+- Scalar processor: five functional units (add/subtract, multiply, logical, single-cycle, divide/square-root/convert), all but divide segmented to accept operands every 20 ns, shortstop forwarding, 50 MFLOPS scalar peak; 256 x 64-bit registers at two reads/one write per cycle; 64-word instruction stack, one issue per cycle.
+
+- Memory: 1, 2 or 4 million 64-bit words initially (8/16/32 MB), bipolar semiconductor, 80 ns access, 78-bit words with SECDED per 32-bit half; 512 bits per 20 ns per million words, scaling to 1024/2048 bits; bit, byte, half-word and word addressing; later larger memories are disputed in secondary sources.
+
+- Virtual memory/IO: 48-bit virtual address, about 2 trillion words theoretical per user, 16 associative registers plus ordered page/space table, small pages 512/2048/8192 words and large pages 65,536 words, lock-and-key protection; 6-16 I/O ports at 200 Mbit/s each, 3.2 Gbit/s aggregate maximum.
+
+- Software/sites: CYBER 200-OS in CDC's 1980 description, VSOS and FTN200 Fortran in later site accounts, META assembler; Met Office 1981, FNOC 1982 and Purdue January 1983 in secondary/site accounts, FSU March 1985 two-pipe 32 MB machine, 200 MFLOPS peak, 17 MFLOPS LINPACK, served to October 1989; total built is disputed.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) memory-to-memory descriptor streaming - whole arrays up to 65,535 elements per instruction, no vector registers, bandwidth spent on arithmetic not staging; (2) Iverson data motion in hardware - control vectors, compress/merge, gather/scatter and conditional store make sparse and conditional code vectorisable; (3) balance around the pipes - a 7600-derived scalar processor with shortstop forwarding, virtual memory and huge banked memory attack the Amdahl terms STAR-100 ignored; (4) linked triads and 32-bit half-precision doubling useful operations per memory pass. Limits and tradeoffs: startup near fifty cycles and memory round-trips punish short vectors and chained expressions; contiguity is mandatory, so strides and sparsity pay preprocessing passes; one register-file write port and sixteen shared associative registers cap scalar and multiprogramming headroom; ECL power, Freon cooling and cost kept installations few and mostly two-pipe; compiler quality (FTN200 versus Cray's CFT) decided real performance as much as hardware. Lineage: STAR-100 (1974) to Cyber 203 (1979) to Cyber 205 (1981) to ETA-10 (1986), one descriptor-streaming architecture across three technology generations; rival answer in Cray-1 and Cray X-MP/Y-MP register vectors; contemporary contrast in Texas Instruments ASC memory-to-memory pipes. One-line summary: the mature streaming supercomputer - unbeatable on long contiguous vectors, beaten everywhere the vectors were short.
+
+**Honesty / disputes**
+
+Honesty notes: primary sources read live are CDC's Programming Methodology paper (Rothmund and Murphy, 27 Aug 1980) and CDC CYBER 200/Model 205 Technical Description (Oct 1980), both OCR scans via bitsavers/archive.org, so table figures are quoted as null-quote records and OCR garble is flagged. Edinburgh comp-arch pages (intro, scalar, vector) are secondary but detailed and are labelled secondary; Wikipedia is a pointer only; FSU's site history is operator-published. Disputes kept open: announced 1980 versus first delivery 1981 (year uses delivery); pipes offered one/two/four in CDC documents versus two/four in secondary summaries, with a single four-pipe installation reported; memory 1/2/4 Mwords in 1980 documents versus 8/16 Mwords in later secondary lists, probably Series 600-era; peak MFLOPS counting single operations versus linked triads versus 32-bit mode, a factor of four apart; total systems built, about a dozen versus roughly thirty-five in secondary accounts; operating system CYBER 200-OS in 1980 documents versus VSOS in later site accounts. Unpublished in sources read: stream buffer depths, pipe segment counts, arbiter/shifter/CAM circuits, ECL cell transistor counts, exact installed count. Cross-references verified in the wiki state file: STAR-100, ETA-10, TI ASC, Cray-1, Cray X-MP/Y-MP, SIMD and vector processing, Scoreboarding (CDC 6600). No claim in the entry depends on a search extract alone except where worded as secondary or disputed.
+
+**Fact records**
+
+126 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 89, 'unverifiable': 29, 'corrected': 2}); primary sources Rothmund & Murphy CDC Aug 1980 and CDC CYBER 200/Model 205 Technical Description Oct 1980, read live; Edinburgh comp-arch pages and Wikipedia secondary/labelled.
+
+### Hitachi S-810 — Japan's First Full-Fledged Vector Supercomputer (1983)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Hitachi's HITAC S-810, announced in August 1982 and first delivered to the University of Tokyo Computer Centre in October 1983, was Japan's first full-fledged supercomputer and Hitachi's first: a register-vector machine in the Cray mould, but built as a mainframe. A separate scalar unit running the IBM-compatible M-series instruction set prepares addresses and element counts, then an EXVP instruction hands a whole vector instruction stream to a vector unit with 32 vector registers of 256 64-bit elements each (16 on the S-810/10), eight 256-bit mask registers, 48 vector address registers and twelve equivalent arithmetic pipelines on the top model, rated 630 MFLOPS against 315 for the /10 and 160 for the later /5. Around it sat up to 256 MB of static-RAM main memory, a 256 KB scalar buffer, up to about 1 GB of semiconductor expansion memory transferring at 500 or 1,000 MB/s, and VOS3/HAP with an auto-vectorizing Fortran compiler, so the machine could run a university centre like a general-purpose system while vectorizing Fortran DO loops. The bargain showed in benchmarks: about 100 MFLOPS average on Livermore loops and long-vector speed two to three times a Cray X-MP processor, but scalar and short-vector performance roughly half its rivals'. Added: 2026-12-24. Its descendants were the S-820 of 1987, more than three times faster, and the S-3800; the S-810 logic package survives as a registered piece of Japanese science heritage, the only example known to exist.
+
+Why it matters: the S-810 is where Japan entered supercomputing as a builder rather than a buyer, and it shows the Japanese answer to Cray. Fujitsu's VP-200 and Hitachi's S-810 were announced a month apart in 1982, both IBM-compatible mainframe architectures with vector units grafted on, both rated above the Cray X-MP single processor; NEC's SX-2 followed. Hitachi's distinctive choices were scale and separation: vector registers four times Cray-1's length and four times their number, multiple parallel pipelines instead of one fast pipe, a semiconductor expansion memory between main memory and disk, and an EXVP model in which the vector unit runs its own instruction stream while the scalar mainframe does everything else. That made the S-810 genuinely usable as a shared university and weather-centre system under VOS3, with TSS and centre operation, not a batch-only accelerator. Its weaknesses are equally instructive: a slow 28 ns scalar unit, poor short-vector startup, fixed-shape registers where Fujitsu's could be reconfigured, domestic-only sales and a small installed base. It founded Hitachi's S-series line through the S-820 and S-3800, and its logic package survives as a registered piece of Japanese science heritage. Compare the Cray-1, Cray X-MP/Y-MP, CDC STAR-100, CDC Cyber 205, Texas Instruments ASC, ETA-10 and SIMD and vector processing entries already in the wiki; Fujitsu VP-200 and NEC SX-2 are the natural next comparisons.
+
+**Building blocks**
+
+- Scalar unit and M-series architecture: Modified M-280H-class mainframe processor: 195 IBM-compatible M-series instructions, 28 ns cycle in contemporary accounts, 16 general registers, 16 floating-point registers (up from the M-series four), control registers, address translation and storage protection. Runs all scalar code and prepares vector work.
+
+- EXVP vector-stream launch: The architectural seam: scalar setup loads vector address registers (base, displacement, increment) and the element count, then EXVP hands the vector unit the location of a separate vector instruction stream, which it fetches from main or buffer storage and executes to completion, signalling termination.
+
+- Vector registers, 256 x 32: Thirty-two registers of 256 64-bit words on the S-810/20, sixteen on the /10, built from 4.5 ns 1-kbit bipolar RAM hybrid modules. Fixed shape, unlike Fujitsu's reconfigurable file; hardware repetition re-runs an instruction series for vectors longer than 256 elements.
+
+- Mask, address and scalar registers: Eight 256-bit vector mask registers gate conditional elementwise operations; 48 vector address registers hold array bases and increments for strided and list access; 32 scalar registers on the /20 (16 on the /10) carry counts, strides and scalar operands into the vector unit.
+
+- Parallel arithmetic pipelines: Six pipeline units on the /10, equivalently twelve on the /20: add/logical units in parallel with multiply and multiply/divide units serially chained into adders, so multiply-add is one stream and independent operations overlap. Fourteen-nanosecond vector cycle in contemporary sources.
+
+- Vector load/store paths: Independent load and store paths between main memory and vector registers, able to run in parallel; reported for the /20 as two load pipes and two load/store pipes moving two words per cycle each. Stride, list-vector gather/scatter, load-expansion and store-compression forms included.
+
+- Main, buffer and expansion memory: Up to 256 MB of 40 ns static-RAM main memory with parallel access and ECC; 256 KB high-speed buffer storage serving the scalar unit on the /20; semiconductor expansion memory to 1,024 MB at launch, transferring at 500 or 1,000 MB/s as a disk substitute for temporary datasets.
+
+- I/O, service processor and packaging: I/O processor with up to 32 channels and 96 MB/s aggregate transfer; service processor runs diagnostics and remote maintenance; standalone or front-end-coupled configurations; triangular frame shortens wiring; 550/1,500-gate logic LSI at 0.35/0.45 ns throughout.
+
+**The piece that makes it special**
+
+The special piece is the separate vector world: Hitachi did not interleave vector instructions into the scalar stream as Cray and Fujitsu did, but made the vector unit fetch and run its own instruction stream under EXVP, repeating it in hardware past the 256-element register length. Combined with 64 KB of vector registers, parallel chained pipelines and a mainframe scalar unit with its own operating system, the S-810 could be both a centre computer and, for long vectorized loops, the fastest-rated machine of its moment. It explains both the world-class long-vector numbers and the mediocre scalar ones. Hitachi kept the model in the S-820 while attacking the scalar and startup weaknesses.
+
+**The architecture**
+
+The mechanism is a two-world split under one operating system. Scalar code runs on the M-series unit; when the Fortran compiler has turned a DO loop into vector instructions, scalar setup instructions load vector address registers with each array's base plus displacement and increment, put the element count in a general register, and EXVP transfers control to the vector unit, which fetches the vector stream from main or buffer storage and executes it as a batch. Loads stream elements from main memory into the 256-element vector registers along independent load paths, honouring stride or an index list; arithmetic pipelines then work register-to-register, add/logical units beside multiply units chained directly into adders so a multiply-add needs no register round trip, masked variants suppressing elements whose mask bit is zero; store paths write results back, compressing out masked-off elements where the instruction asks. If the vector is longer than 256 elements, hardware repetition re-runs the instruction series with advanced addresses, so setup is paid once - the patented trick that makes the long registers usable. Meanwhile the scalar unit can proceed with independent work, and expansion memory absorbs temporary datasets at up to 1,000 MB/s instead of disk. Performance therefore hinges on vectorization ratio and vector length: long, regular, register-resident loops approach the 630 MFLOPS rating, while scalar fractions, short vectors and memory-bound gathers fall toward the M-280H scalar speed, exactly the spread the Los Alamos benchmarks measured. The compiler is therefore part of the mechanism, not an accessory: FORT77/HAP had to find long, regular loops and express conditionals as masks and gathers as list vectors, and VECTIZER told the programmer where it had failed, because a loop left scalar ran at mainframe speed on a machine bought for its pipelines.
+
+**How work flows through it**
+
+- 1. Compile the loop: FORT77/HAP analyses Fortran DO loops, including conditional and indirect-index forms the earlier IAP could not vectorize, and emits scalar setup plus a vector instruction stream; VECTIZER reports what failed to vectorize.
+
+- 2. Scalar preparation: The scalar unit loads vector address registers with each array's base, displacement and increment, sets the element count in a general register, and prepares masks and scalar operands.
+
+- 3. EXVP launch: EXVP passes the vector stream location to the vector unit, which fetches vector instructions from main or buffer storage itself; the scalar unit is free for independent work until termination is signalled.
+
+- 4. Load into registers: Load paths stream up to 256 elements per register from main memory, honouring stride or index list, expanding masked loads so only selected elements land; loads and stores proceed in parallel.
+
+- 5. Parallel pipeline arithmetic: Add/logical units and chained multiply-add pipelines consume register elements concurrently, masked variants suppressing inactive elements; results land back in vector registers for reuse without memory traffic.
+
+- 6. Store, repeat, resume: Store paths write results back, compressing out masked-off elements where asked; if elements remain beyond 256, hardware repeats the series with advanced addresses, then scalar execution resumes.
+
+**Inside the signature blocks (Level-2)**
+
+#### Vector unit: parallel pipelines and 256-element registers
+
+**Internal organisation:** Sub-blocks: vector instruction control (fetches the EXVP-launched stream, decodes 83 vector instruction types on the /20, sequences repetition past 256 elements); vector register file (32 x 256 x 64-bit, 4.5 ns bipolar RAM, fixed shape); mask register file (8 x 256 bits) and mask operation path; vector address registers (48) holding bases and increments; arithmetic pipelines (six units on the /10, equivalently twelve on the /20 - add/logical units beside multiply and multiply/divide units serially chained into adders); independent load and store paths to main memory. Hitachi's 1983 paper names the units and counts but publishes no stage counts, queue depths or startup latencies, and none are invented here. The same register file serves every pipeline, so compiler register allocation across 32 long registers, and reuse of loaded operands by several operations, is where much of the achievable performance is decided; Dongarra's later writing calls this supervector operation.
+
+**Trace:** Scalar code sets address registers for arrays B and C, the count N, and executes EXVP; the vector unit takes over the stream VLD, VLD, VEAD, VSTD from Hitachi's own example. Load B: A load path streams B's first 256 elements from main memory into vector register 0, applying the programmed increment; a second load can fill register 4 with C in parallel. Elementwise add: The add pipeline reads registers 0 and 4 element by element and writes register 8; in a multiply-add loop the multiplier output would feed its chained adder directly instead. Masking: Where a mask register bit is zero, the masked variant leaves the destination element unchanged, letting IF-clause loops vectorize without branches inside the stream. Store A: The store path writes register 8 back to A's addresses, in parallel with loads for the next chunk; store-compression would pack only mask-selected elements contiguously. Repeat: If N exceeds 256, hardware advances the addresses, decrements the remaining count and re-executes the series without new scalar setup, until the stream terminates.
+
+**Bottleneck relieved / created:** Relieves: instruction-issue and register-capacity bottlenecks - one EXVP launch covers arbitrarily long vectors, 64 KB of registers keep operands off the memory paths, and parallel chained pipelines multiply element throughput per cycle. Creates: startup and balance bottlenecks - short vectors pay stream setup and pipeline fill, the fixed 256-element shape cannot be repartitioned for very long or very short vectors, and every operand still round-trips through main memory at load/store bandwidth, so gather-heavy and scalar-heavy codes starve the pipes.
+
+**Governing numbers:** Governing numbers: 14 ns vector cycle and 28 ns scalar cycle (contemporary sources; a later table halves both); 6 pipeline units /10, equivalently 12 /20; 32 x 256 x 64-bit vector registers, 8 x 256-bit masks, 48 address registers; 83 vector instructions /20, 80 /10; rated 630/315/160 MFLOPS for /20, /10, /5, counting basis not published in sources read; load/store reported at two words per cycle per pipe, four pipes on the /20.
+
+**Sources:** Primary: Hitachi Review, Supercomputer HITAC S-810 Array Processor System, August 1983 (Japanese, OCR); IPSJ Computer Museum S-810 pages. Contemporary: Mendez comparison note, ONR Far East Scientific Bulletin, 1984; Dongarra and Duff, Advanced Architecture Computers. Patents EP0044563, EP0240032 and US5530881 for repetition, compress/expand and EXVP.
+
+#### Scalar unit, EXVP seam and memory hierarchy
+
+**Internal organisation:** Sub-blocks: M-series scalar processor (modified M-280H class, 195 instructions, 16 general and 16 floating-point registers, address translation, storage protection, timers); 256 KB buffer storage on the /20 (64 KB on the /10) caching instructions and scalar references; main memory (to 256 MB, 40 ns static RAM hybrid modules, parallel access, single-bit correction and double-bit detection, spare-memory switching in Hitachi's table); expansion memory (semiconductor, to 1,024 MB at launch, 4 KB minimum transfer, dataset-level transparency through JCL); I/O processor (to 32 channels, 96 MB/s); service processor for diagnostics and remote maintenance. Bank counts, interleave factor and buffer organization are not published in sources read. Two configurations share these blocks: standalone, where the S-810 carries job management, I/O control and compilation itself, and loosely coupled, where a front-end general-purpose processor absorbs them and the S-810 concentrates on scientific computation
+
+**Trace:** VOS3/HAP schedules the job; scalar code runs on the M-series unit through the buffer storage, doing setup, I/O and every non-vectorizable fragment at mainframe speed. Address preparation: For each array the scalar unit computes base plus displacement and increment and loads a vector address register; the element count goes to a general register. EXVP handover: EXVP sends the vector stream location and start signal to the vector unit; scalar and vector units now run in parallel where no shared resource conflicts. Memory feeding: Load paths pull operands from main memory banks in parallel while store paths return results; expansion memory stages temporary datasets at 500 or 1,000 MB/s instead of disk. Scalar overlap: Independent scalar instructions, compilation or job management proceed beside the vector stream, or a front-end processor takes them entirely in the loosely coupled configuration. Termination: The vector unit signals completion; scalar code resumes with results in main memory, and VECTIZER-guided tuning decides whether the next loop deserves the same treatment.
+
+**Bottleneck relieved / created:** Relieves: the usability bottleneck that killed earlier array processors - a full mainframe architecture, operating system, TSS and centre operation mean existing software, peripherals and staff skills carry over, and expansion memory removes disk latency from temporary datasets. Creates: the scalar bottleneck - a 28 ns M-280H-class unit roughly half the speed of Fujitsu's and Cray's scalar sides caps every non-vectorized fraction, and the EXVP seam makes fine-grained scalar-vector alternation expensive.
+
+**Governing numbers:** Governing numbers: 195 scalar instructions; buffer storage 256 KB /20, 64 KB /10; main memory to 256 MB /20 at 40 ns static-RAM access; expansion memory to 1,024 MB at launch (later lists to 3,072 MB), 500 or 1,000 MB/s, 4 KB transfer unit; up to 32 channels, 96 MB/s I/O; memory bandwidth reported upgraded to 64 bytes per vector clock cycle.
+
+**Sources:** Primary: Hitachi Review August 1983 system and software sections; IPSJ Computer Museum specifications. Contemporary: Mendez 1984 on scalar speed and memory bandwidth; Miura, Supercomputing and Related National Projects in Japan, comparison table; Los Alamos evaluation abstract, 1986, on scalar and short-vector performance.
+
+**Down to the primitives (Level-3)**
+
+#### Vector unit: parallel pipelines and 256-element registers
+
+Primitives of a multi-pipe register-vector unit: wide register banks, address generators, mask logic, chained arithmetic pipelines and parallel load/store paths, parameters only where Hitachi or contemporary sources publish them.
+
+- Vector register banks, 32 x 256 x 64-bit: The operand store for every arithmetic pipeline, built from 1-kbit bipolar RAM at 4.5 ns access in hybrid modules. Fixed 256-element shape; port counts and banking are not published in sources read, only capacity and access time.
+
+- Mask register file, 8 x 256 bits: One bit per element position gates masked arithmetic, load expansion and store compression, so conditional loops execute without branches. Mask generation and logical combination paths are named in Hitachi's diagram; their widths are unpublished.
+
+- Vector address registers and incrementers: Forty-eight registers hold array bases; associated increment logic steps addresses by the programmed stride each element, and hardware repetition advances bases by whole 256-element chunks. Increment widths are not published.
+
+- Add/logical pipelines: Elementwise floating add/subtract and logical operations, two units on the /10 and four on the /20 in the usual reading of Hitachi's counts, each accepting a new element per vector cycle once filled. Stage counts are unpublished.
+
+- Multiply and multiply/divide pipelines: Multiplier units, one paired with divide on the /10, each serially chained into its own adder so multiply-add streams without a register write and re-read. Divide throughput relative to multiply is not published in sources read.
+
+- Chaining muxes between pipes: Select logic routes multiplier output directly into the chained adder, or register data into any pipeline input, letting dependent operations overlap element by element. The exact crossbar or mux topology is unpublished.
+
+- Load/store path address generators: Independent load and store streams generate strided or list-indexed addresses; reported as two load pipes and two load/store pipes at two words per cycle each on the /20. Queue depths and bank-conflict handling are unpublished.
+
+- Repetition counter and comparator: A remaining-element counter and comparator decide whether the instruction series repeats after 256 elements, advancing addresses and suppressing scalar re-setup; the patented mechanism that makes long vectors cheap. Counter width is unpublished.
+
+Published parameters: register counts and lengths, mask and address register counts, pipeline unit counts, cycle times as disputed, instruction counts. Unpublished in sources read: pipeline stage counts, startup latencies, register port counts, queue depths, arbiter and mux topology, divide rate.
+
+#### Scalar unit, EXVP seam and memory hierarchy
+
+Primitives of a mainframe scalar core feeding a vector unit: buffer storage, address translation, banked static-RAM main memory, expansion-memory transfer engine and channel I/O, parameters only where published.
+
+- Scalar register files: Sixteen 32-bit general registers, sixteen 64-bit floating-point registers and sixteen control registers carry the M-series architecture; 32 scalar registers on the /20 serve the vector interface. Port counts are unpublished.
+
+- Buffer storage, 256 KB: High-speed buffer for instructions and scalar references on the /20, 64 KB on the /10, the only cache-like structure; vector operands bypass it to the vector registers. Line size, associativity and replacement are unpublished.
+
+- Address translation and protection: M-series dynamic address translation with extended logical and real addressing, storage protection and expanded-storage protection, so vector streams run inside the same virtual-memory regime as scalar jobs. TLB size is unpublished.
+
+- Main-memory banks, static RAM: Up to 256 MB of 40 ns static RAM in hybrid modules, accessed in parallel by load/store paths, scalar unit and channels; interleave factor and bank count are not published in sources read, only parallel access.
+
+- ECC and spare-memory switching: Single-bit error correction and double-bit detection on main memory in Hitachi's table, with automatic spare-memory switching listed for expansion memory; check-bit width and scrub policy are unpublished.
+
+- Expansion-memory transfer engine: Moves datasets between main and expansion memory in 4 KB minimum units under Read/Write instructions resembling MVCL, at 500 or 1,000 MB/s, without I/O startup overhead; queueing and arbitration are unpublished.
+
+- Channel I/O processors: Up to 32 channels with 96 MB/s aggregate transfer connect disks, terminals and front-end processors; block-multiplexer and byte-multiplexer channel types are listed. Per-channel rates are unpublished in sources read.
+
+- Service processor and diagnostics: A separate service processor runs diagnostic programs and remote maintenance, isolating fault handling from the scalar and vector units; its instruction set and scan access are unpublished.
+
+Published parameters: buffer and memory capacities, access times, transfer rates, channel counts, register counts. Unpublished in sources read: cache organization, TLB size, memory interleave and bank counts, ECC width, channel microarchitecture, power and cooling figures.
+
+**Down to the gates (Level-4)**
+
+#### Vector unit: parallel pipelines and 256-element registers
+
+Gate-level view separating S-810 facts from textbook construction: logic is bipolar LSI (550/1,500 gates, 0.35/0.45 ns; ECL class in contemporary surveys), vector registers are bipolar RAM. No CMOS 6T or transmission-gate claims are made for this machine.
+
+- Vector register banks, 32 x 256 x 64-bit: Textbook construction: bipolar RAM cells - cross-coupled transistor latch pairs with emitter-follower read ports - arrayed in 1-kbit chips, row decoders as AND/NOR trees, column muxes and sense amplifiers, hybrid-mounted for density. Hitachi publishes chip capacity and 4.5 ns access, not cell transistor counts.
+
+- Mask register file, 8 x 256 bits: Textbook construction: latch or bipolar RAM bit cells read in parallel with element data, AND gates combining mask bits with write enables, comparators generating masks from element comparisons. Cell form is unpublished.
+
+- Vector address registers and incrementers: Textbook construction: ECL latch registers feeding carry-lookahead adder trees for stride increments and chunk advances, zero-detect NOR trees for termination. Widths follow the M-series address architecture; exact widths are unpublished here.
+
+- Add/logical pipelines: Textbook construction: exponent comparators and barrel shifters for alignment, carry-lookahead or carry-save adder trees for the mantissa, normalization shifters and rounding incrementers, pipeline registers of ECL latches between stages. Stage partition is unpublished.
+
+- Multiply and multiply/divide pipelines: Textbook construction: partial-product AND arrays reduced by Wallace or carry-save adder trees into a final carry-lookahead adder; divide by iterative subtract-and-shift or reciprocal stages sharing the multiplier. Hitachi's exact algorithm is unpublished.
+
+- Chaining muxes between pipes: Textbook construction: ECL current-switch mux trees at pipeline inputs selecting register, multiplier-output or scalar-broadcast operands, select lines decoded from the vector instruction stream. Topology is unpublished.
+
+- Load/store path address generators: Textbook construction: per-path address counters with stride adders, index-list adders for gather/scatter, alignment muxes steering words into register positions, and priority arbiters for bank conflicts. Depths and arbiter form are unpublished.
+
+- Repetition counter and comparator: Textbook construction: down-counter of ECL latch stages with borrow logic, magnitude comparator trees against the 256-element chunk, and control FSM restarting the instruction series. The patent describes the function, not the gate form.
+
+S-810-specific: bipolar RAM vector registers, logic LSI gate counts and delays, published counts and capacities. Everything below that is textbook-standard ECL/bipolar construction, labelled as such and never a measured fact about this chip set.
+
+#### Scalar unit, EXVP seam and memory hierarchy
+
+Gate-level view with the same discipline: bipolar logic LSI and static-RAM main memory are the documented technology classes; cell-level detail below is textbook construction for those classes, not Hitachi disclosure.
+
+- Scalar register files: Textbook construction: bipolar latch or RAM cells with decoded write wordlines and mux-tree read ports per register class, sized 16 general, 16 floating-point and 16 control registers. Ports and cell form are unpublished.
+
+- Buffer storage, 256 KB: Textbook construction: SRAM data banks with tag arrays, tag comparators and valid/dirty bits, replacement counters or priority encoders; whether cells are bipolar or MOS in this buffer is not stated in sources read.
+
+- Address translation and protection: Textbook construction: associative TLB entries as CAM cells - SRAM bit plus XOR match logic onto a matchline - with priority encoder selecting the hit, protection comparators checking storage keys. Entry count is unpublished.
+
+- Main-memory banks, static RAM: Textbook construction: static RAM cells (six-transistor MOS form in textbook terms; Hitachi says static RAM, 40 ns, hybrid modules, and a later survey says 16-kbit CMOS chips) with row decoders, column muxes, sense amplifiers and bank arbiters.
+
+- ECC and spare-memory switching: Textbook construction: XOR parity trees generate check bits on write, syndrome XOR trees and decoder logic locate and flip a single erroneous bit, spare-bank muxes switch out a failing module. Code width is unpublished.
+
+- Expansion-memory transfer engine: Textbook construction: address counters and byte-count comparators driving a wide data path, FIFO buffers absorbing rate mismatch between main and expansion memory, FSM sequencing 4 KB blocks. Buffer depths are unpublished.
+
+- Channel I/O processors: Textbook construction: per-channel state machines, byte counters, data-path muxes and interrupt priority encoders sharing memory ports through an arbiter. Channel microarchitecture is unpublished in sources read.
+
+- Service processor and diagnostics: Textbook construction: a small stored-program controller with its own instruction memory, scan or diagnostic muxes into the logic LSI, and comparator trees checking expected responses. Its implementation is unpublished.
+
+S-810-specific: static-RAM main memory at 40 ns, bipolar vector-register RAM, published capacities and rates, logic LSI classes. Gate and transistor detail is textbook-standard for ECL/bipolar and static-RAM construction, not a claim about Hitachi's unpublished cells.
+
+**Key numbers**
+
+- Identity/dates: HITAC S-810 announced August 1982, first machine delivered to the University of Tokyo Computer Centre October 1983 (installed/operational November in some accounts); Japan's first full-fledged supercomputer completed and delivered, and Hitachi's first supercomputer. Year used is first delivery, 1983.
+
+- Models/peak: S-810/10 315 MFLOPS and S-810/20 630 MFLOPS at launch; entry S-810/5 160 MFLOPS added later (late 1985 in a CIA study); on-site upgrade to higher models. Secondary tables quoting 840 MFLOPS use a different, unpublished counting basis and are disputed.
+
+- Cycles: vector unit 14 ns and scalar unit 28 ns in Mendez (1984) and Dongarra and Duff; a 1991 survey table halves both to 7 and 14 ns, so cycle figures are disputed and the entry follows the contemporary sources. Logic LSI gate delays 0.35 ns (550 gates) and 0.45 ns (1,500 gates).
+
+- Vector registers: 256 words x 32 on the /20 (64 KB), 256 x 16 on the /10 and /5, fixed configuration, 4.5 ns 1-kbit bipolar RAM hybrid modules; eight 256-bit mask registers; 48 vector address registers; scalar registers 32 (/20) or 16; 16 floating-point registers.
+
+- Pipelines: six pipeline arithmetic units on the /10, equivalently twelve on the /20 - add/logical units plus multiply and multiply/divide units serially connected to adders (chained multiply-add), all able to operate in parallel; two load pipes and two load/store pipes at two words per cycle each are reported for the /20.
+
+- Instruction set: 195 M-series scalar instructions subsumed, plus 80 vector instructions on the /10 and 83 on the /20, about half with masked variants; load/store, arithmetic, integer/logical, format conversion, list-vector, compress/expand and function forms; EXVP launches a separate vector stream.
+
+- Memory: main memory 64-256 MB on the /20 (32-128 MB on smaller models in later lists), 40 ns static RAM, parallel access, single-bit correction and double-bit detection; scalar buffer storage 256 KB on the /20 (64 KB on the /10); expansion memory to 1,024 MB at launch, 500 or 1,000 MB/s.
+
+- I/O and system: up to 32 channels, 96 MB/s maximum I/O transfer in Hitachi's table; service processor for diagnostics and remote maintenance; standalone configuration or loosely coupled multiprocessor behind a front-end general-purpose processor; triangular frame to reduce wiring delay.
+
+- Software: VOS3/HAP control program with VOS3/SP2 for centre operation and TSS; FORT77/HAP auto-vectorizing Fortran compiler, VECTIZER vectorization analyzer, MATRIX/HAP matrix subroutine library; later sites report VOS3/ES1.
+
+- Measured performance and lineage: about 100 MFLOPS Livermore-loop average (VP-200 about 133, X-MP about 69); Los Alamos tests found scalar and short-vector speed about half the VP-200/X-MP but long vectors two to three times the X-MP; succeeded by S-820 (1987, over 3 GFLOPS) and S-3800.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the separate vector instruction stream under EXVP, with hardware repetition past 256 elements, so setup cost is paid once per loop rather than once per chunk; (2) scale through parallelism - 64 KB of fixed vector registers and up to twelve equivalent pipelines instead of a single faster pipe; (3) the mainframe embrace - full M-series architecture, VOS3, TSS and centre operation, making the supercomputer a usable shared system; (4) semiconductor expansion memory as a third level between main memory and disk. Limits and tradeoffs: the scalar unit was roughly half the speed of Fujitsu's and Cray's, short vectors paid stream startup, fixed-shape registers could not be repartitioned as Fujitsu's could, peak-rate counting was never clearly published and secondary tables disagree, sales were domestic-only with a small installed base (seven shipped by end of 1985 in a CIA study, three of them inside Hitachi), and the architecture was still a uniprocessor in a decade moving to multiprocessors. Lineage: descended from Hitachi's Integrated Array Processors in the M-180, M-200H and M-280H, contemporary with Fujitsu VP-200, NEC SX-2 and Cray X-MP, and ancestor of the S-820, S-3800 and Hitachi's later SR8000 pseudo-vector line. Its clearest legacy is architectural rather than commercial: separate-stream vector execution, hardware repetition, masked compress/expand and a semiconductor storage level all persisted into the S-820 and S-3800, and the pseudo-vector SR8000 was still chasing the same long-vector efficiency fifteen years later.
+
+**Honesty / disputes**
+
+Honesty notes: primary sources read live are Hitachi Review's August 1983 S-810 paper (Japanese, OCR-garbled in tables, so its facts carry null quotes), the IPSJ Computer Museum pages, and Hitachi patents EP0044563, EP0240032 and US5530881. Contemporary secondary sources read live are Mendez (1984), Miura's Fujitsu lecture note, Dongarra and Duff, the Los Alamos evaluation abstract and Jarp's 1991 survey; CIA, Berkeley cache and Dongarra 1986 figures come from search extracts and are labelled unverifiable. Cycle times, peak counting (630 versus 840 MFLOPS), expansion-memory ceiling, Tokyo memory configuration and installed counts are disputed between sources and kept disputed in the entry and fact records. Pipeline stage counts, startup latencies, register ports, memory interleave, cache organization, power and cooling were not published in sources read and are stated as unpublished rather than filled in. L4 is textbook-standard ECL/bipolar construction; the only cell-level facts claimed are bipolar vector-register RAM and static-RAM main memory. Quotes are exact from the pages read, including source typos and OCR spellings where noted; table values, Japanese text and search extracts carry null quotes with the reason stated. The backlog shorthand year 1982 is the announcement year; the entry year 1983 follows first delivery, matching the Cyber 205 precedent in this wiki. Cross-references were checked against growth-state.json; Fujitsu VP-200 and NEC SX-2 do not exist yet and are named only as contemporaries.
+
+**Fact records**
+
+130 fact records appended to fact-records.json in the same run ({'disputed': 7, 'verified': 106, 'unverifiable': 16, 'corrected': 1}); primary sources Hitachi Review Aug 1983 S-810 paper, IPSJ Computer Museum S-810/S-820 pages and Hitachi patents read live; Mendez 1984, Dongarra & Duff and Los Alamos abstract contemporary secondary; CIA/Berkeley figures search-extract only, labelled unverifiable.
+
+### Fujitsu VP-200 — IBM-Compatible Vector Processor (1983)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+Fujitsu's FACOM VP-200, announced with the VP-100 in July 1982 as the company's first supercomputers and first delivered in late 1983, was the first of Japan's three commercial vector supercomputers to be announced, a month ahead of Hitachi's S-810. It married an IBM System/370-compatible scalar unit derived from Fujitsu's M-380 mainframe, running 195 scalar instructions at a 15 ns cycle, to a vector unit on a 7.5 ns cycle (later tightened toward 7 ns) executing 83 vector instructions through add/logical, multiply, divide and mask pipelines plus two load/store pipelines, each arithmetic pipeline processing two 64-bit elements per cycle. Its signature was a 64 KB vector register file the compiler could reconfigure dynamically, from 256 registers of 32 elements to 8 registers of 1,024, backed by 1 KB of mask registers, up to 256 MB of 55 ns static-RAM main memory interleaved up to 256 ways, and the FORTRAN77/VP auto-vectorizing compiler with interactive tuning tools. Rated 500 MFLOPS at announcement, 533 MFLOPS in Fujitsu's 1984 account and 571 MFLOPS after later clock enhancement, it averaged about 133 MFLOPS on the Livermore loops and matched a Cray X-MP processor overall in Los Alamos tests, with far stronger scalar performance than the S-810. Sold abroad as the Amdahl 1200 and Siemens VP200, it founded the VP line that led to the VP-400, VP2000 and VPP machines. Added: 2026-12-24.
+
+Why it matters: the VP-200 is where Japan stopped buying supercomputers and started selling them, and it shows a different answer to Cray than Hitachi's. Fujitsu defined the architecture by analysing more than a thousand real FORTRAN programs, then spent its hardware budget where those programs actually lost time: conditional and sorting operations, short and irregular vectors, scalar code between loops, and compiler quality. The reconfigurable register file is the emblematic idea - vector length becomes a compiler choice matched to each loop rather than a fixed property of the machine, an early form of the length-agnostic thinking later vector ISAs adopted. The mingled scalar/vector stream and strong M-380 scalar unit meant Amdahl's Law hurt less: Los Alamos found VP-200 scalar speed roughly comparable to a Cray X-MP processor and overall performance comparable on most codes, while Hitachi's S-810, with a higher peak rating, ran about half as fast overall. Commercially it travelled: Amdahl sold it in the United States as the 1200 and Siemens in Europe, so Japanese vector machines reached Western laboratories years before the trade disputes of the late 1980s. Its limits are equally instructive - one processor, memory bandwidth that could not feed memory-to-memory operation at full rate, and a slow divide pipe - and Fujitsu's own successors doubled pipelines (VP-400) before abandoning the single-processor form for VP2000 and the distributed VPP line.
+
+**Building blocks**
+
+- Scalar unit, M-380 derived: Fetches and decodes all instructions and executes the 195 IBM-compatible scalar instructions at a 15 ns cycle, with 16 general-purpose registers, 8 floating-point registers and 64 KB buffer storage; vector instructions are issued immediately to the vector unit, and scalar code runs concurrently with vector work when dependencies allow.
+
+- Mingled instruction issue: Scalar and vector instructions share one stream fetched by the scalar unit, as on Cray-1 and unlike Hitachi's separate EXVP-launched stream; a direct path lets the vector unit reference and update scalar general and floating-point registers, keeping setup and scalar-vector handover cheap.
+
+- Dynamically reconfigurable vector registers: 64 KB of vector register storage, 8,192 64-bit elements, partitioned by the compiler from 256 registers of 32 elements to 8 registers of 1,024 to match each loop's vector count and length; the signature piece, trading register count against length instead of fixing both.
+
+- Mask registers and data editing: 1 KB of mask storage holds TRUE/FALSE bit vectors for conditional operations; compare instructions generate masks, masked arithmetic retains old values where the mask is false, and Vector Compress/Expand pack and unpack selected elements preserving order, so IF tests vectorize three different ways.
+
+- Parallel arithmetic pipelines: Add/logical, multiply, divide and mask-operation pipelines on a 7.5 ns cycle, each processing two full-precision 64-bit elements per cycle; any two arithmetic pipelines may operate concurrently and consecutive instructions flow without flushing, while divide runs at one-seventh throughput.
+
+- Load/store pipelines and addressing: Two pipelines between main storage and vector registers, each transferring 32 bytes per 15 ns, supporting contiguous, constant-stride and indirect list addressing; the compiler balances the two paths, and indirect access makes gather/scatter-style sparse work vectorizable.
+
+- Main storage, interleaved SRAM: 64, 128 or 256 MB built from 64Kbit MOS static RAM chips with 55 ns access, interleaved 128, 256 or 256 ways respectively, storing IBM-format single- and double-precision words; semiconductor main memory throughout, with no separate expansion-memory level.
+
+- Channels, front end and packaging: Up to 32 channels with parallel I/O disk striping and asynchronous transfer; normally loosely coupled to a front-end mainframe for compile/link/edit via shared files or channel-to-channel adaptor; ECL LSI on multi-chip carriers in 50 cm cube stacks, forced-air cooled.
+
+**The piece that makes it special**
+
+The special piece is the dynamically reconfigurable vector register file married to a compiler that knows how to use it. Fujitsu analysed over a thousand FORTRAN programs, found loops wanting different vector lengths and register counts, and made the 64 KB register file reshape itself per loop while FORTRAN77/VP chose masked, compress/expand or indirect execution for conditionals. Around that core, a genuinely fast IBM-compatible scalar unit and mingled issue kept the non-vector fraction cheap, so sustained performance, not peak, beat rivals with higher ratings.
+
+**The architecture**
+
+The mechanism is one instruction stream with two engines. The scalar unit fetches and decodes everything; scalar instructions execute there while vector instructions are issued at once to the vector unit, and the two units then run concurrently whenever data dependencies allow, with a direct path letting the vector unit reference and update scalar general and floating-point registers. FORTRAN77/VP does the heavy lifting before run time: it vectorizes nested DO loops and macro operations such as inner products and maximum/minimum searches, separates recurrences, chooses among masked arithmetic, compress/expand and indirect addressing for IF tests by estimating true ratio and memory-access frequency, assigns the optimal vector-register configuration for the loop's vector count and length, and schedules instructions for maximum scalar/vector and pipeline concurrency, balancing the two load/store pipelines. At run time operands stream from interleaved SRAM main storage through the load/store pipes into the reconfigurable registers; two arithmetic pipelines can work on different vectors simultaneously while mask operations and data editing proceed in parallel, and consecutive vector instructions flow through a pipeline without flushing it. The system was normally used loosely coupled to a front-end mainframe that compiled, linked and edited, leaving execution to the VP, with parallel disk striping feeding large data sets. Peak arithmetic needs register-resident operands: two pipelines at two elements per 7.5 ns give the 533 MFLOPS rating, but the two load/store paths deliver about 4.3 GB/s, roughly eight bytes per flop, so streaming codes that cannot reuse data in registers fall well below peak. Applications Fujitsu reported in 1984 span matrix multiplication and linear solvers, FFT, molecular dynamics, marker-and-cell fluid simulation and synthetic-aperture radar image processing, with vector-to-scalar speedups from about 9 to 75 times; the spread itself shows the design point, sustained application performance rather than a single peak kernel.
+
+**How work flows through it**
+
+- 1. Analyse and compile: FORTRAN77/VP vectorizes nested DO loops and macro operations, separates recurrences, picks masked, compress/expand or indirect handling for IF tests, assigns the register configuration, and schedules for scalar/vector concurrency.
+
+- 2. Scalar preparation: The M-380-derived scalar unit runs setup code, computes addresses and counts, and fetches the mingled stream; scalar registers are directly visible to the vector unit, so operands and loop parameters pass without memory round trips.
+
+- 3. Issue to vector unit: Each vector instruction is issued immediately on decode while following scalar instructions continue in parallel where dependencies allow; five pipeline units can be active at once across arithmetic, mask and load/store work.
+
+- 4. Load into reconfigurable registers: The two load/store pipelines stream contiguous, strided or indirect data from interleaved SRAM into the 64 KB register file, partitioned to the loop, at a combined rate near 4.3 GB/s in the 1984 configuration.
+
+- 5. Parallel pipeline arithmetic: Two arithmetic pipelines each retire two 64-bit results per 7.5 ns cycle under mask control, with compress/expand editing conditional data; register-resident reuse is what lets a loop approach the 533 MFLOPS peak.
+
+- 6. Store and overlap: Results store back through the load/store pipes while scalar code, asynchronous disk striping and the next vector instructions overlap; the front end handles files, linking and tuning through the Interactive Vectorizer.
+
+**Inside the signature blocks (Level-2)**
+
+#### Reconfigurable vector registers and parallel pipelines
+
+**Internal organisation:** Sub-blocks: the 64 KB vector register file (8,192 64-bit elements) whose partitioning is set per loop; 1 KB mask register storage; add/logical, multiply, divide and mask-operation pipelines, each two elements wide per 7.5 ns cycle; two load/store pipelines; vector instruction control receiving issued instructions from the scalar unit. Fujitsu publishes capacities, pipeline list, element rates and divide ratio, but not pipeline stage counts, startup latencies, register port counts, queue depths or arbiter design, so those are stated as unpublished rather than reconstructed. The configuration choice is made by FORTRAN77/VP from the number of vectors and the vector length a loop needs: too short a length means frequent load/store issue, too long means few available vectors each only partly loaded, and programmers could supply length information through tuning facilities. Masked arithmetic, compress/expand and indirect addressing give three hardware-backed routes for IF tests, selected by estimated true ratio and memory-access frequency. Within each arithmetic pipeline, operands of consecutive vector instructions flow without flushing the pipe completely, and five pipeline units can operate concurrently across arithmetic, mask and load/store work.
+
+**Trace:** The compiler has chosen, say, 64 registers of 128 elements for a loop with many medium vectors; the configuration is established before the loop body streams, though the setting mechanism and its cost are not published. Load operands: Two load/store pipelines fill registers from interleaved main storage, contiguous for unit stride, strided for column access, or indirect through an index list for sparse data, each path moving 32 bytes per 15 ns. Compare and mask: A compare instruction writes TRUE/FALSE bits into mask storage; masked add then updates only true positions, retaining old values elsewhere, with execution time independent of the true ratio. Compress if sparse: When few elements are true, Vector Compress packs the selected elements contiguously so arithmetic runs on a short dense vector, and Expand later scatters results back to original positions in order. Dual arithmetic: Add and multiply pipelines run concurrently on different vectors, two elements per cycle each, consecutive instructions flowing through without a full flush; a divide in the mix throttles to one-seventh rate. Store and reuse: Results either store to memory or stay register-resident as the next instruction's operands; supervector-style reuse across unrolled iterations is what lifts sustained rates toward peak despite limited memory bandwidth.
+
+**Bottleneck relieved / created:** Relieves: fixed register geometry. Cray-1's 8 registers of 64 and the S-810's 32 of 256 force every loop into one shape; Fujitsu lets the compiler spend the same 64 KB as many short registers or few long ones, and compress/expand plus indirect addressing keep conditional and sparse loops vectorized. Creates: dependence on compiler judgement and on register reuse. Memory bandwidth near eight bytes per flop cannot sustain memory-to-memory streaming at peak, divide is seven times slower than add/multiply, and a wrong configuration or true-ratio estimate wastes the flexibility the hardware bought.
+
+**Governing numbers:** Vector cycle 7.5 ns (later about 7 ns); scalar 15 ns; 2 elements per cycle per arithmetic pipeline; any two arithmetic pipelines concurrent; divide 1/7 throughput; registers 64 KB configurable 256x32 to 8x1024; masks 1 KB; load/store 32 bytes per 15 ns each; peak 500, then 533, then 571 MFLOPS; Livermore average 133.3 MFLOPS; Cholesky 430 MFLOPS at order 1024.
+
+**Sources:** Primary: Miura (Fujitsu) lecture note on VP-100/VP-200 architecture, technology and software, with comparison and Livermore tables; IPSJ Computer Museum FACOM VP-100 Series page and MCC heritage page; Mendez 1984 comparison note; Los Alamos evaluation abstract 1986. Stage counts, ports and queues unpublished in sources read.
+
+#### Scalar unit, mingled issue and main storage
+
+**Internal organisation:** Sub-blocks: M-380-derived scalar execution unit with 64 KB buffer storage, 16 general-purpose and 8 floating-point registers; instruction fetch/decode for all 195 scalar and 83 vector instructions; direct scalar-vector register path; main storage control over 64-256 MB of 64Kbit MOS SRAM interleaved up to 256 ways; up to 32 channels with parallel I/O. Buffer organization, TLB size, ECC arrangement, bank arbitration and channel rates are not published in sources read and are not invented here. Fujitsu and Hitachi both built scalar units from their most powerful general-purpose machines, Fujitsu from the M-380 and Hitachi from the M-280H, and contemporary benchmarking traced the VP-200's scalar advantage directly to that choice. The vector unit and scalar unit operate concurrently as long as instructions have no data dependency, and the compiler's dataflow analysis and parallelization scheduling exist largely to manufacture that independence. Main storage holds both single-precision and full-precision IBM-format floating-point words, and the VP-100 halves throughput, register capacity, memory capacity and interleave relative to the VP-200 rather than merely running a slower clock.
+
+**Trace:** Compilation, linking and editing happen on a loosely coupled front-end mainframe; only execution runs on the VP, coupled by shared files, a channel-to-channel adaptor, or both. Scalar phase: Scalar instructions execute at 15 ns on the M-380-derived unit, whose Livermore scalar average Fujitsu measured at 8.6 MFLOPS, roughly X-MP class and about twice the S-810's scalar speed in independent tests. Vector issue: A decoded vector instruction is issued immediately to the vector unit; subsequent scalar instructions proceed concurrently if no data dependency exists, so loop setup for the next vector overlaps current arithmetic. Memory feeding: Interleaved SRAM banks serve the two load/store pipelines and scalar references; 256-way interleave at maximum capacity spreads consecutive addresses across banks to sustain streaming without bank conflicts on unit stride. I/O overlap: Disk striping spreads files across devices and asynchronous I/O overlaps transfer with computation, the VP-200's answer to Hitachi's semiconductor expansion memory for data-heavy codes. Tuning loop: Optimization Control Lines and the Interactive Vectorizer let programmers supply true ratios and vector lengths and see which loops vectorized, closing the loop between measured behaviour and compiler choices.
+
+**Bottleneck relieved / created:** Relieves: Amdahl's Law. A fast mainframe scalar unit, mingled issue and mainframe affinity keep non-vectorized code, job handling and data management from strangling vector throughput, which is why overall Los Alamos performance matched an X-MP processor despite a lower peak than the S-810. Creates: a single-processor ceiling and a front-end dependency; scalar cycle is twice the vector cycle, memory capacity actually delivered early on was far below the 256 MB maximum, and there is no expansion-memory tier for very large working sets.
+
+**Governing numbers:** 195 scalar + 83 vector instructions; scalar cycle 15 ns, vector 7.5 ns; buffer 64 KB; 16 general-purpose (32-bit) and 8 floating-point (64-bit) registers; main storage 64/128/256 MB, 64Kbit 55 ns SRAM, interleave 128/256/256; channels up to 32; scalar Livermore 8.6 MFLOPS (Fujitsu) and M-380 9.00 MFLOPS (Mendez).
+
+**Sources:** Primary: Miura lecture note sections on scalar unit, main storage, compiler and ease of use; IPSJ specification table; Mendez 1984 on scalar comparison and delivered memory; Los Alamos abstract on scalar parity with X-MP. Cache/TLB/ECC internals unpublished in sources read.
+
+**Down to the primitives (Level-3)**
+
+#### Reconfigurable vector registers and parallel pipelines
+
+Primitives of a reconfigurable register-vector unit: a wide register file whose shape is programmable, mask storage, duplicated arithmetic pipes and editing logic. Parameters are VP-200-specific only where Fujitsu or IPSJ publish them; port counts, queue depths and arbiter topology are unpublished.
+
+- Vector register banks, 64 KB: 8,192 64-bit elements of fast RAM (4Kbit modules, 5.5 ns access class) partitioned by configuration control into 256x32 through 8x1024 registers; the banks feed two arithmetic pipelines and both load/store paths, but read/write port counts are not published.
+
+- Configuration control registers and muxes: Select how physical register storage maps to architectural registers and vector length for each loop; implemented as address decoding and operand muxing whose exact encoding and switching cost Fujitsu does not publish.
+
+- Mask register file, 1 KB: Stores TRUE/FALSE bit vectors written by compares and read by masked arithmetic and compress/expand; time for masked operations is independent of true ratio, so the mask gates writeback rather than shortening the stream.
+
+- Add/logical pipeline, 2-wide: Two 64-bit floating-point add/logical lanes per 7.5 ns cycle in full precision; stage count and startup latency unpublished, though consecutive instructions flow without flushing the pipe completely.
+
+- Multiply pipeline, 2-wide: Two 64-bit multiplies per cycle, concurrent with the add pipeline on independent vectors; together the pair accounts for the 533 MFLOPS peak at 7.5 ns, with no fused multiply-add until the later E models.
+
+- Divide pipeline, 1/7 rate: Shares the vector datapath at one-seventh the throughput of add or multiply, the clearest arithmetic weak point; its internal algorithm and latency are not published in sources read.
+
+- Compress/expand editing logic: Priority selection over mask bits packs true elements contiguously preserving order, and the reverse expand reinserts them; this is a wide permutation network whose exact structure is unpublished.
+
+- Load/store address generators: Generate contiguous, constant-stride and indirect index-list addresses for the two memory pipelines, balanced by compiler scheduling; index width, queue depth and gather rate limits are not published.
+
+Evidence-based primitives only: capacities, widths and rates above are published VP-200 figures; where Fujitsu publishes no internals (ports, stages, queues, permutation structure) the entry says so instead of borrowing Cray or S-810 numbers.
+
+#### Scalar unit, mingled issue and main storage
+
+Primitives of the mainframe seam: scalar register files and buffer storage, instruction issue logic, interleaved SRAM banks and channel engines. The VP-200 reuses M-380 mainframe technology, so several primitives are mainframe-standard; unpublished parameters are labelled as such.
+
+- Scalar register files: 16 general-purpose 32-bit and 8 floating-point 64-bit registers, directly referenceable and updatable from the vector unit over a dedicated path, so scalar operands enter vector operations without memory traffic.
+
+- Buffer storage, 64 KB: High-speed buffer for the scalar unit, described by later surveys as instruction/scalar cache; associativity, line size and write policy are not published in sources read.
+
+- Instruction fetch/decode and issue queue: Decodes 195 scalar and 83 vector instructions from one mingled stream and issues vector instructions immediately while scalar execution continues; queue depth and dependency-check structure unpublished.
+
+- Main-memory SRAM banks: 64Kbit MOS static RAM chips, 55 ns access, organized 128- to 256-way interleaved so consecutive words land in different banks; bank width and arbitration between scalar, vector and channel ports unpublished.
+
+- Address translation and protection: Mainframe-style virtual storage under the M-series architecture, with page capacity reported in a contemporary Japanese survey; TLB size and page-table walk hardware are not published in sources read.
+
+- Channel I/O processors: Up to 32 channels moving data between main storage and disks/tapes, with parallel I/O striping across devices and asynchronous operation overlapping computation; per-channel rates unpublished.
+
+- Front-end coupling interface: Shared-file and channel-to-channel adaptor paths to the front-end mainframe that compiles and manages jobs; a system-level primitive rather than a chip block, but central to how the machine was actually used.
+
+- ECL LSI and MCC packaging: 400/1,300-gate ECL chips at 350 ps per gate and 4Kbit RAM modules, up to 121 per 14-layer multi-chip carrier, 13 carriers per 50 cm cube stack, forced-air cooled; the packaging primitive that made 7.5 ns wiring possible.
+
+Mainframe reuse is the point: scalar, buffer, channel and packaging primitives come from the M-380/M-382 line. ECC arrangement, TLB and cache organization were not found in sources read and are stated as unpublished.
+
+**Down to the gates (Level-4)**
+
+#### Reconfigurable vector registers and parallel pipelines
+
+Gate-level view separating VP-200 facts from textbook construction: logic is ECL LSI (400/1,300 gates per chip, 350 ps per gate) and fast storage is bipolar-class RAM modules, not CMOS; cell constructions below are textbook-standard ECL/bipolar forms, labelled as such, never claimed as Fujitsu schematics.
+
+- Vector register banks, 64 KB: Textbook construction: RAM array of latch-based or bipolar cells with row decoders (AND/NOR trees), column muxes and sense amplifiers, replicated to reach 8,192 64-bit elements; Fujitsu publishes 4Kbit modules at 5.5 ns access, not cell transistor counts.
+
+- Configuration muxes and decoders: Textbook construction: transmission-gate or ECL current-switch mux trees steering bank outputs to pipeline inputs, with decoder gates remapping register boundaries; ECL muxes are differential pairs with emitter-follower outputs, not CMOS pass gates.
+
+- Mask register file, 1 KB: Textbook construction: single-bit latch/register cells written by comparator outputs (XOR/subtractor sign logic per element) and read as write-enable gates; 8,192 mask bits match the maximum element count.
+
+- Add/logical pipeline: Textbook construction: 64-bit floating-point adder = exponent comparator/subtractor, barrel-shifter alignment muxes, carry-lookahead adder tree of generate/propagate gates, normalization shifter and rounding incrementer, duplicated for two elements per cycle and pipelined with latch stages.
+
+- Multiply pipeline: Textbook construction: partial-product AND array feeding a Wallace-style adder tree of full adders (each two half adders: XOR sum, AND carry) plus exponent adder and normalization; duplicated two-wide, stage count unpublished.
+
+- Divide pipeline: Textbook construction: iterative or radix-recurrence divider reusing adder/subtractor and quotient-digit selection comparators over multiple cycles, consistent with one-seventh throughput; Fujitsu's actual algorithm is unpublished.
+
+- Compress/expand permutation: Textbook construction: population-count adder tree over mask bits computes destination indices, priority encoders and a crossbar/mux network route selected elements preserving order; exact network topology unpublished.
+
+- Address generators and counters: Textbook construction: base-plus-stride adders, increment counters and index-list register reads feeding bank decoders, with comparators for vector-length termination; counter widths follow 32-bit addressing but are not published as such.
+
+Only the ECL gate counts, 350 ps delay and RAM access times are VP-200 facts; every cell and gate construction above is textbook-standard ECL/bipolar practice. No CMOS 6T SRAM or transmission-gate claim is made for this machine.
+
+#### Scalar unit, mingled issue and main storage
+
+Gate-level view of the mainframe seam: ECL logic shared with M-380/M-382, MOS SRAM main memory, and channel logic. Textbook constructions are labelled; Fujitsu publishes chip gate counts and delays, not schematics, ECC widths or TLB structure.
+
+- Scalar register files: Textbook construction: ECL latch arrays with decoder trees and output muxes for 16 general and 8 floating-point registers, plus a second access path toward the vector unit; port implementation unpublished.
+
+- Buffer storage, 64 KB: Textbook construction: SRAM data array with tag RAM, tag comparators (XOR plus AND reduction) and replacement-state flip-flops; whether Fujitsu's buffer is a true cache with these parts is not detailed in sources read.
+
+- Fetch/decode and issue logic: Textbook construction: instruction register latches, opcode decoder PLA/gate trees distinguishing 195 scalar from 83 vector instructions, and scoreboard flip-flops with comparators for dependency interlocks; depths unpublished.
+
+- Main-memory SRAM banks: 64Kbit MOS static RAM chips at 55 ns: textbook 6T CMOS-style cells with row decoders, column muxes and sense amplifiers are the standard construction for MOS SRAM of the era, labelled textbook-standard; Fujitsu publishes chip capacity and access time only.
+
+- Interleave and bank arbitration: Textbook construction: low address bits decoded to bank-select gates, request arbiters as priority-encoder trees among scalar, vector and channel ports, and data muxes returning words; arbitration policy unpublished.
+
+- Address translation: Textbook construction: TLB as CAM cells (SRAM cell plus XOR match logic per bit feeding a matchline) with priority encoder selecting the hit; TLB presence and size for VP-200 are not published in sources read.
+
+- Channel engines: Textbook construction: byte/word counters, address incrementers, FIFO buffers between channel and memory ports, and FSM controllers sequencing transfers; striping is a software/system function over these engines.
+
+- ECL gates and MCC interconnect: VP-200 fact: 400/1,300-gate ECL LSI at 350 ps per gate. Textbook ECL gate: differential transistor pair steering a tail current between collector resistors with emitter-follower outputs, wired-OR capable, several transistors per gate and constant power draw, hence forced-air cooling of dense MCC stacks.
+
+ECL is the documented logic family; transistor-level detail is textbook-standard ECL and MOS SRAM construction. Power consumption, ECC check-bit width and cooling capacity were not published in sources read.
+
+**Key numbers**
+
+- Identity/dates: FACOM VP-100/VP-200 announced July 1982, Fujitsu's first supercomputers; first customer service 4Q 1983 and first deliveries December 1983 in contemporary accounts, VP-100 serial 1 operating at Nagoya University Plasma Research Center January 1984; entry year 1983 = first delivery, announcement kept prominent.
+
+- Peak performance: 500 MFLOPS at announcement, enhanced to 533 MFLOPS (Fujitsu 1984) and then 571 MFLOPS after clock improvement toward 7 ns; VP-100 half at 250/266/285 MFLOPS. Two arithmetic pipelines x 2 elements x 133 MHz accounts for 533.
+
+- Cycles: vector unit 7.5 ns, scalar unit 15 ns as described in 1984; later enhancement to about 7 ns vector cycle is reported by secondary sources and matches the 571 MFLOPS rating arithmetically.
+
+- Instruction set: 195 scalar instructions (IBM System/370-compatible M-series) plus 83 vector instructions, fetched and decoded by the scalar unit and issued in one mingled stream, unlike Hitachi's separate EXVP stream.
+
+- Vector registers: 64 KB = 8,192 64-bit elements, dynamically reconfigurable from 256 registers x 32 elements to 8 x 1,024 (32/64/128-element forms named by Fujitsu); mask registers 1 KB; scalar registers 16 general-purpose (32-bit) and 8 floating-point (64-bit); buffer storage 64 KB.
+
+- Pipelines: add/logical, multiply, divide and mask pipelines plus two load/store pipelines; each arithmetic pipeline 2 elements per cycle in full 64-bit precision, any two arithmetic pipelines concurrent, divide throughput one-seventh of add or multiply; five pipeline units concurrent in all.
+
+- Memory: main storage 64/128/256 MB of 64Kbit MOS static RAM, 55 ns chip access, interleaved 128/256/256 ways; each load/store pipeline 32 bytes per 15 ns (about 4.3 GB/s combined); up to 32 channels; no expansion memory.
+
+- Technology: 400- and 1,300-gate ECL LSI, 350 ps gate delay, 5.5 ns 4Kbit RAM modules, multi-chip carriers holding up to 121 LSI on 14-layer boards, 13 carriers per 50 cm cube stack, forced-air cooling; technology shared with M-380/M-382 mainframes.
+
+- Software/performance: FORTRAN77/VP auto-vectorizing compiler, Optimization Control Lines, Interactive Vectorizer, SSL-II/VP library; Livermore loops arithmetic average 133.3 MFLOPS (Jan 1984), scalar 8.6 MFLOPS on 14 kernels, Cholesky 1024x1024 at 430 MFLOPS, 4096-point FFT 227 MFLOPS.
+
+- Lineage/market: descended from FACOM 230-75 APU (1977, 22 MFLOPS); sold as Amdahl 1200 in the US and Siemens VP200 in Europe; VP-50/VP-30 below, VP-400 (1985, 1,142 MFLOPS) above, then VP2000 (1988/1990) and VPP500 (1992).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) dynamically reconfigurable vector registers, register count traded against length under compiler control; (2) architecture defined from analysis of real FORTRAN programs, with sorting, conditional and editing operations (compress/expand, indirect addressing, masks) treated as first-class; (3) a strong IBM-compatible mainframe scalar unit with mingled issue, so scalar and vector performance were balanced rather than peak-chasing; (4) ease of use as architecture - auto-vectorizing compiler, Optimization Control Lines, Interactive Vectorizer, SSL-II/VP and front-end coupling. Limits and tradeoffs: a single processor with no multiprocessing until later generations; memory bandwidth around eight bytes per flop that forced register-reuse programming to approach peak; divide at one-seventh throughput; early delivered memory far below the 256 MB ceiling; dependence on Fujitsu's compiler quality and on a front-end mainframe; and a peak rating that needed two clock enhancements to reach 571 MFLOPS. Lineage: descended from the FACOM 230-75 APU of 1977, contemporary with Hitachi S-810 and Cray X-MP / Y-MP, ancestor of VP-400, the E models with multiply-add, VP2000 and the distributed-memory VPP line, and a direct influence on how later vector machines treated register configurability and compiler-driven length selection. The VP-200 also demonstrates the era's packaging economics: mainframe ECL technology and multi-chip carriers, shared with the M-380 line, let a mainframe vendor outrun a specialist on sustained performance while spreading development cost across product lines.
+
+**Honesty / disputes**
+
+Honesty notes: primary sources read live are Miura's Fujitsu lecture note on the VP-100/VP-200 (architecture, technology, software, Livermore and application tables), the IPSJ Computer Museum FACOM VP-100 Series and MCC heritage pages and supercomputer timeline, and the FACOM VP-100/200 ease-of-use abstract. Contemporary secondary sources read live are Mendez's 1984 comparison note, the Los Alamos evaluation abstract, a 2019 Japanese architecture history, and Hitachi's US 5,530,881 patent classifying VP-200 issue as mingled type. CIA delivery/installation figures, Dongarra LINPACK rows, Berkeley cache sizing and Springer retrospective details come from search extracts and are labelled unverifiable. Peak rating evolved 500 to 533 to 571 MFLOPS and is kept as a sequence, not flattened; first-delivery month, VP-100/VP-200 difference, load/store count and main-memory device claims in secondary sources are corrected or disputed in fact records. Pipeline stages, ports, queues, TLB, ECC, power and exact installed totals were not published in sources read. L4 is textbook-standard ECL/bipolar and MOS SRAM construction; documented cell-level facts are ECL logic and SRAM main memory only. Cross-references checked against growth-state.json: Hitachi S-810, Cray-1, Cray X-MP / Y-MP, CDC Cyber 205 and CDC STAR-100 exist; NEC SX-2 and IBM RP3 do not yet and are not cited as entries. Quotes are exact from pages read, including OCR spellings in Miura and Mendez where preserved; table values and search extracts carry null quotes with the reason stated in each fact record. The backlog shorthand year 1982 is the announcement year; entry year 1983 follows first delivery, matching the Cyber 205 and S-810 precedent in this wiki.
+
+**Fact records**
+
+123 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 102, 'unverifiable': 14, 'corrected': 3}); primary sources Miura (Fujitsu) lecture note, IPSJ VP-100 Series/timeline pages read live; Mendez 1984 and Los Alamos abstract contemporary secondary; CIA/Dongarra figures search-extract only, labelled unverifiable.
+
+### NEC SX-2 — First Computer Past One Gigaflops (1985)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+NEC's SX-2, announced with the SX-1 in April 1983 and first delivered in 1985, was the first computer rated past one gigaflops and the machine that founded NEC's SX vector lineage. Where Fujitsu's VP-200 and Hitachi's S-810, announced in 1982, peaked near 0.5-0.6 GFLOPS, NEC waited, designed from scratch under Tadashi Watanabe, and shipped a single processor with sixteen vector arithmetic pipelines: four parallel sets, each set holding floating-point multiply/divide, floating-point add, integer add/logical and shift pipelines, all on a 6 ns machine cycle (about 167 MHz), for 1.3 GFLOPS peak. Eight foreground vector registers of 256 64-bit elements connect directly to the arithmetic units, backed by 32 background vector registers between memory and foreground, so long vectors stage through a deep register hierarchy. A scientific processing unit splits into a control processor handling system functions and an arithmetic processor doing scalar and vector computation, fed by 128 or 256 MB of main memory interleaved 512 ways at roughly 11 GB/s, with a 64 KB cache. The technology was as aggressive as the architecture: 1,000-gate current-mode-logic LSI at 250 ps gate delay, 1 kbit bipolar RAM at 3.5 ns for cache and vector registers, multichip ceramic packages of up to 36,000 gates, and Japan's first liquid-cooled multichip package. Los Alamos tests in 1985-86 found it as fast or faster than any other single processor, and it reached 885 MFLOPS on 1000x1000 LINPACK. Added: 2026-12-24.
+
+Why it matters: the SX-2 is the point where the Japanese vector challenge stopped matching Cray and started setting the pace. Fujitsu and Hitachi announced first, in 1982, but their machines peaked around half a gigaflops; NEC announced last, in April 1983, delivered in 1985, and crossed a symbolic and practical threshold no computer had crossed, one gigaflops from a single processor, roughly double its domestic rivals and ahead of a Cray X-MP processor in Los Alamos testing. Architecturally it committed to width inside one CPU rather than multiprocessor count: four parallel pipeline sets (lanes, in modern vocabulary) fed by 256-element registers, a foreground/background register hierarchy that anticipates register blocking and staging buffers, and a memory system interleaved 512 ways to chase the arithmetic. That template - few but very strong vector cores, long registers, memory bandwidth as the defining budget - is recognizably the SX line that runs through SX-3, SX-4, the Earth Simulator and SX-Aurora TSUBASA four decades later. It also forced packaging forward: liquid-cooled multichip ceramic packages were a first for a Japanese computer maker. Its limits define the era too: one processor, one memory port that could load or store but not both at full width, sustained rates typically under half of peak, and a small installed base, seven machines shipped by mid-1986, three of them inside NEC, with a single United States sale to a Houston research consortium.
+
+**Building blocks**
+
+- Four parallel pipeline sets: Sixteen vector arithmetic pipelines organized as four identical sets (lanes); each set holds floating-point multiply/divide, floating-point add, integer add/logical and shift pipelines, each accepting one 64-bit element per 6 ns cycle. Four multiplies plus four adds per cycle is the whole 1.3 GFLOPS peak, width inside one CPU instead of more CPUs.
+
+- Foreground vector registers: Eight registers of 256 64-bit elements (16 KB) wired directly to the arithmetic pipelines, the only registers that can supply operands to the functional units. Long 256-element strips amortize pipeline startup far better than Cray-1's 64, at the cost of demanding long vectors from the compiler.
+
+- Background vector registers: Thirty-two registers of 256 elements (64 KB) between main memory and the foreground set, staging operands and intermediates. They let the single memory port prefetch the next strip while pipelines consume the current one, an early register-blocking hierarchy; later SX models doubled this tier to 64.
+
+- Arithmetic processor scalar unit: Scalar execution inside the arithmetic processor, issuing 32-bit operand instructions every 6 ns cycle and 64-bit operand instructions every two cycles. Contemporary assessment rated it among the fastest scalar processors available, so the non-vector fraction of a program hurt less than on Hitachi's S-810.
+
+- Control processor: The system half of the scientific processing unit, handling operating-system and I/O functions while the arithmetic processor only computes. Keeping system work off the arithmetic cycle protected vector throughput; SX-3 inverted the split, moving system functions into the arithmetic processors.
+
+- Main memory unit, 512-way interleave: 128 or 256 MB of 64 kbit MOS static RAM interleaved 512 ways for about 11 GB/s peak, reached through one vector port eight words wide on loads or four words wide on stores. The interleave spreads consecutive addresses across banks so unit-stride streams never wait on a bank.
+
+- Cache and I/O system: 64 KB of cache built from 1 kbit, 3.5 ns bipolar RAM (the same device family as the vector registers) serves scalar locality; one I/O unit drives up to 32 channels at 50 MB/s aggregate, and installations could add extended memory used like a solid-state disk.
+
+- CML LSI and liquid-cooled packaging: 1,000-gate current-mode-logic bipolar LSI at 250 ps gate delay on 100 mm multilayer ceramic substrates, up to 36 chips and 36,000 gates per multichip package dissipating up to 250 W under a liquid cooling module, Japan's first liquid-cooled multichip package; FORTRAN77/SX and SX-OS complete the system. The whole design is a bet on width, length and bandwidth inside one processor rather than on processor count.
+
+**The piece that makes it special**
+
+The special piece is the combination of four parallel pipeline sets with a two-tier, 256-element register hierarchy. NEC did not chase multiprocessor count or a faster clock alone; it made one processor four lanes wide, gave it 40 long registers split into eight foreground registers that feed the pipes and 32 background registers that stage data from a 512-way interleaved memory, and wrapped it in liquid-cooled CML packaging fast enough for a 6 ns cycle. That is how a single CPU crossed one gigaflops in 1985 and set the template NEC still uses.
+
+**The architecture**
+
+The mechanism is a wide, long-vector register machine. FORTRAN77/SX vectorizes DO loops into vector instructions; the control processor runs the system and I/O while the arithmetic processor executes scalar code and launches vector operations. Operands stream from the 512-way interleaved main memory through the single vector port, eight 64-bit words per cycle on loads, into the 32 background registers, then into the eight foreground registers that feed four pipeline sets in parallel. Each set can multiply and add simultaneously, so a chained multiply-add expression across four lanes retires eight floating-point results per 6 ns cycle, 1.33 GFLOPS, provided operands are already register-resident; the background tier exists precisely to keep that true, prefetching the next 256-element strip while the current one computes. The arithmetic is the catch: peak needs eight results per cycle but memory delivers eight words per cycle only on loads and four on stores, about 11 GB/s or roughly eight bytes per flop, and load and store share the port, so streaming kernels that cannot reuse data in registers fall to half of peak or below, exactly as contemporary benchmarks found. What rescued sustained performance was length and reuse: 256-element registers amortize startup over long strips, 40 registers in total hold whole working sets, and the scalar unit was fast enough that non-vector fractions hurt less than on the S-810. Measured results bear this out: 885 MFLOPS on 1000x1000 LINPACK, 68 percent of peak, against 46 MFLOPS on the small 100x100 problem where startup and scalar code dominate; Los Alamos found 1.5-3 times a Cray X-MP processor on short vectors and 2-4 times on long ones. Physically, 1,000-gate CML chips on liquid-cooled ceramic multichip packages kept signal paths short enough for the 6 ns cycle, the fastest then available from any Japanese or American maker. That physical aggression is inseparable from the architecture: without the ceramic multichip packages and water cooling, sixteen bipolar pipelines at 6 ns could not have been wired or cooled in one processor.
+
+**How work flows through it**
+
+- 1. Vectorize: FORTRAN77/SX analyzes DO loops and emits vector instructions for the arithmetic processor; in a 100-kernel test suite it fully vectorized 66 loops, partially 5, leaving 29 scalar, comparable to Hitachi and ahead of Cray-2's compiler of the day.
+
+- 2. Control and scalar setup: The control processor runs SX-OS and I/O while the arithmetic processor's scalar unit computes addresses, counts and scalar operands, issuing 32-bit instructions each cycle and 64-bit instructions every second cycle.
+
+- 3. Stage through background registers: Vector loads stream from 512-way interleaved memory, eight words per cycle, into background registers, prefetching whole 256-element strips ahead of use so memory latency hides behind current arithmetic.
+
+- 4. Promote to foreground: Operands move from background to the eight foreground registers, the only tier connected to the pipelines; intermediates that will be reused stay resident instead of round-tripping to memory.
+
+- 5. Four-lane pipeline arithmetic: Each of four pipeline sets multiplies and adds in parallel, retiring up to eight floating-point results per 6 ns cycle; long strips keep all sixteen pipelines busy and amortize startup.
+
+- 6. Store and overlap: Results store through the same single port at four words per cycle while the next strip loads into background registers and scalar code proceeds; load/store sharing is where streaming codes lose peak.
+
+**Inside the signature blocks (Level-2)**
+
+#### Four pipeline sets and the foreground/background register hierarchy
+
+**Internal organisation:** Sub-blocks: four identical pipeline sets, each with floating-point multiply/divide, floating-point add, integer add/logical and shift pipelines (16 pipelines total, each one 64-bit element per 6 ns cycle); eight foreground vector registers of 256 elements connected to the arithmetic units; 32 background vector registers of 256 elements connected between memory and foreground; one vector memory port. NEC and contemporary sources publish pipeline composition, register counts and lengths, cycle time and port widths, but not pipeline stage counts, startup latencies, register port counts, chaining rules, mask-register organization or arbiter design, so those are stated as unpublished rather than reconstructed. The foreground/background split is the distinctive organization: only foreground registers feed functional units, so the compiler and hardware schedule promotions from the background tier, trading a copy step for a much larger staging capacity than Cray-style flat register files of the era.
+
+**Trace:** FORTRAN77/SX turns a DO loop into vector loads, arithmetic and stores over 256-element strips, strip-mining longer arrays across successive register loads. Load to background: A vector load streams 256 elements from interleaved memory at eight words per cycle, 32 cycles minimum for a full strip, into a background register. Promote operands: Two operand strips move into foreground registers; a scalar operand, if present, is broadcast from the scalar side to all four pipeline sets. Multiply across lanes: The four multiply/divide pipelines each take every fourth element, producing four products per cycle once the pipes fill; divide shares the multiply pipeline resource. Add in parallel: The four add pipelines consume a second foreground register (or chained products where the schedule allows) for four sums per cycle, eight flops per cycle combined. Retire and stage next: Results land in foreground or background registers for reuse or store, while the next strip is already loading into background registers behind the arithmetic.
+
+**Bottleneck relieved / created:** Relieves: single-pipe throughput and register capacity. Four lanes quadruple arithmetic per cycle without multiprocessor programming, and 40 long registers hold working sets that Cray-1's eight 64-element registers spill to memory. Creates: hunger. Eight results per cycle demand operand bandwidth the single shared load/store port cannot sustain for streaming data, foreground capacity of only eight registers forces promotion scheduling, and short vectors waste the wide machine, as the 46 MFLOPS small-LINPACK result shows.
+
+**Governing numbers:** 6 ns cycle (about 167 MHz); 16 pipelines, 4 sets; 4 adds + 4 multiplies per cycle; peak 1.3 GFLOPS (1.33 arithmetic); registers 8 foreground + 32 background, 256 x 64-bit each, 80 KB total; load port 8 words/cycle, store 4 words/cycle; LINPACK 885 MFLOPS at order 1000, 46 at order 100.
+
+**Sources:** Primary/near-primary: Watanabe SX architecture papers (1984 abstract record; Parallel Computing 1987, bibliographic record read); IPSJ Computer Museum SX-2 heritage page; TOP500 Japanese evolution report (netlib); Los Alamos performance comparison; Hennessy and Patterson Appendix G table and NEC register note. Stage counts, ports, chaining and mask organization unpublished in sources read.
+
+#### Control/arithmetic split, 512-way memory and CML packaging
+
+**Internal organisation:** Sub-blocks: scientific processing unit divided into control processor (system functions, I/O) and arithmetic processor (scalar plus vector computation); main memory unit of 128/256 MB 64 kbit MOS SRAM interleaved 512 ways; 64 KB cache from 1 kbit 3.5 ns bipolar RAM, the same device used for vector registers; one I/O unit with up to 32 channels at 50 MB/s; 1,000-gate CML logic LSI at 250 ps on 100 mm multilayer ceramic substrates, up to 36 chips per liquid-cooled multichip package (36,000 gates, up to 250 W), boards accommodating up to 432,000 gates. Cache organization, TLB size, ECC arrangement, bank arbitration, channel protocol and total system power are not published in sources read and are not invented here. The packaging is part of the architecture: short, controlled-impedance thin-film wiring and liquid cooling are what make a 6 ns cycle with sixteen pipelines physically buildable.
+
+**Trace:** SX-OS, file handling and I/O run on the control processor, so interrupts and system calls do not steal cycles from the arithmetic processor's pipelines. Scalar phase: Scalar code executes in the arithmetic processor at one 32-bit instruction per cycle, 64-bit instructions every two cycles, with the 64 KB cache feeding locality. Vector launch: Vector instructions dispatch to the pipeline sets; the control processor meanwhile manages channel transfers up to 50 MB/s aggregate. Memory streaming: 512-way interleave spreads a unit-stride stream across banks; the single port delivers eight words per cycle loading, four storing, about 11 GB/s peak. Heat removal: Each multichip package's up to 250 W passes through heat-transfer block studs to a water-cooled cold plate, holding CML logic at its 250 ps gate delay. Successor contrast: SX-3 kept the dual control/arithmetic arrangement but moved system functions into arithmetic processors and dedicated control processors to I/O, marking where the SX-2 split chafed.
+
+**Bottleneck relieved / created:** Relieves: system overhead and bank conflicts. A dedicated control processor and 512-way interleave keep both instruction flow and data flow fed, and liquid-cooled ceramic packaging relieves the wire-delay and heat limits of bipolar logic. Creates: a hard memory-port ceiling (load or store, never both at full width), exotic cooling and packaging cost, and a small market: seven systems shipped by mid-1986, three inside NEC, weak system software by contemporary assessment.
+
+**Governing numbers:** Memory 128/256 MB, 512-way interleave, about 10.7-11 GB/s; cache 64 KB; I/O 50 MB/s, 32 channels max; CML 1,000 gates/chip, 250 ps; bipolar RAM 1 kbit, 3.5 ns; MOS SRAM 64 kbit; package 36 LSI, 36,000 gates, 250 W, 2,177 pins; board up to 432,000 gates.
+
+**Sources:** Primary: Watari and Murano packaging paper abstract and summary (1985); IPSJ heritage page specifications; Watanabe 1984 abstract record; Los Alamos comparison for control/arithmetic roles and port widths; CIA declassified study extract for market and cooling assessment. Cache/TLB/ECC/power details unpublished in sources read.
+
+**Down to the primitives (Level-3)**
+
+#### Four pipeline sets and the foreground/background register hierarchy
+
+At primitive level the vector core is four replicated lanes of pipelined datapaths fed by a two-tier register-file hierarchy, with wide muxing between tiers and a single memory port arbitrated between loads and stores. Parameters below are published counts; internal widths beyond those are not published.
+
+- Pipelined multiplier array: One floating-point multiply/divide pipeline per set, four total, each retiring one 64-bit product per 6 ns cycle; divide shares this pipeline resource. Stage count and partial-product organization unpublished.
+
+- Pipelined adder tree: One floating-point add pipeline per set, four total, exponent alignment, mantissa addition and normalization pipelined to one result per cycle per lane; stage count unpublished.
+
+- Integer/logical and shift pipelines: One integer add/logical and one shift (barrel shifter) pipeline per set complete the sixteen; they handle addressing arithmetic, mask logic and data alignment at vector rate.
+
+- Foreground register file: Eight registers x 256 elements x 64 bits (16 KB) in 3.5 ns bipolar RAM, the only tier wired to pipeline inputs and outputs; port count unpublished.
+
+- Background register file: Thirty-two registers x 256 elements (64 KB) staging between memory port and foreground; acts as a software/compiler-managed staging buffer rather than a cache, no tags or associativity published.
+
+- Wide mux/demux network: Element distribution muxes split a 256-element register across four lanes (every fourth element per lane) and gather results back; exact interconnect topology unpublished.
+
+- Vector length counter and strip-mining FSM: Counters sequence 256-element strips and lane element indices; a controller FSM sequences load, promote, execute and store phases. Counter widths beyond the 256-element strip are unpublished.
+
+- Load/store queue and port arbiter: One memory port, eight words wide loading or four storing, arbitrated between vector loads, vector stores and scalar references; queue depths unpublished, and the sharing is the documented bandwidth ceiling.
+
+Primitive roles are evidence-based from published pipeline, register and port counts; queue depths, port counts, stage counts and arbiter policy are not published in sources read and are not invented.
+
+#### Control/arithmetic split, 512-way memory and CML packaging
+
+The system primitives are interleaved SRAM banks behind address-bit bank selection, a bipolar-RAM cache, channel controllers, and CML gate arrays on ceramic substrates where the interconnect itself, thin-film wiring and liquid cooling, is a designed primitive.
+
+- Interleaved SRAM banks: 512-way interleave over 128/256 MB of 64 kbit MOS SRAM; low address bits select banks so consecutive words land in different banks, sustaining eight-word-per-cycle load streams. Bank cycle time unpublished.
+
+- Bank-select decoder and return mux: Address decode fans requests to banks and a wide return mux reassembles words in order; strided accesses that hit one bank repeatedly serialize, the classic interleave conflict.
+
+- Cache SRAM array: 64 KB from 1 kbit, 3.5 ns bipolar RAM serving scalar locality; line size, associativity and replacement policy unpublished in sources read.
+
+- Channel controllers and I/O queues: One I/O unit, up to 32 channels, 50 MB/s aggregate; per-channel buffering and protocol unpublished. Extended memory, where fitted, behaved like a solid-state disk behind this path.
+
+- CML gate arrays: 1,000-gate current-mode-logic bipolar LSI at 250 ps gate delay implements control and datapath logic; gate-level cell library details unpublished.
+
+- Multichip ceramic substrate: 100 mm square, 2.75 mm thick alumina substrate, thin-film lines 25 micrometres wide on 75 micrometre pitch, 2,177 I/O pins, up to 36 chips and 36,000 gates per package.
+
+- Liquid cooling module: Heat-transfer block with 36 adjustable studs pressing each chip carrier, cold plate with circulating water; removes up to 250 W per package, enabling bipolar power density.
+
+- Clock distribution and board interconnect: Multilayer polyimide-fiberglass boards with 16 signal/power planes and high-speed coaxial cables between packages hold skew inside the 6 ns cycle; board capacity up to 432,000 gates.
+
+Counts and dimensions are from the NEC packaging paper and IPSJ specifications; cache organization, ECC, TLB and arbitration parameters are unpublished in sources read.
+
+**Down to the gates (Level-4)**
+
+#### Four pipeline sets and the foreground/background register hierarchy
+
+Chip-specific facts stop at the device level: logic is bipolar current-mode logic (CML) at 250 ps per gate and registers are 1 kbit bipolar RAM at 3.5 ns; NEC does not publish cell schematics. Gate and transistor constructions below are textbook-standard for those device families, labelled as such, never as NEC-specific fact. No CMOS claim applies to the logic or register cells.
+
+- CML differential pair gate (textbook-standard): Current-mode logic steers a constant tail current between two bipolar transistor branches through load resistors; a basic gate is a differential pair plus emitter-follower outputs, roughly 6-10 transistors, trading static power for 250 ps-class delay and small voltage swing.
+
+- Bipolar RAM cell (textbook-standard): The 1 kbit, 3.5 ns register/cache RAM uses bipolar storage cells, typically a cross-coupled transistor pair with emitter-follower read ports, several transistors per bit, far larger and hotter than MOS cells but fast enough for a 6 ns cycle.
+
+- Register-file row decode (textbook-standard): Element addressing decodes through NAND/NOR trees of CML gates to wordlines; column muxes are emitter-follower wired-OR or transmission structures in bipolar practice. NEC's exact decoder and port structure unpublished.
+
+- Multiplier partial products (textbook-standard): A 64-bit floating-point mantissa multiplier reduces to AND-gate partial-product generation feeding a Wallace-style adder tree of full adders, each full adder two half adders (XOR/AND/OR), then a final carry-propagate adder; pipeline registers between tree levels set the stage count, unpublished for SX-2.
+
+- Floating-point adder (textbook-standard): Exponent compare is a subtractor of full adders; alignment and normalization are barrel shifters built from mux trees; mantissa addition is a carry-lookahead or carry-select adder network. SX-2 stage partitioning unpublished.
+
+- Barrel shifter (textbook-standard): The shift pipeline is logarithmically staged 2-to-1 muxes, six stages for 64-bit shifts, each mux in CML a current-steering tree rather than CMOS transmission gates.
+
+- Pipeline registers (textbook-standard): Stage boundaries hold data in latch or flip-flop cells; in CML practice master-slave latches from cross-coupled differential pairs. Counts per pipeline unpublished.
+
+- Counters and control FSM (textbook-standard): Strip counters are toggle flip-flop chains with carry gates; the sequencer is next-state combinational logic feeding state flip-flops, all in the same 250 ps CML family.
+
+Device facts (CML, 250 ps, 1 kbit bipolar RAM 3.5 ns) are documented; every cell construction above is textbook-standard for bipolar/CML design, not a claim about NEC's unpublished schematics.
+
+#### Control/arithmetic split, 512-way memory and CML packaging
+
+Main memory is documented 64 kbit MOS static RAM; logic and cache/register RAM are bipolar. The MOS cell below is textbook-standard 6T construction; NEC does not publish its cell layout, and no CMOS logic claim is made anywhere in this machine.
+
+- 6T MOS SRAM cell (textbook-standard): Two cross-coupled CMOS inverters (four transistors) plus two access transistors form the standard static cell of the 64 kbit main-memory chips; 512-way interleave means 512 such arrays' banks answer in rotation.
+
+- SRAM bank periphery (textbook-standard): Row decoders are NAND trees with wordline drivers; column muxes select bitline pairs into sense amplifiers, differential pairs that resolve millivolt swings before output latches. NEC periphery details unpublished.
+
+- Bipolar cache RAM (textbook-standard): The 64 KB cache's 1 kbit bipolar chips use multi-transistor bipolar cells with emitter-follower sensing for 3.5 ns access, the same device family as the vector registers.
+
+- CML control logic (textbook-standard): Channel controllers, arbiters and sequencers are differential-pair CML gates with emitter-follower outputs; wired-OR of emitter followers gives cheap wide ORs for arbitration and decode.
+
+- Address comparators (textbook-standard): Cache tag match, where present, is XOR gates per bit feeding a wide AND/NOR reduction tree; SX-2 cache organization and tag width unpublished, so this is generic construction only.
+
+- Thin-film interconnect (documented): 25 micrometre lines on 75 micrometre pitch over polyimide dielectric on alumina, tungsten power/ground layers, controlled impedance with two ground layers against crosstalk; this wiring, not gates, sets much of the 6 ns budget.
+
+- Package pins and ZIF connector (documented): 2,177 brazed pins per substrate mate with bifurcated spring contacts in a zero-insertion-force connector; high-speed coaxial cables link packages to cut propagation delay.
+
+- Thermal path (documented): Chip heat crosses flipped-TAB carriers into a heat-transfer block via 36 spring studs and thermal compound, then to a water cold plate; up to 250 W per package, the enabling primitive for bipolar density.
+
+Documented items are from the NEC packaging paper; cell constructions are textbook-standard and labelled. Logic is bipolar CML and main memory MOS SRAM; there is no CMOS logic in the SX-2 as documented.
+
+**Key numbers**
+
+- Identity/dates: SX-1 and SX-2 announced April 1983; first deliveries 1985 (Osaka University and Institute for Computational Fluid Dynamics first); NEC history marks 1985 as the year SX-2 measured the world's fastest 1.3 GFLOPS; entry year 1985 = first delivery, announcement kept prominent.
+
+- Peak performance: 1.3 GFLOPS (1.33 by arithmetic: 4 lanes x add+multiply x 167 MHz), first computer past one gigaflops; SX-1 companion 570 MFLOPS at 7 ns with half the pipelines; SX-2A (1987) same peak with improved memory and I/O bandwidth.
+
+- Cycle: 6 ns machine cycle, about 167 MHz, fastest available from any Japanese or US manufacturer at introduction per contemporary assessment; scalar issue one 32-bit operand instruction per cycle, 64-bit operand instructions every two cycles.
+
+- Pipelines: 16 vector arithmetic pipelines in four parallel sets; each set floating-point multiply/divide, floating-point add, integer add/logical, shift; each pipeline one 64-bit element per cycle; four adds plus four multiplies per cycle at peak.
+
+- Vector registers: 8 foreground registers of 256 64-bit elements connected to the arithmetic units plus 32 background registers of 256 elements between memory and foreground (40 registers, 80 KB total); later SX models used 8+64.
+
+- Memory: 128/256 MB main memory, 512-way interleaved, about 10.7-11 GB/s peak (roughly 8 bytes per flop); one vector port, eight words wide loading or four words wide storing; 64 KB cache; extended memory at some sites.
+
+- Processors/system: one scientific processing unit split into control processor (system functions) and arithmetic processor (scalar plus vector computation); one I/O unit, up to 32 channels, 50 MB/s I/O; ACOS-4-based SX-OS; FORTRAN77/SX compiler.
+
+- Technology: 1,000-gate current-mode-logic (CML) bipolar LSI, 250 ps gate delay; 1 kbit bipolar RAM, 3.5 ns, for cache and vector registers; 64 kbit MOS SRAM main memory; multichip ceramic packages up to 36 LSI / 36,000 gates / 250 W, liquid cooled, a Japanese first.
+
+- Measured performance: 885 MFLOPS on 1000x1000 LINPACK (68 percent of peak), 46 MFLOPS on 100x100; Los Alamos 1985-86 as fast or faster than any other single processor, 1.5-3x Cray X-MP processor short vectors, 2-4x long; sustained typically under half peak in general benchmarks.
+
+- Market/lineage: seven machines shipped by mid-1986, three inside NEC, one US sale to Houston consortium (delivered Houston Advanced Research Center 1986); SX-2A 1987, SX-3 1989 added multiprocessing, then SX-4, Earth Simulator (SX-6 nodes), SX-Aurora TSUBASA.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: four parallel pipeline sets in one CPU; 256-element vectors with a foreground/background register hierarchy; 512-way interleaved memory chasing arithmetic bandwidth; a control/arithmetic processor split; liquid-cooled CML multichip packaging. Limits: a single processor with a single shared load/store port, sustained performance typically under half of the 1.3 GFLOPS peak on general benchmarks, short-vector weakness (46 MFLOPS on 100x100 LINPACK), no IBM compatibility in a market where Fujitsu and Hitachi sold it, system software assessed as weak, and a tiny installed base, seven shipped by mid-1986 with one United States sale. Lineage: announced after Fujitsu VP-200 and Hitachi S-810 but delivered past both, it answered the Cray-1 register-vector model (Cray-1, Cray X-MP / Y-MP) with width and length instead of multiprocessors, in contrast to the memory-to-memory CDC STAR-100 and Cyber 205 line. SX-2A improved memory and I/O in 1987, SX-3 added multiprocessing in 1989, and the same few-strong-cores, long-register, bandwidth-first template runs through SX-4, the Earth Simulator's SX-6 nodes and NEC SX-Aurora TSUBASA. One-line summary: the SX-2 crossed one gigaflops by making one processor four lanes wide and its registers 256 elements deep, then cooling the bipolar logic with water.
+
+**Honesty / disputes**
+
+Honesty and disputes: entry year 1985 is first delivery; announcement was April 1983 (IPSJ, NEC), and some secondary sources call 1983 or 1984 the introduction year, while one report misdates the announcement itself to 1984; all are kept as fact records. Pipeline counting is described three ways in sources, 16 pipelines, four sets, or loosely four pipelines; the entry uses four sets of four, which reconciles the arithmetic. Memory bandwidth appears as 10.7 and 11 GB/s; both are kept, the difference being rounding of the same port arithmetic. Vector registers appear as 8+32 in the textbook table and as eight plus 64 background in later SX descriptions; 8+32 is used for SX-2 and 8+64 is treated as the later-model figure. Memory port descriptions differ, one shared port (Los Alamos) versus load plus load/store ports (a survey table); the Los Alamos account is followed and the conflict recorded. First-delivery sites (Osaka, ICFD) rest on the TOP500 report; installed totals beyond mid-1986 and any SX-2-only final count are unresolved and none is stated. Extended-memory capacity for SX-2 specifically is not established from primary sources read. Pipeline stage counts, startup latencies, chaining rules, mask organization, cache organization, TLB and ECC details, scalar register counts and total power are unpublished in sources read and are not invented; Level-4 cell constructions are textbook-standard bipolar/CML and MOS SRAM, labelled as such.
+
+**Fact records**
+
+111 fact records appended to fact-records.json in the same run ({'disputed': 7, 'verified': 66, 'unverifiable': 36, 'corrected': 2}); primary Watanabe and packaging records, IPSJ, TOP500 report and Los Alamos evaluation read live; year, register-count, bandwidth and port disputes kept; search-extract facts labelled unverifiable with null quotes
+
+### IBM RP3 — Research Parallel Processing Prototype (1988)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+IBM RP3, the Research Parallel Processing Prototype, was IBM Research's attempt to build the NYU Ultracomputer idea at industrial scale: a shared-memory MIMD machine designed for 512 processor-memory elements (PMEs), of which a 64-PME machine, RP3x, was completed in October 1988 and operated until March 1991. Each PME paired a 32-bit ROMP RISC processor, descended from IBM's pioneering 801, with its own memory module, a 32 KB noncoherent cache, a segment-and-page MMU and a performance monitor chip, and all PMEs reached all memory through a water-cooled bipolar multistage switch. The architecture's wager was that software-controlled placement could make distributed memory behave like shared memory: pages could sit sequentially in one PME for locality or be interleaved by a programmable address transformation across many PMEs for bandwidth, while fetch-and-add and its fetch-and-op relatives supplied synchronization. RP3 never became a product and its famous combining switch was never built, but its hot-spot and tree-saturation analysis, NUMA programming lessons and Mach operating-system experience shaped how the field understood scalable shared memory.
+
+Why it matters: RP3 is the bridge between the academic Ultracomputer model, where hundreds of processors share one address space and synchronization is a network operation, and IBM's later scalable systems. It proved a 64-way shared-memory machine could run a real Mach Unix, EPEX Fortran applications and outside users, with 40-way speedups relatively easy and a 57-fold sieve speedup reported, while also proving the costs: one outstanding memory request per PME instead of the designed eight, a 7 MHz clock about a third of projection, no combining switch, no floating-point hardware for its first year and a half, and software cache coherence that no completed compiler could exploit. Its 1985 hot-spot paper named tree saturation, the effect by which one contended location congests a whole multistage network, a result still taught wherever in-network atomics and combining are discussed. Judged as a product it failed; judged as the research vehicle IBM said it was, it mapped NUMA's programming, operating-system and network-contention terrain before directory-coherent machines such as Stanford DASH took a different route.
+
+**Building blocks**
+
+- Processor-memory element (PME): The repeating unit, 64 built and 512 designed: ROMP CPU, FPU, MMU, cache, memory controller, memory module, performance monitor and I/O interface on one element, so memory scales with processors instead of sitting behind a bus.
+
+- ROMP RISC processor: A 32-bit RISC processor of IBM 801 descent, the same processor used in the original IBM RT workstation, giving RP3 workstation compilers, Mach/RT code and a load/store programming model replicated 64 times.
+
+- MMU with programmable interleaving: Segment and page translation with a 64-entry two-way TLB, plus hashing and bit-exchange interleaving transformations after translation, so each page is placed sequentially in one PME or striped across many by software choice.
+
+- Noncoherent 32 KB cache: A two-way set-associative real-address cache, write-through, with page cacheability bits, user-mode invalidation and marked-data bulk invalidation; coherence between PMEs is software's job by design.
+
+- Memory controller and module: Routes each request to the local 1 to 8 MB module or into the switch by the top nine address bits, and serializes fetch-and-op atomics at the target module in the built machine.
+
+- Bipolar multistage switch: Water-cooled bipolar multistage interconnection network with 64-bit paths and roughly 14 MB/s per PME, connecting every processor to every memory module; blocking, and the subject of the tree-saturation analysis.
+
+- Fetch-and-op synchronization: Fetch-and-add, fetch-and-or, fetch-and-and and relatives as the basic atomic primitives, designed to be combined inside switch elements and, in the built machine, serialized at memory controllers instead.
+
+- Performance monitor chip and ISPs: A per-PME counter chip (instructions, cache hits and misses, local and remote references, TLB misses, switch response sampling) and one PC/AT I/O and support processor per eight PMEs, channel-connected to a System/370.
+
+**The piece that makes it special**
+
+The piece that makes RP3 special is programmable memory placement inside a shared address space: the MMU's interleaving transformation turns one physical design, memory packaged with processors, into two machines at page granularity, a local-memory machine for private data and a globally interleaved shared-memory machine for shared data, with hashing to break up conflicts. Fetch-and-op synchronization and the hot-spot analysis are the famous half of the design, but placement is what the operating system and applications actually lived on, and its inflexibility at intermediate interleave levels is one of the machine's most instructive lessons.
+
+**The architecture**
+
+The architecture is distributed memory with a shared-memory programming model. Virtual addresses pass through segment and page translation in the MMU; cache lookup proceeds in parallel because the 16 KB page size equals the cache set size. After translation, an optional one-to-one hashing transformation and then the interleaving transformation exchange low and high address bits, so adjacent doublewords of an interleaved page land in different PMEs and shared data spreads its bandwidth demand, while sequential pages stay in one module for locality. The memory controller compares the target PME field with its own identity: local requests go to the local module, remote requests enter the blocking bipolar switch, giving cache, local and remote access times in a 1:12:20 ratio without contention. Synchronization uses atomic fetch-and-add, fetch-and-or, fetch-and-and and relatives, serialized at memory controllers in the built machine. Mach, extended for noncoherent caches, local and interleaved storage, processor allocation and the performance monitor, presents the machine to EPEX Fortran and C programs; eight PMEs share one PC/AT I/O and support processor channel-connected to a System/370.
+
+**How work flows through it**
+
+- 1. Translate and look up: A load's virtual address goes through segment and page translation while the real-address cache is probed in parallel, possible because the 16 KB page equals the 16 KB cache set size; a TLB miss traps to a software reload handler costing about 200 instructions.
+
+- 2. Place the page: Page-table bits say whether the page is cacheable, marked, sequential or interleaved, and by how much; hashing and interleaving transformations exchange address bits so shared pages stripe doubleword by doubleword across PMEs.
+
+- 3. Route local or remote: The memory controller reads the target PME from the top nine address bits: local requests are served by the home module at about half remote latency, remote requests enter the bipolar switch.
+
+- 4. Traverse the switch: The request crosses the blocking multistage network on 64-bit paths at roughly 14 MB/s per PME; with only one outstanding request per PME in RP3x, the processor waits, which is why hot spots did not saturate the built machine.
+
+- 5. Synchronize atomically: A fetch-and-add reaches the target memory controller, which returns the old value and applies the increment indivisibly; contended operations queue at that controller because switch combining was never implemented.
+
+- 6. Run under Mach: Mach allocates processor families gang-style, keeps kernel text and shared data interleaved, private data local and cacheable, and reads performance monitor counters to find contention, TLB thrashing and hot modules.
+
+**Inside the signature blocks (Level-2)**
+
+#### PME memory hierarchy: MMU interleaving, noncoherent cache, memory controller
+
+**Internal organisation:** Inside one PME the path is ROMP, then MMU and cache in parallel, then memory controller, then module or switch. The MMU does segment and page translation with a 64-entry two-way set-associative TLB that software reloads on a miss, about 200 instructions executed uncached in real mode and roughly 2 ms per reload as reported, so TLB thrashing was a first-order performance bug: one 8-instruction loop took three TLB misses per pass on one processor and ran over 100 times slower there. The 32 KB two-way real-address cache is write-through, unified for instructions and data, and deliberately noncoherent: page tables carry cacheability and marked-data bits, user code can invalidate, and one operation invalidates all marked data. After translation, optional hashing randomizes placement and the interleaving transformation exchanges low and high address bits under a page-table interleave amount, striping adjacent doublewords across modules. The memory controller then splits local from remote by the top nine bits and, as built, allows one outstanding request where eight were designed.
+
+**Trace:**  Translate: The ROMP issues a load to an interleaved shared page; TLB lookup and cache probe proceed together because page and cache set are both 16 KB. Miss: The line is absent or the page is non-cacheable shared data, so the request passes to the memory controller with its transformed address. Stripe: Interleaving has already placed this doubleword in a specific PME, one of the modules sharing the page, spreading consecutive accesses across modules. Route: The controller compares the top nine bits with its own PME number and sends the request into the switch if remote, or to the local module if home. Return: Data returns over the 64-bit switch path; uncontended cache, local and remote times stand as 1:12:20, and the performance monitor counts the reference as local or remote.
+
+**Bottleneck relieved / created:** This hierarchy relieves the central-memory bottleneck of bus multiprocessors and the contention bottleneck of naive shared memory: bandwidth scales with PME count, interleaving spreads shared traffic, and local placement keeps private data and write-through traffic off the switch. It creates placement and coherence bottlenecks instead: intermediate interleave amounts could not target arbitrary processor subsets and sliced page frames wastefully, software coherence without a suitable compiler forced over-invalidation and cold-start losses, kernel data had to stay non-cacheable and ran at half user-code speed, and software TLB reload made translation a cliff. The single outstanding request then capped how much latency any of this could hide.
+
+**Governing numbers:** 64 PMEs built, 512 designed; 8 MB per PME, 512 MB total; 32 KB two-way cache, 16 KB page and set; 64-entry two-way TLB, about 200 instructions and roughly 2 ms per software reload as reported; access ratio 1:12:20; local about half remote latency; 7 MHz clock, about a third of projection; one outstanding request built, eight designed.
+
+**Sources:** Bryant, Chang and Rosenburg, Experience Developing the RP3 Operating System, Computing Systems 1991, hardware overview and lessons sections, read in full; Brantley, McAuliffe and Weiss, RP3 Processor-Memory Element, ICPP 1985, via IBM Research abstract; Bryant et al., Operating System Support for Parallel Programming on RP3, IBM Journal of Research and Development 1991, abstract.
+
+#### Multistage switch, fetch-and-op and the unbuilt combining network
+
+**Internal organisation:** All PMEs connect through a water-cooled bipolar multistage interconnection network with 64-bit data paths and roughly 14 MB/s per PME; the switch is blocking, so a contended output stalls traffic behind it. The published design paired ordinary memory traffic with a combining switch for fetch-and-op synchronization: when two operations to the same location collided at an interior switch element, the element would merge them, forward one combined operation, and split the returning value so each requester saw its own sequential result, the NYU Ultracomputer mechanism. Pfister and Norton's 1985 analysis showed why: a single hot spot in a buffered multistage network causes tree saturation, congestion backing up through the switch tree until even unrelated memory traffic collapses, and combining eliminates the effect for lock and synchronization contention. The combining design could not be implemented in the technology available, so RP3x kept the full fetch-and-op family but serialized operations at individual memory controllers, and the one-outstanding-request limit kept the machine processor- and memory-bound rather than network-bound.
+
+**Trace:**  Issue: Many PMEs execute fetch-and-add on one shared counter, each request addressed to the counter's home PME through the switch. Designed path: In the published design, colliding operations merge at interior switch elements into one forwarded operation, with return values adjusted per requester. Built path: In RP3x no merging occurs; requests queue through the blocking switch to the home memory controller. Serialize: The controller applies operations one at a time, returning each old value and storing each incremented value indivisibly. Observe: Because each PME has one outstanding request, offered load stays bounded; Bryant et al. measured insignificant hot-spot tree saturation on the 64-way machine.
+
+**Bottleneck relieved / created:** The switch relieves the wiring and bandwidth bottleneck of connecting hundreds of processors to hundreds of memory modules, with cost growing as a multistage network rather than a crossbar, and combining was meant to relieve the synchronization hot-spot bottleneck that tree saturation creates. As built it creates the opposite risks: blocking stages propagate congestion, fetch-and-op throughput is capped by one memory controller per hot location, roughly 14 MB/s per PME and one outstanding request bound remote bandwidth, and the memory system behaves as a 128-port global memory for 64 processors, so nonuniform reference patterns have no spare module bandwidth. The unbuilt combining switch is the gap between the architecture as analyzed and as operated.
+
+**Governing numbers:** 64-bit switch data paths; roughly 14 MB/s per PME; 64 PMEs built of 512 designed; eight outstanding requests per processor designed, one built; 128 effective global-memory ports (64 local, 64 for global requests); fetch-and-add plus fetch-and-or, fetch-and-and and relatives; hot-spot delay measured insignificant on RP3x.
+
+**Sources:** Pfister and Norton, Hot Spot Contention and Combining in Multistage Interconnection Networks, ICPP 1985 and IEEE Transactions on Computers 1985, IBM Research abstract; Bryant et al. 1991 on the unimplemented combining switch, blocking switch and hot-spot measurements; Corbett et al., Design of VLSI Switch for Highly Parallel Multiprocessor System, CICC 1990, abstract.
+
+**Down to the primitives (Level-3)**
+
+#### PME memory hierarchy: MMU interleaving, noncoherent cache, memory controller
+
+Decomposed, the PME memory path is a translation CAM, a small SRAM cache, address-bit permutation wiring and a routing comparator, with software supplying the coherence and TLB-refill control that hardware omits. Parameters are given only where IBM sources publish them.
+
+- TLB CAM array: 64-entry two-way set-associative translation lookaside buffer matching virtual page tags in parallel; refill is a software exception handler, about 200 instructions, with no hardware page-table walker in RP3x.
+
+- Cache SRAM banks: 32 KB two-way set-associative real-address cache, unified instruction and data, write-through; 16 KB set size equals page size so lookup overlaps translation. Line size and port counts are not published in sources read.
+
+- Address-bit permutation (mux wiring): The interleaving transformation exchanges low and high real-address bits under page-table control, a programmable wiring permutation rather than a data-path operation; interleave amount is the base-2 log of modules used.
+
+- Hashing XOR network: An optional one-to-one hashing transformation before interleaving randomizes sequential references to minimize module conflicts; the exact hash function is not published in sources read.
+
+- Target comparator and demultiplexer: The memory controller compares the top nine address bits against its own PME number and demultiplexes each request to the local module or the switch interface.
+
+- Request queue / outstanding-request slot: Designed for eight outstanding memory requests per processor, built with one, so the queue degenerates to a single holding register and the processor stalls on remote latency.
+
+- Cacheability and marked-data bits: Per-page control bits plus user invalidation instructions and a bulk marked-data invalidate form the software-coherence mechanism; no snooping, directory or invalidation network exists.
+
+- Performance counters: The monitor chip is mostly counters and read/reset interface logic counting instruction completions, cache hits and misses, local and remote references and TLB misses, with periodic switch-response sampling.
+
+Primitive parameters beyond the published counts above, cache line size, associativity replacement policy, queue depths in the switch interface and hash polynomial, are not published in the sources read and are not invented here.
+
+#### Multistage switch, fetch-and-op and the unbuilt combining network
+
+Decomposed, the switch is stages of small crossbar elements with input buffering and address-bit routing, plus, in the published design only, combining adders and wait buffers inside those elements. The built machine keeps the routing and buffering and drops the combining arithmetic.
+
+- 2x2 switch elements: Multistage network stages are built from small switching elements routing by destination address bits; exact element radix and stage count for the built 64-way switch are not stated in the primary sources read, and secondary Omega descriptions are labelled unverifiable.
+
+- Input buffer FIFOs: Buffered stages queue packets under contention; these queues are what fill and back up during tree saturation when a hot spot draws traffic from the whole machine.
+
+- Routing comparators / address-bit selectors: Each stage selects an output from destination bits naming the target PME, the top nine bits in the 512-processor design, giving distributed control with no central arbiter.
+
+- Crossbar muxes: 64-bit data paths are steered through element muxes toward local module, next stage or return path; bandwidth is roughly 14 MB/s per PME as built.
+
+- Combining adder (designed, not built): In the published design a colliding pair of fetch-and-add operations merges by adding increments in the switch element and forwarding one operation; Bryant et al. state this could not be implemented in available technology.
+
+- Associative wait buffer (designed, not built): The combining element must remember the first requester's increment and identity to split the returning value into two sequential results; no such buffer exists in RP3x, where memory controllers serialize operations.
+
+- Atomic read-modify-write unit: At the home memory controller, fetch-and-add, fetch-and-or and fetch-and-and execute indivisibly, returning the old value; this controller, not the network, is the built serialization point.
+
+- Flow-control / outstanding-request credit: One outstanding request per PME as built acts as a single credit, bounding offered network load and, per Bryant et al., preventing measurable tree saturation at 64 processors.
+
+Switch element radix, buffer depths, stage count and packet format are not published in the primary sources read; textbook multistage-network structure is labelled as such and secondary topology claims are recorded as unverifiable rather than asserted.
+
+**Down to the gates (Level-4)**
+
+#### PME memory hierarchy: MMU interleaving, noncoherent cache, memory controller
+
+At gate level the PME path bottoms out in CAM cells, SRAM cells, XOR and comparator gates and counter flip-flops. RP3-specific facts are the published counts; cell constructions below are textbook-standard for the era and are labelled as such, not as RP3 layout facts.
+
+- TLB CAM cell: Textbook-standard: each TLB entry stores its tag in SRAM-like cells with XOR match logic per bit feeding a matchline, the CAM construction defined in the primer; RP3 publishes 64 entries, two-way, not cell design.
+
+- Cache SRAM cell: Textbook-standard 6T SRAM cell, two cross-coupled inverters with two access transistors, organized in banks with row decoders, column muxes and sense amplifiers; RP3 publishes 32 KB, two-way, real-address, write-through.
+
+- Interleaving permutation wiring: Bit exchange is wiring plus muxes selecting which address bit drives which module-select line under the interleave-amount field; a transmission-gate mux leg is two transistors in textbook CMOS construction.
+
+- Hashing XOR gates: Textbook-standard: address hashing is a network of XOR gates, each a compound CMOS gate, folding high address bits into module-select bits; RP3 publishes the transformation's existence, not its polynomial.
+
+- Target comparator: Nine-bit equality comparison is XNOR gates per bit feeding an AND tree, textbook-standard, deciding local versus switch routing in the memory controller.
+
+- Outstanding-request register: The single built request slot is pipeline registers, D flip-flops of two cross-coupled latch stages in textbook construction, where eight designed slots would have been a small FIFO with pointer counters.
+
+- Invalidation control FSM: Cacheability and marked-data bits gate tag-valid flip-flops; bulk marked invalidation clears valid bits whose marked bit is set, a comparator-plus-AND function per line in textbook terms.
+
+- Monitor counters: Performance counters are binary counter chains, toggle flip-flops with AND carry logic in textbook construction, plus muxes letting the processor read and reset them; Bryant et al. describe the chip as mostly counters and interface logic.
+
+No RP3 transistor counts, process node or cell layouts are published in sources read; ROMP is documented as an NMOS design in Bryant et al. and the switch as water-cooled bipolar, so CMOS cell descriptions above are labelled textbook-standard constructions, not claims about RP3 silicon.
+
+#### Multistage switch, fetch-and-op and the unbuilt combining network
+
+At gate level the switch is mux trees, FIFO registers, comparators and, in the unbuilt combining design, an adder and associative buffer per element. The built switch is water-cooled bipolar technology; gate constructions are textbook-standard and labelled as such.
+
+- Switch element mux tree: Textbook-standard: a 2x2 element is two 2-to-1 muxes over 64-bit paths, each bit a transmission-gate or NAND/NOR mux; in bipolar ECL-style construction the same function is emitter-follower OR and current-switch gates, not CMOS transmission gates.
+
+- Input FIFO registers: Buffer queues are register arrays or SRAM with write and read pointer counters and full/empty comparators, textbook-standard; RP3 buffer depths are unpublished in sources read.
+
+- Routing bit selectors: Stage control is a destination address bit driving mux select lines through buffer gates, distributed control with no central arbiter FSM.
+
+- Tree-saturation backpressure: Full-buffer comparators gate upstream FIFO write enables, so congestion propagates stage by stage toward sources, the gate-level mechanism behind tree saturation.
+
+- Combining adder (designed, not built): Merging two fetch-and-add increments needs a binary adder, full adders of XOR, AND and OR gates in textbook construction, inside the switch element; this arithmetic is exactly what available technology could not fit.
+
+- Wait-buffer CAM (designed, not built): Remembering the first requester needs an associative entry, SRAM cells plus XOR match logic and a stored increment register, per combining element.
+
+- Atomic RMW gates: At the memory controller, fetch-and-op is a read, an ALU operation (adder for fetch-and-add, OR and AND gate arrays for relatives) and a write under one lock flip-flop, textbook-standard read-modify-write sequencing.
+
+- Credit counter: One outstanding request is a one-bit credit, a set/reset flip-flop cleared on issue and set on response, bounding network load per PME as built.
+
+Bipolar switch transistor counts, gate delays and packaging internals beyond water cooling and 64-bit paths are not published in sources read; Corbett et al. describe a VLSI switch version in abstract only. Generic constructions are labelled textbook-standard.
+
+**Key numbers**
+
+- Identity/dates: architecture frozen December 1984, design papers August 1985 (ICPP), 64-processor RP3x completed October 1988 and operated to March 1991; entry year 1988 is the completed machine, matching the backlog, with 1985 design publication kept prominent.
+
+- Scale: designed scalable to 512 PMEs; 64 PMEs built; 8 MB per PME in RP3x for 512 MB total; design papers described 4 MB per PME and 1 to 8 MB modules.
+
+- PME: 32-bit ROMP RISC (801 lineage, same processor family as the IBM RT workstation), floating-point unit, MMU, 32 KB two-way set-associative real-address cache, memory controller, memory module, performance monitor chip, I/O interface.
+
+- Memory system: all memory packaged with processors and reachable from any processor; NUMA access ratio cache:local:remote = 1:12:20 uncontended; local access about half remote latency; top nine address bits name the target PME.
+
+- Interleaving: software-controlled per page via page-table interleave amount (base-2 log of module count) plus optional hashing; adjacent doublewords spread across modules; sequential pages stay local; intermediate interleave levels proved too inflexible to use.
+
+- Switch: water-cooled bipolar multistage interconnection network, 64-bit data paths, roughly 14 MB/s per PME, blocking; designed for eight outstanding requests per processor, built with one; combining switch designed but not implementable in available technology.
+
+- Synchronization/coherence: fetch-and-add and fetch-and-op family as basic primitives, serialized at memory controllers in RP3x; no hardware cache coherence, software coherence via cacheability bits, user-mode invalidation and marked data.
+
+- Clock/performance: cache system limited PME clock to 7 MHz, about a third of projection; routinely 750 KIPS per processor cacheable user mode; 1985 prediction 1.2 BIPS at 512 processors assuming 100 percent cache hits; 40-way speedups relatively easy, 57 on 64 for a prime sieve.
+
+- Software: Mach (CMU, BSD 4.3 based) extended for NUMA, noncoherent caches, interleaved/local storage, family (gang) scheduling and performance monitoring; EPEX Fortran single-program-multiple-data model; PTRAN parallelizing compiler used family scheduling.
+
+- Lineage: NYU Ultracomputer model industrialized; contemporary of BBN Butterfly; lessons fed IBM parallel systems thinking toward the SP line and Blue Gene, while directory coherence (Stanford DASH, MIT Alewife) took the rival path; never a product.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: memory packaged with processors under one shared address space; programmable interleaving with hashing, choosing local or global placement per page; fetch-and-op synchronization with a combining-network design and the tree-saturation theory that justified it; deliberately noncoherent caches with software coherence controls; and a per-processor performance monitor chip as standard equipment. Limits: the 512-processor design was built at 64, the combining switch and System/370 vector floating point were never completed, floating point was emulated for a year and a half, the clock ran at 7 MHz about a third of projection, one outstanding request replaced the designed eight, I/O through PC/AT support processors reached only about 500 KB/s per ISP, software TLB reload and software coherence taxed exactly the shared-memory programs the machine was for, and by completion a single RISC System/6000 exceeded its floating-point performance. Lineage: RP3 industrialized the NYU Ultracomputer fetch-and-add model alongside the contemporary BBN Butterfly, against message-passing hypercubes such as the Caltech Cosmic Cube and bus SMPs such as Sequent Symmetry; its NUMA lessons precede directory-coherent Stanford DASH and MIT Alewife, and IBM's scalable line continued through the SP2 switch and Blue Gene rather than through RP3 itself. One-line summary: RP3 made 64 ROMP processors share 512 MB through a bipolar switch and programmable interleaving, and taught the field what shared memory costs at scale, hot spots included.
+
+**Honesty / disputes**
+
+Honesty and disputes: entry year 1988 is the completed 64-processor machine, matching the backlog; the architecture was frozen in December 1984 and published in August 1985, and secondary sources variously date RP3 to 1985, all kept as fact records. The combining network is the central correction: secondary accounts describe RP3 as realizing hardware combining, but Bryant et al., who operated the machine, state the combining switch could not be implemented and fetch-and-op operations were serialized at memory controllers, so this entry describes combining as designed, not built. Network topology names, rectangular SW-banyan for ordinary traffic and Lawrie Omega for combining, and concentrator details appear only in secondary sources read and are labelled unverifiable; primary sources read say multistage interconnection network, blocking, bipolar, water-cooled, 64-bit paths. Memory per PME is 4 MB in the 1985 design abstract and 8 MB fully populated in RP3x, with 1 to 8 MB modules; cache is 32 KB in primary sources, a later 64 KB figure is secondary-only. Performance predictions, 1.2 BIPS at 512 processors and contemporary 1.3 GIPS for 64 nodes, are kept distinct from measured 750 KIPS per processor and 40 to 57-fold speedups. Switch element radix, buffer depths, packet format, cache line size, hash function, process nodes and transistor counts are unpublished in sources read and are not invented; Level-4 constructions are textbook-standard and labelled.
+
+**Fact records**
+
+102 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 87, 'unverifiable': 10, 'corrected': 1}); primary Bryant et al. 1991 retrospective read in full, IBM Research abstracts for PME, hot-spot, OS and VLSI switch papers; combining-network correction and year/topology disputes kept; search-extract facts labelled unverifiable with null quotes
+
+### Hitachi SR2201 — Pseudo-Vector Processing on a 3D Crossbar (1996)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Hitachi SR2201 was Hitachi's second-generation distributed-memory massively parallel supercomputer, announced in July 1995 and installed at scale in 1996, when a 1024-processor system at the University of Tokyo took first place on the June 1996 TOP500 list. Each processing element paired a 150 MHz HARP-1E, Hitachi's own superscalar implementation of HP's PA-RISC 1.1, with local multi-banked memory and a pseudo-vector processing facility: 128 physical floating-point registers viewed through a sliding 32-register logical window, fed by non-blocking preload instructions that fetch operands straight from main memory, bypassing the cache. Up to 2048 such elements were joined by a three-dimensional hyper-crossbar network with wormhole routing, remote DMA and hardware barrier synchronization at 300 MB/s per link, for an advertised peak of approximately 600 GFLOPS. Its non-commercial sibling CP-PACS at Tsukuba, built from the same technology, topped the November 1996 list, and the pseudo-vector idea passed directly into the SR8000.
+
+Why it matters: the SR2201 is the clearest commercial answer ever shipped to the question of what to do when RISC caches fail scientific codes. Vector supercomputers hid memory latency with long register files and streaming loads; ordinary RISC nodes stalled when working sets overflowed cache, as they routinely do in large numerical calculations. Hitachi, drawing on its S-3800 vector heritage and the CP-PACS project with the University of Tsukuba, refused to choose: it kept a commodity-style PA-RISC instruction set and compilers, then bolted on the one vector mechanism that mattered most, a deep register file with software-scheduled preloads that bypass the cache entirely. The result sustained about 72 percent of peak on LINPACK at 1024 processors and held the TOP500 crown in 1996, first as the Tokyo SR2201 and then as CP-PACS. Pseudo-vector processing then anchored the SR8000, making SR2201 the bridge between Japan's vector era and its parallel era.
+
+**Building blocks**
+
+- HARP-1E RISC processor: Hitachi's own 32-bit superscalar implementation of HP's PA-RISC 1.1 at 150 MHz, issuing up to two instructions per cycle for a 300 MFLOPS peak, fabricated in 0.3 micron CMOS; the commodity-RISC half of the design.
+
+- PVP-SW slide-windowed register file: 128 physical floating-point registers seen by ordinary instructions as a sliding 32-register logical window of fixed global registers plus sliding local registers, the deep operand store that lets the core stream like a vector unit.
+
+- Preload, poststore and window switch: The three instruction-set additions that operate the window: preload fetches operands into forward windows without blocking, poststore drains results from past windows, and window switch slides the logical file by a program-chosen length.
+
+- Multi-bank pipelined local memory: 64 MB to 1 GB per element in interleaved banks (16 banks in measured systems) operated like a pipeline, designed for roughly one 8-byte word per cycle and a nominal 1.2 GB/s, so preloads can sustain the floating-point unit.
+
+- Two-level cache hierarchy: 16 KB instruction and 16 KB data on-chip primary caches plus 512 KB instruction and 512 KB data secondary caches in off-chip SRAM, serving scalar and control code while pseudo-vector streams bypass them.
+
+- Storage controller and network interface: Companion chips on the ceramic module: the storage controller runs high-speed access to local memory, the network interface adapter moves data between the element and the crossbar, including remote DMA.
+
+- 3D hyper-crossbar with exchangers: Crossbar switches along x, y and z joined at each crossing by a 4x4 exchanger router with the processing unit attached; wormhole routing in fixed x-y-z order reaches any node in at most three steps at 300 MB/s per link.
+
+- Remote DMA, barrier and I/O units: Finite-state machines in the network handle direct remote-memory access, broadcast and barrier synchronization; supervisory and ordinary I/O units reuse the processing-unit hardware to drive disks, RAID arrays and HIPPI.
+
+**The piece that makes it special**
+
+The piece that makes the SR2201 special is pseudo-vector processing based on slide-windowed registers: instead of building a vector unit or enlarging caches, Hitachi enlarged the floating-point register file to 128 physical registers and let software slide a 32-register logical window across it, preloading operands for future loop iterations directly from multi-banked memory, bypassing the cache, while arithmetic proceeds on the current window. Memory latency is hidden by register depth and compiler scheduling rather than by cache hits, which is exactly the failure mode of RISC nodes on large scientific codes. The 3D hyper-crossbar with remote DMA is the second signature, scaling that node to 2048 without giving up tight coupling.
+
+**The architecture**
+
+The architecture is distributed-memory MIMD with vector manners inside each node. A program is spread across processing elements, each running HI-UX/MPP, a Mach 3.0 microkernel Unix, with its own memory; there is no shared address space in the ordinary sense, but remote DMA lets one element read and write another's memory directly, and MPI and PVM libraries are built natively on that mechanism. Inside the node, the compiler software-pipelines loops across register windows: preload instructions fetch operands for iterations several windows ahead from the pipelined multi-bank memory, arithmetic runs on the current window at up to two instructions and two floating-point operations per cycle, poststore instructions drain results from windows already passed, and a window-switch instruction slides the logical register file forward. Between nodes, messages wormhole through x, then y, then z crossbars in that fixed order to avoid deadlock, while finite-state machines in the network handle broadcast, barrier synchronization and direct remote-memory access, and partitions need not be contiguous, which simplifies use of spare nodes.
+
+**How work flows through it**
+
+- 1. Compile the loop into windows: The Fortran or C compiler software-pipelines a numerical loop by modulo scheduling and register colouring, assigning each iteration's operands to a register window and choosing a slide length, with automatic pseudo-vectorisation so ordinary source code uses the facility.
+
+- 2. Preload ahead: While window i computes, preload instructions fetch operands for windows several steps ahead straight from local multi-banked memory into physical registers, bypassing both cache levels and not blocking subsequent instructions.
+
+- 3. Compute on the current window: The superscalar core issues up to two instructions per cycle; multiply and add operations on the current window's registers sustain up to 300 MFLOPS when the preload stream keeps ahead of consumption.
+
+- 4. Poststore behind and slide: Poststore instructions write results from windows already passed back to memory, and a window-switch instruction slides the logical register file forward by the chosen length, turning preloaded data into the new current window.
+
+- 5. Exchange data between elements: When a partition needs neighbour data, remote DMA copies it directly between user memories through the x, y and z crossbars by wormhole routing, at up to 300 MB/s per link, under MPI or PVM libraries built on the mechanism.
+
+- 6. Synchronize and do I/O: Hardware barrier and broadcast in the network align processor groups without software message rounds, while I/O units of the same hardware stream data to and from distributed RAID disk arrays under HI-UX/MPP.
+
+**Inside the signature blocks (Level-2)**
+
+#### PVP-SW: slide-windowed registers, preload/poststore and multi-bank memory
+
+**Internal organisation:** The signature block is really three cooperating parts. First, the register file: 128 physical floating-point registers, of which ordinary PA-RISC instructions name 32 logical registers split into fixed global registers at the top of the physical file and local registers that slide along the remainder by a program-specified slide length; the globals plus the locals at one position form a window. Second, the instruction additions: preload fetches data from memory into any forward window, poststore stores data from any previous window, and window switch advances the window, none of them blocking the instructions that follow. Third, the memory behind it: local DRAM organised as multiple interleaved banks operated like a pipeline, 16 banks in measured SR2201 systems, designed for roughly one 8-byte word per machine cycle so a preload stream can match floating-point consumption. The conventional caches remain for scalar code, but pseudo-vector operands bypass them completely, so streaming performance does not depend on cache capacity or temporal locality.
+
+**Trace:**  1. Preload Y ahead: While the current window multiplies and adds operands loaded earlier, preload instructions fetch X and Y values for iterations two windows in the future from multi-banked memory into forward-window registers. 2. Multiply in the current window: The floating-point unit multiplies the constant a, held in a global register common to all iterations, by the X value already resident in the current window. 3. Add and overlap: The addition of Y proceeds in the same window while further preloads for later iterations are already in flight; memory latency overlaps arithmetic instead of stalling it. 4. Poststore the result: A poststore instruction writes the finished Z value from a previous window back to memory, again without holding up execution. 5. Switch the window: A window-switch instruction slides the logical register file by the chosen slide length, at minimum the number of preloads per iteration, making the preloaded operands current. 6. Repeat at stream rate: In the design example with 7-cycle memory latency and 3-cycle arithmetic latency, the loop cycle falls from 15 machine cycles scalar to 5 plus 1 for the window switch, with latency completely hidden.
+
+**Bottleneck relieved / created:** The bottleneck relieved is the RISC cache-miss penalty on large numerical codes: data sets overflow the 16 KB primary and 512 KB secondary caches and have low temporal locality, so a conventional node stalls on memory latency. PVP-SW hides that latency behind register depth, up to 70 machine cycles in the Livermore-kernel design study with more than 96 physical registers, and the multi-bank memory supplies the bandwidth to match. The new bottlenecks are compiler and bank behaviour: performance depends on modulo scheduling, register colouring and slide-length choice, on avoiding memory-bank conflicts (a leading dimension of 1024 conflicts across the 16 banks), and on loops regular enough to preload; irregular, pointer-chasing code gains little and falls back on the small caches.
+
+**Governing numbers:** 128 physical floating-point registers; 32 logical registers; 150 MHz, 300 MFLOPS per element; preloads may target any forward window (hand-optimised Wilson-quark code preloaded six windows ahead with slide length 10); latency hidden up to 70 cycles in design studies, register need about 110 for the Wilson solver core, 128 chosen; local memory nominal 1.2 GB/s, 16 banks; caches 16 KB + 16 KB primary, 512 KB + 512 KB secondary.
+
+**Sources:** Ukawa, Status of the CP-PACS Project (PVP-SW mechanism, DAXPY trace, register-count studies); Iwasaki, Status of the CP-PACS Project, Lattice 96 (128 registers, 0.3 micron CMOS, module); Fujii et al., IPPS 1997 abstract (PVP, multi-bank memory); HPCwire Stuttgart report 1997 (1.2 GB/s, non-blocking load/store); Zhang et al. 2007 (16 banks, 128 registers).
+
+#### 3D hyper-crossbar, exchanger and remote DMA
+
+**Internal organisation:** Processing elements sit in a three-dimensional array, 8 by 16 by 8 in the 1024-node CP-PACS configuration, with crossbar switches running along each axis. Where the x, y and z crossbars cross sits an exchanger, itself a 4x4 crossbar, and the processing unit attaches to its exchanger; three links per processor suffice for attachment in large models. Data moves by wormhole routing through the exchangers in a fixed x, then y, then z direction order, which avoids deadlock, and any node reaches any other in at most three crossbar steps, giving the network its hyper-crossbar character: crossbar bandwidth without one giant switch. Finite-state machines in the network handle broadcast, barrier synchronization within a processor group and direct access to a remote node's memory; remote DMA copies between user memory areas without system buffering, including block-strided transfers, and the native MPI and PVM libraries are built on it. Partitions may be arbitrary and non-contiguous, simplifying use of spare nodes.
+
+**Trace:**  1. Post the transfer: The sending process, through the MPI library, requests a direct transfer; the network interface reads the data from the user area of local memory without copying it into system buffers. 2. Enter the x crossbar: The wormhole head flit enters the sender's exchanger and traverses the x-direction crossbar switch toward the destination's x coordinate, reserving the path as it goes. 3. Turn into y, then z: At the crossing exchanger the route turns into the y crossbar, then the z crossbar, always in that fixed order, so no cyclic dependency between channels can deadlock the network. 4. Land in remote memory: The destination interface writes the data directly into the receiving process's memory area, block-strided if the halo is regularly spaced, at up to 300 MB/s on the final link. 5. Confirm and synchronize: Completion is signalled to both sides; when the whole group must align, the hardware barrier in the network releases all participants together instead of a software message tree. 6. Compute on fresh data: The receiving element preloads the arrived halo values into forward register windows and resumes pseudo-vector computation, the network and register mechanisms composing into one pipeline.
+
+**Bottleneck relieved / created:** The bottleneck relieved is inter-processor communication in a 2048-node distributed-memory machine: a mesh would impose many hops and bisection limits, while a single crossbar cannot be built at that size. The 3D hyper-crossbar keeps every transfer within three crossbar steps and scales internal bandwidth as n times 300 MB/s. The new bottlenecks are link bandwidth per node, 300 MB/s against a 1.2 GB/s local memory rate and 300 MFLOPS of compute, so communication-heavy decompositions still throttle, and the fixed routing order and crossbar contention under all-to-all patterns; measured node-to-node throughput reached 250 MB/s on 576 KB transfers in CP-PACS Fortran libraries, close to but below the 300 MB/s peak.
+
+**Governing numbers:** 300 MB/s per link, bidirectional; three links per processor in large models; at most three crossbar steps; exchanger is a 4x4 crossbar; CP-PACS array 8 x 17 x 16 including I/O units at 2048 nodes, y crossbars enlarged to 17 x 17 for I/O attachment; remote DMA latency measured about 3 microseconds in CP-PACS reporting, with a conflicting 4 ms figure in one secondary report kept as a dispute; 250 MB/s measured on 576 KB transfers.
+
+**Sources:** Ukawa, Status of the CP-PACS Project (array, exchanger, wormhole order, fast mode); Iwasaki, Lattice 96 (switch placement, measured throughput and latency); IPSJ CP-PACS museum page (wormhole plus remote DMA, 300 MB/s); HPCwire Stuttgart report 1997 (three links, barrier and broadcast finite-state machines, partitions); netlib SR2201 survey (hyper crossbar, direct remote access).
+
+**Down to the primitives (Level-3)**
+
+#### PVP-SW: slide-windowed registers, preload/poststore and multi-bank memory
+
+Down to primitives, the pseudo-vector block is a register file with a programmable base offset, a non-blocking load/store queue aimed at future windows, and a banked memory pipeline; parameters are given only where the CP-PACS and SR2201 sources publish them.
+
+- 128-entry floating-point register file: The physical operand store, 128 registers deep, holding several loop iterations of operands at once; its depth is the latency-hiding budget, chosen after studies showed about 110 registers needed for the Wilson solver core.
+
+- Window base register and adder: A base offset plus address adders map the 32 logical register names onto physical entries; window switch adds the slide length to the base, renaming a whole iteration's registers in one instruction. Exact encoding is unpublished.
+
+- Global/local register partition: Fixed global registers at the top of the file hold loop-invariant values such as the DAXPY constant, while local registers slide; the split count is program-visible in the design description but the SR2201 default is unpublished.
+
+- Preload request queue: Non-blocking preload instructions enqueue memory reads targeted at forward windows; the queue depth and outstanding-preload limit are not published in sources read, and are not invented here.
+
+- Poststore queue: Stores from past windows drain to memory without blocking arithmetic, decoupling result writeback from the compute window; depth unpublished.
+
+- Banked DRAM array with interleave decoder: Local memory split across interleaved banks, 16 in measured systems, so consecutive words pipeline through different banks at roughly one 8-byte word per cycle; bank conflicts appear when strides align, as at leading dimension 1024.
+
+- Cache-bypass muxing: Operand paths select between the cache hierarchy for scalar accesses and the direct memory-to-register preload path for pseudo-vector streams; the bypass is architectural, its mux structure unpublished.
+
+- Floating-point multiply and add units: The arithmetic primitives the stream feeds, sustaining two floating-point operations per cycle at 150 MHz for 300 MFLOPS; internal pipeline depths are not published in sources read.
+
+Published parameters: 128 physical registers, 32 logical, 16 memory banks, cache sizes. Unpublished: preload/poststore queue depths, scoreboarding or interlock structure, register-file port count, slide-length encoding range and floating-point pipeline depths; none are invented.
+
+#### 3D hyper-crossbar, exchanger and remote DMA
+
+Down to primitives, the network is three layers of crossbar switches stitched by small exchanger crossbars, with wormhole channel buffers and finite-state machines for collective operations; switch internals beyond the exchanger size are largely unpublished.
+
+- Axis crossbar switches: Full crossbars along x, y and z give any-to-any connection within a row, plane line or column; x switches sit on the node boards connecting eight nodes, y switches on backplanes, z switches on their own boards in CP-PACS packaging.
+
+- 4x4 exchanger crossbar: The router at each axis crossing, itself a 4x4 crossbar joining the three axis switches and the local processing unit; this small primitive is what makes the large network composable.
+
+- Wormhole channel buffers and arbiters: Flits pipeline through reserved paths rather than store-and-forward packets; buffer depths, flit width and arbitration policy are not published in sources read.
+
+- Dimension-order routing FSM: A finite-state controller enforces the fixed x, then y, then z turn order that makes the network deadlock-free, and steers each wormhole at exchangers.
+
+- Remote DMA engine: Address generators and transfer counters in the network interface copy between user memories, including block-strided patterns, without system buffering or processor involvement per word.
+
+- Barrier and broadcast FSMs: Network finite-state machines combine arrival signals across a processor group and release it together, and fan one source out to a group, replacing software message rounds.
+
+- Link transceivers, three per processor: Bidirectional 300 MB/s links attach each element to its exchanger; aggregate internal bandwidth scales as n times 300 MB/s across n attached processors.
+
+- Partition configuration registers: Configuration state defines arbitrary, non-contiguous processor groups and barrier planes, so the array can be subdivided for independent jobs and spare nodes substituted; register format unpublished.
+
+Published parameters: 4x4 exchanger, three links per processor, 300 MB/s per link, at most three steps, fixed routing order. Unpublished: flit width, buffer depths, crossbar switch chip organisation, arbitration and credit schemes; none are invented.
+
+**Down to the gates (Level-4)**
+
+#### PVP-SW: slide-windowed registers, preload/poststore and multi-bank memory
+
+Down to the gates, the 0.3 micron CMOS processor's primitives reduce to standard cells; Hitachi publishes the technology and die size but not cell designs, so every construction below is textbook-standard and labelled as such, never a fact about this chip.
+
+- Register-file cell (textbook-standard): A multi-ported register file is built from latch or SRAM-like cells with extra read/write port transistors beyond the 6T SRAM cell, wordline decoders as NAND/NOR trees, and column muxes feeding sense or read amplifiers; the HARP-1E cell and port count are unpublished.
+
+- Window base adder (textbook-standard): The base-offset addition is a carry-lookahead or carry-select adder tree of full adders, each full adder two half adders of XOR, AND and OR gates, each gate a complementary pull-up/pull-down transistor network; NAND2 is four transistors.
+
+- Preload queue FIFO (textbook-standard): A request FIFO is a register or SRAM array with write and read pointer counters, full/empty comparators of XOR and AND-OR trees, and a mux selecting the head entry; depth here is unpublished.
+
+- Bank interleave decoder (textbook-standard): Low address bits drive a decoder tree of NAND gates with inverters selecting one of 16 banks, while per-bank row decoders, column muxes and sense amplifiers serve the DRAM arrays; DRAM cell structure is the standard one-transistor, one-capacitor cell.
+
+- Cache SRAM banks (textbook-standard): Primary and secondary caches are 6T SRAM cells, two cross-coupled inverters plus two access transistors, with row decoders, column muxes, sense amplifiers and tag comparators of XOR gates feeding AND reduction trees.
+
+- Bypass muxes (textbook-standard): Selecting cache or preload data is a transmission-gate mux, two transistors per input leg, or a NAND/NOR tree; wide operand muxes replicate the cell per bit.
+
+- Floating-point multiplier array (textbook-standard): The multiplier is a partial-product AND array reduced by a Wallace or Dadda tree of full and half adders into a final carry-propagate adder, with barrel shifters of mux stages for alignment and normalisation; the HARP-1E arrangement is unpublished.
+
+- Pipeline registers (textbook-standard): Stage boundaries are D flip-flops, two cross-coupled latch stages of transmission gates and inverters, roughly 20 to 28 transistors per bit in a standard-cell library, clocked by a buffered distribution tree.
+
+Chip-specific facts stop at 0.3 micron CMOS, about 1.57 cm square die for the CP-PACS CPU and over one million gates per processing element. All gate and transistor constructions above are textbook-standard for the primitive, not measurements of the HARP-1E.
+
+#### 3D hyper-crossbar, exchanger and remote DMA
+
+Down to the gates, crossbars are mux arrays with arbiters and the network controllers are finite-state machines; the switch chips' technology and cell design are not published in sources read, so constructions are textbook-standard and labelled.
+
+- Crossbar mux array (textbook-standard): Each crossbar output is a wide mux over all inputs, built from transmission gates, two transistors per leg, or NAND/NOR trees, replicated per data bit; a 4x4 exchanger is sixteen such selection points per bit slice.
+
+- Switch arbiter (textbook-standard): Grant logic is a priority-encoder tree of AND/OR gates with rotating priority state in flip-flops, resolving which input wins each output per cycle; the SR2201 arbitration policy is unpublished.
+
+- Wormhole buffer FIFO (textbook-standard): Channel buffers are register or SRAM FIFOs with pointer counters and full/empty comparators, plus credit counters of up/down counter cells where flow control is credit-based; depths and scheme unpublished.
+
+- Routing FSM (textbook-standard): Dimension-order control is a state register of D flip-flops with next-state combinational logic in NAND/NOR gates, comparing destination coordinates with XOR-based equality comparators.
+
+- DMA address generators (textbook-standard): Source, destination and stride registers feed adder trees that step addresses, with terminal-count comparators ending the transfer; block-strided mode adds a second counter level.
+
+- Barrier combining tree (textbook-standard): Arrival signals combine through AND gates up the group hierarchy and the release broadcasts back through buffered fanout trees of inverters; the exact combining topology is unpublished.
+
+- Link drivers and receivers (textbook-standard): Off-chip links use output driver transistor stacks sized for board traces and input receivers with Schmitt-trigger or differential stages; signalling levels and width are unpublished.
+
+- Gate-array companion logic (chip-specific boundary): The network interface and storage controller in CP-PACS were 0.5 micron gate-array chips beside the 0.3 micron CMOS CPU on the silicon module; their internal gate structure is unpublished and not reconstructed here.
+
+Chip-specific facts stop at the 4x4 exchanger, 300 MB/s links, switch placement and gate-array companion chips. All other gate and transistor constructions are textbook-standard for the primitive, not facts about Hitachi's switch silicon.
+
+**Key numbers**
+
+- Identity/dates: announced and released July 1995 (IPSJ museum, Hitachi); introduced and installed at scale in 1996, entry year 1996; 1024-processor University of Tokyo system ranked first on the June 1996 TOP500 list.
+
+- Scale: compact model 8 to 64 processing elements, high-end model 32 to 2048; advertised peak approximately 600 GFLOPS at 2048 elements, 614.4 GFLOPS by arithmetic from 2048 x 0.3 GFLOPS, the figure quoted for CP-PACS.
+
+- Processor: HARP-1E, Hitachi's 32-bit superscalar PA-RISC 1.1 implementation at 150 MHz (6.7 ns cycle), up to two instructions per cycle, 300 MFLOPS peak per element, 0.3 micron CMOS.
+
+- Pseudo-vector processing: 128 physical floating-point registers behind a sliding 32-register logical window of global plus local registers; preload, poststore and window-switch instructions added to PA-RISC; operands bypass the cache; design studies hid up to 70 cycles of memory latency.
+
+- Caches and memory: 16 KB instruction plus 16 KB data primary cache, 512 KB plus 512 KB secondary cache; 64/128/256/512/1024 MB local memory per element, up to 2 TB total; multi-bank pipelined memory, 16 banks, nominal 1.2 GB/s local rate.
+
+- Network: three-dimensional hyper-crossbar of x, y and z crossbar switches joined by 4x4 exchangers; wormhole routing in fixed x-y-z order, at most three steps node to node, 300 MB/s per link, three links per processor, remote DMA, broadcast and hardware barrier.
+
+- Measured performance: 220.4 GFLOPS LINPACK at 1024 processors on the June 1996 TOP500 list (Rpeak 307.2), about 72 percent of peak; a later TOP500 retrospective says 232.4 GFLOPS, kept as a dispute; CP-PACS sibling reached 368.2 GFLOPS at 2048.
+
+- Software: HI-UX/MPP on a Mach 3.0 microkernel, about 13 MB per element; Fortran 77/90, Parallel Fortran, HPF, C and C++ compilers with automatic pseudo-vectorisation; MPI, PVM, PARMACS, Linda and Express over remote DMA; MATRIX/MPP libraries.
+
+- Packaging and I/O: processor, secondary caches, network interface and storage controller on a ceramic multichip module; I/O units are the same hardware as processing units, up to eight internal disks on two fast-wide SCSI buses, RAID 5 arrays, HIPPI at 800 Mbit/s.
+
+- Lineage: second generation after the SR2001 (1994); technology co-developed with the University of Tsukuba CP-PACS project and sold commercially as SR2201; pseudo-vector processing and the multidimensional crossbar inherited by the SR8000 (1998).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: pseudo-vector processing as a middle path between vector machines and RISC nodes, keeping a PA-RISC instruction set while streaming operands through a 128-register sliding window; cache bypass as a feature, admitting that large scientific data should never enter the cache; a three-dimensional hyper-crossbar that gives crossbar reach in at most three steps at 2048 nodes; and remote DMA plus hardware barrier as the native communication substrate under MPI. Limits and tradeoffs: the node is only as good as its compiler, since modulo scheduling, register colouring and slide-length choice decide whether latency is actually hidden, and irregular codes fall back on small caches; 300 MB/s per link against 1.2 GB/s local memory bandwidth throttles communication-heavy decompositions; bank conflicts punish unlucky strides; the PA-RISC base and proprietary PVP extensions tied users to Hitachi compilers; and the whole approach, however elegant, was overtaken within two years by ASCI Red's teraflop scale and then by commodity clusters. Lineage: second generation after the SR2001, technology co-developed with Tsukuba's CP-PACS and QCDPAX heritage behind it, vector ideas from the S-3800 line, and pseudo-vector processing plus the multidimensional crossbar passed to the SR8000; compare CP-PACS, Hitachi SR8000, QCDPAX, Cray T3E, Earth Simulator and Fujitsu VPP5000 in this wiki. One-line summary: a 2048-node PA-RISC machine that taught RISC nodes to stream like vector processors and briefly was the fastest computer on Earth.
+
+**Honesty / disputes**
+
+Honesty and disputes: the entry year is argued, not given. Hitachi and the IPSJ museum date the SR2201 announcement and release to July 1995, while TOP500's retrospective says introduced in March 1996 and the Tokyo machine topped the June 1996 list; the entry uses 1996, the year it existed at scale, with 1995 kept prominent. Peak performance is quoted as approximately 600 GFLOPS by Hitachi and the Fujii paper, while 2048 times 0.3 GFLOPS is 614.4, the figure used for CP-PACS; both are kept. The 1024-processor LINPACK result is 220.4 GFLOPS in the June 1996 TOP500 list and the Fujii abstract, but 232.4 in TOP500's later retrospective; both are kept and neither is flattened. Remote DMA latency is about 3 microseconds in CP-PACS reporting but 4 ms in one secondary Stuttgart report, almost certainly a unit error, recorded as disputed. Cache line size is 128 bytes in one later paper and 32-byte blocks in a secondary processor summary; secondary cache is 512 KB plus 512 KB in Hitachi and IPSJ sources against larger figures in that same secondary summary, which also cannot confirm the Hot Chips 1995 chip is the HARP-1E. Fujii et al.'s full IPPS 1997 text was not read, only its abstract via search extract, so its hardware cache-coherency claim is recorded unverifiable. Queue depths, crossbar internals, register-file ports and gate structure are unpublished in sources read and are not invented; Level-4 constructions are textbook-standard and labelled.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 98, 'unverifiable': 5, 'corrected': 2}); primary Hitachi releases, IPSJ museum pages, TOP500 June 1996 list, netlib survey, HPCwire site reports, York ASP-DAC paper and Tsukuba CP-PACS papers read live; Fujii abstract and secondary processor summaries via search extract only, labelled unverifiable with null quotes; year, peak, LINPACK, latency and cache disputes kept
+
+
+### Hitachi SR2001 — Hitachi's First Parallel Computer on a 3D Crossbar (1994)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Hitachi SR2001, announced on 23 June 1994, was Hitachi's first parallel computer and its first step away from the vector supercomputers that had defined the company: a scalar, distributed-memory massively parallel machine of 8 to 128 processing elements, each built around the HARP-1, Hitachi's own superscalar implementation of Hewlett-Packard's PA-RISC 1.1 architecture, running at 90 MHz in the system for 180 MFLOPS per element and a 23 GFLOPS peak at full configuration. The elements, each with 32 to 256 MB of local memory behind 8 KB instruction and 16 KB data primary caches and 1 MB plus 1 MB secondary caches, were joined by a three-dimensional crossbar network with a direct memory transfer facility that moved data between element memories without memory copies. It ran HI-UX/MPP, a Mach-derived Unix, with Parasoft's ParallelWare/Express message-passing environment, and it ran on ordinary commercial 200-volt power with no special cooling. Contrary to its backlog billing, it had no pseudo-vector processing: that mechanism arrived with its successor, the SR2201 of 1995/96, for which the SR2001 was the proving ground.
+
+Why it matters: the SR2001 is the hinge in Hitachi's supercomputing history. In 1994 Hitachi's flagship was still the S-3800 parallel vector processor, yet the company chose to enter massively parallel computing with a machine that had no vector unit at all, betting that many scalar RISC nodes on a fast crossbar, programmed with message passing, were the future. Japanese HPC history calls it a milestone on the way to the SR2201 and CP-PACS, and that is exactly its role: the crossbar topology, the direct remote-memory transfer, the HARP processor line, the HI-UX/MPP operating system and the ParallelWare software environment all carried forward, while the one thing it lacked, an answer to the RISC cache-miss penalty on large numerical codes, became the pseudo-vector processing that made the SR2201 and CP-PACS world-beating in 1996. Reading the SR2001 correctly, as a pre-pseudo-vector machine, is what makes the successor's innovation legible.
+
+**Building blocks**
+
+- HARP-1 RISC processor: Hitachi's own 32-bit implementation of HP's PA-RISC 1.1, a two-way superscalar core dual-issuing instruction pairs under no-register-dependency and no-resource-conflict rules, run at 90 MHz in the SR2001 for 180 MFLOPS per element; the chip was presented at 120 MHz in 0.5 micron BiCMOS with 2.8 million transistors.
+
+- Execution and floating-point units: The execution unit carries two integer ALUs, two shift/merge units and a PC-relative branch adder; the floating-point unit has fully pipelined multiplier and adder with 4-cycle latencies and a 19-cycle divide, each side fed by a 7-port register file of 4 read and 3 write ports.
+
+- Two-level cache hierarchy: 8 KB instruction and 16 KB data primary caches on chip, direct-mapped with parity, plus off-chip secondary cache specified at 1 MB instruction and 1 MB data for the SR2001, with ECC; this hierarchy alone stands between the floating-point unit and main-memory latency, there being no vector or pseudo-vector stream path.
+
+- Local main memory: 32, 64, 128 or 256 MB of private memory per processing element, 32 GB at maximum configuration, reached over the processor bus; distributed memory with no shared address space, so all inter-element data movement is explicit.
+
+- 3D crossbar network: Crossbar switches arranged along three dimensions connect the 8 to 128 elements, so transfers traverse crossbar stages instead of neighbour-to-neighbour mesh hops; the topology Hitachi retained and scaled into the SR2201/CP-PACS hyper-crossbar.
+
+- Direct memory transfer facility: The high-speed inter-processor communication function described by Hitachi's own engineers in 1995: data moves directly between element memories, eliminating memory copies, exposed to applications through a dedicated API; the ancestor of the successor's remote DMA.
+
+- HI-UX/MPP and ParallelWare: A Mach-derived Unix runs on every element with a Motif interface, and Parasoft's ParallelWare, sold as Express in the United States, provides the message-passing environment, performance monitors and symbolic debugging; BSPlib was also implemented.
+
+- Office-grade system packaging: The whole machine runs on commercial 200-volt service with no special cooling, installable in offices and laboratories, and won a 1994 Good Design Award; supercomputing deliberately packaged as office equipment rather than as a cooled hall machine.
+
+**The piece that makes it special**
+
+The piece that makes the SR2001 special is the combination it proved, not any single circuit: a three-dimensional crossbar joining scalar RISC nodes with direct memory-to-memory transfer, built and sold by a vector-supercomputer vendor as its first parallel computer. The crossbar gave every element a short, high-bandwidth path to every other, the direct transfer removed the buffer copies that taxed message passing on rival MPPs, and the HARP-1 showed Hitachi could design its own competitive PA-RISC silicon. What it conspicuously lacked, pseudo-vector processing, is equally defining: the SR2001 exposed the cache-miss problem in its pure form, and its successor's slide-windowed registers were the answer.
+
+**The architecture**
+
+The architecture is distributed-memory MIMD in the classic mid-1990s MPP mould, executed with unusual network ambition. A program is spread across processing elements, each running HI-UX/MPP with its own memory and no shared address space; processes cooperate by message passing through ParallelWare, Parasoft's Express environment, and by the hardware direct memory transfer facility, which moves blocks directly between element memories over the 3D crossbar without the copy through intermediate buffers that ordinary message passing imposes. Inside the element there is no vector or pseudo-vector machinery: a numerical loop runs as scalar superscalar PA-RISC code, dual-issuing integer, floating-point, branch and load/store instructions under simple no-dependency and no-resource-conflict rules, and its speed on large arrays depends entirely on the cache hierarchy, 8 KB instruction and 16 KB data on chip, 1 MB each off chip, keeping operands close to the floating-point unit. That dependence is the machine's defining limitation and the direct motivation for the slide-windowed registers of the next generation.
+
+**How work flows through it**
+
+- 1. Partition the problem: A scientific program is decomposed across 8 to 128 processing elements under HI-UX/MPP, each process owning a slice of the data in its element's 32 to 256 MB of local memory.
+
+- 2. Compute scalar-superscalar: Inside the element, ordinary PA-RISC code dual-issues on the HARP-1: integer address arithmetic and floating-point multiply/add proceed in parallel pipelines, fed by the primary and secondary caches.
+
+- 3. Feel the cache wall: When arrays outgrow the 16 KB data cache and then the 1 MB secondary cache, the floating-point unit stalls on main-memory latency; no preload stream or vector register file hides it, the limitation the next generation was built to remove.
+
+- 4. Exchange boundary data directly: When partitions need each other's data, the direct memory transfer facility copies blocks straight from one element's memory to another's over the 3D crossbar, without intermediate memory copies, through its application API.
+
+- 5. Message-pass for control: Coordination, reductions and irregular communication go through ParallelWare/Express message passing, with performance monitors and a symbolic debugger for developing the parallel program.
+
+- 6. Run it in an office: The whole system draws commercial 200-volt power with no special cooling, so the same machine that ran lattice QCD at Cambridge and Maidenhead could sit in a laboratory rather than a machine hall.
+
+**Inside the signature blocks (Level-2)**
+
+#### HARP-1 processing element: superscalar PA-RISC without a vector escape hatch
+
+**Internal organisation:** The element is a conventional, well-built scalar RISC node, and its conventionality is the point. The HARP-1 core dual-issues aligned instruction pairs, an even and an odd instruction, when there is no register dependency and no resource conflict between them, with a tag bit in the instruction cache marking dependency; integer, floating-point, branch and load/store combinations are permitted. The integer pipeline runs fetch, decode, execute, cache/TLB access, nullification/interruption and writeback; the floating-point pipeline stretches execution over four stages, E1 to E4, matching the 4-cycle multiply and add latencies, with bypassing and a 19-cycle divide. On-chip TLBs hold 128 page entries plus 2 block entries each for instruction and data, a 6-entry by 16-byte store buffer absorbs stores, and the off-chip secondary cache and TLB share tags. In the SR2001 the chip runs at 90 MHz rather than its presented 120 MHz, giving 180 rather than 240 MFLOPS per element, exactly the arithmetic behind the 23 GFLOPS system peak. There is no pseudo-vector register bank, no preload or poststore instruction and no cache-bypass stream: the successor's HARP-1E added all three.
+
+**Trace:**  1. Fetch a dual-issue pair: An aligned even/odd instruction pair is fetched from the 8 KB instruction cache; the dependency tag bit decides whether both may issue this cycle. 2. Load operands through cache: Loads for X and Y probe the 16 KB data cache; on a hit they return quickly, on a miss they fall to the 1 MB secondary cache and then to local main memory, stalling the dependent arithmetic. 3. Multiply and add: The fully pipelined multiplier and adder each take 4 cycles of latency but accept new work every cycle, so a cache-resident stream can approach two floating-point operations per cycle, 180 MFLOPS at 90 MHz. 4. Store through the buffer: The Z store enters the 6-entry store buffer and drains to cache and memory behind subsequent instructions, the one latency-hiding mechanism the node has for outputs. 5. Block for reuse: Because nothing preloads future operands around the cache, the compiler and programmer must block loops so working sets fit the cache levels, exactly the burden pseudo-vector processing later removed. 6. Repeat, cache permitting: Sustained rate is therefore a function of locality: near peak for cache-resident kernels, memory-bound for the large streaming arrays that dominate numerical supercomputing.
+
+**Bottleneck relieved / created:** The bottleneck relieved, relative to Hitachi's vector line, is scalability and cost: 128 commodity-style RISC nodes on office power reach 23 GFLOPS without vector pipelines, water cooling or a machine hall, and general-purpose code runs unmodified in kind. The bottleneck created is the RISC cache-miss penalty on large numerical codes, named explicitly in the successor's literature as the problem pseudo-vector processing was invented to solve: working sets overflow the small caches, temporal locality is low, and the floating-point unit starves. The SR2001 also caps at 128 elements, an order of magnitude below the 1024 to 2048 of the next generation.
+
+**Governing numbers:** 90 MHz in system, 180 MFLOPS per element, 23 GFLOPS peak at 128 elements; HARP-1 presented at 120 MHz, 240 MIPS and 240 MFLOPS peak, 0.5 micron BiCMOS, 16.2 by 16.5 mm die, 2.8 million transistors, 595-pin PGA, 20 W at 120 MHz in the Hot Chips presentation; caches 8 KB instruction and 16 KB data primary, 1 MB plus 1 MB secondary per IPSJ; TLBs 128 plus 2 entries each side; store buffer 6 entries of 16 bytes; local memory 32 to 256 MB, 32 GB maximum.
+
+**Sources:** Matsubara et al., HARP-1: A 120 MHz Superscalar PA-RISC Processor, Hot Chips 1993 slides (pipelines, units, caches, physical data; OCR text, quotes nulled); IPSJ Computer Museum SR2001/2201 page (90 MHz, caches, memory, 23 GFLOPS); HPCwire Japan HPC history 1994 (HARP-1 self-developed, 8 to 128 CPUs); netlib Advanced Computers survey, Dongarra 1996 (pseudo-vector processing as the successor's modification, by contrast).
+
+#### 3D crossbar and direct memory transfer
+
+**Internal organisation:** The network is the machine's signature. Elements are interconnected by a three-dimensional crossbar, crossbar switches along three axes, so a transfer between distant elements traverses a small number of crossbar stages at full link speed instead of hopping across a two- or three-dimensional mesh, and aggregate bandwidth scales with the number of attached elements. On top of the wires sits the facility Hitachi's engineers published in 1995: a direct memory transfer function that moves data directly between the memories of different elements, eliminating the memory copies that conventional message passing performs through intermediate buffers, exposed through an application programming interface. This is the direct ancestor of the remote DMA that the SR2201 and CP-PACS built their MPI and PVM libraries on, and of the hardware barrier and broadcast machinery the successor added in the network. What the SR2001's own switch chips, flit format, arbitration and buffering were is not published in the sources read; the successor's exchanger and wormhole details must not be read back into it.
+
+**Trace:**  1. Post a direct transfer: The sending process calls the direct memory transfer API, naming source and destination memory areas; no copy into a system buffer is made. 2. Enter the crossbar: The transfer enters the sender's crossbar stage and is switched toward the destination's coordinate along the first axis at link rate. 3. Cross the remaining axes: Successive crossbar stages carry it along the second and third axes, a bounded small number of switching steps regardless of which pair of the up to 128 elements is communicating. 4. Land in remote memory: Data is written directly into the receiving element's memory area, ready for the receiving process without an unpacking copy. 5. Synchronize in software: Alignment of the group still relies on message-passing synchronization through ParallelWare/Express; the hardware barrier of the successor generation is not documented for this machine. 6. Compute on fresh data: The receiving element resumes scalar computation on the arrived halo, its speed again governed by whether the working set fits its caches.
+
+**Bottleneck relieved / created:** The bottleneck relieved is inter-processor communication overhead, identified by Hitachi's engineers as essential both to high arithmetic performance and to performance scaling in proportion to processor count: direct transfer removes buffer copies and the crossbar removes mesh hop latency and contention. The bottlenecks created are cost and scale: crossbar hardware grows faster than mesh wiring, the machine stops at 128 elements, and the published link rate is disputed, 100 Mbps in launch reporting against an ambiguous 300 MB/s in a later survey, so the network's true per-link bandwidth cannot be stated confidently. Software synchronization and cache-bound nodes further limit delivered scaling.
+
+**Governing numbers:** 8 to 128 elements on a 3D crossbar; launch reporting gives a 100 Mbps switch rate, described as a super-high-speed concatenated communications function; Dongarra's 1996 survey gives 300 MB/s point-to-point for the hyper-crossbar as in the earlier SR2001, ambiguous between generations and kept as a dispute; direct memory transfer with dedicated API published March 1995; system peak 23 GFLOPS, eight-processor entry price about 700,000 dollars.
+
+**Sources:** Sonoda et al., High performance inter processor communication facility on SR2001, IPSJ National Convention 1995, abstract record (direct memory transfer eliminating memory copies, API); IPSJ Computer Museum (3D crossbar, 8 to 128 RISC chips); Tech Monitor launch report 27 June 1994 (100 Mbps, ParallelWare, price, delivery); netlib Advanced Computers survey 1996 (hyper-crossbar continuity, 300 MB/s ambiguity).
+
+**Down to the primitives (Level-3)**
+
+#### HARP-1 processing element: superscalar PA-RISC without a vector escape hatch
+
+Down to primitives, the element is a textbook early-1990s superscalar RISC node; parameters below are the published HARP-1 and SR2001 figures, and unpublished depths are said to be unpublished rather than filled in.
+
+- Dual-issue dependency checker: Compares the aligned even and odd instructions for register dependency and resource conflict, aided by a tag bit stored in the instruction cache, and issues both only when independent; the primitive that makes two-wide issue cheap.
+
+- Register files, 7-port: Integer and floating-point register files each provide 4 read and 3 write ports, enough for two instructions to read operands and write results in the same cycle; entry counts follow PA-RISC 1.1 and are not separately published for this chip in sources read.
+
+- ALU and shift/merge units: Two integer ALUs plus two shift/merge units and a PC-relative branch adder execute address arithmetic, logic and branches in the integer pipeline; widths are the 32-bit PA-RISC datapath.
+
+- Pipelined multiplier and adder: Fully pipelined floating-point multiplier and adder, 4-cycle latency each, 19-cycle divide, sustaining two floating-point operations per cycle at peak; internal array structure is not published.
+
+- Cache SRAM banks and tag comparators: 8 KB instruction and 16 KB data on-chip caches, direct-mapped with parity, plus off-chip secondary cache with ECC; tag comparators decide hit or miss every access, and block size is reported as 32 bytes by a secondary source only.
+
+- TLB CAM arrays: Instruction and data TLBs of 128 page entries plus 2 block entries each, direct-mapped, translating virtual addresses in the cache-access pipeline stage; off-chip TLB of 2K to 32K entries shares tags with the secondary cache.
+
+- Store buffer FIFO: A 6-entry, 16-byte-per-entry store buffer queues stores so execution proceeds while data drains to cache and memory; the node's main output-side latency absorber.
+
+- Pipeline registers and bypass muxes: Registers separate fetch, decode, execute, cache access, nullification and writeback, with bypass paths forwarding floating-point results to dependent operations; bypass network detail beyond its existence is not published.
+
+Unpublished: issue-queue or scoreboard structure, if any beyond in-order dual issue, branch prediction mechanism, floating-point unit internal arrays, cache bank organization, and the memory controller's queueing. The absence of any preload queue, slide-window register bank or cache-bypass path is itself the historically important primitive-level fact.
+
+#### 3D crossbar and direct memory transfer
+
+The network primitives are those of a staged crossbar with a DMA-like transfer engine; the topology and the copy-elimination are published, the switch internals are not, and successor details are not read back into this machine.
+
+- Crossbar switch matrices: Full crossbar stages along three axes connect any input to any output of that stage, giving bounded-step paths between all 8 to 128 elements; matrix dimensions per stage are not published in sources read.
+
+- Switch arbiters: Arbitration resolves simultaneous requests for the same crossbar output; the arbitration policy, fairness scheme and grant latency for the SR2001 are not published.
+
+- Link serializers and receivers: Physical links carry transfers between elements and crossbar stages; launch reporting rates the switch at 100 Mbps while a later survey's 300 MB/s is ambiguous, so link width and clocking are kept disputed rather than derived.
+
+- Direct-transfer DMA engine: The transfer facility reads a source memory area and writes a destination area on a remote element without intermediate copies, driven through its API; descriptor format, queue depth and maximum transfer size are not published in the abstract record read.
+
+- Address generators and counters: Source and destination address counters step through the transferred block on each side; stride or scatter-gather capability for this generation is not documented in sources read, unlike the successor's block-strided remote DMA.
+
+- Input and output FIFOs: Buffering at network interfaces absorbs rate differences between element memory and crossbar links; depths and flow-control scheme, credit-based or otherwise, are not published.
+
+- Routing control FSMs: Finite-state control steers each transfer through the successive axis stages toward its destination coordinate; routing order and deadlock-avoidance scheme for the SR2001 specifically are not published, the fixed x-y-z wormhole order being documented for the successor.
+
+- Message-passing software queues: ParallelWare/Express maintains send and receive queues above the hardware for control messages and synchronization, with performance-monitor counters; queue parameters are software configuration, not published hardware constants.
+
+Unpublished: switch chip identity and technology, flit or packet format, buffer depths, arbitration, flow control, routing order, barrier hardware if any, and the true per-link rate, which sources dispute. Everything stated is topology, copy elimination and API, which Hitachi's own 1995 paper abstract supports.
+
+**Down to the gates (Level-4)**
+
+#### HARP-1 processing element: superscalar PA-RISC without a vector escape hatch
+
+Gate-level constructions below are textbook-standard for these primitives, labelled as such; the chip-specific facts are only the published process and physical data: 0.5 micron BiCMOS, CMOS for density and bipolar for critical paths, 2.8 million transistors, 16.2 by 16.5 mm die, 595-pin PGA, 3.3 V supply, 20 W at 120 MHz in the Hot Chips presentation.
+
+- Register-file cells and ports: Textbook-standard: multi-ported register files are built from latch or SRAM-like cells with separate read and write wordlines and bitlines per port, 4 read and 3 write here, the port count multiplying cell area and wiring; each storage bit bottoms out in cross-coupled inverters, two NAND or NOR gates, about 8 to 12 transistors before port devices.
+
+- ALU adder and logic gates: Textbook-standard: the 32-bit adder is a carry-lookahead or carry-select tree of full adders, each full adder two half adders, each half adder an XOR and an AND, XOR itself built from NAND gates; logic operations are NAND, NOR and transmission-gate muxes selecting among results.
+
+- Multiplier array: Textbook-standard: a pipelined floating-point multiplier is a Booth-encoded partial-product array of AND gates feeding a Wallace or Dadda tree of full and half adders, closed by a final carry-propagate adder, with pipeline registers, each a master-slave D flip-flop of two cross-coupled latch stages, roughly 20 to 28 transistors in a standard cell library, between stages.
+
+- Cache SRAM cells: Textbook-standard: each cache bit is a 6-transistor SRAM cell, two cross-coupled inverters plus two access transistors, read by precharging bitlines and sensing the small differential with a sense amplifier, written by driving bitlines through the access devices; row decoders are NAND/NOR trees, column selection is transmission-gate muxes, 2 transistors per input leg.
+
+- Tag comparators: Textbook-standard: tag match is a row of XOR or XNOR gates, one per tag bit, whose outputs feed a wide AND or NOR tree producing the hit signal; parity checking is an XOR tree over the data word.
+
+- TLB CAM cells: Textbook-standard: each TLB entry pairs SRAM storage cells with XOR match logic per bit driving a precharged matchline that discharges on any mismatch, the CAM cell being an SRAM cell plus about 4 transistors of comparison logic.
+
+- Store-buffer FIFO: Textbook-standard: the 6-entry store buffer is a small register array of D flip-flops with write and read pointer counters, binary counters built from toggle flip-flops and AND gates, and full/empty comparators of XOR and AND trees.
+
+- BiCMOS output and critical-path gates: Chip-specific in kind, textbook in detail: Hitachi used selective BiCMOS, CMOS for density and bipolar devices on critical paths; a BiCMOS gate couples a CMOS NAND or NOR front end to bipolar emitter-follower output transistors for driving heavy capacitive loads, which is how 120 MHz was reached in 0.5 micron technology.
+
+No gate-level design data for the HARP-1 beyond process, transistor count and the selective-BiCMOS strategy is published in sources read; every cell construction above is the generic textbook form of that primitive, not a claim about Hitachi's layout. The transistor is the floor: below the 6T cell, the transmission gate and the NAND gate lies device physics, not architecture.
+
+#### 3D crossbar and direct memory transfer
+
+Gate-level constructions are textbook-standard; no switch-chip technology, gate count or cell data for the SR2001 network is published in sources read, and none is claimed.
+
+- Crossbar crosspoints: Textbook-standard: each crosspoint is a transmission-gate mux, 2 transistors per input leg, or a NAND/NOR tree selecting one input per output; a full N by N stage therefore contains N squared crosspoints before buffering, the quadratic cost that caps crossbar scale.
+
+- Arbiter priority logic: Textbook-standard: fixed-priority arbitration is a chain of AND gates masking lower requests once a higher one is granted, round-robin adds a rotating priority register of D flip-flops and a barrel-rotation mux network; which scheme this machine used is unpublished.
+
+- FIFO buffer cells: Textbook-standard: interface FIFOs are SRAM or register arrays, 6T cells or flip-flop cells, with Gray or binary pointer counters and full/empty comparators; depths here are unpublished.
+
+- DMA address counters: Textbook-standard: source and destination counters are incrementer adder trees, half adders chained or lookahead-structured, loaded from descriptor registers and compared against a terminal count by XOR/AND comparator trees.
+
+- Routing FSM gates: Textbook-standard: the steering controller is a state register of D flip-flops, each two cross-coupled latch stages, with next-state and output logic as NAND/NOR networks implementing the axis-by-axis route.
+
+- Link drivers and receivers: Textbook-standard: off-chip drivers are cascaded inverter chains sized up geometrically, receivers are differential or Schmitt-trigger input stages; signalling levels and rates for this network are unpublished and its rate is disputed.
+
+- Credit or handshake counters: Textbook-standard: flow control, whether credit counters incremented and decremented by up/down counter logic or request/acknowledge synchronizers of paired flip-flops, bottoms out in counters and two-flop synchronizers; the scheme used is unpublished.
+
+- Parity and error-check trees: Textbook-standard: link and memory error detection uses XOR parity trees or CRC linear-feedback shift registers, flip-flops with XOR gates in the feedback path; whether the SR2001 network checked transfers this way is unpublished.
+
+Everything at this level for the network is generic construction of the named primitives. The chip-specific record stops at topology, direct transfer and the disputed rate; inventing switch silicon for it would be fabrication, and the successor's published exchanger must not be back-ported.
+
+**Key numbers**
+
+- Identity/dates: announced 23 June 1994 with orders taken immediately and delivery from March 1995; entry year 1994, correcting the backlog's 1992. Hitachi's first parallel computer, a scalar parallel supercomputer.
+
+- Scale: 8 to 128 processing elements; peak 23 GFLOPS at 128 elements (23.04 by arithmetic from 128 x 180 MFLOPS); entry price about 700,000 dollars for eight processors at launch.
+
+- Processor: HARP-1, Hitachi's own 32-bit two-way superscalar PA-RISC 1.1 implementation, 90 MHz in the SR2001 for 180 MFLOPS per element; the chip itself was presented at 120 MHz and 240 MFLOPS, 0.5 micron BiCMOS, 2.8 million transistors.
+
+- Pseudo-vector processing: absent. Contemporary and successor sources are explicit that pseudo-vector processing was introduced by modifying the node processors for the SR2201/CP-PACS generation; the SR2001 is its pre-PVP predecessor, not its origin.
+
+- Caches and memory: 8 KB instruction plus 16 KB data primary cache on chip; 1 MB instruction plus 1 MB data secondary cache per IPSJ specifications; 32/64/128/256 MB local memory per element, 32 GB maximum total.
+
+- Network: three-dimensional crossbar connecting all elements; launch reporting gives a 100 Mbps switch rate, a later survey's 300 MB/s point-to-point figure is ambiguous between generations, so the link rate is kept as a dispute; direct memory transfer without memory copies, with its own API.
+
+- Software: HI-UX/MPP, a Mach-derived Unix (Mach 3.0 microkernel lineage in the successor), Motif graphical interface, Parasoft ParallelWare/Express message passing with performance monitors and a symbolic debugger; BSPlib was also implemented for it.
+
+- Installations and use: systems at the University of Cambridge High Performance Computing Facility and Hitachi Europe headquarters at Maidenhead are documented in 1996-97 lattice QCD and condensed-matter work; Hitachi expected to sell about 100 systems over five years.
+
+- Physical character: ran on commercial 200-volt service and could be installed in offices or laboratories without special cooling equipment, a deliberate contrast with water-cooled vector machines; 1994 Good Design Award in Japan.
+
+- Lineage: contemporary with Hitachi's S-3800 vector line, which it eventually displaced; direct predecessor of the SR2201 (announced July 1995) and milestone toward CP-PACS; crossbar, HARP line, HI-UX/MPP and direct transfer all inherited, pseudo-vector processing added next generation.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: Hitachi's first parallel computer as a scalar RISC MPP, abandoning vector units while the S-3800 was still current; a three-dimensional crossbar, retained and scaled into the hyper-crossbar of the SR2201 and CP-PACS; direct memory-to-memory transfer eliminating buffer copies, ancestor of remote DMA; self-developed HARP-1 PA-RISC silicon under a Mach-derived parallel Unix; and office-grade 200-volt packaging with no special cooling. Limits and tradeoffs: no pseudo-vector or vector mechanism, so large numerical codes were hostage to a 16 KB data cache and 1 MB secondary cache; scale capped at 128 elements and 23 GFLOPS, already modest beside contemporary vector-parallel machines such as Fujitsu's VPP500 and NEC's SX-4; the published link rate is disputed; and the machine's historical role is transitional, a milestone rather than a crown-holder, with no TOP500 number one. Lineage: contemporary with and eventual displacer of Hitachi's S-3800 vector line; direct predecessor of the Hitachi SR2201, whose HARP-1E added pseudo-vector processing, and milestone toward CP-PACS at Tsukuba and, through them, the SR8000; peers and rivals include the Cray T3D and T3E, the IBM SP2 and Fujitsu's AP1000 line. One-line summary: Hitachi's first parallel computer, 128 scalar PA-RISC nodes on a 3D crossbar with direct memory transfer, proved everything about the SR line except the pseudo-vector idea that made its successor famous.
+
+**Honesty / disputes**
+
+Honesty and disputes: the backlog title called this a pseudo-vector processing predecessor of 1992; both halves are corrected. The machine was announced 23 June 1994, and pseudo-vector processing did not exist in it: Dongarra's survey states the SR2201's node processors were modified, in contrast with the SR2001, to allow pseudo-vector processing, and IPSJ attributes pseudo-vector units to the SR2201. Entry year 1994, star 4: a genuine first and a milestone, but no performance crown and a transitional role, below the star-5 SR2201, CP-PACS and SR8000. Disputes kept: network rate 100 Mbps in launch reporting versus an ambiguous 300 MB/s point-to-point in the later survey; processor clock 90 MHz in system versus the HARP-1's presented 120 MHz, reconciled by the 23 GFLOPS arithmetic but recorded; secondary cache 1 MB plus 1 MB in IPSJ specifications versus 512 KB plus 512 KB in a secondary processor summary and a 256 KB to 4 MB combined off-chip range in the Hot Chips slides. Unpublished and not invented: switch chips, flit format, arbitration, buffering, routing order, barrier hardware, DMA descriptor and queue parameters, branch prediction, and any LINPACK or TOP500 result for this machine.
+
+**Fact records**
+
+91 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 67, 'unverifiable': 16, 'corrected': 2}); IPSJ Computer Museum page, Tech Monitor launch report, HPCwire Japan history, netlib survey, IPSJ Sonoda et al. abstract record and Hitachi Hot Chips HARP-1 slides read live; OpenPA and installation acknowledgements via search extract or secondary summary, labelled unverifiable with null quotes; backlog year and pseudo-vector claims corrected, network-rate, clock and cache disputes kept
+
+### Fujitsu Numerical Wind Tunnel — Vector-Parallel CFD Machine at NAL (1993)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Numerical Wind Tunnel (NWT), in operation from January 1993 at Japan's National Aerospace Laboratory (NAL) in Tokyo, was a one-off vector-parallel supercomputer built jointly by NAL and Fujitsu for computational fluid dynamics: initially 140 processing elements, each itself a complete vector supercomputer in the FACOM VP-400 mould, rated at 1.7 GFLOPS with 256 MB of local memory, joined by two 421 MB/s crossbar networks under two control processors, for a 236 GFLOPS peak. It topped the TOP500 list in November 1993 at 124.0 GFLOPS LINPACK, lost the crown to Intel's Paragon in June 1994, retook it that November at 170 GFLOPS on the same 140 elements, and was later expanded to 166 elements and a 280 GFLOPS peak. Fujitsu productised the same technology as the commercial VPP500. Its signature was not raw peak but sustained CFD throughput: the first machine to hold close to, and on NAL codes above, 100 GFLOPS on real fluid-dynamics programs.
+
+Why it matters: the NWT is the clearest proof that the vector idea did not die when massively parallel machines arrived; it scaled by replication. While American vendors built thousands of small scalar nodes, NAL and Fujitsu parallelised at the coarsest possible grain, a whole vector supercomputer per element, and won: four TOP500 number-one listings between November 1993 and November 1995, Gordon Bell peak-performance prizes in 1995 and 1996, and sustained three-digit GFLOPS on production Navier-Stokes codes years before that was routine. It also set the template Fujitsu sold as the VPP500 and its CMOS successors down to the VPP5000, and its customer-driven design method, an aerospace laboratory specifying the machine its equations needed under Hajime Miyoshi, foreshadows the Earth Simulator that Miyoshi later championed. Reading it beside the Hitachi SR2201 and CP-PACS entries shows the two Japanese answers to the same question: Hitachi fixed the scalar node's cache-miss penalty with pseudo-vector processing, Fujitsu and NAL never gave up the vector unit in the first place.
+
+**Building blocks**
+
+- Vector processing element (PE): A complete vector supercomputer as the parallel node: scalar unit, vector unit, 256 MB local memory and data mover on one 121-LSI board, 1.7 GFLOPS at a 9.5 ns cycle. The coarse grain is the design's founding decision.
+
+- Vector unit: Four independent pipelines, each capable of executing two multiply-add instructions in parallel, fed from large vector registers (128 KB published for the VPP500 sibling) and mask registers (2 KB), in the FACOM VP-400 architectural mould.
+
+- Scalar unit: Long-instruction-word RISC-style scalar processor in the VPP500 description, running control flow, address generation and the non-vectorisable residue while the vector unit streams; Amdahl's law was Fujitsu's stated reason for keeping it strong.
+
+- Local memory: 256 MB per element, static RAM in contemporary VPP500 reporting, physically distributed but presented as one global logical space; 35 GB total at 140 elements, about 44.5 GB at 166.
+
+- Hardware data mover: Per-element transfer engine that moves blocks between element memories over the crossbars, implementing the global-space mapping in hardware so Fortran array references become bulk transfers, overlapped with computation.
+
+- Dual crossbar networks: Two complete crossbar networks at 421 MB/s each; every element reaches every other in one hop at full rate, the quadratic-cost interconnect that makes halo exchange, transposes and reductions uniform.
+
+- Control processors and front ends: Two control processors manage the machine and do no CFD arithmetic; front-end processors (a VP2600 early on, later two 63.8 MIPS NWT front ends with 256 MB each) compile, submit and stage data.
+
+- Cooling and packaging: GaAs, ECL and BiCMOS LSIs on ultra-high-density boards; springy copper bellows carry coolant against each LSI package in series across the 121 LSIs, memory air-cooled on the board back, 45 degree cabinet exhaust.
+
+**The piece that makes it special**
+
+The piece that makes it special is the grain size, defended end to end. Fujitsu and NAL parallelised at the level of the whole vector supercomputer: each of the 140 elements was 50 percent faster than a standard VP-400 with the same memory, so a CFD subdomain per element was large enough that communication stayed a small tax on computation, and existing vectorised Fortran needed only the global-array layer to scale. The dual 421 MB/s crossbars and hardware movers exist to protect that grain: any-to-any bulk transfer at a rate a 1.7 GFLOPS element can actually use, overlapped with arithmetic. Contemporary NAL writing is explicit that the machine pursued CFD efficiency only and that commercial massively parallel machines, with their small granularity, were deficient for exactly this work; the sustained 100 GFLOPS-class CFD results, not the LINPACK crown, are the evidence the bet paid off.
+
+**The architecture**
+
+The architecture is distributed-memory MIMD at the top and classic vector processing inside each element. A CFD domain is decomposed across elements, each holding its subdomain and halo layers in its 256 MB local memory; within an element the scalar unit runs control and address generation while the vector unit streams long vectors through its four multiply-add pipelines from the 128 KB vector registers, so the inner loops look exactly like VP-400 code. Between elements, the hardware data mover in each element transfers blocks over the dual crossbars at 421 MB/s per network, overlapping communication with computation, while NWT-Fortran's global arrays hide which element owns which slice. The crossbar is the expensive choice: full any-to-any connectivity for 140, later 166, elements costs quadratically in crosspoints, but it makes every exchange pattern, halo, transpose or reduction, a single hop at full rate, which is what spectral and implicit CFD solvers need. Control processors manage allocation and I/O and do no CFD arithmetic; front ends, initially a Fujitsu VP2600 and later dedicated NWT front-end processors, compile and submit work under UXP, Fujitsu's Unix System V Release 4 system, with PVM, PARMACS and MPI also available. The price of the design is power and packaging: about 3 kW per element in NAL's accounting, 1,000 kVA for the system, copper-bellows water cooling on the CPU boards and 45 degree exhaust air.
+
+**How work flows through it**
+
+- 1. Decompose the domain: NWT-Fortran global arrays are mapped across elements; each element receives a subdomain of the Navier-Stokes grid plus halo layers in its 256 MB local memory, the mapping performed with hardware-mover support.
+
+- 2. Vectorise the stencil: Inside an element, the scalar unit sets up loops and addresses while the vector unit streams grid lines through its four dual multiply-add pipelines from vector registers, VP-400-style, at up to 1.7 GFLOPS.
+
+- 3. Exchange halos: Boundary layers move element to element through the data movers over the two 421 MB/s crossbars, one hop to any neighbour in the decomposition, overlapped with interior computation.
+
+- 4. Transpose for spectral steps: For FFT-based turbulence work the whole field is redistributed across elements; the crossbar's uniform any-to-any bandwidth is what let the 512-cubed transform sustain above 60 GFLOPS on 128 elements.
+
+- 5. Reduce and iterate: Global residuals and norms are reduced across elements through the movers and crossbars; control processors supervise the job but perform no CFD arithmetic.
+
+- 6. Feed and drain: Front-end processors stage input decks and collect flow fields through the control processors, keeping the elements on arithmetic for the nine years the machine stayed in service.
+
+**Inside the signature blocks (Level-2)**
+
+#### Vector processing element: a VP-400-class supercomputer as the parallel node
+
+**Internal organisation:** The element is organised as scalar unit plus vector unit plus memory plus data mover, the Fujitsu vector lineage shrunk to a briefcase-sized board of 121 LSIs in GaAs, ECL and BiCMOS. The vector unit has four independent pipelines, each capable of executing two multiply-add instructions in parallel; at the 9.5 ns cycle that is eight multiply-adds, sixteen flops, per cycle, the arithmetic behind the 1.7 GFLOPS rating, against 1.6 GFLOPS for the commercial VPP500 element at its slightly slower clock. Vector registers of 128 KB and mask registers of 2 KB are published for the VPP500 node, whose architecture Iwasaki describes as the same as the VP-400; NAL describes its element as a vector supercomputer similar to the VP-400, 50 percent faster with the same 256 MB memory. The scalar unit is described in VPP500 reporting as a long-instruction-word RISC processor. What is not published in sources read: pipeline latencies, load/store pipe counts, vector register count and length as separate figures, scalar issue width, cache structure if any, and memory bandwidth per element; none is invented here.
+
+**Trace:**  1. Scalar setup: The scalar unit evaluates loop bounds, halo pointers and timestep scalars, issuing vector instructions for the grid sweep. 2. Load vectors: Grid-line data streams from the 256 MB local memory into the vector registers; long vectors amortise startup, the classic vector bargain. 3. Multiply-add pipelines: Four pipelines each retire two multiply-adds per 9.5 ns cycle, masked where boundary conditions apply, sustaining toward the 1.7 GFLOPS peak on dense stencil arithmetic. 4. Store and swap halos: Updated boundary planes are stored locally and handed to the data mover for crossbar transfer while the interior sweep continues. 5. Repeat at coarse grain: Because the subdomain is large, this cycle repeats many times per communication phase; NAL's stated aim was large-scale CFD per element with fewer exchanges.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the small-granularity trap of early massively parallel machines, where 50 to 150 MFLOPS scalar nodes spent their time communicating and could not reuse existing vectorised CFD codes. A 1.7 GFLOPS vector element with 256 MB makes communication a minor tax and keeps VP-400 code efficient. Bottleneck created: element cost, power and packaging. GaAs and ECL at 9.5 ns meant 121 LSIs, water cooling and kilowatts per element, capping the machine at hundreds, not thousands, of elements, and leaving scalar, irregular or short-vector code with nowhere to hide.
+
+**Governing numbers:** 1.7 GFLOPS per element (1.6 GFLOPS commercial VPP500), 9.5 ns cycle, four pipelines times two multiply-adds, 256 MB memory, 128 KB vector registers and 2 KB mask registers published for the VPP500 node, 121 LSIs, 60 ps GaAs gate delay, about 3 kW per element in NAL accounting against 6 kW per node in a contemporary VPP500 survey, recorded as a dispute.
+
+**Sources:** IPSJ Computer Museum NWT and VPP500 pages; netlib TOP500 report 1994 Japan chapter and 1993 TOP25 site background quoting NAL; Iwasaki, Computers for Lattice Field Theories (hep-lat/9401030) for VPP500 node internals; Fujitsu VPP500 announcement, September 1992.
+
+#### Dual crossbars, hardware movers and the global logical space
+
+**Internal organisation:** Physically the memory is distributed, 256 MB per element; logically NWT-Fortran defines distributed arrays as one global space, and hardware movers in each element, the data mover of NAL's description, perform the transfers that mapping requires. The interconnect is two complete crossbar networks, each 421 MB/s, so an element has 2 times 421 MB/s of crossbar bandwidth and reaches any of the other 139, later 165, elements in a single hop; commercial VPP500 literature rounds this to 400 MB/s each direction, 800 MB/s between a pair. Two control processors manage allocation and communicate with the front end; they execute no CFD computation. The crossbar choice is deliberately extravagant: crosspoints grow with the square of element count, which is why the commercial line capped at 222 elements, but every communication pattern a CFD solver generates, nearest-neighbour halo, all-to-all transpose, global reduction, runs at the same full rate with no topology-dependent slow path. Unpublished in sources read: switch chip technology and radix, arbitration, buffering, flit or packet format, mover descriptor format and queue depths, and measured latency; the entry claims none of them.
+
+**Trace:**  1. Global reference: A Fortran statement touches a global array slice owned by other elements; the compiler and runtime resolve ownership from the distribution mapping. 2. Mover programming: The local data mover is handed source, destination and extent; the scalar and vector units are freed to continue interior arithmetic. 3. Crossbar transfer: Blocks stream over one or both 421 MB/s crossbars directly into the destination element's memory, one hop regardless of distance in the decomposition. 4. Transpose phase: In the 512-cubed turbulence FFT, the field is redistributed wholesale; uniform any-to-any bandwidth keeps the all-to-all phase from collapsing, sustaining above 60 GFLOPS on 128 elements. 5. Synchronise and resume: Elements barrier through the control path and resume vector sweeps on refreshed halos; sustained CFD near and above 100 GFLOPS is the measured outcome.
+
+**Bottleneck relieved / created:** Bottleneck relieved: topology-dependent communication. Mesh and torus machines of the era made transposes and reductions pay multi-hop latency and bisection limits; the full crossbar makes bandwidth uniform and the global-space programming model removes explicit message decomposition from CFD codes. Bottleneck created: quadratic crossbar cost and a hard element ceiling, plus dependence on the mover and compiler mapping; codes whose access pattern fights the distribution still pay, and the machine could never grow to thousands of elements the way Paragon or SR2201 did.
+
+**Governing numbers:** Two crossbar networks at 421 MB/s each, 2 times 421 MB/s per element; commercial rounding 400 MB/s per direction, 800 MB/s per pair; 140 elements initially, 166 final, 222 maximum in the commercial VPP500; two control processors with 128 MB each in NAL's early description; front ends two at 63.8 MIPS with 256 MB each in IPSJ specifications.
+
+**Sources:** IPSJ Computer Museum NWT page for global space, movers and network specification; netlib 1993 TOP25 background quoting NAL for data mover, control processors and 421 MB/s times 2; Fujitsu September 1992 announcement and Iwasaki survey for commercial 400/800 MB/s figures.
+
+**Down to the primitives (Level-3)**
+
+#### Vector processing element: a VP-400-class supercomputer as the parallel node
+
+Primitives of the vector element, named in the shared vocabulary; parameters are given only where the sources above publish them, and VPP500-published figures are labelled as such.
+
+- Vector register file: Holds the streaming operands for the four pipelines; 128 KB published for the VPP500 node, organised for multi-port read and write so pipelines never wait on register access.
+
+- Mask registers: 2 KB published for the VPP500 node; one bit per vector element gates boundary-condition and conditional updates in the pipelines.
+
+- Multiplier and adder pipeline registers: Stage registers inside each multiply-add pipeline, the primitive that lets eight multiply-adds retire per 9.5 ns cycle; pipeline depth unpublished.
+
+- Load/store stream units: Move vectors between the 256 MB local memory and the register file, with stride handling for grid lines; pipe count and memory bandwidth unpublished.
+
+- Scalar register file and ALU: The long-instruction-word scalar unit's operand store and arithmetic, running control flow and address generation beside the vector unit; issue width unpublished.
+
+- Address generators and counters: Produce strided vector addresses and loop counts for sweeps over the subdomain, freeing the scalar unit from per-element addressing.
+
+- Memory banks: The 256 MB local store, static RAM in contemporary VPP500 reporting, banked to feed vector streams; bank count and interleave unpublished.
+
+- Data-mover FIFO queues: Buffer blocks between memory and the crossbar interface so transfers overlap vector arithmetic; depths unpublished.
+
+The primitive picture is a register-rich streaming machine: very wide register files and pipeline registers do the work that caches do in scalar nodes, which is why short vectors and irregular access, not peak arithmetic, are its weakness.
+
+#### Dual crossbars, hardware movers and the global logical space
+
+Primitives of the interconnect and global-memory machinery; switch-internal parameters are not published in sources read and are stated as such.
+
+- Crossbar crosspoints: One selectable connection per input-output pair in each of the two networks; the N-squared primitive whose cost caps element count in the low hundreds.
+
+- Switch arbiters: Resolve contention when several elements target one destination in the same cycle; arbitration policy unpublished.
+
+- Data-mover DMA engine: The per-element block-transfer controller: descriptor registers, source and destination counters, and completion signalling implementing global-array movement.
+
+- Transfer FIFOs and buffers: Decouple mover, crossbar and memory clock and rate domains during bulk halo and transpose traffic; depths unpublished.
+
+- Address translation for global space: Mapping logic and tables that resolve a global array reference to owning element and local offset, the hardware half of the NWT-Fortran model; format unpublished.
+
+- Barrier and synchronisation logic: Coordinates phase boundaries between compute and exchange across up to 166 elements; mechanism unpublished.
+
+- Link drivers and receivers: Off-board signalling between element boards and crossbar switches at 421 MB/s per network; signalling standard unpublished.
+
+- Control-processor interface queues: Command and status paths between the two control processors, front ends and elements, keeping job management off the CFD data path.
+
+Two primitives carry the design: crosspoints, bought quadratically for uniform bandwidth, and the mover DMA engine, which turns a programming-model promise, global arrays, into bulk hardware transfers.
+
+**Down to the gates (Level-4)**
+
+#### Vector processing element: a VP-400-class supercomputer as the parallel node
+
+Gate-level constructions are textbook-standard unless marked chip-specific. The chip-specific facts are the technologies: GaAs, ECL and BiCMOS LSIs, 25,000-gate GaAs arrays and 72,000-gate BiCMOS arrays in VPP500 reporting, 60 ps GaAs gate delay and a 9.5 ns cycle. CMOS transistor counts do not describe GaAs or ECL gates and are not claimed for this machine.
+
+- GaAs logic gates: Chip-specific in kind: gallium-arsenide gates, 60 ps delay, used where raw speed mattered; textbook GaAs families use MESFET pull-down networks with diode or FET level shifting, far hungrier than CMOS and the reason for water cooling.
+
+- ECL gates: Chip-specific in kind: emitter-coupled logic steers a constant current between differential transistor pairs, textbook construction a differential pair with emitter-follower outputs, fast and power-hungry, used in the processor and switch path.
+
+- BiCMOS gates: Chip-specific in kind: a CMOS NAND or NOR front end driving bipolar emitter-follower outputs, combining CMOS density with bipolar drive for heavily loaded nets on the 72,000-gate arrays.
+
+- Vector register cells: Textbook-standard: multi-port register-file cells, latch or SRAM-style storage with separate read and write port transistors per pipeline, scaled to the published 128 KB VPP500 figure.
+
+- Mask register cells: Textbook-standard: one flip-flop or latch per vector element, two cross-coupled latch stages per flip-flop, fanning out as pipeline enable gates.
+
+- Multiply-add pipeline stages: Textbook-standard: partial-product AND arrays feeding adder trees of full adders, each two half adders of XOR, AND and OR gates, with pipeline registers between stages; in this machine realised in GaAs and ECL, not CMOS.
+
+- Memory cells: Textbook-standard: static RAM cells of cross-coupled inverters with access transistors, six-transistor form in CMOS; the actual cell design of the 256 MB store is unpublished.
+
+- Address counters and comparators: Textbook-standard: incrementer adder chains and XOR/AND comparator trees generating strided addresses and detecting vector-length termination.
+
+Below the primitive level this machine is a technology exhibit: GaAs for speed, ECL for drive, BiCMOS for density, each gate family trading power for picoseconds. The transistor is the floor; below the MESFET, the bipolar pair and the CMOS inverter lies device physics, not architecture.
+
+#### Dual crossbars, hardware movers and the global logical space
+
+Gate-level constructions are textbook-standard; switch silicon details are unpublished. Contemporary RIKEN reporting describes the VPP500 switch as a combination of GaAs and ECL circuitry, which is the only chip-specific gate fact claimed.
+
+- Crosspoint switches: Textbook-standard: each crosspoint is a mux, transmission gates or a NAND/NOR select tree in CMOS terms, realised here in GaAs and ECL switch circuitry per RIKEN reporting; N-squared crosspoints per network.
+
+- Arbiter priority chains: Textbook-standard: AND-gate priority masking or rotating-priority registers of flip-flops deciding which requester wins a contended output; policy here unpublished.
+
+- Mover descriptor registers: Textbook-standard: flip-flop registers holding source, destination and count, loaded by the scalar unit and counted down by adder logic.
+
+- DMA address counters: Textbook-standard: incrementer adder trees with terminal-count comparators stepping through halo blocks in local and remote memory.
+
+- FIFO buffer cells: Textbook-standard: SRAM or register arrays, six-transistor cells or flip-flop cells, with pointer counters and full/empty comparators between mover and crossbar.
+
+- Barrier reduction trees: Textbook-standard: AND or OR gate trees combining per-element arrival signals into a global release, the gate form of phase synchronisation.
+
+- Link drivers and receivers: Textbook-standard: cascaded driver stages sized for board-to-board signalling at 421 MB/s, with ECL differential receivers the natural fit for the reported switch technology.
+
+- Synchronisers: Textbook-standard: paired flip-flops crossing between element, mover and switch timing domains, the standard guard against metastability in bulk-transfer handshakes.
+
+The crossbar's gate story is its crosspoint count: two full networks for 166 elements is tens of thousands of selectable paths in GaAs and ECL, bought once so that no CFD communication pattern ever pays a topology tax.
+
+**Key numbers**
+
+- In operation January 1993 at NAL, Tokyo; 140 processing elements initially, expanded to 166 in 1996
+
+- Per element: 1.7 GFLOPS peak, 9.5 ns cycle, four pipelines each executing two multiply-adds in parallel, 256 MB local memory
+
+- System peak 236 GFLOPS at 140 elements, 280 GFLOPS and about 44.5 GB memory at 166 elements
+
+- LINPACK Rmax 124.0 GFLOPS (Nov 1993), 170 GFLOPS (Nov 1994, same 140 elements), 229 GFLOPS in later 167-processor TOP500 listings
+
+- Two crossbar networks, 421 MB/s each, any element to any element in one hop
+
+- 121 LSIs per element board: GaAs, ECL and BiCMOS; 60 ps GaAs gate delay; about 3 kW per element, 1,000 kVA system
+
+- Sustained CFD close to and above 100 GFLOPS; 512-cubed turbulence FFT above 60 GFLOPS on 128 elements
+
+- Gordon Bell peak performance: 179 GFLOPS QCD on 128 elements (1995), 111 GFLOPS fluid dynamics on 166 elements (1996)
+
+- Software: UXP (Unix SVR4), NWT-Fortran global arrays, Fortran 77/90, C, PVM, PARMACS, MPI
+
+- Commercial sibling VPP500: announced September 1992, 7 to 222 elements at 1.6 GFLOPS each, 355 GFLOPS maximum
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: vector-parallel at coarse grain, a whole VP-400-class vector supercomputer as each of 140, later 166, parallel elements; a dual full crossbar with hardware data movers making distributed memory behave as one global logical space for Fortran CFD codes; GaAs, ECL and BiCMOS pushed to a 9.5 ns cycle in the only practical GaAs computer, per IPSJ; and customer-specified design, NAL defining the machine its Navier-Stokes codes needed, then Fujitsu productising it as the VPP500. Limits and tradeoffs: quadratic crossbar cost capped scale in the low hundreds of elements while scalar MPPs reached thousands; about a megawatt-class power and water cooling; a one-off whose element technology, GaAs above all, had no cost curve, so successors went CMOS from the VPP300 onward; and peak efficiency on LINPACK, 124 of 236 GFLOPS initially, trailed its CFD showing until the 170 GFLOPS rerun. Lineage: descended from the FACOM 230-75 APU and VP-400 line at NAL, sibling and parent of the commercial VPP500, ancestor through the VPP300, VPP700 and the wiki's Fujitsu VPP5000 entry, and spiritual predecessor of the Earth Simulator; rivals the Thinking Machines CM-5 it displaced, the Intel Paragon that briefly displaced it, and Hitachi's SR2201 and CP-PACS that succeeded it at number one. One-line summary: 140 vector supercomputers on dual crossbars, built for one laboratory's equations, held the world performance crown for most of 1993 to 1995 and sustained 100 GFLOPS-class CFD while doing it.
+
+**Honesty / disputes**
+
+Honesty and disputes: the backlog title and year, vector-parallel CFD machine, 1993, are confirmed; what needed correction was the starting-point numbers. Peak is 236 GFLOPS at 140 elements and 280 GFLOPS at the final 166, not 124.5, which is a LINPACK Rmax figure, itself variously reported as 124.0, 124.2 and 124.5 GFLOPS. Per-element peak is 1.7 GFLOPS in the NWT against 1.6 GFLOPS in the commercial VPP500, a clock difference IPSJ states explicitly. Crossbar rate is two networks of 421 MB/s in NAL and IPSJ specifications, rounded to 400 MB/s per direction and 800 MB/s per pair in commercial literature. The 170 GFLOPS reclaim in November 1994 was achieved on the same 140 elements in the TOP500 list, despite TOP500's own retrospective crediting an upgrade to 167 processors; the expansion to 166 elements came in 1996, and later lists count 167 processors, a discrepancy recorded, not resolved. Power is about 3 kW per element and 1,000 kVA in IPSJ specifications, 6 kW per node in a contemporary survey, and 498 kW in later TOP500 listings. Unpublished and not invented: switch internals, arbitration, buffering, mover descriptors, pipeline latencies, memory bandwidth and measured network latency.
+
+**Fact records**
+
+96 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 76, 'unverifiable': 9, 'corrected': 1}); peak corrected from 124.5 GFLOPS Rmax to 236/280 GFLOPS; 140-to-166 expansion and 167-count, Rmax variants, crossbar rounding and power disputes recorded
+
+### NEC Cenju-3 — Multistage Crossbar Parallel Computer (1993)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Cenju-3, announced by NEC in 1993, was the company's first commercial distributed-memory parallel computer built from coupled microprocessors: 16 to 256 processing elements, each a 75 MHz NEC VR4400SC (MIPS R4400) rated at 150 MIPS and 50 MFLOPS with up to 64 MB of local memory and a 1 MB secondary cache, joined by a multistage crossbar network built from pipelined 4x4 switch modules at a quoted 40 MB/s per channel. A full 256-element system peaked at 12.8 GFLOPS with 16 GB of aggregate memory; a smaller Cenju-3S offered 8 to 16 slower elements. It grew out of NEC's internal Cenju and Cenju-II research machines, built since about 1985 for the company's own circuit, finite-element and plasma simulations, and deliveries began in the second quarter of 1994. Its signature was not the commodity processor but the custom processor-network interface and the compact multistage network that let a quarter-thousand scalar nodes act as one research platform across Japan and Europe.
+
+Why it matters: Cenju-3 is NEC's scalar-parallel counterpoint to its own SX vector line and to Fujitsu's vector-parallel Numerical Wind Tunnel of the same year. Where Fujitsu replicated a vector supercomputer per element, NEC replicated a workstation RISC chip, betting that commodity microprocessors plus a serious custom network interface would scale further per yen; the 12.8 GFLOPS peak never threatened the TOP500 crown, and no LINPACK figure was ever published, but the machine became a durable research platform, supplied for the JSPP parallel-programming contest from 1994 to 1997 and installed at GMD in Germany, CSCS in Switzerland and NLR in the Netherlands. It also marks the moment Japanese vendors commercialised the massively parallel idea they had prototyped internally for a decade: Cenju began as an in-house circuit-simulation engine, and Cenju-3 turned that lineage into a product whose ideas, multistage network, hardware multicast, remote DMA and a Mach-based research operating system, fed directly into the 1,024-node Cenju-4 of 1997 with its dual distributed and shared memory architecture.
+
+**Building blocks**
+
+- VR4400SC processing element: A 75 MHz NEC version of the MIPS R4400, a true 64-bit superpipelined RISC rated at 150 MIPS and 50 MFLOPS, executing the scalar and floating-point work of one node.
+
+- Primary and secondary caches: Separate direct-mapped 16 KB instruction and data caches on chip, backed by a 1 MB secondary cache per element to feed the processor's high data usage.
+
+- Local memory: Up to 64 MB of private memory per element, 16 GB in a full 256-element system; physically distributed, with no hardware cache coherence across elements.
+
+- Custom network interface (NIF): NEC's hardware processor-network module: two messaging modes plus DMA, automatic segmenting, priority-ordered queuing, interrupts and multicast transfers.
+
+- Multistage crossbar network: Pipelined 4x4 crossbar switch modules composed into a multistage network, at most four levels deep at 256 elements, quoting 40 MB/s per channel.
+
+- Remote memory access path: Direct read and write of non-local memory, put and get style, letting programs bypass message-passing overhead for fine-grained sharing.
+
+- EWS4800 front end: A workstation-class host that compiles and loads programs and performs all I/O, because the elements have no local distributed I/O capability.
+
+- Parallel software stack: Paralib/CJ proprietary library, later PARMACS and MPI, over the Cenju-3 OS SPMD monitor and the Mach-based Cenju-3/DE research operating system.
+
+**The piece that makes it special**
+
+Two pieces make Cenju-3 special, and neither is the processor, which NEC bought from the MIPS catalogue. The first is the custom network interface: on a node delivering only 50 MFLOPS, software message handling could easily consume the machine, so NEC put segmentation, priority queuing, DMA and multicast into hardware and exposed remote-memory access directly, making communication a hardware service rather than a library chore. The second is the multistage crossbar: composing pipelined 4x4 crossbar modules into at most four stages gives 256 elements uniform any-to-any reach at a quoted 40 MB/s irrespective of placement, in a compact form factor, where a single full crossbar would have needed 65,536 crosspoints and a mesh would have made bandwidth depend on distance. Together they express the Cenju bet: spend custom silicon only where commodity parts are weak, the boundary between nodes, and let workstation processors do the arithmetic.
+
+**The architecture**
+
+The architecture is distributed-memory MIMD with unusually rich communication hardware. A program is decomposed across elements, each running its own copy on private data in up to 64 MB of local memory; the VR4400SC executes scalar and floating-point code through its eight-stage superpipeline, fed by 16 KB instruction and data caches and the 1 MB secondary cache that contemporary surveys say mitigated the processor's high data usage. Communication is where the design spends its custom silicon: the network interface segments messages automatically, queues them by priority, raises interrupts on completion and offers short-message and DMA modes, so a halo exchange can be a hardware block transfer, a remote-memory put or get, or even a multicast delivered to many elements at peer-to-peer cost, rather than a software packet shuffle. Those transfers traverse a multistage crossbar of pipelined 4x4 modules, no more than four switch levels at 256 elements, at a quoted 40 MB/s per channel regardless of placement, a uniformity mesh machines could not promise. An EWS4800 front end compiles, loads and performs all I/O, since elements have no local distributed I/O. Software layered Paralib/CJ, then PARMACS and MPI from about 1995, over a simple SPMD monitor, Cenju-3 OS, and the Mach-microkernel Cenju-3/DE research system.
+
+**How work flows through it**
+
+- 1. Decompose and load: The EWS4800 front end compiles Fortran or C, loads a copy of the program onto each element and distributes the data into private local memories.
+
+- 2. Compute locally: Each VR4400SC runs its subdomain from its caches and local memory at up to 50 MFLOPS, in SPMD style under Cenju-3 OS or Cenju-3/DE.
+
+- 3. Post communication: A Paralib/CJ, PARMACS or MPI call, or a direct remote-memory access, hands the network interface a message or DMA block with its destination and priority.
+
+- 4. Segment and queue: The interface segments the transfer automatically and queues it by priority, freeing the processor; short messages take the fast path, bulk data the DMA path.
+
+- 5. Traverse the crossbar: Segments stream through at most four pipelined 4x4 switch stages at up to 40 MB/s, unicast to one element or multicast to many at peer-to-peer cost.
+
+- 6. Interrupt and resume: Completion interrupts and barrier synchronisation release waiting elements, and the next compute phase begins on refreshed halo or shared data.
+
+**Inside the signature blocks (Level-2)**
+
+#### Multistage crossbar of pipelined 4x4 modules
+
+**Internal organisation:** The network is a multistage interconnection network whose stages are crossbar modules, not a single monolithic crossbar and not a mesh of neighbour links. Contemporary survey description is precise about the building block: the multistage crossbar is built from 4x4 modules that are pipelined, so in a full 256-element configuration the maximum number of levels traversed is four, consistent with 4 to the fourth power reaching 256 endpoints. IPSJ states the design intent: a multistage network was adopted to ensure high-speed communication and a compact form factor while accommodating up to 256 CPUs. The quoted peak transfer rate is 40 MB/s irrespective of data placement, the uniformity promise that distinguishes a multistage crossbar from a torus, where distant partners pay extra hops. Smaller configurations simply populate fewer stages and modules: the Cenju-3S spans 8 to 16 elements and the main line 16 to 256, with 64-element systems documented at GMD and in IPSJ's architecture figure. Unpublished in sources read: switch chip implementation and process, arbitration policy, buffering and flow control, packet or flit format, routing algorithm, bisection bandwidth and measured switch latency; one secondary extract calls the topology a butterfly and another calls it wormhole-switched, neither confirmed by a primary source, so the entry claims neither.
+
+**Trace:**  1. Injection: Element 17's network interface presents the segmented halo block to its first-stage 4x4 module with destination routing information. 2. Stage one: The pipelined 4x4 crossbar connects the input port to the output port leading toward element 203's group, arbitrating against other inputs in the same cycle. 3. Middle stages: The block traverses the second and third switch levels, each a 4x4 crossbar hop, pipelined so following segments stream behind the first. 4. Final stage: The fourth level delivers the block to element 203's interface at up to the quoted 40 MB/s channel rate, placement-independent by design. 5. Delivery: The receiving interface writes the block into local memory by DMA and interrupts the processor, which resumes computation on the refreshed halo.
+
+**Bottleneck relieved / created:** Bottleneck relieved: distance-dependent communication and quadratic switch cost. A mesh makes bandwidth a function of decomposition geometry and a full 256x256 crossbar needs 65,536 crosspoints; four stages of 4x4 modules reach every element with uniform quoted rate from small, repeatable switch parts. Bottleneck created: stage contention. Any multistage network has internal links that simultaneous transfers must share, so all-to-all patterns can collide inside the stages even when endpoints are idle, and the 40 MB/s channel is thin beside a 50 MFLOPS node, demanding high arithmetic intensity per byte exchanged.
+
+**Governing numbers:** 4x4 pipelined switch modules; at most four levels traversed at 256 elements; 40 MB/s peak transfer rate per channel irrespective of placement; 16 to 256 elements in the main line, 8 to 16 in the Cenju-3S; 64-element configurations documented at GMD, CSCS and NLR; switch arbitration, buffering, packet format and latency unpublished.
+
+**Sources:** IPSJ Computer Museum Cenju-3 page for multistage intent and scale; netlib Advanced Computers survey (van der Steen) for 4x4 pipelined modules, four levels and 40 MB/s; ERCIM News 1996 for the 64-element GMD system.
+
+#### Custom network interface: messaging, DMA and multicast in hardware
+
+**Internal organisation:** Each element reaches the network through a custom NEC hardware module, the Cenju Network Interface or NIF, built because communication was, in IPSJ's words, the traditional bottleneck for parallel processing. It implements multiple communication modes, two messaging modes along with a DMA mode, automatic data segmenting, priority-ordered queuing and various types of interrupts, lowering software overhead. NEC researchers describe the native interface as high-speed and low-latency, with fast short messages and DMA transfers that can be either unicast or multicast; a hardware multicast costs the equivalent of peer-to-peer communication, which made it attractive for building distributed shared memory in software, as the Cenju-3/DE Java virtual machine work demonstrated. The same hardware supports direct read and write of non-local memory, put and get style one-sided access, so fine-grained sharing need not pay full message-passing overhead. The hazard is also documented: two simultaneous multicasts whose destination sets overlap may deadlock the network, so multicast use had to be restricted, typically to a single sequencer element, which incidentally gave total delivery order. Unpublished in sources read: queue depths, segment size, descriptor format, priority levels, interrupt coalescing and measured interface latency; published message-passing measurements exist only as table extracts and are not asserted as headline numbers.
+
+**Trace:**  1. Post: The sending program posts a DMA transfer naming source, length, destination set and priority through Paralib/CJ or the native NIF path. 2. Segment and queue: The interface segments the block automatically and queues it in priority order, returning the processor to computation immediately. 3. Multicast injection: The interface injects the transfer once; the multistage network replicates it toward the 32 destinations at peer-to-peer cost to the sender. 4. Remote write: Each receiving interface writes the slice directly into its element's local memory, the one-sided remote-access path, without involving the receiving processor. 5. Complete: Completion interrupts and barrier synchronisation release the participants; the sequencer discipline that avoids overlapping-multicast deadlock also orders delivery.
+
+**Bottleneck relieved / created:** Bottleneck relieved: software communication overhead on a small node. Segmentation, queuing, DMA and multicast in hardware mean a 50 MFLOPS element spends its cycles on arithmetic, not packet handling, and one-sided remote access avoids rendezvous costs. Bottleneck created: complexity and hazards at the boundary, priority queues and multicast deadlock rules that software must respect, plus a proprietary interface that programs had to be ported away from when MPI became the standard around 1995.
+
+**Governing numbers:** Two messaging modes plus one DMA mode; unicast and multicast DMA; hardware multicast at peer-to-peer cost; 40 MB/s channel peak; MPI available from about 1995 via NEC's European C and C laboratory; queue depths, segment size and priority count unpublished; measured latency and bandwidth only in table extracts, not asserted.
+
+**Sources:** IPSJ Computer Museum Cenju-3 page for interface modes, segmenting, queuing and interrupts; Defago and Konagaya, Parallel Java VM on Cenju-3/DE (NEC C and C laboratories) for NIF short messages, multicast cost and deadlock; netlib survey for direct non-local memory access.
+
+**Down to the primitives (Level-3)**
+
+#### Multistage crossbar of pipelined 4x4 modules
+
+Primitives of the multistage crossbar, in the shared vocabulary; the 4x4 module size and four-level depth are published, switch-internal parameters are not and are stated as such.
+
+- 4x4 crossbar switch module: The published building block: four inputs, four outputs, any input connectable to any output, pipelined so segments stream stage to stage.
+
+- Crosspoint muxes: Sixteen selectable connections inside each 4x4 module, the primitive whose count stays small because stages, not one giant crossbar, provide the reach.
+
+- Switch arbiters: Resolve which input wins a contended output in each stage; arbitration policy unpublished in sources read.
+
+- Input and output FIFOs: Buffer segments between stages and absorb contention bursts; depths and flow-control scheme unpublished.
+
+- Routing decoders: Steer each segment by destination at every level, the address-decoding primitive that turns four 4x4 hops into 256-way reach.
+
+- Pipeline registers: Stage registers inside the pipelined modules, letting a following segment enter while the previous one is still traversing.
+
+- Multicast replication logic: Fans one injected transfer out to many destinations inside the network, the primitive behind peer-to-peer-cost multicast; exact replication point unpublished.
+
+- Link drivers and receivers: Off-module signalling between switch stages and element interfaces at the quoted 40 MB/s channel rate; signalling standard unpublished.
+
+The primitive story is composition: small crossbars, arbiters and FIFOs repeated in stages buy uniform reach, at the price of internal contention that a single crossbar would not have.
+
+#### Custom network interface: messaging, DMA and multicast in hardware
+
+Primitives of the custom network interface; modes and functions are published, queue depths, segment sizes and descriptor formats are not.
+
+- DMA engine: Moves blocks between local memory and the network without processor involvement, in unicast or multicast, the bulk-transfer primitive of the interface.
+
+- Segmenter: Splits a posted transfer into network-sized segments automatically, with address counters stepping through source and destination; segment size unpublished.
+
+- Priority queues: Order pending transfers by priority so urgent short messages are not stuck behind bulk DMA; queue depths and priority count unpublished.
+
+- Short-message path: The fast path for small control messages, bypassing DMA setup, the primitive that keeps barrier and lock traffic cheap.
+
+- Remote-access address logic: Translates a non-local target into network routing plus remote offset for put and get style direct memory access.
+
+- Completion interrupt logic: Signals transfer completion to the processor, with various interrupt types published but their exact semantics unpublished.
+
+- Barrier synchronisation support: Library and hardware cooperation for phase barriers across up to 256 elements; mechanism unpublished in sources read.
+
+- Sequencer discipline for multicast: Not a circuit but a usage primitive: restricting multicast to one sequencer element avoids the documented overlapping-multicast deadlock.
+
+Every primitive here exists to keep a 50 MFLOPS processor out of the communication path: DMA, segmentation, queuing and interrupts are the interface doing in hardware what libraries did in software elsewhere.
+
+**Down to the gates (Level-4)**
+
+#### Multistage crossbar of pipelined 4x4 modules
+
+Gate-level constructions are textbook-standard unless marked chip-specific. The chip-specific facts are only the module size, pipelining, stage count and channel rate; switch silicon process and cell design are unpublished. The processing element is a CMOS MIPS design, but no CMOS transistor count is claimed for the NEC switch modules.
+
+- Crosspoint switches: Textbook-standard: each crosspoint is a mux, transmission gates or a NAND/NOR select tree, sixteen per 4x4 module per data bit lane.
+
+- Arbiter priority chains: Textbook-standard: AND-gate priority masking or rotating-priority flip-flop registers deciding which input wins a contended output; policy here unpublished.
+
+- FIFO buffer cells: Textbook-standard: SRAM or register arrays, six-transistor cells or flip-flop cells, with pointer counters and full and empty comparators between stages.
+
+- Routing decoders: Textbook-standard: AND/NOR decoder trees turning destination bits into one-hot output selects at each switch level.
+
+- Pipeline registers: Textbook-standard: D flip-flops, two cross-coupled latch stages each, between switch stages so segments stream without waiting for full traversal.
+
+- Multicast fan-out gates: Textbook-standard: one input fanning out through enabled crosspoints to several outputs, replication as gate enables rather than extra injections.
+
+- Link drivers and receivers: Textbook-standard: cascaded driver stages sized for board-level signalling at 40 MB/s, with receiver comparators restoring logic levels.
+
+- Synchronisers: Textbook-standard: paired flip-flops crossing between element, interface and switch timing domains, guarding handshakes against metastability.
+
+At gate level the design's economy is visible: sixteen crosspoints per module, composed four deep, instead of 65,536 in one crossbar. The transistor is the floor; below the mux, latch and SRAM cell lies device physics, not architecture.
+
+#### Custom network interface: messaging, DMA and multicast in hardware
+
+Gate-level constructions are textbook-standard; interface silicon details are unpublished. The VR4400SC processor is a CMOS MIPS R4400 implementation, and standard CMOS cell constructions apply to it, but NEC's interface module technology is not claimed.
+
+- DMA address counters: Textbook-standard: incrementer adder trees with terminal-count comparators stepping through source and destination blocks segment by segment.
+
+- Segmenter comparators: Textbook-standard: magnitude comparators and counters deciding segment boundaries and remaining length on every posted transfer.
+
+- Priority queue encoders: Textbook-standard: priority-encoder gate trees selecting the highest-priority pending transfer, with flip-flop queue state behind them.
+
+- Descriptor registers: Textbook-standard: flip-flop registers holding source, destination, length and priority, loaded by the processor and counted down by the engine.
+
+- FIFO data buffers: Textbook-standard: SRAM or register arrays with pointer counters and full and empty comparators decoupling memory, interface and network rates.
+
+- Interrupt logic: Textbook-standard: AND/OR combining of completion conditions into processor interrupt lines, with mask flip-flops per interrupt type.
+
+- Address translation adders: Textbook-standard: adder chains computing remote offsets for put and get access from base plus index.
+
+- Barrier reduction trees: Textbook-standard: AND or OR gate trees combining per-element arrival signals into a global release across the machine.
+
+The interface at gate level is counters, comparators, queues and encoders: exactly the control logic that would otherwise run as software on a small processor, frozen into hardware beside it.
+
+**Key numbers**
+
+- Announced 1993; deliveries from second quarter 1994; NEC's first commercial distributed-memory microprocessor parallel system
+
+- 16 to 256 processing elements; smaller Cenju-3S with 8 to 16 elements at 33 MFLOPS each, 533 MFLOPS maximum
+
+- Per element: 75 MHz VR4400SC (MIPS R4400), 150 MIPS, 50 MFLOPS, 13.3 ns cycle
+
+- Full system peak 12.8 GFLOPS and 38.4 GIPS at 256 elements; no published LINPACK figure
+
+- Up to 64 MB local memory per element, 16 GB maximum aggregate; 1 MB secondary cache per element
+
+- Multistage crossbar of pipelined 4x4 modules, at most four levels at 256 elements, 40 MB/s per channel
+
+- Custom network interface: two messaging modes plus DMA, automatic segmenting, priority queuing, multicast
+
+- Software: Paralib/CJ, PARMACS, MPI from about 1995; Fortran 77, ANSI C, HPF subset; Cenju-3 OS and Cenju-3/DE
+
+- EWS4800 front end required for compilation, loading and all I/O; no distributed local I/O
+
+- Successor Cenju-4 (1997): 8 to 1,024 VR10000 nodes at 200 MHz, 200 MB/s per node, dual memory architecture
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a multistage crossbar composed from pipelined 4x4 modules, reaching 256 elements in at most four stages at a uniform quoted 40 MB/s; a custom network interface putting two messaging modes, DMA, automatic segmenting, priority queuing, interrupts and hardware multicast into silicon beside a commodity processor; one-sided remote-memory access over physically distributed memory; and an open research platform, Mach-based Cenju-3/DE, JSPP contest machine and European installations, that treated users as collaborators. Limits and tradeoffs: 12.8 GFLOPS peak was an order of magnitude behind the vector-parallel Numerical Wind Tunnel of the same year, no LINPACK figure was ever published, the 40 MB/s channel demanded high arithmetic intensity, multicast could deadlock if misused, elements had no local I/O, and the proprietary Paralib/CJ had to give way to MPI. Lineage: descended from NEC's internal Cenju and Cenju-II circuit-simulation machines of the 1980s, sibling counterpoint to the NEC SX vector line and the wiki's Earth Simulator ancestry, contemporary rival to the Intel Paragon, Meiko CS-2 and IBM SP1/SP2 multistage designs, and direct predecessor of the Cenju-4, whose dual distributed and cache-coherent shared memory and 1,024 VR10000 nodes generalise exactly the communication ideas prototyped here. One-line summary: 256 workstation RISC chips on a four-stage crossbar, made usable by a hardware communication interface, were NEC's commercial bet that the network, not the node, was where parallel computers were won.
+
+**Honesty / disputes**
+
+Honesty and disputes: the backlog title and year are confirmed, announced 1993, but what needed correction was scale of performance: peak is 12.8 GFLOPS at 256 elements, not about 50 GFLOPS, which confuses the 50 MFLOPS element rating. Introduction year is disputed in form, announced and commercialised in 1993 per IPSJ, listed as 1994 introduction with deliveries from the second quarter of 1994 in the netlib survey, and dated 1994 in IPSJ's own brief history extract. Operating system naming varies by source and era: EWS-UX/V in an early survey table, Cenju-3 OS in the later table and workshop abstracts, plus the Mach-based Cenju-3/DE research system. Primary cache is 16 KB instruction plus 16 KB data in the MIPS datasheet and 32 KB total in measurement appendices, the same thing stated two ways. Butterfly topology and wormhole switching appear only in secondary extracts and are not asserted. Measured message-passing latency and bandwidth survive only as table extracts with conflicting secondary values, so no headline latency is claimed. Unpublished and not invented: switch arbitration, buffering, packet format, queue depths, segment size, bisection bandwidth and interface silicon details.
+
+**Fact records**
+
+99 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 79, 'unverifiable': 17, 'corrected': 1}); peak corrected to 12.8 GFLOPS; introduction-year and OS-naming disputes kept; butterfly/wormhole and measured-latency extracts unverifiable.
+
+### Fujitsu AP1000 — Torus-and-Broadcast Massively Parallel Computer (1992)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Fujitsu AP1000, announced in October 1992, was Fujitsu's first scalar-parallel supercomputer: a distributed-memory MIMD machine of 16 to 1,024 processing elements called cells, each a 25 MHz SPARC integer unit with a Weitek floating-point unit, 128 KB of direct-mapped copy-back cache and 16 MB of local memory, front-ended by a Sun workstation. Its defining idea was not the cell but the refusal to make one network do everything. Three independent networks divide the communication problem by shape: the T-net, a two-dimensional torus with hardware wormhole routing at 25 MB/s per channel, carries cell-to-cell messages and row and column broadcasts; the B-net, a 50 MB/s broadcast network of hierarchical buses and a ring, handles host communication, broadcasting, scattering and gathering; and the S-net, a tree, performs barrier synchronization and status detection in a claimed constant eight clocks. A message controller, routing controller and B-net interface in every cell keep the small processor out of the communication path. Descended from Fujitsu's CAP cellular array processor research, with CAP-II architecture papers in 1990, the AP1000 established the scalar-parallel technology Fujitsu continued in the AP3000, and a later SuperSPARC AP1000+ generation raised the quoted peak to 51.2 GFLOPS.
+
+Why it matters: the AP1000 is where Fujitsu, a vector-supercomputer house, learned to build scalar massively parallel machines, and it did so by specialising the interconnect rather than the node. Contemporary rivals bet on a fat tree (Thinking Machines CM-5, Meiko CS-2), a mesh with a powerful node interface (Intel Paragon) or a multistage crossbar (NEC Cenju-3); Fujitsu bet that communication patterns differ enough to deserve separate hardware, a torus for regular neighbour and row-column traffic, a faster broadcast fabric for one-to-many and gather-scatter, and a reduction tree for barriers, each with its own controller silicon. The bet was legible to users: ANU's 128-cell machine sustained about 80 percent of theoretical peak on large LINPACK problems, helped by hardware row and column broadcasts that collapsed what other machines did in log steps, and the design generated a serious architecture literature, including an ISCA 1993 paper on message communication and the AP1000+ put/get work at ASPLOS 1994. It never matched the vector line's peak rates and its original cells were modest, but it founded the AP lineage through the AP3000 and remains the clearest early example of pattern-matched multiple networks in a commercial MPP.
+
+**Building blocks**
+
+- SPARC cell (IU plus Weitek FPU): A 25 MHz SPARC integer unit with a separate Weitek floating-point unit, rated 8.33 MFLOPS single precision and 5.67 MFLOPS double precision, executing one cell's share of the program.
+
+- Cache and local memory: 128 KB direct-mapped copy-back cache and 16 MB of DRAM per cell, quadruple-interleaved under a DRAM controller; private, reachable remotely only by message passing.
+
+- Message controller (MSC): Cache controller, line-sending and buffer-receiving message handlers and a four-channel DMA controller that minimise setup overhead and relieve the IU of message passing proper.
+
+- Routing controller (RTC): One per torus lattice point: automatic hardware wormhole relaying, structured buffer pool deadlock avoidance and row and column broadcast on the T-net.
+
+- B-net interface (BIF): FIFO buffers and scatter-gather controllers for broadcast, scatter and gather, plus the barrier function; one BIF is shared by four cells.
+
+- Three networks: T-net, B-net, S-net: A 25 MB/s 2D torus for cell-to-cell traffic, a 50 MB/s bus-and-ring broadcast network for host and collective traffic, and a tree for barrier synchronization.
+
+- Host interface and front end: A Sun workstation under SunOS, joined by VME and host interface boards with a B-net interface and 32 MB local memory usable as a message buffer.
+
+- Cell OS software stack: Cell OS transparent to the user on the cells, Fortran 77 and C with extensions, later libraries including PVM and MPI in research use.
+
+**The piece that makes it special**
+
+Two pieces make the AP1000 special, and both are refusals to overload one mechanism. The first is the T-net routing controller: a two-dimensional torus is the cheapest scalable topology, but naive torus routing deadlocks, serialises broadcasts into log-step software trees and makes the processor relay other cells' traffic. Fujitsu put a routing controller at every lattice point that relays wormhole messages automatically in hardware, organises its buffers as a structured buffer pool so deadlock is avoided without giving up throughput, and implements row and column broadcast in the routing hardware itself, so a pivot-row broadcast costs about one communication overhead instead of a tree of messages. The second is the separation of the other patterns onto their own fabrics: the B-net runs at twice the torus rate precisely because broadcast and gather-scatter are the bottleneck shapes, with scatter-gather controllers and FIFOs in the BIF, while the S-net reduces barrier arrival on a dedicated AND tree and returns the result in constant time. Where rivals spent custom silicon on one clever network, Fujitsu spent it on three simple ones matched to three communication shapes, and the cell processor stayed a commodity SPARC.
+
+**The architecture**
+
+The architecture is distributed-memory MIMD with pattern-matched communication hardware. A program is decomposed across cells, each holding its partition in 16 MB of private memory reachable from other cells only by explicit message passing, and executing Fortran 77 or C with extensions under Cell OS, transparent to the user, while a Sun front end under SunOS compiles, loads and performs host I/O through a VME host interface with its own B-net interface and 32 MB message buffer. Regular traffic rides the T-net: messages are wormhole-routed flit by flit, 16 bits at a time on 16-bit-wide ports at 25 MB/s under pipelined handshaking, relayed automatically by routing controllers, protected from deadlock by a structured buffer pool, and able to broadcast along a row or column in about the time of a comparable cell-to-cell transfer. Irregular and collective traffic rides the B-net at twice the rate, 50 MB/s on a 32-bit data bus, occupied by one sender at a time under an acquired use right, with BIF FIFO buffers and scatter-gather controllers moving data independently of the cell processor. Barriers ride neither: the S-net tree AND-reduces cell status toward the root and returns the result, a constant eight clocks, 640 ns, irrespective of cell count in Fujitsu's patent description, while a contemporary survey quotes at most 5.2 microseconds for a full configuration. The message controller hides setup, and in the SuperSPARC AP1000+ generation its successor added direct remote put and get for parallelising compilers.
+
+**How work flows through it**
+
+- 1. Decompose and load: The Sun front end compiles Fortran or C, loads a copy of the program onto each cell over the B-net and distributes the data into private 16 MB memories.
+
+- 2. Compute locally: Each SPARC cell runs its subdomain from cache and local memory under Cell OS, at up to about 5.67 MFLOPS double precision.
+
+- 3. Post communication: A message call hands the message controller a block and destination; its DMA channels and message handlers set the transfer up without occupying the IU.
+
+- 4. Wormhole across the torus: The routing controller injects 16-bit flits into the T-net; intermediate RTCs relay them automatically, structured buffer pools preventing deadlock, at 25 MB/s per channel.
+
+- 5. Broadcast, scatter, gather: Row and column broadcasts ride the T-net hardware; host transfers and irregular gather-scatter acquire the 50 MB/s B-net and stream through BIF FIFOs.
+
+- 6. Barrier and resume: Cells signal arrival on the S-net tree, the AND reduction returns the release, and the next compute phase begins on refreshed data.
+
+**Inside the signature blocks (Level-2)**
+
+#### T-net routing controller: wormhole torus with structured buffer pool
+
+**Internal organisation:** The T-net connects cells in a two-dimensional torus, wrap-around in both directions, four channels per cell, each port a 16-bit-wide data path running at 25 MB/s under pipelined handshaking. At each lattice point sits a routing controller, the RTC, and message relaying is carried out automatically by hardware by wormhole routing: the message header constructs a relay route from an input channel to an output channel, and intermediate cells store only a flit, 16 bits in the AP1000, rather than the whole message, which is what makes latency low and largely distance-insensitive for the head of the message. Wormhole routing's known hazard is that a blocked message holds its channels and can deadlock the network; the T-net answers with a structured buffer pool algorithm combined with the wormhole routing, partitioning buffers into classes so cyclic dependency cannot form, described in the contemporary survey as a conflict-free scheme allocating routed messages to alternating buffer pairs in intermediate cells. The same hardware implements row and column broadcasting, so a broadcast usually takes about the same time as a comparable cell-to-cell transfer and involves one communication overhead where software trees need log steps; ANU's LINPACK work exploited exactly this for pivot-row broadcasts and scans. In practice user programs achieved about 6 MB/s of the 25 MB/s theoretical bandwidth once buffer copying overheads were counted. Unpublished in sources read: buffer pool class count and depths, virtual channel organisation if any, arbitration policy, header format, routing order rules and measured per-hop latency.
+
+**Trace:**  1. Post: The cell holding the pivot row posts the broadcast through its message controller, naming the row direction and length; DMA reads the row from local memory. 2. Inject: The local routing controller forms the message header and injects 16-bit flits into the torus channel toward the row, pipelined handshaking pacing the stream at up to 25 MB/s. 3. Relay: Each intermediate RTC reads the header, opens the route to the next output channel and forwards flits as they arrive, storing only flit-scale data; structured buffer pool classes keep this message from deadlocking against crossing traffic. 4. Replicate: Row-broadcast hardware delivers a copy to every cell in the row as the stream passes, one communication overhead for the whole row instead of a software tree. 5. Consume: Receiving message controllers DMA the row into local memory and release their processors to apply the rank-one update; an S-net barrier closes the step.
+
+**Bottleneck relieved / created:** Bottleneck relieved: software relaying, broadcast serialisation and torus deadlock. Hardware wormhole relaying means intermediate processors never touch transit traffic, row and column broadcast collapse collective communication to one overhead, and the structured buffer pool removes the deadlock that makes naive wormhole tori unusable at 1,024 cells. Bottleneck created: bandwidth and bisection. A 2D torus at 25 MB/s per channel, about 6 MB/s achievable in practice, is thin beside even a 5.67 MFLOPS cell, all-to-all patterns saturate the torus bisection, and a blocked wormhole message still holds its channels while it waits, so contention propagates as backpressure across the array.
+
+**Governing numbers:** 2D torus, four channels per cell; 16-bit ports and 16-bit flits; 25 MB/s per channel theoretical, about 6 MB/s achievable by user programs; row and column broadcast in hardware at about cell-to-cell transfer time; up to 1,024 cells, so a 32 by 32 torus at maximum; buffer pool classes, depths and arbitration unpublished.
+
+**Sources:** Fujitsu patent US5649198A for RTC, flit size, structured buffer pool and port widths; netlib Advanced Computers survey for alternating buffer pairs and rates; Brent, Frontiers 1992, and Zhou and Brent 1993 for wormhole support, achievable bandwidth and row/column broadcast behaviour.
+
+#### B-net and S-net: broadcast fabric and barrier tree beside the torus
+
+**Internal organisation:** The B-net is the AP1000's one-to-many and host fabric: a combination of hierarchical buses and a ring, a 32-bit data bus with control signals, running at 50 MB/s under pipelined handshaking, twice the T-net rate because, as the contemporary survey puts it, broadcasting or multicasting often constitutes the bottleneck in a computational task. It is used for broadcasting, scattering and collection of data, and during a transfer it is occupied by one cell or the host, which must first request and acquire a use right. Every group of four cells shares one B-net interface, the BIF, whose FIFO buffers and scatter-gather controllers let data be sent and received independently of the other active components in the cell; the host joins through its own BIF with 32 MB of local memory usable as a message buffer, so program loading, host I/O and irregular redistribution never compete with torus neighbour traffic. The BIFs are collectively connected to the third network, the S-net, a tree used for barrier synchronization and status detection: data from each cell travels toward the root, merged by AND operations, and the result is sent back down and informed to all cells. Fujitsu's patent claims the round trip is constantly eight clocks, 640 ns, irrespective of the number of cells; the contemporary survey more cautiously quotes a maximum of 5.2 microseconds for a full configuration, and both figures are kept rather than reconciled. Unpublished in sources read: B-net arbitration fairness, FIFO depths, scatter-gather descriptor format, ring and bus hierarchy dimensions, and S-net fan-in and status word width.
+
+**Trace:**  1. Acquire: The host interface requests a B-net use right; the fabric is granted to one sender at a time, so the scatter will stream without interleaving. 2. Scatter: The host BIF streams the block at up to 50 MB/s over the hierarchical buses and ring; each receiving BIF's scatter-gather controller steers its cells' slices toward their local memories. 3. Buffer and land: BIF FIFO buffers absorb rate differences while DMA lands each slice in the destination cell's 16 MB memory, independently of what its SPARC processor is doing. 4. Arrive: Each cell signals readiness into the S-net; AND reduction up the tree computes whether every cell has arrived and holds its data. 5. Release: The result returns down the tree to all cells, eight clocks in the patent's account, and 256 cells start the compute phase together.
+
+**Bottleneck relieved / created:** Bottleneck relieved: collective and host traffic strangling the point-to-point network. Broadcast, scatter, gather and barrier are the shapes that serialise MPP programs, and giving them a faster dedicated fabric plus a constant-time reduction tree keeps the torus free for regular neighbour exchange and makes phase synchronisation nearly free at 1,024 cells. Bottleneck created: the B-net is a shared, one-sender-at-a-time resource, so simultaneous collectives queue for the use right, its 50 MB/s is shared by the whole machine rather than per cell, and four cells contend for one BIF; the host link through it was slow enough that optional local disks were later offered so data need not funnel through the host.
+
+**Governing numbers:** B-net 50 MB/s, 32-bit data bus, hierarchical buses plus ring, one sender at a time under an acquired use right; one BIF per four cells, FIFO buffers and scatter-gather controllers, depths unpublished; host BIF with 32 MB message-buffer memory; S-net tree AND reduction, eight clocks or 640 ns per patent, at most 5.2 microseconds per survey, discrepancy kept.
+
+**Sources:** Fujitsu patent US5649198A for B-net structure, use right, BIF sharing, host interface and S-net timing; netlib Advanced Computers survey for rates, FIFO and scatter-gather description and the 5.2 microsecond figure; Zhou and Brent 1993 for the host-link bottleneck and local disk option.
+
+**Down to the primitives (Level-3)**
+
+#### T-net routing controller: wormhole torus with structured buffer pool
+
+Primitives of the T-net routing controller, in the shared vocabulary; flit and port widths and the channel rate are published, buffer organisation parameters are not and are stated as such.
+
+- Wormhole relay crossbar: Connects an input channel to an output channel per message header, so flits stream through intermediate cells without store-and-forward delay.
+
+- Flit buffers: Hold the 16-bit flow-control digits in transit at each RTC; the structured buffer pool partitions them into classes, depths unpublished.
+
+- Structured buffer pool allocator: Assigns each routed message buffers only from its permitted class, the primitive that makes cyclic deadlock dependency impossible.
+
+- Routing header decoder: Reads destination and direction from the message header and selects the output channel, the address-decoding primitive of the torus.
+
+- Channel arbiters: Resolve which input channel wins a contended output channel; arbitration policy unpublished in sources read.
+
+- Row and column broadcast replication: Fans one injected stream out along a torus row or column in hardware, the primitive behind one-overhead collective broadcasts.
+
+- Pipelined handshake flow control: Paces 16-bit flits at 25 MB/s per channel with handshaking that pipelines instead of waiting for round trips.
+
+- Link drivers and receivers: Off-chip signalling between neighbouring cells' routing controllers; signalling standard unpublished.
+
+The primitive story is a small router repeated 1,024 times: crossbar, flit buffers, class allocator and broadcast replication turn the cheapest topology into a deadlock-free collective machine.
+
+#### B-net and S-net: broadcast fabric and barrier tree beside the torus
+
+Primitives of the B-net interface and S-net; bus width, rate and sharing ratio are published, FIFO depths and descriptor formats are not.
+
+- Scatter-gather DMA controllers: Steer slices of a broadcast or gathered block between the B-net and each cell's memory by address lists; descriptor format unpublished.
+
+- BIF FIFO buffers: Decouple the 50 MB/s fabric from cell memory timing during scatter and gather; depths unpublished.
+
+- Use-right arbiter: Grants the shared B-net to one sender at a time, the mutual-exclusion primitive of a bus-and-ring fabric; fairness policy unpublished.
+
+- Hierarchical bus and ring links: The physical broadcast medium, 32 bits wide, combining common buses with a ring to reach up to 1,024 cells.
+
+- AND reduction tree nodes: Merge cell status toward the S-net root by AND operations, computing global arrival in tree depth rather than message rounds.
+
+- Barrier release broadcast: Returns the reduction result down the tree to all cells, the primitive that starts a compute phase everywhere at once.
+
+- Host message buffer memory: 32 MB on the host interface board usable as a message buffer, decoupling host I/O bursts from cell consumption.
+
+- Interrupt and reset control signals: B-net control lines alongside the data bus, signalling events to cells without data transfers.
+
+Every primitive here serves a collective shape: scatter-gather, FIFOs and arbitration for one-to-many data, an AND tree for all-to-one status, kept off the torus entirely.
+
+**Down to the gates (Level-4)**
+
+#### T-net routing controller: wormhole torus with structured buffer pool
+
+Gate-level constructions are textbook-standard unless marked chip-specific. The chip-specific facts are only the 16-bit flit and port width, four channels, 25 MB/s rate, structured buffer pool and row/column broadcast; routing controller process and cell design are unpublished, and no transistor count is claimed for Fujitsu's ASICs.
+
+- Relay crosspoint muxes: Textbook-standard: transmission-gate or NAND/NOR select trees, sixteen bit lanes wide, connecting each input channel to the chosen output.
+
+- Flit buffer cells: Textbook-standard: SRAM or register arrays, six-transistor cells or flip-flop cells, with pointer counters and full and empty comparators per buffer class.
+
+- Buffer class comparators: Textbook-standard: magnitude comparators and class-tag registers deciding which pool class a message may allocate from.
+
+- Header decode trees: Textbook-standard: AND/NOR decoder trees turning destination bits into one-hot output-channel selects.
+
+- Arbiter priority chains: Textbook-standard: AND-gate priority masking or rotating-priority flip-flop registers for contended output channels; policy here unpublished.
+
+- Broadcast fan-out gates: Textbook-standard: one input stream enabled onto several output lanes, replication as gate enables rather than reinjection.
+
+- Handshake synchronisers: Textbook-standard: paired flip-flops and request-acknowledge latch pairs pacing pipelined flit transfer between cells.
+
+- Link drivers and receivers: Textbook-standard: cascaded driver stages sized for board and backplane signalling at 25 MB/s, receiver comparators restoring logic levels.
+
+At gate level the RTC is muxes, small buffer arrays and comparators: deadlock freedom is bought with buffer-class logic, not with wider links. The transistor is the floor; below the mux, latch and SRAM cell lies device physics, not architecture.
+
+#### B-net and S-net: broadcast fabric and barrier tree beside the torus
+
+Gate-level constructions are textbook-standard; BIF and S-net silicon details are unpublished. The SPARC cell processors are commodity CMOS parts, but no CMOS transistor count is claimed for Fujitsu's interface ASICs.
+
+- Scatter-gather address counters: Textbook-standard: incrementer adder trees with terminal-count comparators stepping through slice addresses during scatter and gather.
+
+- FIFO buffer cells: Textbook-standard: SRAM or register arrays with pointer counters and full and empty comparators between fabric and memory.
+
+- Arbiter grant logic: Textbook-standard: priority-encoder gate trees and grant flip-flops giving the B-net use right to one requester.
+
+- Bus transceivers: Textbook-standard: tri-state driver gates on the shared 32-bit data bus, one enabled sender at a time.
+
+- AND reduction gates: Textbook-standard: AND gate trees merging status bits up the S-net, depth logarithmic in cell count.
+
+- Release distribution buffers: Textbook-standard: fan-out buffer trees carrying the barrier result back down to every cell.
+
+- Message buffer SRAM: Textbook-standard: six-transistor SRAM cells with row decoders, column muxes and sense amplifiers in the host buffer memory.
+
+- Interrupt combining logic: Textbook-standard: AND/OR combining of event conditions into cell interrupt lines, with mask flip-flops.
+
+The collective fabric at gate level is counters, FIFOs, arbiters and an AND tree: exactly the synchronisation logic that would otherwise run as message rounds on small processors, frozen into hardware beside them.
+
+**Key numbers**
+
+- Announced October 1992; Fujitsu's first scalar-parallel supercomputer; CAP-II research papers date to 1990
+
+- 16 to 1,024 cells in the announced range; original configurations from 64 cells, later AP1000C entry model from 8
+
+- Per cell: 25 MHz SPARC IU plus Weitek FPU, 40 ns cycle, 128 KB direct-mapped copy-back cache, 16 MB DRAM
+
+- Per-cell peak 8.33 MFLOPS single precision and 5.67 MFLOPS double precision (ANU papers); survey estimate 12.5 Mflop/s disputed
+
+- Original aggregate double-precision peak about 5.7 GFLOPS derived at 1,024 cells; later SuperSPARC AP1000+ quoted 51.2 GFLOPS
+
+- T-net: 2D torus, four channels, 16-bit ports and flits, 25 MB/s per channel, wormhole routing, structured buffer pool, row/column broadcast
+
+- B-net: hierarchical buses plus ring, 32-bit data bus, 50 MB/s, broadcast, scatter and gather, one sender at a time
+
+- S-net: tree for barrier synchronization and status detection; eight clocks (640 ns) per patent, at most 5.2 microseconds per survey
+
+- Message controller with four-channel DMA; routing controller per torus point; one B-net interface shared by four cells
+
+- Software: Cell OS on cells, SunOS on Sun front end; Fortran 77 and C with extensions; successor AP3000 (1996) with AP-Net
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: three pattern-matched networks instead of one general fabric, a wormhole torus for regular traffic, a faster broadcast bus-and-ring for one-to-many and gather-scatter, and a reduction tree for barriers; a routing controller in every cell with a structured buffer pool that makes wormhole routing deadlock-free and row and column broadcast a hardware primitive; message, routing and broadcast-interface controllers that keep a commodity SPARC cell out of the communication path; and a research-to-product lineage, CAP cellular array processors to AP1000 to the put/get AP1000+ to AP3000, that carried Fujitsu from vector machines into scalar MPPs. Limits and tradeoffs: the original cell was weak, about 5.67 MFLOPS double precision, so even 1,024 cells peak near 5.7 GFLOPS derived, far below Fujitsu's own vector line; the torus offered 25 MB/s theoretical and about 6 MB/s in practice, the B-net was one sender at a time shared by the whole machine, four cells shared one BIF, memory was only 16 MB per cell with no hardware coherence, and host I/O funnelled through the B-net until local disks arrived. Lineage: descended from the CAP and CAP-II cellular array processor research of 1990 and earlier, contemporary rival to the CM-5 fat tree, Intel Paragon mesh, Meiko CS-2 and NEC Cenju-3 multistage crossbar, sibling counterpoint to Fujitsu's VPP vector-parallel line, and direct predecessor of the AP3000 of 1996, whose AP-Net replaced the three networks with one faster fabric. One-line summary: a thousand workstation SPARCs made into a supercomputer not by a clever node but by three simple networks, each shaped to one communication pattern.
+
+**Honesty / disputes**
+
+Honesty and disputes: the backlog year needed correction, 1990 is the CAP-II research-paper date, while the AP1000 product was announced in October 1992 per IPSJ and Fujitsu, so the entry is dated 1992. Peak performance is disputed by generation and by accounting: Fujitsu's museum page quotes 51.2 GFLOPS with SuperSPARC cells under a 1992 heading, but the announced machine used 25 MHz SPARC IU plus Weitek FPU cells at 5.67 MFLOPS double precision, about 5.7 GFLOPS derived at 1,024 cells, and the 51.2 GFLOPS figure belongs to the later 50 MHz SuperSPARC AP1000+ generation; the netlib survey's 12.5 Mflop/s per processor and 12.8 Gflop/s maximum are estimates inconsistent with the ANU per-cell peaks and are not asserted as the headline. Cell range varies by era: 16 to 1,024 announced, original configurations from 64, AP1000C from 8, and some research descriptions say 64 to 1,024. Barrier time is 640 ns constant in Fujitsu's patent and at most 5.2 microseconds in the survey; both are kept. The B-net is described as host communication in one paper and as broadcast, scatter and gather in the patent and survey; the entry follows the latter, fuller account. Unpublished and not invented: buffer pool classes and depths, arbitration, header format, FIFO depths, descriptor formats and ASIC process details.
+
+**Fact records**
+
+86 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 66, 'unverifiable': 11, 'corrected': 1}); primary sources read live: IPSJ, Fujitsu museum, netlib survey, Fujitsu patent US5649198A, Brent Frontiers 1992 and Zhou-Brent 1993; search-extract-only and unpublished items recorded as such.
+
+### Hitachi S-3800 — Parallel Vector Supercomputer (1992)
+
+**Added: 2026-12-24**
+
+**What it is / why it matters**
+
+The Hitachi S-3800, announced in spring 1992 as the water-cooled high end of the HITAC S-3000 series, was for a moment the most powerful vector supercomputer ever announced: up to four tightly coupled processors, each pairing a scalar unit with a vector unit on a 2.0 ns cycle, for 8 GFLOPS per processor and 32 GFLOPS in the four-processor S-3800/480. Each full vector unit carries eight multi-functional multiply/add pipes, separate divide pipes, load and load/store pipes and a mask pipe, all fed from shared main storage of up to 2 GB backed by up to 32 GB of high-speed extended storage. Because four such engines hammering one banked memory can strangle each other, Hitachi's signature mechanism is an instruction-based variable-priority arbitration scheme that rotates pipeline priority at instruction boundaries, and more often inside stride-multiple-of-8 or indirect accesses that would otherwise occupy a bank alone. Built in ECL with 25,000-gate arrays, IBM System/370 compatible, and running both Hitachi's VOS3 and OSF/1 Unix, it was simultaneously a supercomputer and a mainframe, and Hitachi's last true vector line before the pseudo-vector SR8000.
+
+Why it matters: the S-3800 is the peak of the classic Japanese vector-supercomputer formula, fewer and fatter processors than Cray, each with many pipes, pushed to the fastest commercial clock of its day, and then multiplied by four under one shared memory. It leapfrogged NEC's SX-3 line on announced peak, held top-ten TOP500 places with only four processors against machines using hundreds, and sustained close to ninety percent of peak on dense linear algebra, evidence that the memory system and its arbitration, not just the pipes, were balanced. It is also a boundary fossil: System/370 compatible, VOS3 and Unix side by side, water-cooled ECL gate arrays, a mainframe that is also a supercomputer, from the last generation before Hitachi abandoned true vector hardware for pseudo-vector scalar parallelism in the SR8000. For this zoo it is the reference for how far pipe replication plus shared-memory arbitration could be taken before the paradigm changed.
+
+**Building blocks**
+
+- Scalar processor (one per head, 6 ns): Executes the System/370-compatible scalar instruction stream, runs VOS3 or OSF/1, issues vector instructions and handles everything the pipes cannot: control flow, address setup, job scheduling. Its 6 ns cycle against the vector unit's 2 ns is the classic Japanese bet that scalar speed governs real performance. The 182 model doubles scalar processors per vector unit to reduce context-switching delay between jobs.
+
+- Vector multiply/add pipes (eight in full models): The arithmetic core. Each multi-functional pipe can deliver a multiply and an add result per 2 ns cycle, so eight pipes give sixteen results per cycle and the 8 GFLOPS per-processor peak. The smallest 160 model halves this to four pipes and 4 GFLOPS. Replication, not clock alone, is the performance strategy.
+
+- Divide, load, load/store and mask pipes: The supporting pipes that keep the multiply/add pipes fed and predicated: four divide pipes for the operation that cannot share the multiply/add path, four load and four load/store pipes streaming operands between storage and registers, and a mask pipe generating the predicates for conditional vector execution. Exact counts beyond multiply/add rest on the 1992 Kahaner report.
+
+- Shared banked main storage (256 MB to 2 GB): One commonly addressable memory for all heads, banked so many pipelines can access it in parallel. Banking is what makes four vector units on one memory possible, and bank conflicts are what make arbitration necessary. Capacity scales with model, to 2 GB in the 480.
+
+- Extended storage (up to 16 or 32 GB): A high-speed second level behind main storage, an order of magnitude larger, holding working sets that would otherwise go to disk. University of Tokyo ran 16 GB behind its 2 GB main storage; the Japan Meteorological Agency ran 12 GB. It is the mainframe heritage of the design made visible.
+
+- Instruction-based variable-priority memory arbiter: Decides whose request wins each memory bank when pipelines from up to four heads collide. Priority is stable within an instruction, rotates at instruction boundaries so opportunity equalises across instructions, and re-rotates mid-instruction for stride-multiple-of-8 or indirect accesses that would monopolise a bank. This is the mechanism that lets shared memory survive four vector units.
+
+- Channels, HIPPI and network interfaces (32 to 256 channels): The mainframe-style I/O complex: dozens to hundreds of channels, HIPPI for high-speed links to other systems and workstations, plus TCP/IP, FDDI and UltraNet for open networking, and an optional Scientific Animation Graphics unit streaming NTSC or HDTV directly from high-speed storage.
+
+- Dual operating systems and auto-parallelising compiler: VOS3/HAP/ES, IBM MVS compatible, for the installed mainframe base, and OSF/1 Unix, runnable under VOS3 or natively, for portability. FORT77/HAP vectorises loops onto the pipes and auto-parallelises across heads with directives similar to Cray and NEC practice, because four heads only pay if software splits the work.
+
+**The piece that makes it special**
+
+The piece that makes the S-3800 special is not any single pipe but the combination of pipe replication with arbitration that respects instruction boundaries. Anyone could announce eight multiply/add pipes per head; the hard problem is four heads times a dozen memory-touching pipes all demanding operands from one banked storage every 2 ns without mutual obstruction, where requests from different instructions interfere, or bank occupation, where one high-priority instruction streams through a bank and starves everyone else. Fixed priority suffers occupation; request-level priority suffers obstruction. Hitachi's answer ties priority to the instruction, the natural unit of vector work: stable while an instruction streams, rotated when it ends so the next instruction gets its turn, and rotated early inside the pathological stride-multiple-of-8 and indirect accesses that revisit the same bank by construction. That, plus ECL gate arrays and water cooling buying the fastest clock in commercial supercomputing, is how a four-processor machine sustained near ninety percent of a 32 GFLOPS peak and sat in the TOP500 top ten beside machines with hundreds of processors.
+
+**The architecture**
+
+The architecture is a tightly coupled multiprocessor of one to four identical heads. Each head couples a 6 ns scalar processor, executing a System/370-compatible instruction set, to a 2 ns vector unit. In the full models the vector unit has eight multi-functional multiply/add pipes, four divide pipes, four load pipes, four load/store pipes and a mask pipe; the smallest S-3800/160 halves the multiply/add pipes to four for 4 GFLOPS, and models scale by heads: 160 and 260 at 4 and 8 GFLOPS, 180, 280 and 480 at 8, 16 and 32 GFLOPS, plus a 182 with two scalar processors feeding one vector unit to cut job context-switching delay. All heads share banked main storage, 256 MB to 2 GB depending on model, with up to 16 or 32 GB of extended storage behind it. Vector load and store pipes stream operands between storage and the pipes; because every pipeline of every head contends for the same banks, an instruction-based variable-priority arbiter rotates each pipeline's priority at the end of each instruction and re-rotates mid-instruction for stride-multiple-of-8 and indirect accesses, trading a stable priority within an instruction against equal opportunity across instructions. ECL logic in 25,000-gate arrays and water cooling buy the 2 ns cycle. Software completes the machine: VOS3/HAP/ES for mainframe compatibility or native OSF/1 Unix, and FORT77/HAP vectorising and auto-parallelising Fortran with directives modelled on Cray and NEC practice.
+
+**How work flows through it**
+
+- Compile and split: FORT77/HAP vectorises inner loops onto the pipes and auto-parallelises outer work across up to four heads, under VOS3/HAP or OSF/1.
+
+- Scalar issue: Each head's 6 ns scalar processor runs control code and issues vector instructions to its vector unit; in the 182, a second scalar processor keeps the next job ready.
+
+- Operand streaming: Load and load/store pipes stream operands from shared banked main storage, drawing on extended storage for data sets larger than main storage.
+
+- Arbitration: Where pipelines collide on a bank, the variable-priority arbiter grants access by instruction-tied priority, rotating at instruction ends and early inside stride or indirect accesses.
+
+- Pipe execution: Multiply/add pipes deliver up to sixteen results per cycle per head, divide and mask pipes handling division and predication alongside, at a 2 ns cycle.
+
+- Writeback and I/O: Results stream back to main storage; channels, HIPPI and network interfaces move data to disks, workstations and other systems, or the animation unit streams it to a display.
+
+**Inside the signature blocks (Level-2)**
+
+#### The eight-pipe vector unit
+
+**Internal organisation:** Per head, a 2 ns vector unit beside a 6 ns scalar processor. In full models: eight multi-functional multiply/add pipes, each able to perform a multiply and an add per cycle; four divide pipes; four load pipes; four load/store pipes; and a mask pipe (supporting-pipe counts from Kahaner's 1992 report; the multiply/add count and doubling from 160 to 180 are corroborated by the netlib survey). The smallest 160 has four multiply/add pipes delivering up to eight results per cycle for 4 GFLOPS; the 180 doubles the pipes for 8 GFLOPS. All models have one or more separate divide pipes. Vector register count and length, chaining rules and pipe latencies are not published in the sources read, and this entry does not invent them.
+
+**Trace:**  Issue: The scalar processor issues a vector multiply-add instruction; the mask pipe supplies predicates for any conditional elements. Stream: Load pipes pull operand streams from banked main storage while the arbiter interleaves this head's requests with those of other heads. Multiply-add: Elements enter the eight pipes in rotation; once filled, each pipe emits a multiply and an add result every 2 ns, sixteen results per cycle across the unit. Divide and mask: Elements needing division divert to the divide pipes; masked-off elements are suppressed by the mask pipe's predicates. Writeback: Load/store pipes stream results back to main storage, sustaining measured single-processor rates of 5.7 GFLOPS on a ninth-degree polynomial and 6.5 GFLOPS on matrix-vector multiplication in EuroBen tests.
+
+**Bottleneck relieved / created:** Relieves the arithmetic bottleneck by replication: sixteen floating-point results per cycle per head without exotic per-pipe design. Creates the operand-delivery bottleneck: pipes this wide starve unless load pipes, bank count and arbitration deliver streams at matching rate, and short vectors waste the pipe-fill startup across eight pipes. Scalar code between vector bursts runs at the 6 ns scalar rate, so Amdahl's law, not peak, governs mixed workloads.
+
+**Governing numbers:** 2.0 ns vector cycle (500 MHz), 6 ns scalar cycle; 8 multiply/add pipes full models, 4 in the 160; up to 8 results per cycle in the 160, 16 derived for full models; 8 GFLOPS per processor, 32 GFLOPS four-processor peak; measured 5.7 and 6.5 GFLOPS single-processor kernels, 27.5 to 28.4 GFLOPS four-processor LINPACK. Register geometry, latencies and bandwidth per pipe unpublished in sources read.
+
+**Sources:** Ishii et al., An Overview of the HITACHI S-3800 Series Supercomputer, Supercomputer 92 (abstract read live); netlib Advanced Computers survey, Hitachi S3800 series (read live); Kahaner and Wattenberg, High Performance Computing in Japan, 28 June 1992 (read live); TOP500 November 1994 list (read live).
+
+#### Instruction-based variable-priority memory arbitration
+
+**Internal organisation:** All heads share one banked main storage, so every load/store pipe of every vector unit contends for banks. Hitachi's ISPAN 1994 paper analyses the two failure modes: request-level priority control causes mutual obstruction, requests of different instructions interfering; fixed priority causes memory bank occupation, a higher-priority instruction continuously accessing the same bank. The implemented scheme assigns each pipeline a priority that usually changes at the end of an instruction, and changes more than once mid-instruction for stride-multiple-of-8 or indirect accesses that may occupy the same bank by themselves. Bank count, request queue depths and grant latency are not published in the sources read.
+
+**Trace:**  Collide: Load pipes from several heads request the same bank in the same cycles; the arbiter must pick a winner per bank per cycle. Hold stable: Within an instruction, a pipeline keeps its priority, so its stream is not chopped up by competing instructions: mutual obstruction is reduced. Rotate at the boundary: When the instruction ends, priorities rotate, equalising memory-access opportunity among instructions over time: bank occupation is reduced. Rotate early when pathological: A stride-multiple-of-8 or indirect access that revisits one bank has its priority changed mid-instruction, so it cannot monopolise that bank for its whole length. Sustain: The result claimed is high sustained memory throughput on a tightly coupled multiprocessor, consistent with four-processor LINPACK at 85 to 89 percent of peak in the surveys.
+
+**Bottleneck relieved / created:** Relieves the shared-memory contention bottleneck that would otherwise make four vector heads on one memory slower than four separate machines, without giving up the programming simplicity of one address space. Creates a fairness-versus-latency tradeoff inside the arbiter and leaves the fundamental limit untouched: total bank bandwidth is finite, and stride or indirect patterns still waste it, only more equitably.
+
+**Governing numbers:** Up to 4 heads, each with multiple memory-touching pipes (four load plus four load/store pipes per Kahaner); priority rotation at instruction boundaries, multiple rotations within stride-multiple-of-8 or indirect instructions; sustained four-processor efficiency 85 percent (order 31,200 system, 27.2 GFLOPS) to 89 percent (order 15,500, 28.4 GFLOPS) in survey reports. Bank count and arbiter timing unpublished in sources read.
+
+**Sources:** An interprocessor memory access arbitrating scheme for the S-3800 vector supercomputer, ISPAN 1994 proceedings abstract (read live via IEEE Computer Society); netlib Advanced Computers survey measured performances (read live); TOP500 November 1994 list (read live).
+
+**Down to the primitives (Level-3)**
+
+#### The eight-pipe vector unit, down to primitives
+
+Decomposed into the zoo's shared primitive vocabulary. Pipe counts and cycle time are published; register geometry, queue depths and latencies are not, and are said so rather than invented.
+
+- Multiplier arrays and adder trees (multiply/add pipes): Eight multi-functional pipes, each performing a multiply and an add per 2 ns cycle in full models, four pipes in the 160. Internal stage count and whether multiply and add are fused are unpublished in sources read.
+
+- Divide pipeline: Separate divide pipes, four per Kahaner, one or more in all models per the survey, so division never blocks the multiply/add path. Iteration method and latency unpublished.
+
+- Register file / SRAM banks (vector registers): Hold operand streams between load pipes and arithmetic pipes. Count, length and port count unpublished in sources read; the entry claims no geometry.
+
+- Load/store queues and FIFOs: Buffer operand streams between banked storage and the pipes, absorbing arbitration jitter. Depths unpublished.
+
+- Mask register and predicate logic: The mask pipe generates per-element predicates so conditional vector operations suppress unwanted elements in hardware. Mask width unpublished.
+
+- Muxes and crossbar steering: Route operand streams from load pipes to arithmetic pipes and results back to store pipes across eight parallel lanes. Topology unpublished.
+
+- Pipeline registers: Stage boundaries inside each pipe that let a new element enter every 2 ns once the pipe is filled; startup cost is the pipe-fill overhead Kahaner flags for short vectors. Stage count unpublished.
+
+- FSM controllers and scoreboarding: Sequence vector instruction issue from the scalar unit, track pipe occupancy and resolve dependencies between instructions. Queue depths and hazard rules unpublished.
+
+Parameters published: pipe counts, 2 ns cycle, results per cycle. Everything finer, register geometry, latencies, queue depths, is unpublished in the sources read and is not estimated here.
+
+#### Memory arbitration and storage, down to primitives
+
+The shared-memory side in primitive terms: banks, arbiters, queues and counters. The arbitration policy is published; the bank count and queue geometry are not.
+
+- SRAM/DRAM banks (main storage): Banked main storage, 256 MB to 2 GB, lets many pipelines access memory in parallel; bank conflicts are the contention the arbiter exists to resolve. Bank count and interleaving unpublished in sources read.
+
+- Switch arbiters with priority encoders: Per-bank arbiters grant one requesting pipeline per cycle by current priority; priority encoders pick the winner. Grant latency unpublished.
+
+- Priority counters / rotating priority registers: Hold each pipeline's current priority and rotate it at instruction boundaries, and repeatedly inside stride-multiple-of-8 or indirect instructions. Counter width unpublished.
+
+- Request FIFOs / queues: Hold pending load and store requests per pipeline while banks are busy, decoupling pipe streaming from grant timing. Depths unpublished.
+
+- Address comparators and stride generators: Generate strided and indirect addresses and detect the pathological patterns, stride a multiple of 8, that trigger early priority rotation. Comparator structure unpublished.
+
+- Crossbar / mux network to banks: Steers requests from every head's load/store pipes to the bank holding each address and returns data. Topology and width unpublished.
+
+- Extended-storage banks and transfer controllers: Up to 32 GB behind main storage with block-transfer control moving data sets between levels. Transfer rate unpublished in sources read.
+
+- Credit counters and flow control: Bound outstanding requests so queues cannot overflow when banks saturate. Credit counts unpublished; presence is the standard construction, labelled as such.
+
+Published: the priority policy and its two rotation rules, capacities, head count. Unpublished: bank count, queue depths, grant latency, transfer rates. The credit-counter primitive is named as standard construction, not as a sourced Hitachi detail.
+
+**Down to the gates (Level-4)**
+
+#### The eight-pipe vector unit, down to the gates
+
+Gate and transistor constructions below are textbook-standard for ECL-era logic and are labelled as such; they are not claimed as Hitachi-specific cell designs, which are unpublished in the sources read. What is sourced: ECL technology, 25,000-gate arrays, 2 ns cycle, water cooling.
+
+- ECL gate (the atom of this machine): Textbook-standard: emitter-coupled logic steers a constant current between differential transistor pairs, never saturating, which buys sub-nanosecond switching at the cost of static power in every gate, hence water cooling. Hitachi's specific gate design is unpublished.
+
+- Multiplier array: Textbook-standard: partial-product generation with AND gates feeding a tree of full adders, each full adder two half adders, XOR and AND gates, compressing to a final carry-propagate adder. In ECL these are differential current-mode gates, not CMOS NAND/NOR.
+
+- Floating-point adder: Textbook-standard: exponent comparator and subtractor, barrel shifter for alignment, adder tree for the mantissa sum, leading-zero priority encoder and barrel shifter for normalisation, rounding incrementer. Stage partitioning across the 2 ns cycle is Hitachi's unpublished choice.
+
+- Register-file SRAM cell: Textbook-standard: a 6T SRAM cell, two cross-coupled inverters plus two access transistors, with row decoder, column muxes and sense amplifiers; ECL-era register files often used bipolar cells instead, and which Hitachi used is unpublished.
+
+- Pipeline register / latch: Textbook-standard: a D flip-flop is two cross-coupled latch stages, master and slave; in ECL, differential latch pairs clocked in opposition. Transistor counts for Hitachi's latches are unpublished.
+
+- Mux tree: Textbook-standard: transmission-gate muxes in CMOS, two transistors per input leg, or NAND/NOR trees; in ECL, current-steering mux trees. Which form steered operands between pipes is unpublished.
+
+- Mask predicate logic: Textbook-standard: comparator outputs latched per element, ANDed into write enables; a comparator is XOR gates feeding a NOR reduction. Mask width unpublished.
+
+- Gate-array fabric: Sourced at system level: 25,000-gate arrays, the densest reported among the three Japanese vendors in 1992. Textbook-standard construction: prefabricated transistor arrays personalised by metal interconnect, trading density for design turnaround.
+
+Only ECL technology, gate-array size, cycle time and water cooling are sourced facts about this machine. Every gate-level construction above is generic textbook form, explicitly not a claim about Hitachi's unpublished cell library.
+
+#### Memory arbitration and storage, down to the gates
+
+Same rule: the arbitration policy is sourced; the gate constructions are textbook-standard, in ECL current-mode form where the technology is sourced, and Hitachi's implementations are unpublished.
+
+- Priority encoder: Textbook-standard: a tree of OR and AND gates that turns request lines into the binary index of the highest-priority requester; rotating priority is implemented by barrel-shifting requests before and after a fixed encoder.
+
+- Priority counter / register: Textbook-standard: D flip-flops, two latch stages each, with an incrementer of half adders, XOR and AND gates, clocked at instruction boundaries and on pathological-stride detection.
+
+- Request FIFO: Textbook-standard: a register or SRAM array with write and read pointer counters and full/empty comparators, XOR gates feeding NOR reductions. Depths unpublished.
+
+- Bank SRAM/DRAM array: Textbook-standard: SRAM banks are 6T cells with row decoders, column muxes and sense amplifiers; DRAM cells are one transistor and one capacitor with refresh counters. Main-storage cell technology for the S-3800 is unpublished in sources read.
+
+- Address comparator: Textbook-standard: XOR gates per bit feeding a NOR tree to detect equality, here recognising stride multiples of 8 in the low address bits. Exact detection logic unpublished.
+
+- Crossbar switch element: Textbook-standard: a mux per output, transmission gates in CMOS or current-steering trees in ECL, with arbiter grant lines as selects. Topology unpublished.
+
+- Sense amplifier: Textbook-standard: a cross-coupled differential pair that amplifies the small bitline swing from a memory cell to full logic levels; in ECL systems, differential sensing is native to the logic family.
+
+- Credit counter: Textbook-standard: an up/down counter of toggle flip-flops with comparator gates for zero and full, bounding outstanding requests. Presence and counts are standard construction, not sourced Hitachi detail.
+
+Sourced: the two rotation rules, capacities, ECL and gate-array context. Textbook-standard and labelled: every gate construction. Unpublished: bank count, queue depths, cell technologies, arbiter timing.
+
+**Key numbers**
+
+- Announced spring 1992 (IPSJ timeline March 1992, IPSJ S-3000 page April 1992); first S-3800/480 installed January 1993 at the University of Tokyo
+
+- 1 to 4 scalar-plus-vector processors, tightly coupled, sharing main storage; plus S-3800/182 with 2 scalar and 1 vector processor
+
+- Vector cycle 2.0 ns (500 MHz), fastest commercial supercomputer clock of its day; scalar cycle 6 ns
+
+- Full vector unit: 8 multi-functional multiply/add pipes, 4 divide pipes, 4 load pipes, 4 load/store pipes, 1 mask pipe (pipe counts beyond multiply/add per Kahaner 1992)
+
+- Peak 8 GFLOPS per processor, 32 GFLOPS for the four-processor S-3800/480; smallest S-3800/160 is 4 GFLOPS
+
+- Main storage 256 MB to 2 GB by model; extended storage up to 16 GB (x60 models) or 32 GB (y8z models)
+
+- 32 to 256 channels; HIPPI, TCP/IP, FDDI and UltraNet interfaces
+
+- ECL semiconductor technology, 25,000-gate arrays, water-cooled high end (air-cooled sibling S-3600)
+
+- Measured: 27.5 GFLOPS Rmax on TOP500 November 1994 (rank 10/11), 28.4 GFLOPS reported later, about 89 percent of peak; 5.7 and 6.5 GFLOPS single-processor EuroBen kernels
+
+- IBM System/370 compatible; VOS3/HAP/ES and OSF/1 Unix; FORT77/HAP auto-parallelising compiler
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: pipe replication taken to eight multiply/add pipes per head at the fastest commercial clock of the day; instruction-tied variable-priority arbitration making one shared memory serve four vector heads; a two-level main-plus-extended storage hierarchy at mainframe scale; and dual identity, System/370-compatible VOS3 mainframe and OSF/1 Unix supercomputer in one water-cooled frame. Limits and tradeoffs: ECL power and water cooling bought speed at operating cost; Hitachi did not export its supercomputers, so the machine was little known in the West and installations were Japanese; scalar performance and short vectors still gated real codes; four heads is where shared-memory arbitration stopped scaling, and the paradigm itself was about to be displaced by scalar parallelism, including Hitachi's own SR2001, SR2201 and pseudo-vector SR8000. Lineage: third HITAC supercomputer generation after S-810 (1983) and S-820 (1988), announced against NEC SX-3 and Fujitsu VP2000, complemented by the air-cooled S-3600, and replaced as Hitachi's flagship direction by the SR8000 in 2000, the last Hitachi vector-line machine being this family. One-line summary: the fastest-clocked, fattest-piped vector machine of 1992, four heads on one arbitrated memory, and the end of Hitachi's true vector line.
+
+**Honesty / disputes**
+
+Honesty and disputes: announcement month is disputed between IPSJ sources, March 1992 on the timeline, April 1992 on the S-3000 series page; the entry says spring 1992. Year of introduction 1993 in the netlib survey is first installation, January 1993 at Tokyo, not announcement. Model count is five in the survey, six in Kahaner, the difference being the 182 variant. Pipe counts beyond multiply/add rest on Kahaner's single 1992 report. LINPACK figures vary by problem size and date: 27.5 GFLOPS on TOP500 November 1994, 28.4 GFLOPS at order 15,500, 27.2 GFLOPS at order 31,200, all kept. The order-of-magnitude-over-S-820 claim is Hitachi's own abstract wording against a 2 to 3 GFLOPS predecessor. Vector register geometry, chaining, bank count, queue depths, latencies, memory bandwidth and cell designs are unpublished in the sources read and are not invented; Level-4 constructions are textbook-standard and labelled. System/370 compatibility and the SR8000 succession rest partly on search extracts and are hedged accordingly.
+
+**Fact records**
+
+91 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 77, 'unverifiable': 9}); quotes exact from pages opened live or null for tables, derivations, search extracts and absence claims.
+
+### NEC SX-3 — First Japanese Parallel Vector Supercomputer (1990)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The NEC SX-3, announced in April 1989 and shipped from 1990, was Japan's first parallel vector supercomputer and, on initial benchmarks, the most powerful system in the world: up to four arithmetic processors sharing one main memory, each pairing a RISC scalar section with a vector section of up to sixteen pipelines on a 2.9 ns cycle, for 5.5 GFLOPS per processor and 22 GFLOPS in the four-processor SX-3/44. A full vector section is four functional-unit sets, each with two add/shift and two multiply/logical pipelines, producing sixteen results per cycle into seventy-two vector registers of 256 64-bit words. The shared memory behind it reaches 2 GB with a 512-way interleave, but its bandwidth is split into two halves, so two processors share each set of two load and one store vector ports and effective bandwidth can halve when both are active; a DRAM extended-memory unit of up to 16 GB backs it. Built from 20,000-gate CML LSI with 70 ps gate delay, a hundred chips to a water-cooled multi-chip package, and running the new SUPER-UX Unix instead of the old SX-OS, it took NEC from the single-processor SX-2 to shared-memory multiprocessing, and its 2.5 ns SX-3R refresh held 90 percent of peak on LINPACK.
+
+Why it matters: the SX-3 is where the Japanese fewer-and-fatter formula met multiprocessing. NEC doubled the SX-2's pipelines, halved its cycle, and then multiplied the whole fat processor by four under one shared memory, jumping peak by more than an order of magnitude over the SX-2A and taking the world lead that Cray's many-thin-processor line had held. It proved a shared-memory vector multiprocessor could sustain about ninety percent of peak on dense linear algebra, with the SX-3/44 and its SX-3R refresh ranking fifth and sixth on the first TOP500 list in June 1993 behind only massively parallel CM-5 systems. It is equally instructive for its imbalance: sixteen results per cycle per processor against memory ports that feed only part of the pipes on streaming operations, so register reuse, not bandwidth, carried peak, a lesson LANL measured precisely. And it marks NEC's software turn to Unix, the SUPER-UX line that ran every later SX through the Earth Simulator.
+
+**Building blocks**
+
+- Arithmetic processors (one to four, shared memory): The unit of parallelism. Each AP is a complete scalar-plus-vector processor, and up to four share one main memory, the first such Japanese system. Model numbers encode the count: 1x, 2x and 4x models peak at 5.5, 11 and 22 GFLOPS in full form. Multiprocessing, not just wider pipes, is the SX-3's break from the SX-2.
+
+- Vector section (up to four functional-unit sets): The arithmetic core. Each set carries two add/shift and two multiply/logical pipelines, fully segmented, for four results per 2.9 ns cycle; four sets give sixteen pipelines and sixteen results per cycle, the 5.5 GFLOPS per-processor peak. Smaller models simply populate fewer sets.
+
+- Vector registers (72 x 256 words, full models): The operand reservoir that makes the peak reachable. Seventy-two registers of 256 64-bit words, 144 KB per full processor, hold streams so pipes can run register-to-register while memory ports feed only part of the machine. Stripmining every 256 elements is the visible cost when vectors outgrow them.
+
+- Scalar section (RISC, 128 registers, 64 KB cache): Decodes all instructions and runs in parallel with the vector unit, issuing every 5.8 ns. A RISC design with 128 64-bit registers, 64 KB cache, 4 KB instruction stack with branch prediction, 32-bit arithmetic and 64-bit memory/branch formats, and no IBM compatibility. NEC's bet, stated in its 1990 annual report, was that scalar performance determines actual performance.
+
+- Shared main memory (to 2 GB, 512-way interleave): SRAM-based main memory shared by all APs, interleaved up to 512 ways so long vector streams spread across banks. Its bandwidth is split into two halves, each with two vector load and one vector store paths plus scalar paths, about 66 GB/s to the vector units in total. The sharing structure is also the machine's main limit.
+
+- Extended-memory unit (XMU, to 16 GB DRAM): A DRAM second level behind main memory, up to 16 GB from 1 Mb parts at 70 ns in the first form, transferring eight bytes per minor cycle for 2.75 GB/s. It lets working sets far beyond 2 GB stay at electronic speed, at a rate far below main-memory bandwidth.
+
+- Control and I/O processors, channels: Control processors, which ran system functions on the SX-2, are dedicated to I/O on the SX-3 while APs handle the system. Up to four I/O processors at 250 MB/s each, up to 256 channels, 1 GB/s overall transfer, high-speed DMA channel pairs and a planned HIPPI interface move data in and out.
+
+- CML LSI and multi-chip packaging, SUPER-UX stack: The technology and software enablers. Ultra-high-speed CML LSI at 20,000 gates per chip and 70 ps gate delay, logic-plus-RAM chips integrating 7,000 gates with 40 kbit of 1.6 ns RAM, a hundred chips on a polyimide thin-film multi-chip package for two million gates, water cooled. Above it, SUPER-UX Unix and Fortran 77/SX with vectorising, parallelising tools replace the proprietary SX-OS.
+
+**The piece that makes it special**
+
+The piece that makes the SX-3 special is the combination, in one machine, of the fattest vector processor of its day with shared-memory multiprocessing: four functional-unit sets and sixteen pipelines per processor, then up to four such processors under one interleaved memory, where the SX-2 had been a single processor and Cray spread thinner pipes over more processors. Peak jumped more than tenfold over the SX-2A to 22 GFLOPS, and dense linear algebra sustained about ninety percent of it, so the multiprocessing was real, not brochure arithmetic. The same combination defines its flaw: memory bandwidth was subdivided into two halves shared pairwise, so streaming operations could feed only part of the sixteen pipes and register reuse had to carry the rest, the balance problem every later SX generation spent its bandwidth budget fixing.
+
+**The architecture**
+
+The architecture is a shared-memory multiprocessor of one to four arithmetic processors (APs), each split into scalar and vector sections with their own functional units, plus control processors now dedicated to I/O while the APs take over system functions. The scalar section is RISC, with 128 64-bit registers, a 64 KB cache and a 4 KB instruction stack with branch prediction, issuing every 5.8 ns, every other 2.9 ns minor cycle; instruction formats are 32-bit three-register arithmetic and 64-bit load, store and branch, not IBM compatible, with hardware handling of Cray and IBM floating-point formats but not yet IEEE. The vector section holds one to four functional-unit sets; each set has two add/shift and two multiply/logical pipelines, fully segmented, for four results per set per cycle and sixteen in a full processor, with seventy-two vector registers of 256 64-bit words in fully configured models. Models scale on both axes: 11, 12 and 14 are one processor with one, two and four sets; 22 and 24 two processors; 42 and 44 four, peaking at 1.37 to 22 GFLOPS. Main memory, SRAM-based, reaches 2 GB at up to 512-way interleave; its bandwidth is subdivided into two halves, each serving two processors with two vector load and one vector store paths plus scalar load and store paths, about 66 GB/s to the vector units in total, so a four-processor machine has six vector ports and sharing can halve effective bandwidth. A DRAM extended-memory unit up to 16 GB transfers at 2.75 GB/s. The 1992 SX-3R tightens the cycle to 2.5 ns for 6.4 GFLOPS per processor and 25.6 GFLOPS peak. Technology is the enabler: 20,000-gate CML LSI at 70 ps per gate, logic-plus-RAM chips, and hundred-chip water-cooled multi-chip packages at two million gates each.
+
+**How work flows through it**
+
+- Compile and parallelise: Fortran 77/SX vectorises inner loops onto the pipelines and, with the parallelising tools added for the SX-3, splits work across up to four APs under SUPER-UX.
+
+- Scalar issue: Each AP's RISC scalar section decodes instructions, runs control code from its cache and instruction stack, and issues vector instructions to its vector section every 5.8 ns at fastest.
+
+- Load streams: Two load ports per memory half stream operands, four 64-bit words per port per cycle, from the 512-way interleaved shared memory into the vector registers; scalar cache ports run alongside.
+
+- Vector execution: Elements flow through up to sixteen segmented pipelines, eight add/shift and eight multiply/logical, sixteen results per 2.9 ns cycle in a full processor, stripmined in 256-element register loads.
+
+- Store and share: One store port per memory half writes results back; when both processors on a half are active they share its three vector ports and effective bandwidth can halve.
+
+- Stage and feed: The extended-memory unit stages large datasets at 2.75 GB/s, I/O processors and channels move files, and SUPER-UX schedules the next job across the APs.
+
+**Inside the signature blocks (Level-2)**
+
+#### The four-set vector section
+
+**Internal organisation:** Per full AP: four functional-unit sets, each with two add/shift pipelines and two multiply/logical pipelines, all fully segmented, on a 2.9 ns minor cycle (2.5 ns in the SX-3R). One set produces four floating-point results per cycle; four sets produce sixteen, eight add and eight multiply, for 5.5 GFLOPS per processor. Models populate one, two or four sets. Seventy-two vector registers of 256 64-bit words feed the pipes in fully configured models; smaller models carry proportionally less register storage, 36 KB per AP in the SX-3/11 to 144 KB in full models per Jarp's table. Hardware handles Cray and IBM floating-point formats, not IEEE. Pipeline stage counts, latencies, chaining rules and mask handling are not published in the sources read, and this entry does not invent them.
+
+**Trace:**  Issue: The scalar section issues the vector instruction; the compiler has scheduled work across all four sets. Load: Load ports stream the operand vectors into the 72 registers in 256-element strips; two load ports feed four sets, so streaming already lags the pipes. Multiply-add: Once filled, eight multiply and eight add pipelines each emit a result every 2.9 ns, sixteen results per cycle, until the 256-element strip ends. Stripmine: Registers reload for the next strip; LANL measured about a 30 percent rate drop from stripmining at the 256/257 boundary. Writeback: The single store port per memory half drains results; asymptotic SAXPY measured about 1.8 GFLOPS, roughly 35 percent of single-processor peak, because ports, not pipes, govern.
+
+**Bottleneck relieved / created:** Relieves the arithmetic bottleneck by replication inside one processor: sixteen results per cycle without a faster clock. Creates the operand-delivery bottleneck in acute form: two load and one store ports per memory half cannot feed four sets on streaming code, short vectors waste sixteen pipe startups, and scalar sections between bursts issue at 5.8 ns. Long, register-resident vectors are where the design wins, which LANL's PUEBLO result, seven to eight times a Y-MP processor, demonstrates.
+
+**Governing numbers:** 2.9 ns cycle, about 345 MHz; 2.5 ns and 400 MHz in SX-3R; 4 results per set per cycle, 16 per full AP; 5.5 GFLOPS per AP, 6.4 in SX-3R; 72 registers x 256 words; measured about 1.8 GFLOPS asymptotic SAXPY, 2.5 GFLOPS on a three-flop-per-chime variant, single-processor LINPACK 4.511 GFLOPS at order 1000 for the SX-3/14. Stage counts and latencies unpublished in sources read.
+
+**Sources:** Simmons et al., A performance comparison of four supercomputers, Communications of the ACM via Free Online Library (read live); Jarp via Kahaner, Japanese computing report, 23 Feb 1991 (read live); TOP500 report, NEC's SX Family (read live); Dongarra LINPACK report extracts.
+
+#### Shared-memory multiprocessing and the halved ports
+
+**Internal organisation:** Up to four APs share one main memory, to 2 GB, interleaved up to 512 ways. Total memory bandwidth is subdivided into two halves, each serving two processors with two vector load and one vector store paths plus one scalar load and one scalar store path, about 66 GB/s to the vector units in total per the TOP500 report. A four-processor machine therefore has six vector ports, three shared by each processor pair, and effective bandwidth can halve when both partners are active. Behind main memory sits the DRAM extended-memory unit, to 16 GB, transferring eight bytes per minor cycle, 2.75 GB/s. Arbitration policy, bank-conflict behaviour beyond measured degradation, queue depths and grant latencies are not published in the sources read.
+
+**Trace:**  Split: The parallelising compiler and SUPER-UX divide the work; each AP takes a block of the matrix, operands staged from the XMU if needed. Stream: Each pair of APs streams through its memory half: two load ports and one store port, four words per port per cycle, spread over the interleave. Compute: Sixteen pipes per AP consume from registers; dense algebra reuses operands heavily, so ports stay ahead and the machine sustains about ninety percent of peak. Contend: When both APs on a half stream at once, they share three ports and effective bandwidth can halve; stride-8 access degrades rates through bank conflicts. Reduce: Partial results return through the store ports to shared memory for the next phase; measured 20.0 GFLOPS on the SX-3/44, 23.2 on the SX-3/44R.
+
+**Bottleneck relieved / created:** Relieves the single-processor ceiling: four fat processors under one address space, the first Japanese system of its kind, with LINPACK efficiency near ninety percent. Creates the shared-bandwidth bottleneck: ports are provisioned per pair, not per processor, so memory-bound phases scale sublinearly, and early multiprocessor software, not hardware, was the other limiter Kahaner flagged in 1992.
+
+**Governing numbers:** 1 to 4 APs; main memory to 2 GB, interleave to 512; 2 load + 1 store vector ports per half, 6 total on four APs, 4 words per port per cycle; about 66 GB/s total vector bandwidth; XMU to 16 GB at 2.75 GB/s; Rmax 20.0 of 22.0 and 23.2 of 25.6 GFLOPS, about 90 percent. Arbitration and queue parameters unpublished in sources read.
+
+**Sources:** TOP500 report, NEC's SX Family (read live); Simmons et al. (read live); Jarp via Kahaner 1991 (read live); TOP500 June 1993 and November 1994 lists (read live).
+
+**Down to the primitives (Level-3)**
+
+#### The four-set vector section, down to primitives
+
+Decomposed into the zoo's shared primitive vocabulary. Set, pipe and register counts are published; stage counts, queue depths and latencies are not, and are said so rather than invented.
+
+- Multiplier arrays (multiply/logical pipelines): Eight per full AP, two per set, fully segmented so a new element enters every 2.9 ns. Internal segmentation and whether logical operations share the multiplier path are unpublished in sources read.
+
+- Adder trees (add/shift pipelines): Eight per full AP, paired with the multipliers so multiply-add streams produce eight of each result per cycle. Shift sharing and stage count unpublished.
+
+- Register file / SRAM banks (vector registers): 72 registers x 256 64-bit words in full models, 144 KB per AP, built from fast logic-plus-RAM LSI. Port count per register unpublished; stripmining every 256 elements is the architectural consequence.
+
+- Load/store queues and FIFOs: Buffer operand streams between the two load and one store ports per memory half and the sixteen pipes, absorbing interleave and sharing jitter. Depths unpublished.
+
+- Muxes and crossbar steering: Route register operands to four sets and results back, and let the compiler schedule instructions across sets. Topology unpublished; no full crossbar is claimed.
+
+- Pipeline registers: Segment boundaries inside each pipe; filling sixteen pipes is the startup overhead that punishes short vectors, measured by LANL at small lengths. Stage count unpublished.
+
+- FSM controllers and scoreboarding: Sequence vector issue from the scalar section and track set occupancy and register dependences. Chaining rules unpublished in sources read.
+
+- Mask and predicate logic: Conditional vector execution needs per-element predicates; mask register geometry for the SX-3 is unpublished in sources read, so none is claimed.
+
+Primitive parameters beyond published counts are not published in the sources read; roles are named, depths and latencies are not invented.
+
+#### Shared memory and ports, down to primitives
+
+The memory system in primitive terms. Port counts, interleave and capacities are published; bank organisation detail, arbitration and queueing are not.
+
+- SRAM banks (main memory): To 2 GB from 256 Kb SRAMs at 20 ns access in the first form, interleaved up to 512 ways so streams spread across banks. Bank count as such is unpublished; interleave factor is the published number.
+
+- DRAM banks (extended-memory unit): To 16 GB from 1 Mb DRAMs at 70 ns, behind main memory, transferring eight bytes per minor cycle for 2.75 GB/s.
+
+- Crossbar / port muxes (memory halves): Two halves, each muxing two APs onto two load and one store vector paths plus scalar paths. Six vector ports total on four APs; sharing can halve effective bandwidth.
+
+- Arbiters: Decide which AP and which pipe wins each port and bank each cycle. Policy unpublished in sources read; only the measured consequences, halving and bank-conflict degradation, are claimed.
+
+- Address generators and stride logic: Form contiguous, strided and indirect vector addresses for the load/store ports. Stride-8 bank conflicts and scatter/gather degradation to about 15 percent of contiguous rate were measured by LANL.
+
+- Queues and FIFOs (port buffering): Hold outstanding load and store requests between APs and banks, hiding the 20 ns SRAM access behind streaming. Depths unpublished.
+
+- Cache SRAM banks (scalar section): 64 KB scalar cache plus 4 KB instruction stack at 1.6 ns access, with branch prediction in the instruction-stack hardware, feeding the 5.8 ns scalar issue.
+
+- Credit counters and flow control: Standard construction for port and XMU transfers so producers do not overrun buffers; no SX-3-specific credit scheme is published in sources read, and none is claimed.
+
+Arbitration policy, queue depths and bank counts are not published in the sources read; the entry claims measured behaviour only.
+
+**Down to the gates (Level-4)**
+
+#### The four-set vector section, down to the gates
+
+Gate-level decomposition. The SX-3's published technology is CML LSI, 20,000 gates per chip, 70 ps gate delay; constructions below are textbook-standard for that current-mode logic family, labelled as such, with no transistor counts claimed for NEC cells.
+
+- Multiplier array gates: Textbook-standard: partial-product AND gates feeding a tree of full adders, each full adder two half adders of XOR, AND and OR gates, in CML current-mode form where a differential pair steers a tail current. NEC's array organisation is unpublished.
+
+- Adder and shifter gates: Textbook-standard: carry-propagate or carry-lookahead networks of AND/OR generate-propagate gates; barrel shifters as mux trees. Which adder form NEC used is unpublished.
+
+- Vector register SRAM cells: Textbook-standard: six-transistor cells, two cross-coupled inverters plus two access transistors, with row decoders, column muxes and sense amplifiers; NEC's logic-plus-RAM chip integrates 7,000 gates with 40 kbit of 1.6 ns RAM, but its cell design is unpublished.
+
+- FIFO and queue storage: Textbook-standard: register arrays or SRAM banks with read and write pointer counters, full and empty comparators, in CML latch form. Depths unpublished.
+
+- Mux gates: Textbook-standard: transmission-gate or NAND/NOR-tree muxes; in current-mode logic, differential pairs steer current between legs. NEC's steering topology is unpublished.
+
+- Pipeline registers (latches): Textbook-standard: master-slave latch pairs, each latch cross-coupled gates with a clocked input pair; in ECL/CML families the latch is a current-steering stage. NEC's latch design is unpublished.
+
+- Controller FSM gates: Textbook-standard: next-state logic as AND/OR/NOT networks over state latches, with priority encoders for issue selection. NEC's controller structure is unpublished.
+
+- Mask predicate gates: Textbook-standard: per-element latch bits gating result writeback through AND logic. SX-3 mask geometry is unpublished, so this is construction only.
+
+All gate constructions are textbook-standard for CML/ECL current-mode logic; the only SX-3-specific numbers are 20,000 gates per chip and 70 ps gate delay. No transistor counts are claimed for NEC cells.
+
+#### Shared memory and ports, down to the gates
+
+Gate-level decomposition of the memory system, textbook-standard constructions labelled as such; SX-3-specific published numbers are capacities, interleave, port counts and access times.
+
+- Main-memory SRAM cells: Textbook-standard six-transistor cells with decoders, column muxes and sense amplifiers; the SX-3 used 256 Kb SRAMs at 20 ns access, cell design unpublished.
+
+- XMU DRAM cells: Textbook-standard one-transistor one-capacitor cells with row activation, sense amplifiers and refresh counters; SX-3 XMU used 1 Mb DRAMs at 70 ns, cell design unpublished.
+
+- Port mux gates: Textbook-standard mux trees steering two APs onto shared load and store paths, wide 256-bit-class data muxes built from per-bit transmission-gate or NAND/NOR legs.
+
+- Arbiter gates: Textbook-standard: request latches, priority-encoder trees and grant comparators, possibly rotating priority counters. NEC's arbitration policy is unpublished, so no scheme is attributed.
+
+- Address-generator adders: Textbook-standard stride adders and counters, full-adder trees clocked per element group, feeding bank-select comparators for the 512-way interleave.
+
+- Queue pointer counters: Textbook-standard binary or Gray counters of toggle latches with full/empty comparators bounding outstanding requests. Depths unpublished.
+
+- Scalar cache SRAM and tag comparators: Textbook-standard SRAM banks plus tag arrays whose XOR match logic and AND reduction form hit signals; 64 KB cache and 4 KB instruction stack are the published sizes, associativity unpublished.
+
+- Flow-control counters: Textbook-standard credit counters, increment on grant and decrement on retire, gating request issue through comparators. No SX-3-specific scheme is published.
+
+Constructions are textbook-standard; published SX-3 facts stop at capacities, interleave, ports and access times. No gate or transistor counts are claimed for NEC memory or arbiter cells.
+
+**Key numbers**
+
+- Announced April 1989 (IPSJ spec table; its prose misprints April 1984); shipped and introduced 1990; SX-3R refresh announced 1992
+
+- 1 to 4 arithmetic processors sharing main memory, first Japanese shared-memory parallel vector system; control processors dedicated to I/O
+
+- Vector cycle 2.9 ns (about 345 MHz), scalar issue every 5.8 ns; SX-3R cycle 2.5 ns (400 MHz)
+
+- Per full processor: 4 functional-unit sets, 16 pipelines (8 add/shift, 8 multiply/logical), 16 results per cycle; 72 vector registers x 256 64-bit words
+
+- Peak 1.37 / 2.75 / 5.5 GFLOPS per processor by sets, 22 GFLOPS SX-3/44; SX-3R 6.4 per processor, 25.6 GFLOPS peak
+
+- Scalar section: RISC, 128 64-bit registers, 64 KB cache, 4 KB instruction stack with branch prediction; not IBM compatible
+
+- Main memory to 2 GB, up to 512-way interleave; two memory halves, 2 load + 1 store vector ports each, about 66 GB/s total vector bandwidth; extended memory to 16 GB at 2.75 GB/s
+
+- Up to 4 I/O processors at 250 MB/s, max 256 channels, 1 GB/s overall transfer; HIPPI planned 1991
+
+- CML LSI, 20,000 gates per chip, 70 ps gate delay; 100 chips per water-cooled multi-chip package, 2 million gates per package
+
+- Measured: 20.0 GFLOPS Rmax SX-3/44 and 23.2 SX-3/44R, about 90 percent of peak, TOP500 June 1993 ranks 6 and 5; SUPER-UX Unix, Fortran 77/SX
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: shared-memory multiprocessing of fat vector processors, four APs under one interleaved memory where predecessors had one; replication inside the processor, four functional-unit sets and sixteen pipelines, scaled by populating sets and processors on two axes; a serious RISC scalar section beside the vector unit, on NEC's stated view that scalar performance governs actual performance; and the move to SUPER-UX Unix with parallelising Fortran, abandoning proprietary SX-OS for the export market. Limits and tradeoffs: memory ports provisioned per processor pair, so streaming code starves the pipes and SAXPY sustains only about a third of peak; short vectors pay sixteen pipe startups and stripmining costs about thirty percent at register boundaries; scatter/gather degrades to about fifteen percent of contiguous rate; scalar issue at 5.8 ns and immature multiprocessor software capped real multiprocessor gains in 1992; Cray and IBM floating-point formats but no IEEE yet. Lineage: descends from the SX-1 and SX-2 of 1983-85, the first machine past one gigaflops, through the SX-2A; refreshed as the 2.5 ns SX-3R in 1992; succeeded by the CMOS SX-4 in 1994 and the SX-5, SX-6 and Earth Simulator line, all keeping the fat-processor, high-bandwidth formula the SX-3 first multiplied. One-line summary: four sixteen-pipe vector processors under one shared memory, the machine that made Japan's vector formula parallel and briefly the fastest in the world.
+
+**Honesty / disputes**
+
+Honesty and disputes: the year is 1990 by shipment and introduction, announced April 1989; IPSJ's prose misprints the announcement as April 1984, contradicted by its own spec table. IPSJ's headline 1.37 GFLOPS single-processor figure is the smallest model, not the 5.5 GFLOPS full processor, and its loosely coupled wording sits against other sources' shared-memory description; both are kept visible. Peak figures must not be conflated: 22 GFLOPS is the SX-3/44, 25.6 the SX-3R/44, and Kahaner's rounded 26 GFLOPS SX-3 peak is the R model. Memory maxima grew over the product life, 2 GB main and 16 GB extended at announcement, with 8 GB main and larger XMU announced for 1991 parts and up to 8 GB quoted for the SX-3R era; the entry dates each figure. Memory bandwidth is quoted as about 66 GB/s total vector bandwidth by the TOP500 report, against 44 GB/s system and 22 GB/s per CPU in a secondary table extract; the entry follows the report and keeps the extract as a dispute. Fastest-in-the-world claims are attributed to contemporary sources, and TOP500 ranks show massively parallel CM-5 systems ahead by June 1993. Pipeline latencies, chaining, mask geometry, arbitration policy and cell designs are unpublished in the sources read and are not invented; Level-4 constructions are textbook-standard CML forms.
+
+**Fact records**
+
+96 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 82, 'unverifiable': 7, 'corrected': 1}); quotes exact where read live, null for tables, derivations and search extracts.
+
+### NEC SX-4 — CMOS Parallel Vector Supercomputer (1994)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The NEC SX-4, announced in November 1994 and first shipped in 1995, is the machine that took the Japanese vector supercomputer from water-cooled CML to air-cooled CMOS and from a single shared-memory box to a doubly parallel system: up to thirty-two 2 GFLOPS vector processors share one memory in a node, and up to sixteen such nodes join through the IXS fibre-channel crossbar, for a maximum configuration of 512 processors and about 1 TFLOPS peak. Each processor slows the clock to an 8 ns cycle but widens the vector unit to eight pipeline sets, thirty-two pipes in all on eight VLSI chips, feeding seventy-two vector registers of 256 elements, while a superscalar RISC scalar unit issues up to two instructions per clock. Inside a node a nonblocking crossbar gives every processor a 16 GB/s port into synchronous-SRAM main memory, 512 GB/s for a full node, so bandwidth per flop stayed at the SX family's signature eight bytes per flop. Built in 0.35 micron CMOS at a tenth of the power and space of its predecessors, upward compatible from the SX-3R and running SUPER-UX, it became the template every later SX, through the SX-6 nodes of the Earth Simulator, was built on.
+
+Why it matters: the SX-4 is where the vector supercomputer survived its own economics. NEC accepted a per-processor peak below the SX-3R's, 2 against 6.4 GFLOPS, in exchange for CMOS: air cooling, a tenth of the power and floor space, departmental models from about 1 GFLOPS, and enough processors per frame to reach 64 GFLOPS a node and a teraflops on paper across sixteen nodes. That trade, slower and cheaper pipes multiplied under a bandwidth-rich crossbar, is the doubly parallel template the SX-5, SX-6 and Earth Simulator inherited. It was also a commercial landmark, the most successful high-end vector line of its era by contemporary accounts, and in June 1996 an SX-4/32 was the last shared-memory vector system ever to sit in the TOP500 top ten. Its limits are equally clear: the full 512-processor configuration was a catalogue maximum, the largest installed systems reached about 128 processors, and between nodes the 8 GB/s IXS links were two orders of magnitude thinner than the 512 GB/s inside a node.
+
+**Building blocks**
+
+- Vector processors (one to thirty-two per node): The unit of parallelism, now cheap enough to multiply. Each CMOS processor peaks at 2 GFLOPS on an 8 ns cycle, a third of an SX-3R processor, but thirty-two of them share one node memory for 64 GFLOPS, and sixteen nodes reach 512 processors. Model names count processors: SX-4/32 is a full node, SX-4/512 the catalogue maximum.
+
+- Vector unit (eight chips, thirty-two pipes): The arithmetic core, sliced across silicon. Eight vector-pipeline VLSI chips, each a self-contained vector unit with 32-element register slices, are crossbar-joined into thirty-two pipes: eight sets of add/shift, multiply, divide and logical. Each set serves one instruction, all sets can run at once, and concurrent add plus multiply is the 2 GFLOPS peak.
+
+- Vector registers (8 operational + 64 data, x 256): Seventy-two registers of 256 64-bit elements, 144 KB per processor, split by function: eight operational registers from which all operations start, and sixty-four data registers that receive pipeline results and act as a high-performance vector cache. The split is the SX register philosophy the SX-Aurora later abolished.
+
+- Scalar unit (superscalar RISC, dual caches): Issues every instruction and runs the non-vector code. A superscalar RISC processor with 64 KB data cache, 64 KB instruction cache and 8 KB instruction buffer, issuing two instructions per clock and able to initiate one to four, with branch prediction, data prefetch, out-of-order execution and per-processor communication registers for parallel synchronisation.
+
+- Node crossbar and SSRAM main memory: The bandwidth engine. A nonblocking crossbar connects every processor to banked synchronous-SRAM memory with a 16 GB/s port each, 512 GB/s sustained for a full node, eight bytes per flop. Up to 1024 banks of 64-bit SSRAM from 4 Mbit 15 ns parts, two-clock bank cycle, conflict-free unit-stride and stride-2 access from all thirty-two processors at once.
+
+- IXS internode crossbar: What makes sixteen nodes one machine. A nonblocking fibre-channel crossbar joins up to sixteen nodes at 8 GB/s per node in each direction, 128 GB/s bisection fully built, with global hardware addressing, global communication registers and a single hardware and software system image. It is also the thin waist: two orders of magnitude below in-node bandwidth.
+
+- Extended-memory unit and I/O processors: The staging layer. The XMU is a semiconductor disk of 60 ns 16 Mbit DRAM, up to 32 GB per node at 16 GB/s, directly mappable under Fortran arrays and usable for file cache, swap and /tmp. Up to four I/O processors at 1.6 GB/s each run HIPPI and fast wide SCSI-2 channels asynchronously, with an IOX multiplexer as boot and console device.
+
+- CMOS technology and SUPER-UX stack: The enablers. 0.35 micron CMOS LSI, about four million transistors a chip, air cooling throughout, power and installation space cut to as little as one-tenth of previous models, which is what makes thirty-two processors a frame and departmental SX-4B models possible. Above it SUPER-UX, load-module compatible with the SX-3, with Fortran 77 and 90, HPF, C and C++ and MPI/SX.
+
+**The piece that makes it special**
+
+The piece that makes the SX-4 special is the doubly parallel bargain struck in CMOS: give up the SX-3R's exotic CML clock, accept 2 GFLOPS a processor at 125 MHz, and spend the savings on count and bandwidth, thirty-two processors under one 512 GB/s crossbar-fed memory, then sixteen such nodes under the IXS, spanning a thousandfold range from a 1 GFLOPS departmental box to a 1 TFLOPS catalogue maximum in one compatible family. The eight-bytes-per-flop memory balance inside the node is what made the arithmetic real, with LINPACK efficiencies in the mid-nineties percent, and the node-plus-crossbar shape is exactly what the SX-5, SX-6 and Earth Simulator scaled up. The same bargain defines its ceiling: between nodes only 8 GB/s a direction, so the teraflops configuration was a peak on paper and the largest installed systems stopped near 128 processors.
+
+**The architecture**
+
+The architecture is doubly parallel. Within a node, one to thirty-two processors share a single main memory with uniform access time through a nonblocking crossbar; across nodes, up to sixteen nodes connect through the IXS, a nonblocking fibre-channel crossbar with global hardware addressing, global communication registers and a single system image, so the maximum system is 512 processors. Each processor is upward compatible from the SX-3R, with enhancements for scalar, short-vector and parallel processing, on an 8 ns, 125 MHz cycle. The vector unit is eight vector-pipeline VLSI chips joined by a crossbar, each chip a self-contained vector unit whose registers hold 32 elements, the eight together presenting 256-element registers; the thirty-two pipes form eight sets of add/shift, multiply, divide and logical, every set serving one instruction and all sets able to run concurrently, so concurrent add and multiply give the 2 GFLOPS peak and a concurrent divide can exceed the rating. The scalar unit is superscalar RISC with 64 KB data and instruction caches and an 8 KB instruction buffer, issuing two instructions per clock, with branch prediction, data prefetch and out-of-order execution, plus per-processor communication registers for synchronisation. Hardware supports IEEE 754, Cray and IBM floating-point formats at equal speed. Main memory is synchronous SRAM, 4 Mbit 15 ns parts in up to 1024 banks, two-clock bank cycle, 16 GB/s per processor and 512 GB/s per full node; the later SX-4A substitutes synchronous DRAM for 32 GB per frame at sixteen processors, and SX-4B departmental models run 8.8 ns at 0.9 to 1.8 GFLOPS. Technology is 0.35 micron CMOS, about four million transistors per LSI by IPSJ's account, air cooled throughout, an SX-4/32 drawing about 123 kVA against over 400 for a sixteen-processor Cray C90.
+
+**How work flows through it**
+
+- Compile for two levels: Fortran 90, HPF or MPI/SX splits work across nodes and processors while the vectoriser maps inner loops onto the eight pipe sets, under SUPER-UX resource blocks that can partition the machine.
+
+- Scalar issue: Each processor's superscalar scalar unit fetches from its instruction cache and buffer, predicts branches, and issues two instructions per 8 ns clock, most vector instructions taking two clocks to issue.
+
+- Load streams: The node crossbar streams operands from banked SSRAM at 16 GB/s per processor into the operational vector registers, sixteen 64-bit words per cycle, conflict-free at unit stride and stride two.
+
+- Vector execution: Elements flow through up to thirty-two pipes, eight add/shift and eight multiply results a cycle for the 2 GFLOPS peak, stripmined in 256-element register loads, intermediates parked in the sixty-four data registers.
+
+- Synchronise and share: Communication registers, test-set, store-and, store-or and store-add, synchronise processors in a node; across nodes the IXS global registers and hardware addressing carry the same operations at 8 GB/s a direction.
+
+- Stage and feed: The XMU stages datasets too large for main memory at 16 GB/s, I/O processors move files over HIPPI, and SUPER-UX checkpoint, batch and file services run the next job.
+
+**Inside the signature blocks (Level-2)**
+
+#### The eight-chip vector unit
+
+**Internal organisation:** Per processor: eight vector-pipeline VLSI chips joined by an on-processor crossbar. Each chip is a self-contained vector unit whose register slices hold 32 elements; ganged, the eight present the architectural registers of 256 elements. The thirty-two pipes form eight sets of add/shift, multiply, divide and logical; each set serves a single vector instruction and all sets can operate concurrently, so a vector add and multiply together emit sixteen results per 8 ns cycle, the 2 GFLOPS peak, and a concurrent divide can push past the rating. Registers split into eight operational registers, the only sources operations start from, and sixty-four data registers that receive results concurrently and serve as a vector cache. Hardware runs IEEE 754, Cray and IBM floating-point formats at identical speed, selected per program at compile time. Pipeline stage counts, latencies, chaining rules and mask geometry are not published in the sources read, and this entry does not invent them.
+
+**Trace:**  Issue: The scalar unit issues the vector instructions, two clocks each, scheduling add and multiply sets to run concurrently. Load: Sixteen words a cycle stream from SSRAM through the node crossbar into operational registers, 256 elements per strip. Multiply-add: Eight multiply and eight add pipes each emit a result every 8 ns, sixteen results a cycle, intermediates held in data registers instead of returning to memory. Stripmine: At 256 elements the registers reload for the next strip; short-vector enhancements target the startup cost, with scalar-vector crossover reported near eight elements in lecture material. Writeback: Results drain through the same 16 GB/s port; two operands a pipe set can be supplied but results cannot all return at once, so operand reuse in registers governs sustained rate.
+
+**Bottleneck relieved / created:** Relieves the cost and power bottleneck of exotic logic by widening in CMOS: thirty-two pipes at 125 MHz instead of sixteen at 400 MHz, air cooled, at a tenth of the installation footprint. Creates the register-file bottleneck in its SX form: only eight operational registers can source operations, so the compiler must shuttle through the sixty-four data registers, and the 16 GB/s port cannot feed two fresh operands and accept a result for every pipe set at once. Long vectors with register reuse are where it wins, measured above ninety percent of peak on matrix-vector work.
+
+**Governing numbers:** 8 ns cycle, 125 MHz; SX-4B 8.8 ns; 8 pipe sets, 32 pipes, 16 add-plus-multiply results per cycle; 2 GFLOPS per processor, 1.8 and 0.9 in SX-4B models; 72 registers x 256 elements, 144 KB; 16 GB/s memory port, sixteen words per cycle; measured 1.83 GFLOPS single-processor matrix-vector, over ninety percent of peak.
+
+**Sources:** Hammond, Loft and Tannenbaum, NCAR SX-4 architecture paper, 1 August 1996, sections 2 and 2.1; van der Steen, The NEC SX-4, netlib advanced-computers survey, 1998; NEC SX-Aurora architecture page on the eight-plus-sixty-four register split; CSC506 lecture extract for the short-vector crossover.
+
+#### The node crossbar, SSRAM memory and IXS
+
+**Internal organisation:** Inside a node, a nonblocking crossbar connects up to thirty-two processors to a single shared SSRAM main memory with uniform access time. Each processor holds a 16 GB/s port; memory is up to 1024 banks of 64-bit synchronous SRAM built from 4 Mbit 15 ns components with a two-clock bank cycle, sustaining 512 GB/s for a full node with conflict-free unit-stride and stride-2 access from all thirty-two processors simultaneously, higher strides and list access helped by the short bank cycle. Capacity is 8 GB a node in IPSJ's table, 16 GB a frame in van der Steen's, and 32 GB in the SDRAM SX-4A, which trades to sixteen processors a frame. Between nodes, the IXS is a nonblocking fibre-channel crossbar: 8 GB/s in and 8 GB/s out per node, 128 GB/s bisection at sixteen nodes, global hardware addressing and global communication registers giving one system image. Arbitration policy, crossbar internal structure and queue depths are not published in the sources read.
+
+**Trace:**  Request: All thirty-two processors issue vector loads; each holds its own 16 GB/s crossbar port, so no processor waits for a shared bus. Bank spread: Stride-2 addresses land in distinct banks across the SSRAM array; the two-clock bank cycle keeps every stream conflict-free. Sustain: The node delivers its full 512 GB/s, eight bytes per flop, while scalar cache traffic and XMU transfers run alongside. Cross the IXS: A halo exchange to a neighbouring node leaves through the node's 8 GB/s IXS output channel while the input channel receives concurrently. Synchronise: Global communication registers in the IXS carry the barrier, so sixteen nodes present one machine to SUPER-UX and MPI/SX, at crossbar rather than memory speed.
+
+**Bottleneck relieved / created:** Relieves the SX-3's halved-port sharing: every processor now owns a full-rate port and the memory system is provisioned at eight bytes per flop, which is why dense linear algebra sustains mid-ninety percent efficiency. Creates the two-level cliff: cross-node bandwidth per processor falls to a quarter of a GB/s a direction at full build, and SSRAM capacity per processor, a quarter to half a GB, is small, pushing large working sets into the XMU or the SDRAM SX-4A. The architecture wins when the working set fits a node and loses when it must live across the IXS.
+
+**Governing numbers:** 32 processors a node, 16 nodes, 512 maximum; 16 GB/s per processor, 512 GB/s a node, over 8 TB/s aggregate at full build; up to 1024 SSRAM banks, 4 Mbit 15 ns parts, two-clock bank cycle; main memory 8 to 16 GB a node, 32 GB SX-4A frame; IXS 8 GB/s each direction a node, 128 GB/s bisection, 192 GB/s node memory to I/O at full build; XMU 32 GB a node at 16 GB/s.
+
+**Sources:** Hammond, Loft and Tannenbaum, NCAR SX-4 paper, sections 2, 2.2, 2.3 and 2.5; TOP500 report chapter NEC SX-4 Series, netlib, November 1995; van der Steen SX-4 survey for SX-4A and SX-4B model table; IPSJ Computer Museum SX-4 page for capacity table.
+
+**Down to the primitives (Level-3)**
+
+#### The eight-chip vector unit, down to primitives
+
+The vector unit decomposes into register files, pipeline datapaths and the crossbar that gangs eight chips into one architectural machine. Parameters are given only where the sources publish them; depths, widths and counts below are the published ones, and unpublished parameters are named as such.
+
+- Vector register files (operational and data): Eight operational and sixty-four data registers of 256 64-bit elements per processor, physically sliced as 32-element register files on each of the eight pipeline chips. The data registers are the traffic-reducing primitive, a compiler-managed vector cache; port counts are not published.
+
+- Multiplier and adder pipeline arrays: Eight multiply and eight add/shift pipes, one pair per set, each emitting a result per 8 ns cycle. Concurrent operation of both arrays is the 2 GFLOPS peak; stage counts and latencies are not published.
+
+- Divide and logical pipelines: Eight divide and eight logical pipes complete each set of four. A divide running beside add and multiply can exceed the peak rating, which is why the rating counts only add and multiply; divide latency and throughput are not published.
+
+- On-processor crossbar: Joins the eight pipeline chips so register slices and pipe sets present one 256-element machine and results can reach the data registers. Its width, staging and arbitration are not published.
+
+- Scalar register file and caches: The superscalar scalar unit carries 64 KB data and 64 KB instruction caches and an 8 KB instruction buffer; scalar register count is reported as 128 in secondary material only and is not asserted here. Cache associativity and line size are not published.
+
+- Issue and control FSMs: The issue unit initiates one to four instructions a clock, two sustained, with branch prediction, data prefetch and out-of-order execution control. Predictor size, reorder structure and queue depths are not published.
+
+- Communication registers: Per-processor synchronisation registers with test-set, store-and, store-or and store-add operations, plus a chassis set for the operating system. They are the atomic-operation primitive for in-node parallel work; their count is not published.
+
+- Format-conversion datapaths: Hardware for IEEE 754, Cray and IBM floating-point formats at identical speed, selected per program at compile time, with 32 and 64-bit vector operands and 8 to 128-bit scalar operands. The conversion logic structure is not published.
+
+Primitive vocabulary matches the wiki primer: register files, pipeline arrays, crossbar, caches, FSM controllers and atomic registers. Anything deeper, stage counts, ports, predictor geometry, is unpublished in the sources read and is stated as such rather than filled in.
+
+#### Node crossbar, SSRAM and IXS, down to primitives
+
+The memory system decomposes into a crossbar switch, SRAM banks, address-mapping logic and the fibre-channel internode switch. Published parameters are the port rates, bank counts and part sizes; internal switch structure is not published.
+
+- Nonblocking crossbar switch: Connects up to thirty-two processor ports, 16 GB/s each, to the memory banks without internal blocking, 512 GB/s aggregate. Switch radix staging and arbitration are not published; nonblocking is the published property.
+
+- SSRAM banks: Up to 1024 banks of 64-bit synchronous SRAM from 4 Mbit 15 ns components, two-clock bank cycle. Banking is the primitive that makes unit-stride and stride-2 streams from thirty-two processors conflict-free; the exact bank count per capacity is configuration-dependent in the sources.
+
+- Address interleave and page mapping: Real-memory operation with page-mapped addressing and no demand paging, so load modules need not be contiguous and memory compaction is unnecessary. Interleave granularity and page size are not published.
+
+- XMU DRAM banks: 60 ns 16 Mbit DRAM components forming up to 32 GB a node at 16 GB/s, directly mappable under Fortran arrays. Bank organisation and refresh structure are not published.
+
+- IXS crossbar and fibre channels: A nonblocking internode crossbar over fibre channel, 8 GB/s in and out per node, 128 GB/s bisection at sixteen nodes. Channel encoding, buffering and credit structure are not published.
+
+- Global communication registers: Internode synchronisation registers inside the IXS, the cross-node counterpart of the per-processor communication registers, enabling efficient software synchronisation across the single system image. Count and width are not published.
+
+- I/O channel engines: Up to four I/O processors at 1.6 GB/s each run HIPPI and fast wide SCSI-2 channels asynchronously as independent engines, with the IOX multiplexer concentrating lower-speed channels into HIPPI. Queue depths are not published.
+
+- Credit and flow-control counters: Named as the standard construction only: any crossbar and channel system of this shape needs flow control between ports, but no credit scheme, counter width or buffer depth is published for the SX-4, and none is claimed.
+
+Crossbar, SRAM banks, DRAM banks, channel engines and atomic registers are the shared vocabulary; where NEC published only the property, nonblocking, conflict-free, single system image, the entry claims the property and not an invented mechanism.
+
+**Down to the gates (Level-4)**
+
+#### The eight-chip vector unit, down to the gates
+
+Gate-level decomposition of the vector unit primitives. Everything below the published block structure is textbook-standard CMOS construction, labelled as such; NEC's cell designs, transistor counts per chip beyond IPSJ's about four million, and pipeline staging are not published and are not claimed as chip facts.
+
+- Vector register file cells: Textbook-standard: a multiport register file is built from latch or SRAM-like storage cells, a 6T SRAM cell being six transistors, with row decoders, write drivers and column muxes per read port. The SX-4's cell and port design are unpublished.
+
+- Floating-point multiplier array: Textbook-standard: a double-precision multiplier is a partial-product AND array feeding a Wallace or Dadda adder tree of full adders, each full adder two half adders of XOR, AND and OR gates, with pipeline registers between stages. NEC's array form and stage count are unpublished.
+
+- Floating-point adder pipeline: Textbook-standard: exponent compare and alignment barrel shifter, a wide carry-lookahead or carry-select adder of full-adder cells, normalisation shifter and rounding incrementer, separated by D flip-flop pipeline registers of roughly twenty to twenty-eight transistors each in a standard-cell library. NEC's adder form is unpublished.
+
+- Divide and logical pipes: Textbook-standard: division is iterative shift-subtract or SRT recurrence hardware, comparators and multiplexers around an adder, or reciprocal approximation with multiplier correction; logical pipes are wide AND, OR, XOR and NOT gate arrays. Which divide form NEC used is unpublished.
+
+- Crossbar mux trees: Textbook-standard: each crossbar output is a wide multiplexer, transmission-gate legs at two transistors per input leg or a NAND and NOR tree, driven by arbiter FSMs of cross-coupled latch stages. The SX-4 crossbar's mux form and arbitration are unpublished.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells with row decoder priority trees, column multiplexers and differential sense amplifiers, tag arrays beside data arrays and comparator trees for hit detection. The scalar caches' associativity and cell design are unpublished.
+
+- Issue, prediction and reorder control: Textbook-standard: branch predictors are SRAM tables of two-bit saturating counters, each counter two D flip-flops with increment and decrement gates; issue and out-of-order control are FSMs and priority encoders over ready bits. Sizes and structures for the SX-4 are unpublished.
+
+- CMOS leaf gates: Textbook-standard: NAND2 is four transistors, NOR2 four, an inverter two, a transmission gate two, a D flip-flop two cross-coupled latch stages. These counts describe generic CMOS construction in the 0.35 micron generation, not NEC's library, whose cells are unpublished.
+
+Level-4 here is deliberately generic: the published facts stop at chips, pipes, registers and caches, so every gate and transistor statement is labelled textbook-standard construction of that primitive, never a fact about NEC's silicon.
+
+#### Node crossbar, SSRAM and IXS, down to the gates
+
+Gate-level decomposition of the memory-system primitives, again textbook-standard CMOS construction below the published structure. SSRAM and DRAM part internals are the component vendors' standard cells; NEC's switch and channel logic designs are unpublished.
+
+- Crossbar switch fabric: Textbook-standard: a thirty-two-port crossbar is output multiplexer trees, transmission gates or NAND and NOR mux trees per output bit, with request arbiters built from priority-encoder gate trees and grant latches. Whether NEC staged the switch is unpublished.
+
+- SSRAM cell array: Textbook-standard: synchronous SRAM is 6T cells, six transistors a bit, with row decoders, column muxes, sense amplifiers and input and output pipeline registers clocked at the interface. The 4 Mbit 15 ns parts' internal organisation is the component standard, not an NEC disclosure.
+
+- Bank decode and interleave logic: Textbook-standard: address bits feed decoder trees of NAND and NOR gates with inverters, one-hot bank selects, and comparator logic for page mapping. The interleave mapping itself is unpublished beyond the conflict-free stride guarantee.
+
+- XMU DRAM array: Textbook-standard: a DRAM bit is one transistor and one capacitor, with row decoders, sense amplifiers that double as row buffers, column muxes and refresh counters. The 16 Mbit 60 ns parts follow that standard construction; NEC's controller design is unpublished.
+
+- Fibre-channel link logic: Textbook-standard: serial links are shift registers of D flip-flops, encoder and decoder FSMs, and synchroniser flip-flop pairs crossing clock domains; the optical transceiver itself is analogue and does not decompose into gates. NEC's link implementation is unpublished.
+
+- Communication register atomics: Textbook-standard: test-set and store-and, or and add are a register file cell with read-modify-write gating, AND, OR and adder logic in the write path and an arbiter serialising requesters. Widths and counts in the SX-4 are unpublished.
+
+- I/O channel FIFOs: Textbook-standard: a channel FIFO is a register or SRAM array with write and read pointer counters, binary or Gray-code, and full and empty comparators. HIPPI channel buffer depths in the SX-4 are unpublished, so no depth is claimed.
+
+- Clock and synchroniser cells: Textbook-standard: clock distribution is inverter buffer trees, and asynchronous channel crossings use two-flop synchronisers. The 8 ns system clock tree and its skew budget are unpublished.
+
+As with the vector unit, gate and transistor statements are generic CMOS construction of each primitive. The chip-specific published facts are the rates, bank and part sizes and the nonblocking and conflict-free properties, and the entry keeps the two apart.
+
+**Key numbers**
+
+- Announced November 1994, first shipped 1995; upward compatible from SX-3R, enhancements for scalar, short-vector and parallel processing
+
+- Doubly parallel: 1 to 32 processors per shared-memory node (SX-4/p), up to 16 nodes via IXS, 512 processors and about 1 TFLOPS peak maximum configuration
+
+- Per processor 2 GFLOPS at 8 ns (125 MHz); node peak 64 GFLOPS; SX-4B models 8.8 ns, 0.9 to 1.8 GFLOPS; SX-4A SDRAM model 16 processors per frame
+
+- Vector unit: eight pipeline VLSI chips, 32 pipes in eight sets of add/shift, multiply, divide, logical; 8 operational + 64 data vector registers x 256 64-bit elements
+
+- Scalar unit: superscalar RISC, 64 KB data cache, 64 KB instruction cache, 8 KB instruction buffer, two instructions issued per clock, branch prediction and out-of-order execution
+
+- Node memory: nonblocking crossbar, 16 GB/s per processor, 512 GB/s per full node, SSRAM main memory 8 to 16 GB per node, 32 GB in SX-4A; conflict-free unit and stride-2 access
+
+- IXS internode crossbar: 8 GB/s per node each direction, 128 GB/s bisection at sixteen nodes, global hardware addressing and communication registers, single system image
+
+- Extended memory to 32 GB DRAM per node at 16 GB/s; up to four I/O processors at 1.6 GB/s, HIPPI and fast wide SCSI-2 channels
+
+- 0.35 micron CMOS, about four million transistors per LSI (IPSJ), air cooled, power and space to one-tenth of previous models; SX-4/32 about 123 kVA
+
+- Measured: SX-4/32 TOP500 June 1996 rank 10, last shared-memory vector system in the top ten; 122.2 GFLOPS on 64 processors reported at 95 percent efficiency; SUPER-UX, Fortran 90, HPF, MPI/SX
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the doubly parallel node-plus-IXS shape, CMOS air-cooled vector processors multiplied instead of exotic logic accelerated, eight bytes per flop of in-node bandwidth, the eight operational plus sixty-four data register split, three floating-point formats in hardware, and a thousandfold compatible range from departmental SX-4B to the 512-processor maximum. Limits and tradeoffs: per-processor peak fell to a third of the SX-3R's and scalar speed, about 100 MFLOPS by one contemporary account, remained twenty to a hundred times below vector speed, so scalar code had to be avoided; SSRAM capacity per processor was small and bulky, forcing the SDRAM SX-4A compromise; the IXS cliff made multi-node scaling a distributed-memory problem wearing a single-system-image coat; and the catalogue teraflops system was never installed at full size, the largest known reaching about 128 processors. Lineage: upward compatible from the SX-3R, it set the template for the SX-5 of 1998, the SX-6 nodes of the Earth Simulator and every SX since, with the register split surviving until the SX-Aurora. One-line summary: the SX-4 traded clock for count in CMOS and invented the doubly parallel shape Japanese vector computing lived in for two decades.
+
+**Honesty / disputes**
+
+Honesty and disputes: the 1 TFLOPS figure is the peak of the maximum 512-processor configuration, not an achieved installation; claims that the SX-4 was the first supercomputer to achieve a teraflops are not asserted, since the largest installed systems are reported near 128 processors. TOP500 June 1996 lists SX-4/32 Rmax 66.53 GFLOPS above its 64.00 Rpeak, and SX-4/16 similarly above peak, while November 1995 and later lists give about 60.7 to 61.8 for the /32; the entry reports the rank and flags the inconsistency rather than picking silently. Main-memory maxima differ by source and date, 8 GB a node in IPSJ's table, 16 GB a frame for the SSRAM model and 32 GB for the SDRAM SX-4A in van der Steen's, and bank counts appear as 256 in the TOP500 report and up to 1024 in the NCAR paper; both are kept as configuration-dependent. The operating system is SUPER-UX in the NCAR paper and NEC material and EWS-UX/V in van der Steen's table and TOP500 listings. The benchmarked NCAR system ran a 9.2 ns clock in February 1996 while its table still lists 2 GFLOPS peak, and TOP500 system data elsewhere lists 250 MHz processors against the 125 MHz cycle; neither is resolved here. Sales of 134 systems in three years and the short-vector crossover near eight elements rest on lecture and secondary extracts only. Pipeline stages, latencies, chaining, mask geometry, arbitration, queue depths and all cell designs are unpublished in the sources read; Level-4 content is textbook-standard CMOS construction, labelled as such.
+
+**Fact records**
+
+86 fact records appended to fact-records.json in the same run ({'disputed': 7, 'verified': 64, 'unverifiable': 14, 'corrected': 1}); sources read live: IPSJ Computer Museum SX-4 page and timeline, Hammond/Loft/Tannenbaum NCAR SX-4 paper, TOP500 report NEC SX-4 Series chapter and November 1995 report table, van der Steen SX-4 survey, TOP500 June 1996 list, NEC SX-Aurora architecture page; search extracts only for shipment month, sales, largest-installed and successor figures; 1 TFLOPS corrected to maximum-configuration peak, TOP500 June 1996 Rmax-above-Rpeak and memory/bank/OS/clock disputes kept visible.
+
+### Hitachi S-820 — Single-Vector-Engine Supercomputer (1987)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The Hitachi S-820, announced in July 1987 and first shipped in December 1987, was Hitachi's second-generation vector supercomputer and, on the IPSJ Computer Museum's account, the world's fastest single vector processor of its moment: more than three times the speed of its S-810 predecessor from one processor, with a 3 GFLOPS maximum computational rate on the top S-820/80. It kept the S-810 architecture, a separate scalar and vector processor running in parallel, and won its speed from device technology: a 4 ns vector cycle, the fastest vector clock then made, an 8 ns M-series mainframe scalar processor, and a custom logic-in-memory chip for the vector registers, 7 Kbit of 2.5 ns SRAM with 2,500 gates of logic on one die. Thirty-two vector registers of 512 64-bit elements and sixteen mask registers feed four add/logical and four multiply-add pipelines plus divide and mask units, through four load and four load/store pipes delivering 16 GB/s from up to 512 MB of fast main storage. Behind that sits up to 12 GB of DRAM extended storage with, a world first for a supercomputer, a directly attached video output mechanism for visualising results, all air-cooled in a dense 3D frame that installed like a mainframe.
+
+Why it matters: the S-820 is the purest statement of the single-vector-engine bet. While Cray multiplied processors and NEC and Fujitsu prepared parallel second generations, Hitachi kept one vector engine and made it the fastest single vector processor in the world, more than three times its predecessor, by attacking the register file and the clock rather than the architecture. The logic-in-memory vector-register chip, SRAM and logic on one die at 2.5 ns, is an early, concrete instance of putting compute at the storage it feeds, and the vector linking scheme, starting the next chain before the previous one finished, attacked the startup overhead that limited short vectors. It was also the first supercomputer with a video output mechanism, visualising data straight from extended storage, a feature Hitachi carried into the S-3800. Its limits define the era's turn: one processor only, a 512 MB ceiling on fast memory, memory bandwidth that could not keep every functional unit busy, no exports, and within two years Fujitsu's VP2000 and NEC's parallel SX-3 had moved the peak elsewhere. Japan registered the S-810 and S-820 together in 2009 as its earliest domestic supercomputers.
+
+**Building blocks**
+
+- Scalar processor (M-series mainframe): The control and scalar half of the machine. Based on Hitachi's M-series mainframes, it cycles at 8 ns, twice the vector cycle, runs mainframe-compatible scalar code and the operating system, and starts and coordinates the vector processor. Link and signal functions were added so scalar and vector units could genuinely run in parallel rather than taking turns, the S-820's answer to Amdahl's law on codes that were only 70 to 90 percent vectorised.
+
+- Vector arithmetic pipelines: Where the flops are. Four fully segmented add/logical pipelines deliver 1 GFLOPS and four multiply-add pipelines 2 GFLOPS on the 4 ns cycle, with single divide and mask pipelines beside them. Concurrent add and multiply-add give the 3 GFLOPS theoretical maximum; the 2 GFLOPS theoretical peak rating counts less of that concurrency, and which number headlines the machine is disputed between sources to this day.
+
+- Logic-in-memory vector-register chips: The signature block. Thirty-two vector registers of 512 64-bit elements and sixteen mask registers are built from a custom chip combining 7 Kbit of 2.5 ns SRAM with 2,500 gates of logic, seventy-two chips to a vertically mounted board. Putting logic in the register memory itself is what let the register file keep up with a 4 ns cycle and more than triple the S-810's speed without changing the architecture.
+
+- Load/store pipes and vector linking: The operand supply and the startup-overhead fix. Four load pipes and four load/store pipes each transfer one word per 4 ns cycle, up to eight loads or four loads and four stores at once, 16 GB/s between main storage and registers. The vector processor linking scheme starts the next vector chain before the previous chain completes, cutting the dead time between vector instructions that throttles short vectors.
+
+- Main storage (fast SRAM): Up to 512 MB of static RAM with 20 ns access, deliberately small and fast: Hitachi emphasised memory speed over capacity. Two words per pipeline per vector cycle give the 16 GB/s peak, respectable for 1987 yet, as the TOP500 report puts it, not enough to keep all functional units busy, so register reuse and the compiler decide sustained rate.
+
+- Extended storage and video output: Up to 12 GB of DRAM behind the main storage, absorbing swapping and reducing I/O overhead so the small fast memory does not stall the engine. Directly attached to it is a video output mechanism for visualising processed data, the first on any supercomputer, later carried into the S-3800 as real-time animation. Compute, storage and display were one system, not a processor plus peripherals.
+
+- I/O processor and channels: A mainframe-style I/O processor, shared with Hitachi's general-purpose line, driving up to 64 channels at 288 MB/s aggregate. It keeps datasets moving into extended storage while the scalar and vector processors compute, part of why the machine installed and operated like the mainframes its finance and manufacturing buyers already ran.
+
+- Software stack and air-cooled frame: FORT77/HAP, a vectorising Fortran that handled IF statements, recurrences, gather/scatter and loop restructuring, under the VOS3/HAP/ES vector control program, with UNIX coexistence reported on later low-end models. Physically a 3D structure frame with vertical backplane and vertically mounted boards, cooled by underfloor air blown bottom to top: world-class performance per installation area with mainframe-like facilities.
+
+**The piece that makes it special**
+
+The piece that makes the S-820 special is the logic-in-memory vector-register chip: 7 Kbit of 2.5 ns SRAM and 2,500 gates of logic on one custom die, seventy-two to a board, building a register file of thirty-two 512-element registers fast enough to feed eight arithmetic pipelines on a 4 ns cycle. Every other vendor widened or multiplied processors; Hitachi kept the S-810 architecture and a single vector engine, and won the world's fastest single-vector-processor title by making the storage at the centre of the machine custom silicon. The supporting ideas point the same way: vector linking to hide chain startup, extended storage with the first supercomputer video output attached directly to it, and an air-cooled 3D frame that made the result installable like a mainframe. It is near-memory compute, 1987 style, before the term existed.
+
+**The architecture**
+
+The architecture separates scalar and vector processing, as on the S-810, and runs the two in parallel. The scalar processor, based on Hitachi's M-series mainframes, cycles at 8 ns, half the vector rate, with floating add in two or three cycles, multiply in three or four and divide improved to 168 ns; link and signal functions coordinate simultaneous operation with the vector unit, which the scalar side starts as a distinct vector instruction stream. The vector processor cycles at 4 ns, 250 MHz, then the fastest vector clock made, edging the CRAY-2's 4.1 ns. It holds 32 vector registers of 512 64-bit words and 16 vector mask registers. Computation sits in four arithmetic units: add/logical and multiply-add, each four fully segmented pipelines rated 1 and 2 GFLOPS, and single divide and mask pipelines; run together the add and multiply-add units give the 3 GFLOPS theoretical maximum, against a 2 GFLOPS theoretical peak rating that excludes part of that concurrency, a distinction the sources themselves draw and dispute. Four load pipes and four load/store pipes each move one 8-byte word per 4 ns cycle, up to eight loads or four loads and four stores at once, 16 GB/s between main storage and registers, two words per pipeline per cycle; the TOP500 report notes this was still not enough to keep all functional units busy, and strided access ran at about half the contiguous rate, worse under bank conflicts. Main storage tops out at 512 MB of fast static RAM with 20 ns access; extended storage adds up to 12 GB of DRAM for swapping, with the video output attached directly to it. An I/O processor in the mainframe style drives up to 64 channels at 288 MB/s aggregate. Models scale by installed pipelines: S-820/80 at 3.0 GFLOPS and S-820/60 at half that came first, lower models followed. The frame is a vertical-backplane 3D structure, boards of seventy-two vector-register chips mounted vertically, cooled by underfloor air blown bottom to top, so installation resembled a mainframe's and buyers included finance and manufacturing as well as universities.
+
+**How work flows through it**
+
+- Compile and split: FORT77/HAP vectorises inner loops, including IF statements, first-order recurrences and gather/scatter, leaving scalar code for the M-series processor and vector streams for the vector processor.
+
+- Scalar runs, vector launches: The 8 ns scalar processor executes control and scalar work and starts the vector processor on its instruction stream; link and signal functions keep the two coordinated while both run.
+
+- Load the registers: Four load and four load/store pipes stream operands from main storage into the 512-element vector registers at up to 16 GB/s, eight words a cycle, strided access at about half the contiguous rate.
+
+- Compute in parallel pipes: Four add/logical and four multiply-add pipelines, plus divide and mask units, work elementwise across the registers, up to 3 GFLOPS when add and multiply-add run concurrently.
+
+- Link the next chain: Vector linking starts the next vector chain before the previous completes, hiding startup overhead; results drain through the load/store pipes back to main storage.
+
+- Stage and visualise: Extended storage swaps datasets behind the 512 MB main storage, the I/O processor moves data over up to 64 channels, and the video output renders results straight from extended storage.
+
+**Inside the signature blocks (Level-2)**
+
+#### The single vector engine: pipelines, registers and linking
+
+**Internal organisation:** One vector processor on a 4 ns cycle holds 32 vector registers of 512 64-bit elements and 16 vector mask registers. Arithmetic is four units: add/logical and multiply-add, each four fully segmented pipelines rated 1 and 2 GFLOPS, and divide and mask, one pipeline each; IPSJ counts up to eight vector elementwise pipelines, the add and multiply-add sets. Four load pipes and four load/store pipes connect registers to main storage, each moving one word per cycle, up to eight loads or four loads plus four stores concurrently. The scalar processor, 8 ns and M-series based, starts the vector stream and coordinates through link and signal functions; vector linking overlaps successive chains. Pipeline stage counts and chaining rules beyond linking are not published in the sources read.
+
+**Trace:**  Launch: The scalar processor issues the vector stream start and continues scalar work; link and signal functions coordinate the two units running in parallel. Load: Load pipes stream B, C, D and E from main storage into vector registers, eight words per 4 ns cycle at best, 512 elements per register strip. Multiply-add: Four multiply-add pipelines emit two flops per pipe per cycle, 2 GFLOPS, with the four add/logical pipelines able to add a further 1 GFLOPS concurrently on independent work. Link: Before the chain drains, vector linking starts the next chain, cutting startup dead time; measured short-vector performance improved 2.5 to 3 times over the S-810. Store: Results return through the four load/store pipes; at 16 GB/s total the memory side, not the pipes, bounds sustained rate, and strided access halves it.
+
+**Bottleneck relieved / created:** Relieves: the single-engine throughput ceiling, more than tripling the S-810 and beating the NEC SX-2 by nearly two to one on highly vectorised codes, with the fastest vector clock then made. Creates: a memory-bandwidth bottleneck, 16 GB/s against 3 GFLOPS of arithmetic, so operand reuse in the 32 large registers and compiler quality govern real speed, and a parallelism ceiling, one processor while rivals went multiprocessor.
+
+**Governing numbers:** 4 ns vector cycle, 250 MHz; 8 ns scalar; 32 registers x 512 elements, 16 mask registers; 4+4 arithmetic pipelines, 1 plus 2 GFLOPS, divide and mask single; 4 load and 4 load/store pipes, 16 GB/s; short-vector gain 2.5 to 3x over S-810; LANL simple-loop peak measured 982 MFLOPS on multiply-add form at length 1000.
+
+**Sources:** Eoyang, Mendez and Lubeck, The Birth of the Second Generation: The Hitachi S-820/80, Supercomputing 1988 (LANL report, architecture section and tables); IPSJ Computer Museum HITAC S-820 page (pipelines, linking, register chip); TOP500 report chapter on Hitachi (pipe and bandwidth account).
+
+#### Logic-in-memory registers and the storage hierarchy
+
+**Internal organisation:** The register file is built from a custom chip containing 7 Kbit of 2.5 ns SRAM and logic elements with 2,500 gates, seventy-two chips on each vertically mounted board in a 3D frame with vertical backplane, air blown from under the floor bottom to top. Behind the registers, main storage is up to 512 MB of static RAM with 20 ns access, fed at 16 GB/s; extended storage adds up to 12 GB of DRAM for swapping, reducing I/O overhead, with the video output mechanism attached directly to it. An I/O processor drives up to 64 channels at 288 MB/s. Bank organisation, register-file port counts and the main-to-extended bandwidth are not cleanly published in the sources read; the LANL diagram labels are partly illegible in the copy fetched.
+
+**Trace:**  Stage: The I/O processor lands the dataset in extended storage, up to 12 GB of DRAM, without occupying the 512 MB main storage. Promote: Working arrays move into main storage and stream through the eight memory pipes into the vector registers, whose 2.5 ns SRAM keeps pace with the 4 ns cycle. Compute: Pipelines work from registers; operands that must return to main storage pay the 16 GB/s ceiling, so the compiler keeps reuse in the 32 registers. Swap: Intermediate results spill to extended storage instead of disk, cutting I/O overhead between vector phases. Visualise: The video output reads processed data directly from extended storage and renders it, the first such mechanism on a supercomputer.
+
+**Bottleneck relieved / created:** Relieves: the register-file speed wall and the capacity wall at once, 2.5 ns logic-in-memory registers for the cycle time and 12 GB of extended storage behind a deliberately small 512 MB fast memory. Creates: a two-level capacity cliff, working sets beyond 512 MB pay extended-storage latency, and a cost wall, fast bipolar-class storage was expensive, one reason the machine stayed single-processor and domestic.
+
+**Governing numbers:** Register chip 7 Kbit SRAM, 2.5 ns access, 2,500 gates, 72 chips per board; main storage 512 MB maximum, 20 ns access; extended storage 12 GB maximum DRAM; memory bandwidth 16 GB/s, 2 words per pipe per cycle; I/O 64 channels, 288 MB/s; air cooling bottom to top.
+
+**Sources:** IPSJ Computer Museum HITAC S-820 page (register chip, extended storage, video, frame, cooling); Eoyang et al. 1988 (memory sizes, access times, I/O); National Museum of Nature and Science registration 00042 (video first, 3 billion operations per second).
+
+**Down to the primitives (Level-3)**
+
+#### The single vector engine, down to primitives
+
+The vector engine decomposed into the primitives it is built from. Parameters are given only where the sources publish them; queue depths, arbitration and pipeline stage counts are not published and are not invented here.
+
+- Vector register files: Thirty-two registers of 512 64-bit elements, the operand store every pipeline reads and writes; built from logic-in-memory chips rather than a standard register-file macro. Port counts are not published.
+
+- Mask registers: Sixteen vector mask registers holding per-element predicates for conditional vector operations, written by the mask pipeline and read by arithmetic and memory pipes. Element width of the mask store is not published.
+
+- Multiplier and adder pipeline arrays: Four multiply-add pipelines, each a segmented multiplier feeding an adder, two flops per pipe per 4 ns cycle for 2 GFLOPS; four add/logical pipelines beside them for 1 GFLOPS. Segment counts are not published.
+
+- Divide and mask pipelines: Single fully segmented pipelines for divide and for mask generation, the low-throughput operations kept off the main arithmetic sets. Latencies are not published.
+
+- Load and load/store pipe queues: Four load pipes and four load/store pipes, each transferring one word per cycle, up to eight loads or four loads and four stores concurrently; the queues that order memory requests behind them are not published.
+
+- Address generators and stride logic: Per-pipe address generation for contiguous, strided and gather/scatter access; strided rate measured at about half contiguous, degrading further under bank conflicts. Bank count is not published.
+
+- Chain-linking control FSM: The vector linking controller that starts the next vector chain before the previous completes, plus link and signal handshake with the scalar processor. Its state encoding and queue depth are not published.
+
+- Scalar-vector synchronisation registers: Link and signal coordination between the 8 ns scalar processor and 4 ns vector processor, the clock-domain crossing of the machine. Synchroniser structure is not published.
+
+Primitive vocabulary matches the Basic blocks primer. Where a parameter is absent above, the primary sources read do not publish it; nothing has been filled in from other vector machines.
+
+#### Register chips and storage hierarchy, down to primitives
+
+The storage side decomposed into primitives: the custom register chip, the fast main storage, the DRAM extended storage and the paths between them. Unpublished parameters are stated as such.
+
+- Logic-in-memory SRAM array: 7 Kbit of 2.5 ns SRAM on the custom vector-register chip, the storage primitive at the heart of the register file; organisation into words and ports is not published.
+
+- On-chip logic block: 2,500 gates of logic sharing the register chip die, the compute-at-memory element that distinguishes the design; its exact function split is not published in the sources read.
+
+- Board-level register assembly: Seventy-two register chips per vertically mounted board in the 3D frame, the packaging primitive that keeps register wiring short at 4 ns. Board count is not published.
+
+- Main-storage SRAM banks: Up to 512 MB of static RAM, 20 ns access, banked to sustain eight words per cycle; bank count, interleave factor and conflict policy are not published.
+
+- Extended-storage DRAM array: Up to 12 GB of DRAM for swapping behind main storage; device size and refresh organisation are only partly legible in the LANL copy and are not asserted.
+
+- Memory pipe multiplexers: Selection logic steering eight pipe streams between registers and storage banks, two words per pipe per cycle at peak. Arbiter policy is not published.
+
+- Video output scanout path: Direct read path from extended storage to the video output mechanism, rendering processed data without a host round trip. Resolution and refresh parameters are not published.
+
+- Channel controllers: Up to 64 I/O channels under the mainframe-style I/O processor, 288 MB/s aggregate, staging data into extended storage. Per-channel buffering is not published.
+
+The register chip figures, storage capacities and channel counts are published; internal organisation below that level is not, and is labelled unpublished rather than reconstructed.
+
+**Down to the gates (Level-4)**
+
+#### The single vector engine, down to the gates
+
+Each Level-3 primitive broken into gates and transistors. Constructions below are textbook-standard for the primitive and are labelled as such; they are not claimed as Hitachi's cell designs, which are not published in the sources read. No transistor counts are claimed for Hitachi cells beyond the published 2,500-gate logic figure on the register chip.
+
+- Vector register file cells: Textbook-standard: an SRAM register file is 6T cells, two cross-coupled inverters plus two access transistors, with row decoders, column muxes and sense amplifiers; a flip-flop register file is master-slave D latches of cross-coupled NAND or NOR gates. Which cell Hitachi used inside the 7 Kbit array is not published.
+
+- Mask register storage: Textbook-standard: one latch or SRAM bit per element, written through a demux from the mask pipeline and read as a wide predicate word gating each pipeline lane through AND gates.
+
+- Multiplier array: Textbook-standard: partial products from AND gates summed by a tree of full adders, each full adder two half adders of XOR, AND and OR gates, with pipeline registers of D flip-flops between segments; the final adder is a carry-lookahead or carry-select network of generate and propagate gates.
+
+- Adder and logical pipelines: Textbook-standard: floating add is exponent compare by subtractor and comparator, alignment by barrel shifter of mux stages, mantissa add by carry-lookahead adder, normalise by leading-zero priority encoder and shifter; logical ops are per-bit AND, OR, XOR gate rows selected by muxes.
+
+- Divide pipeline: Textbook-standard: iterative or SRT division is a recurrence of add/subtract rows with quotient-digit selection by comparators and muxes, or a reciprocal approximation from a small ROM or PLA refined by multiplier iterations. Hitachi's algorithm is not published.
+
+- Address generators: Textbook-standard: stride addition is a binary counter-adder, index vectors come from the register file through muxes, and bank selection is low address bits decoded by AND-OR decoder trees.
+
+- Linking control FSM: Textbook-standard: a state register of D flip-flops with next-state combinational logic of NAND/NOR gates, issuing start signals through AND-OR gating; handshakes are set-reset latches of cross-coupled NOR gates.
+
+- Clock-domain synchronisers: Textbook-standard: two-flop synchronisers, cascaded D flip-flops clocked in the receiving domain, between the 8 ns scalar and 4 ns vector clocks; because the clocks are harmonically related, phase-aligned transfer is also possible, and which Hitachi used is not published.
+
+Gate and transistor constructions are the generic textbook forms of each primitive, labelled as such; the only Hitachi-specific silicon numbers claimed are the published register-chip SRAM size, access time and gate count.
+
+#### Register chips and storage hierarchy, down to the gates
+
+The storage primitives at gate and transistor level, textbook-standard constructions labelled as such, with Hitachi-specific claims limited to published figures.
+
+- 7 Kbit SRAM array: Textbook-standard: 6T cells of two cross-coupled inverters and two access transistors, row decoder as AND-OR tree, bitlines precharged by PMOS devices, column muxes of transmission gates, two transistors per leg, and cross-coupled sense amplifiers. The 2.5 ns access time is Hitachi's published figure; the cell design is not.
+
+- 2,500-gate logic block: Textbook-standard: random logic reduces to NAND and NOR gates, four transistors for NAND2 and NOR2 in CMOS, or emitter-coupled pairs in bipolar ECL; which family the register chip logic used is not published in the sources read, so no transistor count is derived from the gate count.
+
+- Main-storage SRAM banks: Textbook-standard: the same 6T cell array scaled to 512 MB, with bank decoders, output mux trees and sense amplifiers; 20 ns access implies deep pipelining or interleaving across banks, organisation unpublished.
+
+- Extended-storage DRAM: Textbook-standard: 1T1C cells, one access transistor and one storage capacitor per bit, row activation, charge-sharing sense amplifiers of cross-coupled inverters, and refresh counters with row-address multiplexers. Device parameters are not asserted.
+
+- Pipe multiplexers and arbiters: Textbook-standard: wide muxes are transmission-gate trees or NAND/NOR select logic, arbiters are priority-encoder chains of AND-OR gates or round-robin token rings of D flip-flops. Hitachi's policy is not published.
+
+- Video scanout logic: Textbook-standard: address counters of toggle flip-flops sequencing extended-storage reads, shift registers serialising pixel data, and DAC or digital output drivers; format parameters are not published.
+
+- Channel controller FSMs: Textbook-standard: per-channel state machines of D flip-flops and next-state gates, byte counters, and FIFO buffers of register arrays with pointer counters and full/empty comparators.
+
+- Air-cooled 3D packaging: Not a gate-level primitive: vertical backplane, vertically mounted boards of seventy-two register chips, underfloor air bottom to top. The electrical consequence, short register wiring, is architectural; no cell-level claim is made.
+
+Textbook-standard constructions throughout; Hitachi-specific numbers are only those published: 7 Kbit, 2.5 ns, 2,500 gates, 72 chips per board, 512 MB, 20 ns, 12 GB, 64 channels, 288 MB/s.
+
+**Key numbers**
+
+- Announced July 1987, shipping from December 1987; second-generation successor to the S-810, more than three times its speed, world top single-vector-processor speed (IPSJ)
+
+- Models by installed pipelines: S-820/80 3.0 GFLOPS maximum and S-820/60 1.5 GFLOPS first; S-820/40 750 MFLOPS and S-820/20 375 MFLOPS reported 1988, S-820/15 reported 1989 (lower models search-extract only)
+
+- Vector cycle 4 ns (250 MHz), fastest vector clock then made; scalar cycle 8 ns, M-series mainframe based, link and signal coordination, separate vector instruction stream
+
+- 32 vector registers x 512 64-bit elements, 16 vector mask registers; custom logic-in-memory register chip: 7 Kbit 2.5 ns SRAM plus 2,500 gates, 72 chips per board
+
+- Arithmetic: four add/logical pipelines 1 GFLOPS, four multiply-add pipelines 2 GFLOPS, single divide and mask pipelines; 3 GFLOPS theoretical maximum, 2 GFLOPS theoretical peak rating (sources dispute the headline)
+
+- Memory pipes: four load plus four load/store, one word each per 4 ns, up to 8 loads or 4 loads and 4 stores concurrently, 16 GB/s total, 2 words per pipe per cycle
+
+- Main storage to 512 MB fast SRAM, 20 ns access; extended storage to 12 GB DRAM for swapping and I/O relief, video output mechanism directly attached, a supercomputer first
+
+- Scalar timings: add 16 or 24 ns, multiply 24 or 32 ns, divide 168 ns; I/O processor to 64 channels, 288 MB/s aggregate
+
+- Measured: near twice the NEC SX-2 on highly vectorised LANL codes, scalar roughly even with SX-2 and one X-MP processor; TOP500 November 1993 S-820/80 Rmax 1.82, Rpeak 3.00 GFLOPS, S-820/60 0.91 and 1.50
+
+- Air-cooled 3D frame, vertical backplane, underfloor air bottom to top, mainframe-like installation; FORT77/HAP vectorising Fortran, VOS3/HAP/ES control program reported; S-810 predecessor, S-3800 and S-3600 successors
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a single vector engine made world-fastest by custom logic-in-memory register chips rather than by parallelism; vector linking to hide chain startup; a small fast main storage backed by large extended storage with the first supercomputer video output attached directly to it; mainframe compatibility and air-cooled, mainframe-like installation that sold beyond universities into finance and manufacturing. Limits and tradeoffs: one processor only while Cray, NEC and Fujitsu went multiprocessor, so the peak crown lasted until the VP2000 and SX-3; 512 MB of fast memory and 16 GB/s of bandwidth could not keep every functional unit busy, making sustained rate compiler-dependent; scalar speed was only even with rivals; fast storage was expensive; Hitachi did not export its supercomputers, so the machine is little known in the West. Lineage: direct successor to the S-810 with the same architecture on faster devices, predecessor to the parallel S-3800 and the S-3600, which the TOP500 report calls the S-820 design recast in more modern technology; the video visualisation idea carried into the S-3800. One-line summary: the fastest single vector engine of 1987, won at the register file.
+
+**Honesty / disputes**
+
+Honesty and disputes: the headline peak is genuinely disputed, 3 GFLOPS theoretical maximum when add and multiply-add run concurrently against a 2 GFLOPS theoretical peak rating in the LANL paper, the Kawabe article title and the TOP500 report, while IPSJ, the heritage registration and TOP500 Rpeak all say 3; one operator page reportedly says 4, extract only. The year is corrected from the backlog's 1988 to 1987, announced July and shipped December 1987, though some surveys date the series 1988 or delivery 1988. Pipeline counting varies by source: IPSJ up to eight elementwise pipelines, LANL four add/logical plus four multiply-add plus divide and mask, the TOP500 report's garbled four pipelines with two floating-point units, and a contemporary report's twelve pipes. Lower-model dates and ratings, the /15, rentals and UNIX coexistence are search-extract only. Pipeline stages, chaining rules beyond linking, bank counts, register port counts, cell designs and the main-to-extended bandwidth are not published in the sources read and are stated as such; Level-4 constructions are textbook-standard, not Hitachi cell facts.
+
+**Fact records**
+
+64 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 51, 'unverifiable': 7, 'corrected': 1}); sources IPSJ, LANL Supercomputing 1988 paper, TOP500 report and lists, heritage registration; extract-only items marked unverifiable.
+
+
+### NEC SX-5 — Parallel Vector Supercomputer with IXS Crossbar (1998)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The NEC SX-5, announced in June 1998 with first customer shipment planned for December 1998, was NEC's high-end parallel vector supercomputer: a shared-memory node of up to 16 vector CPUs, each peaking at 8 GFLOPS on a 4 ns clock, four times an SX-4 CPU, behind up to 128 GB of uniform-access SDRAM delivering 1 TB/s, 64 GB/s to each processor. Up to 32 such nodes joined through NEC's IXS internode crossbar switch, with global addressing and extended internode instructions, for a catalogue maximum of 512 CPUs, 4 TFLOPS and 4 TB of memory. Each CPU paired a 16-lane vector unit, sixteen pipeline sets each with add/shift, multiply, divide and logical pipes, and 72 vector registers split into 8 foreground registers and 64 background vector data registers, with a 4-way superscalar out-of-order scalar unit on one VLSI. The design bet was balance: 8 bytes of memory bandwidth per flop, a software-managed vector register cache claimed to cut required bandwidth about 40 percent, and sustained rates to match, 7.219 GFLOPS single-CPU LINPACK TPP, 90.2 percent of peak, and about 583 GB/s STREAM triad on a 16-CPU node.
+
+Why it matters: the SX-5 is the mature statement of NEC's parallel-vector answer at the moment commodity clusters were taking the TOP500. Where ASCI-style machines aggregated thousands of cache-based processors, NEC sold sixteen very fat CPUs per node, each with 64 GB/s of real memory bandwidth, and scaled by joining whole shared-memory nodes on a crossbar that preserved a single-system image. The numbers show what that bought: a single-CPU LINPACK record at 90.2 percent of peak in January 1999, STREAM triad near 583 GB/s on one node, and an Osaka 128-CPU system eighth on the June 2001 TOP500 at 1,192 GFLOPS sustained. Architecturally it bridges two eras: the CPU was still a 32-LSI module, 225 by 225 mm, that the one-chip SX-6 would collapse three years later for the Earth Simulator, yet the programming model, OpenMP inside the node, MPI and HPF across nodes, global addressing through the IXS, already reads like modern RDMA and PGAS practice. It also marks the commercial widening of the SX line: Cray resold the SX-5 in the United States from 2001, and weather services from Canada to Australia ran it as production infrastructure.
+
+**Building blocks**
+
+- Vector CPU, 16 pipeline sets (signature): The compute atom, replicated up to 512 times: sixteen pipeline sets, each with add/shift, multiply, divide and logical pipes, operating on 16 elements per cycle, 32 flops per cycle when multiply and add run together for 8 GFLOPS at 250 MHz. Built as a 225 x 225 mm module of 32 LSIs in 0.25 micron CMOS, one processor per board; the later 3.2 ns version reached 10 GFLOPS, and half-width SX-5e processors ran 8 sets for 4 GFLOPS.
+
+- Foreground/background vector registers (signature): 72 vector registers: 8 foreground registers wired to the arithmetic pipes, where all vector instructions can issue, plus 64 background vector data registers with a restricted instruction set acting as a software-controlled vector cache between memory and foreground. Results can be stored into both simultaneously, which NEC/Cray claimed typically cut required memory bandwidth about 40 percent. Element count per register is disputed in sources, 512 in Hennessy and Patterson Appendix G, 256 in some lecture material.
+
+- Superscalar scalar unit: One VLSI holding scalar pipelines (two floating-point units each doing multiply, add and divide, two integer units), 128 x 64-bit general registers, an 8 KB instruction buffer, 64 KB instruction and 64 KB operand caches, and a 4-wide issue unit with branch prediction and out-of-order issue across scalar, vector and memory instructions. It runs control and address code and launches vector work; IEEE 32/64-bit plus 128-bit extended precision.
+
+- Mask control and synchronization registers: Mask unit with one operational and seven backing registers enabling compress-expand and masked, IF-construct memory operations. Each processor also carries a dedicated 128 x 64-bit synchronization register set with load, store, test, test-and-set and store-add instructions, plus a privileged 128 x 64-bit set per cabinet for the operating system, so parallel tasks synchronize in hardware, not through memory.
+
+- Shared-memory crossbar node: Up to 16 CPUs and up to 128 GB of SDRAM joined by a non-blocking crossbar with uniform access: 1 TB/s aggregate, 64 GB/s per CPU, 8 bytes per flop. Half-size B-chassis nodes halve CPUs, memory and bandwidth. This true shared memory, not NUMA, inside the node is what made automatic parallelization and OpenMP practical.
+
+- Banked SDRAM main memory: 64 Mbit synchronous DRAM at announcement, later boards with 128 Mbit chips, 8 GB per memory board plus SECDED ECC, up to 16,384 banks per cabinet with board-localized reordering logic. Banking randomizes accesses so sixteen streaming CPUs rarely wait on the same chip; STREAM triad sustained about 583 GB/s of the 1 TB/s peak on a full node.
+
+- IXS internode crossbar switch: Proprietary non-blocking crossbar joining up to 32 nodes: 8 GB/s bidirectional channels, a channel pair per node, 256 GB/s bisection at 32 nodes. It provides global addressing with node numbers in addresses, per-job page translation tables, eight 64-bit global synchronization registers per node, interrupt-many and global data-movement instructions, synchronous transfers to 2 KB and asynchronous to 32 MB.
+
+- I/O processors and software stack: Independent IOPs, asynchronous with the CPUs, drive HIPPI-800 and FC-AL channels at 100 MB/s each plus Ultra SCSI, Ethernet, FDDI and ATM, up to 12.6 GB/s per node. SUPER-UX provides multi-node jobs, global shared memory, NQS batch, logical partitioning and checkpoint-restart; PSUITE Fortran 90, C/C++ and HPF compilers auto-vectorize and auto-parallelize, with OpenMP and MPI libraries.
+
+**The piece that makes it special**
+
+The special piece is balance engineered as a system property rather than a CPU property. The 16-lane pipes would starve without 64 GB/s per CPU; that bandwidth would be unaffordable without cheap SDRAM made usable by 16,384 banks and reordering; and both would still waste cycles without the 64 background registers capturing intermediates on chip and chaining forwarding elements between dependent operations. NEC sized all three together, 8 bytes per flop at the memory, a register cache claimed to cut demand about 40 percent, a scalar unit strong enough to keep sixteen lanes issued, and then repeated the same trick between nodes with the IXS global address space. The payoff is in the sustained fractions, 90 percent of peak on LINPACK from one CPU and over 93 percent at 128 CPUs, which commodity clusters of 1998 could not approach. The SX-5 is what a supercomputer looks like when bandwidth, not flop count, is the headline specification.
+
+**The architecture**
+
+Architecture: a doubly parallel machine. Level one is the node, a symmetric multiprocessor of up to 16 CPUs (8 in the half-size B chassis) sharing up to 128 GB of SDRAM through a non-blocking crossbar with uniform access, up to 16,384 memory banks per cabinet and board-localized reordering logic to hide SDRAM busy time. Each CPU, a board of 32 CMOS LSIs in 0.25 micron technology at 250 MHz, contains a vector unit, a scalar unit and the memory interface. The vector unit runs 16 pipeline sets in parallel, each set holding add/shift, multiply, divide and logical pipes, fed by 8 foreground vector registers connected to the arithmetic units and 64 background vector data registers between memory and foreground, a software-controlled vector cache; results can be captured into both at once, and chaining forwards elements between dependent operations. A mask control unit with one operational and seven backing registers handles compress, expand and masked memory operations, and first-order recursion instructions widen what vectorizes. The scalar unit, one VLSI, is 4-way superscalar and out-of-order with branch prediction, 128 general registers, 64 KB instruction and 64 KB operand caches and an 8 KB instruction buffer; it issues scalar, vector and memory instructions. Level two is the multinode system: up to 32 nodes on the IXS crossbar, 8 GB/s channels, 256 GB/s bisection at full size, global address space with node numbers in addresses, cross-node page tables, global synchronization registers and synchronous transfers to 2 KB or asynchronous to 32 MB per instruction. Independent IOPs drive HIPPI-800, FC-AL and Ultra SCSI channels so CPUs never wait on storage. SUPER-UX, PSUITE Fortran 90 and C/C++ compilers with automatic vectorization and parallelization, OpenMP, MPI and HPF complete the machine; a later 3.2 ns refresh raised the CPU to 10 GFLOPS.
+
+**How work flows through it**
+
+- Compile: PSUITE Fortran 90 auto-vectorizes inner loops, auto-parallelizes outer loops across node CPUs with OpenMP, and distributes across nodes with MPI or HPF; background registers are allocated as a software vector cache.
+
+- Issue: Each CPU's scalar unit fetches through its 64 KB instruction cache and 8 KB buffer, predicts branches, and issues up to four scalar, vector and memory instructions per clock out of order.
+
+- Load: Vector loads stream from banked SDRAM through the node crossbar at up to 64 GB/s per CPU into foreground or background registers, bank-interleaved so unit-stride elements spread across banks.
+
+- Compute: Sixteen pipeline sets process 16 elements per cycle per operation; chaining lets a dependent add consume multiply results element by element, and results land in foreground and background registers concurrently.
+
+- Synchronize: Threads rendezvous on hardware synchronization registers inside the node; across nodes the IXS global registers and interrupt-many coordinate multi-node jobs without operating-system involvement.
+
+- Communicate and store: Remote data moves by IXS global instructions, block transfers to 32 MB asynchronously; results store back through the crossbar while IOPs stream checkpoints to RAID and tape independently.
+
+**Inside the signature blocks (Level-2)**
+
+#### 16-lane vector CPU with foreground/background registers
+
+**Internal organisation:** Sixteen pipeline sets, each an add/shift pipe, a multiply pipe, a divide pipe and a logical pipe, so one vector instruction occupies all sixteen sets and different instruction types overlap. Eight foreground registers feed the pipes; 64 background vector data registers sit between memory and foreground with a restricted instruction set, directly loadable and storable, and able to capture results concurrently with foreground registers. A mask unit (one operational, seven backing registers) gates compress, expand and masked operations. The scalar unit on its own VLSI issues up to four instructions per clock out of order with branch prediction, holding addresses, vector lengths and scalar operands in 128 general registers. Chaining forwards elements between dependent vector operations, and first-order recursion instructions cover recurrences that would otherwise scalarize. NEC does not publish pipeline stage counts or latencies in sources read.
+
+**Trace:** One SAXPY strip, a(i) = b(i) + s*c(i), over a full register block. 1. Scalar setup: The scalar unit computes base addresses, stride and vector length, loads scalar s, and issues vector load, multiply, add and store instructions out of order from its instruction buffer. 2. Load c: The load path streams c from SDRAM through the crossbar into a foreground register, 16 elements per cycle arriving bank-interleaved; at 64 GB/s the CPU can ingest 32 words per cycle across load and store paths. 3. Multiply and capture: Sixteen multiply pipes form s*c(i), 16 results per cycle, chaining into the add pipes as elements emerge and simultaneously capturing the product into a background register for later reuse without a memory round trip. 4. Load b, add: b streams in on the load path while sixteen add pipes retire 16 sums per cycle; multiply plus add together sustain 32 flops per cycle, the 8 GFLOPS peak at 250 MHz. 5. Store a: The store path writes a back through the crossbar; a 512-element register block needs at least 32 cycles of pipe occupancy once full, and the next strip is already loading into background registers.
+
+**Bottleneck relieved / created:** Relieves the memory-bandwidth and intermediate-traffic bottlenecks: background registers keep reused vectors on chip, chaining removes register writeback waits, and sixteen lanes amortize instruction issue over 16 elements. Creates new bottlenecks in register-file ports and crossbar wiring between 72 registers and 64 pipes, in short-vector startup where strip-mining overhead dominates, and in the scalar unit, which must issue and address fast enough for sixteen lanes; sparse gather/scatter and masked irregular work fall far below peak.
+
+**Governing numbers:** 8 GFLOPS per CPU at 4 ns (10 GFLOPS at 3.2 ns refresh; 4 GFLOPS SX-5e with 8 sets); 16 sets x 4 pipe types; 72 registers (8 + 64), elements per register disputed 512 vs 256; mask 1 + 7; scalar 4-wide issue, 128 registers, 64 KB + 64 KB caches, 8 KB instruction buffer; 32 LSIs per CPU module, 225 x 225 mm, logic VLSI about 15 million transistors and over 1,600 pinouts (Cray description); 64 GB/s memory bandwidth per CPU. Pipeline depths, queue sizes and register port counts unpublished in sources read.
+
+**Sources:** Cray Inc., SX-5 Family General Description, updated release June 11 2001, sections 3.1, 4.1-4.1.4 and 9; Australian Bureau of Meteorology media release, 1 December 2000, technical information; Hennessy and Patterson Appendix G, Figure G.1.
+
+#### Shared-memory node and IXS internode crossbar
+
+**Internal organisation:** Inside a node, up to 16 CPUs connect through a non-blocking crossbar to banked SDRAM, up to 16,384 banks per cabinet with board-localized reordering, giving uniform access to 128 GB at 1 TB/s. Between nodes, each cabinet holds an IXS adapter and the switch its own cabinet: 8 GB/s bidirectional channels, a pair per node, global addressing with node numbers embedded in CPU, IOP and memory addresses, per-job page translation tables loaded by SUPER-UX, eight global synchronization registers per node, and global instructions including interrupt-many. Synchronous IXS transfers cap at 2 KB, asynchronous at 32 MB. Lock-and-key protection applies to local and remote memory alike. NEC publishes no crossbar arbitration, queue depth or latency figures in sources read.
+
+**Trace:** One multi-node weather step: a 128-CPU job across eight nodes exchanging halo planes. 1. Launch: SUPER-UX recognizes a multi-node job class, sequences processes across nodes, and initializes IXS page translation tables so every process sees common addresses. 2. Local compute: Each node runs its 16 CPUs on local shared memory at full 64 GB/s per CPU, OpenMP threads synchronizing on hardware registers, no message passing inside the node. 3. Halo exchange: Boundary planes move to neighbour nodes as asynchronous IXS block transfers, up to 32 MB per instruction, at 8 GB/s per channel pair while computation continues on interior points. 4. Global rendezvous: Processes rendezvous on IXS global synchronization registers; a single interrupt-many instruction can signal an address list of processors across the whole configuration. 5. Checkpoint: IOPs stream state to FC-AL or HIPPI RAID at up to 12.6 GB/s per node asynchronously, so the CPUs never stall on storage during the step.
+
+**Bottleneck relieved / created:** Relieves the programming and bandwidth bottlenecks of distributed memory: true shared memory inside the node, and a global address space with hardware synchronization across nodes, so codes parallelize incrementally. Creates the classic crossbar scaling wall, quadratic wiring and pin counts cap the node at 16 CPUs and the system at 32 nodes, and internode bandwidth per CPU, about 1 GB/s at full configuration, is roughly one sixty-fourth of local bandwidth, so communication-heavy codes must block-transfer, not reference remotely element by element.
+
+**Governing numbers:** Node: 16 CPUs, 128 GFLOPS, 128 GB, 1 TB/s, 12.6 GB/s I/O (B chassis half). System: 32 nodes, 512 CPUs, 4 TFLOPS and 4 TB at announcement, 5,120 GFLOPS and 8 TB in the 2001 10 GFLOPS description; IXS 8 GB/s channels, 256 GB/s bisection at 32 nodes; banks up to 16,384 per cabinet; memory board 8 GB of 128 Mbit SDRAM plus SECDED (2001 description). STREAM triad 583,069 MB/s and copy 607,492 MB/s on 16 CPUs; single-CPU triad 47,779 MB/s.
+
+**Sources:** NEC announcement via HPCwire, June 5 1998; IPSJ Computer Museum SX-5 page; Cray SX-5 Family General Description sections 3.2-3.3, 4.2, 4.4, 5.1-5.2, 9.1.2; NEC STREAM results via HPCwire, January 7 2000.
+
+**Down to the primitives (Level-3)**
+
+#### 16-lane vector CPU with foreground/background registers
+
+Primitives inside the CPU. Parameters are the published SX-5 figures; queue depths, port counts and pipeline stages NEC does not publish are named by role only.
+
+- Vector register file (SRAM banks): 72 registers, 8 foreground wired to the pipes and 64 background as software vector cache; striped across sixteen lanes so each lane holds every sixteenth element. Elements per register disputed, 512 vs 256; port counts unpublished.
+
+- Multiplier array: Sixteen multiply pipes, one per lane, each a pipelined 64-bit floating-point multiplier; with the add pipes they sustain 32 flops per cycle. Internal stage count unpublished.
+
+- Adder tree / add-shift pipes: Sixteen add/shift pipes perform floating-point and integer add, subtract and shift, consuming chained multiply results element by element.
+
+- Divide and logical pipes: Sixteen divide pipes and sixteen logical pipes complete each set; divide is the long-latency pipe, its depth unpublished, and mask operations select which elements commit.
+
+- Mask registers and priority logic: One operational plus seven backing mask registers drive compress-expand and masked memory operations; compress needs priority-encoder style packing of selected elements, width unpublished.
+
+- Crossbar / operand muxes: Operand selection between 72 registers, scalar broadcast and chained results across 64 pipes; the wiring that makes flexible chaining possible. Topology unpublished.
+
+- Scalar register file and caches (SRAM): 128 x 64-bit general registers, 64 KB instruction cache, 64 KB operand cache and 8 KB instruction buffer on the scalar VLSI; associativity and line size unpublished in sources read.
+
+- Issue queue, branch predictor, FSM control: 4-wide superscalar out-of-order issue for scalar, vector and memory instructions with branch prediction; queue depths and predictor size unpublished.
+
+The primitive story is replication: every arithmetic primitive exists sixteen times, and the register file, not the pipes, is the scarce wiring resource. That is why the background registers have a restricted instruction set, full connectivity for 72 registers would cost more crossbar than the arithmetic it feeds.
+
+#### Shared-memory node and IXS internode crossbar
+
+Primitives in the memory and interconnect system. Bank and bandwidth parameters are published; arbitration and queue parameters are not.
+
+- Non-blocking crossbar: Connects up to 16 CPUs, IOPs and the IXS adapter to shared memory with uniform access, 1 TB/s aggregate; switch fabric organization and arbitration unpublished.
+
+- SDRAM banks: Up to 16,384 banks per cabinet of 64 Mbit, later 128 Mbit, synchronous DRAM; banking plus reordering hides chip busy time under sixteen streaming CPUs.
+
+- Reordering queues / FIFOs: Board-localized reordering logic resequences bank accesses; queue depths unpublished. SECDED ECC checkers guard every memory board.
+
+- IXS crossbar switch: Non-blocking internode crossbar, 8 GB/s bidirectional channels, channel pair per node, 256 GB/s bisection at 32 nodes; internal staging unpublished.
+
+- Address translation tables (CAM-like lookup): IXS adapter page tables, loaded per multi-node job by SUPER-UX, map common addresses to node and local address; entry count unpublished.
+
+- Synchronization registers and atomic counters: 128 x 64-bit per processor, 128 x 64-bit privileged per cabinet, eight 64-bit global per node, with test-and-set and store-add atomics implemented as register operations, not memory traffic.
+
+- DMA / block-transfer engines: Global data-movement instructions move synchronous blocks to 2 KB and asynchronous blocks to 32 MB; IOP channel engines move 100 MB/s per HIPPI-800 or FC-AL channel independently of CPUs.
+
+- Credit / flow-control counters: Channel flow control on IXS and IOP links must exist to sustain 8 GB/s channels, but NEC publishes no credit counts or buffer depths in sources read; named by role only.
+
+Two crossbars at two scales carry the design: one buys uniform shared memory inside the node, the other buys a global address space across nodes at one sixty-fourth the per-CPU bandwidth. The primitives between them, banks, reordering queues and translation tables, exist to keep both crossbars fed.
+
+**Down to the gates (Level-4)**
+
+#### 16-lane vector CPU with foreground/background registers
+
+Gate-level decomposition. SX-5-specific published figures are the 0.25 micron CMOS process, about 15 million transistors and over 1,600 pinouts per logic VLSI, and 32 LSIs per CPU; cell constructions below are textbook-standard, not NEC-published gate designs.
+
+- Vector register SRAM cells: Textbook-standard: each stored bit is a 6-transistor SRAM cell, cross-coupled inverters (4 transistors) plus 2 access transistors, with row decoders, column muxes and sense amplifiers per bank; NEC cell design unpublished.
+
+- Floating-point multiplier gates: Textbook-standard: Booth-encoded partial products from AND/NOR gates reduced by a Wallace tree of full adders, each full adder two half adders of XOR, AND and OR gates, finished by a carry-propagate adder; NEC pipe design unpublished.
+
+- Floating-point adder gates: Textbook-standard: exponent comparator (XOR plus priority encoder for leading zeros), barrel shifter of mux stages for alignment, carry-lookahead adder tree, normalization shifter and rounding incrementer.
+
+- Divide pipe gates: Textbook-standard: iterative or SRT division reuses adder and comparator arrays with quotient-digit selection logic and pipeline registers; NEC algorithm unpublished.
+
+- Mask and compress logic: Textbook-standard: mask bits in latch arrays, population-count adder tree to compute packed positions, priority encoders and a permutation crossbar of transmission-gate muxes, 2 transistors per input leg.
+
+- Operand crossbar muxes: Textbook-standard: wide mux trees of transmission gates or NAND/NOR stages with pipeline registers between register file and pipes; a D flip-flop is two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library.
+
+- Scalar cache SRAM and tags: Textbook-standard: 6T-cell data arrays with tag comparators, XOR gates feeding AND match trees, way-select muxes; associativity unpublished, so no way count claimed.
+
+- Issue and predictor logic: Textbook-standard: CAM-style wakeup comparators matching result tags against waiting instructions, priority encoders for oldest-ready selection, counter arrays for branch prediction; sizes unpublished.
+
+At gate level the CPU is sixteen copies of textbook floating-point pipes wrapped around a very wide register file; the engineering NEC actually published is packaging, 1,600-pin flip-tab LSIs and 11,000 pinouts per processor board, because at 0.25 micron the wires, not the gates, set the design.
+
+#### Shared-memory node and IXS internode crossbar
+
+Gate-level decomposition. Published SX-5 specifics are bank count, channel bandwidths and SECDED ECC; switch and memory cell constructions are textbook-standard.
+
+- SDRAM cells: Textbook-standard: one transistor plus one capacitor per bit, row decoders, column muxes and sense amplifiers per bank; 64 Mbit then 128 Mbit commodity chips, not NEC custom cells.
+
+- Crossbar switch points: Textbook-standard: each crossing is a transmission-gate or tristate mux leg, 2 transistors per leg, driven by arbiter FSMs and grant priority encoders; NEC switch implementation unpublished.
+
+- Reordering queue FIFOs: Textbook-standard: register or SRAM arrays with read and write pointer counters, full/empty comparators and valid-bit latches; depths unpublished.
+
+- ECC checkers: Textbook-standard: SECDED syndrome from XOR trees over data and check bits, comparator and correction muxes on the read path; code width unpublished.
+
+- Translation table lookup: Textbook-standard: SRAM table with tag comparators or CAM cells, SRAM cell plus XOR match logic on a matchline, feeding address muxes; entry count unpublished.
+
+- Atomic synchronization registers: Textbook-standard: latch arrays with read-modify-write adder for store-add, comparator for test-and-set, and arbiter logic serializing contenders; no memory round trip.
+
+- Channel serializers and synchronizers: Textbook-standard: shift-register serializer/deserializer stages, clock-domain synchronizer flip-flop pairs and credit counters for the 8 GB/s IXS channels; lane count and coding unpublished.
+
+- DMA address counters: Textbook-standard: incrementer adder chains, terminal-count comparators and descriptor FIFOs in IOP and IXS transfer engines; descriptor format unpublished.
+
+The gates here are mostly memory cells and mux legs: 16,384 banks of commodity DRAM behind two layers of crossbar. The SX-5's contribution was not a new gate but the decision to spend pins, banks and switch points until bandwidth per flop reached eight bytes.
+
+**Key numbers**
+
+- Announced June 1998; first customer shipment December 1998; 0.25 micron CMOS, air-cooled
+
+- CPU: 8 GFLOPS peak at 4 ns / 250 MHz (later 10 GFLOPS at 3.2 ns); 16 pipeline sets; 72 vector registers (8 foreground + 64 background)
+
+- Scalar unit: 4-way superscalar out-of-order, 128 registers, 64 KB + 64 KB caches, one VLSI; CPU module 32 LSIs, 225 x 225 mm
+
+- Node: up to 16 CPUs, 128 GFLOPS, 128 GB shared SDRAM, 1 TB/s aggregate, 64 GB/s per CPU (8 bytes/flop)
+
+- Multinode: up to 32 nodes / 512 CPUs, 4 TFLOPS, 4 TB, IXS bisection 256 GB/s, 8 GB/s channels
+
+- Sustained: 7.219 GFLOPS single-CPU LINPACK TPP (90.2% of peak); STREAM triad 583 GB/s on SX-5/16A; Osaka SX-5/128M8 1,192/1,280 GFLOPS, TOP500 No. 8 June 2001
+
+- I/O: up to 12.6 GB/s per node; HIPPI-800, FC-AL, Ultra SCSI via independent IOPs
+
+- Software: SUPER-UX, PSUITE, Fortran 90/C/C++, OpenMP, MPI, HPF; IEEE 32/64-bit vector and scalar, 128-bit scalar extended precision
+
+- Lineage: SX-4 (1994) predecessor at 2 GFLOPS/CPU; SX-6 (2001) one-chip successor; SX-7 (2002) 32-CPU shared-memory variant
+
+- Models: A chassis 8-16 CPUs, B chassis 4-8; SX-5e/SX-5S 4 GFLOPS half-width variants
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: doubly parallel scaling, fat shared-memory nodes joined by a global-addressing crossbar; bandwidth as the headline spec, 64 GB/s and 8 bytes per flop per CPU; the foreground/background register hierarchy as a software-managed vector cache; hardware synchronization registers at processor, cabinet and global scope; and sustained-fraction engineering, 90 percent of peak from one CPU. Limits and tradeoffs: the node crossbar capped at 16 CPUs and internode bandwidth per CPU fell to about a sixty-fourth of local, so multi-node codes lived or died on block transfers; the 32-LSI CPU module was expensive, pin-hungry engineering that the one-chip SX-6 immediately obsoleted; scalar, sparse and short-vector work fell far below peak, and by 2001 ASCI White's 8,192 commodity processors outranked every SX-5 on TOP500. Lineage: descends from SX-2 (1985), SX-3 (1990) and the CMOS SX-4 (1994), quadrupling per-CPU peak while halving CPUs per node to keep bandwidth per CPU rising; contemporary rival to Fujitsu VPP5000 and Hitachi SR8000; succeeded by the one-chip SX-6 (2001) powering the Earth Simulator and the 32-CPU-node SX-7 (2002), with the register hierarchy and bandwidth-first balance surviving into SX-ACE and SX-Aurora TSUBASA. One-line summary: sixteen 8-GFLOPS vector CPUs drinking 1 TB/s from shared SDRAM, nodes joined by a global-addressing crossbar, the bandwidth-first machine that sustained nine-tenths of peak.
+
+**Honesty / disputes**
+
+Honesty and disputes: headline peak depends on date. The June 1998 announcement and IPSJ give 8 GFLOPS per CPU, 128 GFLOPS per node, 4 TFLOPS and 4 TB maximum; the June 2001 Cray description describes a 10 GFLOPS type processor, 160 GFLOPS per A cabinet, 5,120 GFLOPS and 8 TB maximum, matching TOP500 3.2 ns Osaka entries, so the entry treats 10 GFLOPS as a refresh, not the launch spec. Vector register length is disputed: Hennessy and Patterson Appendix G lists 512 elements and a 312 MHz clock for SX/5 (1998), the refresh clock, while lecture material lists 256 elements; the entry keeps both and traces a full register block without asserting the count as settled. The Cray text says each vector register is 64 bits wide, read here as element width. Memory per A cabinet is 128 GB at announcement and 256 GB in the 2001 description; SDRAM chip size likewise moves 64 to 128 Mbit. First shipment December 1998 was announced intent; a 1999 marketplace paper says first delivery early 1999 and no SX-5 on the June 1999 TOP500, kept as a dispute. SX-4 CMOS introduction is dated 1994 announcement and 1995 in the Cray text. Gate-level structure throughout Level-4 is textbook-standard; NEC publishes no pipe, switch or cell gate design in sources read.
+
+**Fact records**
+
+75 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 64, 'unverifiable': 3}); sources IPSJ, NEC announcement, BOM, Cray description, Hennessy and Patterson Appendix G, TOP500 and STREAM/LINPACK releases read live; disputes kept on refresh peak, register length and first delivery.
+
+
+### Fujitsu VPP300 — CMOS Vector-Parallel Supercomputer (1995)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The Fujitsu VPP300, introduced in February 1995 alongside the smaller VX series, was Fujitsu's CMOS recasting of the gallium-arsenide VPP500 vector-parallel architecture: a distributed-memory machine of 4 to 16 processing elements (PEs) in the catalogue configuration, each PE a complete vector computer in its own right peaking at 2.2 GFLOPS on a 7 ns clock, for 8.8 to 35.2 GFLOPS per system. Each PE combined a seven-pipeline vector unit with a 128 KB reconfigurable vector register and 2 KB mask register, a one-chip LIW scalar unit issuing up to three operations from a 64-bit instruction word, up to 2 GB of local SDRAM delivering 18.2 GB/s, and a data transfer unit (DTU) speaking to the other PEs over a distributed crossbar at 570 MB/s in each direction. The crossbar switch was built into each PE rather than bought as a separate enclosure, so system cost scaled with PE count, and the whole machine was air-cooled CMOS, 0.35 micron LSI of about eight million transistors, where the VPP500 had needed GaAs and its power and cooling burden. Fujitsu claimed 58 systems and 265 processors sold by March 1996; a 16-PE system sustained 34.1 GFLOPS on LINPACK, about 97 percent of peak, and the February 1997 VPP300E refresh raised the PE to 2.4 GFLOPS.
+
+Why it matters: the VPP300 is where Fujitsu's vector-parallel idea became a product line rather than a flagship. The VPP500 and Numerical Wind Tunnel proved that hundreds of fat vector nodes on a crossbar could beat shared-memory machines, but gallium arsenide made that proof expensive, hot and hard to install. The VPP300 kept the node architecture almost identical, by contemporary accounts, and changed the technology underneath it: CMOS LSI, SDRAM main storage divided into 512 independently accessible units, standard SCSI, FDDI, HIPPI and ATM interfaces, UNIX System V Release 4 derived UXP/V, and cabinets a site could air-cool. The result sold: Fujitsu claimed 58 systems totalling 265 processors and over 500 GFLOPS aggregate peak by March 1996, with installations from Australian National University to Karlsruhe, Hannover and Western Geophysical, and the same PE scaled down into the 1 to 4 PE VX and up into the 512-PE VPP700 a year later. It is also an honest marker of the vector era's limits: capped at 16 PEs and 35.2 GFLOPS, with only 0.26 bytes per flop of crossbar bandwidth against eight bytes per flop locally, it was a superb departmental and midrange machine that never contested the TOP500 summit its GaAs parent had held.
+
+**Building blocks**
+
+- Processing element, PE (signature): The compute atom: an elemental computer with its own scalar unit, vector unit, main memory and data transfer unit, peaking at 2.2 GFLOPS on a 7 ns clock in 0.35 micron CMOS. Four to sixteen PEs make a VPP300; the identical PE makes the 1 to 4 PE VX below it and the up-to-512-PE VPP700 above it, which is the product-line trick the GaAs VPP500 could not pull off.
+
+- Vector unit, seven pipelines (signature): Addition/logic, multiplication, division, load, store and two mask pipelines execute concurrently, so arithmetic, memory streaming and mask generation overlap on one strip of elements. Two arithmetic pipelines in parallel plus the 7 ns clock give the 2.2 GFLOPS peak, implying 16 flops per cycle; Fujitsu does not publish lane counts or pipeline depths in sources read.
+
+- 128 KB reconfigurable vector register: A large-capacity register file, 128 KB with a 2 KB mask register beside it, reconfigurable across vector lengths of 64 to 2,048 elements so long vectors amortize startup and short ones do not waste the file. ECC corrects one-bit and detects two-bit errors here, in the load/store pipelines and in main storage, a reliability feature Fujitsu advertised explicitly.
+
+- LIW scalar unit: One-chip long-instruction-word RISC processor: a 64-bit word carries one to three scalar operations or one vector operation, packed by the compiler with trace scheduling across basic blocks, asynchronous issue of multi-cycle operations, PC-relative-only conditional branches for fast prefetch, 32 general and 32 floating-point registers, 64 KB cache, 428 MOPS peak. It runs control code and launches vector work.
+
+- SDRAM main storage, 512 units: 512 MB or 2 GB per PE of 60 ns SDRAM, 4 or 16 Mbit chips on 64 double-sided RAM modules around the CMOS MCM motherboard, divided into 512 independently accessible units for 18.2 GB/s, about eight bytes per flop. Synchronous DRAM gave SRAM-class streaming at DRAM density; a patrol feature scrubs intermittent one-bit errors by correcting and rewriting.
+
+- Data transfer unit, DTU: Each PE's communication engine, independent of computation: 570 MB/s send and receive in parallel through the crossbar, in contiguous, equal-interval, partial-array and indirect storage patterns, with translation of virtual PE numbers and virtual memory addresses. Its synchronization unit broadcasts progress state and barrier masks, so arbitrary PE groups rendezvous in hardware instead of through memory.
+
+- Distributed crossbar, switch in the PE: A full crossbar between any two PEs at 570 MB/s each way, but distributed: in the VX and VPP300 the switch is integrated into each PE, so a small system never buys a complete crossbar enclosure and cost scales with node count. Distance between PEs is uniform, contention rare unless a remote PE is already communicating; the VPP700 moves the same switch into its own cabinet.
+
+- IOPE, service processor and software: I/O processing elements drive VME and SBus channels, Wide SCSI, FDDI, HIPPI and ATM adapters, two high-speed I/O buses per PE, scaling I/O with PE count. A service processor sequences power, diagnoses faults and disconnects failed PEs without stopping the system. UXP/V on UNIX System V Release 4, Fortran 90/VP and VPP with decomposition directives, C/VP, PVM and MPI are the programming surface.
+
+**The piece that makes it special**
+
+The special piece is the PE as an economic unit. Fujitsu took the VPP500 node, a complete vector computer with gigabytes of local memory and eight bytes per flop of local bandwidth, and rebuilt it in air-cooled CMOS with its share of the crossbar switch integrated on board, standard I/O interfaces and a UNIX operating system. Nothing about the programming model changed, distributed memory, explicit decomposition, hardware barriers, but the cost, power, space and installation requirements collapsed enough that the same PE could be sold as a one-to-four-PE office VX, a four-to-sixteen-PE VPP300 and, a year later, a 512-PE VPP700. The VPP300 is the middle of that range and the proof it worked: dozens of systems sold within a year, LINPACK at about 97 percent of peak, and a direct line to the VPP5000. Its weakness is the same ratio that made it cheap: 570 MB/s of crossbar against 2.2 GFLOPS of compute is 0.26 bytes per flop between PEs, so codes lived or died on decomposition quality in a way shared-memory rivals like the SX-4 never demanded.
+
+**The architecture**
+
+Architecture: distributed memory, three levels of parallelism. A system is 4 to 16 PEs in the Fujitsu catalogue table (1 to 16 in several contemporary accounts, and single-PE VPP300/1 systems were installed), each PE an elemental computer with scalar unit, vector unit, main memory and DTU, joined by a full distributed crossbar whose switch logic is integrated into every PE; the VX is the same PE in 1 to 4 PE cabinets and the VPP700 reuses it behind a separate crossbar cabinet. Inside the PE, the scalar unit is a one-chip LIW RISC processor: one 64-bit instruction word carries one to three scalar operations or one vector operation, assigned by the compiler with trace scheduling, asynchronous issue of multi-cycle operations, 32 general and 32 floating-point registers and a 64 KB cache, for 428 MOPS scalar peak by Fujitsu's count. The vector unit receives vector instructions from the scalar unit and runs seven pipelines, addition/logic, multiplication, division, load, store and two mask, over a 128 KB vector register reconfigurable for vector lengths of 64 to 2,048 elements and a 2 KB mask register, with ECC correcting one-bit and detecting two-bit errors in register, pipelines and memory alike. Main storage is 512 MB or 2 GB of 60 ns SDRAM per PE on 64 RAM modules around the CMOS MCM motherboard, divided into 512 independently accessible units for 18.2 GB/s throughput, with patrol scrubbing of intermittent errors. The DTU transfers at 570 MB/s each way, send and receive in parallel, in contiguous, equal-interval, partial-array and indirect patterns, translating virtual PE and memory addresses; its synchronization unit broadcasts progress state and barrier masks so arbitrary PE groups rendezvous in hardware. I/O processing elements drive VME and SBus channels with Wide SCSI, FDDI, HIPPI and ATM adapters, two high-speed buses per PE, while a service processor handles power sequencing, diagnosis and disconnecting failed PEs without stopping the system. UXP/V, Fortran 90/VP and Fortran 90/VPP with data-decomposition directives, C/VP, PVM and MPI complete the machine; 10 ns clock variants peaked at 1.6 GFLOPS per PE and the 1997 E refresh at 2.4 GFLOPS.
+
+**How work flows through it**
+
+- Compile: Fortran 90/VPP directives decompose arrays across PEs; the LIW compiler trace-schedules scalar code and packs up to three operations, or one vector operation, into each 64-bit word.
+
+- Issue: The scalar unit fetches from its 64 KB cache, executes scalar operations in parallel fields, and hands vector instructions to the vector unit, issuing ahead across asynchronous multi-cycle operations.
+
+- Load: The load pipeline streams a strip of up to 2,048 elements from local SDRAM, spread across 512 independently accessible units at up to 18.2 GB/s, into the 128 KB vector register under mask control.
+
+- Compute: Multiplication and addition/logic pipelines run concurrently on the strip, division and mask pipelines beside them, while the next strip loads and the previous result stores.
+
+- Communicate: The DTU exchanges halo or transposed blocks with peer PEs through the distributed crossbar at 570 MB/s each way, in strided or indirect patterns, overlapped with computation.
+
+- Synchronize and store: Barrier masks and broadcast status registers rendezvous the participating PEs in hardware; results store to local SDRAM while IOPEs stream checkpoints over SCSI, FDDI or HIPPI independently.
+
+**Inside the signature blocks (Level-2)**
+
+#### Seven-pipeline vector unit with 128 KB reconfigurable register
+
+**Internal organisation:** The vector unit receives instructions from the LIW scalar unit and executes seven pipelines concurrently: addition/logic, multiplication, division, load, store and two mask pipelines. Data lives in a 128 KB vector register, reconfigurable for vector lengths of 64 to 2,048 elements per contemporary user documentation, with a 2 KB mask register gating conditional operations and compress/expand style access; indirect addressing, stride and mask are supported main-storage access modes, and arithmetic is IEEE 754. The scalar unit beside it packs one to three operations or one vector operation into a 64-bit LIW word, trace-scheduled by the compiler, with asynchronous issue so a multi-cycle operation does not stall the next instruction. ECC protects register, load and store pipelines and memory uniformly, correcting one-bit and detecting two-bit errors. Fujitsu publishes no pipeline stage counts, latencies, lane organization or register port counts in sources read; the 2.2 GFLOPS peak at 7 ns implies 16 flops per cycle across the multiply and add pipelines.
+
+**Trace:** One SAXPY strip, a(i) = b(i) + s*c(i), at maximum vector length on one PE. 1. Scalar setup: The LIW scalar unit computes base addresses and vector length, loads scalar s, and issues vector load, multiply, add and store operations packed into 64-bit words. 2. Load c: The load pipeline streams c from SDRAM across the 512 storage units into the vector register; at 18.2 GB/s the PE ingests about 128 bytes, sixteen 64-bit elements, per 7 ns cycle. 3. Multiply: The multiplication pipeline forms s*c(i) while the load pipeline brings in b and a mask pipeline prepares any conditional selection; two arithmetic pipelines in parallel is the peak configuration. 4. Add: The addition/logic pipeline adds b(i) to the product strip; multiply plus add together sustain the implied 16 flops per cycle, 2.2 GFLOPS at 142.9 MHz. 5. Store a: The store pipeline writes a back to SDRAM under ECC while the next strip is already loading; a 2,048-element strip keeps the pipes busy long enough that startup cost is amortized, which users found decisive above vector lengths of about 500.
+
+**Bottleneck relieved / created:** Relieves the startup and bandwidth bottlenecks of earlier vector machines: a 128 KB register and 2,048-element vectors amortize pipeline fill, seven concurrent pipelines overlap arithmetic with load, store and mask work, and 18.2 GB/s local bandwidth, eight bytes per flop, feeds them. Creates new bottlenecks in scalar issue, the LIW compiler must pack and trace-schedule well or the vector unit starves, in short or irregular vectors where mask and indirect access dominate, and in the fixed pipe mix, division-heavy or single-operation loops cannot use the full peak.
+
+**Governing numbers:** 2.2 GFLOPS per PE at 7 ns (1.6 at 10 ns, 2.4 VPP300E); implied 16 flops per cycle; 7 pipelines; vector register 128 KB, mask register 2 KB, vector lengths 64-2,048 (user documentation); scalar 428 MOPS, 64-bit LIW word, up to 3 operations, 32+32 registers, 64 KB cache; memory 18.2 GB/s per PE. Pipeline depths, latencies, lane counts and register ports unpublished in sources read.
+
+**Sources:** Uchida, Hardware of VX/VPP300/VPP700 Series, Fujitsu Scientific and Technical Journal 33(1), June 1997, sections 2.1, 4.1, 4.2 and Table 2; Schmitz, J90 and VPP300, CUG 1996 Fall Proceedings, Tables 1-2.
+
+#### Distributed crossbar and data transfer unit
+
+**Internal organisation:** There is no shared memory and no switch cabinet: each PE integrates its share of a full crossbar, and its DTU speaks through that crossbar to every other PE at 570 MB/s in each direction, sending and receiving in parallel, independently of the vector unit. The DTU's data-processing half moves blocks in four storage patterns, contiguous, equal-interval, partial-array and indirect, and translates virtual PE numbers and virtual memory addresses so jobs see a logical machine. Its synchronization half broadcasts each PE's progress status to all PEs and confirms receipt; a barrier mask register selects which PE group rendezvous, so several parallel programs, or subgroups of one program, synchronize without interfering. Fujitsu stresses uniform PE-to-PE distance and rare contention unless a remote PE is already in a communication. No arbitration scheme, queue depth, packet format or latency figure is published in sources read.
+
+**Trace:** One halo exchange step of a 16-PE weather or CFD code, each PE holding a subdomain in local SDRAM. 1. Decompose: Fortran 90/VPP directives or MPI assign subdomains to PEs; the DTU address translation maps virtual PE numbers to the physical configuration the job was given. 2. Local compute: Each PE vector-processes its subdomain interior at full local bandwidth, 18.2 GB/s from its own SDRAM, while boundary planes are staged for exchange. 3. Exchange: DTUs send boundary blocks through the distributed crossbar at 570 MB/s each way, strided or partial-array patterns gathering halo planes directly from storage layout, overlapped with interior computation. 4. Barrier: Each PE sets its synchronization state; status broadcasts to all PEs and the barrier mask confirms every member of the group has arrived before the next step begins. 5. Next step: With halos in local memory the vector units resume at full rate; the exchange cost was bounded by 0.26 bytes per flop of crossbar bandwidth, the ratio that decides which codes scale on this machine.
+
+**Bottleneck relieved / created:** Relieves the cost and contention bottlenecks of a central switch: integrating the crossbar into each PE makes small systems cheap and scaling incremental, uniform distance makes any PE grouping behave identically, and hardware barriers remove synchronization through memory. Creates the defining bottleneck of the design, 570 MB/s per PE against 2.2 GFLOPS is 0.26 bytes per flop between PEs versus eight bytes per flop locally, so communication-heavy or fine-grained codes collapse unless decomposition keeps halos thin and exchanges block-shaped; the 16-PE ceiling is the same wall seen from the other side.
+
+**Governing numbers:** 570 MB/s each direction between any two PEs (400 MB/s on 10 ns variants); 4-16 PEs catalogue, 1-16 in contemporary accounts; system peak 35.2 GFLOPS, LINPACK 34.1 GFLOPS on 16 PEs, 8.6 of 8.8 GFLOPS on 4 PEs; crossbar 0.26 bytes/flop versus local memory about 8 bytes/flop; DTU patterns contiguous, equal-interval, partial-array, indirect. Arbitration, queues and latency unpublished in sources read.
+
+**Sources:** Uchida 1997, sections 3.1, 4.4, 4.5 and Table 1; Dongarra, The Fujitsu VPP300 series, netlib advanced-computers survey, February 1996; TOP500 November 1996 list.
+
+**Down to the primitives (Level-3)**
+
+#### Seven-pipeline vector unit with 128 KB reconfigurable register
+
+Primitives inside the PE. Parameters are the published VPP300 figures; pipeline depths, lane counts and port counts Fujitsu does not publish are named by role only.
+
+- Vector register file (SRAM banks): 128 KB reconfigurable across vector lengths 64 to 2,048, striped so load, arithmetic and store pipelines stream concurrently; ECC check bits stored with data. Bank and port organization unpublished.
+
+- Multiplier array: The multiplication pipeline, one of two arithmetic pipelines that run in parallel; with the add pipeline it implies 16 flops per cycle at peak. Internal stage count unpublished.
+
+- Adder tree / add-logic pipe: Addition/logic pipeline for floating-point and integer add, subtract and logical operations, consuming register strips element by element beside the multiplier.
+
+- Divide pipeline: Dedicated division pipeline, the long-latency arithmetic path; integer addition and multiplication pipes are listed separately in user documentation. Depth unpublished.
+
+- Mask registers and priority logic: 2 KB mask register and two mask pipelines gate conditional execution and compress/expand style access; packing selected elements needs priority-encoder style logic, width unpublished.
+
+- Load/store pipelines and address generators: One load and one store pipeline with stride, indirect and masked addressing into 512 storage units at 18.2 GB/s; address generation overlaps arithmetic on the same strip.
+
+- LIW issue and register files: 64-bit instruction word with up to three operation fields, 32 general and 32 floating-point registers, 64 KB cache; compiler-packed issue replaces dynamic scheduling hardware.
+
+- ECC encoder/decoder and comparators: Syndrome logic on vector register, load/store pipelines and memory correcting one-bit and detecting two-bit errors; code width unpublished.
+
+The primitive story is width through replication: seven specialized pipelines and a register file large enough to keep all of them fed, issued by a compiler-packed LIW word rather than out-of-order hardware.
+
+#### Distributed crossbar and data transfer unit
+
+Primitives between PEs. Bandwidths and patterns are published; arbitration, buffering and packet structure are not, and are named by role only.
+
+- Crossbar switch matrix: Full any-to-any crosspoints distributed into each PE, 570 MB/s each way per pair, uniform distance between PEs; switch-on and switch-off states are the whole published mechanism.
+
+- Switch arbiters: Contention resolution when two PEs target one destination; Fujitsu claims contention is rare unless a remote PE is already communicating. Arbiter design unpublished.
+
+- DTU DMA engines: Independent send and receive engines moving contiguous, equal-interval, partial-array and indirect blocks between local SDRAM and the crossbar, overlapped with computation.
+
+- Address translation tables: Virtual PE number and virtual memory address translation in the DTU, so jobs see a logical configuration; table size unpublished.
+
+- Synchronization registers and barrier masks: Per-PE status broadcast to all PEs with receipt confirmation, plus a mask register selecting the rendezvous group; hardware barrier without memory traffic.
+
+- SDRAM banks and controllers: 512 independently accessible storage units of 60 ns SDRAM on 64 RAM modules, 18.2 GB/s per PE, patrol scrub rewriting corrected data.
+
+- FIFOs / transfer queues: Buffering between DTU, crossbar and storage that lets block transfers run independently of the vector unit; depths unpublished, not invented here.
+
+- I/O channel controllers: VME and SBus channel controllers in the IOPE for Wide SCSI, FDDI, HIPPI and ATM adapters, two high-speed buses per PE, 64-bit block transfers.
+
+Between PEs the primitives are a crossbar, DMA pattern engines and broadcast barrier logic; the published contract is bandwidth and uniformity, not latency or queueing.
+
+**Down to the gates (Level-4)**
+
+#### Seven-pipeline vector unit with 128 KB reconfigurable register
+
+Gate-level decomposition. VPP300-specific published figures are the 0.35 micron CMOS process, about eight million transistors, 70 ps average gate delay and 7 ns cycle; cell constructions below are textbook-standard, labelled as such, not Fujitsu disclosures.
+
+- Vector register file cells: Textbook-standard: SRAM bit cells, six transistors per bit in the classic cell, with row decoders, column muxes and sense amplifiers; ECC bits ride in extra columns. Fujitsu's cell design unpublished.
+
+- Multiplier array gates: Textbook-standard: partial-product AND array reduced by full-adder trees, each full adder two half adders of XOR, AND and OR gates, final carry-propagate adder; pipelined with D flip-flops between stages.
+
+- Adder/logic pipe gates: Textbook-standard: exponent compare and alignment barrel shifter of mux trees, mantissa adder of carry-lookahead or carry-select full-adder groups, normalization shifter and rounding incrementer.
+
+- Divide pipeline gates: Textbook-standard: iterative or SRT division built from adder/subtractor rows, quotient-digit selection comparators and muxes, pipeline registers between digit steps; Fujitsu's algorithm unpublished.
+
+- Mask and compress logic: Textbook-standard: mask bits in SRAM or flip-flop arrays, AND gating of write enables, priority-encoder trees computing packed positions for compress, barrel-shifter crossbar for expand.
+
+- Load/store address logic: Textbook-standard: stride adder counters, indirect index register reads, bank-select decoders across 512 storage units, data muxes steering elements into register lanes.
+
+- LIW decode and issue: Textbook-standard: fixed-field decoders, one per operation slot, register-file read muxes, bypass comparators and muxes; no dynamic scheduler, the compiler did that work.
+
+- ECC syndrome logic: Textbook-standard: XOR trees generating and checking Hamming-style syndromes, comparator flags for one-bit correct versus two-bit detect, correction muxes flipping the erroneous bit.
+
+At gate level the PE is replicated textbook arithmetic, adder trees, mux trees, SRAM arrays, in 0.35 micron CMOS; the published transistor-level facts stop at process, gate delay and device count.
+
+#### Distributed crossbar and data transfer unit
+
+Gate-level decomposition. Published specifics are the 570 MB/s pair bandwidth and integrated switch; switch-cell and arbiter constructions are textbook-standard, labelled as such.
+
+- Crossbar crosspoints: Textbook-standard: transmission-gate or mux-tree crosspoints, two transistors per transmission-gate leg, one selectable path per input-output pair, replicated per data bit.
+
+- Arbiter gates: Textbook-standard: request comparators and priority-encoder trees, or round-robin token counters with grant muxes; Fujitsu's arbitration unpublished.
+
+- DTU DMA counters and FSMs: Textbook-standard: address counters, stride adders, remaining-count comparators and finite-state controllers sequencing contiguous, strided, subarray and indirect patterns.
+
+- Translation table cells: Textbook-standard: SRAM or CAM entries matching virtual PE and address fields, XOR match logic per CAM cell feeding a matchline, priority encoder selecting the hit.
+
+- Barrier broadcast logic: Textbook-standard: status flip-flops per PE, wired broadcast drivers, AND-reduction trees over masked bits detecting all-arrived, mask register gating which bits count.
+
+- SDRAM bank cells: Textbook-standard: one-transistor one-capacitor DRAM cells with row decoders, column muxes and sense amplifiers, synchronous interface registers; 4 or 16 Mbit chips are the published VPP300 fact.
+
+- Transfer FIFO cells: Textbook-standard: register or SRAM array with read and write pointer counters, full and empty comparators; depths unpublished for the VPP300.
+
+- Channel controller logic: Textbook-standard: bus arbiters, DMA counters, parity generators and checkers, interrupt priority encoders on the VME and SBus channels.
+
+The interconnect bottoms out at transmission-gate crosspoints, encoder-tree arbiters and counter-driven DMA, textbook cells whose VPP300-specific parameters Fujitsu did not publish.
+
+**Key numbers**
+
+- Introduced February 1995 with the VX series; first deliveries reported end of 1995 to first quarter 1996; air-cooled CMOS
+
+- PE: 2.2 GFLOPS peak at 7 ns (1.6 GFLOPS at 10 ns; 2.4 GFLOPS VPP300E, February 1997); 0.35 micron CMOS, about 8 million transistors, 70 ps gate delay
+
+- System: 4-16 PEs catalogue (1-16 in contemporary accounts), 8.8-35.2 GFLOPS; VX 1-4 PEs, VPP700 same PE to 512
+
+- Vector unit: 7 pipelines (add/logic, multiply, divide, load, store, 2 mask); 128 KB reconfigurable vector register, lengths 64-2048; 2 KB mask register; ECC throughout
+
+- Scalar unit: one-chip LIW RISC, 64-bit word carrying up to 3 operations, 428 MOPS, 32+32 registers, 64 KB cache, trace scheduling
+
+- Memory: 512 MB or 2 GB SDRAM per PE, 18.2 GB/s per PE (about 8 bytes/flop), 512 independently accessible units, 64 RAM modules, patrol scrub
+
+- Crossbar: distributed, switch built into each PE, 570 MB/s each direction between any two PEs (0.26 bytes/flop); DTU block patterns, address translation, hardware barriers
+
+- Sustained: 34.1 GFLOPS LINPACK on 16 PEs (about 97% of 35.2 peak); 8.6/8.8 GFLOPS on 4 PEs, TOP500 November 1996 ranks 215-216
+
+- Sales: Fujitsu claimed 58 systems, 265 processors, over 500 GFLOPS aggregate by March 1996; ANU, Karlsruhe, Hannover, Western Geophysical installs
+
+- Lineage: GaAs VPP500 (1992) and Numerical Wind Tunnel parent; VPP700 (1996) and VPP5000 (1999) successors; NEC SX-4 the shared-memory CMOS rival
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: three nested parallelisms, vector pipes, LIW instruction packing and PE-level distribution, in one machine; the PE as a complete, memory-rich vector computer replicated rather than a core in a shared-memory node; a distributed crossbar integrated into each PE so interconnect cost scales with system size; hardware barriers and pattern-aware DMA making distributed memory programmable; and CMOS economics, air cooling, SDRAM, standard I/O, UNIX, applied to a GaAs flagship architecture without changing its model. Limits and tradeoffs: 16 PEs and 35.2 GFLOPS cap the system far below the VPP500 it descended from and the VPP700 beside it; 0.26 bytes per flop of crossbar bandwidth punishes fine-grained or communication-heavy codes; scalar performance and software tools drew user criticism, and MPI and HPF support was immature at launch; short vectors waste the wide pipes. Lineage: descended from the VP vector line through the VPP500 and Numerical Wind Tunnel, sold alongside the VX, scaled up as the VPP700 in 1996 and replaced by the VPP5000 in 1999; its shared-memory CMOS rival was NEC's SX-4. One-line summary: the VPP300 turned Fujitsu's GaAs vector-parallel flagship into an air-cooled CMOS product line, sixteen fat PEs on a distributed crossbar, and sold the architecture to the midrange.
+
+**Honesty / disputes**
+
+Honesty and disputes: headline numbers depend on which source and date. Fujitsu's catalogue table gives 4 to 16 PEs and 8.8 to 35.2 GFLOPS, while contemporary surveys and Fujitsu claims reported 1 to 16 processors and single-PE systems were installed; the entry keeps the catalogue range and notes the wider one. Fujitsu's own 1997 paper says up to 32.5 GFLOPS in its introduction and 35.2 GFLOPS in its table; 35.2 is the arithmetic of 16 times 2.2 and matches TOP500 Rpeak, so 32.5 is recorded as an unexplained inconsistency, not averaged away. Per-PE peak is 2.2 GFLOPS in Fujitsu and IPSJ sources but 2.28 GFLOPS in surveys that divide 16 flops by the exact 7 ns cycle; both are kept. Clock variants matter: 10 ns systems peak at 1.6 GFLOPS per PE with 400 MB/s crossbar, and the February 1997 E refresh raised the PE to 2.4 GFLOPS. Memory bandwidth appears as 18.2 GB/s in Fujitsu tables and 18.6 GB/s in a user comparison; scalar peak as 428 MOPS from Fujitsu versus 285 MFLOPS in surveys, different measures of the same unit. First delivery is reported as end of 1995 for a single-PE system in one chronicle and first quarter 1996 in a February 1996 survey. Pipeline depths, lane counts, register ports, crossbar arbitration, queue depths and latencies are not published in sources read and are not invented; Level-4 cell constructions are textbook-standard, labelled as such.
+
+**Fact records**
+
+96 fact records appended to fact-records.json in the same run ({'disputed': 7, 'verified': 84, 'unverifiable': 5}); sources IPSJ, Fujitsu journal, netlib, CUG, HPCwire, ATIP, TOP500; disputes and unpublished internals kept explicit.
+
+
+### NEC SX-7 — Parallel Vector Supercomputer (2002)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The NEC SX-7, announced in October 2002 and shipped in Japan from December 2002, was NEC's large-shared-memory variant of the SX-6 generation: up to 32 single-chip vector CPUs connected to as much as 256 GB of shared memory in one node, which NEC called one of the largest memories used in a single-node system. Each CPU peaked at 8.83 GFLOPS, so a full node reached 282.5 GFLOPS, and the crossbar between CPUs and high-speed DRAM delivered a maximum 1130.2 GB/s, 35.3 GB/s per CPU and four bytes per flop, 4.4 times the SX-6 node's aggregate transfer speed. The vector processor was implemented entire on one chip in a 0.15-micron design rule, where conventional technology had used plural LSI chips. Nodes could be combined to a 64-node multi-node system with 16 TB of memory, 72 TB/s of aggregate CPU-to-memory transfer and a maximum 18 TFLOPS of vector performance. It was a sibling, not a copy, of the Earth Simulator: that machine used SX-6 nodes, while the SX-7 took the same technology level and stretched one shared memory across four times as many CPUs.
+
+Why it matters: the SX-7 is the clearest statement of what the classic vector bargain could still do in 2002, and of why it was ending. Commodity scalar clusters were winning on price, but their computation efficiency on real scientific codes was under 14 percent in Tohoku's five-application study, against 40 percent or more for the SX-7 and its SX-7C sibling, because four bytes per flop of memory bandwidth and deep interleaving kept the pipes fed where caches could not. In the 2005 HPC Challenge medal table the 32-processor SX-7 took gold in EP-STREAM, EP-DGEMM and random-ring bandwidth, the last two by large factors, precisely because no interconnect stood between its processors and memory. Yet the same design shows the cost: bank count and crossbar complexity grow with CPU count, bank conflicts erode scaling past about 16 CPUs, and NEC's own history says the huge-shared-memory concept became too expensive, which is why the SX-8 returned to eight CPUs per node. The SX-7 therefore matters as both peak and proof of limits.
+
+**Building blocks**
+
+- Single-chip vector CPU (signature): The compute atom: the entire vector processor on one 0.15-micron chip, replacing plural LSI chips of conventional SX implementations, with high-density packaging feeding its memory pins. Thirty-two of these chips form one node. NEC's later history stresses that the chip itself was not the challenge; the interface to memory, basically the pins, was.
+
+- Four-pipe vector operation unit: Logical, add/shift, multiply and divide pipes stream double-precision elements through 144 KB of vector registers at 8.83 GFLOPS per CPU. Add and multiply together imply sixteen flops per 552 MHz cycle. Unlike the SX-7C and SX-8, there is no second add/multiply pipe set and no square-root naming on the divide pipe in the Tohoku description.
+
+- Vector register file, 144 KB: The staging area between memory and pipes: 144 KB per CPU, consistent with the classic SX organization of eight full vector registers plus 64 vector-data registers of 256 double-precision entries each, though NEC publishes that split for previous SX systems generally, not as an SX-7-specific figure. No on-chip vector cache exists; registers talk straight to memory.
+
+- 4-way superscalar scalar unit: Runs control flow, addressing and scalar arithmetic beside the vector pipes, peaking at 1.1 GFLOPS in Tohoku's account, with the 1.1 GHz figure in its summary table belonging to this side of the chip. It keeps the vector unit fed with instructions and loop bounds while long vectors execute.
+
+- Interleaved DDR-SDRAM main memory: Up to 256 GB per node of high-speed DRAM, banked so many words can be in flight at once; Tohoku's experiments use 16K banks per processor at full configuration. Interleaving hides the latency of second and later accesses, and pipelined vector operations hide the rest, which is why non-hidden memory time stays under 30 percent of runtime.
+
+- CPU-to-memory crossbar network (signature): The ultra-high-speed crossbar connecting all 32 CPUs to all memory banks, delivering 1130.2 GB/s per node and a flat shared address space. It is the expensive piece: banks per CPU and network complexity grow together, and bank conflicts from 32 simultaneous streamers are what bend the scaling curve past roughly 16 CPUs.
+
+- Multi-node IXS interconnect: Nodes combine through NEC's IXS crossbar interconnect family, described by NEC as a fully non-blocking crossbar, up to 64 nodes, 16 TB and 18 TFLOPS. Inside a node there is no interconnect at all, which is why the SX-7's HPCC communication numbers look so extreme next to clustered machines.
+
+- SUPER-UX and FORTRAN90/SX software: SUPER-UX, the SX series 64-bit UNIX (R14.1 on Tohoku's SX-7), plus FORTRAN90/SX R.316 supporting Fortran 95 with automatic vectorization and automatic parallelization. The compiler is a load-bearing block: it decides vector lengths, register use and how loops spread across the 32 shared-memory CPUs.
+
+**The piece that makes it special**
+
+The special piece is the 32-CPU shared-memory node itself, and the crossbar-plus-bank-array that makes it usable. Every other vendor in 2002 was shrinking nodes and pushing programmers toward MPI over distributed memory; NEC went the other way, quadrupling the SX-6 node's CPU count on one flat 256 GB memory and paying for 1130.2 GB/s of crossbar bandwidth so that automatic parallelization, not message passing, was the scaling mechanism inside the node. NEC's own retrospective calls the SX-7 a somewhat special machine for exactly this reason. The bet paid where codes were memory-bound and shared-memory parallel: five real applications ran at 40 percent efficiency or better where Itanium2 systems managed under 14 percent, and the HPCC medal table gave the single node golds that clustered rivals could not approach. It also marked the limit of the idea, since bank conflicts and network cost grow with node width, and the SX-8 went back to eight CPUs per node.
+
+**The architecture**
+
+Architecture: doubly parallel vector processing with an unusually fat shared-memory node. Each CPU is a complete vector processor on one chip: a vector operation unit of four pipes, logical, add/shift, multiply and divide, backed by 144 KB of vector registers, plus a 4-way superscalar scalar unit peaking at 1.1 GFLOPS that issues control, addressing and scalar work while vectors stream. The vector clock implied by 8.83 GFLOPS and reported by benchmark tables is 552 MHz, sixteen double-precision flops per cycle across the add and multiply pipes; one Tohoku table lists 1.1 GHz, the scalar-side rate, so the two figures describe different parts of the chip rather than contradicting each other once separated. Main memory is DDR-SDRAM organized as an interleaved bank array, 35.3 GB/s per CPU, and every CPU reaches every bank through an ultra-high-speed crossbar network, giving a flat 256 GB address space per 32-CPU node and 1130.2 GB/s of aggregate bandwidth. The bank population is the quiet hero: Tohoku's experiments speak of 16K banks per processor in the full configuration, falling to 2K banks each when eight processors share the node, and show non-hidden memory time rising sharply as banks are removed or bandwidth is throttled from four bytes per flop to two or one. Beyond one node, systems scale to 64 nodes, 2048 CPUs, 16 TB and 18 TFLOPS, with inter-node traffic over NEC's IXS crossbar interconnect family; the published five-node SX-7/160M5 at the National Institute for Fusion Science is the documented mid-size example, 160 processors and about 1.41 TFLOPS peak. Software is SUPER-UX, a 64-bit UNIX, with FORTRAN90/SX providing automatic vectorization and automatic parallelization, so the intended programming model inside a node is compiler-parallel shared memory, with MPI across nodes. There is no vector cache: data moves directly between main memory and the register files, which is exactly the traffic later SX generations had to relieve with on-chip buffers as bytes per flop fell.
+
+**How work flows through it**
+
+- Compile: FORTRAN90/SX vectorizes innermost loops and auto-parallelizes outer loops across up to 32 CPUs sharing one address space; MPI is reserved for crossing node boundaries.
+
+- Issue: Each CPU's scalar unit runs control and addressing and issues long vector instructions; average vector lengths in Tohoku's codes ran from about 179 to 256 elements.
+
+- Stream: Vector loads pull operands from interleaved DDR-SDRAM banks through the crossbar into the 144 KB register file at up to 35.3 GB/s per CPU, four bytes per flop.
+
+- Compute: Logical, add/shift, multiply and divide pipes process the register-resident vectors concurrently, chaining results between pipes where the compiler schedules it.
+
+- Store: Results stream back through the crossbar to shared memory; other CPUs see them directly, with no cache coherence traffic because there is no vector cache to keep coherent.
+
+- Scale: Within a node, scaling is shared-memory threading until bank conflicts bend the curve past about 16 CPUs; beyond one node, IXS links and MPI take over toward 64 nodes.
+
+**Inside the signature blocks (Level-2)**
+
+#### Single-chip vector CPU: four pipes and 144 KB registers
+
+**Internal organisation:** Inside the chip, a vector operation unit and a 4-way superscalar scalar unit share the work. The vector unit contains four pipes, logical, add/shift, multiply and divide, with 144 KB of vector registers, peaking at 8.83 GFLOPS; the scalar unit peaks at 1.1 GFLOPS. NEC implemented the entire vector processor on a single chip in a 0.15-micron design rule with high-density packaging, replacing the plural LSI chips of conventional technology, and its retrospective identifies the memory interface, basically the pins, as the hard part rather than the CPU logic. The register capacity matches the classic SX split NEC describes for previous SX systems, eight full vector registers that can feed the functional units plus 64 vector-data registers for intermediate results, each 256 entries of eight bytes, which sums to exactly 144 KB; NEC does not publish that split as an SX-7-specific number, so it is presented as the family organization the capacity implies, not a measured SX-7 fact. There is no vector cache and no assignable data buffer; those arrive with the SX-9. Pipe stage counts, latencies, register port counts and issue rules are not published in the sources read.
+
+**Trace:** One 256-element double-precision loop iteration strip, the average vector length Tohoku measured on its most vectorized codes, through one CPU. 1. Issue: The scalar unit sets the vector length and issues load, multiply and add instructions; the compiler has already decided register assignment across the eight full registers and the data registers. 2. Load: Operands stream from interleaved memory banks through the crossbar into vector registers at up to 35.3 GB/s; successive element addresses land in successive banks so DRAM latency overlaps instead of serializing. 3. Execute: Multiply and add/shift pipes process elements concurrently, sixteen flops per 552 MHz cycle at peak, while the logical pipe handles masks and the divide pipe takes the occasional division at lower throughput. 4. Overlap: The next strip's loads proceed while the current strip computes, because pipelined vector operations hide memory access time; Tohoku measured non-hidden memory time under 30 percent of runtime across five applications. 5. Store: Results write back through the crossbar to shared memory, visible to the other 31 CPUs without coherence actions, and the scalar unit advances the loop.
+
+**Bottleneck relieved / created:** Relieves the scalar bottleneck of cache-based CPUs, whose efficiency on the same five applications stayed under 14 percent: long vectors, a huge register file and four bytes per flop keep arithmetic fed from memory directly. Creates a register-and-compiler bottleneck instead: only eight full vector registers can feed the pipes in the classic organization, so code generation quality and vector length decide whether peak is approached, and gather-style list-vector accesses expose memory latency that no cache exists to absorb.
+
+**Governing numbers:** 8.83 GFLOPS per CPU; 552 MHz vector clock in benchmark tables, sixteen flops per cycle implied; scalar unit 4-way superscalar, 1.1 GFLOPS, with 1.1 GHz in Tohoku's table; four vector pipes; 144 KB vector registers; 0.15-micron single chip; average vector lengths about 179 to 256 and vector operation ratios 99.3 to 99.9 percent on Tohoku's five codes.
+
+**Sources:** Musa, High Performance Memory Architecture for Vector Processors, Tohoku dissertation 2009, section 2.3.1 and abstract; NEC SX-7 announcement via HPCwire, 11 October 2002; NEC HPC Companion 2019/20 history; NEC SX-Aurora architecture page for the previous-SX register split.
+
+#### 32-CPU shared-memory node: crossbar and interleaved banks
+
+**Internal organisation:** The node connects up to 32 CPUs to up to 256 GB of shared DDR-SDRAM through an ultra-high-speed crossbar network, 1130.2 GB/s aggregate and 35.3 GB/s per CPU, four bytes per flop. Memory is organized as an interleaved bank array: banks are individual pieces of memory used in parallel, a bank needs cycles to recover after each access, and the bank count must scale with CPU count, which makes the connecting network grow with the square of the CPU count in NEC's own retrospective analysis. Tohoku's experiments quantify the margin: one processor with 16K banks, 2K banks each at eight processors, and non-hidden memory time rising as banks are removed, faster for long-stride accesses than stride-1. Throttling bandwidth by partially shutting off network switches between processors and memory units, to two then one byte per flop, multiplied non-hidden memory time by two or more and four or more respectively, and by 316 times on the plate-boundary code at one byte per flop. Crossbar arbitration, queue depths, packet format and bank-conflict resolution are not published in the sources read.
+
+**Trace:** One auto-parallelized loop spread across a full 32-CPU node, all CPUs streaming from the same 256 GB memory. 1. Parallelize: FORTRAN90/SX splits the loop into 32 thread shares over one flat address space; no data decomposition or halo exchange is needed inside the node. 2. Request: Each CPU issues vector loads; the crossbar routes element requests to the banks holding those addresses, spreading a stride-1 stream across the interleaved array. 3. Interleave: Banks answer in rotation, each recovering while others deliver, sustaining up to 1130.2 GB/s aggregate; STREAM measured 876 GB/s copy and 872 GB/s triad on 32 CPUs. 4. Contend: As CPU count passes about 16, bank conflicts from simultaneous streamers lengthen access time and scaling bends away from Amdahl's law, as Tohoku and NEC's SX-9 evaluation both report. 5. Combine: Partial results combine through shared memory directly; only when the job outgrows one node does MPI over the IXS interconnect enter, toward the 64-node, 18 TFLOPS maximum.
+
+**Bottleneck relieved / created:** Relieves the distributed-memory bottleneck of programming and halo exchange, and the interconnect bottleneck inside a job: HPCC random-ring bandwidth of 8.14753 GB/s per CPU and EP-STREAM of 492.161 GB/s were gold-medal numbers precisely because no network stood between processors and memory. Creates the bank-conflict and cost bottleneck: network complexity grows with the square of CPU count, conflicts erode scaling past roughly 16 CPUs, and NEC concluded the huge-shared-memory concept had become too expensive.
+
+**Governing numbers:** 32 CPUs and 256 GB per node; 282.5 GFLOPS node peak; 1130.2 GB/s node bandwidth, 35.3 GB/s and 4 bytes per flop per CPU, 4.4 times the SX-6 aggregate; 16K banks per processor full configuration, 2K each at eight processors; 64 nodes, 16 TB, 72 TB/s, 18 TFLOPS maximum; STREAM triad 872259.1 MB/s on 32 CPUs.
+
+**Sources:** NEC SX-7 announcement via HPCwire, 11 October 2002; Musa dissertation sections 2.3 to 2.5; NEC HPC Companion 2019/20; Kobayashi et al., NEC Technical Journal 3(4) 2008; STREAM top-20 table, 2003 submission; HPCwire HPCC medal analysis, January 2005.
+
+**Down to the primitives (Level-3)**
+
+#### Single-chip vector CPU: four pipes and 144 KB registers
+
+Primitives inside the CPU chip. Parameters are the published SX-7 figures; pipe depths, lane counts beyond the implied sixteen flops per cycle, and register port counts are not published.
+
+- Vector register file (SRAM banks): 144 KB per CPU staging operands between memory and pipes; the classic SX split of eight full registers plus 64 data registers of 256 eight-byte entries sums to this capacity, published by NEC for previous SX systems generally rather than for the SX-7 specifically.
+
+- Multiplier array (multiply pipe): One of the four vector pipes; with the add pipe it sets the 8.83 GFLOPS peak, sixteen double-precision flops per 552 MHz cycle implied across the two arithmetic pipes. Internal lane organization is not published.
+
+- Adder tree and shifter (add/shift pipe): Floating-point addition and shifting in one named pipe, the other half of the peak-rate pair. The SX-8R later added a second add and multiply pipe set; the SX-7 has one of each, which is why arithmetic-dense codes leave efficiency on the table.
+
+- Logical pipe (bitwise array): Boolean and mask operations over full vectors, keeping conditional and bit-manipulation work in the vector unit instead of forcing scalar fallback inside inner loops.
+
+- Divide pipe (iterative divider): Hardware vector division, named without square root on the SX-7 where the SX-7C pipe is divide/SQRT in Tohoku's description. Throughput and latency are not published; division is the pipe most likely to stall a strip.
+
+- Scalar register file and superscalar issue: The 4-way superscalar scalar unit, 1.1 GFLOPS peak, issues control and addressing beside the vector pipes. Register count, cache sizes and issue-slot mix for the SX-7 scalar unit are not published in the sources read.
+
+- Address generation and stride logic: Computes element addresses for stride-1, strided and list-vector accesses; long strides and gathers are exactly the patterns Tohoku shows exposing memory latency, so this logic decides how well interleaving can hide DRAM timing.
+
+- Pipeline registers and chaining paths: Hold elements between pipe stages and forward results from one pipe to the next without a register round trip where the compiler schedules chaining. Stage counts and chaining rules are not published.
+
+The primitive story is replication at fixed width: four specialized pipes and a register file large enough to hold many full 256-element vectors, fed directly from memory with no cache primitive anywhere in the path.
+
+#### 32-CPU shared-memory node: crossbar and interleaved banks
+
+Primitives inside the node. Parameters are the published SX-7 figures; crossbar arbitration, queue depths and bank-conflict resolution are not published.
+
+- Crossbar switch fabric: Connects 32 CPUs to the memory bank array at 1130.2 GB/s aggregate. NEC describes its IXS interconnect technology as a fully non-blocking crossbar; the CPU-to-memory network itself is published as an ultra-high-speed crossbar network, with internal staging unpublished.
+
+- Memory banks (interleaved DRAM array): DDR-SDRAM banks used in parallel, 16K banks per processor in Tohoku's full configuration, so successive elements of a stream land in successive banks and each bank recovers while others deliver. Bank width and row timing are not published.
+
+- Switch arbiters: Decide which CPU's request reaches a contended bank or crossbar output first. Their policy is unpublished, but their effect is measured: bank conflicts bend scaling past about 16 CPUs on memory-heavy codes.
+
+- Request and return queues (FIFOs): Buffer outstanding vector load and store requests between CPUs, crossbar and banks so many accesses stay in flight; shutting off network switches to throttle bandwidth is how Tohoku produced its two and one byte-per-flop experiments. Queue depths are not published.
+
+- Address decoders and interleave mapping: Map flat shared addresses onto banks; the mapping decides which strides collide. A 4104-byte stride code needed more banks than a 16-byte stride code in Tohoku's bank-count experiments.
+
+- Muxes and demuxes (data steering): Steer returning element streams from banks back to the requesting CPU's register file and fan store data out to banks, at 35.3 GB/s per CPU sustained theoretical rate.
+
+- Credit and flow-control counters: Bound how many requests each CPU may have outstanding into the fabric; parameters unpublished, but the measured 492.161 GB/s EP-STREAM and 876 GB/s STREAM copy show the fabric sustaining most of its theoretical rate under full load.
+
+- Inter-node link interfaces (IXS): Carry MPI traffic between nodes toward the 64-node maximum; inside one node they are absent, which is the entire point of the design and the source of its HPCC communication golds.
+
+The primitive story is width through banks and wires: tens of thousands of DRAM banks and a crossbar wide enough that 32 vector CPUs behave, for bandwidth purposes, like one very large processor.
+
+**Down to the gates (Level-4)**
+
+#### Single-chip vector CPU: four pipes and 144 KB registers
+
+Gate-level decomposition. SX-7-specific published figures are the 0.15-micron design rule and single-chip integration; cell constructions below are textbook-standard, not SX-7 facts.
+
+- Vector register file cells: Textbook-standard: SRAM bit cells, six transistors per bit in the classic cell, with row decoders, column muxes and sense amplifiers; 144 KB is about 1.18 million bits before periphery, all on the one chip.
+
+- Multiplier array gates: Textbook-standard: partial-product generation with AND gates, reduction by full-adder and half-adder trees, final carry-propagate adder; a full adder is two half adders, XOR, AND and OR gates, and each gate is a handful of transistors.
+
+- Floating-point adder gates: Textbook-standard: exponent comparator and subtractor, barrel shifter for alignment built from mux trees, mantissa adder, leading-zero priority encoder and normalization shifter, rounded by incrementer logic.
+
+- Logical pipe gates: Textbook-standard: per-bit AND, OR, XOR and NOT gate arrays replicated across the pipe width, the cheapest flops-adjacent hardware on the chip and the reason masks stay in the vector unit.
+
+- Divider gates: Textbook-standard: iterative subtract-and-shift or Newton-Raphson refinement built from adder and multiplier arrays with a control FSM and counters; the SX-7's actual algorithm is not published.
+
+- Scalar pipeline latches: Textbook-standard: D flip-flops, two cross-coupled latch stages each, roughly twenty to twenty-eight transistors in a standard-cell library, holding instructions and operands between scalar pipeline stages.
+
+- Address adder and comparator gates: Textbook-standard: carry-lookahead or prefix adder trees for stride accumulation, comparators for vector-length termination, counters for element position within a strip.
+
+- Clock and control FSMs: Textbook-standard: finite-state controllers sequencing pipe issue and register writeback, clock distribution to every latch; at 552 MHz in 150 nm the clock network itself is a major power and skew budget item, though NEC publishes no figures.
+
+At gate level the CPU is replicated textbook arithmetic in 150 nm CMOS; what NEC actually engineered and published is the integration, one chip plus the packaging pins to feed it.
+
+#### 32-CPU shared-memory node: crossbar and interleaved banks
+
+Gate-level decomposition. SX-7-specific published figures are the crossbar bandwidth, bank counts in experiments and DDR-SDRAM memory; cell constructions below are textbook-standard, not SX-7 facts.
+
+- Crossbar switch points: Textbook-standard: each input-output crossing is a mux, transmission gates at two transistors per input leg or a NAND/NOR tree, replicated across every CPU port and bank port; this replication is why network complexity grows with the square of CPU count.
+
+- DRAM bank cells: Textbook-standard: one-transistor one-capacitor cells with row decoders, column muxes, sense amplifiers and refresh counters; tens of thousands of banks means the sense-amplifier and decoder periphery dominates the memory system's silicon and power.
+
+- Arbiter gates: Textbook-standard: priority encoders and rotating-priority counters granting contended outputs, comparators for age or credit checks; the SX-7 arbitration policy itself is not published.
+
+- FIFO queue cells: Textbook-standard: register or SRAM arrays with write and read pointer counters and full/empty comparators buffering requests and returning data between clock and timing domains.
+
+- Address decoder trees: Textbook-standard: NAND/NOR decoder trees turning flat addresses into bank, row and column selects; the interleave mapping is wired into which address bits drive which decoder level.
+
+- Data steering muxes: Textbook-standard: wide mux trees, 64 bits per element lane, steering return data to the right CPU; at 1130.2 GB/s the aggregate switching width is the physical reason the node fills cabinets.
+
+- Credit counters: Textbook-standard: up/down counters with comparators tracking outstanding requests per port, gating issue when credits run out; parameters for the SX-7 are not published.
+
+- Link serializer gates: Textbook-standard: shift registers, synchronizers and phase-locked loops for inter-node IXS links; inside the node, parallel crossbar wiring avoids serialization, which is part of its latency advantage.
+
+At gate level the node is muxes, decoders and DRAM periphery at enormous replication; the transistor is where decomposition stops, and the published SX-7 story is how many of them NEC was willing to wire together.
+
+**Key numbers**
+
+- Announced October 2002; shipped in Japan starting December 2002; rental about 8.2 million yen (period unspecified in the release).
+
+- Node: up to 32 CPUs, up to 256 GB shared memory, 282.5 GFLOPS peak, 1130.2 GB/s CPU-to-memory transfer.
+
+- CPU: 8.83 GFLOPS peak at a 552 MHz vector clock; 0.15-micron single-chip vector processor.
+
+- Vector unit: four pipes (logical, add/shift, multiply, divide), 144 KB vector registers; scalar unit 4-way superscalar, 1.1 GFLOPS.
+
+- Memory: DDR-SDRAM, 35.3 GB/s per CPU, 4 bytes per flop, deeply interleaved banks (16K banks per processor in Tohoku's full configuration).
+
+- Multi-node maximum: 64 nodes, 16 TB memory, 72 TB/s aggregate transfer, 18 TFLOPS vector performance.
+
+- Documented system: SX-7/160M5, five nodes and 160 processors, about 1.38 TFLOPS LINPACK against 1.41 TFLOPS peak (extract-level).
+
+- Benchmarks: HPCC golds for EP-STREAM (492.161 GB/s), EP-DGEMM (140.636 GFLOPS) and random-ring bandwidth (8.14753 GB/s per CPU).
+
+- STREAM 2003: 32 CPUs, copy 876174.7 MB/s, triad 872259.1 MB/s, about 77 percent of the 1130.2 GB/s theoretical node bandwidth.
+
+- Software: SUPER-UX 64-bit UNIX (R14.1 in Tohoku use), FORTRAN90/SX R.316 with automatic vectorization and parallelization.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a 32-CPU flat shared-memory node when the industry was fragmenting into clusters; four bytes per flop held at that width through bank interleaving and crossbar bandwidth; the entire vector processor on one 150 nm chip; and compiler auto-parallelization as the scaling mechanism inside the node. Limits and tradeoffs: the network and bank array cost grows with the square of CPU count, bank conflicts bend scaling past about 16 CPUs, there is no vector cache to rescue gather-heavy or low-locality code, only eight full vector registers in the classic organization constrain the compiler, and the design was a one-generation special, with the SX-8 returning to eight CPUs per node at twice the per-CPU peak. Lineage: it descends from the SX-4 and SX-5 shared-memory nodes and the SX-6 single-chip processor, sits beside the Earth Simulator, which used SX-6 nodes rather than SX-7 nodes, and leads to the SX-8 and SX-7C, then the SX-9 with its assignable data buffer answering the bandwidth-per-flop decline the SX-7 still held at bay. One-line summary: the SX-7 stretched one shared memory across 32 vector CPUs and held four bytes per flop there, the widest statement of the classic vector node before economics shrank it again.
+
+**Honesty / disputes**
+
+Honesty and disputes: the clock is reported two ways, 552 MHz in benchmark tables and NEC's history against 1.1 GHz in Tohoku's summary table; the entry treats 552 MHz as the vector clock, since sixteen flops per cycle at 552 MHz gives the published 8.83 GFLOPS, and 1.1 GHz as the scalar-side rate matching the 1.1 GFLOPS scalar peak, but no source read states the two-clock arrangement explicitly, so it is recorded as disputed. Node peak appears as 282, 282.5 and, by multiplication, 282.56 GFLOPS; aggregate bandwidth as 1129 and 1130.2 GB/s; multi-node peak as a rounded 18 TFLOPS against 18.08 by multiplication. The 144 KB register split into eight plus 64 registers is NEC's description of previous SX systems generally, not an SX-7-specific publication. The five-node SX-7/160M5 LINPACK figures and the Tohoku eight-node description are extract-level only this run. The rental price of about 8.2 million yen comes with no period stated. Pipe depths, latencies, register ports, scalar caches, crossbar arbitration, queue depths and bank geometry are not published in the sources read and are stated as such rather than invented. Level-4 constructions are textbook-standard cell descriptions, not claims about NEC's actual cell library.
+
+**Fact records**
+
+77 fact records appended to fact-records.json in the same run ({'disputed': 7, 'verified': 65, 'unverifiable': 5}); quotes are exact sentences from sources read live, null where table, derivation, extract or absence.
+
+### Hitachi S-3600 — Air-Cooled Vector Supercomputer (1992)
+
+**Added: 2026-12-25**
+
+**What it is / why it matters**
+
+The Hitachi S-3600, announced with the S-3800 in spring 1992 as the air-cooled half of the HITAC S-3000 series, was Hitachi's cost-effective vector line: a single scalar processor with an attached vector processor, recasting the S-820 design in more modern semiconductor technology rather than inventing a new architecture. Four models, the /120, /140, /160 and /180, scaled peak performance from 0.25 to 2 GFLOPS purely by replicating vector pipe sets, all on a 4 ns vector cycle with an 8 ns scalar cycle. Main memory ran from 128 MB to 1 GB depending on model, with extended memory to 6 GB on the /120 and 16 GB on the rest. IPSJ calls the S-3600 the excellent-cost-effectiveness end of a series spanning nearly 100-fold, 0.25 to 32 gigaFLOPS, the top figure belonging to the four-processor water-cooled S-3800/480, not to this machine. Unlike the Japan-only S-820, the S-3600 was marketed worldwide, and installations such as Cambridge's Turing ran into the late 1990s.
+
+Why it matters: the S-3600 is the clearest example in the zoo of performance scaling by pipe replication inside one head. The clock never changes, the processor count never changes, and the architecture never changes; Hitachi simply installs one, two or four sets of add plus multiply/add pipes and sells 0.25, 0.5, 1.0 and 2 GFLOPS at four prices, with memory capacity stepping alongside. It also marks Hitachi's turn outward: the S-810 and S-820 had not been exported, Kahaner in June 1992 still reported no plans to market the new systems in the US, yet the S-3600 was in fact marketed worldwide and a single-processor machine was installed at Cambridge in 1996, sustaining over 1 GFLOP on vector code while its scalar unit struggled above 10 MFLOPS. That 100-to-1 scalar-vector gap, measured on a real installation, is the vector bargain and its trap in one number. Finally, its IBM 370 floating point, with truncation instead of IEEE rounding, shows what mainframe compatibility cost scientific users who had to relearn arithmetic.
+
+**Building blocks**
+
+- Single scalar processor (signature): The control head: one scalar processor on an 8 ns cycle runs the operating system, addressing, branches and every loop the compiler cannot vectorise, in IBM System/370-compatible arithmetic. Cambridge measured it struggling above 10 MFLOPS, roughly one hundredth of the vector unit, so scalar fraction, not vector peak, decided real runtime on mixed codes.
+
+- Attached vector processor: The compute engine attached to the scalar head, on a 4 ns cycle, executing long vector instructions over main-memory operands. It is the S-820 vector organisation recast in more modern semiconductor technology, not a new design, which is why its clock and peak sit below the water-cooled S-3800's 2 ns, 8 GFLOPS per head.
+
+- Replicated add plus multiply/add pipe sets (signature): The model-defining block: sets of a separate add pipe and a multifunctional multiply/add pipe, replicated two-fold in the /160 and four-fold in the /180, with fewer sets below. Replication at a fixed 4 ns clock is the entire performance ladder, 0.25 to 2 GFLOPS across the four models.
+
+- Load and load/store memory pipes: Each arithmetic pipe set is fed by one load pipe and one load/store pipe, two operands per clock cycle per set. That is one operand short of a full two-loads-plus-store triad in a single cycle, and the /120 omits the separate load pipe entirely, leaving only its load/store pipe.
+
+- Main memory: 128-256 MB on the /120, 256-512 MB on the /140 and /160, 512-1024 MB on the /180. It is the only memory the vector pipes stream from directly, so its bank behaviour and the two-operand-per-cycle pipe limit, not capacity alone, set sustained bandwidth; STREAM copy measured about 12.4-12.8 GB/s at Cambridge.
+
+- Extended storage: A second, larger tier behind main memory: 6 GB maximum on the /120, 16 GB on the other models. At Cambridge, 2.5 GB of it was exposed to users as fast direct-access I/O, one user at a time, data not retained between jobs, staging arrays too large for main memory.
+
+- Air-cooled packaging: Every S-3600 model is air cooled, as the S-820 had been, while the S-3800 and, in van der Steen's survey, all other machines in the class relied at least on water cooling. Cooling is a product feature here: it removes plant-room plumbing from the purchase and suits departmental and export installations.
+
+- Dual operating systems and FORT77/HAP: VOS3/HAP, in the IBM MVS-compatible mainframe line, and HI-OSF1-MJ, Hitachi's OSF/1 UNIX, selectable on the S-3000 series, with the FORT77/HAP vectorising Fortran 77 compiler deciding what becomes vector instructions. Cambridge also ran Fortran 90 and C, with directives to assert loop independence to the vectoriser.
+
+**The piece that makes it special**
+
+The special piece is the combination of pipe-set replication with air cooling on a recast design. Hitachi took the proven S-820 single-head organisation, kept its 4 ns vector and 8 ns scalar cycles, and sold four machines that differ essentially in how many add plus multiply/add pipe sets and memory pipes are installed and how much memory sits behind them, all without water cooling. That made the S-3600 the cost-effective, exportable end of the S-3000 series: IPSJ's nearly 100-fold series range starts at this machine's 0.25 GFLOPS, and van der Steen singles out its air cooling as unique in its class. The honesty check is that nothing here is architecturally new and the top model peaks below its own predecessor's headline figure, 2 GFLOPS against the S-820/80's 3 GFLOPS Rpeak in TOP500, so the innovation is manufacturing, packaging and market reach, not mechanism. Star 3 reflects that: below the first-of-line S-810 at 4 and the landmark S-820 and S-3800 at 5, above a mere footnote because worldwide sales, a 1996 Cambridge installation and measured bandwidth show the recast genuinely worked as a product.
+
+**The architecture**
+
+Architecture: one scalar head plus one attached vector processor, the S-820 organisation recast in newer technology, air cooled across all four models. The vector cycle is 4 ns and the scalar cycle 8 ns, exactly the S-820 rates, so the recast bought cost, size and cooling rather than clock speed; peak performance comes from pipe count. The /160 has two-fold and the /180 four-fold sets of a separate add pipe and a multifunctional multiply/add pipe, with the /140 and /120 below them at 0.5 and 0.25 GFLOPS. Memory bandwidth is two operands per clock cycle via one load pipe and one load/store pipe per arithmetic pipe set, which van der Steen calls somewhat less than optimal because two loads and one store cannot complete in one cycle; the /120 lacks even the separate load pipe. Main memory is 128-256 MB on the /120, 256-512 MB on the /140 and /160, and 512-1024 MB on the /180, with extended memory of 6 GB on the /120 and 16 GB on the others, usable as fast direct-access storage. Arithmetic is IBM 370 floating point, not IEEE: double-precision exponent range about -78 to 75 decimal, rounding by truncation, overflow trapped by default and underflow not. Software is dual, VOS3/HAP in its IBM MVS-compatible line and HI-OSF1-MJ, Hitachi's OSF/1 UNIX, with FORT77/HAP vectorising Fortran 77 and, at Cambridge, Fortran 90 and C as well. The S-3000 series supported HIPPI and TCP/IP, FDDI and UltraNet networking. Measured performance matched the paper peak closely: the /180 reached 1.67 GFLOPS LINPACK Rmax against 2.00 Rpeak in TOP500 November 1993, and 1672 Mflop/s on the order-1000 system in Dongarra's table as cited by van der Steen, while STREAM copy on a Cambridge S3600 in 1998 ran at about 12.4-12.8 GB/s.
+
+**How work flows through it**
+
+- Compile: FORT77/HAP vectorises inner Fortran loops, honouring independence directives; code it cannot vectorise stays scalar and runs about 100 times slower.
+
+- Issue: The scalar processor runs control and addressing on its 8 ns cycle and hands vector instructions to the attached vector processor.
+
+- Stream: Load and load/store pipes move two operands per 4 ns cycle per arithmetic pipe set between main memory and the vector unit.
+
+- Compute: Replicated add and multiply/add pipe sets process elements concurrently; four sets in the /180 give the 2 GFLOPS vendor peak.
+
+- Store: Results return through the load/store pipes, sharing the two-operand budget with incoming loads, so triads cannot sustain full rate.
+
+- Stage: Data beyond main memory is staged through extended storage as fast direct-access I/O, one user at a time at Cambridge.
+
+**Inside the signature blocks (Level-2)**
+
+#### Replicated pipe sets: one architecture, four peaks
+
+**Internal organisation:** Inside the vector processor, performance is bought by replication, not by clock or processor count. The /160 carries two-fold and the /180 four-fold sets of a separate add pipe and a multifunctional multiply/add pipe; the /140 at 0.5 and /120 at 0.25 GFLOPS sit below with fewer sets, all at the same 4 ns vector cycle. Each arithmetic set has its own memory path, one load pipe and one load/store pipe delivering two operands per cycle, except the /120, which lacks the separate load pipe. Van der Steen notes the arithmetic could in principle yield three results per cycle per set, add plus multiply-add, implying 3 GFLOPS for the /180, contrary to the vendor's 2 GFLOPS; the entry keeps the vendor and TOP500 Rpeak of 2.00 and records the 3 GFLOPS reading as a dispute. Vector register count and length, pipe stage counts, latencies, chaining rules and mask organisation for the S-3600 are not published in the sources read, and the S-820's 32 registers of 512 elements are not asserted for this recast. Divide, square-root and transcendental throughput is visible only through Cambridge timings, about 389 MFlops for division and 63 for square root at long vector lengths on Turing.
+
+**Trace:** One long double-precision triad loop, a(i) = b(i) + s*c(i), on an S-3600/180, the STREAM triad shape measured at Cambridge. 1. Compile: FORT77/HAP vectorises the loop; the scalar processor sets bounds and the vector length and issues the vector instruction sequence. 2. Load: Four pipe sets each pull operands through their load and load/store pipes, two operands per 4 ns cycle per set, eight words per cycle in aggregate at full rate. 3. Compute: Multiply/add pipes form s*c(i) while add pipes complete the sum; vendor peak accounting credits 2 GFLOPS, eight flops per cycle, across the four sets. 4. Contend: Storing a(i) needs a third memory operand per set per cycle, but only two pipe slots exist, so loads and stores serialise part of the time; STREAM triad at Cambridge ran 7.0-7.5 GB/s at zero offset against 12.4-12.8 GB/s copy. 5. Finish: The scalar head resumes control; if the next loop cannot vectorise, throughput collapses toward the scalar unit's roughly 10 MFLOPS.
+
+**Bottleneck relieved / created:** Relieves the cost bottleneck of the water-cooled flagship: buyers who needed vector throughput without S-3800 price or plumbing could buy exactly as many pipe sets as their budget allowed. Creates a memory-operand bottleneck: two pipe slots per set cannot feed two loads and a store every cycle, so memory-bound triads sustain well under the copy rate, and bank conflicts, which Cambridge warned could stall the vector unit, further erode it.
+
+**Governing numbers:** 4 ns vector cycle, 8 ns scalar cycle, all models; peaks 0.25, 0.5, 1.0, 2 GFLOPS for /120, /140, /160, /180; /160 two-fold and /180 four-fold pipe sets; two memory operands per cycle per set; /120 has no separate load pipe; /180 LINPACK Rmax 1.67 against Rpeak 2.00 GFLOPS; Cambridge long-vector add and multiply about 850-870 MFlops on Turing.
+
+**Sources:** van der Steen, Overview of recent supercomputers, NCF seventh edition, January 1997, section 3.1.1; TOP500 November 1993 list; Cambridge-Cranfield HPCF Turing pages; TOP500 report chapter on Hitachi, 3 June 1994.
+
+#### Air-cooled single head, storage hierarchy and IBM 370 arithmetic
+
+**Internal organisation:** The system around the pipes is deliberately conservative: one scalar processor with an attached vector processor, main memory of 128 MB to 1 GB by model, extended storage of 6 or 16 GB behind it, and air cooling throughout, where the S-3800 sibling is water cooled and, per van der Steen, every other machine in the class relied at least on water cooling. Extended storage is not directly vector-addressable in the Cambridge account; it appears as fast direct-access I/O, 2.5 GB installed on Turing, one user at a time through dedicated queues, contents discarded between jobs, records rounded to 4K multiples. Arithmetic is IBM 370 floating point rather than IEEE, exponent range about -78 to 75 decimal in double and extended precision, rounding by truncation, overflow trapped by default, underflow not, and neither overflow nor division by zero maskable in the traditional model. That compatibility is the mainframe inheritance: VOS3/HAP keeps MVS-line users at home while HI-OSF1-MJ offers OSF/1 UNIX, and HIPPI plus TCP/IP, FDDI and UltraNet connect the series to workstations. Bank count, interleaving, extended-storage transfer rate, channel counts for the S-3600 specifically and power figures are not published in the sources read.
+
+**Trace:** One Cambridge production job on Turing, the single-processor S3600 installed in 1996, staging a large array through extended storage. 1. Submit: The job enters a dedicated extended-storage queue, v25es, v50es or v90es, because only one user may access the device at once. 2. Stage in: Direct-access records, rounded up to 4K multiples, move from extended storage into main memory; nothing persists from the previous job. 3. Vectorise: FORT77/HAP code streams the array through the pipe sets at over 1 GFLOP sustained, while any scalar residue runs near 10 MFLOPS. 4. Round: Every floating-point result truncates rather than rounds to nearest, so error accumulates systematically; Cambridge advised never using single precision on the machine. 5. Stage out: Results write back through extended storage and the queue releases the device; the machine itself needs no water plant, only air.
+
+**Bottleneck relieved / created:** Relieves the installation bottleneck: air cooling, a single head and mainframe-compatible software let a university or department run a real vector machine without flagship facilities, which is how one reached Cambridge in 1996. Creates an arithmetic and staging bottleneck: truncation rounding and a narrow exponent range silently degrade codes ported from IEEE workstations, and extended storage serialises users one at a time behind direct-access staging.
+
+**Governing numbers:** Main memory 128-256, 256-512, 256-512 and 512-1024 MB across /120 to /180; extended memory 6 GB (/120) and 16 GB (others), 2.5 GB installed at Cambridge; scalar about 10 MFLOPS against vector over 1 GFLOP sustained at Cambridge; random scalar access about 2.5 million values per second against 2 billion vector; STREAM copy 12.4-12.8 GB/s, triad 7.0-10.8 GB/s depending on offset; installed Cambridge 1996, decommissioned end February 1999.
+
+**Sources:** Ishii et al., An Overview of the HITACHI S-3800 Series Supercomputer, Supercomputer 1992, abstract; IPSJ Computer Museum HITAC S-3000 Series page; van der Steen 1997 section 3.1.1; Cambridge-Cranfield HPCF Turing history and programming guide; Rutter STREAM mail, 18 May 1998.
+
+**Down to the primitives (Level-3)**
+
+#### Replicated pipe sets, down to primitives
+
+The pipe sets decompose into the standard vector primitives; parameters are given only where the sources publish them, and most depths and widths are not published for the S-3600.
+
+- Multiplier array: Inside each multifunctional multiply/add pipe, forming the product term every 4 ns cycle; array organisation and stage count are not published.
+
+- Adder tree: Inside the separate add pipe and the add half of multiply/add, summing mantissas with truncation rather than round-to-nearest in IBM 370 arithmetic.
+
+- Barrel shifter: Aligns mantissas for addition and normalises results in both pipe types; shift widths are not published.
+
+- Vector register file: Stages operands between memory pipes and arithmetic pipes; register count, length and port count for the S-3600 are not published in the sources read and are not borrowed from the S-820.
+
+- Mask register and comparators: Gate elementwise operations under vector masks in the classic Hitachi organisation; mask width and count are not published for this machine.
+
+- Load pipe FIFO: Buffers streamed operands from main memory into the register file at one word per cycle per set; depth is not published.
+
+- Load/store pipe FIFO and arbiter: Shares one pipe between incoming loads and outgoing stores, the arbiter that enforces the two-operand-per-cycle limit; queue depth and grant policy are not published.
+
+- Pipeline registers and FSM controller: Hold partial results between pipe stages and sequence vector instructions from the scalar head; stage counts and latencies are not published.
+
+Primitive roles follow the published pipe and memory-pipe organisation; unpublished parameters are stated as such rather than invented.
+
+#### Storage hierarchy and scalar head, down to primitives
+
+The single head and its two storage tiers decompose into memory and control primitives, again with parameters only where published.
+
+- SRAM/DRAM bank array: Main memory banks stream operands to the load pipes; bank count, interleaving factor and cell type for the S-3600 are not published in the sources read.
+
+- Address counters and stride generators: Generate sequential and strided vector addresses for the memory pipes; stride limits are not published, though Cambridge warned bank conflicts could stall the vector unit.
+
+- Extended-storage controller and FIFO: Moves direct-access records between extended storage and main memory, rounding records to 4K multiples at Cambridge; transfer rate is not published.
+
+- Scalar register file and ALU: Runs control, addressing and non-vectorisable code at about 10 MFLOPS measured; register count and cache organisation are not published.
+
+- Instruction queue FIFO: Decouples scalar issue on the 8 ns cycle from vector execution on the 4 ns cycle; depth is not published.
+
+- Muxes on the memory paths: Steer load, store, scalar and staging traffic onto shared memory ports under the two-operand budget; port counts beyond the published pipes are not published.
+
+- Comparators for exponent and exception logic: Detect overflow, underflow and division by zero in IBM 370 arithmetic, trapping overflow by default; exact trap latency is not published.
+
+- Clock and cooling control FSM: Sequences the 4 ns and 8 ns domains and the air-cooling plant that replaces the S-3800 water loop; power and airflow figures are not published.
+
+Where a primitive is named from the architecture's necessary function rather than a published block diagram, its parameters are left unpublished.
+
+**Down to the gates (Level-4)**
+
+#### Pipe-set primitives, down to the gates
+
+Gate-level constructions below are textbook-standard forms for these primitives, labelled as such; they are not claimed as Hitachi's specific cell designs, which are not published in the sources read.
+
+- Multiplier array gates: Textbook-standard: partial products from AND gates summed by a tree of full adders, each full adder two half adders of XOR and AND gates, carry lookahead from AND-OR networks; transistor counts depend on the unpublished cell library.
+
+- Adder tree gates: Textbook-standard: carry-propagate adders built from full-adder cells, XOR for sum, AND-OR for carry, with truncation simply discarding low bits instead of a rounding incrementer.
+
+- Barrel shifter gates: Textbook-standard: logarithmic stages of 2-to-1 muxes, each mux transmission gates or a NAND/NOR tree, one stage per address bit.
+
+- Register file cells: Textbook-standard: SRAM cells, six transistors in the classic 6T form, with row decoders, column muxes and sense amplifiers; whether Hitachi used that cell here is not published.
+
+- Mask comparators: Textbook-standard: XOR gates per bit feeding an AND reduction tree for equality, priority encoders to find the first unmasked element.
+
+- FIFO structure: Textbook-standard: register or SRAM array with read and write pointer counters, full and empty comparators, and credit counters where flow control is needed; depths here are unpublished.
+
+- Arbiter gates: Textbook-standard: priority encoder plus grant latch FSM deciding load against store on the shared pipe each cycle.
+
+- Pipeline registers: Textbook-standard: D flip-flops, two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library, clocked on the 4 ns vector domain.
+
+All Level-4 constructions in this block are textbook-standard; the chip-specific facts stop at pipe counts, cycles and arithmetic behaviour.
+
+#### Storage and head primitives, down to the gates
+
+As above, textbook-standard constructions, not Hitachi cell facts; no transistor counts are claimed for Hitachi silicon.
+
+- Memory bank cells: Textbook-standard: 6T SRAM cells or one-transistor-one-capacitor DRAM cells with row decoders, column muxes and sense amplifiers; the S-3600 cell type is not published in the sources read.
+
+- Address counters: Textbook-standard: incrementer chains of half and full adders with carry lookahead, feeding stride adders built the same way.
+
+- Staging FIFO: Textbook-standard: dual-port SRAM array with pointer counters and full/empty comparators between extended storage and main memory.
+
+- Scalar ALU gates: Textbook-standard: adder/subtractor from XOR-controlled full adders, logic unit from NAND/NOR planes, shifter from mux stages.
+
+- Instruction queue: Textbook-standard: circular FIFO of register cells with head and tail counters and occupancy comparators.
+
+- Path muxes: Textbook-standard: transmission-gate muxes, two transistors per input leg, or NAND/NOR trees where restoring logic is needed.
+
+- Exception comparators: Textbook-standard: magnitude comparators from subtractor carry-out, AND-OR trees reducing exponent fields to overflow and underflow flags.
+
+- Clock-domain synchronisers: Textbook-standard: two-flop synchronisers, each flop two latch stages, crossing between the 8 ns scalar and 4 ns vector domains, with FSM controllers from next-state NAND/NOR logic.
+
+Generic constructions are labelled textbook-standard throughout and are not recorded as chip facts.
+
+**Key numbers**
+
+- Announced spring 1992 with the S-3800 (IPSJ timeline March, IPSJ S-3000 page April); S-3000 series delivery scheduled January 1993
+
+- Models S-3600/120, /140, /160, /180: peak 0.25, 0.5, 1.0, 2 GFLOPS by pipe-set replication
+
+- Vector cycle 4 ns, scalar cycle 8 ns, all models; single scalar processor plus attached vector processor
+
+- /160 two-fold, /180 four-fold add plus multiply/add pipe sets; 2 memory operands per cycle per set
+
+- Main memory 128 MB to 1 GB by model; extended memory 6 GB (/120) to 16 GB
+
+- Air cooled, all models; S-820 design recast in more modern technology
+
+- IBM 370 floating point, truncation rounding, exponent range about -78 to 75 decimal
+
+- VOS3/HAP and HI-OSF1-MJ OSF/1 UNIX; FORT77/HAP vectorising Fortran
+
+- S-3600/180 LINPACK Rmax 1.67 GFLOPS, Rpeak 2.00, TOP500 November 1993 ranks 217-218
+
+- Cambridge Turing installed 1996, decommissioned end February 1999; vector over 1 GFLOP sustained, scalar about 10 MFLOPS
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: performance by pipe-set replication at a fixed clock, four price points from one architecture; air cooling as a deliberate product feature unique in its class; a recast predecessor design sold worldwide after two Japan-only generations; dual mainframe and UNIX personalities, VOS3/HAP beside HI-OSF1-MJ, on one head. Limits and tradeoffs: the top model peaks at 2 GFLOPS, below the S-820/80 headline 3 GFLOPS Rpeak and a quarter of one S-3800 head, so it never contested the summit; two memory operands per cycle per pipe set cannot sustain a full triad, and STREAM triad rates show it; the scalar unit at about 10 MFLOPS makes non-vectorisable code slower than a departmental workstation, as Cambridge put it; IBM 370 truncation arithmetic is a portability hazard for IEEE codes; extended storage serialises users. Lineage: descended directly from the S-820 (1987) organisation, itself after the S-810 (1983), announced alongside the new-design S-3800 (1992) as the S-3000 series; Hitachi then complemented the family with the SR2001 MPP in 1994 and replaced the vector line with the SR8000 in 2000, making the S-3000 family its last vector supercomputers. One-line summary: an air-cooled recast of the S-820 that scaled by replicating pipe sets, trading novelty for cost, cooling simplicity and export reach.
+
+**Honesty / disputes**
+
+Honesty and disputes: announcement month is March 1992 in the IPSJ timeline and April 1992 on the IPSJ S-3000 page, so the entry says spring 1992. IPSJ calls the pair parallel vector supercomputers capable of 32 gigaFLOPS in maximum four-processor configuration; that figure and parallelism belong to the S-3800, while every S-3600 source read describes a single scalar plus vector head, and the entry does not claim otherwise. Peak is disputed: vendor and TOP500 Rpeak give 2 GFLOPS for the /180, while van der Steen argues three results per cycle per pipe set should imply 3 GFLOPS in some situations; both are kept. Export status is time-dependent: Kahaner reported no US marketing plans in June 1992, van der Steen says the series was marketed worldwide unlike the S-820, and Cambridge installed one in 1996. Operating-system naming varies by source, VOS3/AS, VOS3/HAP/AS and VOS3/HAP/ES, kept as written per source. Vector register organisation, pipe latencies, bank structure, extended-storage rate and power are not published in the sources read and are not invented; Level-4 material is textbook-standard, not Hitachi cell fact.
+
+**Fact records**
+
+60 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 49, 'unverifiable': 6}); sources IPSJ, Ishii et al. 1992 abstract, TOP500 report and November 1993 list, Kahaner and Wattenberg 1992, van der Steen 1997, Cambridge Turing pages and STREAM mail; disputes kept explicit.
