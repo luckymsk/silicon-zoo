@@ -1,0 +1,1205 @@
+{
+ "fact_standard": {
+  "quote": "the exact sentence from that source, so anyone can check it without re-researching. Null when status is unverifiable — a quote is never fabricated.",
+  "source": "a primary source where possible: the original paper (ISSCC, Hot Chips, MICRO, ISCA), the vendor's manual or datasheet, or the patent. Wikipedia and blogs should only be pointers to those.",
+  "status_meanings": {
+   "corrected": "the wiki value was wrong and has been fixed; previous_value keeps the old value",
+   "disputed": "sources disagree; both are listed in the record's notes",
+   "unverifiable": "the fact appears only in secondary sources; no primary source could be obtained",
+   "verified": "the value in the wiki matches the primary source"
+  },
+  "status_values": [
+   "verified",
+   "corrected",
+   "disputed",
+   "unverifiable"
+  ]
+ },
+ "record_fields": [
+  "entry",
+  "fact",
+  "status",
+  "previous_value",
+  "current_value",
+  "source {type, title, publisher, url, locator}",
+  "quote",
+  "date_checked",
+  "notes"
+ ],
+ "records": [
+  {
+   "current_value": "SRAM, no quad ID",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Bus-side directory in SRAM for bus-speed snoops, no quad IDs",
+   "notes": "",
+   "previous_value": null,
+   "quote": "This high-speed bus-side local directory SRAM need not contain any quad ID information, and can therefore be quite small.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "state-only remote tags, SRAM",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Bus-side remote tags state only in SRAM",
+   "notes": "",
+   "previous_value": null,
+   "quote": "These are also implemented in SRAM and contain only state information.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "near-local latency on hit",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote cache hit latency similar to local memory",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Bus accesses that hit in the remote cache can be satisfied with a latency similar to that of the local-memory latency.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "misses to SCLIC",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote misses passed to SCLIC",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Accesses to remote memories that miss the remote cache are passed to the SCLIC.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "duplication for latency",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Duplicate network-side tags reduce SCLIC-OBIC communication",
+   "notes": "",
+   "previous_value": null,
+   "quote": "These duplicate tags reduce communication between the SCLIC and OBIC, thereby reducing latency.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "2-bit state, 6-bit head",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Network-side local directory 2-bit state 6-bit head pointer",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Each block in the local memory is represented in the network-side local directory by a 2 bit state field and a 6 bit list head pointer7",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "7/6/6/13 bits, SDRAM",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote entry 7-bit state 6-bit fwd back 13-bit tag in SDRAM",
+   "notes": "",
+   "previous_value": null,
+   "quote": "For each block in the remote cache, the SCLIC maintains a 7 bit state field, a 6 bit forward pointer, a 6 bit backward pointer and a 13 bit address tag.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "SDRAM storage",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Network-side directory and tags in SDRAM",
+   "notes": "",
+   "previous_value": null,
+   "quote": "All of the network-side directory and tag information is maintained in SDRAM storage.",
+   "source": {
+    "locator": "Implementation overview",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "64 quads design limit",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "6-bit pointer limits design to 64 quads vs SCI 16384",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The 6-bit pointer limits NUMA-Q to 64 quads, rather than the 16,384 quads that are specified by the SCI standard.",
+   "source": {
+    "locator": "footnote 7",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "HOME merging problem",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "SCI protocol adapted because home quad processors may cache line",
+   "notes": "",
+   "previous_value": null,
+   "quote": "In contrast, NUMA-Q’s memory and processors are co-resident, as required for the low-latency memory access demanded by today’s high-speed microprocessors.",
+   "source": {
+    "locator": "SCI difficulties",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "local eviction plus race handling",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Home quad must issue P6 transactions and handle races",
+   "notes": "",
+   "previous_value": null,
+   "quote": "However, if a NUMA-Q quad receives this same message, it would also need to issue P6 bus transactions in order to ensure that none of its local processors have a copy of the cache line.",
+   "source": {
+    "locator": "SCI difficulties",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "1 GB/s",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "IQ-Link 1 GB/s between quads",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Sequent connects multiple Pentium Pro \"quads\" with its new intelligent, high-speed IQ-Link, which moves data between the quads at a rate of 1 GB per second",
+   "source": {
+    "locator": "interconnect section",
+    "publisher": "Sequent Computer Systems",
+    "title": "Sequent Unveils Next-Generation Technology For Large-Scale Enterprise Computing, 16 Oct 1995",
+    "type": "vendor announcement",
+    "url": "https://www.krsaborio.net/unix/research/1995/1016.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "1 GB/s vendor; 1 Gbps trade report",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Link rate reported as 1 Gbps in one trade report",
+   "notes": "Treated as units error against repeated Sequent 1 GB/s statements; both kept.",
+   "previous_value": null,
+   "quote": "IQ-Link interconnects, each with a 32Mb cache, pass data between adjacent boards at up to 1Gbps.",
+   "source": {
+    "locator": "opening",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "32 GB/s claim, 252 processors",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Aggregate bandwidth claim 32 GB/s for 252 processors",
+   "notes": "Vendor claim, dated 1995, for maximum design configuration.",
+   "previous_value": null,
+   "quote": "The effective bus bandwidth of a NUMA-Q-based system scales linearly as quads are added and can be as high as 32 GB per second for a 252-processor system.",
+   "source": {
+    "locator": "interconnect section",
+    "publisher": "Sequent Computer Systems",
+    "title": "Sequent Unveils Next-Generation Technology For Large-Scale Enterprise Computing, 16 Oct 1995",
+    "type": "vendor announcement",
+    "url": "https://www.krsaborio.net/unix/research/1995/1016.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "63 quads, 252 processors ceiling",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Architecture ceiling 63 quads 252 processors",
+   "notes": "Design ceiling, not shipped product; shipped scale recorded separately.",
+   "previous_value": null,
+   "quote": "At the core of Sequent NUMA-Q is a fast, intelligent high-speed interconnect, IQ-Link, which moves data between the quads at a rate of 1 GB per second and enables systems that scale to 252 processors and handle multiple terabytes of data.",
+   "source": {
+    "locator": "paragraph 2",
+    "publisher": "HPCwire",
+    "title": "Sequent to Demonstrate Intel-Based NUMA, 8 Nov 1996",
+    "type": "vendor announcement via HPCwire",
+    "url": "https://www.hpcwire.com/1996/11/08/sequent-to-demonstrate-intel-based-numa/"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "250+ processors, 100 TB claim",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "More than 250 processors and 100 TB claim 1995",
+   "notes": "Vendor forward claim.",
+   "previous_value": null,
+   "quote": "technology that will enable the company to build systems containing more than 250 standard processors and 100 TB of data",
+   "source": {
+    "locator": "opening",
+    "publisher": "Sequent Computer Systems",
+    "title": "Sequent Unveils Next-Generation Technology For Large-Scale Enterprise Computing, 16 Oct 1995",
+    "type": "vendor announcement",
+    "url": "https://www.krsaborio.net/unix/research/1995/1016.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "8-quad ring",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "IQ-Plus ring up to eight quads early product",
+   "notes": "",
+   "previous_value": null,
+   "quote": "IQ-Plus connections link up to eight quads in a ring",
+   "source": {
+    "locator": "opening",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "8 quads, 32 Pentium Pro",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Eight quads 32 processors in 1997 benchmark systems",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The record mark of 2667.67 QppD@300GB, a measure of how fast database queries can be executed, was achieved by an 8-Quad (32 Intel Pentium Pro microprocessor) NUMA-Q 2000 system.",
+   "source": {
+    "locator": "paragraph 2",
+    "publisher": "HPCwire",
+    "title": "Sequent and Informix Post TPC-D Benchmark, 11 July 1997",
+    "type": "vendor benchmark announcement via HPCwire",
+    "url": "https://www.hpcwire.com/1997/07/11/sequent-and-informix-post-tpc-d-benchmark/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "64 Xeon, 64 GB, second generation",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Second generation 64 Pentium II Xeon 64 GB 1998",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The benchmarks were run on Sequent's second-generation NUMA-Q 2000* server in a NUMACenter configuration, running a mix of UNIX* and Windows NT.",
+   "source": {
+    "locator": "benchmark section",
+    "publisher": "Intel",
+    "title": "Intel Shows Scalable, High-performance Intel-based Enterprise Computing at Oracle Openworld 98, 10 Nov 1998",
+    "type": "vendor benchmark announcement",
+    "url": "https://www.intel.com/pressroom/archive/releases/1998/sp111098.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "quad-Xeon second generation",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Second generation based on quad-Xeon backward compatible",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The second-generation product is based on quad-Xeon building blocks, and is backward compatible with the first generation.",
+   "source": {
+    "locator": "Summary",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "99.7 percent in-quad, paper OLTP",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "99.7 percent references complete in originating quad OLTP",
+   "notes": "Different definition from 93 percent board-level launch claim; both kept.",
+   "previous_value": null,
+   "quote": "Although remote memory accesses crossing the SCI interconnect suffer higher latency, the vast majority (measured at 99.7% in an OLTP workload) of memory references complete within the originating quad, so that average latency remains low.6",
+   "source": {
+    "locator": "Sequent approach",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "93 percent board-level, 1997 claim",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "93 percent accesses handled at board level launch claim",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Sequent claims that within NUMA-Q 2000, 93% of all accesses are handled at the board level over the local cache coherent bus.",
+   "source": {
+    "locator": "opening",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "400-500 ns loaded",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Local or remote-hit latency 400-500 ns loaded 180 MHz 60 MHz bus",
+   "notes": "",
+   "previous_value": null,
+   "quote": "With a 180MHz Pentium Pro processor and 60MHz bus, this latency is between 400 and 500ns at loads between 110 and 290MB/s (this latency decreases to 130ns best-case on an idle machine).",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "8.4 us stressed",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote miss latency about 8.4 us under stress",
+   "notes": "",
+   "previous_value": null,
+   "quote": "While running a stress test that caused a maximum number of remote transfers to occur, the latency for requests that missed the remote cache was measured to be about 8.4us.",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "5.8 us average, 2.5 us idle",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote latency 5.8 us TPC/B four quads 2.5 us idle",
+   "notes": "",
+   "previous_value": null,
+   "quote": "For a TPC/B10 workload, the average remote-access latency is approximately 5.8us for a 4-quad system (this latency decreases to 2.5us on an idle machine).",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "about 12:1",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Typical remote-to-local latency ratio about 12 to 1",
+   "notes": "",
+   "previous_value": null,
+   "quote": "These data points suggest that typical remote-to-local-latency ratios will be approximately 12 to 1.",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "720 ns / 590 ns",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Average L2 miss satisfaction 720 ns four quads 590 ns two",
+   "notes": "",
+   "previous_value": null,
+   "quote": "the average time to satisfy a processor L2 cache miss is about 720ns for a 4-quad system and 590ns for a 2-quad system.11",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "up to 6x predecessor",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Initial implementation up to 6-fold over predecessor",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The initial implementation of NUMA-Q showed up to a 6-fold increase in performance over its predecessor.9",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "Symmetry-5000 predecessor",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Predecessor Symmetry-5000 big-bus Pentium SMP",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The predecessor to NUMA-Q is the Symmetry-5000 line of symmetric multiprocessors.",
+   "source": {
+    "locator": "footnote 9",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "remote 2x, local 50 percent better",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Second-generation remote latency improved 2x local 50 percent",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Remote latency has improved by a factor of two and local latency has improved by 50%.",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "DYNIX/ptx and NT",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Supports DYNIX/ptx and Windows NT",
+   "notes": "",
+   "previous_value": null,
+   "quote": "NUMA-Q systems will support both DYNIX/ptx® (Sequent's SMP-enhanced version of UNIX) and the Microsoft® Windows NT operating system.",
+   "source": {
+    "locator": "software section",
+    "publisher": "Sequent Computer Systems",
+    "title": "Sequent Unveils Next-Generation Technology For Large-Scale Enterprise Computing, 16 Oct 1995",
+    "type": "vendor announcement",
+    "url": "https://www.krsaborio.net/unix/research/1995/1016.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "no recoding",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "No software changes, shared-memory SMP model",
+   "notes": "",
+   "previous_value": null,
+   "quote": "In the NUMA-Q architecture, the IQ-Link moves data between quads so fast that the operating system and application software continue to operate as if they were running on one large shared-memory SMP system (called a \"big bus\" system).",
+   "source": {
+    "locator": "software section",
+    "publisher": "Sequent Computer Systems",
+    "title": "Sequent Unveils Next-Generation Technology For Large-Scale Enterprise Computing, 16 Oct 1995",
+    "type": "vendor announcement",
+    "url": "https://www.krsaborio.net/unix/research/1995/1016.htm"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "Symmetry binary compatibility",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Binary compatible with Symmetry",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The new systems are binary compatible with Sequent’s existing Symmetry and WinServer 5000 servers",
+   "source": {
+    "locator": "opening",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "about 1,500 lines",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "About 1500 lines initialization code to run SMP UNIX",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Since the hardware met these three requirements, we only needed to add about 1,500 lines of initialization code to our existing SMP UNIX operating system in order to run it on NUMA-Q.",
+   "source": {
+    "locator": "Sequent approach",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "global I/O programming",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "All I/O programmable from any quad requirement",
+   "notes": "",
+   "previous_value": null,
+   "quote": "1) All I/O devices may be programmed from any quad.",
+   "source": {
+    "locator": "Sequent approach",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "global interrupts",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Any processor can interrupt any other standard Intel model",
+   "notes": "",
+   "previous_value": null,
+   "quote": "2) All processors must be capable of sending interrupts to any other processor, including those on remote quads, using the standard Intel model.",
+   "source": {
+    "locator": "Sequent approach",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "global memory access except diagnostics",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "All memory accessible to processors and DMA all quads",
+   "notes": "",
+   "previous_value": null,
+   "quote": "3) All system memory is accessible to both processors and DMA devices on all quads, except for small memory regions that are used for diagnostic purposes.",
+   "source": {
+    "locator": "Sequent approach",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "allocation, replication, migration",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "OS NUMA page allocation replication migration policies",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Furthermore, restructuring the OS to add NUMA-aware page-allocation, -replication, and -migration policies can increase performance while further reducing the need for NUMA-awareness in application software.",
+   "source": {
+    "locator": "CC-NUMA section",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "meta-BIOS after BIOS",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Meta-BIOS builds shared memory image after BIOS",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Construction of a multiquad shared memory image occurs after the standard BIOS8 executes, but before control is passed to the operating system loader with a description of the unified memory image.",
+   "source": {
+    "locator": "Making PCs work together",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "tests, tag init, memory map, tables",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Meta-BIOS tests interconnect initializes tags lays out map",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The meta-BIOS is responsible for performing interconnection tests, initializing the IQ-Link cache and tags, laying out the physical memory map and constructing the system configuration tables for use by the OS loader.",
+   "source": {
+    "locator": "Making PCs work together",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "MDC per quad",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "MDC per quad back door diagnostics",
+   "notes": "",
+   "previous_value": null,
+   "quote": "In the event of hardware failure or reconfiguration, a management diagnostic processor (MDC) is present in each quad to act as a back door to program the flash disk, report and diagnose errors, and monitor hardware state.",
+   "source": {
+    "locator": "Making PCs work together",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "1-quad OS on 8 quads",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "One-quad OS ran on eight-quad machine minor changes",
+   "notes": "",
+   "previous_value": null,
+   "quote": "We were successful in running an OS constructed for a 1 quad system on an 8 quad machine with only minor changes to the lowest level initialization routines.",
+   "source": {
+    "locator": "Making PCs work together",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "local path to all disks",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Fibre Channel switch gives each quad local disk access",
+   "notes": "",
+   "previous_value": null,
+   "quote": "This is accomplished by using Fibre Channel switches, as shown in Figure 6, and by providing support in the operating system for steering I/Os to the “local path”.",
+   "source": {
+    "locator": "I/O locality",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "up to 10KM",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Fibre Channel up to 10 km links",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Fibre Channel is specifically designed to transfer large I/Os with low latency, and allows for up to 10KM links between a NUMA-Q host and its disks, or between multiple NUMA-Q hosts cooperating as a loosely-coupled cluster.",
+   "source": {
+    "locator": "I/O locality",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "local path, remote path failover",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote path failover for I/O",
+   "notes": "",
+   "previous_value": null,
+   "quote": "In addition, the operating system provides failure tolerance by using a “remote path” if a local path becomes unavailable.",
+   "source": {
+    "locator": "I/O locality",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "separate optimisation",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "SCI optimised memory Fibre Channel optimised I/O",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The design of the SCI subsystem is optimized for memory traffic, while that of the Fibre Channel switch is optimized for I/O traffic.",
+   "source": {
+    "locator": "I/O locality",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "hot-swap I/O fabric",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Redundant I/O fabric hot-swap repair no downtime",
+   "notes": "",
+   "previous_value": null,
+   "quote": "I/O-fabric components may be repaired in a hot-swap fashion, with no down-time required.",
+   "source": {
+    "locator": "I/O locality",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "2667.67 QppD@300GB",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "TPC-D 2667.67 QppD@300GB July 1997 record",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The record mark of 2667.67 QppD@300GB",
+   "source": {
+    "locator": "paragraph 2",
+    "publisher": "HPCwire",
+    "title": "Sequent and Informix Post TPC-D Benchmark, 11 July 1997",
+    "type": "vendor benchmark announcement via HPCwire",
+    "url": "https://www.hpcwire.com/1997/07/11/sequent-and-informix-post-tpc-d-benchmark/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "first at 300GB scale",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "First NUMA or Intel single system TPC-D at 300GB",
+   "notes": "",
+   "previous_value": null,
+   "quote": "This is the first time a NUMA system or an Intel-based single system has posted a TPC-D result at the 300GB scaling factor.",
+   "source": {
+    "locator": "paragraph 3",
+    "publisher": "HPCwire",
+    "title": "Sequent and Informix Post TPC-D Benchmark, 11 July 1997",
+    "type": "vendor benchmark announcement via HPCwire",
+    "url": "https://www.hpcwire.com/1997/07/11/sequent-and-informix-post-tpc-d-benchmark/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "2804 users, 8 quads, 1 MB L2",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "SAP R/3 2804 SD users eight quads 1 MB L2",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The NUMA-Q 2000 with eight Quads, each containing four Pentium® Pro processors with 1MB L2 cache, supported 2804 sales and distribution (SD) benchmark users with an average dialog response time of 1.67 seconds.",
+   "source": {
+    "locator": "opening",
+    "publisher": "Intel / Sequent",
+    "title": "Intel-based Sequent NUMA-Q 2000 Platform Demonstrates New Levels of Power and Scalability, 25 Aug 1997",
+    "type": "vendor benchmark announcement",
+    "url": "https://www.intel.com/pressroom/archive/releases/1997/SP82597B.HTM"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "32 CPU, 8 GB, 432 GB disk",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "SAP configuration 32 processors 8 GB 432 GB disk",
+   "notes": "Table values in source; null quote for table record.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "table",
+    "publisher": "Intel / Sequent",
+    "title": "Intel-based Sequent NUMA-Q 2000 Platform Demonstrates New Levels of Power and Scalability, 25 Aug 1997",
+    "type": "vendor benchmark announcement",
+    "url": "https://www.intel.com/pressroom/archive/releases/1997/SP82597B.HTM"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "86,252.81 tpmC Nov 1998",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "TPC-C 86252.81 tpmC second generation Nov 1998",
+   "notes": "Paper sidebar reports 93,900 TPM/C late 1998; different dated configuration, both kept.",
+   "previous_value": null,
+   "quote": "Sequent achieved 86,252.81 transactions per minute (tmpC), a gain of nearly 40 percent over the previous TPC-C leader on a single system.",
+   "source": {
+    "locator": "benchmark section",
+    "publisher": "Intel",
+    "title": "Intel Shows Scalable, High-performance Intel-based Enterprise Computing at Oracle Openworld 98, 10 Nov 1998",
+    "type": "vendor benchmark announcement",
+    "url": "https://www.intel.com/pressroom/archive/releases/1998/sp111098.htm"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "93,900 TPM/C late 1998",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "TPC-C 93900 TPM/C late 1998 paper sidebar",
+   "notes": "",
+   "previous_value": null,
+   "quote": "In late 1998, the second-generation Xeon®-based NUMA-Q system set a record of 93,900 TPM/C, beating the previous best mark by more than 40%.",
+   "source": {
+    "locator": "Performance sidebar",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "disputed"
+  },
+  {
+   "current_value": "about $250,000 entry",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Launch price from about 250000 dollars with console",
+   "notes": "Trade press, Feb 1997.",
+   "previous_value": null,
+   "quote": "NUMA-Q 2000 prices start at around $250,000 including a NT-based administration console.",
+   "source": {
+    "locator": "closing",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "2-12x claim",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Two to twelve times SMP performance claim",
+   "notes": "Vendor claim via trade press.",
+   "previous_value": null,
+   "quote": "claiming they will deliver between two and 12 times the performance of traditional symmetric multiprocessing servers",
+   "source": {
+    "locator": "opening",
+    "publisher": "Tech Monitor",
+    "title": "Sequent Stings SMP World With NUMA-Q 2000, 12 Feb 1997",
+    "type": "trade press launch report",
+    "url": "https://www.techmonitor.ai/?p=220390"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "Merced support announced 1997",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "IA-64 Merced support announced June 1997",
+   "notes": "Announced support, not shipped 1996 machine.",
+   "previous_value": null,
+   "quote": "Intel's architecture, starting with the Merced microprocessor, will help Sequent to achieve higher scalability and performance with its NUMA-Q 2000 servers.",
+   "source": {
+    "locator": "opening",
+    "publisher": "EDN",
+    "title": "Sequent NUMA-Q 2000 to Deliver New Levels of Open Systems Performance with IA-64, 19 June 1997",
+    "type": "vendor announcement via EDN",
+    "url": "https://www.edn.com/sequent-numa-q-2000-to-deliver-new-levels-of-open-systems-performance-in-the-data-center-with-intels-ia-64-microprocessor-family/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "1 Gbyte/s",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "IQ-Link 1 Gbyte/s restated June 1997",
+   "notes": "",
+   "previous_value": null,
+   "quote": "These four-processor boards, or quads, are connected within a single server by Sequent's innovative IQ-Link, which transfers data between quads at the rate of 1 Gbyte/s.",
+   "source": {
+    "locator": "closing",
+    "publisher": "EDN",
+    "title": "Sequent NUMA-Q 2000 to Deliver New Levels of Open Systems Performance with IA-64, 19 June 1997",
+    "type": "vendor announcement via EDN",
+    "url": "https://www.edn.com/sequent-numa-q-2000-to-deliver-new-levels-of-open-systems-performance-in-the-data-center-with-intels-ia-64-microprocessor-family/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "about $810M, $18/share",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "IBM plan about 810 million dollars cash July 1999",
+   "notes": "",
+   "previous_value": null,
+   "quote": "IBM Corp.'s plan to spend approximately $810 million in cash for Sequent Computer Systems Inc.",
+   "source": {
+    "locator": "opening",
+    "publisher": "EDN",
+    "title": "IBM to pay $810M for Sequent, 13 July 1999",
+    "type": "trade press report",
+    "url": "https://www.edn.com/ibm-to-pay-810m-for-sequent/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "NUMA access motive",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Deal gives IBM access to Sequent NUMA architecture",
+   "notes": "",
+   "previous_value": null,
+   "quote": "The deal will give IBM access to Sequent's non-uniform memory access (NUMA) architecture, which IBM plans to incorporate into its server products to strengthen its position in the server market.",
+   "source": {
+    "locator": "paragraph 2",
+    "publisher": "EDN",
+    "title": "IBM to pay $810M for Sequent, 13 July 1999",
+    "type": "trade press report",
+    "url": "https://www.edn.com/ibm-to-pay-810m-for-sequent/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "plum asset",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "NUMA-Q plum asset analysts",
+   "notes": "",
+   "previous_value": null,
+   "quote": "NUMA technology, known inside Sequent as NUMA-Q, is the plum asset of Sequent, analysts said.",
+   "source": {
+    "locator": "middle",
+    "publisher": "EDN",
+    "title": "IBM to pay $810M for Sequent, 13 July 1999",
+    "type": "trade press report",
+    "url": "https://www.edn.com/ibm-to-pay-810m-for-sequent/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "all four server lines plan",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "NUMA integrated into each IBM server line plan",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Sequent's NUMA technology will be integrated into each of IBM's four server product lines.",
+   "source": {
+    "locator": "middle",
+    "publisher": "EDN",
+    "title": "IBM to pay $810M for Sequent, 13 July 1999",
+    "type": "trade press report",
+    "url": "https://www.edn.com/ibm-to-pay-810m-for-sequent/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "initial subsidiary",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Sequent initially IBM subsidiary",
+   "notes": "",
+   "previous_value": null,
+   "quote": "Sequent will initially operate as a subsidiary of IBM and will be part of the company's server group, reporting to Stephenson.",
+   "source": {
+    "locator": "middle",
+    "publisher": "EDN",
+    "title": "IBM to pay $810M for Sequent, 13 July 1999",
+    "type": "trade press report",
+    "url": "https://www.edn.com/ibm-to-pay-810m-for-sequent/"
+   },
+   "status": "verified"
+  },
+  {
+   "current_value": "532 MB/s secondary only",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Quad bus bandwidth 532 MB/s secondary only",
+   "notes": "Course material only; not claimed as primary fact in entry.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "search extract",
+    "publisher": "various",
+    "title": "Course slides and personal recollections on NUMA-Q internals",
+    "type": "secondary sources only",
+    "url": "https://people.ee.duke.edu/~sorin/prior-courses/ece259-spring2006/lectures/4.3-sharedmem-advtopics.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "64-byte block",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote cache block size 64 bytes secondary corroboration",
+   "notes": "Used as coherence block size with secondary status; paper discusses blocks and cache lines generally.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "search extract",
+    "publisher": "various",
+    "title": "Course slides and personal recollections on NUMA-Q internals",
+    "type": "secondary sources only",
+    "url": "https://people.ee.duke.edu/~sorin/prior-courses/ece259-spring2006/lectures/4.3-sharedmem-advtopics.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "unpublished",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "OBIC SCLIC queue depths process gate counts unpublished",
+   "notes": "Boundary record: no primary source read publishes these.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "absence in sources read",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "unpublished",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Remote cache replacement policy unpublished",
+   "notes": "Boundary record.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "absence in sources read",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "unpublished",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "DataPump buffer sizes unpublished",
+   "notes": "Boundary record.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "absence in sources read",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "unpublished",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "DRAM organisation and timing unpublished",
+   "notes": "Boundary record.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "absence in sources read",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "unverifiable"
+  },
+  {
+   "current_value": "textbook-standard labelled",
+   "date_checked": "2026-12-26",
+   "entry": "Sequent NUMA-Q 2000 — Quad-Based ccNUMA Server (1996)",
+   "fact": "Level-4 gate constructions textbook-standard not chip facts",
+   "notes": "Generic constructions labelled in wiki text, not recorded as chip facts.",
+   "previous_value": null,
+   "quote": null,
+   "source": {
+    "locator": "method boundary",
+    "publisher": "Sequent Computer Systems",
+    "title": "NUMA-Q: A New Commercial Parallel-Processing Architecture",
+    "type": "architecture paper (Sequent authors, CACM draft)",
+    "url": "http://www2.rdrop.com/~paulmck/techreports/stingcacm3.1999.08.04a.pdf"
+   },
+   "status": "unverifiable"
+  }
+ ],
+ "schema": "silicon-zoo fact records v1 — one record per fact checked under Sai's fact standard (Nov 22, 2026)"
+}
