@@ -35404,3 +35404,4943 @@ Honesty and disputes, scopes never merged. Ranked scope versus installed scope: 
 **Fact records**
 
 139 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 114, 'unverifiable': 13}); sources read live: CALMIP Eviden contract release 5 June 2025, CALMIP KAIROS description, mesochallenge, placement, gbind, software-environment, storage and resource-management pages, TOP500 November 2025 list and KAIROS system page, TOP500 SC25 release, June 2026 highlights and Green500 list, November 2026 Green500 page, Eviden 17 November 2025 and Bull 23 June 2026 Green500 releases, BullSequana XH3000 datasheet 2026 in platform scope, and NVIDIA Grace Performance Tuning Guide for superchip internals, with inauguration, cost split, heat-reuse and unpublished internals in secondary or boundary scope; quotes exact where captured cleanly, null for tables, lists and fragmented extraction, never reconstructed.
+
+### Karolina — HPE Apollo A100 EuroHPC Petascale System with Superdome Flex Fat Node at IT4Innovations (2021)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Karolina is the EuroHPC petascale supercomputer of IT4Innovations National Supercomputing Center at VSB-Technical University of Ostrava in Czechia, supplied by Hewlett Packard Enterprise under a contract signed in October 2020 between EuroHPC JU, HPE and IT4Innovations, installed in 2021 and put into operation in summer 2021, fully operational from August 2021 in project wording. It cost almost EUR 15 million, 35 percent (EUR 5.13 million) from EuroHPC JU and EUR 9.73 million from European Structural and Investment Funds through OP RDE, with operating costs 2021-2025 estimated at EUR 14 million. Architecturally it is four x86-64 partitions under one Slurm scheduler, not one homogeneous cluster: 720 universal Apollo 2000 nodes with dual 64-core AMD EPYC 7H12 and 256 GB each, 72 accelerated Apollo 6500 nodes with dual EPYC 7763, 1 TB and eight NVIDIA A100 SXM4 40 GB GPUs each (576 GPUs), one HPE Superdome Flex data-analytics fat node with 32 Intel Xeon Platinum 8268 sockets, 768 cores and 24 TB of cache-coherent shared memory, and 36 cloud nodes for OpenStack and Kubernetes-style infrastructure services, plus two visualisation nodes in the 831-node site count against 829 computational nodes in the documentation count. IT4Innovations quotes 15.7 Pflop/s theoretical peak, 313 TB of RAM in documentation wording and 1.4 PB of user storage; the ranked submissions are partition-scoped, the GPU partition at Rmax 6.75 Pflop/s and the CPU partition at 2.84 Pflop/s in later TOP500 rows, after a June 2021 debut submission of 6.05 Pflop/s on a 70-node, EPYC 7452 configuration. It was the most powerful supercomputer in the Czech Republic on installation, TOP500 GPU rank 69 or 70 in June 2021 depending on source, 71 in November 2021, and Green500 rank 15 in June 2021 and 8 in November 2021, falling to TOP500 266 and Green500 102 by November 2026 as faster systems arrived.
+
+Karolina matters as the HPE counterpoint in the first EuroHPC petascale wave. Vega, MeluXina and Discoverer are BullSequana XH2000 systems and Leonardo and MareNostrum 5 are BullSequana at pre-exascale scale; Karolina shows the same EuroHPC template built from HPE Apollo scale-out servers, a Superdome Flex scale-up node and ClusterStor storage, the Apollo sibling of HPE's Cray EX line that built LUMI. It also preserves, in public rankings, a two-step commissioning story most systems hide: a June 2021 GPU submission on 70 nodes with 32-core EPYC 7452 hosts at 6.05 Pflop/s and Green500 15, replaced by the 72-node EPYC 7763 submission at 6.75 Pflop/s and Green500 8 in November 2021, with stale 70-server and 560-GPU figures still printed on EuroHPC and project pages. The fat node is the other lesson: 24 TB of coherent shared memory is only about 71 Tflop/s of peak, a rounding error beside 15.7 Pflop/s, yet it is the partition that makes whole classes of in-memory analytics and graph problems tractable without rewriting them as MPI. Cross-references: A100 and Ampere are covered in the NVIDIA entries, Zen 2 and Zen 3 in the AMD EPYC entries, the BullSequana EuroHPC peers in Leonardo, MareNostrum 5 ACC, JUPITER and KAIROS, and the HPE Cray EX contrast in LUMI and Frontier. Karolina adds what none of those has: a complete, documented, four-partition national system at human scale, where every partition, queue and filesystem is published in operator documentation.
+
+**Building blocks**
+
+- Universal Apollo 2000 partition: 720 nodes, dual 64-core EPYC 7H12, 256 GB DDR4-3200, one HDR100 port each; 92,160 cores, whole-node Slurm allocation, the classical simulation workhorse.
+
+- Accelerated Apollo 6500 partition: 72 nodes, dual EPYC 7763, 1 TB, eight A100 SXM4 40 GB HBM2 with NVLink and NVSwitch, four HDR200 ports; 576 GPUs, sliced into eighths by Slurm.
+
+- Superdome Flex fat node: One Sdf1 system image: 32 Xeon Platinum 8268 sockets, 768 cores, 24 TB ccNUMA shared memory, dual HDR200; sliced into 32 socket parts or taken exclusive.
+
+- Cloud partition: 36 Apollo-class nodes with the universal configuration plus dual 10 Gb/s Ethernet, for OpenStack, Kubernetes and Infrastructure as a Service rather than batch.
+
+- InfiniBand HDR fabric: Mellanox HDR100 to CPU and cloud nodes, quad HDR200 to GPU nodes, dual HDR200 to the fat node and storage; smart in-network offload in project wording.
+
+- ClusterStor Lustre SCRATCH and HOME: All-flash ClusterStor SCRATCH, 1,361 TB table capacity, 730.9 GB/s write and 1,198.3 GB/s read over InfiniBand; 31 TB NFS HOME on HA ProLiant and MSA 2060.
+
+- Software, Slurm and accounting: Rocky Linux 8.9 current wording, Slurm qcpu, qgpu, qgpu_big, qfat and qviz queues, EasyBuild modules, node-hour accounting with GPU and fat fractions.
+
+- Access, login and governance: Four login nodes, Czech open-access competitions and EuroHPC calls, academia and industry on one system; Barbora and DGX-2 as complementary centre systems.
+
+**The piece that makes it special**
+
+The piece that makes Karolina special is not a chip but a portfolio decision made in silicon: four incompatible shapes of computer procured as one system. The universal partition optimises core count per euro, the accelerated partition optimises tensor throughput per watt, the Superdome Flex optimises addressable memory per thread, and the cloud partition optimises tenancy and persistence, and each would be a poor substitute for the others. Most EuroHPC peers chose one or two shapes, a CPU module and a GPU module; Karolina's 24 TB single-image fat node and its cloud partition are the shapes the others left out, and operator documentation publishes the slicing rules for all of them, down to one GPU with 16 cores and one socket with its memory. The second special piece is documentary: the June 2021 70-node submission and the later 72-node submission, with stale figures surviving on official pages, make Karolina a clean public case of why ranked scope, installed scope and marketing scope must be kept separate.
+
+**The architecture**
+
+The architecture routes each job shape to the partition built for it. A classical MPI job takes whole universal nodes, 128 cores and 256 GB at a time, and exchanges halos over single-port HDR100; the CPU partition's measured HPL is 2.84 Pflop/s against 3.83 Pflop/s peak at 503 kW, and its HPCG score of 47.97 Tflop/s, about 1.7 percent of HPL, shows the memory-bandwidth reality behind the peak. A GPU job takes eighths of Apollo 6500 nodes, one A100 with 16 host cores by default, scaling through qgpu_big to at most 64 nodes and 512 GPUs; inside a node the eight A100s talk over NVLink through NVSwitch, between nodes over four HDR200 rails, so collectives have 800 Gb/s of injection per node against 100 Gb/s on a CPU node. A huge-memory job takes socket-sized slices of the Superdome Flex, or the whole 768-core, 24 TB image with exclusive allocation, and threads share one address space across the Flex Grid ccNUMA fabric instead of message-passing. A cloud workload takes the 36 cloud nodes as virtualised infrastructure rather than batch nodes. All four shapes read and write the same Lustre SCRATCH over InfiniBand, with HOME for code and small data and PROJECT for central long-lived data, and Slurm accounting charges node-hours for CPU, GPU-hours divided by eight for accelerated nodes and CPU fraction of 768 for the fat node. The measured consequence is two ranked partitions and two unranked ones: GPU 6.75 and CPU 2.84 Pflop/s HPL, whose sum, 9.59 Pflop/s sustained and 12.91 Pflop/s peak, is exactly the system figure EuroHPC prints, while the 15.7 Pflop/s theoretical peak adds the fat node, cloud partition and a different precision scope for the GPUs, scopes that must never be merged.
+
+**How work flows through it**
+
+- Allocate: A Czech open-access project or EuroHPC allocation receives node-hours by partition type: Karolina CPU, GPU, FAT or VIZ, charged by allocated nodes, GPUs divided by eight, or CPUs divided by 768.
+
+- Schedule: Slurm places whole nodes for qcpu, eighths of GPU nodes for qgpu, socket slices of Sdf1 for qfat, and visualisation slices for qviz, with qgpu_big reserved for jobs over 16 GPU nodes up to 64.
+
+- Stage: Code and small data come from the 31 TB NFS HOME, bulk input from central PROJECT storage, and I/O-intensive work runs in Lustre SCRATCH, whose files untouched for 90 days are deleted.
+
+- Compute: EPYC cores run AVX2 simulation code, A100 tensor cores run FP64 and AI kernels over HBM2, or 768 Xeon cores thread through 24 TB of coherent memory, depending on partition.
+
+- Exchange: MPI traffic crosses HDR100 from CPU nodes, quad HDR200 from GPU nodes with NVLink and NVSwitch inside the node, and the Flex Grid ccNUMA fabric inside the fat node.
+
+- Return: Results move from SCRATCH back to HOME or PROJECT before the 90-day purge, and accounting deducts node-hours from the project allocation.
+
+**Inside the signature blocks (Level-2)**
+
+#### Apollo 6500 accelerated partition: 72 nodes, 576 A100s, quad HDR200
+
+**Internal organisation:** Each of the 72 nodes pairs two 64-core Zen 3 EPYC 7763 processors at 2.45 GHz and 1,024 GB of DDR4-3200 with eight NVIDIA A100 SXM4 GPUs, each with 40 GB of HBM2, 6,912 CUDA cores, 432 tensor cores, 9.7 Tflop/s FP64, 19.5 Tflop/s FP32, 312 Tflop/s tensor and 1,555 GB/s HBM2 bandwidth in the operator's A100 table, at 400 W maximum per GPU. The eight GPUs are linked by NVLink with NVSwitch, 600 GB/s interconnect bandwidth in the same table, giving one node 320 GB of GPU memory and, by arithmetic, 77.6 Tflop/s FP64, 156 Tflop/s FP32 and about 2.5 Pflop/s dense tensor peak; IT4Innovations prints 11.6 Pflop/s for the partition in standard HPC scope, which matches FP32 arithmetic, and up to 360 Pflop/s AI, which matches sparse tensor arithmetic, neither of which is the FP64 HPL scope. Four 200 Gb/s InfiniBand HDR ports per node give 800 Gb/s injection, eight times a universal node, aimed at distributed training collectives. Slurm divides each node into eight parts of one GPU, 16 CPU cores and corresponding memory, so the scheduling unit is an eighth of a node and up to eight jobs share one node; qgpu exposes 70 nodes in current queue wording while qgpu_big and qgpu_exp expose all 72, a two-node reservation the documentation does not explain. The June 2021 ranked configuration was different: 64,960 counted cores is exactly 70 nodes of 64 host cores plus eight 108-SM A100s by arithmetic, with EPYC 7452 32-core hosts named in the Green500 row, against 71,424 counted cores for 72 nodes of 128 host cores plus the same GPUs in the later submission.
+
+**Trace:** A GPU job requests GPUs, not nodes: one GPU by default brings 16 host cores and its memory slice, four GPUs may land on one to four nodes unless nodes are pinned, and only eight GPUs per node is allowed for multi-node allocation to prevent fragmentation. Stage: Training or simulation data is read from Lustre SCRATCH over the node's four HDR200 ports into 1 TB of host memory, then into 40 GB HBM2 per GPU; SCRATCH read throughput of 1,198.3 GB/s is shared by the whole machine. Compute: Host EPYC cores feed kernels to A100 tensor and FP64 units; within the node, gradient or halo exchange crosses NVLink and NVSwitch at table scope 600 GB/s per GPU instead of leaving the node. Exchange: Between nodes, collectives ride the four HDR200 rails; a 64-node qgpu_big job, the documented maximum, fields 512 GPUs and 51.2 Tb/s of aggregate injection by arithmetic. Checkpoint: Results and checkpoints write back to SCRATCH at up to 730.9 GB/s aggregate write, then move to PROJECT storage before the 90-day scratch purge.
+
+**Bottleneck relieved / created:** The partition relieves the FP64 and tensor throughput bottleneck of the CPU partition, delivering 6.75 Pflop/s HPL from 72 nodes against 2.84 Pflop/s from 720 CPU nodes, and the memory-bandwidth bottleneck through HBM2 at 1,555 GB/s per GPU. It creates new bottlenecks: 40 GB of HBM2 per GPU caps model and problem size per device, host-to-GPU feeding over PCIe and the shared SCRATCH filesystem cap data loading, quad HDR200 caps multi-node scaling, and eighth-node slicing means neighbours share host memory bandwidth and network ports. Power is the other created bottleneck: the listed 311 kW for 72 nodes is about 4.3 kW per node by arithmetic, against about 0.7 kW per CPU node in the CPU row.
+
+**Governing numbers:** 72 nodes, 576 A100 SXM4 40 GB, 320 GB HBM2 per node, 23.04 TB HBM2 total by arithmetic; 9,216 host cores; four HDR200 ports per node; Rmax 6.75, Rpeak 9.08 Pflop/s, listed 311 kW and 27.213 GFlops/Watt in the later submission, whose efficiency arithmetic does not reconcile; June 2021 debut 6.05 Pflop/s, 297 kW, 20.346 GFlops/Watt on 70 nodes; qgpu_big limit 64 nodes and 512 GPUs. Switch topology, leaf and spine counts, measured latency and NVSwitch count per node are unpublished in primary sources read.
+
+**Sources:** IT4Innovations Karolina page and technical table; IT4Innovations documentation hardware overview, compute nodes, storage and Karolina Slurm pages; EuroHPC JU Our Supercomputers Karolina section; TOP500 and Green500 June 2021, November 2023 and November 2026 rows; ACROSS project Karolina release.
+
+#### Superdome Flex fat node and the partitions it complements
+
+**Internal organisation:** Sdf1 is one HPE Superdome Flex server: 32 Intel Xeon Platinum 8268 processors, Cascade Lake, 24 cores at 2.9 GHz and 205 W each, 768 cores, 24 TB of DDR4 at 2,993 MT/s in documentation wording, a transfer-rate figure that matches no standard DDR4 grade and is kept as printed, and two 200 Gb/s InfiniBand ports. The platform is built from 4-socket, 5U chassis cabled together, eight chassis for 32 sockets in HPE QuickSpecs scope, each chassis with 48 DIMM slots and the HPE Superdome Flex ASIC as chipset, scaling 4 to 32 sockets and up to 48 TB shared memory in platform scope; Karolina's 24 TB is half the platform maximum. The Flex Grid ccNUMA fabric, descended from SGI NUMAlink, makes the 32 sockets one cache-coherent system image, so a thread can address all 24 TB, about 22.5 TB of it available to jobs, instead of the 256 GB of a universal node or 1 TB of a GPU node. Slurm divides the node into 32 parts of one socket and its memory, allocates by requested memory with corresponding CPUs, or grants the whole node exclusive; accounting charges allocated CPUs divided by 768. Around it, the universal partition provides 720 whole-node scale-out units and the cloud partition 36 virtualised nodes with dual 10 Gb/s Ethernet for OpenStack and Kubernetes, so the same centre serves batch, shared-memory and persistent-service shapes. Documentation peak for the fat node is 71.2704 Tflop/s, site and EuroHPC wording 74 Tflop/s, both trivial beside the GPU partition and beside the point: the fat node sells memory, not flops.
+
+**Trace:** A data-analytics job requests memory on qfat, for example 6 TB, and Slurm allocates the corresponding socket slices, or the job requests exclusive access to all 768 cores and 24 TB. Load: The dataset is staged from PROJECT or SCRATCH over dual HDR200 into the shared memory image, where it stays resident instead of being re-read per iteration. Thread: OpenMP or threaded code runs across sockets, with local accesses served by the socket's own DIMMs and remote accesses crossing the Flex Grid ccNUMA fabric under hardware coherence. Analyse: In-memory joins, graph traversal or large sparse solves proceed without MPI partitioning, checkpointing or halo exchange, at 71 to 74 Tflop/s peak scope. Return: Results, usually far smaller than the resident dataset, write back to SCRATCH or HOME, and accounting charges the CPU fraction of the fat node.
+
+**Bottleneck relieved / created:** The fat node relieves the memory-capacity and programming-model bottleneck: problems whose working set exceeds 256 GB per node, or whose access pattern resists domain decomposition, run as one threaded program over 24 TB instead of as a distributed system. It creates new bottlenecks: remote NUMA latency and Flex Grid bandwidth, unpublished for Karolina, cap scaling across 32 sockets; 768 Cascade Lake cores at 71 Tflop/s peak are two orders of magnitude below the GPU partition; dual HDR200 caps data staging; and one node is a single point of contention and failure, sliced 32 ways by the scheduler. The cloud partition similarly relieves tenancy and persistence bottlenecks while creating virtualisation overhead the batch partitions do not pay.
+
+**Governing numbers:** 32 sockets, 768 cores, 24 TB DDR4, about 22.5 TB available to jobs, dual HDR200, 71.2704 Tflop/s documentation peak and 74 Tflop/s site wording; platform scope 4-socket chassis, 48 DIMM slots per chassis, 4 to 32 sockets, up to 48 TB shared memory; universal partition 720 nodes and 92,160 cores, cloud 36 nodes and 4,608 cores for contrast. DIMM size and count as installed, NUMA latency and Flex Grid bandwidth for Karolina, and cloud local storage are unpublished in primary sources read.
+
+**Sources:** IT4Innovations documentation compute nodes, hardware overview, storage and Karolina Slurm pages; IT4Innovations Karolina page; EuroHPC JU Our Supercomputers Karolina section; HPE Superdome Flex QuickSpecs platform scope.
+
+**Down to the primitives (Level-3)**
+
+#### Accelerated partition primitives
+
+Down to the primitives, the Apollo 6500 node and its fabric are built from the shared vocabulary of the zoo; parameters are given only where operator or ranking sources publish them, and unpublished parameters are named as such.
+
+- Tensor-core multiplier arrays: A100 tensor units execute the FP64 and AI matrix work; 432 tensor cores and 6,912 CUDA cores per GPU, 576 GPUs, in operator table scope
+
+- HBM2 stacks and memory controllers: 40 GB per GPU at 1,555 GB/s table bandwidth feeds the tensor arrays; stack and channel counts unpublished for Karolina
+
+- SRAM register files and cache banks: GPU register files, shared memory and L2 and EPYC L3 banks stage tiles between HBM2 and arithmetic; capacities unpublished in sources read
+
+- NVLink and NVSwitch crossbar: in-node GPU-to-GPU fabric at 600 GB/s table interconnect bandwidth; switch count and radix unpublished
+
+- PCIe root complexes and DMA queues: host EPYC sockets feed eight GPUs and four HDR200 adapters; lane counts and queue depths unpublished
+
+- InfiniBand HCA queues and credit counters: four HDR200 ports per node carry MPI and storage traffic with credit-based flow control; queue-pair counts unpublished
+
+- DDR4 memory controllers and ECC checkers: 1 TB host memory per node at DDR4-3200 in documentation scope, staging data between SCRATCH and GPUs; channel population unpublished
+
+- Slurm cgroup slices and accounting counters: eighth-node allocation, one GPU with 16 cores, enforced by scheduler cgroups and charged as GPU-hours divided by eight
+
+A100 SM counts are arithmetic from counted cores, 108 per GPU, not a Karolina-published figure. HBM2, NVLink and InfiniBand SerDes are analogue front ends, named here and not decomposed further at this level.
+
+#### Fat node, universal and storage primitives
+
+The Superdome Flex, Apollo 2000 nodes and ClusterStor storage decompose into coherence, queueing and filesystem primitives; Karolina-specific parameters are published for counts and capacities, not for internal queue or directory structure.
+
+- ccNUMA coherence directory and Flex ASIC: tracks cache-line ownership across 32 sockets so 24 TB appears as one image; directory size and protocol states unpublished
+
+- UPI and Flex Grid links: socket-to-ASIC and chassis-to-chassis coherence traffic; link widths and bandwidth for Karolina unpublished
+
+- DDR4 DIMM banks and memory controllers: 48 DIMM slots per chassis in platform scope, 24 TB installed; DIMM size as installed unpublished
+
+- EPYC chiplet interconnect and L3 banks: Zen 2 and Zen 3 core complexes and I/O die in universal, cloud and GPU hosts; Karolina publishes core counts and clocks only
+
+- Lustre metadata and object storage targets: ClusterStor SMU, MDU and 24 SSU-F flash units serve SCRATCH; OST count and stripe defaults are 1 MB size and count 1 in documentation
+
+- NVMe queues and flash translation layers: 3.2 TB NVMe drives in SSU-F units and 1.6 TB drives in SMU and MDU units, behind ConnectX-6 HDR adapters; queue depths unpublished
+
+- NFS server pair and Fibre Channel array: two DL325 servers active-passive over a dual-controller MSA 2060 with 22 SSDs serve 31 TB HOME; failover timing unpublished
+
+- Scheduler partitions and quota counters: qcpu whole-node, qfat socket slices, 25 GB HOME and 20 TB SCRATCH project quotas enforced as counters; policy weights unpublished
+
+Superdome Flex chassis and DIMM-slot figures are HPE platform scope, not Karolina as-built census. Fibre Channel, Ethernet and InfiniBand SerDes, optics and power supplies are analogue and named, not decomposed.
+
+**Down to the gates (Level-4)**
+
+#### Accelerated partition gates and transistors
+
+Down to the gates, the A100, EPYC, NVSwitch and InfiniBand primitives reduce to textbook-standard cells, labelled as such: no source publishes NVIDIA, AMD, HPE or Mellanox gate structure for Karolina, and nothing here claims their cell design.
+
+- Multiplier and adder arrays: textbook-standard partial-product trees and full adders, two half adders of XOR, AND and OR gates, under tensor and FP64 datapaths
+
+- SRAM cache and register-file banks: textbook-standard 6T cells with row decoders, column muxes and sense amplifiers forming tag and data arrays
+
+- Crossbar mux trees and arbiters: textbook-standard transmission-gate or NAND and NOR mux trees under priority-encoder arbiters in NVSwitch and HCA steering
+
+- FIFO and queue storage: textbook-standard register or SRAM arrays with pointer counters and full and empty comparators pacing DMA and network queues
+
+- ECC and CRC checkers: textbook-standard XOR parity trees and syndrome comparators protecting HBM2, DDR4 and link data; code widths unpublished
+
+- Credit counters and FSM controllers: textbook-standard flip-flop counters and state machines, D flip-flops of two cross-coupled latch stages, governing link credits
+
+- Clock-gating and synchroniser cells: textbook-standard integrated clock gates and two-flop synchronisers crossing GPU, CPU, NIC and switch clock domains
+
+- Address comparators and TLB CAMs: textbook-standard SRAM-plus-XOR match cells in translation and coherence lookups; entry counts unpublished
+
+All gate and transistor constructions in this block are textbook-standard generic forms from the primer bottom layer. HBM2, NVLink and InfiniBand SerDes, optics, PLLs, regulators and cooling are analogue and not gate-decomposed.
+
+#### Fat node, CPU and storage gates and transistors
+
+The Xeon, EPYC, Flex ASIC and storage-controller primitives reduce to the same textbook-standard cells, labelled as such; Intel, AMD, HPE and ClusterStor cell design for Karolina is unpublished.
+
+- Vector adder and multiplier arrays: textbook-standard full adders and partial-product trees under AVX2 and AVX-512 datapaths in EPYC and Xeon cores
+
+- SRAM cache banks: textbook-standard 6T cells, decoders, column muxes and sense amplifiers across L1, L2 and L3 tag and data arrays
+
+- Coherence directory CAMs and comparators: textbook-standard SRAM-plus-XOR match logic and tag comparators in the Flex ASIC directory; organisation unpublished
+
+- Crossbar and mux trees: textbook-standard transmission-gate or NAND and NOR mux trees in Flex Grid, PCIe and storage steering, under arbiter control
+
+- Queue and FIFO storage: textbook-standard pointer counters and full and empty comparators pacing NVMe, Fibre Channel and InfiniBand queues
+
+- ECC checkers and RAID parity trees: textbook-standard XOR trees and syndrome comparators protecting DDR4, SSD and array data; code widths unpublished
+
+- Credit counters and FSM controllers: textbook-standard flip-flop counters and state machines governing link credits, DMA descriptors and failover state
+
+- Clock-gating and synchroniser cells: textbook-standard integrated clock gates and two-flop synchronisers crossing CPU, ASIC, NIC and storage clock domains
+
+All gate and transistor constructions are textbook-standard generic forms. SerDes, optics, PLLs, regulators, fans and power supplies are analogue or non-silicon and not gate-decomposed; no Intel, AMD or HPE cell design is claimed.
+
+**Key numbers**
+
+- Status scope: contract signed October 2020, installed and put into operation summer 2021, fully operational from August 2021 in project wording; service expected to 2025 in the same wording
+
+- Cost scope: almost EUR 15 million acquisition, EUR 5.13 million EuroHPC JU (35 percent) and EUR 9.73 million OP RDE structural funds; EUR 14 million operating estimate 2021-2025
+
+- Whole-system scope: 829 computational nodes in documentation (720 universal, 72 GPU, 1 fat, 36 cloud), 831 with two visualisation nodes in site wording; 106,752 cores, or 106,880 with visualisation cores, by arithmetic
+
+- Universal partition: 720 nodes, dual EPYC 7H12 64-core 2.6 GHz, 256 GB, HDR100, 92,160 cores, 3.8 Pflop/s peak; TOP500 CPU row Rmax 2.84, Rpeak 3.83 Pflop/s, 503 kW, HPCG 47.97 Tflop/s
+
+- Accelerated partition: 72 Apollo 6500 nodes, dual EPYC 7763 64-core 2.45 GHz, 1 TB, 8x A100 SXM4 40 GB HBM2 per node, 576 GPUs, quad HDR200; IT4Innovations 11.6 Pflop/s HPC and up to 360 Pflop/s AI scopes
+
+- GPU ranked scope, later submission: 71,424 counted cores, Rmax 6.75, Rpeak 9.08 Pflop/s, listed power 311 kW, Green500 efficiency listed 27.213 GFlops/Watt, TOP500 71 in November 2021 and 266 in November 2026
+
+- GPU ranked scope, June 2021 debut: 64,960 counted cores on EPYC 7452 32-core hosts, Rmax 6.05 Pflop/s, 297 kW, 20.346 GFlops/Watt, Green500 15, TOP500 69 in the Green500 table and 70 in contemporary reporting
+
+- Fat node: one Superdome Flex, 32x Xeon Platinum 8268 24-core 2.9 GHz, 768 cores, 24 TB DDR4, about 22.5 TB available to jobs, 71.2704 Tflop/s in documentation and 74 Tflop/s in site and EuroHPC wording
+
+- Cloud partition: 36 nodes, dual EPYC 7H12, 256 GB, 4,608 cores, 192 Tflop/s in site wording and 131 Tflop/s in stale EuroHPC wording; OpenStack and Kubernetes infrastructure services
+
+- Storage: HOME 31 TB NFS at 1.93 GB/s write and 3.1 GB/s read; SCRATCH ClusterStor Lustre 1,361 TB table capacity (1,000 TB accessible in text) at 730.9 GB/s write and 1,198.3 GB/s read; 1.4 PB user data in site wording
+
+- Efficiency arithmetic dispute: 6.75 Pflop/s divided by listed 311 kW is 21.70 GFlops/Watt, not the listed 27.213, which implies about 248 kW; both figures kept as published, measurement scope unpublished
+
+- Stale-scope figures kept separate: EuroHPC and project pages print 70 GPU servers, 560 A100s, 150 Pflop/s AI and 22.4 TB HBM2, the June 2021 configuration scope, against 72 servers, 576 GPUs, 360 Pflop/s AI and 23.04 TB HBM2 installed scope
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: four-shape heterogeneity in one procurement, scale-out CPU plus dense GPU plus single-image shared memory plus cloud; eighth-node GPU slicing and socket-slice fat-node scheduling published as operator policy; a documented two-step commissioning from 70-node EPYC 7452 submission to 72-node EPYC 7763 submission; and all-flash ClusterStor scratch sized near 1 TB/s read for a 15.7 Pflop/s machine. Limits and tradeoffs: absolute performance is petascale in an exascale era, TOP500 GPU rank falling from 71 to 266 by November 2026; 40 GB HBM2 per GPU and single-port HDR100 on CPU nodes age quickly; the fat node is a single contended system image; cloud and visualisation partitions dilute the headline; and service was expected to 2025 in project wording, with successor systems already announced in secondary reporting. Lineage: Karolina succeeds Salomon and Anselm at IT4Innovations, sits beside Barbora and DGX-2, is the HPE Apollo sibling of LUMI on Cray EX, and the HPE counterpoint to BullSequana Vega, MeluXina, Discoverer, Leonardo and MareNostrum 5 in the EuroHPC fleet. One-line summary: a 829-node Ostrava EuroHPC system whose four partitions, 720 CPU, 72 GPU, one 24 TB fat node and 36 cloud, made heterogeneity itself the architecture.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes never merged. Ranked scope versus installed scope: TOP500 ranks the GPU partition at 6.75 and the CPU partition at 2.84 Pflop/s separately; EuroHPC prints their sums, 9.59 sustained and 12.91 peak, as system figures; IT4Innovations prints 15.7 Pflop/s theoretical peak including fat and cloud partitions and FP32-scope GPU arithmetic, 11.6 Pflop/s matching 576 A100 FP32 peaks plus hosts, while AI 360 Pflop/s matches sparse tensor arithmetic and EuroHPC stale wording prints 150. Commissioning scope: June 2021 GPU submission 70 nodes, EPYC 7452 hosts, 6.05 Pflop/s, Green500 15, TOP500 69 in the Green500 table and 70 in contemporary reporting; later submission 72 nodes, EPYC 7763, 6.75 Pflop/s, Green500 8 in November 2021, TOP500 71; stale 70 servers, 560 GPUs, 22.4 TB HBM2 and 131 Tflop/s cloud figures survive on EuroHPC and project pages. Counts: 829 computational nodes and 106,752 cores in documentation arithmetic against 831 nodes and 106,880 cores including visualisation in site wording; RAM 313 TB in documentation against about 292 TB host RAM by partition arithmetic, reconciling only if GPU HBM2 is included, labelled arithmetic hypothesis. Efficiency arithmetic does not reconcile: 6.75 divided by listed 311 kW is 21.70 GFlops/Watt, not listed 27.213, which implies about 248 kW; both kept. Typos kept as printed: Xeon-SC 8628 in the site table against 8268 in documentation, DDR4 2,993 MT/s in documentation, qgpu exposing 70 of 72 GPU nodes without explanation. Storage: SCRATCH 1,361 TB table capacity against 1,000 TB accessible in text, HOME 31 TB against 30.6 TB. Unpublished: switch topology and counts in primary sources, measured latency, DIMM population, cloud local storage, application performance, utilisation and power-measurement quality level.
+
+**Fact records**
+
+122 fact records appended to fact-records.json in the same run ({'disputed': 21, 'verified': 90, 'unverifiable': 11}); sources read live: IT4Innovations Karolina page, hardware overview, compute nodes, storage and Slurm documentation, EuroHPC JU Our Supercomputers, ACROSS project release, HPE case study and Superdome Flex QuickSpecs, TOP500/Green500/HPCG rows June 2021 to November 2026; disputes kept on ranked versus installed scope, 70-node June 2021 versus 72-node later submission, stale EuroHPC figures, node and core counts, efficiency arithmetic and printed typos
+
+### Deucalion — Fujitsu A64FX + BullSequana x86/A100 EuroHPC System at MACC Guimarães (2023)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Deucalion is the EuroHPC petascale supercomputer at the Minho Advanced Computing Centre (MACC) on the Azurem Campus of the University of Minho in Guimaraes, Portugal, supplied by Fujitsu Technology Solutions as prime contractor combining a Fujitsu PRIMEHPC ARM partition with Atos Bull Sequana x86 partitions, the Bull Sequana technology provided by Eviden. The procurement contract was signed in February 2021 between EuroHPC JU, the Portuguese Foundation for Science and Technology (FCT) as hosting entity, and Fujitsu, after a tender launched in March 2020; it was expected operational by early 2022, was inaugurated on 6 September 2023, and operator wording puts it operational from 2024, with FCT call capacity indicated from April or May 2024. It is the first EuroHPC supercomputer based on ARM processors and the most powerful supercomputer in Portugal. The project total is EUR 20,149,072 in FCCN project wording, EUR 6,925,000 EuroHPC financing and EUR 13,224,072 FCT funding, inside a wider EUR 50 million sustainable-infrastructure investment claim. Architecturally it is three partitions under Slurm, not one homogeneous cluster: 1,632 PRIMEHPC FX700 nodes each with one 48-core Fujitsu A64FX at 2.0 GHz and 32 GB of HBM2 (78,336 ARM cores), 500 x86 nodes each with two 64-core AMD EPYC 7742 at 2.25 GHz and 256 GB DDR4, and 33 GPU nodes with 512 GB DDR4 and four NVIDIA A100 each, 17 nodes with 40 GB cards and 16 with 80 GB cards (132 GPUs; 68,224 x86 cores including GPU hosts, by FCT wording and arithmetic). The headline is 10 Pflop/s peak; the ranked submission is ARM-only, Rmax 3.96 and Rpeak 5.01 Pflop/s at 365 kW, TOP500 rank 219 in June 2024, 257 in November 2024 and 377 in November 2026, Green500 99 in November 2024 and 142 in November 2026.
+
+Why it matters: Deucalion is the EuroHPC fleet's architecture-diversity experiment made concrete. Every other first-wave petascale peer, Karolina, MeluXina, Vega and Discoverer, is x86 plus A100 in different proportions; Deucalion puts three quarters of its nodes and about half its FP64 peak on an ARM vector processor with on-package HBM2, the Fugaku chip, and then hedges with a conventional EPYC partition and a small A100 partition so no user community is stranded. EuroHPC framed it explicitly as paving the way for the European Processor Initiative, and the operator's double node-hour ARM incentive shows the real problem it was built to solve: not raw flops, which are modest, but migrating a national user base onto a new instruction set and memory model. It also multiplied Portuguese national capacity roughly tenfold in FCT wording and supports over 200 projects annually, so for Portugal it is a step change, while in TOP500 terms its ARM-only ranked submission fell from 219 to 377 between June 2024 and November 2026. Cross-reference the A64FX and Fugaku entries for the chip, Karolina and MeluXina for the x86/A100 EuroHPC counterpoint, and Leonardo and LUMI for the pre-exascale scale Deucalion deliberately does not attempt.
+
+**Building blocks**
+
+- ARM PRIMEHPC FX700 partition: 1,632 nodes, one A64FX each, 48 cores at 2.0 GHz, 512-bit SVE, 32 GB HBM2 at 1,024 GB/s platform bandwidth; 78,336 cores, the ranked partition and the efficiency bet.
+
+- x86 Bull Sequana partition: 500 nodes, dual 64-core EPYC 7742 at 2.25 GHz, 256 GB DDR4; 64,000 cores of x86 compatibility for the existing software estate.
+
+- GPU A100 partition: 33 x86 nodes, 512 GB DDR4, four A100 each; 17 nodes 40 GB cards, 16 nodes 80 GB cards, 132 GPUs, non-exclusive by GPU since 2025 wording.
+
+- InfiniBand HDR100 fabric: 100 Gb/s HDR InfiniBand, Mellanox named in secondary partner wording; 2,359 cables and 1,900 m fibre, topology and latency unpublished in primary sources.
+
+- NVMe and Lustre storage: 430 TB high-speed NVMe plus 10.6 PB parallel file system in EuroHPC wording, 10 PB HDD in FCT sheets; Lustre and Slurm in FCT wording, bandwidth unpublished.
+
+- Slurm, modules and containers: Architecture-suffixed accounts, dev-arm and dev-x86 partitions, Lmod, Open OnDemand, Singularity, EESSI, CernVM-FS, 1000+ modules in operator wording.
+
+- Access and ARM incentive: FCT and EuroHPC calls proportional to investment, RNCA competitions, commercial access; double node-hours for ARM users to balance load and save energy.
+
+- Facility and governance: 26 cabinets, 26 tons, Azurem Campus Guimaraes; hosted by FCT, managed by CNCA, INESC TEC and University of Minho partners, renewable-energy design claim.
+
+**The piece that makes it special**
+
+The piece that makes Deucalion special is the ARM partition's memory system, not its core count. An A64FX node couples 48 SVE vector cores to 32 GB of on-package HBM2 at 1,024 GB/s, so a bandwidth-bound stencil or sparse code sees roughly five times the bytes per flop of the EPYC nodes beside it, at the price of one eighth the memory capacity per node and a new instruction set. Deucalion is the only first-wave EuroHPC petascale system that made that trade at scale, 1,632 such nodes, and then admitted the migration problem in its allocation policy: users who choose ARM are rewarded with double node-hours. The second special piece is documentary honesty by accident: the ranked row is ARM-only, the headline is a mixed-precision sum, and the EuroHPC header contradicts its own partition table, so Deucalion is a clean public case of why ranked, installed and marketing scopes must never be merged.
+
+**The architecture**
+
+The architecture is partition-level heterogeneity with a shared fabric, file system and scheduler, and no attempt at a unified programming model across partitions: a job is an ARM job, an x86 job or a GPU job, accounts carry an architecture suffix, and compilation for ARM is native on dev-arm nodes or cross-compiled, with Fujitsu, Arm and GNU compilers in training wording. Inside the ARM node the balance is extreme: 3.072 Tflop/s FP64 against 1,024 GB/s HBM2 is about 3 bytes per flop, roughly five times the memory bandwidth per flop of a dual-EPYC DDR4 node, but only 32 GB capacity, 0.67 GB per core, so codes must be bandwidth-hungry and capacity-light. The x86 node inverts that: 256 GB, 2 GB per core, AVX2, mature binaries. The GPU node adds tensor throughput in two HBM2 sizes that must be requested distinctly. All partitions meet at HDR100, one 100 Gb/s class link in FCT wording, so inter-node bandwidth per node is uniform even though intra-node memory bandwidth differs by an order of magnitude; the fabric, not the processor, is the common ceiling for tightly coupled codes, and measured latency and switch topology are unpublished in primary sources read. Storage is similarly two-tier, NVMe for speed and a 10-plus PB Lustre-class tier for capacity, with no published aggregate bandwidth in primary sources read. Power is published only for the ranked ARM submission, 365 kW, giving 10.831 GFlops/Watt listed; whole-system power is unpublished in sources read, so the green claim rests on architecture and facility design wording, not a whole-system Green500 row.
+
+**How work flows through it**
+
+- Allocate: A project wins FCT, EuroHPC or RNCA time for a named architecture; the account suffix, a for ARM, x for x86, g for GPU, gates which partitions it may use, and ARM allocations carry double node-hours.
+
+- Build: Code is compiled natively on dev-arm or dev-x86 nodes or cross-compiled; ARM builds target armv8.2-a plus SVE with Fujitsu, Arm or GNU compilers and Lmod modules in training wording.
+
+- Schedule: Slurm places the job on one partition only; GPU jobs may request a single GPU since the August 2025 non-exclusive change, ARM and x86 jobs take whole nodes in normal HPC practice, exact queue limits unpublished here.
+
+- Stage: Input comes from the Lustre parallel file system and the 430 TB NVMe tier; no aggregate storage bandwidth is published in primary sources read, so staging time cannot be budgeted from public numbers.
+
+- Compute: SVE vector units stream from HBM2 on ARM nodes, AVX2 cores work from DDR4 on x86 nodes, or A100 tensor cores work from 40 or 80 GB HBM2 on GPU nodes, three different bottlenecks under one scheduler.
+
+- Exchange: MPI traffic crosses HDR100 InfiniBand at 100 Gb/s class per node; results return to Lustre, and billing deducts node-hours or GPU-hours from the architecture-specific account.
+
+**Inside the signature blocks (Level-2)**
+
+#### ARM partition: 1,632 FX700 nodes, A64FX SVE and HBM2
+
+**Internal organisation:** Each node is one A64FX: 48 compute cores at 2.0 GHz in Deucalion wording, Armv8.2-A with 512-bit SVE, 32 GB HBM2, in Fujitsu FX700 platform scope 32 GiB in four stacks at 1,024 GB/s, 3.072 Tflop/s FP64, 7 nm, one CPU per node, eight nodes per 2U air-cooled chassis. A64FX chip organisation in Fujitsu and RIKEN-derived wording is four Core Memory Groups of 12 compute cores sharing an 8 MiB L2 and one HBM2 stack, with assistant cores in some configurations; whether Deucalion nodes expose assistant cores is unpublished in operator sources read, and the counted 78,336 cores are exactly 1,632 times 48 compute cores. Partition arithmetic: 5.01 Pflop/s FP64 peak, matching TOP500 Rpeak, 52.2 TB aggregate HBM2, about 1.67 PB/s aggregate HBM2 bandwidth if every node streamed at platform peak, an arithmetic ceiling, not a measured figure. Rmax 3.96 Pflop/s is 79 percent of Rpeak at 365 kW. The FX700 uses InfiniBand rather than Fugaku's Tofu interconnect, EDR or HDR100 in platform wording, HDR100 as installed, so Deucalion is Fugaku's processor without Fugaku's fabric.
+
+**Trace:** An ARM-account job enters Slurm and is placed on FX700 nodes; a job that puts any-partition first is primarily allocated to ARM in FCT wording, and its node-hours are doubled. Load: Each rank's working set must fit 32 GB per node, 0.67 GB per core; data stages from Lustre or NVMe over HDR100 into HBM2, the capacity wall arriving before the bandwidth wall for large grids. Compute: 512-bit SVE units execute eight FP64 lanes per vector instruction per core in platform arithmetic; HBM2 feeds them at up to 1,024 GB/s per node, about 21 GB/s per core. Exchange: Halo and reduction traffic leaves over one HDR100-class link, 100 Gb/s against 8,192 Gb/s of local HBM2 bandwidth, an 82-to-1 ratio that makes communication-avoiding algorithms mandatory at scale. Return: Results write back to Lustre; billing charges ARM node-hours at the doubled allocation rate, the policy lever that keeps the partition loaded.
+
+**Bottleneck relieved / created:** Relieves the DDR4 bandwidth-per-flop bottleneck that limits stencils, sparse solvers and weather codes on the x86 partition, and the energy bottleneck, 10.831 GFlops/Watt listed for the ranked row. Creates three new bottlenecks: 32 GB capacity per node, HDR100 injection bandwidth identical to far weaker-memory nodes, and software migration to SVE, which the double node-hour incentive exists to subsidise.
+
+**Governing numbers:** 1,632 nodes, 78,336 cores, 2.0 GHz, 32 GB HBM2 per node, 1,024 GB/s platform bandwidth, 3.072 Tflop/s FP64 per node, Rmax 3.96, Rpeak 5.01 Pflop/s, 365 kW, 10.831 GFlops/Watt listed, EuroHPC partition figure 3.96 Pflop/s. Assistant-core exposure, measured STREAM bandwidth on Deucalion, switch topology, latency and per-node power are unpublished in primary sources read.
+
+**Sources:** FCT CPCA technical sheets 4th and 5th editions; EuroHPC JU Our Supercomputers Deucalion section and 2023 inauguration release; Fujitsu PRIMEHPC FX700 datasheet, platform scope; TOP500 June 2024 and Green500 June 2025 rows via search extraction, RNCA November 2024 ranks.
+
+#### Bull Sequana x86 and A100 partitions: compatibility plus acceleration
+
+**Internal organisation:** The x86 partition is 500 nodes of dual EPYC 7742, Zen 2 Rome, 64 cores per socket at 2.25 GHz base and 3.4 GHz boost, 256 MB L3 per socket, eight DDR4 channels and 204.8 GB/s per socket in AMD platform scope, 256 GB DDR4 per node as installed, DIMM speed and population unpublished. Node FP64 peak by AVX2 arithmetic is about 4.6 Tflop/s, partition about 2.30 Pflop/s, against EuroHPC's 1.86 Pflop/s partition figure, which reads as a sustained-class number and is kept separate. The GPU partition is 33 nodes, 512 GB DDR4, four A100 each, 17 nodes with 40 GB and 16 with 80 GB cards, 132 GPUs and 7.84 TB aggregate GPU HBM2 by arithmetic; A100 form factor, NVLink topology inside the node and host CPU model for GPU nodes are unpublished in primary sources read, the 68,224 x86 core total implying 128 host cores per GPU node by arithmetic. EuroHPC accelerated figure 1.55 Pflop/s sits between FP64 arithmetic, about 1.43 Pflop/s including hosts, and FP32 arithmetic, about 2.73 Pflop/s, and matches neither cleanly. Secondary naming calls the x86 nodes BullSequana X440 and GPU nodes Sequana E410; primary sources read say only Bull Sequana, so model names are unverifiable here. GPU nodes became non-exclusive, requestable one GPU at a time, in August 2025 operator wording.
+
+**Trace:** An x86 or GPU account job enters Slurm; GPU jobs choose 40 or 80 GB card classes implicitly by partition or constraint, exact queue names unpublished in sources read. Stage: Host DDR4, 256 or 512 GB, stages data from Lustre; GPU jobs then copy working sets into 40 or 80 GB HBM2 per card, capacity per GPU the first sizing decision. Compute: Zen 2 AVX2 units or A100 tensor cores execute; the x86 partition offers 2 GB per core against ARM's 0.67, the GPU partition offers tensor throughput neither CPU partition approaches. Exchange: MPI and collectives cross the same HDR100 fabric; intra-node GPU topology is unpublished, so multi-GPU scaling inside a node cannot be budgeted from primary numbers. Return: Results return through host memory to Lustre; GPU billing is by GPU-hour, 289,080 GPU-hours being about 25 percent of national quota in FCT wording.
+
+**Bottleneck relieved / created:** Relieves the ARM partition's capacity, compatibility and tensor bottlenecks: legacy x86 binaries, memory-heavy codes and AI training all have a home. Creates a fragmentation bottleneck, three software stacks and two GPU memory sizes on one system, and a scale bottleneck, only 33 GPU nodes against 1,632 ARM nodes, so accelerated capacity is the scarcest resource on the machine.
+
+**Governing numbers:** 500 x86 nodes, 64,000 cores, 256 GB DDR4; 33 GPU nodes, 512 GB, 132 A100, 7.84 TB GPU HBM2 by arithmetic; x86 cores total 68,224 including GPU hosts; EuroHPC figures 1.86 x86 and 1.55 accelerated Pflop/s; 289,080 GPU-hours about 25 percent of national quota. Node model names, GPU form factor, NVLink, DIMM population and measured partition performance are unpublished or secondary-only.
+
+**Sources:** FCT CPCA technical sheets; EuroHPC JU Our Supercomputers and inauguration release; RNCA Deucalion page; AMD EPYC 7742 product specifications, platform scope; Deucalion user guide changelog for GPU non-exclusivity.
+
+**Down to the primitives (Level-3)**
+
+#### ARM partition primitives
+
+Down to the primitives, the FX700 node is built from the shared vocabulary of the zoo; parameters are given only where Fujitsu platform or operator sources publish them, and unpublished parameters are named as such. HBM2 stacks and InfiniBand SerDes are analogue front ends, named here and not decomposed further at this level.
+
+- SVE vector multiplier and FMA arrays: 512-bit SVE datapaths, eight FP64 lanes per core by arithmetic, 48 cores, 3.072 Tflop/s FP64 per node in Fujitsu platform scope
+
+- Core Memory Group crossbars: four CMGs of 12 compute cores sharing 8 MiB L2 in A64FX chip wording; crossbar widths and arbitration unpublished
+
+- L1 and L2 SRAM banks: 64 KiB L1 caches per core and 8 MiB L2 per CMG in chip wording; Deucalion-specific cache configuration unpublished
+
+- HBM2 memory controllers and queues: four stacks, 32 GiB, 1,024 GB/s platform bandwidth; controller queue depths and scheduling unpublished
+
+- TLBs and page-walk caches: Armv8.2-A translation in every core; entry counts unpublished in sources read
+
+- InfiniBand host channel adapter queues: HDR100 send and receive queue pairs per node; queue depths, MTU and offload use unpublished
+
+- PCIe root complex and DMA engines: Gen3 16 lanes in A64FX chip wording connecting the HCA; Deucalion lane allocation unpublished
+
+- Clock, power and thermal controllers: 2.0 GHz operating point as installed against 1.8 and 2.2 GHz chip variants; voltage and power caps unpublished
+
+Primitive parameters beyond Fujitsu platform scope, queue depths, cache associativity as installed, HCA configuration, are unpublished for Deucalion and are not invented here.
+
+#### x86, GPU, fabric and storage primitives
+
+The Bull Sequana partitions, fabric and storage reuse the same primitive vocabulary with different parameters; AMD and NVIDIA platform figures are labelled as such, and Deucalion-specific parameters are given only where operator sources publish them.
+
+- Zen 2 AVX2 FMA arrays: 256-bit AVX2 datapaths, 64 cores per EPYC 7742 socket, about 4.6 Tflop/s FP64 per dual-socket node by arithmetic
+
+- Chiplet interconnect and L3 SRAM banks: 256 MB L3 per socket in AMD platform scope; Infinity Fabric widths as installed unpublished
+
+- DDR4 memory controllers: eight channels per socket, 204.8 GB/s platform bandwidth; installed DIMM speed, rank and population unpublished
+
+- A100 tensor-core multiplier arrays: 132 GPUs, 40 and 80 GB HBM2 classes; SM count, form factor and clocks as installed unpublished in primary sources
+
+- GPU HBM2 controllers and ECC scrubbers: 7.84 TB aggregate GPU memory by arithmetic; bandwidth per card as installed unpublished here
+
+- InfiniBand switch crossbars and arbiters: HDR100 fabric, 2,359 cables in inauguration wording; switch count, radix, topology and routing unpublished
+
+- NVMe queues and Lustre object storage targets: 430 TB NVMe tier plus 10-plus PB parallel tier; device count, OST count and aggregate bandwidth unpublished
+
+- Slurm scheduler queues and accounting counters: architecture-suffixed accounts, double ARM node-hours, GPU-hour billing; queue limits and priorities unpublished in sources read
+
+Switch topology, GPU interconnect, storage bandwidth and scheduler limits are unpublished in primary sources read; secondary X440 and E410 model names are unverifiable and carry no primitive parameters here.
+
+**Down to the gates (Level-4)**
+
+#### ARM partition gates and transistors
+
+Down to the gates, each primitive reduces to textbook-standard cell constructions, labelled as such and never as measured facts about Deucalion silicon; HBM2 stacks, InfiniBand SerDes, optics, PLLs, regulators and cooling are analogue and are not gate-decomposed.
+
+- Multiplier and FMA arrays: textbook-standard partial-product trees and full adders, two half adders of XOR, AND and OR gates, under SVE and scalar datapaths
+
+- Crossbar muxes and arbiters: textbook-standard transmission-gate or NAND/NOR-tree muxes, two transistors per transmission-gate leg, with priority-encoder arbiters
+
+- SRAM banks: textbook-standard 6T cells, row decoders, column muxes and sense amplifiers under L1, L2 and queue storage
+
+- Register files and pipeline registers: textbook-standard D flip-flops, two cross-coupled latch stages, roughly 20 to 28 transistors per standard-cell DFF
+
+- CAM and TLB match logic: textbook-standard SRAM cell plus XOR match logic feeding a matchline, with priority encoders selecting the hit
+
+- Counters and comparators: textbook-standard incrementer adder chains and magnitude comparators in queue pointers, credit counters and address checks
+
+- FSM controllers: textbook-standard next-state combinational logic over state flip-flops in memory, PCIe and HCA control paths
+
+- Clock gating and synchronizers: textbook-standard AND or latch-based clock gates and two-flop synchronizers between clock domains
+
+All gate and transistor constructions in this block are textbook-standard; no Deucalion or A64FX gate-level netlist is published in sources read, and A64FX transistor count is a chip-platform figure, not a Deucalion measurement.
+
+#### x86, GPU, fabric and storage gates and transistors
+
+The same textbook-standard floor applies to the EPYC, A100, switch and storage primitives; DDR4 and HBM2 signalling, SerDes, optics, PLLs, regulators and fans are analogue and stop at the primitive level.
+
+- AVX2 and tensor multiplier arrays: textbook-standard Booth-encoded partial products, Wallace or Dadda adder trees and full-adder cells under FMA datapaths
+
+- Cache SRAM and tag CAMs: textbook-standard 6T data cells, tag arrays with XOR comparators and way-select muxes in L1, L2 and L3
+
+- Queue FIFOs: textbook-standard register or SRAM arrays with write and read pointer counters and full/empty comparators in HCA, PCIe and NVMe queues
+
+- Switch crossbar and arbiter logic: textbook-standard input-queued crossbar muxes with round-robin or priority arbiters built from encoders and counters
+
+- ECC encode and decode logic: textbook-standard XOR parity trees and syndrome comparators over DDR4, HBM2 and cache data paths
+
+- Address decoders and mux trees: textbook-standard NAND/NOR decoder trees and transmission-gate muxes selecting banks, ways and channels
+
+- Credit and flow-control counters: textbook-standard up/down counters with zero and full comparators governing InfiniBand and PCIe credits
+
+- Reset, clock and power FSMs: textbook-standard state flip-flops and combinational next-state logic sequencing power domains and link training
+
+Textbook-standard throughout; no Bull Sequana, EPYC, A100 or switch gate-level data specific to Deucalion is published in sources read, and analogue front ends are explicitly not decomposed.
+
+**Key numbers**
+
+- 1,632 ARM nodes, A64FX 48-core 2.0 GHz, 32 GB HBM2, 78,336 cores; 500 x86 nodes, dual EPYC 7742, 256 GB; 33 GPU nodes, 512 GB, 4x A100 (17x 40 GB nodes, 16x 80 GB nodes), 132 GPUs; 2,165 nodes and 146,560 CPU cores by arithmetic
+
+- Headline peak 10 Pflop/s (EuroHPC, FCT, MACC); FP64 arithmetic about 8.7 Pflop/s, reaching 10 only with A100 FP32-scope GPU arithmetic, scopes kept separate
+
+- Ranked ARM-only submission: Rmax 3.96, Rpeak 5.01 Pflop/s, 78,336 cores, 365 kW, 10.831 GFlops/Watt listed; TOP500 219 (June 2024), 257 (Nov 2024), 297 (June 2025 Green500 row), 377 (Nov 2026); Green500 99 (Nov 2024), 117 (June 2025), 142 (Nov 2026)
+
+- EuroHPC partition figures 3.96 ARM, 1.86 x86, 1.55 accelerated Pflop/s, sum 7.37, against its own header 4.01 sustained and 5.01 peak, which match ARM scope, not combined partitions despite footer wording
+
+- A64FX node: 3.072 Tflop/s FP64, 512-bit SVE, 32 GiB HBM2 in 4 stacks, 1,024 GB/s, 7 nm, 1 CPU per node, FX700 2U chassis up to 8 nodes, air cooled (Fujitsu platform scope)
+
+- EPYC 7742 socket: 64 cores, 2.25 GHz base, 3.4 GHz boost, 256 MB L3, 8 DDR4 channels, 204.8 GB/s, 225 W TDP (AMD platform scope); installed DIMM speed and count unpublished
+
+- InfiniBand HDR100 100 Gb/s, Lustre, Slurm (FCT); 2,359 interconnect cables, 1,900 m optical fibre, 26 cabinets, 26 tons (MACC inauguration wording)
+
+- Storage 430 TB NVMe plus 10.6 PB parallel file system (EuroHPC, RNCA) against 430 TB NVMe plus 10 PB HDD (FCT sheets); aggregate bandwidth unpublished
+
+- Money: EUR 20,149,072 total, EUR 6,925,000 EuroHPC, EUR 13,224,072 FCT, EUR 17,224,053 executed at 31 Aug 2023 (FCCN); EUR 6.95 million EuroHPC contribution and EUR 50 million wider infrastructure in 2021 wording
+
+- Dates: tender March 2020, contract February 2021, expected early 2022, inaugurated 6 Sept 2023, operational from 2024, FCT capacity April/May 2024, GPU non-exclusive Aug 2025
+
+- Access: FCT and EuroHPC calls proportional to investment, RNCA competitions, commercial access; ARM choice rewarded with double node-hours (FCT 5th edition sheet)
+
+- First EuroHPC ARM system, most powerful in Portugal, over 200 projects annually and tenfold national capacity in FCT wording; whole-system power, HPCG, latency and topology unpublished in primary sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: three-architecture heterogeneity with an ARM majority, Fugaku's HBM2 vector processor as a national workhorse rather than a flagship; allocation policy as architecture, double node-hours to migrate users to SVE; a ranked ARM-only submission that makes the efficiency claim auditable; and a green facility claim wrapped around a modest petascale budget. Limits and tradeoffs: absolute performance is small, TOP500 ARM rank falling 219 to 377 by November 2026; 32 GB per ARM node and HDR100 injection cap tightly coupled codes; only 33 GPU nodes in two memory sizes fragment AI capacity; x86 nodes use 2019 Rome processors; and whole-system power and storage bandwidth are unpublished, so the green and I/O claims cannot be checked from public numbers. Lineage: Deucalion descends from Fugaku's A64FX and Fujitsu PRIMEHPC line, sits beside Karolina, MeluXina, Vega and Discoverer in the EuroHPC petascale wave, below Leonardo, LUMI and MareNostrum 5, and points toward JUPITER's ARM cluster module and the European Processor Initiative. One-line summary: a 2,165-node Guimaraes EuroHPC system that bet half its flops on ARM SVE plus HBM2 and paid users double to learn it.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes never merged. Headline scope: 10 Pflop/s peak in EuroHPC, FCT and MACC wording; FP64 arithmetic gives about 5.01 ARM plus 2.30 x86 plus 1.43 GPU-with-hosts, about 8.7 Pflop/s, and 10 is reached only counting A100 FP32 peaks, a mixed-precision sum labelled here as arithmetic inference, not a published breakdown. Ranked scope: ARM-only Rmax 3.96, Rpeak 5.01, 365 kW; no x86 or GPU ranked row was found in sources read. EuroHPC header scope: 4.01 sustained and 5.01 peak against partition figures 3.96, 1.86 and 1.55 summing to 7.37, with footer wording claiming combined partitions; 4.01 also differs from Rmax 3.96, unexplained. Dates: expected early 2022, inaugurated September 2023, operational from 2024, FCT capacity April or May 2024 in two sheet versions. Money: EUR 20,149,072 project total against EUR 20 million rounded, EUR 6.95 million against EUR 6,925,000 EuroHPC share, and a EUR 50 million wider infrastructure figure that is not the machine price. Storage: 10.6 PB parallel file system against 10 PB HDD. Naming: BullSequana in the title against Bull Sequana in primary wording; X440 and E410 model names, DDN storage and Mellanox partner roles are secondary-only. A secondary source prints 16 GB HBM per ARM node and 80 GB on all GPU nodes, both contradicted by primary sources and rejected. Unpublished: topology, latency, whole-system power, HPCG, storage bandwidth, GPU form factor and interconnect, DIMM population, assistant-core exposure, application performance and utilisation.
+
+**Fact records**
+
+105 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 73, 'unverifiable': 15}); exact quotes only where capturable verbatim, null quotes for tables, lists and fragmented extraction; ranked, installed and headline scopes kept separate
+
+### MeluXina — BullSequana XH2000 A100 EuroHPC System at LuxProvide (2021)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+MeluXina is the EuroHPC petascale supercomputer in Bissen, Luxembourg, supplied by Atos on the BullSequana XH2000 platform and hosted and operated by LuxProvide in LuxConnect data centres. The tender was launched in January 2020, the procurement contract was signed on 28 September 2020 in Luxembourg government wording (EuroHPC release dated 29 September 2020), it was expected operational early or spring 2021, and it was officially inaugurated on 7 June 2021, the second EuroHPC system inaugurated and the first EuroHPC contract signature. Funding is about EUR 30 million jointly from the European Union and Luxembourg in EuroHPC wording, EUR 30.4 million in Luxembourg wording, with co-financing of approximately 35 percent and, in secondary reporting, two thirds paid by Luxembourg and 35 percent of computing power for EuroHPC participants. Architecturally it is a modular system, not one homogeneous cluster: 573 Cluster nodes with dual 64-core AMD EPYC 7H12 at 2.6 GHz and 512 GB, 200 Accelerator GPU nodes with dual 32-core EPYC 7452 at 2.35 GHz, 512 GB and four NVIDIA A100 40 GB each (800 GPUs), 20 FPGA nodes with two Intel Stratix 10 MX boards each, and 20 Large Memory nodes with 4 TB, plus a Cloud module quoted at 5,120 vCPUs. That is 813 HPC compute nodes and 89,984 CPU cores by arithmetic, matching the rounded 90,000 HPC CPU cores headline, and about 488 TB of node RAM by arithmetic against a +450 TB headline. EuroHPC lists 12.81 Pflop/s sustained and 18.29 Pflop/s peak, exactly the sum of the two ranked modules: Accelerator Rmax 10.52, Rpeak 15.29 at 390 kW, and Cluster Rmax 2.29, Rpeak 3.00 at 377 kW. The Accelerator module ranked TOP500 36 and Green500 4 in June 2021, greenest in the EU, and TOP500 190 and Green500 105 in November 2026.
+
+Why it matters: MeluXina is the clearest first-wave EuroHPC example of modular supercomputing as a product strategy. Instead of one node type scaled up, LuxProvide and Atos assembled four compute modules with different balance points, GPU-dense, CPU-dense, FPGA and fat-memory, behind one fabric, one scheduler and tiered Lustre storage, then added a cloud module so industry users who would never write a batch script could still reach the machine. That commercial and SME orientation, in a country hosting the EuroHPC headquarters itself, is the experiment: a national supercomputer run as a service business with data-sovereignty, Tier IV and security framing, not only as a research instrument. Technically its June 2021 Green500 fourth place worldwide at 26.957 GFlops/Watt showed what direct liquid cooling plus A100 FP64 tensor-era efficiency could do at petascale, and its two separately ranked modules make its public numbers unusually auditable, since the EuroHPC sustained and peak headers are exactly the sum of the Accelerator and Cluster HPL rows. Cross-reference Karolina, Vega, Discoverer and Deucalion for the other first-wave petascale choices, Leonardo for the same XH2000 platform at pre-exascale scale, and the A100, EPYC Rome and Stratix entries for the chips inside the modules. Later MeluXina-Q quantum and MeluXina-AI systems are separate procurements and are not part of this 2021 entry.
+
+**Building blocks**
+
+- Accelerator GPU module: 200 nodes, dual EPYC 7452, 512 GB, four A100 40 GB HBM2 each, 800 GPUs, NVLink 3 in node, two HDR200 links; ranked Rmax 10.52 Pflop/s at 390 kW, Green500 4 in June 2021.
+
+- Cluster module: 573 nodes, dual 64-core EPYC 7H12 at 2.6 GHz, 512 GB, 73,344 cores, one HDR200 link per node; ranked Rmax 2.29, Rpeak 3.00 Pflop/s at 377 kW.
+
+- FPGA partition: 20 nodes, dual EPYC 7452, 512 GB, two BittWare 520N-MX Stratix 10 MX2100 boards each, 16 GB HBM2 per board, 40 FPGAs, PCIe Gen3 x16 host interface.
+
+- Large Memory module: 20 nodes, dual EPYC 7H12, 4,096 GB each, 80 TB aggregate, 32 GB per core, two HDR200 links, local 1.8 TB NVMe.
+
+- InfiniBand HDR fabric: HDR200 200 Gb/s, DragonFly+ topology in operator wording, 200 Gb/s Cluster injection and 400 Gb/s Accelerator and Large Memory, Mellanox HDR in TOP500 rows, RDMA and CPU offload.
+
+- Tiered Lustre storage: Tier0 local SSD or NVMe, Tier1 SCRATCH and Tier2 HOME-PROJECT independent Lustre file systems, backup tier and tape ARCHIVE; 20 PB headline against 12 plus 0.6 plus 7 plus 5 PiB operator tiers.
+
+- Slurm, MUSE and Cloud module: Partitions cpu, gpu, fpga, largemem, full-node exclusive allocation, EasyBuild MUSE stacks with Lmod, 300+ packages, cloud gateways, containers, portals and 5,120 vCPUs.
+
+- Facility and governance: Direct-liquid-cooled BullSequana XH2000, Tier IV LuxConnect data centres in Bissen, waste-wood cogeneration green-energy wording, LuxProvide operator under ministry supervision, EuroHPC plus national plus commercial access.
+
+**The piece that makes it special**
+
+The piece that makes MeluXina special is the module boundary itself. Atos BullSequana XH2000 blades let LuxProvide buy four different balance points, A100-dense, EPYC-dense, Stratix FPGA and 4 TB fat-memory, as one procurement with one DragonFly+ HDR fabric, one Slurm and one tiered Lustre hierarchy, and then wrap it in a cloud module and a commercial service model aimed at SMEs. Most first-wave EuroHPC peers picked one accelerator bet; MeluXina hedged across simulation, AI, data analytics and streaming FPGA kernels, and its public record is unusually checkable because both big modules were ranked separately and sum exactly to the EuroHPC sustained and peak headers. The second special piece is efficiency at launch: the Accelerator module was fourth on Green500 worldwide and greenest in the EU in June 2021, direct liquid cooling and A100 density doing the work that later systems needed much larger scale to beat.
+
+**The architecture**
+
+The architecture is module-level heterogeneity with shared fabric, storage and scheduling. A job chooses a partition, cpu, gpu, fpga or largemem, and takes whole nodes exclusively; there is no unified accelerator abstraction across A100, Stratix and EPYC, so portability is at the workflow level, containers, modules and cloud gateways, not the kernel level. Balance differs sharply by module: a GPU node pairs 64 CPU cores and 512 GB DDR4 with 160 GB of aggregate HBM2 across four A100s and, in NVIDIA platform scope, about 1,555 GB/s HBM2 bandwidth per GPU, while a Cluster node offers 128 cores and 512 GB, 4 GB per core, fed by eight DDR4 channels per socket; a Large Memory node raises that to 32 GB per core at the same core count. The fabric mirrors the imbalance, one HDR200 link for Cluster nodes against two for Accelerator, FPGA and Large Memory nodes in operator docs, DragonFly+ between groups, so GPU jobs get 400 Gb/s injection for halo, all-reduce and data staging while CPU jobs share 200 Gb/s. Storage is explicitly tiered by temperature: local Tier0 for job scratch, all-flash Tier1 SCRATCH for intensive processing, Tier2 HOME-PROJECT Lustre for shared project data, then backup and tape archive, with published bandwidth claims of 500+ GB/s scratch and 190+ GB/s project in LuxProvide wording against over 600 GB/s all-flash scratch in EuroHPC wording and 400 GB/s in an early EuroHPC update, scopes and dates kept separate. Power is published only per ranked module, 390 kW Accelerator and 377 kW Cluster during HPL, never as a whole-system figure in sources read, so the green claim rests on the Accelerator Green500 row, liquid cooling and green-energy wording rather than a whole-machine audit.
+
+**How work flows through it**
+
+- Access: A project arrives through EuroHPC allocation, Luxembourg national access or a commercial LuxProvide contract; cloud users enter through portals, interactive environments and container registries, HPC users through login nodes and Slurm accounts.
+
+- Choose module: The workload picks its balance point: gpu for A100 tensor and FP64, cpu for general simulation, fpga for Stratix streaming kernels, largemem for 4 TB shared-memory work; partitions are cpu, gpu, fpga and largemem.
+
+- Schedule: Slurm allocates whole nodes exclusively with account, partition, QoS, nodes and walltime mandatory in operator docs; tasks bind to NUMA domains, NPS4 on CPU, FPGA and Large Memory nodes and NPS2 with one NUMA domain per GPU on GPU nodes.
+
+- Stage: Data moves from Tier2 HOME-PROJECT Lustre or Tier1 SCRATCH Lustre, or to Tier0 local SSD and NVMe on accelerator nodes; scratch bandwidth claims run 500+ to over 600 GB/s depending on source and date.
+
+- Compute: A100 SMs work from 40 GB HBM2 per GPU with NVLink between the four GPUs, EPYC cores work from DDR4 across eight channels per socket, or Stratix fabric works from 16 GB HBM2 per board, three different bottlenecks under one scheduler.
+
+- Exchange and store: MPI and RDMA traffic crosses HDR200 DragonFly+ fabric at 200 or 400 Gb/s injection per node; results return to PROJECT, are backed up daily, and can be pushed to the tape ARCHIVE tier for long retention.
+
+**Inside the signature blocks (Level-2)**
+
+#### Accelerator GPU module: 200 nodes, 800 A100 40 GB
+
+**Internal organisation:** Each node is dual 32-core EPYC 7452 at 2.35 GHz, 512 GB DDR4, four NVIDIA A100 with 40 GB HBM2 each, 1.8 TB local SSD in current operator wording (1.92 TB in early design slides) and two HDR200 links. Operator docs state the installed A100 is the 108 SM implementation, against 128 SMs on the full GA100 die picture, giving 6,912 FP32 and 3,456 FP64 CUDA cores and 432 third-generation tensor cores per GPU in NVIDIA platform scope, 192 KB combined shared memory and L1 per SM, MIG partitioning into up to seven instances, and NVLink 3 between the four GPUs. The ranked core count proves the SM accounting: TOP500 lists 99,200 cores, which is 12,800 CPU cores plus 86,400, exactly 108 times 800. Module arithmetic: 800 GPUs at 9.7 TFLOPS FP64 is 7.76 Pflop/s, plus host CPUs, against Rpeak 15.29, so the ranked peak scope includes FP64 tensor-core throughput at 19.5 TFLOPS per GPU in platform scope, labelled arithmetic inference; Rmax 10.52 is 69 percent of Rpeak at 390 kW. Aggregate HBM2 is 32 TB and aggregate HBM2 bandwidth about 1.24 PB/s at platform peak, an arithmetic ceiling, not measured.
+
+**Trace:** A gpu-partition job takes whole nodes exclusively; one NUMA domain per GPU under NPS2 keeps each A100 close to its host cores and HCA in operator binding wording. Load: Batches stage from SCRATCH Lustre or local SSD into 512 GB host RAM, then across PCIe to 40 GB HBM2 per GPU; the 40 GB capacity wall, not bandwidth, limits model and grid size per GPU. Compute: Tensor cores execute FP64, TF32, BF16 or FP16 matrix work while FP64 CUDA cores handle the non-matrix remainder; MIG can split a GPU into up to seven isolated instances for smaller jobs in platform scope. Exchange: The four GPUs exchange over NVLink inside the node, then gradients and halos leave over two HDR200 links, 400 Gb/s injection against about 6.2 TB/s aggregate HBM2 bandwidth per node at platform peak. Store: Checkpoints write back through host RAM to SCRATCH or PROJECT Lustre; local SSD is cleaned at job end, so anything not copied out is lost in operator wording.
+
+**Bottleneck relieved / created:** Relieves the FP64 and AI throughput bottleneck of a CPU-only national system and, at launch, the efficiency bottleneck, Green500 4 worldwide. Creates the capacity and programming bottleneck: 40 GB per GPU, four GPUs per node with no published NVSwitch confirmation, and a hard module boundary that CPU and FPGA codes cannot cross without a workflow rewrite.
+
+**Governing numbers:** 200 nodes, 800 A100 40 GB, 108 SMs each, 12,800 host CPU cores, 99,200 ranked cores listed, Rmax 10.52, Rpeak 15.29 Pflop/s, 390 kW, 26.957 GFlops/Watt, TOP500 36 June 2021 to 190 November 2026, Green500 4 to 105, 500 AI PetaFlops sparse-tensor headline scope.
+
+**Sources:** EuroHPC Our Supercomputers and green release, LuxProvide MeluXina page, MeluXina user documentation detailed architecture and handling jobs, NVIDIA A100 datasheet platform scope, TOP500 and Green500 rows June 2021, November 2024 and November 2026.
+
+#### Cluster module, fabric and storage: 573 EPYC 7H12 nodes on DragonFly+ HDR
+
+**Internal organisation:** Each Cluster node is dual 64-core Zen 2 EPYC 7H12 at 2.6 GHz, 512 GB DDR4, 128 physical and 256 logical cores, eight NUMA domains under NPS4. Operator docs describe the Rome organisation: four quadrants per socket, up to two Core Complex Dies per quadrant, two Core Complexes per CCD, four cores sharing L3 per CCX, one central I/O die, eight DDR4 controllers per socket, memory interleaved across the two channels in each quadrant, and PCIe roots local to a quadrant. Caches are 32 KB L1d, 32 KB L1i, 512 KB L2 per core and 16 MB L3 per CCX in the operator table, 256 MB L3 per socket in AMD platform scope. Nodes connect by HDR200 InfiniBand in a DragonFly+ topology in operator wording, single-rail for Cluster and dual-rail for Accelerator and Large Memory nodes in early design wording, with RDMA, kernel bypass and under-one-microsecond application latency claimed. Storage behind the fabric is two independent Lustre file systems, Tier1 SCRATCH at 0.6 PiB and Tier2 HOME-PROJECT at 12 PiB in operator quotas, plus 7 PiB backup and 5 PiB tape archive; DDN as storage vendor is secondary-only in sources read.
+
+**Trace:** A cpu-partition job takes whole 128-core nodes; default binding is documented per NUMA domain, with NUMA nodes 0 and 3 attached to the HCA in operator wording. Load: Input reads from PROJECT or SCRATCH Lustre over HDR200 into 512 GB DDR4, 4 GB per core; Cluster nodes have no local SSD in operator wording, unlike accelerator nodes. Compute: Zen 2 cores execute AVX2 FP64 from L3 and DDR4; eight channels per socket give 204.8 GB/s theoretical per socket in AMD scope, shared by 64 cores, so bandwidth per core is the governing limit. Exchange: MPI halos and reductions cross one HDR200 link per node into the DragonFly+ fabric; global collectives pay group-to-group hops whose count is unpublished in primary sources. Store: Results write to PROJECT Lustre, daily backup covers HOME and PROJECT with one-month deleted-file retention, and long-term data moves to tape ARCHIVE on request.
+
+**Bottleneck relieved / created:** Relieves the general-purpose simulation and capacity bottleneck, 73,344 cores and 512 GB nodes for the existing x86 estate, and the data-temperature bottleneck through explicit storage tiers. Creates the bandwidth-per-core and single-rail injection bottleneck: DDR4 per core and 200 Gb/s per node cap tightly coupled codes long before FP64 peak, which is why Cluster efficiency is 6.062 GFlops/Watt against the Accelerator module 26.957.
+
+**Governing numbers:** 573 nodes, 73,344 cores, Rmax 2.29, Rpeak 3.00 Pflop/s, 377 kW, 6.062 GFlops/Watt, TOP500 306 June 2022 to 460 June 2024, HDR200 single-rail Cluster and dual-rail accelerator injection, Lustre tiers 12 PiB plus 0.6 PiB, backup 7 PiB, archive 5 PiB, scratch bandwidth claims 400 to over 600 GB/s by source and date.
+
+**Sources:** MeluXina user documentation detailed architecture, managing data and handling jobs, LuxProvide early architecture presentation, AMD EPYC 7002 datasheet platform scope, EuroHPC Our Supercomputers storage wording, TOP500 and Green500 Cluster rows.
+
+**Down to the primitives (Level-3)**
+
+#### Accelerator GPU module primitives
+
+Down to the primitives, the GPU module is built from the following circuit and system primitives. Parameters are given only where operator, vendor or ranking sources publish them; queue depths, arbiter policies and internal FIFO sizes inside A100, EPYC and the HCAs are not published for this system and are not invented here.
+
+- SM register files and shared memory: 108 SMs per A100 hold operand registers and 192 KB combined shared memory and L1 per SM in platform scope; this is where tiles live between HBM2 trips, and its size sets occupancy.
+
+- Tensor-core multiplier arrays: Four third-generation tensor cores per SM, 432 per GPU, execute the matrix multiply-accumulate arrays behind FP64 tensor, TF32, BF16 and FP16 rates; sparsity doubles selected AI rates in platform scope.
+
+- FP64 and FP32 adder and multiplier lanes: 32 FP64 and 64 FP32 CUDA cores per SM in operator wording carry non-matrix arithmetic, reductions and address math around the tensor arrays.
+
+- HBM2 stacks and memory controllers: 40 GB HBM2 per GPU at 1,555 GB/s platform bandwidth; controller queue depths and channel scheduling are unpublished, the stacks and PHY signalling are analogue-adjacent and named, not decomposed.
+
+- NVLink crossbar and link controllers: NVLink 3 links the four GPUs in a node at 600 GB/s per GPU in NVIDIA wording; whether an NVSwitch crossbar is present in these blades is unpublished in primary sources read.
+
+- PCIe root complexes and DMA engines: Host EPYC I/O die PCIe roots, local to a NUMA quadrant in operator wording, move data between DDR4 and GPU HBM2; lane counts per GPU in this blade are unpublished here.
+
+- InfiniBand HCA queues and credit counters: Two HDR200 HCAs per node carry RDMA queue pairs, completion queues and credit-based flow control into the DragonFly+ fabric; queue depths are unpublished for this installation.
+
+- MIG partition controllers and ECC scrubbers: Multi-Instance GPU hardware partitioning into up to seven instances and ECC protection on HBM2 and caches in platform scope isolate tenants and correct memory errors; instance profiles enabled on MeluXina are unpublished.
+
+Primitive parameters not published for this system: SM issue queue depths, HBM2 controller scheduling, NVLink topology beyond four-GPU linkage, HCA queue depths and MIG profiles in production. Analogue parts, HBM2 and DDR4 signalling, NVLink and InfiniBand SerDes, optics, PLLs, regulators and liquid cooling, are named, not gate-decomposed.
+
+#### Cluster, fabric and storage primitives
+
+The Cluster module and its fabric and storage decompose into CPU, network and file-system primitives. Counts below are published operator or vendor parameters; internal queue depths and arbiter details inside EPYC, Mellanox switches and Lustre servers are not published for this system.
+
+- Zen 2 core pipelines and vector units: 128 cores per node execute x86-64 with AVX2; each core carries 32 KB L1d, 32 KB L1i and 512 KB L2 in the operator table, the first three levels of the memory hierarchy.
+
+- CCX L3 SRAM banks and tag arrays: Four cores share 16 MB L3 per CCX in operator wording, 256 MB per socket in AMD scope; tag comparators and bank arbiters decide hit, miss and victim flow to DDR4.
+
+- I/O die crossbar and Infinity Fabric links: The central I/O die connects CCDs, memory controllers and PCIe roots across quadrants; NPS4 partitioning exposes four NUMA domains per socket to software.
+
+- DDR4 memory controllers and channel queues: Eight controllers per socket, up to two DIMMs per channel in operator wording, interleave across two channels per quadrant; installed DIMM speed, rank and population are unpublished.
+
+- InfiniBand switch crossbars and arbiters: DragonFly+ switch fabric routes HDR200 packets between groups; switch radix, group size, routing algorithm and virtual-lane counts are unpublished in primary sources read.
+
+- HCA DMA, queue pairs and completion queues: Host channel adapters offload RDMA transfers with kernel bypass in operator wording; queue pair counts and completion queue depths per node are unpublished.
+
+- Lustre metadata and object storage targets: Independent Tier1 and Tier2 Lustre file systems split metadata from object data; OST and MDT counts, server hardware and striping defaults are unpublished in sources read.
+
+- Tape archive movers and backup snapshot machinery: Daily HOME and PROJECT backup with one-month deleted-file retention and a tape ARCHIVE tier in operator wording; drive counts and media generation are unpublished here.
+
+Primitive parameters not published for this system: EPYC internal queue depths, switch radix and DragonFly+ group geometry, HCA queue depths, Lustre OST and MDT counts and tape drive details. DDR4 and InfiniBand signalling, optics, PLLs, regulators and cooling are analogue and named, not gate-decomposed.
+
+**Down to the gates (Level-4)**
+
+#### Accelerator GPU module gates
+
+Down to the gates, each primitive reduces to standard cell constructions. Everything in this section is textbook-standard construction labelled as such, not a fact about the specific A100, EPYC or HCA silicon, whose gate-level design is unpublished. The transistor is the atom where decomposition stops.
+
+- Register file cells: Textbook-standard: SM register files are multi-port SRAM-like arrays of cross-coupled inverter latch cells with wordline decoders, bitline precharge and sense amplifiers, plus write drivers; port counts trade area against operand bandwidth.
+
+- Multiplier and adder arrays: Textbook-standard: tensor and CUDA lane multipliers are partial-product AND arrays feeding Wallace or Dadda adder trees of full adders, each full adder two half adders of XOR, AND and OR gates, closing with a carry-propagate adder.
+
+- Shared memory SRAM banks: Textbook-standard: 6T SRAM cells, two cross-coupled inverters plus two access transistors, arranged in banks with row decoders, column multiplexers of transmission gates and sense amplifiers; bank conflicts are arbiter decisions above the cells.
+
+- HBM2 interface logic: Textbook-standard digital side only: command FIFOs are register or SRAM arrays with pointer counters and full and empty comparators, ECC is XOR parity trees; the HBM2 PHY, DLLs and signalling are analogue and stop here.
+
+- NVLink and PCIe link logic: Textbook-standard: packet FIFOs, credit counters, CRC LFSR shift registers of XOR gates and lane deskew buffers; SerDes, clock recovery PLLs and equalisation are analogue and not decomposed.
+
+- HCA queue machinery: Textbook-standard: queue-pair state lives in SRAM tables indexed by comparators, doorbell registers are D flip-flops of two cross-coupled latch stages, and credit counters are binary counter chains with terminal-count comparators.
+
+- MIG and ECC controllers: Textbook-standard: partition masks are register files feeding address comparators and muxes that steer requests; ECC scrubbers are counters plus XOR syndrome trees and correction muxes.
+
+- Clock, reset and power gating cells: Textbook-standard: clock gates are latch-plus-AND integrated clock-gating cells, reset synchronisers are two-flop chains, power switches are header or footer transistor arrays; regulators and PLLs themselves are analogue.
+
+All gate and transistor constructions above are textbook-standard, labelled as such, never chip-specific facts. A100, EPYC 7452 and HCA gate counts, cell libraries and transistor counts for the installed parts are unpublished in sources read; HBM2, DDR4, NVLink and InfiniBand signalling, optics, PLLs, regulators and cooling are analogue and named, not decomposed.
+
+#### Cluster, fabric and storage gates
+
+The Cluster primitives bottom out at the same universal cells. Constructions are textbook-standard and labelled as such; EPYC Rome, Mellanox switch and storage-server gate-level design is unpublished and nothing here is claimed as specific to those chips.
+
+- Core pipeline registers and bypass muxes: Textbook-standard: pipeline registers are banks of D flip-flops, each two cross-coupled latch stages of NAND or NOR gates, about 20 to 28 transistors per flip-flop in a standard-cell library; bypass networks are transmission-gate or NAND-tree muxes selected by comparators.
+
+- L1, L2 and L3 SRAM arrays: Textbook-standard: 6T cells with row decoders built from NAND and NOR predecode trees, column muxes and sense amplifiers; tag arrays add XOR match comparators per way feeding priority encoders that pick the hitting way.
+
+- Vector adder and multiplier trees: Textbook-standard: AVX2 FP64 lanes are exponent comparators and barrel shifters of mux stages for alignment, mantissa multiplier arrays and adder trees of full adders, and rounding logic of incrementers and muxes.
+
+- I/O die crossbar arbiters: Textbook-standard: crossbar crosspoints are muxes at each output, arbiters are round-robin token rings of flip-flops or priority encoders over request vectors, with credit counters gating grants.
+
+- DDR4 controller queues: Textbook-standard digital side only: request FIFOs with pointer counters and full and empty comparators, bank-state FSMs of flip-flops and next-state gate networks, refresh counters; DDR4 PHY and signalling are analogue.
+
+- InfiniBand switch routing logic: Textbook-standard: input buffers are SRAM FIFOs, route computation is table SRAM plus comparators, virtual-channel allocation is counter and arbiter logic; switch SerDes and optics are analogue.
+
+- Lustre server and tape controller logic: Textbook-standard at this level only: storage servers are ordinary CPUs and HBAs, so their gates are the core, SRAM and queue constructions above; file-system policy is software, not gates, and tape mechanics are not decomposed.
+
+- BMC, sensors and power control: Textbook-standard: board management controllers are small SoCs of the same flip-flop, SRAM and FSM cells; voltage, current and temperature sensing, regulators and liquid-cooling control loops are analogue and named only.
+
+All constructions are textbook-standard, labelled as such. No gate count, cell library or transistor figure is claimed for EPYC 7H12, the Mellanox switches or the storage servers; DDR4 and InfiniBand signalling, optics, PLLs, regulators, sensors and cooling are analogue and stop at naming.
+
+**Key numbers**
+
+- 813 HPC compute nodes by arithmetic: 573 Cluster (dual EPYC 7H12 64-core 2.6 GHz, 512 GB), 200 GPU (dual EPYC 7452 32-core 2.35 GHz, 512 GB, 4x A100 40 GB), 20 FPGA (dual 7452, 512 GB, 2x Stratix 10 MX 16 GB HBM2), 20 Large Memory (dual 7H12, 4,096 GB); 89,984 CPU cores and about 488 TB node RAM by arithmetic against 90,000 cores and +450 TB headlines; Cloud module 5,120 vCPUs separate
+
+- EuroHPC header 12.81 Pflop/s sustained, 18.29 Pflop/s peak, exactly Accelerator plus Cluster ranked rows (10.52+2.29 and 15.29+3.00); LuxProvide headline 18 FP64 PetaFlops and 17.9e15 flops peak figure, early EuroHPC wording more than 10 Petaflops, scopes kept separate
+
+- Accelerator module ranked: 99,200 cores listed (12,800 CPU cores plus 86,400 by arithmetic, 108 SMs times 800 GPUs), Rmax 10.52, Rpeak 15.29 Pflop/s, 390 kW, 26.957 GFlops/Watt; TOP500 36 and Green500 4 (June 2021, greenest in EU), TOP500 112 (Nov 2024), TOP500 190 and Green500 105 (Nov 2026); EuroHPC green release text says 37th globally against TOP500 row 36
+
+- Cluster module ranked: 73,344 cores, Rmax 2.29, Rpeak 3.00 Pflop/s, 377 kW, 6.062 GFlops/Watt; TOP500 306 (June 2022), 420 (Nov 2023), 460 with Green500 101 (June 2024); no Cluster row in November 2026 sources read
+
+- AI headline 500 AI PetaFlops (EuroHPC and LuxProvide); arithmetic 800 A100 at 624 TFLOPS FP16 tensor with sparsity gives 499.2 Pflop/s, dense FP16 gives 249.6, so the headline is a sparse tensor scope, labelled inference, not FP64
+
+- A100 40 GB platform scope: 108 SMs as installed in operator wording, 6,912 FP32 and 3,456 FP64 CUDA cores, 432 tensor cores, FP64 9.7 and FP64 tensor 19.5 TFLOPS, 40 GB HBM2 at 1,555 GB/s, NVLink 600 GB/s per GPU in NVIDIA wording; operator docs print NVLink 3 with 1,555 GB/s labelled memory bandwidth, a conflation kept disputed
+
+- EPYC platform scope: 7H12 64-core 2.6 GHz base, 3.3 GHz boost, 256 MB L3, 280 W TDP; 7452 32-core 2.35 GHz base, 3.35 GHz boost, 128 MB L3, 155 W TDP; both 8 DDR4 channels, 204.8 GB/s theoretical per socket, 128 PCIe 4.0 lanes (AMD); installed DIMM speed and population unpublished
+
+- Fabric InfiniBand HDR200, DragonFly+ in operator wording, 200 Gb/s Cluster and 400 Gb/s Accelerator and Large Memory injection, under 1 microsecond application latency claimed; switch counts, group sizes and measured latency unpublished in primary sources read
+
+- Storage: 20 PB main storage headline (EuroHPC, LuxProvide), all-flash scratch over 600 GB/s (EuroHPC) against 500+ GB/s scratch and 190+ GB/s project (LuxProvide) and 400 GB/s early wording; operator tiers 12 PiB HOME-PROJECT Lustre, 0.6 PiB SCRATCH Lustre, 7 PiB backup, 5 PiB tape archive, 1.8 TB local SSD or NVMe on GPU, FPGA and Large Memory nodes; early design wording 25 PB aggregated kept separate
+
+- Money and dates: tender January 2020, contract 28 Sept 2020 Luxembourg wording, about EUR 30 million EuroHPC wording against EUR 30.4 million Luxembourg wording, approximately 35 percent co-financing, expected early or spring 2021, inaugurated 7 June 2021, pilot projects from October 2021 in secondary reporting
+
+- Software and access: Slurm partitions cpu, gpu, fpga, largemem, full-node exclusive, MUSE EasyBuild and Lmod stacks, 300+ packages, cloud module and Kubernetes in progress in current operator wording; EuroHPC, national and commercial access, SME and start-up focus
+
+- Whole-system power, HPCG, measured fabric latency, DIMM population, GPU form factor confirmation, utilisation and application performance unpublished in primary sources read; MeluXina-Q and MeluXina-AI are later separate systems, not counted here
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: modular supercomputing with four balance points in one procurement; a cloud and commercial service layer, SME focus and data-sovereignty framing on top of a EuroHPC machine; direct liquid cooling plus A100 density delivering Green500 fourth worldwide at launch; and separately ranked modules whose HPL rows sum exactly to the headline sustained and peak figures. Limits and tradeoffs: 40 GB per GPU ages quickly against 80 GB and later HBM generations, the Cluster module efficiency of 6.062 GFlops/Watt is a quarter of the Accelerator module, full-node exclusive scheduling wastes partial-node work, FPGA and Large Memory modules are small enough to be capability niches rather than throughput partitions, and whole-system power and utilisation are unpublished so the green and commercial claims cannot be fully audited from public numbers. Lineage: first EuroHPC contract signature and second EuroHPC inauguration, BullSequana XH2000 sibling of Vega, Discoverer and Leonardo, EPYC Rome plus A100 generation shared with Karolina, followed at LuxProvide by the separate MeluXina-Q quantum integration and MeluXina-AI procurements, which extend the site without changing this 2021 machine. One-line summary: a 813-node Bissen EuroHPC system that hedged simulation, AI, FPGA and fat-memory modules behind one fabric and sold the result as a sovereign cloud-enabled service.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes never merged. Headline scope: 18 FP64 PetaFlops and a 17.9e15 flops peak figure in LuxProvide wording, 18.29 peak and 12.81 sustained in EuroHPC wording, more than 10 Petaflops in 2020 and inauguration wording, which matches Accelerator-module scope, and 500 AI PetaFlops, which arithmetic shows is a sparse FP16 tensor scope, 499.2, against 249.6 dense, labelled inference. Ranked scope: two modules only, Accelerator 10.52 and Cluster 2.29 Rmax summing to the 12.81 header, FPGA, Large Memory and Cloud unranked; EuroHPC green-release text ranks MeluXina 37th globally against the TOP500 row at 36, and Red Hat secondary wording repeats 37. Dates: contract 28 September 2020 Luxembourg wording against a 29 September 2020 EuroHPC release, expected early or spring 2021, inaugurated 7 June 2021, pilot projects October 2021 secondary. Money: about EUR 30 million against EUR 30.4 million, approximately 35 percent co-financing, two-thirds Luxembourg share secondary. Storage: 20 PB main headline against 25 PB aggregated early design wording and operator tiers summing to 24.6 PiB including backup and archive; scratch bandwidth 400 GB/s early, 500+ GB/s LuxProvide, over 600 GB/s EuroHPC. Node details: local SSD 1.92 TB early slides against 1.8 TB current docs; operator docs label 1,555 GB/s, the HBM2 bandwidth, as NVLink memory bandwidth, kept disputed; A100-64 and DDN storage vendor claims are secondary-only and not claimed. Unpublished: whole-system power, HPCG, switch geometry, measured latency, DIMM population, NVSwitch presence, MIG production profiles, utilisation and application performance.
+
+**Fact records**
+
+120 fact records appended to fact-records.json in the same run ({'disputed': 13, 'verified': 94, 'unverifiable': 13}); primary EuroHPC, LuxProvide operator, vendor platform and TOP500 sources read live; disputes and unpublished items kept in the honesty section.
+
+### Vega — BullSequana XH2000 A100 EuroHPC System at IZUM Maribor (2021)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Vega is the petascale EuroHPC supercomputer in Maribor, Slovenia, supplied by Atos on the BullSequana XH2000 platform and hosted by IZUM, the Institute of Information Science. Named after the Slovenian mathematician Jurij Vega, it was the first EuroHPC supercomputer delivered and brought online: tender launched April 2020, procurement contract signed 1 October 2020, delivered and benchmarking from 10 March 2021, officially inaugurated 20 April 2021, in production from April 2021. The joint investment was EUR 17.2 million in EuroHPC wording, financed 65.8 percent by the European Union from the European Regional Development Fund and the Slovenian Ministry of Education, Science and Sport and 34.2 percent by the EuroHPC Joint Undertaking, against a five-year EUR 17.3 million supply, install and maintain contract in Atos wording. Architecturally it is a deliberately CPU-heavy two-partition system: 960 CPU nodes with dual 64-core AMD EPYC 7H12, 768 nodes with 256 GB and 192 large-memory nodes with 1 TB in current EuroHPC wording (512 GB in early wording), and 60 GPU nodes with dual EPYC 7H12, 512 GB and four NVIDIA A100 40 GB HBM2 each, 240 GPUs plus four more on GPU login nodes. That is 1,020 compute nodes, 2,040 CPUs and 130,560 CPU cores. EuroHPC lists 6.92 Pflop/s sustained and 10.05 Pflop/s peak, exactly the sum of the two ranked partitions: CPU Rmax 3.82, Rpeak 5.37 Pflop/s and GPU Rmax 3.10, Rpeak 4.68 Pflop/s. The CPU partition ranked TOP500 106 in the June 2021 table (107 in EuroHPC-derived text) and the GPU partition 134; by November 2026 they stand at 389 and 464.
+
+Why it matters: Vega is where EuroHPC stopped being a programme and became a machine. It was the first of the petascale fleet to be delivered, accepted and opened to European users, in April 2021, weeks before MeluXina, and it did so from Maribor, a site with no prior supercomputing centre, built by a library-science institute, IZUM, with the Slovenian SLING consortium. Its balance point is the interesting design decision: unlike MeluXina, whose GPU module carries most of the peak, Vega is CPU-first, 960 CPU nodes against only 60 GPU nodes, because its design goals stressed that many user applications cannot use GPUs well, so the CPU partition alone out-ranks the GPU partition in sustained HPL, 3.82 against 3.10 Pflop/s, while the GPU partition wins on HPCG-style sparse work per node. It is also a data machine as much as a compute machine: a petabyte of NVMe Lustre in front of a much larger Ceph capacity tier and hundreds of gigabits per second of wide-area bandwidth, aimed at open science and FAIR data movement across Europe. Cross-reference MeluXina, Karolina, Discoverer and Deucalion for the other first-wave petascale choices, Leonardo for the same XH2000 platform at pre-exascale scale, and the A100 and EPYC Rome entries for the chips inside the nodes. A successor Vega-AI was at proposal stage in 2025 operator wording and is not part of this 2021 entry.
+
+**Building blocks**
+
+- CPU partition: 960 nodes, dual EPYC 7H12, 122,880 cores, 1x HDR100 and 1.92 TB SSD each; ranked Rmax 3.82 Pflop/s, the larger sustained share.
+
+- Large-memory tier: 192 CPU nodes, 20 percent, 1 TB DDR4 in current wording, 512 GB early; for codes that cannot shard across nodes.
+
+- GPU partition: 60 nodes, dual EPYC 7H12, 512 GB, four A100 40 GB HBM2 each, 240 GPUs, 2x HDR100; ranked Rmax 3.10 Pflop/s.
+
+- InfiniBand HDR fabric: HDR100 per CPU node, 200 Gb/s injection per GPU node, Mellanox HDR; DragonFly+ 68 switches secondary only.
+
+- NVMe Lustre storage: About 1 PB high-performance tier, DDN Exascaler in operator wording, over 400 GB/s for scratch and staging.
+
+- Ceph capacity storage: 23 PB EuroHPC wording, 18 PB usable Atos wording, 200 GB/s; home, project and long-term data.
+
+- Slurm, stack and access: cpu and gpu partitions, RHEL 8, Lmod and EasyBuild; EuroHPC, SLING national and pay-per-use access.
+
+- Facility and WAN: 12 direct-liquid-cooled XH2000 racks, under 1 MW, PUE under 1.15 operator wording, 6x100 Gbit/s wide-area links.
+
+**The piece that makes it special**
+
+The piece that makes Vega special is its CPU-first balance delivered first. EuroHPC's first operational machine put 94 percent of its nodes and the larger share of sustained HPL into dual-socket Rome CPU nodes, with a comparatively small 60-node A100 partition, because its Slovenian design goals explicitly weighed that many applications cannot use GPUs well. The same 7H12 host in every node, one HDR100 link per CPU node and two per GPU node, and a petabyte of NVMe Lustre in front of a far larger Ceph tier make it a general-purpose, data-moving national system that also serves Europe, rather than an AI-first accelerator cluster. That it reached production in April 2021, from a standing start at IZUM, is the landmark.
+
+**The architecture**
+
+The architecture is two partitions behind one fabric, one storage pair and one scheduler. A job chooses cpu for tightly coupled MPI simulation across up to 960 dual-socket Rome nodes, or gpu for the 60 nodes where four A100s per node do the dense linear algebra and AI training while the same EPYC hosts feed them. Every node, CPU or GPU, carries the same dual 64-core 7H12 host, so the programming model, compiler stack and MPI ranks are uniform; only the accelerator and memory size change. Data stages from the Ceph capacity tier into the NVMe Lustre tier, then to node RAM or the 1.92 TB local SSD, then across PCIe into HBM2 on GPU jobs. Halos and gradients move over HDR100 links, one per CPU node, two per GPU node, so GPU nodes get double injection bandwidth for collectives. Checkpoints return to Lustre scratch and are tiered to Ceph for keeping. Wide-area links at 6x100 Gbit/s in current wording move datasets to and from other European centres, making Vega a node in a federated data infrastructure, not an island. Access is split between EuroHPC allocation, Slovenian national use through SLING and pay-per-use, reflecting the 34.2 percent EuroHPC funding share and the 35 percent resource share in PRACE wording.
+
+**How work flows through it**
+
+- Access: A project arrives through a EuroHPC access call, Slovenian SLING national allocation or pay-per-use through IZUM; EuroHPC owns 35 percent of resources in PRACE wording, matching its 34.2 percent funding share.
+
+- Submit: Slurm places the job on the cpu partition for MPI simulation or the gpu partition for accelerated work; large-memory jobs target the 192-node 1 TB tier.
+
+- Stage: Datasets move from Ceph capacity storage to the NVMe Lustre tier over 200 to 400-plus GB/s paths, then to node RAM or the 1.92 TB local SSD; wide-area links bring data from other European centres.
+
+- Compute: CPU jobs run across dual 64-core Rome sockets per node; GPU jobs offload dense algebra and training to four A100s per node over PCIe, exchanging inside the node over NVLink.
+
+- Exchange: MPI halos and gradients cross HDR100 links, 100 Gb/s per CPU node and 200 Gb/s per GPU node, through the Mellanox HDR fabric.
+
+- Store: Checkpoints and results write back to Lustre scratch, then tier to Ceph for project keeping and long-term retention; local SSD content is job-scoped.
+
+**Inside the signature blocks (Level-2)**
+
+#### CPU partition: 960 dual-EPYC 7H12 nodes
+
+**Internal organisation:** Each node pairs two 64-core Zen 2 Rome sockets, 128 cores and 256 hardware threads, with 256 GB DDR4 on 768 standard nodes or 1 TB on 192 large-memory nodes in current wording, a 1.92 TB M.2 SSD, and one HDR100 InfiniBand adapter. The 7H12 is the high-frequency Rome bin, 2.6 GHz base and 3.3 GHz boost with 256 MB L3 per socket in AMD platform scope, chosen so per-core performance, not just core count, carries latency-sensitive simulation codes. Across the partition that is 122,880 cores, the exact TOP500 core count, and about 393 TB of node RAM by arithmetic at the current memory tier. Twelve direct-liquid-cooled XH2000 racks house the whole system in Atos wording, with 38 Sequana service nodes for login, management and storage services.
+
+**Trace:** An MPI job takes whole cpu-partition nodes under Slurm; ranks map to the 128 cores per node, threads to the second hardware thread where the code benefits. Load: Input stages from Lustre into node RAM, 256 GB or 1 TB per node, so the working set per rank is set by memory tier choice as much as by core count. Compute: Zen 2 cores execute AVX2 vector work, 16 double-precision flops per core per cycle at platform peak; Rpeak 5.37 Pflop/s implies about 2.73 GHz sustained clock by arithmetic across 122,880 cores. Exchange: Halo exchanges leave over the single HDR100 link, 100 Gb/s against about 410 GB/s of theoretical DDR4 bandwidth per node at platform scope, so strong scaling is fabric-bound long before it is memory-bound. Store: Checkpoints write through the fabric to NVMe Lustre at over 400 GB/s aggregate, then tier to Ceph; the local SSD absorbs node-local scratch.
+
+**Bottleneck relieved / created:** It relieves the accelerator-portability bottleneck: codes that cannot use GPUs still get a modern, high-frequency, large-memory CPU system at national scale. The new bottleneck it creates is injection bandwidth and per-node memory: one 100 Gb/s link and 256 GB for 128 cores is thin for communication-heavy or memory-heavy codes, which is why the 1 TB tier and the GPU partition exist beside it.
+
+**Governing numbers:** 960 nodes, 122,880 cores, Rmax 3.82, Rpeak 5.37 Pflop/s (71 percent HPL efficiency by arithmetic), TOP500 106 June 2021 table, 389 November 2026, HPCG position 56 June 2021; no partition power published, Green500 efficiency printed 0.000.
+
+**Sources:** EuroHPC JU Our Supercomputers VEGA section and inauguration release, PRACE system description, TOP500 and Green500 rows June 2021 to November 2026, AMD EPYC 7002 datasheet platform scope.
+
+#### GPU partition, fabric and storage: 60 A100 nodes
+
+**Internal organisation:** Each of the 60 GPU nodes pairs the same dual EPYC 7H12 host and 512 GB DDR4 with four NVIDIA A100 40 GB HBM2 GPUs linked by NVLink inside the node, two HDR100 adapters and a 1.92 TB SSD; four further A100s sit on GPU login nodes. That is 240 production GPUs, 9.6 TB of HBM2 by arithmetic, and 33,600 listed TOP500 cores, which decomposes as 7,680 host cores plus 108 SMs times 240 GPUs. Behind the nodes, the Mellanox HDR fabric, DragonFly+ with 68 switches in secondary reporting, connects to about 1 PB of NVMe Lustre at over 400 GB/s and a Ceph capacity tier of 23 PB in EuroHPC wording at 200 GB/s, with 6x100 Gbit/s wide-area links beyond the machine room.
+
+**Trace:** A gpu-partition job requests whole nodes or individual A100s through Slurm generic resources; the host ranks feed each GPU over PCIe. Load: Batches stage from Lustre or local SSD into 512 GB host RAM, then into 40 GB HBM2 per GPU; the 40 GB capacity wall limits model and grid size per GPU. Compute: Tensor cores execute FP64, TF32, BF16 or FP16 matrix work while FP64 CUDA cores handle the remainder; Rpeak 4.68 Pflop/s equals 240 times the 19.5 TFLOPS FP64 tensor rate by arithmetic. Exchange: The four GPUs exchange over NVLink inside the node, then gradients and halos leave over two HDR100 links, 200 Gb/s injection against about 6.2 TB/s aggregate HBM2 bandwidth per node at platform peak. Store: Checkpoints return through host RAM to Lustre scratch and tier to Ceph; datasets for the next campaign arrive over the wide-area links.
+
+**Bottleneck relieved / created:** It relieves the dense-linear-algebra and AI throughput bottleneck that CPU nodes cannot serve economically, delivering 3.10 Pflop/s sustained from only 60 nodes. The new bottlenecks are the 40 GB HBM2 capacity per GPU, the small partition size, only 240 GPUs for all of Europe and Slovenia, and HDR100-class injection that makes multi-node training collectives comparatively expensive.
+
+**Governing numbers:** 60 nodes, 240 A100 40 GB, 33,600 listed cores, Rmax 3.10, Rpeak 4.68 Pflop/s (66 percent efficiency by arithmetic), TOP500 134 June 2021 text, 464 November 2026, HPCG position 71 June 2021; storage 1 PB Lustre over 400 GB/s, Ceph 23 PB EuroHPC wording at 200 GB/s.
+
+**Sources:** EuroHPC JU Our Supercomputers VEGA section, PRACE system description, Atos inauguration technical list, TOP500 rows, NVIDIA A100 datasheet platform scope.
+
+**Down to the primitives (Level-3)**
+
+#### CPU partition primitives
+
+Down to the primitives, the CPU partition is built from the following circuit and system primitives. Parameters are given only where operator, vendor or ranking sources publish them; queue depths, arbiter policies and internal FIFO sizes inside EPYC and the HCAs are not published for this system and are not invented here.
+
+- Zen 2 core pipelines and vector units: 128 cores per node execute the simulation; AVX2 units set the 16 double-precision flops per core per cycle platform ceiling behind Rpeak.
+
+- CCX L3 SRAM banks and tag arrays: 256 MB L3 per socket in platform scope, shared in 16 MB CCX slices, keeps halo and stencil working sets on die between DRAM trips.
+
+- I/O die crossbar and Infinity Fabric links: The Rome I/O die routes between core chiplets, memory controllers and PCIe; its bandwidth decides NUMA behaviour inside each node.
+
+- DDR4 memory controllers and channel queues: Eight channels per socket, 204.8 GB/s theoretical per socket platform scope; installed capacity 256 GB or 1 TB per node is the published parameter, DIMM population is not.
+
+- PCIe root complexes and DMA engines: 128 PCIe 4.0 lanes per socket platform scope carry the HDR100 adapter and M.2 SSD traffic into host memory.
+
+- InfiniBand HCA queues and credit counters: One HDR100 adapter per node queues MPI sends and receives and paces them with link credits; queue depths are unpublished.
+
+- Local NVMe SSD controllers: The 1.92 TB M.2 device per node absorbs node-local scratch and staging so shared Lustre is not the only path.
+
+- BMC, sensors and power control: Per-node management controllers report thermals to the liquid-cooling loop and enforce power caps inside the under-1 MW facility envelope.
+
+Primitive parameters not published for this system: HCA queue depths, Infinity Fabric link widths as installed, DIMM speed confirmation beyond secondary DDR4-3200 wording, and switch radix. Analogue parts, DDR4 signalling, InfiniBand SerDes, optics, PLLs, regulators and liquid cooling, are named, not gate-decomposed.
+
+#### GPU partition, fabric and storage primitives
+
+Down to the primitives, the GPU partition and its fabric and storage are built from the following primitives, with parameters only where sources publish them.
+
+- SM register files and shared memory: 108 SMs per A100 hold operand registers and combined shared memory and L1 in platform scope; tile residency there sets occupancy.
+
+- Tensor-core multiplier arrays: 432 tensor cores per GPU execute the matrix work behind the 19.5 TFLOPS FP64 tensor platform rate that Rpeak arithmetic matches.
+
+- HBM2 stacks and memory controllers: 40 GB per GPU at 1,555 GB/s platform scope; capacity, not bandwidth, is the binding constraint for large models.
+
+- NVLink crossbar and link controllers: Links the four GPUs in a node at 600 GB/s per GPU platform scope so collectives stay on node where possible.
+
+- InfiniBand switch crossbars and arbiters: Mellanox HDR switches route between 1,020 compute nodes and storage; DragonFly+ geometry and 68 switches are secondary only.
+
+- HCA DMA, queue pairs and completion queues: Two HDR100 adapters per GPU node move gradients and checkpoints; queue-pair counts and depths are unpublished.
+
+- Lustre metadata and object storage targets: NVMe-backed targets serve the roughly 1 PB scratch tier at over 400 GB/s; OST and MDT counts are unpublished.
+
+- Ceph OSDs and erasure-coding machinery: Capacity-tier servers hold home, project and long-term data at 200 GB/s; pool layout and coding parameters are unpublished.
+
+Primitive parameters not published for this system: SM issue queue depths, HBM2 controller scheduling, NVLink topology beyond four-GPU linkage, switch radix and group sizes, Lustre target counts and Ceph pool parameters. Analogue parts, HBM2 and DDR4 signalling, NVLink and InfiniBand SerDes, optics, PLLs, regulators and cooling, are named, not gate-decomposed.
+
+**Down to the gates (Level-4)**
+
+#### CPU partition gates
+
+Down to the gates, each primitive reduces to standard cell constructions. Everything in this section is textbook-standard construction labelled as such, not a fact about the specific EPYC or HCA silicon, whose gate-level design is unpublished. The transistor is the atom where decomposition stops.
+
+- Core pipeline registers and bypass muxes: Textbook-standard: pipeline registers are D flip-flops, two cross-coupled latch stages of NAND or NOR gates, about 20 to 28 transistors each; bypass paths are transmission-gate or NAND-tree muxes, 2 transistors per input leg.
+
+- L1, L2 and L3 SRAM arrays: Textbook-standard: 6T SRAM cells, row decoders as NAND and NOR priority trees, column muxes and differential sense amplifiers; tag arrays add comparators of XOR and AND gates.
+
+- Vector adder and multiplier trees: Textbook-standard: full adders from two half adders, XOR, AND and OR gates; multipliers as AND partial-product arrays feeding adder trees and carry-lookahead networks.
+
+- I/O die crossbar arbiters: Textbook-standard: crossbar crosspoints are transmission gates or mux trees, arbiters are priority encoders and FSM controllers built from NAND, NOR and latch cells.
+
+- DDR4 controller queues: Textbook-standard: request FIFOs are register or SRAM arrays with pointer counters and full and empty comparators; schedulers are comparator and priority-encoder networks.
+
+- HCA queue machinery: Textbook-standard: queue-pair state lives in SRAM banks, completion queues are FIFO rings, credit counters are up-down counters of flip-flops and adder logic.
+
+- NVMe controller logic: Textbook-standard: DMA engines are FSMs with address counters and FIFO buffers; ECC uses XOR parity trees over the data path.
+
+- Clock, reset and power gating cells: Textbook-standard: clock gates are latch plus AND combinations, power switches are large PMOS header transistors, synchronizers are cascaded flip-flop pairs.
+
+All gate and transistor constructions above are textbook-standard, labelled as such, never chip-specific facts. EPYC 7H12 and HCA gate counts, cell libraries and transistor counts for the installed parts are unpublished in sources read; DDR4 and InfiniBand signalling, optics, PLLs, regulators and cooling are analogue and named, not decomposed.
+
+#### GPU partition, fabric and storage gates
+
+Down to the gates, each primitive reduces to standard cell constructions, textbook-standard and labelled as such, not facts about the specific A100, switch or storage silicon.
+
+- Register file cells: Textbook-standard: multi-ported register files use latch or 8T-style cells with wordline decoders and read mux trees; write ports add transmission-gate selectors.
+
+- Multiplier and adder arrays: Textbook-standard: tensor-core multiply-accumulate arrays are AND partial-product generators, Wallace-style adder trees and full-adder chains, XOR, AND and OR gates throughout.
+
+- Shared memory SRAM banks: Textbook-standard: banked 6T SRAM with row decoders, column muxes and sense amplifiers; bank-conflict detection is comparator logic.
+
+- HBM2 interface logic: Textbook-standard digital side only: command queues are FIFOs with pointer counters, ECC is XOR trees; the HBM2 signalling itself is analogue and not decomposed.
+
+- NVLink and PCIe link logic: Textbook-standard digital side only: packet buffers are SRAM FIFOs, credit counters pace flow, CRC is XOR shift-register logic; SerDes and PLLs are analogue.
+
+- InfiniBand switch routing logic: Textbook-standard: routing tables are SRAM or CAM arrays, CAM cells being SRAM plus XOR match logic on a matchline; arbiters are priority encoders and FSMs.
+
+- Lustre and Ceph server logic: Textbook-standard: storage controllers are FSMs, DMA engines and FIFO queues over SRAM buffers; erasure coding is XOR and Galois-field multiplier logic.
+
+- BMC, sensors and power control: Textbook-standard: sensor interfaces are counter and comparator logic, fan and pump control is PWM counter logic, watchdogs are counters with FSM reset paths.
+
+All gate and transistor constructions above are textbook-standard, labelled as such, never chip-specific facts. A100, switch and storage-server gate counts and transistor counts are unpublished in sources read; HBM2, DDR4, NVLink and InfiniBand signalling, optics, PLLs, regulators and cooling are analogue and named, not decomposed.
+
+**Key numbers**
+
+- 1,020 compute nodes: 960 CPU (dual EPYC 7H12 64-core 2.6-3.3 GHz; 768 with 256 GB, 192 large-memory with 1 TB current wording, 512 GB early wording; 1x HDR100, 1.92 TB M.2 SSD) and 60 GPU (dual 7H12, 512 GB, 4x A100 40 GB HBM2, 2x HDR100, 1.92 TB SSD); 2,040 CPUs, 130,560 CPU cores, 240 A100 plus 4 on GPU login nodes
+
+- EuroHPC header 6.92 Pflop/s sustained, 10.05 Pflop/s peak, exactly CPU plus GPU ranked rows (3.82+3.10 and 5.37+4.68); early wording 6.8 then 6.9 sustained, 10.1 peak rounded, Atos technical list claims 8 PF Linpack Rmax, kept disputed
+
+- CPU partition ranked: 122,880 cores, Rmax 3.82, Rpeak 5.37 Pflop/s, no power published; TOP500 106 in June 2021 table against 107 in EuroHPC-derived text, 305 June 2025, 389 November 2026; Green500 416 November 2026 with 0.000 efficiency, power unpublished
+
+- GPU partition ranked: 33,600 listed cores (7,680 CPU cores plus 25,920 by arithmetic, 108 SMs times 240 GPUs), Rmax 3.10, Rpeak 4.68 Pflop/s, no power published; TOP500 134 June 2021 in EuroHPC-derived text, 302 June 2024, 410 November 2025, 464 November 2026; Green500 469 November 2026
+
+- HPCG June 2021: CPU position 56, GPU position 71, combined 126.15 Tflop/s in EuroHPC-derived wording; combined HPL would rank about 57th, Slovenia 21st among countries, same as June 1993
+
+- A100 40 GB platform scope: 108 SMs, 6,912 FP32 and 3,456 FP64 CUDA cores, 432 tensor cores, FP64 9.7 and FP64 tensor 19.5 TFLOPS, 40 GB HBM2 at 1,555 GB/s, NVLink 600 GB/s per GPU in NVIDIA wording; GPU Rpeak 4.68 equals 240 times 19.5 TFLOPS by arithmetic, a tensor-scope inference
+
+- EPYC 7H12 platform scope: 64-core Zen 2 Rome, 2.6 GHz base, 3.3 GHz boost, 256 MB L3, 280 W TDP, 8 DDR4 channels, 204.8 GB/s theoretical per socket, 128 PCIe 4.0 lanes (AMD); installed DIMM speed DDR4-3200 in secondary operator-derived wording, population unpublished
+
+- Fabric InfiniBand HDR100, 100 Gb/s per CPU node, 2x HDR100 per GPU node, Mellanox HDR in TOP500 rows; DragonFly+ with 68 switches and ConnectX-6 secondary only, early secondary claim of 1,800 HDR200 endpoints rejected against primary HDR100 wording; measured latency unpublished
+
+- Storage: 1 PB NVMe Lustre over 400 GB/s; Ceph 23 PB EuroHPC and PRACE wording against 18 PB usable Atos and 2024 operator wording, at least 19 PB secondary, 25 PB in 2025 operator wording, 200 GB/s; early total 24 PB; node RAM about 424 TB by arithmetic at current 1 TB tier against 325 TB Atos headline matching the early 512 GB tier
+
+- Money and dates: tender April 2020, contract 1 October 2020, delivered 10 March 2021, inaugurated 20 April 2021, production April 2021; EUR 17.2 million joint investment, 65.8 percent EU ERDF and Slovenian ministry, 34.2 percent EuroHPC JU, against EUR 17.3 million five-year Atos contract wording
+
+- Facility and access: 12 direct-liquid-cooled XH2000 racks, 38 Sequana service nodes in Atos wording, power under 1 MW and PUE under 1.15 in 2024 operator wording, WAN 500 Gbit/s early, 6x100 Gbit/s current, 300 Gb/s in 2025 operator wording; Slurm cpu and gpu partitions, RHEL 8, EuroHPC plus SLING plus pay-per-use access
+
+- Whole-system measured power, switch geometry in primary sources, measured fabric latency, DIMM population, GPU form factor confirmation, utilisation and application performance unpublished in primary sources read; Vega-AI successor proposal-stage only, not counted here
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: first EuroHPC machine online, proving the joint-procurement model in April 2021; CPU-first balance, 960 Rome nodes against 60 GPU nodes, matched to applications that cannot use GPUs; one uniform 7H12 host across both partitions; data-first design, NVMe Lustre in front of a large Ceph tier with hundreds of gigabits per second of wide-area bandwidth for federated open science. Limits and tradeoffs: the GPU partition is small, 240 A100 40 GB for a continent, and HDR100 injection is half the per-node rate of sibling MeluXina, so multi-node AI training is comparatively constrained; no partition power is published, so Green500 efficiency cannot be audited; by November 2026 the partitions rank 389 and 464, near the foot of the TOP500, and a successor was already at proposal stage in 2025. Lineage: descended from the Slovenian HPC RIVR programme and SLING consortium, augmented into the EuroHPC petascale fleet alongside MeluXina, Karolina, Discoverer and Deucalion, same XH2000 platform as Leonardo at larger scale; it influenced EuroHPC access practice as the first system to allocate time, and its team carried experience into later EuroHPC work including Leonardo support in operator wording. One-line summary: Vega, EuroHPC's first machine, is a CPU-heavy BullSequana XH2000 at IZUM Maribor whose 960 Rome nodes and 60 A100 nodes sum to 6.92 Pflop/s sustained.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Sustained and peak: EuroHPC 6.92 and 10.05 Pflop/s are exactly the ranked partition sums, 3.82 plus 3.10 and 5.37 plus 4.68; early wording said 6.8, then 6.9 sustained and 10.1 peak rounded, and the Atos technical list claims 8 PF Linpack Rmax, which no ranked row supports, kept disputed. Ranks: June 2021 CPU TOP500 106 in the table against 107 in EuroHPC-derived text, GPU 134 in text; June 2022 EuroHPC table lists Vega 131 and Green500 247 without naming a partition; November 2026 CPU 389, GPU 464, Green500 416 and 469 with power unpublished and efficiency 0.000. Memory: large-memory tier 512 GB in early wording, matching the 325 TB Atos total by arithmetic, against 1 TB in current EuroHPC and operator-derived wording, about 424 TB by arithmetic, an upgrade or restatement kept with both values; PRACE prints 798 standard nodes where 768 is required by the 960 total, treated as a typo and not claimed. Storage: Ceph 23 PB EuroHPC and PRACE, 18 PB usable Atos and 2024 operator slides, at least 19 PB secondary, 25 PB in 2025 operator wording, early total 24 PB; WAN 500 Gbit/s early, 6x100 current, 300 Gb/s in 2025 wording. Money: EUR 17.2 million joint investment against EUR 17.3 million five-year Atos contract. Fabric: primary HDR100 per node against a secondary early claim of 1,800 HDR200 endpoints, rejected; DragonFly+ with 68 switches and ConnectX-6 secondary only. Unpublished: partition and whole-system measured power beyond the under-1 MW facility bound, switch geometry in primary sources, measured latency, DIMM population, GPU form factor, utilisation and application performance.
+
+**Fact records**
+
+117 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 94, 'unverifiable': 13}); exact quotes only from EuroHPC pages read live; tables, lists and search-extracted sources carry null quotes, never reconstructed
+
+### Discoverer — BullSequana XH2000 EuroHPC System at Sofia Tech Park (2021)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Discoverer is the petascale EuroHPC supercomputer in Sofia, Bulgaria, supplied by Atos on the BullSequana XH2000 platform and hosted by Sofia Tech Park, run by the Petascale Supercomputer Bulgaria (PetaSC-Bulgaria) consortium whose leading partner is Sofia Tech Park. Tender launched in 2020 (March in Sofia Tech Park wording, May in EuroHPC inauguration wording), procurement contract signed December 2020, delivered and assembled by 11 May 2021, TOP500 benchmarked in May to June 2021, officially inaugurated 21 October 2021. The joint investment was about EUR 11.5 million, 35 percent EuroHPC JU and 65 percent Republic of Bulgaria in Atos and operator wording. Architecturally the 2021 machine is the purest CPU system of the first EuroHPC petascale wave: one partition of 1,128 diskless nodes, each dual 64-core AMD EPYC 7H12, 1,110 regular nodes with 256 GB and 18 fat nodes with 1 TB, 2,256 CPUs and 144,384 cores, no GPUs at all, each node on one 200 Gb/s HDR InfiniBand link in a DragonFly+ fabric. Ranked performance is Rmax 4.52, Rpeak 5.94 Pflop/s, TOP500 91 in June 2021 and 339 in November 2026 in EuroHPC wording. In April 2025 it became Discoverer+, the first EuroHPC system to receive a major upgrade, adding four NVIDIA DGX H200 systems, 32 H200 GPUs, and expanded Lustre and Weka storage beside the unchanged CPU cluster.
+
+Why it matters: Discoverer is the control experiment of the first EuroHPC wave. Where Vega split CPU and GPU partitions, MeluXina led with an A100 accelerator module and Karolina mixed three kinds of node, Bulgaria spent its EUR 11.5 million on one homogeneous thing: 1,128 identical dual-Rome nodes with a full HDR200 link each, twice the per-node injection bandwidth of Vega's CPU partition. That bet made it, in 2021 wording, the most powerful supercomputer in Eastern Europe and Bulgaria's first major HPC investment, hosted not at a university computing centre but in a science and technology park aimed at industry as much as academia. Its second act matters as much: selected in 2022 for upgrade, Discoverer+ in April 2025 was the first EuroHPC machine to get a major mid-life upgrade, bolting a small, very dense H200 GPU cluster and AI storage onto the CPU system rather than replacing it, and a Discoverer++ AI system procurement followed for the BRAIN++ AI Factory in EuroHPC wording. Cross-reference Vega, MeluXina, Karolina and Deucalion for the other first-wave petascale choices, Daedalus for the later Greek mid-range system, Leonardo for the same XH2000 platform at pre-exascale scale and its LISA upgrade, and LUMI for the pre-exascale tier.
+
+**Building blocks**
+
+- CPU cluster: 1,128 dual-EPYC nodes: 1,110 regular plus 18 fat diskless nodes, dual 64-core EPYC 7H12 each, 144,384 cores; the entire 2021 system and still the ranked TOP500 entry.
+
+- Fat-node tier: 18 nodes with 1 TB DDR4 in rack 12, fn01 to fn18, for codes whose working set cannot shard across 256 GB nodes; one operator page says 512 GB, kept disputed.
+
+- HDR200 DragonFly+ fabric: One ConnectX-6 200 Gb/s link per node, DragonFly+ topology, 192 nodes per two-rack isle, 2:1 blocking within the isle in operator wording.
+
+- Original DDN storage and NFS home: 2 PB DDN fast disk at over 20 GB/s in 2021 operator wording; current docs list a 4.4 TB NetApp NFS /home over Ethernet.
+
+- Slurm, RHEL 8 and access shares: cn, fn and ALL partitions on the discoverer cluster, common on disco-plus; EuroHPC 35 percent and PetaSC 65 percent shares, 80:20 free-to-paid in operator wording.
+
+- Discoverer+ DGX H200 GPU cluster: Four DGX H200 nodes added 2025, 32 H200 GPUs with 141 GB HBM3e each, NVLink and NVSwitch inside each node, ConnectX-7 400 Gb/s networking.
+
+- Expanded Lustre and Weka storage: /valhalla 5.1 PB Lustre on Cray ClusterStor E1000 and /weka 273 TB Weka NVMe in operator docs; EuroHPC wording adds DDN 2 PB and Weka 442 TB, kept separate.
+
+- Facility: DLC, UPS and WAN: Fan-less warm-water direct liquid cooling, two auxiliary racks, over 30 tons, 1 MW UPS in 2021 plus an additional UPS in the upgrade, 10 Gbps aggregated internet in current docs.
+
+**The piece that makes it special**
+
+The piece that makes Discoverer special is its homogeneity with bandwidth: a single partition of 1,128 identical dual-Rome nodes, every one with a full 200 Gb/s HDR link, bought for about EUR 11.5 million. No accelerator partition, no node-type zoo, one programming model and one NUMA topology to optimise for, and per-node injection bandwidth double Vega's CPU partition. The 2025 Discoverer+ upgrade is the second special piece: the first major mid-life upgrade in EuroHPC, a four-node H200 island and AI storage grafted onto the CPU cluster instead of a forklift replacement.
+
+**The architecture**
+
+The architecture is one CPU cluster, and since 2025 one small GPU cluster, behind shared storage and two Slurm clusters. A CPU job takes whole cn or fn nodes; ranks map to 128 physical cores per node across eight NPS4 NUMA domains, 16 cores and about 32 GiB of local DRAM per domain on regular nodes, so NUMA placement is a first-order performance decision the operator documents in detail. Halo exchanges leave over the single HDR200 link, 200 Gb/s against about 410 GB/s of theoretical DDR4 bandwidth per node at platform scope, a far healthier injection ratio than most CPU partitions of its era. Nodes are diskless: input and checkpoints move over InfiniBand to Lustre, home data over Ethernet NFS. A GPU job instead lands on the disco-plus cluster, where four DGX H200 nodes each present eight H200s joined by NVLink and NVSwitch, fed by Weka storage with direct GPU access in EuroHPC wording. The two clusters share the site, the storage tiers and the access policy, but not a fabric generation: HDR200 ConnectX-6 on the CPU side, 400 Gb/s ConnectX-7 on the GPU side in operator docs.
+
+**How work flows through it**
+
+- Submit: A job enters Slurm on the discoverer cluster, cn partition for regular nodes or fn for the 18 fat nodes, or on disco-plus common for GPU work; memory request is mandatory on the CPU cluster, maximum 251 GB per regular node in operator docs.
+
+- Load: Input stages from Lustre over InfiniBand into node RAM; CPU nodes are diskless, so there is no local scratch tier to hide behind.
+
+- Compute: Ranks bind to NPS4 NUMA domains, 16 cores and about 32 GiB local DRAM per domain; Zen 2 AVX2 units set the 5.325 Tflop/s per-node peak in operator wording.
+
+- Exchange: MPI halo traffic leaves over the single HDR200 ConnectX-6 link into the DragonFly+ fabric, 2:1 blocking within each 192-node isle.
+
+- Accelerate: AI work runs on the four DGX H200 nodes, data feeding from Weka with direct GPU access in EuroHPC wording, GPUs exchanging over NVLink and NVSwitch inside the node.
+
+- Store: Checkpoints write to /valhalla Lustre, GPU scratch to /weka or the 24.5 TB local NVMe RAID5 on each DGX node; home data lives on the 4.4 TB NFS tier.
+
+**Inside the signature blocks (Level-2)**
+
+#### CPU cluster: 1,128 dual-EPYC 7H12 nodes on HDR200 DragonFly+
+
+**Internal organisation:** Each node pairs two 64-core Zen 2 Rome sockets, 128 cores and 256 logical CPUs, presented to Slurm as eight NUMA sockets of 16 cores because Rome runs NPS4, four NUMA domains per socket. Regular nodes carry 16x16 GB DDR4-3200, fat nodes 16x64 GB, about 32 GiB or 128 GiB of locally attached DRAM per NUMA domain. Nodes are diskless, with one ConnectX-6 HDR200 InfiniBand controller and Intel I350 Ethernet in operator docs. Twelve racks hold 96 nodes each except rack 12 with 72, the 18 fat nodes among them; operator docs name 48 switch groups, pm1-isw0 through pm12-isw3, 24 nodes each except the last rack. The 7H12 is the high-frequency Rome bin, 2.6 GHz base, up to 3.3 GHz boost, 256 MB L3 and 280 W per socket at platform scope, liquid-cooled by design.
+
+**Trace:** An MPI job takes whole cn nodes under Slurm; the operator NUMA guide stresses binding ranks to the eight NUMA domains so memory stays local. Load: Input streams from Lustre over HDR200 into 256 GB per node, 1 TB on fat nodes; no local disk means staging is always a fabric transfer. Compute: Zen 2 cores execute AVX2 work, 16 double-precision flops per core per cycle; operator node figures are 5.325 Tflop/s peak and 3.940 Tflop/s sustained Linpack, a 0.74 ratio. Exchange: Halos cross the DragonFly+ fabric at 200 Gb/s injection per node, 520 ns expected worst-case latency for a 1 kB message in operator wording. Store: Checkpoints return over the same fabric to Lustre; the original DDN tier was rated over 20 GB/s aggregate, thin against 1,128 nodes of injection bandwidth.
+
+**Bottleneck relieved / created:** It relieves the portability and balance bottleneck: every code, GPU-friendly or not, gets the same modern node with generous injection bandwidth and a fat-node escape hatch. The new bottlenecks are the absence of accelerators for dense AI work, addressed only in 2025, aggregate storage bandwidth against more than a thousand nodes, and NUMA locality inside each node, which the operator documentation treats as the main user-visible performance trap.
+
+**Governing numbers:** 1,128 nodes, 144,384 cores, Rmax 4.52, Rpeak 5.94 Pflop/s ranked (76 percent HPL efficiency by arithmetic), planned 4.44 and 6.0 in early wording, TOP500 91 June 2021 to 339 November 2026, HPCG 54.26 Tflop/s November 2025, node power 665.1 W regular and 747.0 W fat excluding cooling in operator wording, ranking-row power blank.
+
+**Sources:** EuroHPC JU Our Supercomputers DISCOVERER section and inauguration release, operator discoverer.bg technical page and docs.discoverer.bg resource overview read live, PetaSC operator slides, Atos delivery release, TOP500 Green500 HPCG rows, AMD EPYC 7002 platform scope.
+
+#### Discoverer+ GPU cluster and expanded storage (2025 upgrade)
+
+**Internal organisation:** Four NVIDIA DGX H200 nodes form the disco-plus cluster: eight H200 SXM GPUs per node with 141 GB HBM3e each at 4.8 TB/s per GPU in operator docs, 18 NVLink 4.0 connections and 900 GB/s bidirectional per GPU, four NVSwitches, dual Intel Xeon Platinum 8480C hosts with 112 cores and 2 TB DDR5 per node at platform scope, ten 400 Gbps ConnectX-7 InfiniBand controllers per node in operator docs, and local NVMe as a 24.5 TB RAID5 scratch plus RAID1 OS pair. Beside it, storage grew to /valhalla, 5.1 PB Lustre on HPE Cray ClusterStor E1000 available to both clusters, and /weka, 273 TB Weka NVMe for the GPU cluster, with an additional UPS. EuroHPC current wording instead lists DDN ES7990X 2 PB, ClusterStor 5 PB and Weka 442 TB with direct GPU access; both scopes are kept. Operator docs show only dgx1 and dgx2 in the common partition table against four DGX nodes elsewhere, kept as a gap.
+
+**Trace:** A GPU job enters the disco-plus common partition with a mandatory GPU generic-resource request in operator docs. Load: Training data feeds from Weka over InfiniBand, direct GPU access in EuroHPC wording, or from the 24.5 TB local NVMe RAID5. Compute: H200 tensor cores work from 141 GB HBM3e per GPU; DGX H200 platform performance is 32 petaFLOPS FP8 per node in NVIDIA wording, a different precision scope from the CPU cluster Pflop/s and never added to it. Exchange: Gradients exchange over NVLink and NVSwitch inside the node at 900 GB/s per GPU, and over ConnectX-7 400 Gb/s between the four nodes. Store: Checkpoints write to Weka or /valhalla Lustre, visible to the CPU cluster for pre- and post-processing.
+
+**Bottleneck relieved / created:** It relieves the accelerator bottleneck that the 2021 design deliberately accepted: LLM training, neural-network and digital-twin work now has H200 tensor cores and AI storage on site. The new bottleneck is scale: 32 GPUs is an island, not a partition, so queueing and multi-node training beyond four nodes are the constraint, which is why a Discoverer++ AI system and the BRAIN++ AI Factory follow it.
+
+**Governing numbers:** 4 DGX H200 nodes, 32 H200 GPUs, 141 GB HBM3e each, 4,512 GB aggregate GPU memory and 448 host cores by arithmetic, 2 TB host RAM per node, storage 5.1 PB Lustre and 273 TB Weka in operator docs against 5 PB and 442 TB in EuroHPC wording, upgrade selected 2022, procurement October 2023, contracts July 2024, inaugurated April 2025.
+
+**Sources:** EuroHPC JU Our Supercomputers DISCOVERER section read live, EuroHPC upgrade procurement and ranking releases, operator docs.discoverer.bg resource overview read live, NVIDIA DGX H200 datasheet platform scope, HPCwire and DataCenterDynamics upgrade reporting search-extracted.
+
+**Down to the primitives (Level-3)**
+
+#### CPU cluster primitives
+
+Down to the primitives, the CPU cluster is built from the following circuit and system primitives. Parameters are given only where operator, vendor or ranking sources publish them; queue depths, arbiter policies and internal FIFO sizes inside EPYC and the ConnectX-6 adapters are not published for this system and are not invented here.
+
+- Zen 2 core pipelines and vector units: 128 cores per node execute the simulation; AVX2 units set the 16 double-precision flops per core per cycle ceiling behind the 5.325 Tflop/s node peak.
+
+- CCX L3 SRAM banks and tag arrays: 256 MB L3 per socket at platform scope, in 16 MB CCX slices, keeps stencil and halo working sets on die between DRAM trips.
+
+- I/O die crossbar and Infinity Fabric links: The Rome I/O die routes between core chiplets, memory controllers and PCIe, and its quadrant structure is why each socket presents four NPS4 NUMA domains.
+
+- DDR4 memory controllers and channel queues: Eight channels per socket, 204.8 GB/s theoretical per socket at platform scope; installed DIMMs are published, 16x16 GB regular and 16x64 GB fat, both DDR4-3200.
+
+- PCIe root complexes and DMA engines: 128 PCIe 4.0 lanes per socket at platform scope carry the ConnectX-6 adapter and Ethernet traffic into host memory; nodes have no local storage devices.
+
+- ConnectX-6 HCA queues and credit counters: One HDR200 adapter per node queues MPI sends and receives and paces them with link credits; queue depths are unpublished.
+
+- DragonFly+ switch crossbars and arbiters: 48 named switch groups of 24 nodes in operator docs, 192 nodes per isle, 2:1 blocking within the isle; switch radix is not published in sources read.
+
+- BMC, sensors and power control: Per-node management reports thermals to the warm-water cooling loop inside the 1.3 MW total-power envelope in operator wording.
+
+Primitive parameters beyond those above, including HCA queue depths, switch buffer sizes and arbitration policy, are not published for Discoverer and are not claimed. L3 here is the shared-vocabulary decomposition; gate-level structure follows in Level-4, labelled textbook-standard.
+
+#### Discoverer+ GPU cluster primitives
+
+Down to the primitives, the Discoverer+ GPU cluster is built from the following primitives. DGX H200 internal parameters are NVIDIA platform scope, not Discoverer-specific measurements; queue depths and arbiter policies inside H200, NVSwitch and ConnectX-7 are not published and are not invented here.
+
+- Hopper streaming multiprocessors and tensor cores: 32 H200 GPUs do the dense AI arithmetic; FP8 platform performance is 32 petaFLOPS per DGX node in NVIDIA wording, kept in its own precision scope.
+
+- HBM3e stacks and memory controllers: 141 GB per GPU at 4.8 TB/s in operator docs; the capacity is what lets large models and datasets stay resident on one GPU.
+
+- NVLink links and NVSwitch crossbars: 18 NVLink 4.0 connections per GPU, 900 GB/s bidirectional per GPU, four NVSwitches per node in operator docs; all-to-all gradient exchange stays inside the node.
+
+- Xeon Platinum 8480C host cores and DDR5 controllers: Dual 56-core hosts and 2 TB DDR5 per node feed data, run dataloaders and orchestrate the eight GPUs.
+
+- ConnectX-7 HCA queues and credit counters: Ten 400 Gbps InfiniBand controllers per node in operator docs carry inter-node and storage traffic; queue depths unpublished.
+
+- NVMe SSD controllers and RAID parity engines: Eight 3.84 TB-class devices as a 24.5 TB RAID5 local scratch and a RAID1 OS pair per node in operator docs.
+
+- Lustre and Weka client queues: /valhalla Lustre and /weka clients queue metadata and data RPCs over InfiniBand; OST counts and pool parameters are unpublished in sources read.
+
+- Power delivery and thermal control: DGX H200 platform power is 10.2 kW maximum per node in NVIDIA wording, inside the upgraded UPS envelope; measured Discoverer+ power is unpublished.
+
+H200, NVSwitch and ConnectX-7 internal queue depths, buffer sizes and arbitration are not published for this system. Platform-scope numbers are labelled as such wherever they appear.
+
+**Down to the gates (Level-4)**
+
+#### CPU cluster gates and transistors
+
+Down to the gates, each CPU-cluster primitive bottoms out at standard cells. Everything in this section is textbook-standard construction, labelled as such; it is not a claim about the specific silicon in Discoverer beyond the published block identity. DDR4 signalling, InfiniBand SerDes, optics, PLLs, voltage regulators and the cooling loop are analogue and are not gate-decomposed.
+
+- Zen 2 pipeline registers and ALU gates: Textbook-standard: pipeline registers are D flip-flops, two cross-coupled latch stages each; integer adders are full-adder trees, each full adder two half adders of XOR, AND and OR gates; AVX2 multipliers are partial-product arrays feeding adder trees.
+
+- L3 SRAM banks: Textbook-standard: 6T SRAM cells, cross-coupled inverters plus two access transistors, with row decoders as AND and priority-encoder trees, column muxes and sense amplifiers; tag arrays add comparators, XOR gates feeding AND reduction trees.
+
+- I/O die crossbar: Textbook-standard: a crossbar is muxes per output port, transmission-gate or NAND and NOR tree muxes, driven by arbiter FSMs and priority encoders; credit counters are up-down counter registers with comparator gates.
+
+- DDR4 controllers and queues: Textbook-standard: request queues are FIFO register or SRAM arrays with pointer counters and full and empty comparators; schedulers are priority encoders over age and bank-state comparators; the DDR4 PHY itself is analogue.
+
+- PCIe and DMA engines: Textbook-standard: DMA descriptor rings are SRAM FIFOs with head and tail pointer counters; address comparators and byte-count counters gate each transfer; PCIe SerDes is analogue.
+
+- ConnectX-6 queues and credits: Textbook-standard: send and receive queues are SRAM descriptor rings, credit counters decrement and increment per packet, doorbell registers are flip-flop banks; the HDR SerDes and optics are analogue.
+
+- DragonFly+ switch crossbars: Textbook-standard: switch outputs are wide muxes over input virtual-channel FIFOs, arbiters are priority-encoder and round-robin FSM logic, routing tables are SRAM or CAM arrays with XOR match logic in the CAM case.
+
+- BMC and sensor logic: Textbook-standard: sensor polling is counter and FSM logic over register banks; thermal trip comparators gate power-control FSMs; the sensors and regulators themselves are analogue.
+
+Gate and transistor counts for leaf cells, NAND2 at four transistors, transmission-gate mux at two transistors per input leg, D flip-flop at roughly 20 to 28 transistors in a standard-cell library, 6T SRAM cell, are textbook-standard values from the Basic blocks primer, not measurements of Discoverer silicon.
+
+#### Discoverer+ GPU cluster gates and transistors
+
+Down to the gates, each Discoverer+ primitive bottoms out at standard cells, textbook-standard and labelled as such. HBM3e signalling, NVLink and InfiniBand SerDes, optics, PLLs, regulators and cooling are analogue and are not gate-decomposed; nothing here is a claim about NVIDIA or Intel internal implementation beyond published block identity.
+
+- Tensor core multiplier arrays: Textbook-standard: matrix units are multiplier arrays whose partial products sum through adder trees of full adders, XOR, AND and OR gates, with pipeline registers of D flip-flops between stages.
+
+- HBM3e controllers and queues: Textbook-standard: request queues are SRAM FIFOs with pointer counters and full and empty comparators, schedulers priority encoders; the HBM PHY and interposer signalling are analogue.
+
+- NVSwitch crossbars: Textbook-standard: each output port is a wide mux, transmission-gate or NAND and NOR tree, over input FIFOs, with arbiter FSMs and credit counters pacing NVLink flits; link SerDes is analogue.
+
+- Xeon host pipelines and caches: Textbook-standard: pipeline registers are D flip-flop banks, caches are 6T SRAM cell arrays with row decoders, column muxes, sense amplifiers and tag comparators, as in the CPU cluster.
+
+- ConnectX-7 queues and credits: Textbook-standard: descriptor rings are SRAM FIFOs with head and tail counters, completion queues likewise, credit counters gate transmission; 400 Gb/s SerDes is analogue.
+
+- NVMe controllers and RAID parity: Textbook-standard: RAID5 parity is XOR gate trees over data stripes, queue pairs are SRAM descriptor rings with pointer counters; NAND flash cells are charge-storage devices, below the gate floor.
+
+- Lustre and Weka client logic: Textbook-standard: RPC queues, credit counters and lock-manager FSMs in host software and NIC offload logic; no gate-level claim is made about the storage servers.
+
+- Power and thermal control: Textbook-standard: monitoring FSMs, counter registers and comparator gates supervise analogue regulators and sensors, which are not decomposed.
+
+Leaf-cell transistor counts are textbook-standard primer values, not Discoverer measurements. Analogue parts, HBM3e and DDR5 signalling, NVLink and InfiniBand SerDes, optics, PLLs, regulators and cooling, stop above the gate floor and are named, not decomposed.
+
+**Key numbers**
+
+- Year 2021: contract December 2020, delivered 11 May 2021, inaugurated 21 October 2021; Discoverer+ upgrade inaugurated 3 April 2025 in HPCwire wording
+
+- Platform: Atos BullSequana XH2000, 12 direct-liquid-cooled compute racks plus 2 auxiliary racks, 376 blades, 3 nodes per blade
+
+- CPU cluster: 1,128 nodes, dual AMD EPYC 7H12 64-core 2.6 GHz 280 W, 2,256 CPUs, 144,384 cores, 288,768 logical CPUs
+
+- Memory: 1,110 regular nodes 256 GB (16x16 GB DDR4-3200), 18 fat nodes 1 TB (16x64 GB); 295.5 TiB total in operator docs, over 300 TB headline
+
+- Fabric: 1x ConnectX-6 HDR200 per node, DragonFly+, 192 nodes per isle, 2:1 blocking within isle, 520 ns expected 1 kB latency, operator wording
+
+- Ranked: Rmax 4.52, Rpeak 5.94 Pflop/s; planned 4.44 sustained and 6.0 peak in early wording; TOP500 91 June 2021, 339 November 2026
+
+- HPCG 54.26 Tflop/s, HPCG rank 115 and TOP500 289 November 2025; HPCG 66 June 2021 in operator-derived wording
+
+- Green500 219 June 2021 and 385 November 2026 in EuroHPC wording, power blank in ranking rows, efficiency 0.000
+
+- Node figures, operator wording: 5.325 Tflop/s peak, 3.940 Tflop/s sustained Linpack, 665.1 W regular and 747.0 W fat node, cooling excluded
+
+- Storage 2021: DDN 2 PB fast disk over 20 GB/s; current docs: /valhalla Lustre 5.1 PB ClusterStor E1000, /weka 273 TB, /home NFS 4.4 TB
+
+- Discoverer+ 2025: 4x DGX H200, 32 H200 141 GB HBM3e, 4,512 GB GPU memory by arithmetic, dual Xeon Platinum 8480C and 2 TB RAM per node
+
+- Money and facility: about EUR 11.5 million joint investment, 35 percent EuroHPC and 65 percent Bulgaria; 1 MW UPS 2021, 1.3 MW total power operator wording, over 30 tons
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: homogeneity as a feature, one node type and one NUMA topology for the whole 2021 machine; full HDR200 injection per CPU node when peer CPU partitions ran HDR100; a fat-node tier sized at 18 nodes for memory-bound codes; diskless nodes pushing all data through the fabric to shared storage; and the first EuroHPC mid-life upgrade, Discoverer+, grafting H200 AI capacity onto a CPU system. Limits and tradeoffs: no accelerators at all for the first three and a half years, so AI work waited for 2025; aggregate storage bandwidth, over 20 GB/s originally, is thin against 1,128 nodes; 2:1 fabric blocking within isles caps worst-case bisection; 32 GPUs is a small island with queueing pressure; ranking-row power was never published, so Green500 efficiency prints 0.000. Lineage: descended from Bulgaria's earlier Blue Gene/P and Avitohol systems in operator-poster wording, built into the EuroHPC petascale fleet alongside Vega, MeluXina, Karolina and Deucalion, same XH2000 platform as Leonardo; it influenced EuroHPC practice as the first upgraded system, ahead of Leonardo's LISA, and leads to the BRAIN++ AI Factory and Discoverer++ procurement. One-line summary: Discoverer is Bulgaria's homogeneous 1,128-node Rome EuroHPC system at Sofia Tech Park, HDR200 per node, later upgraded with an H200 island as Discoverer+.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Performance: ranked Rmax 4.52 and Rpeak 5.94 Pflop/s; planned sustained 4.44 in contract and EuroHPC partition wording, exactly 1,128 times the operator 3.940 Tflop/s node figure by arithmetic; early and operator headlines say over 4.4, 4.5 and over 6.0, and one 2023 operator slide prints 4.6 Rmax, none of which replace the ranked row. Ranks: TOP500 91 June 2021 in EuroHPC and operator wording against 92 in HPCwire reporting, 104 November 2021, 113 June 2022, 166 in 2023 wording, 188 June 2024, 221 in April 2025 upgrade wording, 289 November 2025, 316 June 2026, 339 November 2026; Green500 219 June 2021, 385 November 2026, power blank throughout. Memory: 295.5 TiB in operator docs by exact node arithmetic against over 300 TB headlines and an operator-slide total of 316,416 GB whose own formula gives 302,592 GB, kept disputed; fat nodes 1 TB in docs and slides against 512 GB on one operator Slurm page. Storage: original DDN 2 PB; current operator docs /valhalla 5.1 PB and /weka 273 TB against EuroHPC DDN 2 PB, ClusterStor 5 PB and Weka 442 TB, and secondary 5.1 PB plus 273 TB upgrade reporting; whether DDN remains in service is not stated in sources read. Money and dates: about EUR 11.5 million at 35:65 in Atos and operator wording against 50:50 in a 2026 Interreg summary; tender March 2020 in Sofia Tech Park wording against May 2020 in EuroHPC inauguration wording; operational expected May, then July 2021, inaugurated October 2021. GPU partition table in operator docs lists only dgx1 and dgx2 in common against four DGX nodes elsewhere. Unpublished: measured whole-system and partition power beyond the 1.3 MW operator total and node figures, switch radix, measured latency beyond the 520 ns expected figure, Lustre OST and Weka pool parameters, utilisation beyond secondary wording, application performance.
+
+**Fact records**
+
+123 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 101, 'unverifiable': 10}); exact quotes only from EuroHPC, operator and operator-docs pages read live; tables, lists and search-extracted sources carry null quotes, never reconstructed
+
+### Daedalus — HPE GH200 EuroHPC System at Lavrion (2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Daedalus (DAEDALUS in EuroHPC and GRNET wording) is the Greek mid-range EuroHPC supercomputer at Lavrion, Attica, built by Hewlett Packard Enterprise (HPE) and managed and operated by GRNET S.A., the National Infrastructures for Research and Technology, in a new data centre inside the former power station building of the Lavrion Technological Cultural Park of the National Technical University of Athens. Site selection was announced in June 2022 and the hosting agreement signed in November 2022; the procurement call launched in June 2024 (July in some secondary wording), the HPE contract was announced 28 March 2025, the system debuted on the June 2026 TOP500 at rank 31 and Green500 at rank 23, was inaugurated 19 October 2026, and stood at TOP500 34 and Green500 23 in November 2026, with gradual user access announced for December 2026. Architecturally it is one homogeneous pool of more than 2,000 NVIDIA GH200 Grace Hopper Superchips in HPE direct-liquid-cooled architecture (HPE Cray EX254n and Slingshot-11 in TOP500 row wording), presented as two virtual partitions carved from the same superchips: a CPU partition using 64 of the 72 Arm cores of each GH200, and an accelerated partition using the other 8 Arm cores plus the H100 GPU of each superchip. Ranked performance is Rmax 85.69 and Rpeak 115.08 Pflop/s at 1,395 kW benchmark power in ranking-row wording, 61.427 Gflop/s per watt. EuroHPC acquisition cost is EUR 36 million, 35 percent EuroHPC JU and 65 percent Greece 2.0; GRNET total investment including VAT and the data centre is EUR 58.9 million. It is the computing core of PHAROS, the Greek AI Factory.
+
+Why it matters: Daedalus is Greece entering the top tier in one jump, the most powerful supercomputer ever ranked in Greece and, in GRNET wording, among the 14 countries with the strongest supercomputing presence, from a predecessor ARIS at roughly half a petaflop in 2022 operator wording. Its architectural bet is the opposite of the first EuroHPC petascale wave: where Discoverer bought 1,128 identical CPU nodes and Vega and MeluXina split CPU and A100 GPU partitions into different node types, Daedalus buys one superchip type and carves CPU and accelerated partitions virtually out of the same Grace cores, so every node is simultaneously a 64-core Arm CPU node and an H100 GPU node depending on which cores a job is granted. That makes the CPU partition unusually memory-rich, sitting on Grace LPDDR5X beside HBM, and the GPU partition unusually host-rich, with coherent NVLink-C2C access to CPU memory at platform scope. It is also a second-generation EuroHPC mid-range system, an order of magnitude beyond the 2021 petascale fleet, procured as AI Factory infrastructure from the start rather than upgraded into it. Cross-reference Discoverer, Vega, MeluXina, Karolina and Deucalion for the first-wave choices, Arrhenius for the Swedish GH200-era peer that debuted beside it in June 2026, JUPITER for GH200 at exascale, and LUMI for the HPE Cray EX lineage.
+
+**Building blocks**
+
+- GH200 superchip pool: More than 2,000 NVIDIA GH200 Grace Hopper Superchips in HPE direct-liquid-cooled architecture, HPE Cray EX254n in TOP500 row wording, 411,264 cores in the same row. Each superchip pairs a 72-core Grace Arm CPU with an H100 Hopper GPU over NVLink-C2C at platform scope. One module type is the entire compute estate; there are no separate CPU-only or GPU-only node types in EuroHPC wording.
+
+- Virtual CPU partition: 64 of the 72 Arm cores of each GH200 superchip, in EuroHPC wording, presented as the CPU partition for traditional HPC. The partition is a scheduling carve-out of the same silicon that hosts the GPUs, not a rack of CPU nodes, so its memory system is Grace LPDDR5X and its node count equals the superchip count.
+
+- Virtual accelerated partition: 8 of the 72 Arm cores plus the H100 of each superchip, in EuroHPC wording, for AI and accelerated HPC. Eight host cores per GPU is lean by DGX standards but each host sits on the same module as its GPU with coherent NVLink-C2C memory access at platform scope.
+
+- Slingshot-11 fabric: HPE Slingshot-11 interconnect in TOP500 row wording, 200 Gb/s ports at HPE platform scope, joining compute, storage and service nodes. Daedalus topology, switch count, injection ports per node and measured latency are not published in primary sources read; earlier GRNET technical specifications required a high-speed network without naming the delivered fabric.
+
+- Two-tier storage: 1 PB high-performance NVMe storage and 10 PB usable capacity storage in EuroHPC wording. Filesystem, server count, aggregate bandwidth and metadata performance are unpublished in sources read; the 2022 GRNET specification asked for HPC parallel-filesystem storage plus high-IOPS flash, the shape the delivered tiers match.
+
+- Access, scheduling and software: Access jointly managed by EuroHPC JU and the Daedalus consortium in proportion to investment, through GRNET, EuroHPC and PHAROS calls; Red Hat Enterprise Linux in TOP500 row wording. Gradual user access from December 2026 after testing and configuration; scheduler name and partition policy are not stated in primary sources read.
+
+- PHAROS AI Factory layer: Daedalus is the computing core of PHAROS, the Greek AI Factory, one of the first seven AI Factories in EuroHPC wording, focused on health, language and culture, and sustainability. PHAROS adds data, expertise, tools and SME and startup support around the same pool; its budget and business-service terms are separate scopes from the machine acquisition.
+
+- Lavrion facility and cooling: New data centre in the former power station building, about 1,500 square metres, 6.3 MVA installed power capacity, Uptime Institute availability and reliability requirements in GRNET wording, direct liquid cooling with free cooling most of the year, renewable energy and a 2 MWp photovoltaic park for self-consumption. MainSys built the electromechanical infrastructure; HPE supplied compute, storage, software and training.
+
+**The piece that makes it special**
+
+The piece that makes Daedalus special is the virtual partition split of one superchip pool: 64 Grace cores for CPU work and 8 Grace cores plus the H100 for accelerated work, carved from every GH200 rather than bought as separate node types. EuroHPC peers bought CPU racks and GPU racks and froze the CPU:GPU ratio in hardware; Daedalus freezes only the core split inside each module and lets scheduling decide how many modules serve each face. The same choice gives CPU jobs LPDDR5X bandwidth beside an idle HBM stack and GPU jobs a coherent, NVLink-C2C-attached host memory pool at platform scope, at the cost of Arm-only CPU capacity and only eight host cores per GPU. Everything else, Slingshot-11, NVMe plus capacity storage, liquid cooling in a heritage power station, is excellent but conventional second-generation EuroHPC engineering around that one decision.
+
+**The architecture**
+
+The architecture is one pool of GH200 superchips behind one Slingshot-11 fabric and two storage tiers, time-shared between a CPU face and a GPU face. A CPU-partition job receives 64 Grace cores per superchip and runs Arm HPC codes against LPDDR5X memory, with the H100 on the same module idle or reserved for other work depending on scheduling policy, which primary sources read do not specify. An accelerated job receives 8 Grace cores as hosts plus the full H100, its HBM, and coherent access over NVLink-C2C to Grace memory at platform scope, so datasets larger than HBM can oversubscribe into CPU memory at far higher bandwidth than PCIe-attached GPUs allow. Between superchips, halos, reductions and AI collectives travel over Slingshot-11; within a superchip, CPU-GPU traffic never leaves the module. Input, checkpoints and datasets move between the 1 PB NVMe tier for hot data and the 10 PB usable capacity tier. The same pool serves EuroHPC access calls, Greek national calls and PHAROS AI Factory services, so partition policy, not hardware, decides how much of Greece's 85.69 Pflop/s is CPU HPC, GPU HPC or AI training on a given day.
+
+**How work flows through it**
+
+- Submit and partition grant: A project arrives through a GRNET, EuroHPC JU or PHAROS call, evaluated on merit, requirements and availability in GRNET wording; the scheduler grants whole superchips in either their 64-core CPU face or their 8-core-plus-H100 accelerated face.
+
+- Stage data: Input datasets move from the 10 PB usable capacity tier to the 1 PB NVMe tier for hot working data; filesystem and bandwidth are unpublished, so staging cost is a measured-on-site quantity, not a spec-sheet one.
+
+- CPU-face execution: Arm ranks run on 64 Grace cores per module against LPDDR5X, vectorising with SVE2 at platform scope; halo exchanges and reductions leave over Slingshot-11 while the co-resident H100 waits or serves another grant under unpublished policy.
+
+- GPU-face execution: Kernels run on the H100 against HBM, oversubscribing into coherent Grace memory over NVLink-C2C at platform scope when datasets exceed HBM; eight Grace cores feed, launch and post-process.
+
+- Collectives and checkpoint: AI all-reduces and HPC reductions traverse Slingshot-11 between modules; checkpoints write back to NVMe and capacity storage, the point where the unpublished storage bandwidth governs time to solution for large models.
+
+- PHAROS service wrap: For AI Factory users the same run is wrapped in PHAROS data, tooling and expert support for health, language and culture, and sustainability workloads, with broader business services reported for March 2027 in secondary wording.
+
+**Inside the signature blocks (Level-2)**
+
+#### GH200 superchip pool and virtual partitions
+
+**Internal organisation:** Internal organisation: each GH200 module pairs a 72-core Grace CPU, Arm Neoverse V2 cores with SVE2, large L3 and LPDDR5X memory at NVIDIA platform scope, with an H100 Hopper GPU and its HBM, joined by 900 GB/s bidirectional NVLink-C2C coherent interconnect at platform scope. HPE Cray EX254n blades at platform scope hold two four-socket GH200 nodes, eight superchips per blade, cold-plate cooled, with up to eight Slingshot 200 Gb/s ports per blade; whether Daedalus uses exactly that blade population is TOP500-row scope, not GRNET-published. EuroHPC wording splits each module 64 cores CPU partition, 8 cores plus H100 accelerated partition. More than 2,000 superchips and 411,264 TOP500 cores are the published totals; 2,016 superchips would make 204 counted cores per module by arithmetic, but no primary source read prints the exact superchip count, so 2,016 stays an inference, not a claim. Per-module LPDDR5X and HBM capacities for Daedalus are unpublished; platform options span 120 to 480 GB LPDDR5X and 96 GB HBM3 or 144 GB HBM3e, and the EX254n QuickSpecs configuration is 120 GB LPDDR and 96 GB HBM3 per superchip, platform scope only.
+
+**Trace:** a CPU job takes modules in 64-core face, a GPU job in 8-plus-H100 face Compute: Grace cores or H100 tensor and FP64 units execute against LPDDR5X or HBM Coherent spill: GPU working sets beyond HBM reach Grace memory over NVLink-C2C at platform scope Exchange: halos and collectives exit over Slingshot-11 to peer modules Checkpoint: state writes to the NVMe tier, then capacity storage
+
+**Bottleneck relieved / created:** Bottleneck relieved: the frozen CPU:GPU ratio and PCIe host bottleneck of first-wave EuroHPC systems; one module serves both faces and CPU memory is coherently GPU-visible. Bottleneck created: Arm-only CPU capacity, eight host cores per GPU for data loading and preprocessing, and contention questions the virtual split raises, whether CPU-face and GPU-face grants share modules concurrently, which primary sources read do not answer. HBM capacity per GPU, unpublished for Daedalus, bounds model shard size before NVLink-C2C spill costs bite.
+
+**Governing numbers:** Governing numbers: more than 2,000 GH200 superchips; 411,264 cores TOP500 row; 72 Grace cores per module split 64 plus 8; Rmax 85.69, Rpeak 115.08 Pflop/s; 1,395 kW benchmark power and 61.427 Gflop/s/W ranking scope; NVLink-C2C 900 GB/s, Grace LPDDR5X up to 480 GB and HBM up to 96 GB HBM3 or 144 GB HBM3e at platform scope only, Daedalus configuration unpublished.
+
+**Sources:** Sources: EuroHPC JU Our Supercomputers DAEDALUS section and inauguration and procurement releases, GRNET via PHAROS inauguration release, HPE June 2026 TOP500 blog, TOP500 and Green500 rows search-extracted, NVIDIA GH200 datasheet and HPE Cray EX QuickSpecs at platform scope.
+
+#### Slingshot-11 fabric and two-tier storage
+
+**Internal organisation:** Internal organisation: Slingshot-11 is HPE's HPC fabric, 200 Gb/s ports, switch blades and Cassini-class NICs with adaptive routing and congestion control at platform scope; the TOP500 row names Slingshot-11 for Daedalus but no primary source read publishes its topology, switch count, ports per node or bisection bandwidth. Storage is two tiers in EuroHPC wording, 1 PB high-performance NVMe and 10 PB usable capacity, matching the 2022 GRNET specification shape of parallel-filesystem HPC storage plus high-IOPS flash; filesystem name, server and drive counts, and aggregate bandwidth are unpublished. The facility around them, 6.3 MVA installed capacity, direct liquid cooling, free cooling most of the year and 2 MWp photovoltaics, is published in GRNET wording and bounds how hard the fabric and storage can be driven thermally.
+
+**Trace:** a module sends halo, collective or storage traffic into its Slingshot port Route: switches forward adaptively around congestion at platform scope Land: peer module or storage server receives, credits pacing injection Stage: hot data sits on the 1 PB NVMe tier, capacity data on the 10 PB tier Checkpoint: bursts from more than 2,000 modules converge on storage bandwidth, unpublished
+
+**Bottleneck relieved / created:** Bottleneck relieved: Ethernet-class fabric and single-tier storage of Greece's ARIS era; Slingshot-11 gives HPC-grade collectives and the NVMe tier absorbs checkpoint and AI data-loading bursts. Bottleneck created: everything unpublished, fabric topology and storage bandwidth, is exactly what determines scaling beyond the LINPACK number; 1 PB of NVMe across more than 2,000 GPUs is under 0.5 TB per GPU by arithmetic, so checkpoint cadence and dataset staging must be managed, and 10 PB capacity is modest beside peer systems.
+
+**Governing numbers:** Governing numbers: Slingshot-11 named, 200 Gb/s per port platform scope; storage 1 PB NVMe plus 10 PB usable; facility 6.3 MVA, about 1,500 m2, 2 MWp photovoltaics; benchmark power 1,395 kW against 6.3 MVA installed capacity, different scopes, apparent versus benchmark power, never merged. Topology, latency, storage bandwidth unpublished.
+
+**Sources:** Sources: EuroHPC JU Our Supercomputers DAEDALUS section, GRNET via PHAROS inauguration release and 2022 technical specifications search-extracted, TOP500 row search-extracted, HPE Cray EX QuickSpecs at platform scope.
+
+**Down to the primitives (Level-3)**
+
+#### GH200 pool primitives
+
+Down to the primitives, the GH200 pool is built from the shared zoo vocabulary. Parameters are given only where primary or platform sources publish them; Daedalus-specific memory capacities are unpublished and platform options are labelled as such.
+
+- Neoverse V2 core clusters: 72 Grace cores per module, split 64 plus 8 by partition policy; each core is a pipelined Arm core with SVE2 vector units, 4x128b per core at platform scope, feeding on LPDDR5X.
+
+- Scalable Coherency Fabric: On-module crossbar and coherence directory joining Grace cores, caches and memory controllers; keeps 64-core CPU-face ranks and the GPU's coherent view consistent. Widths unpublished.
+
+- LPDDR5X memory controllers: Queueing controllers between coherency fabric and LPDDR5X stacks, the CPU partition's bandwidth source; capacity 120 to 480 GB options at platform scope, Daedalus configuration unpublished.
+
+- Hopper SM array: Streaming multiprocessor array with FP64 and tensor-core multiplier arrays, the accelerated partition's compute; SM count for Daedalus H100 variant unpublished in sources read.
+
+- HBM stacks and controllers: Stacked DRAM beside the GPU die with wide controllers and request queues; 96 GB HBM3 or 144 GB HBM3e options at platform scope, EX254n configuration 96 GB HBM3, Daedalus unpublished.
+
+- NVLink-C2C link logic: Coherent chip-to-chip link, 900 GB/s bidirectional at platform scope, with packet queues, credit counters and coherence agents; the primitive that makes Grace memory GPU-visible.
+
+- Cache SRAM banks: Per-core L1 and L2 and shared L3 SRAM banks with tag comparators at platform scope, 114 MB L3 in datasheet wording against 117 MB in another NVIDIA table, platform scope dispute kept.
+
+- PCIe Gen5 and NIC interface queues: Root-complex queues toward Slingshot NICs and storage adapters; descriptor rings and completion queues pace fabric injection from each module. Daedalus port counts unpublished.
+
+Primitive parameters beyond core counts, the 64 plus 8 split and platform-scope link and memory options are not published for Daedalus; queue depths, cache associativities and controller counts are named by role only, never invented.
+
+#### Fabric and storage primitives
+
+Down to the primitives, Slingshot-11 and the storage tiers decompose into switch, NIC and flash-controller primitives. Topology and bandwidth parameters for Daedalus are unpublished; platform-scope figures are labelled.
+
+- Slingshot switch crossbars: Switch ASIC crossbars forwarding 200 Gb/s ports at platform scope, with input virtual-channel FIFOs and output arbiters; Daedalus switch count and topology unpublished.
+
+- Cassini-class NIC queues: Endpoint descriptor and completion queues, credit counters and congestion-control FSMs pacing injection from each superchip module at platform scope.
+
+- Adaptive routing tables: SRAM or CAM routing tables choosing among paths around congestion, the Slingshot primitive that relieves hot spots in collectives at platform scope.
+
+- Link SerDes and optics: 200 Gb/s electrical and optical signalling between blades, cabinets and storage; analogue, named not decomposed.
+
+- NVMe SSD controllers: Flash translation layer, wear-levelling FSMs, ECC engines and queue pairs in each drive of the 1 PB tier; drive count and model unpublished.
+
+- Parallel filesystem metadata servers: Lock managers, extent maps in SRAM and on flash, and RPC queues coordinating the 10 PB capacity tier; filesystem name unpublished.
+
+- ECC and erasure-coding engines: Parity and Reed-Solomon style XOR and Galois-field logic protecting capacity storage; scheme and overhead unpublished, usable capacity is the published figure.
+
+- Management Ethernet and BMCs: Out-of-band control network, board management controllers and sensor FSMs supervising liquid cooling and power; counts unpublished.
+
+Fabric topology, storage bandwidth, filesystem and drive parameters are unpublished for Daedalus in sources read; primitives are named by role with platform-scope port rate only.
+
+**Down to the gates (Level-4)**
+
+#### GH200 pool gates and transistors
+
+Down to the gates, each GH200 primitive bottoms out at standard cells, textbook-standard and labelled as such. LPDDR5X and HBM signalling, NVLink-C2C SerDes, PLLs, regulators and cooling are analogue and are not gate-decomposed; nothing here claims NVIDIA internal implementation beyond published block identity.
+
+- SVE2 vector datapaths: Textbook-standard: vector lanes are multiplier arrays and adder trees of full adders, XOR, AND and OR gates, with pipeline registers of D flip-flops between stages.
+
+- Coherency fabric crossbars: Textbook-standard: outputs are wide muxes, transmission-gate or NAND and NOR trees, over input FIFOs, with arbiter priority encoders and coherence directory SRAM plus tag comparators.
+
+- Memory controller queues: Textbook-standard: request queues are SRAM FIFOs with pointer counters and full and empty comparators, schedulers priority encoders; LPDDR5X PHY signalling is analogue.
+
+- Tensor core arrays: Textbook-standard: matrix units are multiplier arrays summing partial products through adder trees, accumulators in register files of D flip-flops and SRAM banks.
+
+- HBM controllers: Textbook-standard: queue FIFOs, credit counters and ECC XOR trees in the controller; HBM stack signalling and interposer are analogue, below the gate floor.
+
+- NVLink-C2C link logic: Textbook-standard: packet FIFOs, credit counters, CRC LFSR XOR logic and coherence FSMs in digital logic; SerDes front ends are analogue.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells, row decoder priority-encoder trees, column muxes, sense amplifiers and tag comparators, as defined in the Basic blocks primer.
+
+- PCIe and NIC queues: Textbook-standard: descriptor rings are SRAM FIFOs with head and tail counters, DMA engines FSMs with address adder datapaths; link PHYs analogue.
+
+Leaf-cell transistor counts, NAND2 four transistors, transmission-gate mux two per input leg, D flip-flop roughly 20 to 28, 6T SRAM cell, are textbook-standard primer values, not Daedalus measurements.
+
+#### Fabric and storage gates and transistors
+
+Down to the gates, fabric and storage primitives bottom out at standard cells, textbook-standard and labelled as such. SerDes, optics, flash cells, PLLs, regulators and cooling are analogue or device-level and are named, not decomposed.
+
+- Switch crossbars: Textbook-standard: output mux trees over virtual-channel FIFOs, arbiter FSMs and round-robin counters, routing tables SRAM or CAM with XOR match logic.
+
+- NIC queue logic: Textbook-standard: SRAM descriptor FIFOs with pointer counters, credit counters gating transmission, congestion FSMs sampling queue-depth comparators.
+
+- Routing table CAMs: Textbook-standard: CAM cells are SRAM cells plus XOR match logic feeding matchlines, priority encoders selecting the winning route.
+
+- SerDes and optics: Analogue: 200 Gb/s signalling, lasers and photodetectors stop above the gate floor and are not decomposed.
+
+- NVMe controller logic: Textbook-standard: FTL tables in SRAM and DRAM, ECC encoder and decoder XOR and Galois logic, queue-pair FIFOs; NAND flash cells are charge-storage devices below the floor.
+
+- Metadata server logic: Textbook-standard: lock-manager FSMs, hash-table SRAM banks with comparators, RPC queue FIFOs in host and offload logic.
+
+- Erasure-coding engines: Textbook-standard: XOR gate trees and finite-field multiplier arrays over data stripes, pipeline registers between stages.
+
+- BMC and sensor logic: Textbook-standard: polling counters, FSMs and comparator gates supervising analogue sensors, regulators and cooling plant, which are not decomposed.
+
+Transistor counts are textbook-standard primer values. Analogue parts, HBM and LPDDR5X signalling, NVLink-C2C and Slingshot SerDes, optics, PLLs, regulators, cooling and flash cells, stop above the gate floor.
+
+**Key numbers**
+
+- Inaugurated 19 October 2026 at Lavrion Technological Cultural Park, NTUA; TOP500 debut June 2026, gradual access December 2026
+
+- HPE direct-liquid-cooled GH200 architecture; HPE Cray EX254n, Slingshot-11, Red Hat Enterprise Linux in TOP500 row wording
+
+- More than 2,000 NVIDIA GH200 Grace Hopper Superchips; 411,264 cores in TOP500 row wording
+
+- Virtual CPU partition 64 of 72 Arm cores per GH200; accelerated partition 8 Arm cores plus H100 per GH200 (EuroHPC wording)
+
+- Rmax 85.69 Pflop/s, Rpeak 115.08 Pflop/s (115 rounded in EuroHPC release wording)
+
+- TOP500 31 June 2026, 34 November 2026; Green500 23 both lists; 61.427 Gflop/s/W, 1,395 kW benchmark power in ranking wording
+
+- Storage 1 PB high-performance NVMe plus 10 PB usable capacity (EuroHPC wording)
+
+- EUR 36m acquisition, 35 percent EuroHPC JU / 65 percent Greece 2.0; EUR 58.9m total incl. VAT (HPE EUR 41m, MainSys EUR 17.9m, GRNET wording)
+
+- Facility about 1,500 m2 former power station, 6.3 MVA installed capacity, 2 MWp photovoltaics, direct liquid plus free cooling
+
+- Consortium Greece with Cyprus, Montenegro, North Macedonia; PHAROS AI Factory computing core
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: virtual CPU and accelerated partitions carved 64 plus 8 from one GH200 pool; coherent CPU-GPU memory on every module via NVLink-C2C at platform scope; AI Factory integration from procurement, not as an upgrade; heritage power-station data centre with direct liquid and free cooling and on-site photovoltaics; southeast-European consortium access with Cyprus, Montenegro and North Macedonia. Limits and tradeoffs: Arm-only CPU capacity for codes tied to x86; eight host cores per GPU; exact superchip count, per-module memory, fabric topology and storage bandwidth unpublished, so scaling claims rest on LINPACK alone; 1 PB NVMe and 10 PB capacity are lean for more than 2,000 GPUs; access only gradual from December 2026, months after ranking, with PHAROS business terms still forming in secondary wording. Lineage: descended from GRNET's ARIS system, roughly 535 Tflop/s in 2022 operator wording, into the EuroHPC fleet beside Arrhenius as the 2026 mid-range GH200 generation, HPE Cray EX lineage shared with LUMI and Alps-class systems, GH200 lineage shared with JUPITER at exascale; a further Kozani system is reported in Greek wording as future scope. One-line summary: Daedalus is Greece's HPE GH200 EuroHPC system at Lavrion, more than 2,000 superchips virtually split 64 plus 8 between CPU and GPU faces, 85.69 Pflop/s and the PHAROS AI Factory core.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Performance: ranked Rmax 85.69 and Rpeak 115.08 Pflop/s; EuroHPC release rounds peak to 115; contract wording promised over 89 Pflop/s, call wording more than 60 aggregated, hosting wording more than 30, and 2022 operator slides about 30 Rpeak, each an earlier procurement scope, none replacing the ranked row, and over-89 against 85.69 measured is kept as promised-versus-measured, not merged. Ranks: TOP500 31 June 2026 and 34 November 2026, Green500 23 both, 61.427 Gflop/s/W and 1,395 kW benchmark power ranking scope; facility 6.3 MVA installed capacity is apparent-power facility scope, and secondary 6.3 MW wording conflates the two. Counts: more than 2,000 GH200 primary, 411,264 cores TOP500 row; 2,016 superchips is arithmetic inference only. Memory: Daedalus LPDDR5X and HBM capacities unpublished; platform options and EX254n 120 GB plus 96 GB configuration are platform scope, and Grace L3 prints 114 MB and 117 MB in different NVIDIA tables. Money: EUR 36m acquisition at 35:65 EuroHPC wording, EUR 33m with up to EUR 10m EuroHPC at hosting, EUR 28.5m in 2022 slides, EUR 58.9m total including VAT with HPE 41 and MainSys 17.9 in GRNET wording; scopes differ by date, VAT and data-centre inclusion, never merged. Dates: tender June 2024 EuroHPC wording against July 2024 secondary, accessible early 2026 contract expectation against June 2026 ranking, October 2026 inauguration and December 2026 gradual access; ministry name gains Artificial Intelligence between releases. Naming: Lavrion against Lavrio, Technological Cultural against Technological and Cultural Park, Pharos against PHAROS, H200 Grace Hopper in one secondary report against GH200 primary. Unpublished: exact superchip and node counts, memory per module, fabric topology and latency, storage filesystem and bandwidth, scheduler and partition concurrency policy, measured application and AI throughput, operating budget.
+
+**Fact records**
+
+117 fact records appended to fact-records.json in the same run ({'disputed': 14, 'verified': 92, 'unverifiable': 11}); exact quotes only from EuroHPC, PHAROS/GRNET and HPE pages read live; tables, lists and search-extracted sources carry null quotes, never reconstructed
+
+### Arrhenius — HPE Cray EX Turin + GH200 EuroHPC System at Linköping (2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Arrhenius is the Swedish mid-range EuroHPC supercomputer at Linköping University, operated by NAISS, the National Academic Infrastructure for Supercomputing in Sweden, and built by HPE on the HPE Cray EX platform (HPE Cray EX4000 direct-liquid-cooled chassis in NAISS technical-slide wording). The procurement process was initiated in July 2024 in EuroHPC wording, the HPE contract was signed and announced 10 July 2025, installation ran December 2025 to February 2026 in slide wording, the HPC CPU and GPU partitions have been operational since 1 June 2026, the system debuted on the June 2026 TOP500 at rank 42 with 66.82 Pflop/s and Green500 rank 24, was inaugurated at Linköping University on 8 September 2026, and stood at TOP500 45 and Green500 24 in November 2026. Architecturally it is three systems under one name: Arrhenius HPC, a GPU-heavy batch machine with 192 thin plus 20 fat AMD EPYC Turin CPU nodes (424 Turin 128-core CPUs) beside 382 GPU nodes each holding four NVIDIA GH200 Grace Hopper Superchips (1,528 superchips), joined by Slingshot and a 29 PB parallel file system; Arrhenius Persistent Compute and Data, a cloud-style virtual-machine service with Ceph storage; and Arrhenius SENS, an isolated sensitive-personal-data HPC partition with its own nodes and storage. EuroHPC estimated total value is EUR 68.5 million, co-funded up to 35 percent by the EuroHPC JU and 65 percent through the Swedish Research Council to NAISS; NAISS slide wording puts funding at EUR 60 million over five years, a different scope kept separate. It consolidates and replaces Tetralith, Dardel and Alvis-era national capacity in NAISS wording.
+
+Why it matters: Arrhenius is Sweden consolidating a geographically distributed national estate, Tetralith, Dardel, Alvis, the Swedish Science Cloud regions and Bianca for sensitive data, into one Linköping machine that is simultaneously a top-50 world HPC system, a persistent cloud and a GDPR-grade sensitive-data enclave. Its architectural bet differs from its June 2026 debut peer Daedalus: where Daedalus bought only GH200 superchips and carved CPU and GPU partitions virtually from the same modules, Arrhenius keeps a real x86 CPU partition, 424 Turin CPUs in thin and fat flavours, beside a much larger GH200 partition, because Swedish FP64 simulation codes still need large-memory x86 nodes while the flops live on GPUs. NAISS states the purpose plainly: compute resources for FP64 simulations, a traditional batch system, not a very interactive or pure AI system, optimised for efficient resource utilisation. The GPU partition alone was expected at more than 60 Pflop/s HPL, about seven times Dardel in 2025 operator wording, and delivered 66.82. Cross-reference Daedalus for the homogeneous-GH200 alternative, JUPITER for GH200 at exascale, LUMI for the HPE Cray EX lineage, and Discoverer, Vega, MeluXina and Karolina for the first EuroHPC wave Arrhenius succeeds; Dardel and Tetralith are predecessor context, not separate entries here.
+
+**Building blocks**
+
+- GH200 GPU partition: 382 GPU nodes, each with four NVIDIA GH200 Grace Hopper Superchips, 1,528 superchips in EuroHPC page wording. Each superchip pairs a 72-core Grace Arm CPU with an H100 GPU, 96 GB HBM and 128 GB LPDDR modules per superchip in NAISS slide wording, four Slingshot links and 1.8 TB local NVMe per node. This partition carries essentially all of the 66.82 Pflop/s HPL result and the AI capacity.
+
+- Turin thin CPU partition: 192 thin nodes, each two AMD EPYC 9755 Turin CPUs, 128 cores each at 2.7 GHz, 768 GB DDR5, one Slingshot link and 1.8 TB local NVMe in slide wording. The x86 face for codes that cannot or should not move to Arm-plus-GPU nodes, and the login and build architecture users enter through.
+
+- Turin fat CPU partition: 20 fat nodes, each two AMD EPYC 9745 Turin 128-core CPUs at 2.4 GHz and 3 TB DDR5 (3,072 GB in resource wording), one Slingshot link, 1.8 TB local NVMe. Memory capacity, not flops, is the point: large shared-memory and pre-processing work that thin nodes cannot hold.
+
+- Slingshot fabric: HPE Slingshot interconnect, Slingshot-11 in ranking-row wording, one 200-class link per CPU node and four per GPU node in slide wording, printed as 200 GB and read as the 200 Gb/s class with the unit scope kept. Topology, switch count, bisection bandwidth and measured latency are not published in sources read.
+
+- Parallel storage, Disk and Flash: 29 PB fast parallel file system in contract wording, Lustre in PDC operator wording, presented as Arrhenius Disk on spinning disks and Arrhenius Flash tiers in NAISS resource wording, plus node-local NVMe. Tier capacities, aggregate bandwidth and metadata performance are unpublished; early Lustre client and storage-server faults caused outages in October 2026 slide wording, since mitigated.
+
+- Persistent Compute and Data: Cloud-style partition for persistent services: CPU compute module, small three-node GPU module with NVIDIA L40S 48 GB GPUs, Ceph storage module with 2.5 PB raw capacity, over 4,000 CPU cores on high-speed Ethernet, virtual machines with container services planned. Consolidates Swedish Science Cloud regions; operational since June 2026 in slide wording.
+
+- SENS sensitive-data partition: Isolated HPC for sensitive personal data: 3 small and 17 large EPYC 9745 CPU nodes (768 GB and 3,072 GB), 20 small GPU nodes with four L40S 48 GB each and EPYC 9335 hosts, 1 large GPU node with four H100 80 GB, 10 PB VAST storage in slide wording. ISO 27000-series measures, isolated environments, strong authentication, restricted Internet, enhanced logging, Slurm with terminal and graphical logins; successor to Bianca.
+
+- Access, allocation and facility: Hosted by Linköping University, operated by NAISS, access jointly managed with EuroHPC JU in proportion to investment, RISE and ENCCS supporting industry and public-sector uptake. New computer hall in Linköping, hardware delivered in phases from autumn 2025, HPE on-site engineer and application porting collaboration in contract wording. Facility power and cooling capacity beyond direct liquid cooling are unpublished in sources read.
+
+**The piece that makes it special**
+
+The piece that makes Arrhenius special is consolidation with separation: one procurement, one hall and one allocation model delivering three deliberately unlike systems, a GPU-heavy FP64 batch machine, a persistent cloud and an isolated sensitive-data enclave, each with its own nodes, storage and security posture. EuroHPC peers mostly bought one machine with partitions; Arrhenius absorbs the whole Swedish national estate, Tetralith and Dardel HPC, Alvis GPU capacity, Science Cloud persistence and Bianca sensitive data, without forcing those communities onto one node type or one trust boundary. Inside the HPC face the same philosophy repeats: a real Turin x86 partition with thin and fat flavours beside the GH200 partition, rather than Daedalus-style virtual carving of superchips, because the workload mix, not the flop count, dictated the shape. Everything else, Cray EX chassis, Slingshot, Lustre, liquid cooling, is excellent conventional engineering around that consolidation decision.
+
+**The architecture**
+
+The architecture is a GPU-heavy HPE Cray EX batch machine with two satellite systems sharing the name, the hall and the allocation model. An HPC job enters through x86-64 login nodes in NAISS support wording and lands either on Turin CPU nodes, 256 cores and 768 GB or 3 TB per node, or on GH200 GPU nodes, where four Grace CPUs host four H100 GPUs, each GPU holding 96 GB HBM beside 128 GB LPDDR in slide wording. Between nodes, halos, reductions and collectives travel over Slingshot, one link per CPU node and four per GPU node, so GPU nodes inject at four times the CPU-node rate in link count. Data stages through the 29 PB Lustre file system, Disk for capacity and Flash for fast access in resource wording, with 1.8 TB node-local NVMe (1.92 TB in resource wording, scope kept) for scratch. Persistent services never enter the batch queue: PCD runs continuously reachable virtual machines and databases on its own Ethernet and Ceph. Sensitive-data work never touches the open HPC partitions: SENS runs its own Slurm environment behind strong authentication, isolated user environments and restricted Internet, on separate nodes and storage. Allocation policy, 65 percent Swedish and 35 percent EuroHPC in funding proportion, decides whose work fills the machine; architecture decides which of the three faces that work sees.
+
+**How work flows through it**
+
+- Allocate and submit: A project arrives through NAISS or EuroHPC access calls in funding proportion, 65 percent Swedish and 35 percent EuroHPC; HPC users enter through x86-64 login nodes and submit Slurm batch jobs to cpu, fat or gpu partitions in NAISS wording.
+
+- Stage data: Datasets move from Arrhenius Disk capacity storage to Flash for fast access, then to 1.8 TB node-local NVMe scratch; home directories are small and project storage is the working tier in user-doc wording.
+
+- CPU-face execution: x86 ranks run on 256 Turin cores per node against 768 GB or 3 TB DDR5; halos and reductions leave over the single Slingshot link per node.
+
+- GPU-face execution: Kernels run on four H100 GPUs per node against 96 GB HBM each, hosted by four 72-core Grace CPUs with 128 GB LPDDR per superchip; collectives inject over four Slingshot links per node.
+
+- Persistent services: PCD workloads run continuously as virtual machines with external access, databases and web services on Ceph-backed storage, never entering the batch queue.
+
+- Sensitive-data work: SENS jobs run in an isolated Slurm environment with strong authentication and restricted Internet on separate nodes and storage, so personal-data research shares the hall but not the trust boundary.
+
+**Inside the signature blocks (Level-2)**
+
+#### GH200 GPU partition, 382 nodes and 1,528 superchips
+
+**Internal organisation:** Internal organisation: each GPU node holds four GH200 superchips in the HPE Cray EX4000 direct-liquid-cooled chassis in slide wording; each superchip pairs a 72-core Grace Arm CPU with an H100 Hopper GPU, 96 GB HBM and 128 GB LPDDR modules, so a node presents 288 Grace cores, four GPUs, 384 GB HBM and 512 GB LPDDR by arithmetic from slide figures, four Slingshot links and 1.8 TB local NVMe (1.92 TB local SSD in resource wording, scope kept). Across 382 nodes that is 1,528 superchips in EuroHPC page wording. HPL performance is 66.8 Pflop/s in slide wording, 66.82 in EuroHPC June release wording and 66.80 sustained with 84.02 peak on the EuroHPC system page, scopes kept separate; the GPU part was expected above 60 Pflop/s, about seven times Dardel, in 2025 operator wording. Grace-to-H100 coherent link bandwidth, HBM generation and per-node power are platform-scope quantities not published for Arrhenius in sources read, and are not claimed here.
+
+**Trace:** a gpu-partition job takes whole nodes, four superchips at a time Compute: H100 FP64 and tensor units execute against 96 GB HBM per GPU, Grace cores host and feed Spill: working sets beyond HBM reach 128 GB LPDDR per superchip over the coherent superchip link, bandwidth platform scope Exchange: halos and collectives exit over four Slingshot links per node Checkpoint: state writes to Flash and Disk Lustre tiers and node-local NVMe
+
+**Bottleneck relieved / created:** Bottleneck relieved: Sweden's GPU capacity ceiling; Dardel-era GPU nodes become 1,528 GH200 superchips with four fabric links per node, and HBM plus LPDDR per superchip relieve host-memory starvation. Bottleneck created: Arm-hosted GPU nodes beside x86 CPU nodes split the software stack by architecture, four GPUs per node make node-granularity scheduling coarse, and 29 PB shared storage across 1,528 GPUs bounds checkpoint cadence; fabric topology and storage bandwidth, unpublished, govern scaling beyond the LINPACK number.
+
+**Governing numbers:** Governing numbers: 382 GPU nodes, 4 GH200 per node, 1,528 superchips; 72 Grace cores, 96 GB HBM, 128 GB LPDDR per superchip slide wording; 4 Slingshot links and 1.8 TB NVMe per node; HPL 66.82 Pflop/s June 2026 EuroHPC wording, 66.80 sustained and 84.02 peak system-page wording; TOP500 42 June and 45 November 2026, Green500 24 both, more than 61 Gflop/s/W.
+
+**Sources:** Sources: NAISS technical slides 6 October 2026, NAISS contract release 10 July 2025, EuroHPC JU contract, TOP500 and inauguration releases and Our Supercomputers ARRHENIUS section, PDC newsletter operator wording, NAISS resource pages search-extracted.
+
+#### Turin CPU partition, Slingshot fabric and Lustre storage
+
+**Internal organisation:** Internal organisation: 192 thin nodes with two EPYC 9755 Turin 128-core CPUs at 2.7 GHz and 768 GB DDR5, plus 20 fat nodes with two EPYC 9745 at 2.4 GHz and 3 TB DDR5, total 424 Turin 128-core CPUs in contract and EuroHPC page wording, 212 CPU nodes by arithmetic, each node one Slingshot link and 1.8 TB local NVMe. The fabric is Slingshot, Slingshot-11 in ranking-row wording, 200-class links printed as 200 GB in slides; CPU nodes inject through one link where GPU nodes use four, an explicit asymmetry. Storage is a 29 PB fast parallel file system, Lustre in operator wording, Disk and Flash tiers in resource wording, with separate storage for PCD (2.5 PB raw Ceph) and SENS (10 PB VAST slide wording; Lustre in one resource snippet, scope kept). Topology, switch counts, storage tier split and bandwidth are unpublished; October 2026 slides record Lustre client page-size mitigation and a storage-server crash bug causing two total outages, fixed and mitigated in slide wording.
+
+**Trace:** x86 job lands on thin or fat Turin nodes via Slurm cpu or fat partitions Compute: 256 cores per node execute against 768 GB or 3 TB DDR5 Exchange: halos leave over the single Slingshot link per CPU node, four per GPU peer Stage: input and checkpoints move through Disk and Flash Lustre tiers Scratch: node-local NVMe absorbs temporary files proportional to allocated cores in user-doc wording
+
+**Bottleneck relieved / created:** Bottleneck relieved: memory capacity and x86 compatibility; fat nodes hold 3 TB shared-memory problems and thin nodes keep legacy FP64 codes at home beside the GPU partition. Bottleneck created: one fabric link per 256-core CPU node against four per GPU node caps CPU-side halo and I/O injection, 20 fat nodes are a scarce resource, and the shared 29 PB Lustre system is a single contention and failure domain, as the 2026 outages showed.
+
+**Governing numbers:** Governing numbers: 192 thin plus 20 fat nodes, 424 Turin 128-core CPUs, 256 cores per node; 768 GB thin and 3 TB fat DDR5; 1 Slingshot link per CPU node, 4 per GPU node; 29 PB parallel file system; local NVMe 1.8 TB slide wording, 1.92 TB resource wording. Topology, latency, tier split and storage bandwidth unpublished.
+
+**Sources:** Sources: NAISS technical slides 6 October 2026, NAISS and EuroHPC contract releases July 2025, EuroHPC Our Supercomputers ARRHENIUS section, PDC newsletter, NAISS resource and user-doc pages search-extracted.
+
+**Down to the primitives (Level-3)**
+
+#### GH200 partition primitives
+
+Down to the primitives, the GH200 partition is built from the shared zoo vocabulary. Parameters are given only where NAISS or EuroHPC sources publish them; platform-scope internals are labelled and Arrhenius-specific queue depths are unpublished.
+
+- Grace Arm core clusters: 72 cores per superchip, 288 per node, hosting four H100 GPUs; pipelined Arm cores with vector units at platform scope, feeding on 128 GB LPDDR per superchip in slide wording.
+
+- Coherency fabric and directory: On-superchip crossbar and coherence logic joining Grace cores, caches and the GPU view of LPDDR; widths and directory size unpublished for Arrhenius.
+
+- LPDDR memory controllers: Queueing controllers between coherency fabric and LPDDR modules, 128 GB per superchip in slide wording; channel count and bandwidth platform scope, not claimed.
+
+- Hopper SM array: Streaming multiprocessor array with FP64 and tensor-core multiplier arrays, the partition's flop source; SM count per Arrhenius H100 unpublished in sources read.
+
+- HBM stacks and controllers: 96 GB HBM per GPU in slide wording with wide controllers and request queues; HBM generation and bandwidth platform scope, not claimed.
+
+- Superchip coherent link logic: Packet queues, credit counters and coherence agents joining Grace and H100 on one module; link bandwidth platform scope, not published for Arrhenius.
+
+- Cache SRAM banks: Per-core and shared cache SRAM banks with tag comparators at platform scope; capacities unpublished for Arrhenius in sources read.
+
+- Slingshot NIC queues: Descriptor and completion queues pacing four fabric links per GPU node; queue depths unpublished.
+
+Primitive parameters beyond node, superchip, core and memory-capacity counts are not published for Arrhenius; roles are named, depths and widths never invented.
+
+#### Turin, fabric and storage primitives
+
+Down to the primitives, the CPU partition, Slingshot fabric and Lustre storage decompose into core, switch, NIC and storage-controller primitives. Topology and bandwidth parameters are unpublished; slide and operator figures are labelled by scope.
+
+- Zen-class core clusters: 128 cores per Turin CPU, 256 per node, thin 9755 at 2.7 GHz and fat 9745 at 2.4 GHz in slide wording; vector datapaths and cache banks at platform scope.
+
+- DDR5 memory controllers: Queueing controllers serving 768 GB thin and 3 TB fat nodes; channel population and bandwidth unpublished for Arrhenius.
+
+- I/O die and fabric links: Chiplet interconnect and PCIe root-complex queues toward Slingshot NIC and local NVMe at platform scope; lane counts unpublished.
+
+- Slingshot switch crossbars: Switch ASIC crossbars with virtual-channel FIFOs and output arbiters joining CPU, GPU and storage endpoints; switch count and topology unpublished.
+
+- NIC credit and congestion logic: Credit counters and congestion-control FSMs pacing injection, one link per CPU node and four per GPU node in slide wording.
+
+- Lustre metadata and object servers: Lock managers, extent maps and RPC queues coordinating the 29 PB Disk and Flash tiers; server counts and bandwidth unpublished.
+
+- NVMe SSD controllers: Flash translation, ECC engines and queue pairs in node-local 1.8 TB devices and Flash-tier drives; drive models unpublished.
+
+- Ceph and VAST storage logic: Replication and erasure-coding engines behind PCD 2.5 PB raw Ceph and SENS 10 PB VAST slide wording; schemes unpublished.
+
+Fabric topology, storage tier split, bandwidth and controller parameters are unpublished for Arrhenius in sources read; primitives are named by role with published counts only.
+
+**Down to the gates (Level-4)**
+
+#### GH200 partition gates and transistors
+
+Down to the gates, each GH200 primitive bottoms out at standard cells, textbook-standard and labelled as such. LPDDR and HBM signalling, superchip-link and Slingshot SerDes, PLLs, regulators and cooling are analogue and are not gate-decomposed; nothing here claims NVIDIA internal implementation beyond published block identity.
+
+- Arm vector datapaths: Textbook-standard: vector lanes are multiplier arrays and adder trees of full adders, XOR, AND and OR gates, with D flip-flop pipeline registers between stages.
+
+- Coherency crossbars: Textbook-standard: wide output muxes, transmission-gate or NAND and NOR trees, over input FIFOs, arbiter priority encoders and directory SRAM with tag comparators.
+
+- Memory controller queues: Textbook-standard: SRAM FIFO request queues with pointer counters and full and empty comparators, scheduler priority encoders; LPDDR PHY signalling is analogue.
+
+- Tensor and FP64 arrays: Textbook-standard: multiplier arrays summing partial products through adder trees, accumulators in register files and SRAM banks.
+
+- HBM controllers: Textbook-standard: queue FIFOs, credit counters and ECC XOR trees in the controller; HBM stack signalling is analogue, below the gate floor.
+
+- Coherent link logic: Textbook-standard: packet FIFOs, credit counters, CRC LFSR XOR logic and coherence FSMs; SerDes front ends are analogue.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells, row-decoder priority-encoder trees, column muxes, sense amplifiers and tag comparators, as in the Basic blocks primer.
+
+- NIC queue logic: Textbook-standard: SRAM descriptor FIFOs with head and tail counters, DMA FSMs with address adders; link PHYs analogue.
+
+Leaf-cell transistor counts, NAND2 four transistors, transmission-gate mux two per input leg, D flip-flop roughly 20 to 28, 6T SRAM cell, are textbook-standard primer values, not Arrhenius measurements.
+
+#### Turin, fabric and storage gates and transistors
+
+Down to the gates, Turin, fabric and storage primitives bottom out at standard cells, textbook-standard and labelled as such. DDR5 and HBM signalling, SerDes, optics, flash cells, PLLs, regulators and cooling are analogue or device-level and are named, not decomposed.
+
+- x86 vector datapaths: Textbook-standard: multiplier arrays and adder trees of full adders with pipeline registers; core microarchitecture beyond published identity is platform scope.
+
+- DDR5 controller queues: Textbook-standard: SRAM request FIFOs, bank schedulers as priority encoders, ECC XOR trees; DDR5 PHY signalling analogue.
+
+- I/O die crossbars: Textbook-standard: mux trees over FIFOs with arbiter FSMs and credit counters joining core dies, PCIe and fabric endpoints.
+
+- Switch crossbars: Textbook-standard: output mux trees over virtual-channel FIFOs, round-robin counters, routing SRAM or CAM with XOR match logic.
+
+- NIC congestion logic: Textbook-standard: credit counters, queue-depth comparators and congestion FSMs gating transmission.
+
+- Metadata server logic: Textbook-standard: lock-manager FSMs, hash-table SRAM banks with comparators, RPC queue FIFOs.
+
+- NVMe controller logic: Textbook-standard: FTL tables in SRAM and DRAM, ECC XOR and Galois logic, queue-pair FIFOs; NAND cells are charge-storage devices below the floor.
+
+- Erasure-coding engines: Textbook-standard: XOR gate trees and finite-field multiplier arrays over data stripes, pipeline registers between stages.
+
+Transistor counts are textbook-standard primer values. Analogue parts, DDR5, LPDDR and HBM signalling, SerDes, optics, PLLs, regulators, cooling and flash cells, stop above the gate floor.
+
+**Key numbers**
+
+- Inaugurated 8 September 2026 at Linköping University; HPC operational since 1 June 2026; TOP500 debut June 2026
+
+- HPE Cray EX system, EX4000 direct-liquid-cooled chassis for CPU and GPU partitions in NAISS slide wording
+
+- GPU partition 382 nodes x 4 NVIDIA GH200 superchips (1,528 superchips), 96 GB HBM and 128 GB LPDDR per superchip in slide wording
+
+- CPU partition 192 thin nodes (2x EPYC 9755, 768 GB) plus 20 fat nodes (2x EPYC 9745, 3 TB); 424 Turin 128-core CPUs
+
+- HPL Rmax 66.82 Pflop/s June 2026 (66.80 sustained on EuroHPC page, scope kept), Rpeak 84.02 Pflop/s EuroHPC page wording
+
+- TOP500 42 June 2026, 45 November 2026; Green500 24 both lists; more than 61 Gflop/s/W EuroHPC wording
+
+- Storage 29 PB parallel file system, Lustre in operator wording, Disk and Flash tiers; PCD 2.5 PB raw Ceph; SENS 10 PB VAST slide wording
+
+- Slingshot fabric, 1 link per CPU node and 4 per GPU node in slide wording; topology unpublished
+
+- EUR 68.5m estimated total value EuroHPC wording, up to 35 percent EuroHPC JU / 65 percent Swedish Research Council via NAISS; EUR 60m over 5 years slide scope
+
+- PCD persistent virtual machines over 4,000 cores; SENS isolated sensitive-data partition, targeting November 2026 opening in October slide wording
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: three unlike systems, HPC batch, persistent cloud and sensitive-data enclave, under one procurement and allocation model; real thin and fat Turin x86 partition beside a dominant GH200 partition instead of virtual superchip carving; four fabric links per GPU node against one per CPU node, injection matched to flop density; national consolidation replacing Tetralith, Dardel, Alvis, Science Cloud and Bianca lineages in one hall; security and data-integrity posture aimed at proprietary industry and personal-data research. Limits and tradeoffs: Arm GPU hosts beside x86 CPU nodes split builds and binaries; only 20 fat nodes and 212 CPU nodes against 382 GPU nodes; 29 PB shared storage and unpublished fabric topology and storage bandwidth bound scaling claims beyond LINPACK; SENS opening targeted November 2026, months after HPC, in October slide wording; early Lustre faults caused total outages; Sweden AI Factory Boestad system, GB200-based in slide wording, will complement rather than merge with Arrhenius. Lineage: descended from Dardel at PDC, whose Grace Hopper expansion nodes Arrhenius scales, Tetralith at Linköping and Alvis, into the EuroHPC fleet beside Daedalus as the 2026 mid-range generation, HPE Cray EX lineage shared with LUMI, GH200 lineage shared with JUPITER at exascale; named for Carl Axel Arrhenius, who discovered gadolinite in 1787. One-line summary: Arrhenius is Sweden's HPE Cray EX EuroHPC system at Linköping, 382 GH200 GPU nodes beside 212 Turin CPU nodes plus persistent-cloud and sensitive-data faces, 66.82 Pflop/s and TOP500 42 on debut.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Performance: 66.82 Pflop/s and rank 42 June 2026 EuroHPC release wording; 66.80 sustained and 84.02 peak on the EuroHPC system page; 66.8 HPL slide wording; more than 60 expected GPU-partition HPL and about seven times Dardel in 2025 operator wording; more than 60 petaflops capability wording at contract and inauguration; earlier hosting-era estimates around 40 and around 30 petaflops in search-extracted wording are procurement scopes, never merged with the ranked row. Ranks: TOP500 42 June 2026 and 45 November 2026, Green500 24 both, more than 61 Gflop/s/W EuroHPC wording, 61.42 in search-extracted November analysis, benchmark power about 1.09 MW search-extracted only. Counts: 424 Turin CPUs equals 212 nodes, 192 thin plus 20 fat, consistent across contract, page and slides; 382 GPU nodes and 1,528 superchips consistent. Money: EUR 68.5m estimated total value EuroHPC wording, EUR 68m NAISS contract wording, EUR 60m over five years slide funding scope; 65:35 Swedish to EuroHPC split consistent. Storage: 29 PB parallel file system contract and page wording, Lustre operator wording, Disk and Flash tiers resource wording, tier split unpublished; SENS 10 PB VAST slide wording against Lustre in one resource snippet; local NVMe 1.8 TB slides against 1.92 TB resource wording; Slingshot printed 200 GB in slides, read as 200 Gb/s class. Dates: procurement initiated July 2024, contract July 2025, installed December 2025 to February 2026, operational 1 June 2026, inaugurated 8 September 2026, SENS targeting November 2026; spring 2026 and early 2026 expectations are earlier scopes. Naming: MIMER and Mimer AI Factory becoming Sweden AI Factory, Boestad future system slide wording, Linköping diacritic kept. Unpublished: fabric topology and latency, storage bandwidth and tier split, facility power, per-node power, scheduler policy detail, measured application throughput, operating budget.
+
+**Fact records**
+
+108 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 81, 'unverifiable': 7}); exact quotes only from EuroHPC, NAISS and PDC pages read live; tables, slide lists and search-extracted sources carry null quotes, never reconstructed
+
+### Levente — Planned Modular EuroHPC Mid-Range System at Budapest (hosting agreement 2025)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Levente (LEVENTE in EuroHPC wording) is Hungary's planned mid-range EuroHPC supercomputer, to be located in Budapest and operated by the Digital Government Development and Project Management Company (DKF) in the July 2025 hosting-agreement wording. It is not yet an operational machine in any source read for this entry: EuroHPC selected Hungary as a mid-range host site on 15 June 2022, with the Governmental Agency for IT Development (KIFU) named as host in that wording; a Hungarian ministry presentation in December 2023 described a 20 Pflop/s modular-architecture system with procurement planned in 2024 and delivery and operation launch in 2025; the hosting agreement was signed on 9 July 2025, at which point procurement was still to begin in the immediate future and the system was specified at at least 23 petaflops, EUR 42 million total cost, up to EUR 14.8 million (35 percent) from the EuroHPC JU and 65 percent Hungarian national funds, with energy-efficient liquid cooling and enhanced AI capabilities. No vendor, processor, accelerator, node count, interconnect, storage system, measured performance or operating date is published in the sources read, and none is claimed here. Its predecessor and capacity baseline is Komondor at Debrecen, 5 petaflops in DKF wording in the 2025 release, 6 petaflops in 2023 ministry wording, scopes kept separate.
+
+Why it matters: Levente is the last unbuilt member of the June 2022 EuroHPC mid-range cohort, DAEDALUS in Greece, CASPIr in Ireland, EHPCPL in Poland and Levente in Hungary, selected beside JUPITER, Europe's first exascale system. DAEDALUS and its Swedish successor-generation peer Arrhenius are now ranked, inaugurated machines; Levente shows the other end of the EuroHPC pipeline, a system whose architecture is still a procurement specification: a performance floor, a modular-architecture intent, liquid cooling, enhanced AI capability and a funding and access split, with every silicon decision still to be made. That makes it a landmark of a different kind: Hungary moving from 0.45 Pflop/s of pre-2020 national capacity and the 5 to 6 Pflop/s Komondor, in ministry and DKF scopes, to at least 23 Pflop/s, and from national-only operation to jointly allocated EuroHPC access. Cross-reference DAEDALUS and Arrhenius for the delivered mid-range generation, JUPITER for the exascale cohort-mate, and CASPIr, still in the backlog, for the Irish sibling; Komondor is predecessor context, not a separate entry here.
+
+**Building blocks**
+
+- Modular compute core (to be procured): At least 23 petaflops in 2025 hosting wording, 20 petaflops with modular architecture in 2023 ministry wording. Vendor, processor, accelerator, node count and memory are unpublished in sources read; this block is a performance floor and a modularity intent, not a chosen design.
+
+- Enhanced AI capability: Named in the hosting release, serving EuroHPC and Hungarian academic, research and SME communities and contributing to the AI Factories strategy. Accelerator type, AI throughput and precision support are unpublished.
+
+- Energy-efficient liquid cooling: The one facility architecture commitment published. Coolant type, rack density, heat reuse and facility power are unpublished; predecessor Komondor used hot-water and passive cooling in secondary wording, a different scope not transferred to Levente.
+
+- Budapest site and DKF operation: Located in Budapest and operated by DKF, the Digital Government Development and Project Management Company, in 2025 wording. KIFU was the named host in 2022 wording; DKF and its legal predecessors are stated to have developed and operated Hungarian HPC infrastructure for 24 years.
+
+- Joint EuroHPC access: Access to computing resources jointly managed by Hungary and the EuroHPC JU in proportion to respective investments, 65 to 35, serving European users in scientific, industry and public-sector communities in 2022 cohort wording.
+
+- Funding block: EUR 42 million total project cost, co-funded up to EUR 14.8 million by the EuroHPC JU (35 percent) and 65 percent Hungarian national funds. Operating budget and lifetime are unpublished in sources read.
+
+- Komondor predecessor estate: Hungary's current most powerful supercomputer in DKF wording, 5 petaflops there and 6 petaflops in 2023 ministry wording, at Debrecen with CPU-only, GPU, AI and BigData partitions in current DKF documentation. Levente is phase two after Komondor phase one in ministry wording.
+
+- AI ecosystem block: Levente contributes to the AI Factories strategy in EuroHPC wording. Separately, HunAIFA, Hungary's AI Factory Antenna, links Hungarian users to JUPITER AI Factory resources; it is a distinct project and is not Levente hardware or access.
+
+**The piece that makes it special**
+
+The piece that makes Levente special is that its architecture is deliberately unfinished in public: a modular system specified by a performance floor, a cooling class, an AI capability and a joint-access split, with the silicon left to a procurement that had not begun when the hosting agreement was signed in July 2025. Every delivered EuroHPC peer in this wiki, DAEDALUS, Arrhenius, Karolina, Vega, MeluXina, Discoverer, is a chosen vendor design; Levente is the cohort member where the interesting engineering decision, what modular means in nodes, accelerators, fabric and storage, is still open, including a 2023 ministry remark tying modularity to future quantum-technology steps. The second special piece is scale jump under joint ownership: from 0.45 Pflop/s pre-2020 and 5 to 6 Pflop/s Komondor, in ministry and DKF scopes, to at least 23 Pflop/s allocated 65 to 35 between Hungary and Europe. Everything else, liquid cooling, AI capability, SME access, is the standard EuroHPC mid-range template applied to that jump.
+
+**The architecture**
+
+The architecture, as published, is a specification rather than a machine. A modular mid-range system, in 2023 ministry wording, is to deliver at least 23 petaflops in 2025 hosting wording from a Budapest hall operated by DKF, with energy-efficient liquid cooling removing heat from dense compute and enhanced AI capabilities serving simulation and AI workloads for Hungarian academic, research and SME communities and EuroHPC users. Access is split in proportion to investment, 65 percent Hungarian and 35 percent EuroHPC JU, so allocation policy is part of the architecture from day one. Everything below that level, processor and accelerator choice, node count and memory, interconnect topology and bandwidth, parallel storage capacity and bandwidth, scheduler, measured LINPACK or AI throughput, facility power and operating date, is unpublished in sources read and is explicitly not inferred from Komondor, DAEDALUS or Arrhenius. The honest architectural statement is therefore two-layered: a firm outer shell of site, operator, funding, access, cooling class and performance floor, and an empty inner core that procurement, managed by DKF in collaboration with EuroHPC JU from July 2025 wording, will fill. The modular intent, including a 2023 remark linking modularity to future quantum-technology steps, is the one design philosophy on record.
+
+**How work flows through it**
+
+- Select and fund: EuroHPC selects Hungary as a mid-range host in June 2022; the hosting agreement signed 9 July 2025 fixes site, operator, EUR 42 million cost and the 65 to 35 Hungarian to EuroHPC split.
+
+- Procure: DKF manages procurement in collaboration with EuroHPC JU, to begin in the immediate future in July 2025 wording; vendor and design choices happen here and are unpublished in sources read.
+
+- Install and cool: The modular system is installed in Budapest with energy-efficient liquid cooling; hall, power and schedule are unpublished.
+
+- Allocate: Hungary and the EuroHPC JU jointly manage access in proportion to investment for academic, research, SME, industry and public-sector users.
+
+- Compute: Simulation and AI workloads run on the procured modular core at at least 23 petaflops capability in hosting wording; measured performance awaits a built machine.
+
+- Ecosystem: Users also reach European AI Factory resources through HunAIFA and JUPITER in that separate project's wording; Levente itself contributes to the AI Factories strategy.
+
+**Inside the signature blocks (Level-2)**
+
+#### Modular compute core, at least 23 Pflop/s to be procured
+
+**Internal organisation:** Internal organisation: unpublished beyond modular architecture in 2023 ministry wording and at least 23 petaflops with enhanced AI capabilities and energy-efficient liquid cooling in 2025 hosting wording. No vendor, processor, accelerator, node count, memory capacity or bandwidth, interconnect or storage design is published in sources read, and none is invented here. The 2023 presentation links modularity to quantum-technology steps and records the earlier plan, procurement in 2024 and delivery and operation launch in 2025, which the July 2025 hosting agreement superseded in schedule scope. What can be stated is the envelope: a mid-range EuroHPC system, petascale or pre-exascale class in 2022 cohort wording, roughly four times Komondor's 5 petaflops DKF wording by arithmetic on published floors, serving simulation and AI work under joint allocation.
+
+**Trace:** a performance floor and modular intent are fixed before any silicon is chosen Procure: DKF and EuroHPC JU run procurement, design choices unpublished Install: modules land in Budapest under liquid cooling, schedule unpublished Allocate: jobs arrive under 65 to 35 joint access Compute: simulation and AI kernels execute on the procured core, measured throughput unpublished
+
+**Bottleneck relieved / created:** Bottleneck relieved: Hungary's national capacity ceiling, 0.45 Pflop/s before 2020 and 5 to 6 Pflop/s Komondor in ministry and DKF scopes, with Komondor services close to fully booked in 2023 ministry wording. Bottleneck created: schedule and specification risk; a floor without a design means performance, efficiency and AI capability all depend on a procurement outcome, and the 2025 operation launch planned in 2023 had already slipped to a July 2025 hosting agreement with procurement still to begin.
+
+**Governing numbers:** Governing numbers: at least 23 petaflops 2025 hosting wording; 20 petaflops 2022 to 2023 planning and OECD wording; EUR 42 million total, up to EUR 14.8 million EuroHPC JU; 65 to 35 access split. Node, memory, fabric, storage and power numbers unpublished.
+
+**Sources:** Sources: EuroHPC JU hosting-agreement release 9 July 2025 as reproduced by HPCwire with EuroHPC JU as source, EuroHPC JU five-sites release 15 June 2022, Hungarian Ministry of Economic Development presentation 6 December 2023, OECD.AI Levente HPC page.
+
+#### Komondor predecessor estate and joint-access operation
+
+**Internal organisation:** Internal organisation: the operating estate Levente succeeds is documented first-hand. DKF documentation describes Komondor login and compute nodes in four types, CPU-only 184 nodes with 2 AMD CPUs, 128 cores and 256 GB per node, GPU 58 nodes with 1 AMD CPU, 64 cores, 4 A100 GPUs and 256 GB, AI 4 nodes with 8 A100 GPUs and 512 GB, BigData 1 node with 16 Intel CPUs, 288 cores and 12 TB, scheduled by Slurm partitions cpu, gpu, ai and bigdata. Ministry wording adds 200 Gb/s Slingshot links, multi-level storage over 10 PB and power demand under 400 kW for Komondor. None of these numbers is Levente's; they are the predecessor baseline and the operational template, Slurm partitions by node type, that DKF brings to Budapest. Levente's own scheduler, partitions and storage are unpublished.
+
+**Trace:** Komondor users arrive at login node v01 in DKF documentation wording Submit: Slurm jobs target cpu, gpu, ai or bigdata partitions by node type Compute: CPU, GPU, AI or BigData nodes execute, A100 acceleration on GPU and AI partitions Store: multi-level storage over 10 PB in ministry wording holds workflow and archive data Scale: Levente phase two lifts the same service model to at least 23 Pflop/s in Budapest
+
+**Bottleneck relieved / created:** Bottleneck relieved: a proven national service, partitions, scheduler, competence centre and user base, exists before Levente arrives, so allocation and support do not start from zero. Bottleneck created: expectation transfer; Komondor's A100, Slingshot and storage numbers describe Debrecen, not Budapest, and reading them as Levente specifications would be exactly the scope error this entry refuses.
+
+**Governing numbers:** Governing numbers: Komondor 5 petaflops DKF 2025 wording, 6 petaflops ministry 2023 wording; 184 CPU, 58 GPU, 4 AI, 1 BigData nodes in DKF documentation; storage over 10 PB and under 400 kW ministry wording. Levente numbers remain the 23 Pflop/s floor and EUR 42 million.
+
+**Sources:** Sources: DKF HPC documentation overview read live, Hungarian ministry presentation December 2023, EuroHPC JU hosting release July 2025 DKF background, HunAIFA site for the separate antenna scope.
+
+**Down to the primitives (Level-3)**
+
+#### Modular compute core primitives (generic, design unpublished)
+
+Down to the primitives, Levente's core cannot be decomposed from published design because no design is published. The primitives below are the generic vocabulary any procured modular HPC and AI system of this class is built from, labelled generic; parameters are unpublished and never invented.
+
+- Accelerator compute arrays: Generic: dense multiplier arrays and adder trees execute simulation and AI kernels; accelerator type and count for Levente unpublished.
+
+- Host CPU core clusters: Generic: pipelined cores with vector units host accelerators and run scalar code; processor choice unpublished.
+
+- Memory controllers and queues: Generic: request FIFOs and schedulers pace host and accelerator memory; capacity and bandwidth unpublished.
+
+- Interconnect NIC queues: Generic: descriptor and completion FIFOs with credit counters inject traffic between modules; fabric choice and topology unpublished.
+
+- Switch crossbars and arbiters: Generic: output mux trees over virtual-channel FIFOs with round-robin arbiters join modules; switch count unpublished.
+
+- Cache SRAM banks: Generic: tag comparators and data SRAM banks serve cores and accelerators; capacities unpublished.
+
+- Storage controller queues: Generic: queue pairs and DMA FSMs move data to parallel storage; storage system and capacity unpublished.
+
+- Scheduler and allocation logic: Generic in service terms: partition queues and priority logic divide the machine under 65 to 35 joint access; Levente scheduler unpublished, Komondor uses Slurm.
+
+Every primitive role above is generic class vocabulary, not a Levente design fact; depths, widths and counts are unpublished in sources read.
+
+#### Komondor estate primitives (predecessor, documented)
+
+Down to the primitives, the documented predecessor shows the primitive vocabulary DKF already operates. Parameters are Komondor's from DKF documentation and ministry wording, never Levente's.
+
+- AMD CPU core clusters: Komondor CPU nodes: 2 AMD CPUs, 128 cores, 256 GB per node, 184 nodes in DKF documentation; ministry wording names EPYC 7763 Milan.
+
+- A100 accelerator arrays: Komondor GPU nodes: 4 A100 GPUs per node, 58 nodes; AI nodes 8 A100 per node, 4 nodes, in DKF documentation.
+
+- Slingshot NIC queues: Komondor ministry wording: 200 Gb/s Slingshot on CPU nodes, 2x200 Gb/s on GPU and AI nodes; queue depths unpublished.
+
+- NUMA socket topology: DKF documentation: AMD partitions expose NUMA domains as Slurm sockets, 8 sockets of 16 cores on CPU nodes, 4 on GPU nodes.
+
+- BigData memory node: Komondor BigData: 1 node, 16 Intel CPUs, 288 cores, 12 TB RAM in DKF documentation, ministry wording adds 2 TB SSD.
+
+- Multi-level storage tiers: Ministry wording: 400 TB ultrafast workflow storage, 1.5 PB fast storage, 10 PB long-term archive for Komondor.
+
+- Slurm partition queues: DKF documentation partitions cpu, gpu, ai, bigdata plus test and cpu-short, priority-ordered by the scheduler.
+
+- Cooling and power plant: Ministry wording: Komondor power demand under 400 kW; Levente liquid cooling is a separate, unpublished-parameter scope.
+
+Predecessor parameters only; transferring any Komondor primitive parameter to Levente would be a scope error.
+
+**Down to the gates (Level-4)**
+
+#### Modular core gates and transistors (textbook-standard)
+
+Down to the gates, the generic primitives bottom out at standard cells, textbook-standard and labelled as such, because Levente silicon is unchosen in sources read. Memory signalling, SerDes, optics, PLLs, regulators and liquid cooling are analogue or device-level and are named, not decomposed.
+
+- Multiplier and adder datapaths: Textbook-standard: multiplier arrays and adder trees of full adders, XOR, AND and OR gates, with D flip-flop pipeline registers.
+
+- Core pipeline registers: Textbook-standard: D flip-flops of two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes, sense amplifiers and tag comparators.
+
+- FIFO and queue logic: Textbook-standard: register or SRAM arrays with pointer counters and full and empty comparators.
+
+- Crossbar mux trees: Textbook-standard: transmission-gate muxes, two transistors per input leg, or NAND and NOR trees, over input FIFOs.
+
+- Arbiter priority encoders: Textbook-standard: priority-encoder gate trees with round-robin counters and grant FSMs.
+
+- Credit counters: Textbook-standard: up and down counters with comparators gating transmission when credits exhaust.
+
+- DMA and controller FSMs: Textbook-standard: state registers, next-state gate logic and address adders moving descriptors and data.
+
+Leaf-cell counts, NAND2 four transistors, transmission-gate mux two per leg, DFF roughly 20 to 28, 6T SRAM cell, are textbook-standard primer values, not Levente measurements.
+
+#### Predecessor and facility gates and transistors (textbook-standard)
+
+Down to the gates, Komondor-class primitives and the facility layer bottom out at the same standard cells, textbook-standard labelled. A100 and EPYC internals are platform scope; cooling, power delivery and optics stop above the gate floor.
+
+- Vector datapaths: Textbook-standard: multiplier arrays and adder trees of full adders with pipeline registers, platform scope for Komondor CPUs and GPUs.
+
+- Tag comparators and CAM logic: Textbook-standard: XOR match logic per bit feeding matchlines, SRAM cells beneath, in caches and translation structures.
+
+- Memory controller queues: Textbook-standard: SRAM request FIFOs, bank-scheduler priority encoders, ECC XOR trees; signalling analogue.
+
+- NIC congestion logic: Textbook-standard: credit counters, queue-depth comparators and congestion FSMs pacing Slingshot-class links.
+
+- Storage ECC engines: Textbook-standard: XOR gate trees and finite-field multiplier arrays over stripes; flash cells below the floor.
+
+- Scheduler service logic: Software queues and priority computation on host cores, gates only through the cores that run them.
+
+- Power and cooling control: Sensor comparators and controller FSMs at logic level; regulators, pumps and coolant loops analogue and mechanical.
+
+- Clock and reset distribution: Textbook-standard: buffer trees and synchroniser flip-flops; PLLs analogue, named not decomposed.
+
+Transistor counts are textbook-standard primer values; analogue parts stop above the gate floor and no count is a Levente or Komondor measurement.
+
+**Key numbers**
+
+- Status: planned, not operational in sources read; host site selected 15 June 2022, hosting agreement signed 9 July 2025, procurement to begin in the immediate future in 2025 wording
+
+- Performance floor: at least 23 petaflops, 23 million billion operations per second, 2025 hosting wording; 20 petaflops in 2022 to 2023 planning and OECD wording, scopes kept separate
+
+- Site and operator: Budapest, Hungary, operated by DKF in 2025 wording; KIFU named host in 2022 wording
+
+- Cost and split: EUR 42 million total, up to EUR 14.8 million (35 percent) EuroHPC JU, 65 percent Hungarian national funds; access jointly managed in proportion to investment
+
+- Cooling and AI: energy-efficient liquid cooling and enhanced AI capabilities planned; AI Factories strategy contribution in EuroHPC wording
+
+- Modular architecture: 20 Pflop/s modular system in December 2023 ministry wording, modularity linked to quantum-technology steps in that presentation
+
+- Predecessor baseline: Komondor 5 petaflops DKF wording 2025, 6 petaflops ministry wording 2023, pre-2020 national capacity 0.45 Pflop/s ministry wording
+
+- Cohort: one of four June 2022 mid-range sites, DAEDALUS Greece, Levente Hungary, CASPIr Ireland, EHPCPL Poland, beside JUPITER exascale in Germany
+
+- Unpublished: vendor, processors, accelerators, node count, memory, interconnect, storage, scheduler, power, measured performance, operating date
+
+- Year shown is the 2025 hosting-agreement year, not an inauguration or operational year; no operating date is published in sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a modular mid-range system specified by performance floor, cooling class and AI capability before silicon is chosen, with modularity tied in 2023 ministry wording to future quantum-technology steps; joint 65 to 35 Hungarian and EuroHPC access built into the architecture from the hosting agreement; phase-two scaling from Komondor's documented partition estate to at least 23 Pflop/s in Budapest; AI Factories contribution beside Hungary's separate HunAIFA antenna to JUPITER. Limits and tradeoffs: no vendor, design, measured performance or operating date published in sources read, so every silicon claim must wait for procurement; schedule already slipped from 2025 operation planned in 2023 to procurement beginning after July 2025; at least 23 Pflop/s is a floor, not a ranked result, and smaller than delivered peers DAEDALUS and Arrhenius; namesake and naming rationale unpublished in primary sources read. Lineage: descended from Hungary's pre-2020 0.45 Pflop/s estate and Komondor phase one at Debrecen, selected in the June 2022 EuroHPC cohort beside JUPITER, DAEDALUS, CASPIr and EHPCPL, succeeding KIFU host wording with DKF operation. One-line summary: Levente is Hungary's planned modular EuroHPC mid-range system for Budapest, at least 23 Pflop/s and EUR 42 million under the July 2025 hosting agreement, hardware still to be procured.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: planned and not operational in sources read; host selected June 2022, hosting agreement 9 July 2025, procurement to begin in the immediate future in that wording, no operating date published. Performance: at least 23 petaflops 2025 hosting wording against 20 petaflops in 2022 to 2023 ministry planning and OECD wording; neither is measured, and no TOP500 row exists in sources read. Operator: KIFU named host in 2022 EuroHPC wording, DKF operator and procurement manager in 2025 wording, legal-predecessor relationship stated for DKF. Dates: procurement planned 2024 and operation launch 2025 in December 2023 ministry wording, superseded by July 2025 hosting scope; OECD wording attributes delays to pandemic economic challenges and geopolitical factors. Money: EUR 42 million total, up to EUR 14.8 million and 35 percent EuroHPC JU, 65 percent Hungarian national funds, consistent across hosting wording; a secondary dollar conversion is not claimed. Predecessor: Komondor 5 petaflops DKF wording 2025 against 6 petaflops ministry wording 2023 and partition sums in that presentation; DKF documentation node counts are current-service scope. Ecosystem: HunAIFA antenna and JUPITER AI Factory access are a separate project, not Levente capacity. Unpublished: vendor, processors, accelerators, nodes, memory, interconnect, storage, scheduler, power, cooling parameters, measured performance, operating date, namesake rationale.
+
+**Fact records**
+
+88 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 69, 'unverifiable': 7}); exact quotes only from EuroHPC, ministry, DKF, OECD and HunAIFA pages read live; slide lists, tables and search-extracted sources carry null quotes, never reconstructed
+
+### CASPIr — Planned Data-Centric EuroHPC Mid-Range System at Galway (procurement launched 2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+CASPIr is Ireland's planned mid-range EuroHPC supercomputer, to be hosted by the University of Galway, operated by the Irish Centre for High-End Computing (ICHEC), and deployed in a secure co-location data centre facility in Ireland in EuroHPC tender wording. It is not yet an operational machine in any source read for this entry: Ireland was selected as a mid-range host site on 15 June 2022, with CASPIr hosted by the National University of Ireland Galway in that wording; a hosting agreement between the EuroHPC JU and the University of Galway was signed in October 2025; an invitation to tender to select a vendor for acquisition, delivery, installation and maintenance was launched on 27 March 2026, with requests to participate due 5 May 2026 and a competitive dialogue to follow; ICHEC estimates the National Advanced Computing Service will open on CASPIr in Q3 2027, subject to supply chains and site adaptation. Once deployed it is specified at over 15 petaflops, up to EUR 25 million acquisition budget, 65 percent Ireland and 35 percent EuroHPC JU, jointly owned in that proportion. Its distinguishing published architecture is data-centric: tiered multi-petabyte data storage at the core, connected to standard CPU nodes, accelerated GPU nodes, high-memory nodes and a private cloud gateway. No vendor, processor, accelerator, node count, interconnect, storage capacity beyond multi-petabyte tiering, measured performance or contract award is published in the sources read, and none is claimed here. Its predecessor is Kay, installed August 2018 at 665 TFlop/s Linpack in ICHEC wording, end of five-year service life in late 2023; the interim Irish service runs on Luxembourg's MeluXina through LuxProvide.
+
+Why it matters: CASPIr completes the June 2022 EuroHPC mid-range cohort in this wiki, DAEDALUS in Greece delivered, Levente in Hungary at hosting-agreement stage, CASPIr in Ireland in procurement, EHPCPL in Poland still ahead, selected beside JUPITER, Europe's first exascale system. It is the cohort member that states its architecture philosophy most plainly before any silicon is chosen: data-centric, storage at the core and compute modules around it, a pattern ICHEC explicitly compares with JUPITER and Alice Recoque. That matters because Ireland has had no national machine since Kay reached end of service life in late 2023 and has rented interim capacity on MeluXina; CASPIr is therefore both a roughly twentyfold-plus capability step over Kay's 665 TFlop/s by arithmetic on published figures and a service-model change, from a conventional queued cluster to a federated data platform with private cloud, containers, notebooks and community-based allocation. Cross-reference MeluXina for the interim host, Levente and DAEDALUS for cohort peers, JUPITER and Alice Recoque for the data-centric comparisons ICHEC itself makes; Kay is predecessor context, not a separate entry here.
+
+**Building blocks**
+
+- Tiered multi-petabyte storage core: Conceptually the core of the platform in ICHEC wording, holding the long-running data services, primarily environmental data sets, subsumed and modernised in the National Advanced Computing Service. Capacity beyond multi-petabyte, tier media, file system and bandwidth are unpublished.
+
+- Standard CPU compute modules: Mainstream computational science is the primary target audience. Processor, node count, cores and memory are unpublished; the CPU to GPU balance was set at 2022 proposal time and contractually defined in ICHEC wording.
+
+- Accelerated GPU nodes: For small to medium scale AI jobs and small-scale training and inference inside simulation workflows. Lower GPU density per node and lower memory per GPU than AI Factories; accelerator type and count unpublished, contention anticipated within year one.
+
+- High-memory nodes: A named module class beside CPU and GPU nodes, echoing Kay's 1.5 TiB high-memory partition in predecessor scope. CASPIr memory capacity per node is unpublished.
+
+- Private cloud gateway: Containerisation, complex workflows, Jupyter portal access and a processing-node role in the EuroHPC Federation Platform, EOSC and Data Spaces, details under review, beside conventional Slurm-style queueing.
+
+- Joint ownership and access: Co-owned University of Galway on behalf of the Irish Government and EuroHPC JU pro rata 65 to 35; national share runs the National Advanced Computing Service, JU share allocated by European competitive calls; community-based allocation planned.
+
+- Galway host, ICHEC operation, co-location site: University of Galway manages procurement with EuroHPC JU through competitive dialogue; ICHEC operates; deployment in a secure co-location data centre in Ireland, site adaptation gating the Q3 2027 estimate.
+
+- Kay predecessor and MeluXina interim estate: Kay baseline documented by ICHEC, 665 TFlop/s, partitions and 1 PiB Lustre, retired late 2023. Interim Irish service on MeluXina via LuxProvide; AIF IRL-Antenna separate, linking to French and Luxembourg AI Factories.
+
+**The piece that makes it special**
+
+The piece that makes CASPIr special is the inversion of the usual supercomputer diagram: storage is the core and compute is the satellite. ICHEC says conceptually the core of the platform will be its tiered multi-petabyte data storage, connected to CPU, GPU and high-memory modules and a private cloud gateway, and calls that best practice as found in JUPITER and Alice Recoque. For a mid-range 15-plus petaflops machine that is a deliberate bet that Ireland's bottleneck is data gravity, long-running environmental and other data services, digital-twin models and federated access, not peak flops; it is paired with an explicit refusal of large-scale AI scope, lower GPU density and memory per GPU than AI Factories, and a community-based allocation model. The second special piece is procurement as architecture: the shape and GPU share were contractually fixed in 2022, yet a competitive dialogue with suppliers, user council, roadshows and up to seven lighthouse projects is meant to stop the delivered configuration being constrained by the age of that design. Everything silicon-level remains open in sources read.
+
+**The architecture**
+
+The architecture, as published, is a data-centric specification rather than a chosen vendor design. Tiered multi-petabyte storage sits at the core; standard CPU, GPU-accelerated and high-memory compute modules and a private cloud gateway connect to it, in ICHEC's conceptual wording. Work arrives two ways: conventional HPC jobs through a queueing system such as Slurm, and modern orchestrated work through containerisation, complex workflows and portal-based Jupyter access, with the private cloud acting as a processing node in national and EU data federations. Allocation is architectural too: 65 percent national share for the National Advanced Computing Service, 35 percent EuroHPC JU share through European competitive calls, and a planned move to community-based rather than purely project-based allocation from the start of service in Q3 2027. AI scope is deliberately bounded: small-scale training and inference inside simulation and data-analysis workflows, small to medium AI jobs in ICHEC wording, with GPU contention anticipated within the first year and large-scale AI referred to AI Factory supercomputers. The overarching architecture and the GPU share of computing power were set at proposal time in 2022 and contractually defined, while a competitive dialogue of a minimum of two, possibly three rounds with suppliers, user-council participation, roadshows and up to seven lighthouse projects refines the final configuration so it is not constrained by the age of the original design. Everything below that level, vendor, processors, accelerators, node counts, memory, interconnect topology and bandwidth, storage tiers and capacity, facility power and cooling, measured performance, is unpublished in sources read and is not inferred from Kay, MeluXina, JUPITER or Alice Recoque.
+
+**How work flows through it**
+
+- Select and fund: EuroHPC selects Ireland as a mid-range host in June 2022; the October 2025 hosting agreement fixes Galway host, ICHEC operator and joint access in proportion to investment.
+
+- Procure by dialogue: Tender launched 27 March 2026, participation requests due 5 May 2026, then competitive dialogue, minimum two possibly three rounds, before tenders and contract award.
+
+- Stage data at the core: Tiered multi-petabyte storage holds national data services and workflow data; compute modules attach to the data rather than the reverse.
+
+- Allocate: 65 percent national share through the National Advanced Computing Service with community-based allocation, 35 percent through EuroHPC European competitive calls.
+
+- Compute: Slurm-style queued simulation, containerised workflows, Jupyter portal work and bounded small to medium AI run across CPU, GPU and high-memory modules.
+
+- Federate: The private cloud gateway acts as a processing node in EuroHPC Federation Platform, EOSC and Data Spaces; large AI goes to AI Factories, aided separately by AIF IRL-Antenna.
+
+**Inside the signature blocks (Level-2)**
+
+#### Data-centric storage core and compute modules (to be procured)
+
+**Internal organisation:** Internal organisation: published only at module-class level. Tiered multi-petabyte storage is the conceptual core; standard CPU nodes, accelerated GPU nodes, high-memory nodes and a private cloud gateway connect to it. The overarching architecture and the share of computing power from GPU-accelerated resources were set at proposal time in 2022 and contractually defined, and forward-looking characteristics are meant to keep balance and performance from being constrained by the original design's age. No vendor, processor, accelerator, node count, memory, interconnect, storage tier media, capacity, file system or bandwidth is published in sources read, and none is invented here. The competitive dialogue, minimum two possibly three rounds, with Users Council chair participation under confidentiality, HEI roadshows and up to seven lighthouse projects, is the mechanism that turns this envelope into a configuration; the March 2026 tender then evaluates offers and concludes a contract to acquire, deliver, install and maintain the system.
+
+**Trace:** 2022 proposal sets data-centric shape and GPU share contractually Dialogue: suppliers converge configuration over two to three dialogue rounds with user input Tender: candidates submit tenders after dialogue, best offer selected, contract concluded Install: system lands in a secure co-location data centre, site adaptation gating schedule Serve: Q3 2027 estimated service open, data services and compute modules around the storage core
+
+**Bottleneck relieved / created:** Bottleneck relieved: Ireland's post-Kay capacity and data-service gap, no national machine since late 2023, interim capacity rented on MeluXina, and data services needing modernisation inside one platform. Bottleneck created: specification and schedule risk; a 2022-fixed envelope delivered through 2026 dialogue for Q3 2027 service can age, GPU contention is anticipated within the first year, and the bounded AI scope pushes large training elsewhere by design.
+
+**Governing numbers:** Governing numbers: over 15 petaflops once deployed; up to EUR 25 million, 65 to 35 split; multi-petabyte tiered storage, exact capacity unpublished; two to three dialogue rounds, up to seven lighthouse projects; Q3 2027 service estimate. Node, memory, fabric and power numbers unpublished.
+
+**Sources:** Sources: ICHEC CASPIr procurement launch page read live, EuroHPC JU invitation to tender 27 March 2026 and hosting release 13 October 2025 read live, ICHEC hosting page, University of Galway release, Irish government procurement release.
+
+#### Kay predecessor estate, MeluXina interim and joint-access operation
+
+**Internal organisation:** Internal organisation: the estate CASPIr succeeds is documented first-hand by ICHEC. Kay, installed August 2018, 665 TFlop/s Linpack, comprised a 336-node cluster, each node 2x 20-core 2.4 GHz Intel Xeon Gold 6148 Skylake, 192 GiB RAM, 400 GiB local SSD, 100 Gbit OmniPath adaptor, 13,440 cores and 63 TiB distributed memory; 16 GPU nodes adding 2x NVIDIA Tesla V100 16GB PCIe each; 16 Xeon Phi 7210 Knights Landing nodes; 6 high-memory nodes at 1.5 TiB RAM; service nodes and Lustre on DDN SFA14k with 1 PiB capacity; queues DevQ, ProdQ, LongQ, GpuQ, PhiQ and ShmemQ with published node and walltime limits. Kay reached end of its five-year service life in late 2023; LuxProvide was selected by EU open tender to bridge on MeluXina, which currently provides compute and storage for the Irish Interim National HPC Service in ICHEC wording. None of Kay's or MeluXina's numbers is CASPIr's; they are baseline, interim host and operational template. CASPIr adds private cloud, containers, notebooks, federation and community allocation on top of that template.
+
+**Trace:** 2018 to late 2023 national service on documented partitions and queues Interim: LuxProvide MeluXina capacity carries the Irish Interim National HPC Service Procure: Galway and EuroHPC JU dialogue and tender while interim service continues Migrate: data services subsumed and modernised into the storage-centred platform Operate: ICHEC runs 65 percent national and 35 percent European access from Q3 2027 estimate
+
+**Bottleneck relieved / created:** Bottleneck relieved: continuity, an interim MeluXina service and a documented Kay service model mean users, allocations and data services persist across the hardware gap. Bottleneck created: expectation transfer and interim dependence; Kay's OmniPath, V100 and 1 PiB figures describe 2018 Galway, MeluXina's describe Luxembourg, and neither may be read as CASPIr specification, while every year of procurement extends rented capacity.
+
+**Governing numbers:** Governing numbers: Kay 665 TFlop/s, 336 plus 16 plus 16 plus 6 nodes, 13,440 cluster cores, 1 PiB Lustre, 100 Gbit OmniPath, ICHEC wording; CASPIr over 15 petaflops and EUR 25 million envelope. Interim MeluXina allocation size unpublished in sources read.
+
+**Sources:** Sources: ICHEC Kay infrastructure page and LuxProvide partnership page read live, ICHEC procurement launch interim-service wording, EuroHPC JU five-sites release 15 June 2022.
+
+**Down to the primitives (Level-3)**
+
+#### Data-centric core primitives (generic, design unpublished)
+
+Down to the primitives, CASPIr's core cannot be decomposed from a published design because none is published. The primitives below are the generic vocabulary a tiered-storage, CPU plus GPU plus high-memory, private-cloud system of this class is built from, labelled generic; parameters are unpublished and never invented.
+
+- Storage tier controllers and queues: Generic: queue pairs, DMA FSMs and ECC engines pace tiered multi-petabyte storage; media, capacity and bandwidth unpublished.
+
+- Accelerator compute arrays: Generic: dense multiplier arrays and adder trees for bounded AI and simulation offload; accelerator type and count unpublished.
+
+- Host CPU core clusters: Generic: pipelined cores with vector units run mainstream simulation and host accelerators; processor choice unpublished.
+
+- Memory controllers and queues: Generic: request FIFOs and bank schedulers pace host, high-memory and accelerator memory; capacities unpublished.
+
+- Interconnect NIC queues: Generic: descriptor and completion FIFOs with credit counters join storage and compute modules; fabric and topology unpublished.
+
+- Switch crossbars and arbiters: Generic: output mux trees over virtual-channel FIFOs with round-robin arbiters; switch count unpublished.
+
+- Cache SRAM banks: Generic: tag comparators and data SRAM banks serve cores and accelerators; capacities unpublished.
+
+- Scheduler and cloud control logic: Generic in service terms: partition queues, container orchestration and portal gateways divide access 65 to 35; CASPIr software stack beyond Slurm-style queueing and Jupyter wording unpublished.
+
+Every primitive role above is generic class vocabulary, not a CASPIr design fact; depths, widths and counts are unpublished in sources read.
+
+#### Kay predecessor primitives (documented)
+
+Down to the primitives, the documented predecessor shows the vocabulary ICHEC already operated. Parameters are Kay's from ICHEC wording, never CASPIr's.
+
+- Skylake CPU core clusters: Kay cluster and GPU and high-memory nodes: 2x 20-core 2.4 GHz Xeon Gold 6148 per node, 192 GiB RAM, 400 GiB local SSD, ICHEC wording.
+
+- V100 accelerator arrays: Kay GPU partition: 16 nodes, 2x Tesla V100 16GB PCIe each, 5,120 CUDA cores and 640 Tensor Cores per GPU in ICHEC wording.
+
+- Knights Landing Phi nodes: Kay Phi partition: 16 self-hosted Xeon Phi 7210 nodes, 64 cores at 1.3 GHz, 192 GiB RAM, 400 GiB SSD.
+
+- OmniPath NIC queues: Kay cluster nodes: 100 Gbit OmniPath network adaptor per node; queue depths and topology unpublished in source read.
+
+- High-memory node banks: Kay high-memory: 6 nodes, 1.5 TiB RAM and 1 TiB local SSD each, for shared-memory queue work.
+
+- Lustre storage tiers: Kay service and storage: Lustre filesystems on DDN SFA14k, 1 PiB capacity; tier internals unpublished.
+
+- Batch queue partitions: Kay queues DevQ 4 nodes 1 hour, ProdQ 80 nodes 72 hours, LongQ 1 node 144 hours, GpuQ, PhiQ, ShmemQ in ICHEC table.
+
+- Service and login nodes: Kay service nodes provide login, batch scheduling, management and networking in ICHEC wording.
+
+Predecessor parameters only; transferring any Kay primitive parameter to CASPIr would be a scope error.
+
+**Down to the gates (Level-4)**
+
+#### Data-centric core gates and transistors (textbook-standard)
+
+Down to the gates, the generic primitives bottom out at standard cells, textbook-standard and labelled as such, because CASPIr silicon is unchosen in sources read. Memory signalling, SerDes, optics, PLLs, regulators, storage media and cooling are analogue or device-level and are named, not decomposed.
+
+- Multiplier and adder datapaths: Textbook-standard: multiplier arrays and adder trees of full adders, XOR, AND and OR gates, with D flip-flop pipeline registers.
+
+- Core pipeline registers: Textbook-standard: D flip-flops of two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes, sense amplifiers and tag comparators.
+
+- FIFO and queue logic: Textbook-standard: register or SRAM arrays with pointer counters and full and empty comparators.
+
+- Crossbar mux trees: Textbook-standard: transmission-gate muxes, two transistors per input leg, or NAND and NOR trees, over input FIFOs.
+
+- Arbiter priority encoders: Textbook-standard: priority-encoder gate trees with round-robin counters and grant FSMs.
+
+- Credit counters: Textbook-standard: up and down counters with comparators gating transmission when credits exhaust.
+
+- Storage ECC and DMA FSMs: Textbook-standard: XOR gate trees, finite-field multiplier arrays, state registers and address adders; flash and disk media below the floor.
+
+Leaf-cell counts, NAND2 four transistors, transmission-gate mux two per leg, DFF roughly 20 to 28, 6T SRAM cell, are textbook-standard primer values, not CASPIr measurements.
+
+#### Predecessor and facility gates and transistors (textbook-standard)
+
+Down to the gates, Kay-class primitives and the facility layer bottom out at the same standard cells, textbook-standard labelled. Skylake, V100, Knights Landing and OmniPath internals are platform scope; power, cooling and optics stop above the gate floor.
+
+- Vector datapaths: Textbook-standard: multiplier arrays and adder trees of full adders with pipeline registers, platform scope for Kay CPUs and GPUs.
+
+- Tag comparators and CAM logic: Textbook-standard: XOR match logic per bit feeding matchlines, SRAM cells beneath, in caches and translation structures.
+
+- Memory controller queues: Textbook-standard: SRAM request FIFOs, bank-scheduler priority encoders, ECC XOR trees; signalling analogue.
+
+- NIC congestion logic: Textbook-standard: credit counters, queue-depth comparators and congestion FSMs pacing OmniPath-class links.
+
+- Storage ECC engines: Textbook-standard: XOR gate trees and finite-field multiplier arrays over stripes; media cells below the floor.
+
+- Scheduler service logic: Software queues and priority computation on host cores, gates only through the cores that run them.
+
+- Power and cooling control: Sensor comparators and controller FSMs at logic level; regulators, pumps and coolant loops analogue and mechanical, CASPIr parameters unpublished.
+
+- Clock and reset distribution: Textbook-standard: buffer trees and synchroniser flip-flops; PLLs analogue, named not decomposed.
+
+Transistor counts are textbook-standard primer values; analogue parts stop above the gate floor and no count is a CASPIr or Kay measurement.
+
+**Key numbers**
+
+- Status: planned, not operational in sources read; host selected 15 June 2022, hosting agreement October 2025, tender launched 27 March 2026, participation requests due 5 May 2026, service estimated Q3 2027 subject to supply chains and site adaptation
+
+- Performance: over 15 petaflops, 15 million billion operations per second, once deployed in EuroHPC wording; no measured result or TOP500 row in sources read
+
+- Architecture: data-centric, tiered multi-petabyte storage core connected to CPU, GPU and high-memory modules and a private cloud gateway, ICHEC wording
+
+- Site and operator: University of Galway host, ICHEC operator, secure co-location data centre facility in Ireland in tender wording; exact facility unpublished
+
+- Money and split: up to EUR 25 million acquisition budget, 65 percent Ireland, 35 percent EuroHPC JU from the Digital Europe Programme; a government release citing EUR 20M awarded by EuroHPC JU is kept as a separate disputed scope
+
+- Access: jointly managed in proportion to investment; 65 percent National Advanced Computing Service, 35 percent European competitive calls; community-based allocation planned from service start
+
+- AI scope: small-scale training and inference in simulation workflows, small to medium AI jobs; large-scale AI referred to AI Factories; GPU contention anticipated in year one
+
+- Predecessor: Kay installed August 2018, 665 TFlop/s Linpack, 336 cluster nodes plus GPU, Phi and high-memory partitions, 1 PiB Lustre, end of service life late 2023, ICHEC wording
+
+- Interim: Irish Interim National HPC Service on MeluXina via LuxProvide until CASPIr deploys; AIF IRL-Antenna is a separate AI Factory Antenna scope
+
+- Unpublished: vendor, contract award, processors, accelerators, node count, memory, interconnect, storage capacity and tiers, power, cooling, measured performance
+
+- Year shown is the 2026 procurement-launch year, not an operational year; Q3 2027 is an ICHEC estimate, not a commitment
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: data-centric inversion, tiered multi-petabyte storage as the conceptual core with CPU, GPU, high-memory and private-cloud modules around it; bounded AI scope with large-scale training explicitly referred to AI Factories; private-cloud federation node with containers, workflows and Jupyter beside Slurm-style queueing; community-based allocation and 65 to 35 joint ownership built into the service; competitive-dialogue procurement with lighthouse projects to refresh a 2022-fixed envelope. Limits and tradeoffs: no vendor, design, contract award, measured performance or firm operating date published in sources read, Q3 2027 is an estimate gated by supply chains and site adaptation; GPU contention anticipated within year one; over 15 petaflops is a specification floor, not a ranked result, and modest beside exascale cohort-mates; Ireland depends on interim MeluXina capacity until deployment. Lineage: descended from Kay at Galway and the interim LuxProvide MeluXina service, selected in the June 2022 EuroHPC cohort beside JUPITER, DAEDALUS, Levente and EHPCPL, architecturally aligned by ICHEC's own comparison with JUPITER and Alice Recoque data-centric deployments. One-line summary: CASPIr is Ireland's planned data-centric EuroHPC mid-range system at Galway, over 15 petaflops and up to EUR 25 million, in competitive-dialogue procurement since March 2026 for estimated Q3 2027 service.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: planned and in procurement, not operational in sources read; host selected June 2022, hosting agreement October 2025, tender 27 March 2026, participation deadline 5 May 2026, competitive dialogue to follow in that wording, no contract award found in search; Q3 2027 service is an ICHEC estimate subject to supply chains and site adaptation, Galway wording planned in service in 2027. Name expansion: Computational Analysis and Simulation Platform for Ireland in ICHEC procurement and government wording against Computation Analysis and Simulation Platform and Computation, Analysis, Simulation Platform variants in EuroHPC wording; acronym CASPIr stable, capitalisation CASPir once in Galway themes wording. Performance: over 15 petaflops specification in EuroHPC wording, 15 petaflops flat in secondary wording, no measured result. Money: up to EUR 25 million acquisition, 65 Ireland 35 EuroHPC JU, in tender wording against EUR 20M awarded by EuroHPC JU in government wording and secondary EUR 60 million class figures for hardware plus operations over five years; scopes never merged, five-year collaboration agreement in Galway wording kept separate from acquisition budget. AI wording: small-scale training and inference in tender wording against interference in hosting-release wording, treated as a published-wording variant, ICHEC small to medium AI jobs governs scope. Counts: 11 EuroHPC supercomputers procured in October 2025 background against 12 in March 2026 wording, date scopes; one of 31 EuroHPC-funded supercomputers in Galway wording is its own scope. Predecessor: Kay 665 TFlop/s Linpack ICHEC wording, 665 teraflops secondary, commissioned and installed August 2018, end of five-year service life late 2023 and decommissioned November 2023 secondary wording. Ecosystem: AIF IRL-Antenna and French and Luxembourg AI Factories are separate from CASPIr capacity; MeluXina interim is rented capacity, not CASPIr hardware. Unpublished: vendor, award, processors, accelerators, nodes, memory, interconnect, storage capacity and tiers, scheduler beyond Slurm-style wording, power, cooling, facility identity, measured performance.
+
+**Fact records**
+
+104 fact records appended to fact-records.json in the same run ({'disputed': 21, 'verified': 76, 'unverifiable': 7}); sources read live: ICHEC procurement launch, EuroHPC JU tender and hosting releases, ICHEC hosting and Kay pages, EuroHPC five-sites release, ICHEC LuxProvide partnership, Irish government release, University of Galway release; search-extracted Data Center Dynamics and Irish Times scopes kept separate.
+
+### HammerHAI — Germany's First EuroHPC AI Factory: GB200 NVL4 System at HLRS Stuttgart (contract 2026, operation early 2027)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+HammerHAI, Hybrid and Advanced Machine Learning Platform for Manufacturing, Engineering, and Research, is Germany's first EuroHPC AI Factory, selected in December 2024, opened as a service in April 2025 on existing consortium infrastructure, and contracted on 16 March 2026 for a new standalone AI-optimised supercomputer at the High-Performance Computing Center Stuttgart, HLRS. HPE manufactures and installs it on the liquid-cooled NVIDIA GB200 NVL4 architecture: EuroHPC technical information lists 215 GB200 NVL-4 compute nodes with 860 B200 Blackwell GPUs, two 72-core Grace CPUs, 744 GB HBM3e, 940 GB LPDDR5X and 30 TB NVMe per node, 10 PB VAST Data DASE storage, NVIDIA Quantum-X800 InfiniBand at 800 Gbit/s and Spectrum-X 800 Gigabit Ethernet, plus nine Axelera AI AIPU nodes expected in 2027 and custom L4 and RTX A1000 nodes. Peak AI inference performance is stated as 15 exaflops in the technical table and more than 15 exaflops in contract releases; datatype and measured performance are unpublished in sources read. Delivery was scheduled for the second quarter of 2026 with operation in the second half of 2026 in March 2026 wording, while a later HLRS release schedules operation in early 2027, so this entry treats the machine as contracted and not yet operational in sources read. The budget is EUR 55 million for acquisition, delivery, installation and maintenance, funded 50 percent by EuroHPC JU through Digital Europe and 50 percent by German federal and Baden-Wuerttemberg ministries. Access is free to eligible European users and jointly allocated in proportion to investment, aimed first at startups, SMEs and industry in engineering, manufacturing, automotive and mobility, with a cloud-native stack, Slurm, Kubernetes and HPE Morpheus Enterprise as control plane.
+
+Why it matters: HammerHAI is the first new standalone supercomputer procured under the EuroHPC AI Factories initiative in HammerHAI wording, and the point where the wiki's EuroHPC sequence turns from general HPC systems to AI factories as architecture. Earlier entries cover JUPITER as Europe's first exascale system and JAIF centred on it, Leonardo, MareNostrum 5, LUMI, MeluXina and the mid-range cohort; HammerHAI instead pairs a dense Grace-Blackwell training and inference core with a small Axelera in-memory-compute inference partition, disaggregated storage, dual fabrics and a service model built for startups and SMEs who would otherwise rent commercial cloud. Its special architectural bet is therefore not a new chip but a sovereign AI platform shape: cloud-native access and expert support wrapped around rack-scale accelerated nodes, operated in Germany under EU data rules, free to eligible users, and tuned to engineering and manufacturing simulation plus AI rather than only foundation-model training. Cross-reference JUPITER and Alice Recoque for exascale peers, Alps and Arrhenius for Grace Hopper systems, CASPIr for the contrasting data-centric mid-range design that explicitly sends large AI to factories like this one.
+
+**Building blocks**
+
+- GB200 NVL4 compute core: 215 liquid-cooled nodes, each two Grace CPUs and four B200 Blackwell GPUs, 860 GPUs total in EuroHPC wording. The training and large inference engine for medium and large-scale AI.
+
+- Node memory and NVMe hierarchy: 744 GB HBM3e, 940 GB LPDDR5X and 30 TB NVMe per node as published. HBM for GPU working sets, LPDDR for Grace host memory, NVMe for local staging; bandwidths for this installation unpublished.
+
+- Dual 800-class fabrics: Quantum-X800 InfiniBand 800 Gbit/s and Spectrum-X 800 Gigabit Ethernet. Scale-out collectives, storage and service traffic roles are not separated in sources read; topology unpublished.
+
+- VAST Data DASE storage: 10 PB disaggregated shared-everything storage, unified data platform for AI and HPC. In VAST wording, stateless storage compute reaches shared flash enclosures and metadata, any endpoint serving any request.
+
+- Axelera AI AIPU partition: Nine nodes, one Axelera AI processing unit each, delivery expected 2027. AI-optimised inference engines from Netherlands-based Axelera; AIPU generation for HammerHAI unpublished.
+
+- Custom L4 and RTX A1000 nodes: 13 NVIDIA L4 Tensor Core GPUs with 24 GB memory and five RTX A1000 large-memory nodes with 4 TB memory in EuroHPC table wording. Roles and exact grouping unpublished.
+
+- Cloud-native control plane: Ubuntu 24.04, HPE Morpheus Enterprise provisioning and governance, Slurm node isolation and large training, Kubernetes dynamic workloads, NVIDIA AI Enterprise and fabric managers.
+
+- AI Factory services and governance: HLRS-led consortium, expert consulting, training, LLM inference, secure collaboration, GDPR and AI Act support, free eligible access, joint allocation by investment, HLRS III move later.
+
+**The piece that makes it special**
+
+The piece that makes HammerHAI special is the factory shape around familiar silicon. The GB200 NVL4 node is a known Grace plus Blackwell building block, but HammerHAI wraps 215 of them in a sovereign, cloud-native service with disaggregated DASE storage, dual fabrics, Slurm and Kubernetes side by side, expert concierge support, and free joint allocation for startups and SMEs, then adds a small Axelera AIPU inference partition as a European accelerator path inside an NVIDIA-core system. That heterogeneity plus service layer is the architecture: large training and inference on B200s, smaller or efficiency-sensitive inference potentially on AIPUs, custom L4 and large-memory nodes for odd jobs, all presented as a commercial-cloud alternative operated in Germany under EU rules. The second special piece is timing honesty: the factory has served users since April 2025 on existing infrastructure while its flagship machine slipped from H2 2026 operation wording to early 2027, so service and silicon are deliberately decoupled.
+
+**The architecture**
+
+The architecture is a two-speed AI factory. The main speed is the GB200 NVL4 core: two Grace CPUs feed four B200 GPUs per node, HBM3e holds the working set, LPDDR5X holds host and spill data, local NVMe stages datasets and checkpoints, and Quantum-X800 InfiniBand scales collectives across 215 nodes while Spectrum-X Ethernet carries the second 800-class network role. VAST DASE separates storage compute from flash enclosures so any storage endpoint can serve data from one shared namespace, in VAST architecture wording, feeding training and inference without sharding datasets by server. Work enters through a cloud-native stack rather than only batch queues: Morpheus Enterprise provisions and governs, Slurm isolates nodes for large training jobs, Kubernetes runs dynamic services, and pre-trained models, containerised environments, LLM inference services and expert consulting lower the onboarding cost for SMEs. The second speed is heterogeneity at the edge of the core: Axelera AIPU nodes for AI-optimised inference, L4 GPUs and large-memory RTX A1000 nodes for custom roles, so small inference, visualisation, data preparation or memory-heavy work need not occupy B200 nodes. Governance is part of the architecture: EuroHPC and HammerHAI jointly allocate in proportion to investment, access is free to eligible European users, and secure collaboration, data governance, GDPR and AI Act adherence are stated design goals. Unpublished in sources read: rack count, topology and bisection, NIC count per node, NVLink domain details for this installation, power and cooling capacity, storage bandwidth and IOPS, Axelera AIPU generation, measured training or inference performance, and any TOP500 or MLPerf result.
+
+**How work flows through it**
+
+- Onboard: Startups, SMEs, industry and researchers enter through HammerHAI consulting, training and early onboarding, with datasets and workflows prepared before the machine opens.
+
+- Allocate: EuroHPC JU and HammerHAI jointly allocate access in proportion to investment; eligible European access is free of charge in contract wording.
+
+- Provision: Morpheus Enterprise and the cloud-native stack provision containers, models and environments; Slurm isolates large training, Kubernetes runs dynamic services.
+
+- Stage data: Datasets land in 10 PB VAST DASE shared storage and node NVMe, then stream into Grace LPDDR5X and B200 HBM3e working sets.
+
+- Compute: 215 GB200 NVL4 nodes train and infer across Quantum-X800 InfiniBand; Axelera, L4 and large-memory partitions take custom inference and memory-heavy roles.
+
+- Serve and govern: LLM inference services, secure collaboration, GDPR and AI Act support and expert lifecycle help turn allocations into deployed industrial AI.
+
+**Inside the signature blocks (Level-2)**
+
+#### GB200 NVL4 core with dual fabrics and DASE storage
+
+**Internal organisation:** Internal organisation: EuroHPC publishes the node recipe, 215 nodes, two 72-core Grace CPUs, four B200 GPUs, 744 GB HBM3e, 940 GB LPDDR5X, 30 TB NVMe, and the system recipe, Quantum-X800 InfiniBand plus Spectrum-X Ethernet at 800 class, 10 PB VAST DASE, liquid cooling, HPE manufacture and installation. HPE platform wording describes GB200 NVL4 by HPE as four Blackwell GPUs and two Grace CPUs on a single board, two Grace Blackwell superchips with a PCB hard bridge forming a single NVLink domain; that is platform scope, not a HammerHAI-measured topology. VAST DASE in vendor wording disaggregates storage compute from NVMe enclosures, keeps metadata and state on shared storage, and lets any endpoint serve any request without cache-coherence chatter. HammerHAI-specific rack count, switch topology, NICs per node, storage bandwidth, power and measured performance are unpublished in sources read.
+
+**Trace:** Slurm or Kubernetes job provisioned through Morpheus with containerised model and data references Stage: DASE storage serves dataset shards to node NVMe and Grace memory Load: Weights and activations populate B200 HBM3e across four GPUs per node Scale: Gradient or tensor collectives cross Quantum-X800 InfiniBand between 215 nodes Checkpoint: State writes back through local NVMe to shared DASE namespace for restart and sharing
+
+**Bottleneck relieved / created:** Bottleneck relieved: access to medium and large-scale AI compute without commercial cloud data-sovereignty exposure, plus storage sharding pain through shared-everything DASE. Bottleneck created: concentration risk in one vendor core and fabric, schedule risk shown by H2 2026 to early 2027 operation wording, and unpublished topology, power and measured performance that prevent independent efficiency judgement.
+
+**Governing numbers:** Governing numbers: 215 nodes, 860 B200 GPUs, 430 Grace CPUs by arithmetic, 744 GB HBM3e and 940 GB LPDDR5X and 30 TB NVMe per node, 10 PB storage, 800 Gbit/s InfiniBand and 800 Gigabit Ethernet, 15 or more than 15 exaflops peak AI inference depending on source wording. Topology, bandwidth per GPU and power unpublished.
+
+**Sources:** Sources: EuroHPC JU Germany AI Factory technical page and 16 March 2026 contract release read live, HLRS and HammerHAI contract releases, HPE sovereign AI release, HPE GB200 NVL4 platform material search-extracted, VAST DASE architecture pages search-extracted.
+
+#### Axelera AIPU partition, custom nodes and factory service layer
+
+**Internal organisation:** Internal organisation: the heterogeneous fringe is small and explicitly later. EuroHPC lists nine Axelera AI nodes with one AIPU each and delivery expected in 2027, described in contract wording as a partition based on AI-optimised inference engines and hardware accelerators from Netherlands-based Axelera AI. Axelera documentation in general describes AIPUs as purpose-built neural-network inference chips using in-memory compute, matrix-vector multiplication inside SRAM arrays where weights are stored, with Metis and Europa generations; HammerHAI's AIPU generation, TOPS, memory and host interface are unpublished and are not inferred. Custom nodes list 13 L4 GPUs at 24 GB and five RTX A1000 large-memory nodes at 4 TB, grouping and roles unpublished. Around the hardware, the factory opened in April 2025 with test access on partner systems, LLM inference, training, consulting and ethics and risk support, coordinated by HLRS with LRZ, GWDG, KIT and SICOS BW and partnered with EPCC through the UK Antenna.
+
+**Trace:** Expert consulting matches workload to B200 core, AIPU inference, L4 or large-memory partition Prepare: Data preparation, model optimisation and cost estimation with HammerHAI specialists Infer: Small or efficiency-sensitive inference routed to AIPU or L4 path when available Scale up: Successful pilots move to GB200 NVL4 training or large inference under Slurm or Kubernetes Deploy: Governance, GDPR and AI Act support carry the model toward industrial use
+
+**Bottleneck relieved / created:** Bottleneck relieved: forcing every job onto scarce B200 nodes and forcing SMEs to self-serve complex HPC onboarding. Bottleneck created: a nine-AIPU partition arriving in 2027 is a pilot-scale European path, not a second core, and unpublished AIPU generation and custom-node roles limit reproducibility.
+
+**Governing numbers:** Governing numbers: 9 AIPU nodes, 1 AIPU per node, delivery expected 2027; 13 L4 GPUs, 24 GB memory; 5 RTX A1000 large-memory nodes, 4 TB memory in table wording; factory opened April 2025, 19 AI Factories and 13 Antennas in March 2026 wording. AIPU TOPS and power unpublished for HammerHAI.
+
+**Sources:** Sources: EuroHPC Germany technical page, EuroHPC and HLRS contract releases, HLRS NVIDIA Inception release with early 2027 operation wording, Axelera hardware overview search-extracted for general AIPU scope only.
+
+**Down to the primitives (Level-3)**
+
+#### GB200 NVL4 and fabric primitives
+
+Down to the primitives, the published node and fabric decompose into standard accelerated-system vocabulary. Parameters are HammerHAI-published counts where given; internal queue depths, NVLink widths for this installation and switch radix are unpublished.
+
+- Blackwell tensor-core arrays: B200 multiplier arrays and adder trees execute dense and sparse AI math; 860 GPUs published, per-GPU HammerHAI clocks unpublished.
+
+- Grace CPU core clusters: Two 72-core Grace CPUs per node run host, data loading and simulation coupling; core internals are platform scope.
+
+- HBM3e SRAM and DRAM banks: 744 GB HBM3e per node in EuroHPC wording holds weights and activations; stack count and bandwidth for HammerHAI unpublished.
+
+- LPDDR5X memory controllers: 940 GB per node with request queues and ECC pace Grace host memory; channel parameters unpublished.
+
+- NVMe queues and DMA: 30 TB local NVMe per node with submission and completion queues stages datasets and checkpoints; device count unpublished.
+
+- InfiniBand NIC queues and credits: Quantum-X800 800 Gbit/s endpoints use descriptor FIFOs, credit counters and congestion FSMs; NICs per node unpublished.
+
+- Switch crossbars and arbiters: Quantum-X800 and Spectrum-X switches are output mux trees over virtual-channel FIFOs with arbiters; topology and radix unpublished.
+
+- DASE storage controllers: Stateless storage compute, NVMe-oF queues, erasure-coding XOR engines and shared metadata in VAST architecture wording; HammerHAI bandwidth unpublished.
+
+Primitive roles are system vocabulary; only counts and capacities above are HammerHAI facts, the rest is labelled platform or generic scope.
+
+#### AIPU, custom-node and control-plane primitives
+
+Down to the primitives, the heterogeneous fringe and service layer use inference-accelerator and scheduler vocabulary. Axelera general architecture is labelled general; HammerHAI AIPU generation is unpublished.
+
+- In-memory compute SRAM arrays: General Axelera AIPU scope: matrix-vector multiplication inside SRAM arrays where weights are stored; HammerHAI generation unpublished.
+
+- AIPU core controllers: General scope: AI cores share on-chip SRAM under host control; HammerHAI core count unpublished, nine AIPUs total published.
+
+- L4 tensor datapaths: 13 L4 GPUs with 24 GB memory for custom inference roles; clocks and node grouping unpublished.
+
+- Large-memory node banks: Five RTX A1000 large-memory nodes, 4 TB memory in table wording; memory type split unpublished.
+
+- Scheduler partition queues: Slurm queues isolate nodes for large training; Kubernetes controllers reconcile dynamic workloads; queue policy unpublished.
+
+- Provisioning FSMs and registries: Morpheus Enterprise automated provisioning, governance and lifecycle management in contract wording; internals proprietary.
+
+- Fabric telemetry counters: Unified Fabric Manager and NetQ visibility in HPE wording; counter depths unpublished.
+
+- Liquid-cooling control loops: Direct liquid cooling in HPE wording with sensor comparators and controller FSMs; coolant capacity and power unpublished.
+
+No AIPU TOPS, custom-node role or control-plane internal parameter is claimed for HammerHAI beyond published counts.
+
+**Down to the gates (Level-4)**
+
+#### GB200 core gates and transistors (textbook-standard)
+
+Down to the gates, Grace, Blackwell, memory, NIC and switch primitives bottom out at standard cells, textbook-standard labelled, because no HammerHAI gate-level structure is published. HBM and LPDDR signalling, SerDes, optics, PLLs, regulators and cooling are analogue or device-level and are named, not decomposed.
+
+- Tensor multiplier arrays: Textbook-standard: multiplier arrays and adder trees of full adders, XOR, AND and OR gates, with D flip-flop pipeline registers.
+
+- CPU pipeline registers: Textbook-standard: D flip-flops of two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes, sense amplifiers and tag comparators.
+
+- Queue FIFOs: Textbook-standard: register or SRAM arrays with pointer counters and full and empty comparators for NIC, NVMe and scheduler queues.
+
+- Crossbar mux trees: Textbook-standard: transmission-gate muxes, two transistors per input leg, or NAND and NOR trees, over input FIFOs.
+
+- Arbiter priority encoders: Textbook-standard: priority-encoder gate trees with round-robin counters and grant FSMs.
+
+- Credit and congestion counters: Textbook-standard: up and down counters with comparators and threshold FSMs pacing InfiniBand and Ethernet links.
+
+- Erasure-coding XOR trees: Textbook-standard: XOR gate trees and finite-field multiplier arrays for DASE data protection; flash media below the floor.
+
+Leaf-cell counts, NAND2 four transistors, transmission-gate mux two per leg, DFF roughly 20 to 28, 6T SRAM cell, are textbook-standard primer values, not HammerHAI measurements.
+
+#### AIPU and service-layer gates and transistors (textbook-standard)
+
+Down to the gates, in-memory compute and control primitives bottom out at SRAM cells, sense and match logic and standard cells, textbook-standard labelled. Axelera proprietary cell design and HammerHAI AIPU generation are unpublished.
+
+- SRAM weight arrays: Textbook-standard: 6T SRAM cells store weights; general AIPU scope computes matrix-vector products in or near those arrays.
+
+- Sense and accumulation logic: Textbook-standard: sense amplifiers, comparator trees and adder trees accumulate partial products; proprietary AIPU circuitry unpublished.
+
+- Vector and control datapaths: Textbook-standard: multiplier arrays, barrel shifters, FSM controllers and pipeline registers around inference cores.
+
+- Host interface queues: Textbook-standard: descriptor FIFOs, DMA address adders and interrupt FSMs; HammerHAI AIPU interface unpublished.
+
+- Scheduler service logic: Software queues and priority computation on host cores, gates only through the cores that run them.
+
+- Telemetry comparators: Textbook-standard: counter registers and threshold comparators feeding fabric and cooling controllers.
+
+- Power and cooling control: Sensor comparators and controller FSMs at logic level; regulators, pumps and coolant loops analogue and mechanical.
+
+- Clock and reset distribution: Textbook-standard: buffer trees and synchroniser flip-flops; PLLs analogue, named not decomposed.
+
+Transistor counts are textbook-standard primer values; analogue parts stop above the gate floor and no count is a HammerHAI or Axelera measurement.
+
+**Key numbers**
+
+- Status: AI Factory opened April 2025 on existing infrastructure; new supercomputer contracted 16 March 2026, delivery scheduled Q2 2026, operation H2 2026 in March wording and early 2027 in later HLRS wording; not operational in sources read
+
+- Selection: Germany's first AI Factory, selected December 2024; one of 19 AI Factories and 13 Antennas in March 2026 wording
+
+- Compute: 215 NVIDIA GB200 NVL-4 nodes, 860 B200 GPUs, 2 Grace CPUs at 72 cores each per node, EuroHPC technical table
+
+- Node memory and storage: 744 GB HBM3e, 940 GB LPDDR5X, 30 TB NVMe local storage per node, EuroHPC wording; platform baseline figures differ and are kept separate
+
+- Performance: 15 exaflops peak AI inference in technical table, more than 15 exaflops in contract releases; datatype, training peak and measured results unpublished in EuroHPC and HLRS sources read
+
+- Storage: 10 PB VAST Data DASE unified data platform
+
+- Network: NVIDIA Quantum-X800 InfiniBand 800 Gbit/s and NVIDIA Spectrum-X 800 Gigabit Ethernet; topology unpublished
+
+- Heterogeneous partitions: 9 Axelera AI AIPU nodes, one AIPU each, delivery expected 2027; 13 NVIDIA L4 GPUs at 24 GB and 5 RTX A1000 large-memory nodes at 4 TB in table wording
+
+- Software: Ubuntu 24.04, HPE Morpheus Enterprise, Slurm, Kubernetes, NVIDIA AI Enterprise, Unified Fabric Manager and NetQ in vendor wording
+
+- Money: EUR 55 million acquisition, delivery, installation and maintenance, 50 percent EuroHPC JU Digital Europe, 50 percent German federal and Baden-Wuerttemberg ministries; wider factory budget figures kept separate
+
+- Site and consortium: HLRS Stuttgart host and coordinator, LRZ, GWDG, KIT, SICOS BW partners, EPCC UK Antenna partner; later HLRS III move after transition
+
+- Year shown is the 2026 contract year, not an operational year
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: sovereign cloud alternative, medium and large AI operated in Germany under EU rules with free eligible access; factory-before-flagship, services from April 2025 on existing infrastructure while the standalone machine is contracted later; heterogeneous inference fringe, Axelera AIPUs plus L4 and large-memory nodes beside an 860-B200 core; dual control planes, Slurm isolation and Kubernetes dynamics under Morpheus governance; disaggregated DASE storage feeding both AI and HPC from one namespace. Limits and tradeoffs: operation wording slipped from H2 2026 to early 2027 and AIPUs arrive 2027, so the full shape is not yet present in sources read; peak inference exaflops without datatype or measured results cannot be compared with HPC Linpack or training throughput; topology, power, storage bandwidth and AIPU generation unpublished; EUR 55 million system budget sits inside wider factory funding scopes that must not be merged. Lineage: selected in the first seven AI Factories in December 2024 beside BSC AIF, IT4LIA, LUMI AIF, Meluxina-AI, MIMER and Pharos, Germany's first factory with JAIF as the second centred on JUPITER, descended from HLRS consortium infrastructure and aimed at engineering, manufacturing, automotive and mobility AI. One-line summary: HammerHAI is Germany's first EuroHPC AI Factory at HLRS Stuttgart, a contracted 215-node GB200 NVL4 system with 860 B200s, 10 PB DASE storage and a later Axelera partition, scheduled for early 2027 operation in latest HLRS wording.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: factory opened April 2025 on existing infrastructure; new supercomputer contracted 16 March 2026; delivery Q2 2026 and operation H2 2026 in March wording against operation early 2027 in later HLRS Inception wording, treated as schedule slip, not operational in sources read; Axelera nodes delivery expected 2027. Performance: 15 exaflops peak AI inference in EuroHPC technical table against more than 15 exaflops in contract and HPE wording and approximately 8 exaflops training plus 15 inference in NVIDIA ISC secondary wording; datatype and measured performance unpublished in primary sources read. Node memory: EuroHPC 744 GB HBM3e and 940 GB LPDDR5X per node against GB200 NVL4 platform baseline 768 GB and 960 GB in secondary and vendor-platform wording; HammerHAI table governs this entry. Money: EUR 55 million system acquisition, delivery, installation and maintenance, 50 and 50 funding, against wider AI Factory budget figures such as EUR 85 million in secondary selection tables and EUR 1.5 billion first-seven programme scope; never merged. Counts: 19 AI Factories and 13 Antennas in March 2026 wording against first seven selected December 2024, date scopes. Custom nodes: 13 L4 GPUs and five RTX A1000 large-memory nodes wording leaves grouping and whether 4 TB is per node or total ambiguous; recorded as table wording. AIPU: generation, TOPS, memory and interface for HammerHAI unpublished; Axelera Metis, Europa and Titania figures are general vendor scope only. Unpublished: rack count, topology, NICs per node, NVLink installation details, power, cooling capacity, storage bandwidth, scheduler policy, measured performance, TOP500 or MLPerf results.
+
+**Fact records**
+
+91 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 64, 'unverifiable': 10}); DISCOVER+ADD run, backlog was empty, discovered HammerHAI, IT4LIA, MIMER, backlog after IT4LIA, MIMER.
+
+### IT4LIA — Italy's EuroHPC AI Factory: GB200 NVL4 System at CINECA Bologna (contract 2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+IT4LIA is Italy's EuroHPC AI Factory, selected in December 2024 among the first seven AI Factories, coordinated and hosted by CINECA at the DAMA Tecnopolo of Bologna with Austria and Slovenia, and providing services since April 2025 through existing infrastructure, in particular the Leonardo supercomputer. On 22 April 2026 EuroHPC JU signed a procurement contract with E4 Computer Engineering as integrator and Dell Technologies as manufacturer for a new AI-optimised supercomputer: liquid-cooled NVIDIA GB200 NVL4 architecture combining Grace CPUs with Blackwell GPUs, scaling through Quantum-X800 InfiniBand, a VAST Data platform as unified data layer, and a dedicated European inference partition with Axelera AI accelerators complemented by SiPearl CPUs. E4 states over 2,000 nodes and 8,000 GPUs; EuroHPC's contract release publishes no node or GPU count. Expected peak AI inference performance is more than 160 exaflops, datatype and measured performance unpublished in sources read. The system budget is EUR 290 million for acquisition, delivery, installation and maintenance, funded 50 percent by EuroHPC JU through Digital Europe and co-financed by Italy's Ministry of University and Research; wider factory totals of about EUR 420 to 430 million are separate scopes. No operation date for the new machine is published in the primary sources read, and June 2026 wording still calls it future infrastructure, so this entry treats it as contracted, not operational. Around it sits a compute continuum of Leonardo, its LISA AI upgrade, the GAIA cloud and MEGARIDE in Naples, plus vertical services in agritech, cybersecurity, meteorology and climate, and manufacturing.
+
+Why it matters: IT4LIA is the largest of the first-seven AI Factory systems by stated budget and inference peak in this wiki's cohort, an order of magnitude beyond HammerHAI's 215 nodes, and it tests whether a public factory can operate hyperscale-class AI capacity as a sovereign service. Its architecture is deliberately two-track: a mainstream Grace plus Blackwell core for scale, and a European Axelera plus SiPearl inference partition kept inside the same machine so European silicon gets production workloads, users and feedback rather than a demonstration corner. It also layers the new system onto a working estate, Leonardo and LISA for training, GAIA for cloud and data, MEGARIDE in Naples, so the factory was already allocating GPU hours while the flagship was still in procurement. The open questions are the unpublished ones: exact node and GPU counts in EuroHPC wording, storage capacity, fabric topology, power, the European partition's size and chip generations, and any operation date. Until those publish, the honest entry is a contracted design with a service already running around it.
+
+**Building blocks**
+
+- GB200 NVL4 compute core: Over 2,000 liquid-cooled nodes and 8,000 Blackwell GPUs in E4 wording, Dell PowerEdge XE8712 servers in Dell wording. The training, fine-tuning and large inference engine.
+
+- Grace host and memory hierarchy: Grace CPUs host each node beside the GPUs. Dell's general XE8712 platform lists two 72-core Grace, 480 GB LPDDR5X per CPU, 192 GB HBM3e per GPU; IT4LIA node figures unpublished.
+
+- Quantum-X800 InfiniBand fabric: Scales the NVL4 nodes for collective communication in EuroHPC wording. Topology, radix and per-node port counts unpublished in contract sources.
+
+- VAST Data unified layer: VAST Data platform enabling a unified data layer for AI workloads in EuroHPC wording. IT4LIA capacity, bandwidth and protocol mix unpublished.
+
+- European inference partition: Dedicated partition with Axelera AI inference accelerators complemented by SiPearl CPUs. Counts and chip generations unpublished for IT4LIA; sovereignty path inside the machine.
+
+- Existing compute continuum: Leonardo, LISA, GAIA cloud and MEGARIDE in Naples, over 20,000 GPUs as an ensemble in IT4LIA wording. Carries factory services since April 2025, separate systems.
+
+- Software and access layer: E4 AI deployment software stack, CINECA user portal and packaged access, TRY, MEDIUM and LARGE in call wording. Scheduler for the new system unpublished.
+
+- Factory services and governance: Vertical sector services, horizontal data, trust and compliance support, training and proofs of concept, under EU sovereignty and privacy standards and joint allocation.
+
+**The piece that makes it special**
+
+The piece that makes IT4LIA special is scale with a European lane inside it. The GB200 NVL4 core is familiar Grace plus Blackwell silicon, but at over 2,000 nodes it is hyperscale-class capacity operated as a public, sovereign service, and the same contract carves out a dedicated inference partition built from Axelera accelerators and SiPearl CPUs so European-designed silicon runs production inference beside the mainstream core. Around both sits a working estate, Leonardo, LISA, GAIA and MEGARIDE, that was already serving startups and SMEs from April 2025, a year before the flagship contract. The factory, not the node, is the architecture: allocation, data services, compliance, sector expertise and training are load-bearing parts of the design, and the new machine is one, very large, block inside it.
+
+**The architecture**
+
+The architecture is a scale-out accelerated system wrapped in a factory. A job enters through CINECA access routes, is allocated against EuroHPC and national shares, stages data into the VAST unified layer, and runs either on the GB200 NVL4 core, where Grace hosts feed Blackwell GPUs over the node interconnect and Quantum-X800 InfiniBand carries collective communication between nodes, or, for suitable inference, on the Axelera plus SiPearl European partition. Leonardo, LISA, GAIA and MEGARIDE remain separate systems in the continuum, not partitions of the new machine, and work is routed between them by size and type: exploration and cloud data work on GAIA, training on Leonardo and LISA today and on the new core when it operates, deployment and inference across the continuum. Liquid cooling is integral at this density, with Rittal named among E4's partners. Control is human as much as software: sector specialists, data and compliance services, training and proof-of-concept support sit between the user and the scheduler, which is the AI Factory model's whole point. What is not published matters to the mechanism: no topology, no storage capacity or bandwidth, no scheduler or software stack named in EuroHPC wording beyond E4's deployment stack, and no power figure in contract sources, so none is invented here.
+
+**How work flows through it**
+
+- Onboard: Startups, SMEs, public administrations and researchers enter through IT4LIA advisory, data and sector services, with packaged access from first experiments to large-scale workloads.
+
+- Allocate: EuroHPC and national shares govern access; eligible access is free of charge in factory wording, with up to 30 proofs of concept funded annually.
+
+- Route: Work is placed on the continuum by type: GAIA cloud and data lake for exploration, Leonardo and LISA for training today, the new GB200 core when it operates.
+
+- Stage data: Datasets move into the VAST unified data layer for the new system, or GAIA and Leonardo storage today, under data management and compliance services.
+
+- Compute: Grace hosts feed Blackwell GPUs in each NVL4 node; Quantum-X800 InfiniBand carries inter-node collectives; suitable inference can run on the Axelera plus SiPearl partition.
+
+- Serve and govern: Models are tested, validated and deployed with trust, security and EU AI Act compliance support, then scaled or handed back as open sector models in EuroHPC wording.
+
+**Inside the signature blocks (Level-2)**
+
+#### GB200 NVL4 core with Quantum-X800 fabric and VAST layer
+
+**Internal organisation:** Internal organisation: EuroHPC publishes the recipe at system level only, liquid-cooled GB200 NVL4, Grace CPUs, Blackwell GPUs, Quantum-X800 InfiniBand scaling, VAST Data unified layer, E4 integration and Dell manufacture. E4 adds over 2,000 nodes and 8,000 GPUs and names Rittal among partners for the liquid-cooled build. Dell names its PowerEdge XE8712 server; Dell's general platform guide lists that tray as two 72-core Grace, four Blackwell GPUs, 480 GB LPDDR5X per CPU, 192 GB HBM3e per GPU and 900 GB/s NVLink CPU-GPU coherent interconnect, with current guide wording saying Blackwell Ultra, a generation label EuroHPC does not apply to IT4LIA, so platform figures stay platform-scoped. The October 2025 CINECA recipe, pre-award, targeted 2,000 to 2,500 nodes, 8,000 to 10,000 GPUs, 1.5 to 2.0 PB HBM and fat-tree networks; it is a procurement target, not the contracted design.
+
+**Trace:** a batch staged from the VAST layer lands in Grace LPDDR5X and GPU HBM3e, Blackwell tensor cores run forward and backward passes inside each NVL4 node, gradients are reduced across nodes over Quantum-X800 InfiniBand, the optimiser step updates weights in HBM, and checkpoints write back through the unified data layer. Bottleneck shape:: inside the node, HBM capacity and bandwidth bound model and activation size; between nodes, fabric bandwidth and collective latency bound scaling efficiency; at the boundary, storage ingest bounds how fast data-hungry jobs can be fed.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Leonardo-era capacity and GPU memory for frontier-scale training and inference, by an order-of-magnitude larger Blackwell core with a unified data layer. Bottleneck created: feeding and cooling over 2,000 liquid-cooled nodes, fabric collectives at that scale, and allocation pressure, since free eligible access against finite GPU hours makes scheduling and fair-share policy a first-order constraint. Power and topology, the two numbers that would quantify this, are unpublished in contract sources.
+
+**Governing numbers:** Governing numbers: over 2,000 nodes and 8,000 GPUs, E4 wording; more than 160 exaflops peak AI inference, EuroHPC wording, datatype unpublished; EUR 290 million system budget. Platform scope only: two Grace, four GPUs, 960 GB LPDDR5X and 768 GB HBM3e per XE8712 tray by Dell guide figures. Unpublished: exact counts in EuroHPC wording, storage capacity, fabric topology, power, operation date.
+
+**Sources:** Sources: EuroHPC JU contract release 22 April 2026 and tender page, E4 award announcement, Dell infrastructure blog and XE8712 technical guide, CINECA October 2025 presentation via HPC User Forum, all read or search-extracted 2026-12-27.
+
+#### European inference partition and the Leonardo continuum
+
+**Internal organisation:** Internal organisation: the dedicated European partition pairs Axelera AI inference accelerators with SiPearl CPUs inside the same system; EuroHPC publishes no counts, generations, memory or interconnect for it. General-scope context, not IT4LIA specification: SiPearl's Rhea1 is an 80-core Arm Neoverse V1 CPU with HBM2e and DDR5 in vendor and press wording, Axelera's Europa is a second-generation in-memory-compute inference accelerator rated up to 629 INT8 TOPS at 45 W, and the two were paired in a December 2026 sovereign server announcement. Whether IT4LIA uses those exact chips is unpublished. The continuum around the partition is documented: Leonardo, LISA with 166 eight-GPU servers, GAIA cloud with data lake and notebooks, MEGARIDE in Naples, over 20,000 GPUs ensemble.
+
+**Trace:** a sector model validated through IT4LIA trust services is deployed either on the Blackwell core for large-batch serving or on the European partition, where a SiPearl host prepares inputs and Axelera accelerators execute the network, returning results under the same access, data and compliance envelope. Trace one user journey:: a startup enters with a proof of concept, explores data on GAIA, trains on Leonardo or LISA, validates with compliance support, and scales to the new core, without leaving the factory's allocation and service layer.
+
+**Bottleneck relieved / created:** Bottleneck relieved: dependence on a single vendor's silicon for inference, and the cold-start problem, since services ran on Leonardo from April 2025 while procurement ran. Bottleneck created: a two-track software and support burden, models must be ported and validated for the European partition to earn its place, and its unpublished size makes its real share of inference capacity unknowable from public sources.
+
+**Governing numbers:** Governing numbers: LISA 166 servers and 1,328 GPUs, EUR 50 million investment, EuroHPC wording; over 20,000 GPUs continuum ensemble, IT4LIA wording; up to 30 proofs of concept annually. Unpublished: European partition node and accelerator counts, chip generations, memory, interconnect and performance.
+
+**Sources:** Sources: EuroHPC JU contract, selection and Italy pages and LISA inauguration release, IT4LIA about and ICSC news pages, ACN factory page, SiPearl and Axelera server coverage, read or search-extracted 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### GB200 NVL4, fabric and storage primitives
+
+Down to the primitives, the published core decomposes into standard accelerated-system vocabulary. Parameters are IT4LIA-published counts where given; Dell platform figures are labelled platform scope; queue depths, switch radix and storage internals for this installation are unpublished.
+
+- Blackwell tensor-core arrays: Multiplier arrays and adder trees in each GPU execute dense and sparse matrix work; over 8,000 GPUs in E4 wording, per-GPU array parameters unpublished for IT4LIA.
+
+- Grace CPU cores and caches: Arm host cores run data loading, tokenisation and control; two 72-core Grace per tray in Dell platform scope, cache parameters unpublished for this system.
+
+- HBM3e stacks and controllers: GPU working-set memory beside each Blackwell die; 192 GB per GPU in Dell platform scope, IT4LIA per-node capacity unpublished in EuroHPC wording.
+
+- LPDDR5X host memory: Grace-attached capacity for staging, optimiser state and CPU-side work; 480 GB per CPU in Dell platform scope.
+
+- NVLink CPU-GPU interconnect: Coherent Grace-to-GPU path inside the node; 900 GB/s in Dell platform scope, IT4LIA link configuration unpublished.
+
+- Quantum-X800 switch crossbars and arbiters: InfiniBand switches route collective traffic between over 2,000 nodes; topology, radix and arbitration unpublished in contract sources.
+
+- NIC queues and credit counters: Host channel adapters pace packets into the fabric with queue pairs and credits; counts and depths unpublished for this installation.
+
+- VAST disaggregated storage primitives: Stateless compute nodes reach shared NVMe enclosures over NVMe-oF in general VAST DASE architecture; IT4LIA capacity and node counts unpublished.
+
+Primitive parameters beyond published counts are not published for IT4LIA and are not invented here.
+
+#### European partition and continuum primitives
+
+Down to the primitives, the European partition and the existing continuum use the same vocabulary at smaller published scale. Chip-level figures for Rhea1 and Europa are general vendor scope, not IT4LIA specification, because generations for this system are unpublished.
+
+- Axelera in-memory compute arrays: Digital in-memory compute cores execute inference near stored weights in Axelera architecture generally; IT4LIA accelerator generation and count unpublished.
+
+- SiPearl Arm cores and mesh: Neoverse host cores with system-level cache and PCIe I/O in Rhea1 general scope; IT4LIA CPU generation and count unpublished.
+
+- PCIe host-accelerator links: Connect inference accelerators to SiPearl hosts in the general server pairing; IT4LIA link widths unpublished.
+
+- SRAM weight and activation buffers: On-chip SRAM holds tiles and activations in Axelera architecture generally; capacities for the IT4LIA partition unpublished.
+
+- Leonardo and LISA GPU nodes: Existing A100 and H100-class partitions carry factory training today; LISA is 166 eight-GPU servers in EuroHPC wording, separate from the new core.
+
+- GAIA cloud schedulers and data lake: Virtualised access, notebooks and workflow automation over shared storage; internal queue and storage parameters unpublished.
+
+- Access and allocation controllers: Portal, package and fair-share logic gate free eligible access; policy parameters beyond package terms unpublished.
+
+- Compliance and audit pipelines: Trust, security and AI Act checking services wrap deployment; tooling internals unpublished.
+
+Where a primitive is named from general architecture rather than IT4LIA sources, it is labelled as such.
+
+**Down to the gates (Level-4)**
+
+#### GB200 core gates and transistors (textbook-standard)
+
+Down to the gates, Grace, Blackwell, memory, NIC and switch primitives bottom out at standard cells, textbook-standard labelled, because no IT4LIA gate-level structure is published. HBM and LPDDR signalling, SerDes, optics, PLLs, regulators and cooling are analogue or device-level and are named, not decomposed.
+
+- Tensor-core multipliers (textbook-standard): Multiplier arrays are built from partial-product AND gates, full-adder compressor trees of XOR, AND and OR gates, and pipeline registers of cross-coupled latch flip-flops.
+
+- CPU pipelines (textbook-standard): Grace-class cores are adder, shifter, comparator and register-file structures: barrel shifters as mux trees, register files as SRAM-like cells with read muxes, control as FSMs.
+
+- SRAM caches (textbook-standard): Cache banks are 6T SRAM cells, six transistors per bit, with row decoders, column muxes and sense amplifiers; tag arrays add comparators.
+
+- HBM and LPDDR interfaces: Memory stacks and their signalling are device and analogue structures, named with published capacities only, not gate-decomposed.
+
+- NVLink and InfiniBand SerDes: Serial links are analogue front ends with digital FIFO, credit-counter and packet-FSM logic behind them; the analogue part is not gate-decomposable.
+
+- Switch crossbars (textbook-standard): Crossbar fabrics are mux trees per output port with priority-encoder arbiters and credit counters governing flow control.
+
+- NIC queue logic (textbook-standard): Queue pairs are SRAM descriptor rings with head and tail pointer counters, full and empty comparators and doorbell registers.
+
+- Storage controllers (textbook-standard): NVMe and erasure-coding logic bottoms out at XOR trees, Galois-field multipliers, FIFO queues and FSM controllers; flash media itself is device-level.
+
+Generic constructions are textbook-standard, never facts about the specific chips in this system.
+
+#### European partition and service-layer gates (textbook-standard)
+
+Down to the gates, the European partition and the service layer bottom out at the same standard cells, textbook-standard labelled. Axelera and SiPearl gate-level structures for IT4LIA are unpublished, and software services have no gate decomposition beyond the servers they run on.
+
+- In-memory compute cells (textbook-standard): Digital in-memory arrays pair SRAM-like storage cells with XOR and adder match and accumulate logic at the array edge; exact Axelera cell design unpublished.
+
+- Arm core logic (textbook-standard): Neoverse-class cores are standard-cell pipelines: full adders, mux-tree shifters, CAM-based TLBs and SRAM register files and caches.
+
+- PCIe controllers (textbook-standard): Transaction and data-link layers are FIFO queues, credit counters, CRC LFSRs and FSM controllers behind analogue SerDes.
+
+- SRAM buffers (textbook-standard): Weight and activation buffers are 6T-cell SRAM banks with decoders, column muxes and sense amplifiers.
+
+- Scheduler and portal servers (textbook-standard): Allocation logic runs on conventional CPUs, themselves adder, mux, SRAM and FSM structures; no IT4LIA-specific gate facts exist.
+
+- Network interface logic (textbook-standard): Ethernet and InfiniBand endpoints are descriptor-ring FIFOs, pointer counters and packet FSMs behind SerDes.
+
+- Power and cooling plant: Liquid cooling, pumps, manifolds and regulators are analogue and mechanical, named as Rittal-partnered scope in E4 wording, not decomposed.
+
+- Security enclaves (textbook-standard): Trust services ultimately rest on AES and SHA datapaths, XOR and S-box logic and TRNGs in server silicon generally; IT4LIA specifics unpublished.
+
+Textbook-standard labelling applies throughout; nothing here is a published fact about IT4LIA silicon.
+
+**Key numbers**
+
+- Status: AI Factory selected December 2024, services since April 2025 on existing infrastructure in particular Leonardo; new supercomputer contracted 22 April 2026; no operation date published in primary sources read, treated as contracted not operational
+
+- Compute: over 2,000 nodes and 8,000 GPUs in E4 wording; EuroHPC contract release publishes no counts; liquid-cooled NVIDIA GB200 NVL4, Grace CPUs, Blackwell GPUs, Dell PowerEdge XE8712 servers in Dell wording
+
+- Node platform, general Dell XE8712 scope only: two Grace at 72 cores each, 480 GB LPDDR5X per CPU, 192 GB HBM3e per GPU, 900 GB/s NVLink CPU-GPU coherent interconnect; not published as IT4LIA node specifications
+
+- Performance: more than 160 exaflops peak AI inference expected; datatype, training peak and measured results unpublished; earlier scopes kept separate, 40+ exaflops Linpack mixed precision at selection, 50 exaflop/s target on services page, 100 training and 200 inference exaflops in October 2025 CINECA recipe
+
+- Network: NVIDIA Quantum-X800 InfiniBand; topology, per-node ports and bisection unpublished in contract sources; October 2025 recipe fat-tree figures are pre-award scope
+
+- Storage: VAST Data platform unified data layer; IT4LIA capacity and bandwidth unpublished
+
+- European partition: dedicated inference partition, Axelera AI accelerators complemented by SiPearl CPUs; counts and chip generations unpublished for IT4LIA, later Rhea1 plus Europa server is general scope
+
+- Existing continuum: Leonardo, LISA upgrade with 166 eight-GPU servers and 1,328 GPUs in EuroHPC wording, GAIA cloud, MEGARIDE in Naples; over 20,000 GPUs ensemble in IT4LIA wording, separate from the new system
+
+- Money: EUR 290 million acquisition, delivery, installation and maintenance, 50 percent EuroHPC JU Digital Europe, co-financed by Italian Ministry of University and Research; factory totals about EUR 420 million E4 and EUR 430 million ACN kept separate; EUR 29 million in one secondary report treated as error
+
+- Consortium and site: CINECA coordinator and host at DAMA Tecnopolo Bologna, ARNES Slovenia, Advanced Computing Austria and AIT Austria; E4 integrator, Dell manufacturer, partners NVIDIA, Bologna and Turin universities, VAST, Axelera, SiPearl, Rittal in E4 wording
+
+- Access and services: primarily startups and SMEs, open to research and public administration, free eligible access in factory wording; agritech, cybersecurity, meteorology climate and manufacturing verticals; up to 30 proofs of concept funded annually in EuroHPC Italy wording
+
+- Year shown is the 2026 contract year, not an operational year
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: hyperscale as a public service, over 2,000 Blackwell nodes allocated free to eligible European users rather than sold by the hour; a European lane inside the flagship, Axelera plus SiPearl inference beside the mainstream core; factory before flagship, services on Leonardo from April 2025 while the new machine was procured; continuum routing across Leonardo, LISA, GAIA, MEGARIDE and the new core. Limits and tradeoffs: the core still depends on NVIDIA silicon and Dell manufacture, so sovereignty is partial; the European partition's size is unpublished, so its weight cannot be judged; exact counts, storage, topology, power and operation date are unpublished, so efficiency claims cannot be checked; free access against finite capacity makes allocation policy the real scarce resource. Lineage: Leonardo and its LISA upgrade are the direct predecessors at Bologna, HammerHAI and MIMER are first-seven siblings, and the AI Gigafactories call is the larger successor programme. One-line summary: Italy's AI Factory pairs a contracted 8,000-GPU Blackwell core with a European inference partition and a working Leonardo continuum, operated as a sovereign service from Bologna.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: factory selected December 2024, services since April 2025 on existing infrastructure, operational phase September 2025 in E4 wording, new supercomputer contracted 22 April 2026, June 2026 wording still future infrastructure, no operation date in primary sources read. Performance: more than 160 exaflops peak AI inference at contract against 40+ exaflops Linpack mixed precision and 4x standard, 40x AI at selection, 50 exaflop/s target on the services page, and 100 training, 200 inference exaflops in the October 2025 CINECA recipe; different dates, datatypes and scopes, none measured. Counts: over 2,000 nodes and 8,000 GPUs are E4 wording, EuroHPC publishes none, recipe range was 2,000 to 2,500 nodes and 8,000 to 10,000 GPUs. Money: EUR 290 million system against about EUR 420 million E4 and EUR 430 million ACN factory totals and EUR 390 million investment in CINECA slides; EUR 29 million in one secondary report is treated as a dropped zero. Platform: Dell guide Blackwell Ultra wording is general platform scope, EuroHPC says Blackwell for IT4LIA. European partition generations unpublished; Rhea1 and Europa figures are general scope. Name expansion varies, Italy for Leading Innovation in AI in CINECA slides against Italy for Artificial Intelligence on the factory site.
+
+**Fact records**
+
+87 fact records appended to fact-records.json in the same run ({'disputed': 23, 'verified': 53, 'unverifiable': 11}); facts 62,988 -> 63,075.
+
+### MIMER — Sweden's EuroHPC AI Factory: Boestad GB200 System at NAISS Linköping (contract 2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+MIMER, later renamed Sweden AI Factory, is Sweden's EuroHPC AI Factory, selected in December 2024 among the first seven AI Factories and officially launched in April 2025. It is hosted and operated by the National Academic Infrastructure for Supercomputing in Sweden (NAISS) at Linköping University in partnership with the Research Institutes of Sweden (RISE), with Swedish Research Council, Vinnova and government co-funding at selection in Linköping University wording. The factory had supported more than 200 European companies by April 2026, before its dedicated machine was contracted. On 21 April 2026 EuroHPC JU signed a procurement contract with Bull, formerly Eviden in NAISS wording, following a call for tender launched in May 2025. The dedicated system, named Boestad in November 2026 after Elsa-Karin Boestad-Nilsson, is a liquid-cooled BullSequana XH3500 with 100 nodes equipped with GB200 for a total of 400 GPUs, a small Grace CPU partition, IBM ESS6000 storage connected via S3 gateway servers, and 400 Gbit/s Ethernet interconnect using Nokia 7220 switches, in NAISS wording. EuroHPC's contract release publishes no node, GPU or performance figure. The total budget is EUR 29,760,000 for acquisition, delivery, installation and maintenance, funded 50 percent by EuroHPC JU through Digital Europe and 50 percent by the Swedish Research Council; around EUR 30 million is the rounded NAISS, Bull and Red Hat scope, and Bull describes a five-year contract. Installation was to start in 2026, first parts arriving mid-December 2026 with installation continuing through 2027 in Sweden AI Factory wording, so the machine is contracted and installing, not operational, in sources read. No peak performance, datatype, storage capacity, power or topology figure is published in the primary sources read.
+
+Why it matters: MIMER is the small, cloud-first end of the first-seven AI Factories, a mid-range system in EuroHPC wording whose 100 nodes contrast with IT4LIA's over 2,000, and it tests a different hypothesis: that access model, sensitive-data storage and expert support matter more than raw scale for startups, SMEs, public sector and researchers. Its published recipe is unusually complete for this cohort, naming nodes, GPUs, fabric speed and switch family, storage family and software stack, yet publishes no performance figure at all, so its capability must be read from the recipe, not a headline exaflop number. It also layers onto a strong national estate at Linköping, Berzelius for AI and the inaugurated Arrhenius mid-range system, without being either of them. The rename from MIMER to Sweden AI Factory and the naming of the machine Boestad, after Sweden's first female programmer, show a factory becoming a national gateway while its hardware is still arriving.
+
+**Building blocks**
+
+- Boestad GB200 compute core: 100 liquid-cooled BullSequana XH3500 nodes with 400 NVIDIA GB200 GPUs in NAISS wording. The training, fine-tuning and inference engine, four GPUs per node by division of published counts.
+
+- Grace CPU partition: Small CPU partition with Grace CPUs in NAISS wording, for host, data-preparation and CPU-side work. Node count, cores and memory unpublished.
+
+- 400 Gbit/s Ethernet fabric: Ethernet interconnect using Nokia 7220 switches in NAISS wording. Topology, radix, per-node ports and whether 400 Gbit/s is per node or per link unpublished.
+
+- IBM ESS6000 sensitive-data storage: IBM ESS6000 connected to compute via S3 gateway servers, for large-scale storage of sensitive data. Capacity, bandwidth and gateway count unpublished.
+
+- OpenShift cloud software layer: Red Hat OpenShift cloud-native foundation for containerised orchestration, MLOps and multi-tenancy, with Bull SMC, IBM GKLM and BullSequana Pro AI in the April proposed stack.
+
+- Existing Linköping estate: Arrhenius, Berzelius and wider NAISS resources, separate systems at the same campus that served users before Boestad. Arrhenius has its own wiki entry; scopes kept separate.
+
+- Factory services: Develop, Test, Deploy one-stop support in RISE wording: HPC access, AI expertise, datasets and tools, workshops and business development, free for startups and SMEs.
+
+- Governance and allocation: NAISS and EuroHPC each control and allocate half the resources, matching 50/50 Swedish Research Council and EuroHPC Digital Europe funding.
+
+**The piece that makes it special**
+
+The piece that makes MIMER special is cloud-style access to a deliberately mid-range, sensitive-data-first machine, operated as a national gateway rather than a flagship. Where IT4LIA bets on hyperscale, MIMER bets that 100 GB200 nodes behind OpenShift multi-tenancy, S3-accessed ESS6000 storage for sensitive data, and RISE-led SME engagement will convert more Swedish and European users than a larger batch-scheduled system. The factory proved the service half first, launching in April 2025 and supporting more than 200 companies before the dedicated hardware was even contracted, then named the arriving machine Boestad after Elsa-Karin Boestad-Nilsson, who programmed Sweden's first two computers. The architecture is therefore as much allocation, data governance and onboarding as silicon, and its honest limits are equally clear: no published performance, capacity, topology or power figure in primary sources read.
+
+**The architecture**
+
+The architecture is a mid-range accelerated system wrapped in a cloud-style factory. A user enters through Sweden AI Factory services, is allocated against the NAISS or EuroHPC half of the resources, stages sensitive data into the IBM ESS6000 layer through S3 gateways, and runs containerised workloads under Red Hat OpenShift across the 100 GB200 nodes, with the Grace CPU partition for host-side work and 400 Gbit/s Ethernet on Nokia 7220 switches carrying inter-node traffic. Bull's direct liquid cooling and BullSequana AI platform, Bull SMC management and IBM GKLM key management form the operations layer. Around the machine, RISE engages SMEs and the public sector while Linköping and NAISS lead the research and infrastructure side, and sector teams support life sciences and health care, materials science, autonomous systems and gaming. Arrhenius and Berzelius remain separate Linköping systems, not partitions of Boestad. What is not published matters: no performance figure or datatype, no storage capacity or bandwidth, no fabric topology, no power, no Grace partition size, and no confirmed Axelera accelerator content in primary sources read, so none is invented here.
+
+**How work flows through it**
+
+- Onboard: Startups, SMEs, public sector and researchers enter through Sweden AI Factory advisory and sector services, Develop, Test, Deploy in RISE wording.
+
+- Allocate: NAISS and EuroHPC each allocate half the resources; free access for startups and SMEs in RISE wording, others at cost.
+
+- Stage data: Sensitive datasets move into IBM ESS6000 storage through S3 gateway servers, under encryption-key management in the proposed stack.
+
+- Deploy: Containerised workloads are orchestrated by Red Hat OpenShift with MLOps and security-enhanced multi-tenancy for hundreds of organisations in Red Hat wording.
+
+- Compute: GB200 GPUs in 100 liquid-cooled XH3500 nodes run training and inference, Grace partition handles CPU-side work, 400 Gbit/s Ethernet carries inter-node traffic.
+
+- Serve and support: Sector teams in life sciences, materials, autonomous systems and gaming support validation and deployment, with training and business support around the machine.
+
+**Inside the signature blocks (Level-2)**
+
+#### Boestad XH3500 core, Ethernet fabric and ESS6000 storage
+
+**Internal organisation:** Internal organisation: NAISS publishes the recipe at system level, BullSequana XH3500 liquid-cooled, 100 nodes equipped with GB200 for 400 GPUs, small Grace CPU partition, IBM ESS6000 via S3 gateway servers, Ethernet 400 Gbit/s on Nokia 7220 switches. Sweden AI Factory repeats the same table in November 2026 and adds the Boestad name and mid-December first delivery. Bull adds patented direct liquid cooling and as-a-service cloud-style access, but publishes no node internals, GPU memory, Grace core counts, fabric topology or storage capacity for this system, and EuroHPC publishes no counts or performance at all. Secondary reports claim Axelera AI edge accelerators, first integration in DataCenterDynamics wording attributed to Bull; no Axelera content appears in the EuroHPC, NAISS, Bull, Red Hat or Sweden AI Factory pages read live, so it is recorded as disputed, not as a block.
+
+**Trace:** data staged through S3 gateways from ESS6000 lands on Grace hosts and GB200 GPU memory, GPUs run forward and backward passes inside each node, gradients cross the 400 Gbit/s Ethernet fabric between nodes, checkpoints write back through the gateways to ESS6000, all inside an OpenShift tenant namespace. Bottleneck shape:: inside the node, GPU memory bounds model size, unpublished for this system; between nodes, Ethernet bandwidth and collective latency bound scaling across only 100 nodes; at the boundary, S3 gateway throughput bounds ingest of sensitive datasets.
+
+**Bottleneck relieved / created:** Bottleneck relieved: lack of dedicated, cloud-accessible AI capacity for Swedish SMEs and researchers with sensitive data, after a year of serving more than 200 companies on existing resources. Bottleneck created: a 100-node ceiling, Ethernet collectives rather than a published low-latency fabric, S3 gateway staging, and allocation pressure from free SME access against half-and-half NAISS and EuroHPC shares. Power, topology and storage capacity, the numbers that would quantify this, are unpublished.
+
+**Governing numbers:** Governing numbers: 100 nodes, 400 GB200 GPUs, four per node by division, 400 Gbit/s Ethernet, EUR 29,760,000, 50/50 funding and allocation, more than 200 companies by April 2026. Unpublished: performance and datatype, GPU and Grace memory, Grace partition size, storage capacity and bandwidth, topology, power, operation date.
+
+**Sources:** Sources: EuroHPC JU selection, contract and Arrhenius releases, NAISS Bull announcement, Sweden AI Factory Boestad page, Bull and Red Hat releases, Linköping University and RISE pages, read live 2026-12-27; Axelera claim search-extracted from secondary coverage.
+
+#### OpenShift cloud layer and the factory around the machine
+
+**Internal organisation:** Internal organisation: April 2026 NAISS wording calls the stack proposed, OpenShift for Kubernetes, Bull SMC for system management, IBM GKLM for encryption keys, BullSequana Pro AI. By 8 December 2026 Red Hat wording says OpenShift will serve as the cloud-native software foundation, delivering containerised orchestration, scalable MLOps and security-enhanced multi-tenancy across the 100 nodes for hundreds of European organisations, bridging HPC and cloud-native workflows. Bull separately names its BullSequana AI platform, European-developed data and AI software with ready-to-use vertical environments. Around the software, RISE describes Develop, Test, Deploy pillars, free startup and SME access, at-cost participation for large enterprises, public sector and researchers, and four sector domains. The existing estate, Arrhenius inaugurated September 2026 at more than 60 petaflops and Berzelius, is separate Linköping infrastructure, not Boestad partitions.
+
+**Trace:** a company enters through RISE engagement, develops with factory expertise and datasets, tests a model in an OpenShift tenant on Boestad once installed, then deploys with data-governance and compliance support, without operating HPC infrastructure itself. Trace one allocation:: a request is granted against either the NAISS half or the EuroHPC half of resources, matching the funding split, and runs under multi-tenant isolation beside other organisations.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the HPC cold-start problem for non-academic users, by cloud-style access, containers and expert support instead of batch queues alone. Bottleneck created: multi-tenancy, data-governance and support staffing become first-order constraints, and a proposed-to-selected software transition must still be proven in installation through 2027. No utilisation, user or performance results for Boestad exist in sources read.
+
+**Governing numbers:** Governing numbers: hundreds of European organisations in Red Hat wording, more than 200 companies supported by April 2026, four sector domains, three Develop Test Deploy pillars, half-and-half allocation. Unpublished: tenant limits, scheduler details beyond OpenShift, service prices beyond free and at-cost scopes, Boestad utilisation.
+
+**Sources:** Sources: Red Hat release 8 December 2026, NAISS April 2026 stack list, Bull April 2026 release, RISE Sweden AI Factory page, EuroHPC contract and Arrhenius releases, read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### Boestad core, fabric and storage primitives
+
+Down to the primitives, the published recipe decomposes into standard accelerated-system vocabulary. Parameters are published counts where given; queue depths, switch radix, gateway counts and storage internals for this installation are unpublished.
+
+- GB200 GPU tensor-core arrays: Multiplier arrays and adder trees in each GPU execute matrix work; 400 GPUs across 100 nodes published, per-GPU array, memory and datatype parameters unpublished for Boestad.
+
+- Grace CPU cores and caches: Arm host cores in GB200 nodes and the small Grace partition run data loading and control; core counts and caches unpublished for this system.
+
+- GPU and host memory hierarchy: GPU working-set memory and Grace-attached memory stage models and data; capacities and bandwidths unpublished in primary sources read, not inferred from other GB200 systems.
+
+- Node interconnect: CPU-to-GPU and intra-node GPU paths feed the four GPUs per node; link type and bandwidth unpublished for Boestad in sources read.
+
+- Nokia 7220 Ethernet switch crossbars: Ethernet switches route inter-node traffic at 400 Gbit/s in NAISS wording; topology, radix and arbitration unpublished.
+
+- NIC queues and flow control: Ethernet adapters pace packets with queues and congestion control; counts, depths and protocol offloads unpublished for this installation.
+
+- S3 gateway servers: Gateway nodes translate object access to ESS6000 storage for compute; gateway count, throughput and caching unpublished.
+
+- ESS6000 storage primitives: Erasure-coded or replicated disk and flash tiers behind controllers hold sensitive data; media mix, capacity and bandwidth unpublished for Boestad.
+
+Primitive parameters beyond published counts are not published for MIMER and are not invented here.
+
+#### Cloud, tenancy and factory primitives
+
+Down to the primitives, the cloud and factory layer decomposes into orchestration, isolation and allocation mechanisms. Software parameters beyond named products are unpublished.
+
+- Container orchestration: OpenShift schedules containerised workloads across 100 nodes; tenant quotas and GPU sharing parameters unpublished.
+
+- Multi-tenant isolation: Namespaces, network policy and access control separate hundreds of organisations in Red Hat wording; exact isolation mechanisms unpublished.
+
+- MLOps pipelines: Training, serving and lifecycle pipelines move models from experiment to production; tool versions unpublished.
+
+- Encryption-key management: IBM GKLM in the proposed stack manages keys for sensitive-data storage; key hierarchy and hardware modules unpublished.
+
+- System management: Bull SMC manages nodes, cooling and health; sensor, telemetry and control parameters unpublished.
+
+- Allocation counters: NAISS and EuroHPC half shares are accounting and admission primitives; unit, period and fair-share rules unpublished in sources read.
+
+- Object-storage access: S3 semantics give cloud-style data access over ESS6000; consistency, versioning and lifecycle policy unpublished.
+
+- Support workflow: Develop, Test, Deploy expert support is a human primitive of the factory; staffing and service-level numbers unpublished.
+
+Software and service primitives are named from primary wording; their parameters are unpublished and not invented.
+
+**Down to the gates (Level-4)**
+
+#### Boestad gates and transistors (textbook-standard)
+
+Down to the gates, GPU, CPU, memory, NIC and switch primitives bottom out at standard cells, textbook-standard labelled, because no Boestad gate-level structure is published. Memory signalling, SerDes, optics, PLLs, regulators and liquid cooling are analogue or device-level and are named, not decomposed.
+
+- Tensor-core multipliers (textbook-standard): Multiplier arrays are partial-product AND gates, full-adder compressor trees of XOR, AND and OR gates, and pipeline registers of cross-coupled latch flip-flops.
+
+- CPU pipelines (textbook-standard): Grace-class cores are adder, barrel-shifter mux-tree, comparator, register-file and FSM control structures.
+
+- SRAM caches (textbook-standard): Cache banks are 6T SRAM cells, six transistors per bit, with row decoders, column muxes and sense amplifiers; tags add comparators.
+
+- GPU and host memory interfaces: Memory stacks, DIMMs and their signalling are device and analogue structures, named only, not gate-decomposed.
+
+- Ethernet SerDes and optics: 400 Gbit/s links are analogue front ends with digital FIFO, credit or pause logic and packet FSMs behind them; analogue parts are not gate-decomposable.
+
+- Switch crossbars (textbook-standard): Crossbar fabrics are mux trees per output port with priority-encoder arbiters and queue counters governing flow control.
+
+- NIC queue logic (textbook-standard): Descriptor rings are SRAM queues with head and tail pointer counters, full and empty comparators and doorbell registers.
+
+- Storage controllers (textbook-standard): Erasure-coding and checksum logic bottoms out at XOR trees, Galois-field multipliers, FIFO queues and FSM controllers; media is device-level.
+
+Generic constructions are textbook-standard, never facts about the specific chips in this system.
+
+#### Cloud and factory gates (textbook-standard)
+
+Down to the gates, the cloud layer runs on the same server silicon; only its hardware primitives decompose, textbook-standard labelled. Software, policy and human support have no gate level and are named as such.
+
+- Scheduler servers (textbook-standard): OpenShift control-plane nodes are CPU, SRAM cache, DRAM controller and NIC primitives as in the compute layer.
+
+- Encryption accelerators (textbook-standard): AES and hash engines are substitution-box lookup or logic, XOR mixing and counter-mode FSMs; whether Boestad uses dedicated modules is unpublished.
+
+- Key-management hardware: HSM or TPM structures, if present, are secure-element device and analogue boundaries, named not decomposed; presence unpublished.
+
+- Telemetry sensors: Temperature, flow and power sensing for liquid cooling is analogue instrumentation, named not decomposed.
+
+- Management controllers (textbook-standard): Baseboard controllers are small CPU, SRAM, flash and network primitives running Bull SMC functions; internals unpublished.
+
+- Network policy enforcement (textbook-standard): Packet filtering bottoms out at CAM or TCAM match arrays, comparators and priority encoders in NICs and switches.
+
+- Accounting counters (textbook-standard): Allocation metering is counter, comparator and register-file logic in software on server CPUs, no dedicated silicon published.
+
+- Human support: Expert onboarding, sector advice and training are organisational, not circuit primitives, and stop the decomposition honestly.
+
+Generic constructions are textbook-standard; software and service layers are not presented as silicon facts.
+
+**Key numbers**
+
+- Status: selected December 2024 among first seven, launched April 2025, more than 200 companies supported by April 2026; Bull contract 21 April 2026; first parts mid-December 2026, installation through 2027; contracted and installing, not operational in sources read
+
+- Compute: BullSequana XH3500 liquid-cooled, 100 nodes, 400 NVIDIA GB200 GPUs, small Grace CPU partition, in NAISS and Sweden AI Factory wording; EuroHPC contract release publishes no counts
+
+- Performance: no peak, datatype or measured figure published in primary sources read; mid-range AI-dedicated in EuroHPC selection wording; do not infer exaflops from GPU count
+
+- Network: Ethernet 400 Gbit/s interconnect using Nokia 7220 switches; topology, per-node ports and bisection unpublished
+
+- Storage: IBM ESS6000 connected to compute via S3 gateway servers, large-scale storage for sensitive data; capacity and bandwidth unpublished
+
+- Software: Red Hat OpenShift cloud-native foundation December 2026; April 2026 proposed stack OpenShift for Kubernetes, Bull SMC, IBM GKLM, BullSequana Pro AI; BullSequana AI platform in Bull wording
+
+- Money: EUR 29,760,000 acquisition, delivery, installation and maintenance, 50 percent EuroHPC JU Digital Europe, 50 percent Swedish Research Council; around EUR 30 million rounded scope; five-year contract in Bull wording
+
+- Consortium and site: NAISS host and operator at Linköping University, RISE partner, Bull vendor and prime contractor in Red Hat wording; Swedish Research Council, Vinnova and government co-funding at selection in university wording, separate scope from system funding
+
+- Access: primarily startups and SMEs, also wider research community and public sector; free of charge for startups and SMEs in RISE wording, large enterprises and others at cost in RISE wording; NAISS and EuroHPC each allocate half
+
+- Sectors: life sciences and health care, materials science, autonomous systems, gaming; sovereign language models, structural biology and drug design, personalised medicine, foundation models
+
+- Estate: Arrhenius separate EuroHPC mid-range system inaugurated September 2026, more than 60 petaflops in EuroHPC wording, own wiki entry; Berzelius separate AI system at Linköping; neither is part of Boestad
+
+- Names: MIMER at selection, Mimer AIF at contract, Sweden AI Factory later and formerly Mimer in September 2026 EuroHPC wording; machine named Boestad November 2026; no acronym expansion published in primary sources read, Norse well-of-wisdom namesake in KTH wording
+
+- Year shown is the 2026 contract year, not an operational year
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: cloud-first mid-range AI capacity, 100 GB200 nodes behind OpenShift multi-tenancy rather than a hyperscale flagship; sensitive-data storage as a headline block, ESS6000 via S3 gateways; factory before flagship, launched April 2025 and serving more than 200 companies before the machine was contracted; half-and-half national and European allocation matching funding. Limits and tradeoffs: 100 nodes cap frontier training scale; Ethernet fabric and S3 staging may bound collectives and ingest, unquantified without topology or bandwidth; no published performance, capacity, power or operation date, so efficiency cannot be checked; sovereignty is partial, NVIDIA GPUs, Bull integration and IBM storage under European operation and open-source software. Lineage: Berzelius and Arrhenius are Linköping predecessors and neighbours, HammerHAI and IT4LIA are first-seven siblings at larger scale, and AI Gigafactories are the larger successor programme. One-line summary: Sweden's AI Factory pairs a contracted 400-GPU Boestad system with cloud-style, sensitive-data-first access and RISE-led SME support from Linköping.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: selected December 2024, launched April 2025, Bull contract 21 April 2026, first parts mid-December 2026, installation through 2027, not operational in sources read; factory service operation is not machine operation. Names: MIMER, Mimer AIF, Sweden AI Factory formerly Mimer, machine Boestad; no acronym expansion in primary sources read, Norse well namesake in KTH secondary wording. Counts: 100 nodes and 400 GPUs are NAISS, Sweden AI Factory and Red Hat wording; EuroHPC and Bull contract releases publish no counts. Performance: none published in primary sources read, unlike HammerHAI and IT4LIA headline figures; none inferred. Money: EUR 29,760,000 exact EuroHPC scope against around EUR 30 million rounded scopes and five-year Bull term; selection co-funding by Swedish Research Council, Vinnova and government is a wider scope than 50/50 system funding. Software: proposed stack April 2026 against selected OpenShift foundation December 2026. Axelera: secondary coverage claims first Axelera accelerator integration, absent from all primary pages read live, recorded disputed and not a building block. Estate: Arrhenius more than 60 petaflops and EUR 68.5 million are that system's scopes, own entry, never Boestad figures. Cohort counts vary by date, 13 factories in RISE April 2025 wording against 19 plus 13 antennas in 2026 EuroHPC wording.
+
+**Fact records**
+
+88 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 70, 'unverifiable': 10}); quotes exact only where read live, null otherwise; Axelera and performance disputes scoped.
+
+### MeluXina-AI — Luxembourg's EuroHPC AI Factory: GB200 NVL4 System at LuxProvide, Bissen & Bettembourg (contract 2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+MeluXina-AI is the dedicated AI-optimised supercomputer of the Luxembourg AI Factory, selected in December 2024 among the first seven EuroHPC AI Factories as the L-AI Factory and contracted on 22 July 2026. It will be hosted and operated by LuxProvide, Luxembourg's national supercomputing centre and operator of the existing, separate MeluXina supercomputer, in an ISO27001-certified environment in EuroHPC wording. Integrated by E4 Computer Engineering on Dell Technologies servers as subcontractor, the system is built from liquid-cooled NVIDIA GB200 NVL4 Blackwell systems across 252 nodes for a total of 1,008 GPUs, with a multi-protocol file system for both AI and HPC tiers, deployed on dual-site infrastructure at Bissen and Bettembourg, delivering an estimated AI peak performance of over 20 Exaflops with datatype unpublished. Its software stack enables GPU-as-a-Service delivery to multiple tenants with container-native isolation and dynamic workload scheduling, Smart Governance including E4's Urania platform, secure multi-tenant cloud-native isolated environments, compute and data bridges to external data platforms, cloud providers and other EuroHPC AI Factories, and sovereign cloud capabilities. The Luxembourg AI Factory itself has operated since April 2025 leveraging the existing MeluXina for startups, SMEs and other users in finance, space, cybersecurity and the green economy; that service operation is not MeluXina-AI machine operation. Installation is expected to start in fall 2026 and no operation date is published in the primary sources read, so the machine is contracted, not operational. The total budget is EUR 80,000,000 for acquisition, delivery, installation and maintenance, 50 percent funded by EuroHPC JU through the Digital Europe Programme. No node memory, fabric type or speed, storage capacity, topology, power, or Grace and CPU counts are published in the primary sources read, and none is inferred from generic GB200 NVL4 platform specifications.
+
+Why it matters: MeluXina-AI is the sovereignty-first end of the first-seven AI Factories, a small state buying a 1,008-GPU Blackwell system whose headline is not only an estimated over-20-Exaflops AI peak but the wrapping: GPU-as-a-Service multi-tenancy, container-native isolation, Urania Smart Governance, sovereign cloud, and bridges to other factories and cloud providers. Luxembourg had already run its factory for over a year on the existing MeluXina before contracting the dedicated machine, so services, sector hubs and consortium precede silicon, as with its first-seven siblings. The dual-site Bissen and Bettembourg deployment, expanded from Bissen-only at selection, and the finance, space, cybersecurity and green-economy sector focus make it a national gateway for startups and SMEs rather than a general research flagship. Its published recipe is thin where engineers want thickness: no fabric, memory, storage capacity, topology or power figure in primary sources read, so capability must be read from node and GPU counts and the access model, not from a measured performance claim.
+
+**Building blocks**
+
+- GB200 NVL4 compute core: 252 liquid-cooled nodes, 1,008 NVIDIA GB200 NVL4 Blackwell GPUs on Dell Technologies servers integrated by E4. Four GPUs per node by division; node memory and CPU counts unpublished.
+
+- Dual-site deployment: Bissen and Bettembourg dual-site infrastructure at contract, expanded from Bissen-only next to existing MeluXina at selection. Node split between sites unpublished.
+
+- Multi-protocol file system: One file system for both AI and HPC tiers. Protocols, capacity, bandwidth and tiering policy unpublished in primary sources read.
+
+- GPU-as-a-Service stack: Multi-tenant GPU delivery with container-native isolation and dynamic workload scheduling, the cloud-style access mechanism over batch HPC.
+
+- Urania Smart Governance: E4 Urania platform within a rich and diversified ecosystem providing Smart Governance of the platform; internals unpublished.
+
+- Sovereign multi-tenant cloud: Secure cloud-native isolated environments and sovereign cloud capabilities protecting sensitive data and intellectual property, ISO27001-certified operator environment.
+
+- Compute and data bridges: Connectivity to external data platforms, cloud providers and other EuroHPC AI Factories for an end-to-end European computing environment.
+
+- Factory, consortium and estate: LuxProvide coordination, four named consortium partners, seven associated partners, sector hubs, and the separate existing MeluXina that carried services since April 2025.
+
+**The piece that makes it special**
+
+The piece that makes MeluXina-AI special is sovereign GPU-as-a-Service at national scale: 1,008 Blackwell GPUs sold to users not as batch queues but as container-isolated, dynamically scheduled, multi-tenant cloud capacity under Urania Smart Governance, inside secure sovereign environments with bridges outward to data platforms, cloud providers and sister factories. Luxembourg is a finance, space and cybersecurity state, so isolation, intellectual-property protection and sovereignty are the product, and the estimated over-20-Exaflops AI peak is the engine behind it. The factory proved the service half first, operating since April 2025 on the existing MeluXina with sector hubs and consortium partners, then contracted the dedicated dual-site machine in July 2026. Its honest limits are equally clear: datatype, fabric, memory, storage capacity, topology, power and operation date are unpublished in primary sources read.
+
+**The architecture**
+
+The architecture is a dual-site accelerated system wrapped in a sovereign cloud-style factory. A startup, SME or researcher enters through Luxembourg AI Factory services, inspiration, training, assessment, connections, funding, data and AI expertise and computing in EuroHPC wording, is placed in a secure multi-tenant cloud-native isolated environment, and receives GPU-as-a-Service capacity with container-native isolation under dynamic workload scheduling and Urania Smart Governance. Workloads train, test and pre-production-deploy advanced AI models across the 252 liquid-cooled GB200 NVL4 nodes at Bissen and Bettembourg, staging data through the multi-protocol file system that serves AI and HPC tiers, and reaching external data platforms, cloud providers and other EuroHPC AI Factories through compute and data bridges. Sovereign cloud capabilities host production AI applications in secure, sovereign environments, with Clarence named among associated partners as national sovereign cloud operator on the factory page. The existing MeluXina remains a separate system that carried the factory from April 2025. What is not published matters: no fabric type, speed or topology, no node or GPU memory, no Grace or CPU counts, no storage capacity or bandwidth, no power, no datatype for the estimated AI peak, and no operation date in primary sources read, so none is invented here.
+
+**How work flows through it**
+
+- Onboard: Startups, SMEs and researchers enter through Luxembourg AI Factory inspiration, training, assessment, connections and funding services, with rapid onboarding in selection wording.
+
+- Assess and prepare: AI maturity assessment, use-case definition, roadmap, data-sharing frameworks and sector-hub expertise in finance, space, cybersecurity and green economy.
+
+- Provision: A secure multi-tenant cloud-native isolated environment is provisioned; GPU-as-a-Service capacity is allocated with container-native isolation under Urania Smart Governance.
+
+- Stage data: Datasets arrive through compute and data bridges from external data platforms, cloud providers or other AI Factories into the multi-protocol file system AI and HPC tiers.
+
+- Compute: Training, testing and pre-production deployment run across liquid-cooled GB200 NVL4 nodes at Bissen and Bettembourg under dynamic workload scheduling.
+
+- Serve sovereignly: Models deploy into sovereign cloud capabilities for production, with bridges back to external platforms and factory support through deployment and optimisation.
+
+**Inside the signature blocks (Level-2)**
+
+#### 252-node GB200 NVL4 dual-site core and multi-protocol file system
+
+**Internal organisation:** Internal organisation: EuroHPC publishes the recipe at system level only: E4 integration, Dell Technologies servers, liquid-cooled NVIDIA GB200 NVL4 Blackwell systems, 252 nodes, 1,008 GPUs, multi-protocol file system for AI and HPC tiers, dual-site Bissen and Bettembourg, estimated AI peak over 20 Exaflops. The tender page adds ownership by EuroHPC JU, operation by LuxProvide, and expected outperformance in performance per TCO, usability, versatility, security including Secure Processing Environments, reliability and energy efficiency, without numbers. No node internals, GPU or host memory, Grace or CPU counts, fabric type, speed or topology, storage protocols or capacity, site node split, power or cooling capacity are published in the primary sources read, and generic GB200 NVL4 platform specifications are not MeluXina-AI facts. The existing MeluXina next to the originally planned Bissen site is a separate system.
+
+**Trace:** data staged through bridges into the multi-protocol file system lands in a tenant environment, containers are scheduled dynamically onto GB200 NVL4 nodes at one or both sites, GPUs run training, testing or pre-production deployment, checkpoints write back to the AI tier while HPC-tier data serves coupled workflows, all inside container-native isolation. Bottleneck shape:: inside the node, GPU memory bounds model size, unpublished for this system; between nodes and between sites, the unpublished fabric and any inter-site link bound collectives; at the boundary, file-system and bridge throughput bound ingest.
+
+**Bottleneck relieved / created:** Bottleneck relieved: lack of dedicated sovereign AI capacity in Luxembourg, after more than a year of factory services on the existing MeluXina, for startups and SMEs needing training through pre-production deployment. Bottleneck created: a 252-node, 1,008-GPU ceiling, dual-site operation with unpublished inter-site connectivity, multi-tenancy contention under dynamic scheduling, and an estimated peak with unpublished datatype that cannot be compared like-for-like. Fabric, memory, storage and power, the numbers that would quantify this, are unpublished.
+
+**Governing numbers:** Governing numbers published: 252 nodes, 1,008 GPUs, four GPUs per node derived, estimated AI peak over 20 Exaflops datatype unpublished, two sites, EUR 80,000,000 budget. Unpublished: memory, fabric, topology, storage capacity and bandwidth, power, CPU counts, site split, operation date.
+
+**Sources:** Sources: EuroHPC contract release 2026-07-22, EuroHPC selection release 2024-12-11, EuroHPC Luxembourg AI Factory page updated 2026-07-28, EuroHPC tender page EUROHPC/2026/OP/0001, all read live 2026-12-27.
+
+#### GPU-as-a-Service, Urania governance and sovereign multi-tenant cloud layer
+
+**Internal organisation:** Internal organisation: the software stack enables GPU-as-a-Service delivery to multiple tenants with container-native isolation and dynamic workload scheduling; Smart Governance is provided by a rich and diversified ecosystem including E4's Urania platform. Around it sit secure multi-tenant cloud-native isolated environments, sovereign cloud capabilities, compute and data bridges, and factory services from inspiration and training through assessment, connections, funding, data and AI expertise to computing. The factory page names five consortium members including LuxProvide and seven associated partners including Clarence as national sovereign cloud operator, Digital Learning Hub, Luxembourg House of Financial Technologies, Luxembourg Space Agency, Luxembourg House of Cybersecurity, Technoport and telecom operators. No scheduler algorithm, isolation mechanism detail, tenant quotas, pricing or Urania internals are published in primary sources read.
+
+**Trace:** a finance startup enters through the sector hub, receives maturity assessment and data-sharing support, is provisioned an isolated tenant environment, trains and tests a model on GPU-as-a-Service capacity, then deploys into sovereign cloud for production without operating HPC infrastructure itself. Trace one allocation:: dynamic scheduling places containerised workloads onto free GPUs across tenants while container-native isolation and secure processing environments keep sensitive data and intellectual property separated.
+
+**Bottleneck relieved / created:** Bottleneck relieved: access friction and sovereignty risk for startups and SMEs that cannot use foreign public cloud for sensitive finance, space or cybersecurity data, with rapid onboarding in selection wording. Bottleneck created: governance and isolation overhead, contention among tenants for 1,008 GPUs, dependence on unpublished scheduling and quota policy, and bridge bandwidth to external platforms. Tenant counts, quotas and service levels are unpublished.
+
+**Governing numbers:** Governing numbers published: multiple tenants, five consortium members in factory-page wording, seven associated partners, four sector hubs, 19 AI factories and 13 antennas network-wide. Unpublished: tenant quotas, scheduler parameters, isolation overhead, pricing, service levels.
+
+**Sources:** Sources: EuroHPC contract release 2026-07-22 and Luxembourg AI Factory page updated 2026-07-28, read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### GB200 NVL4 core, dual-site and file-system primitives
+
+Down to the primitives, the published recipe decomposes into standard accelerated-system vocabulary, textbook-standard labelled where construction is generic. Parameters are published counts where given; queue depths, fabric, memory and storage internals for this installation are unpublished, and generic GB200 NVL4 specifications are not claimed as MeluXina-AI facts.
+
+- GB200 GPU tensor-core arrays: Multiplier arrays and adder trees in each GPU execute matrix work; 1,008 GPUs across 252 nodes published, per-GPU arrays, memory and datatype parameters unpublished for MeluXina-AI.
+
+- Host CPU cores and caches: Host processors feed GPUs and run containers and file-system clients; CPU type, counts and caches unpublished, Grace content neither confirmed nor denied in primary sources read.
+
+- GPU and host memory hierarchy: Register files, SRAM cache banks and off-chip memory stage models and activations; capacities and bandwidths unpublished for this system.
+
+- Intra-node GPU interconnect: Links and switch arbiters move data among the four GPUs per node derived from counts; interconnect type and speed unpublished for this installation.
+
+- Inter-node and inter-site fabric: Switch crossbars, NIC queues and credit counters carry collectives across 252 nodes and two sites; fabric family, speed, topology and inter-site link unpublished.
+
+- Multi-protocol file-system servers: Metadata and data servers, journaling and tiering FSMs serve AI and HPC tiers over multiple protocols; protocols and capacity unpublished.
+
+- Liquid-cooling distribution: Cold plates, manifolds and coolant loops remove node heat; analogue thermal plant, capacity unpublished, named not decomposed.
+
+- Power delivery and telemetry: Rack power supplies, regulators and sensor counters feed and monitor nodes; power budget unpublished, analogue stages named not decomposed.
+
+Primitive parameters beyond published counts are not published for MeluXina-AI and are not invented here.
+
+#### GPU-as-a-Service, Urania and sovereign-cloud primitives
+
+Down to the primitives, the cloud and governance layer decomposes into orchestration, isolation and accounting mechanisms. Software parameters beyond named products and capabilities are unpublished.
+
+- Container orchestration: Scheduler queues, placement FSMs and resource counters assign containers to GPUs dynamically; algorithm and quotas unpublished.
+
+- Container-native isolation: Namespaces, cgroups-style accounting and access-control comparators separate tenants; mechanism detail unpublished.
+
+- GPU virtualisation and sharing: GPU partitioning or time-slicing arbiters would share devices among tenants; whether and how GPUs are shared is unpublished.
+
+- Urania Smart Governance: Policy, accounting and workflow controllers govern the platform in E4 wording; internals unpublished.
+
+- Secure processing environments: Encryption, key management and attestation primitives protect sensitive data and intellectual property; products unpublished.
+
+- Compute and data bridges: Gateway queues, protocol translators and transfer schedulers connect external data platforms, cloud providers and other factories; bandwidth unpublished.
+
+- Sovereign cloud control plane: Identity, policy and audit-log primitives keep production deployment sovereign and compliant; Clarence named as associated sovereign cloud operator.
+
+- Factory service workflow: Assessment, training, funding-guidance and sector-hub human workflows around the machine; service parameters unpublished.
+
+Software and service primitives are named from primary wording; their parameters are unpublished and not invented.
+
+**Down to the gates (Level-4)**
+
+#### GB200 NVL4 core gates and transistors (textbook-standard)
+
+Down to the gates, GPU, CPU, memory, NIC and switch primitives bottom out at standard cells, textbook-standard labelled, because no MeluXina-AI gate-level structure is published. Memory signalling, SerDes, optics, PLLs, regulators, flash and liquid cooling are analogue or device-level and are named, not decomposed as gates.
+
+- Tensor-core multipliers (textbook-standard): Multiplier arrays of AND partial-product gates feeding adder trees of full adders, each two half adders of XOR, AND and OR gates; generic construction, not a Blackwell fact.
+
+- CPU pipelines (textbook-standard): Pipeline registers of D flip-flops, two cross-coupled latch stages each, ALU adder trees, barrel shifters, comparators and branch-predictor SRAM tables; generic.
+
+- SRAM caches (textbook-standard): 6T SRAM cells, six transistors each, row decoders as NAND and NOR trees, column muxes of transmission gates, sense amplifiers; generic cell construction.
+
+- Register files and queues (textbook-standard): Flip-flop or latch arrays with write decoders, read mux trees, pointer counters and full and empty comparators for FIFOs; generic.
+
+- Switch crossbars (textbook-standard): Crossbar mux trees with arbiter priority encoders, credit counters and virtual-channel FIFOs; fabric itself unpublished for this system.
+
+- NIC and link logic (textbook-standard): Packet FIFOs, CRC adder trees, flow-control counters and FSM controllers in digital logic; SerDes and optics analogue, named not decomposed.
+
+- File-system server silicon (textbook-standard): Storage controllers with DMA queues, ECC checkers of XOR trees and flash interfaces; flash cells and analogue signalling named not decomposed.
+
+- Clock, power and cooling: PLLs, voltage regulators and liquid-cooling plant are analogue or mechanical; named as the floor where gate decomposition stops.
+
+Generic constructions are textbook-standard, never facts about the specific chips in this system.
+
+#### Cloud and governance gates (textbook-standard)
+
+Down to the gates, the cloud layer runs on the same server silicon; only its hardware primitives decompose, textbook-standard labelled. Software, policy and human support have no gate level and are named as such.
+
+- Scheduler servers (textbook-standard): Ordinary CPU pipelines, SRAM caches and DRAM controllers run orchestration and Urania governance; generic server construction.
+
+- Encryption accelerators (textbook-standard): AES and hash rounds as XOR gate networks, S-box lookup tables in SRAM or logic, and counter FSMs; products unpublished.
+
+- Key-management hardware: Secure elements and HSMs would hold tenant keys; presence and type unpublished, named not claimed.
+
+- Telemetry sensors: Temperature, power and utilisation sensors are analogue front ends with ADCs; named, not gate-decomposed.
+
+- Management controllers (textbook-standard): Small embedded CPUs with FSM controllers supervise nodes and cooling; generic construction.
+
+- Network policy enforcement (textbook-standard): Packet classifiers as CAM or TCAM arrays, SRAM cell plus XOR match logic per bit feeding matchlines, enforce tenant policy; generic.
+
+- Accounting counters (textbook-standard): Usage and quota counters are adder and comparator chains in server silicon or software; parameters unpublished.
+
+- Human support: Sector-hub experts, training and assessment are human services with no gate level; named as such.
+
+Generic constructions are textbook-standard; software and service layers are not presented as silicon facts.
+
+**Key numbers**
+
+- Status: Luxembourg selected December 2024 among first seven AI Factories; factory operating since April 2025 on existing MeluXina; E4 contract signed 22 July 2026 after tender launched February 2026; installation expected to start fall 2026; contracted, not operational, no operation date published in primary sources read
+
+- Compute: 252 nodes, 1,008 NVIDIA GB200 NVL4 Blackwell GPUs, liquid-cooled, Dell Technologies servers, integrated by E4 Computer Engineering with Dell as subcontractor; four GPUs per node by division of published counts
+
+- Performance: estimated AI peak performance over 20 Exaflops; datatype, precision, sparsity and measured performance unpublished; do not read as FP64 or Linpack
+
+- Sites: dual-site Bissen and Bettembourg at contract; Bissen only, next to existing MeluXina, at December 2024 selection; scope change kept separate
+
+- Storage: multi-protocol file system for both AI and HPC tiers; protocols, capacity, bandwidth and tier sizes unpublished
+
+- Software: GPU-as-a-Service to multiple tenants, container-native isolation, dynamic workload scheduling, Smart Governance including E4 Urania platform, rich scalable software ecosystem
+
+- Security and sovereignty: secure multi-tenant cloud-native isolated environments, sovereign cloud capabilities, secure certified sovereign infrastructure in factory-page wording, LuxProvide ISO27001-certified environment
+
+- Bridges: integrated compute and data bridges to external data platforms, cloud providers and other EuroHPC AI Factories; factory page adds external data lakes wording
+
+- Money: EUR 80,000,000 total budget for acquisition, delivery, installation and maintenance, EuroHPC JU funds 50 percent through Digital Europe Programme; tender estimated total value also EUR 80,000,000; secondary EUR 112 million total and EUR 60 million national 2025-2030 claims are unverifiable and not headline
+
+- Consortium: coordinated by LuxProvide; contract wording five consortium members including Luxinnovation, LNDS, University of Luxembourg and LIST; factory page names five including LuxProvide plus seven associated partners including Clarence sovereign cloud operator
+
+- Access and sectors: primarily startups and SMEs, also wider research community; finance, space, cybersecurity and green economy sector hubs; network of 19 AI factories and 13 antennas in 2026 EuroHPC wording
+
+- Estate: existing MeluXina is a separate EuroHPC supercomputer operated by LuxProvide, leveraged by the factory since April 2025; its figures are never MeluXina-AI figures
+
+- Year shown is the 2026 contract year, not an operational year; unpublished in primary sources read: node memory, fabric type and speed, topology, storage capacity, power, Grace and CPU counts
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: sovereign GPU-as-a-Service, container-isolated multi-tenant Blackwell capacity under Urania Smart Governance rather than batch queues; factory before flagship, services since April 2025 on existing MeluXina before the dedicated machine was contracted; dual-site national deployment expanded from Bissen-only at selection; bridges to external data platforms, cloud providers and sister factories inside a sovereign boundary. Limits and tradeoffs: 252 nodes cap frontier training scale; estimated over-20-Exaflops peak has unpublished datatype and no measured figure; fabric, memory, storage, topology and power unpublished so efficiency cannot be checked; sovereignty is operational and legal, NVIDIA GPUs and Dell servers under European ownership and LuxProvide operation. Lineage: existing MeluXina is predecessor and neighbour, MIMER, HammerHAI and IT4LIA are first-seven siblings, LUMI-AI and the BSC AI Factory remain in the growth backlog, and AI Gigafactories are the larger successor programme. One-line summary: Luxembourg's AI Factory pairs a contracted 1,008-GPU dual-site GB200 NVL4 system with sovereign GPU-as-a-Service, Urania governance and sector-hub support from LuxProvide.
+
+**Honesty / disputes**
+
+Honesty and disputes, scopes kept separate. Status: selected December 2024, factory operating since April 2025 on existing MeluXina, E4 contract 22 July 2026, installation expected from fall 2026, machine not operational and no operation date in primary sources read; factory service operation is not machine operation. Sites: Bissen only next to existing MeluXina at selection against dual-site Bissen and Bettembourg at contract and tender, a scope change, both kept. Money: EUR 80,000,000 contract and tender budget, 50 percent Digital Europe, against secondary EUR 112 million total and EUR 60 million national 2025-2030 claims, unverifiable and not headline. Counts: contracted 1,008 GPUs against a stale EuroHPC services-page claim of over 2,100 GPU accelerators noted by parent research, disputed stale scope, not used. Consortium: five members including four named in contract wording against five named including LuxProvide on the factory page. Performance: estimated AI peak over 20 Exaflops, datatype and measured performance unpublished. Unpublished: node memory, fabric type and speed, topology, storage capacity, power, Grace and CPU counts, site split; none inferred from generic GB200 NVL4 specifications. Tender deadline 31 March 2026 in details against 25 March in text, disputed. Existing MeluXina figures are that system's scopes, never MeluXina-AI figures.
+
+**Fact records**
+
+84 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 69, 'unverifiable': 9}); exact quotes only from EuroHPC contract, selection, factory and tender pages read live 2026-12-27; null quotes for absences, derived values and secondary claims.
+
+### LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+LUMI-AI is the new AI-optimised EuroHPC supercomputer that will serve as the computing backbone of the LUMI AI Factory in Finland, selected in December 2024 among the first seven EuroHPC AI Factories and contracted on 31 August 2026, when EuroHPC JU signed a procurement contract with Bull. It is a separate, next-generation system, not an upgrade of the existing LUMI supercomputer already in the wiki: the factory has provided services since April 2025 leveraging that existing LUMI, and LUMI-AI will gradually replace it as its lifecycle ends. The liquid-cooled system is based on Bull's BullSequana XH3500 architecture, built on next-generation AMD Instinct MI430X GPUs alongside 6th Gen AMD EPYC 256-core processors, with Bull BXI interconnect complemented by Nokia data centre networking and an IBM Storage Scale based storage solution, plus additional compute and storage resources, a multi-tenant architecture and extensive API-based access. It is expected to deliver a tenfold increase in AI capacity and nearly double the HPC capability of the current LUMI, with datatype, baseline definition, absolute peak, GPU count and node count unpublished in the primary sources read. Owned by EuroHPC JU and hosted by the six-country LUMI AI Factory consortium of Finland, Czechia, Denmark, Estonia, Norway and Poland, it is scheduled for deployment in the second half of 2027 in CSC's new data centre in the Renforsin Ranta business park in Kajaani, next to the existing LUMI. The total budget is EUR 387,800,000 for acquisition, delivery, installation and maintenance, funded 50 percent by EuroHPC JU through the Digital Europe Programme and 50 percent by the consortium. It will be complemented in the same data centre by LUMI-IQ, a separate experimental quantum platform, and it is not an AI Gigafactory: EuroHPC launched that separate call in July 2026 and Finland's conditional EUR 80 million gigafactory computing-power commitment is a different procurement. Contracted, not operational.
+
+Why it matters: LUMI-AI is the largest-budget and last-signed of the six EuroHPC AI Factory procurement contracts in EuroHPC wording, and the clearest statement that Europe's AI Factory tier is not only NVIDIA systems: a Bull-integrated, AMD-powered machine with a European interconnect, Finnish networking partner and IBM storage, succeeding one of Europe's flagship AMD systems. Its design bet is breadth in one public system: tenfold AI capacity for training and inference on large, dynamic and often confidential datasets, nearly double HPC capability for large-scale simulation, multi-tenant API access for startups and SMEs, datasets-as-a-service, and a co-located quantum platform. Just as important is what the primary sources do not publish: no GPU or node count, no absolute AI or HPC peak, no memory, fabric speed or topology, storage capacity, power or cooling capacity, so the tenfold and nearly-double ratios cannot be audited like-for-like from the announcements. The factory services, consortium and data centre precede the silicon, as with its first-seven siblings, and the separate AI Gigafactory programme must not be conflated with this contracted AI Factory machine.
+
+**Building blocks**
+
+- BullSequana XH3500 liquid-cooled core: Bull's latest architecture in CSC wording, specifically designed for advanced AI workloads; system integrator and vendor is Bull under EuroHPC JU procurement contract. Node count unpublished.
+
+- AMD Instinct MI430X GPUs: Next-generation accelerators for AI training, inference and high-precision simulation; count, memory and per-GPU performance for this installation unpublished and not inferred from generic MI430X material.
+
+- 6th Gen AMD EPYC 256-core processors: Host and traditional HPC processors alongside the GPUs, providing flexibility across diverse workloads in CSC wording; processor count and memory unpublished.
+
+- Bull BXI interconnect: Bull high-performance interconnect, called Europe's only high-bandwidth, low-latency interconnect designed for HPC and AI environments in Bull marketing wording; speed, topology and port counts unpublished.
+
+- Nokia data centre networking: Nokia provides data centre networking expertise to build a network that complements BXI in CSC wording; products, speeds and topology unpublished.
+
+- IBM Storage Scale storage: IBM provides an ambitious storage solution based on Storage Scale technology in CSC wording, plus additional compute and storage resources; capacity, bandwidth and tiering unpublished.
+
+- Multi-tenant API access and factory services: Multi-tenant architecture and extensive API-based access for diverse AI communities, wrapped in Datasets-as-a-Service, training, expert support, hubs and joint EuroHPC and consortium allocation.
+
+- Renforsin Ranta data centre and LUMI-IQ neighbour: New CSC data centre in a former paper mill next to existing LUMI, direct liquid cooling and district-heat reuse, co-locating the separate LUMI-IQ quantum platform for hybrid workflows.
+
+**The piece that makes it special**
+
+The piece that makes LUMI-AI special is the combination, not a single chip: a public, multi-tenant AI Factory machine that pairs next-generation AMD AI and HPC silicon with Bull's European BXI interconnect and direct liquid cooling, Nokia networking, IBM storage, datasets-as-a-service and a co-located quantum platform, succeeding LUMI rather than upgrading it. That breadth is also its honesty problem: the headline tenfold AI and nearly-double HPC ratios arrive with no published GPU count, absolute peak, datatype or baseline, so the special mechanism is auditable as architecture and access model, not yet as measured performance.
+
+**The architecture**
+
+The architecture is a multi-tenant AI Factory system wrapped around a liquid-cooled accelerated core. A startup, SME, researcher or industrial user enters through LUMI AI Factory services, hubs and the virtual Service Center, brings or connects high-value datasets through Datasets-as-a-Service and data-space connections, and is allocated resources jointly by EuroHPC JU and the six-country consortium. Workloads run through extensive API-based access on the multi-tenant BullSequana XH3500 system: MI430X GPUs carry AI training and inference and high-precision simulation kernels, 256-core EPYC processors carry host, preprocessing and traditional HPC work, BXI carries the high-performance interconnect traffic while the Nokia-complemented data centre network carries the surrounding networking, and IBM Storage Scale based storage plus additional compute and storage resources stage datasets, checkpoints and results. Selected hybrid workflows can reach the co-located LUMI-IQ quantum platform, a separate experimental system. Heat is captured by direct liquid cooling using warm water in Bull wording and reused in Kajaani district heating, on renewable power. What is not published matters: no node or GPU counts, no absolute performance, datatype or baseline for the ratios, no memory capacities, BXI or Nokia network speeds and topology, storage capacity or bandwidth, power, or exact user-availability date in primary sources read, and none is inferred from generic MI430X, EPYC or XH3500 specifications.
+
+**How work flows through it**
+
+- Enter through the factory: A startup, SME, researcher or industrial user reaches LUMI AI Factory services through hubs, satellite hubs or the virtual Service Center, with training, consultation and expert support.
+
+- Bring the data: Datasets-as-a-Service, data-space connections and data support stage high-value, public, restricted or dynamic datasets close to compute; confidential datasets are an explicit design case in EuroHPC wording.
+
+- Get allocated: EuroHPC JU and the six-country consortium allocate supercomputing resources jointly in line with their respective investments; factory services are free for startups, SMEs and academic researchers in CSC wording.
+
+- Run multi-tenant: Through extensive API-based access, training, inference, simulation and data-intensive jobs run in the multi-tenant architecture on MI430X GPUs and 256-core EPYC processors.
+
+- Move and store: BXI carries high-performance interconnect traffic, the Nokia-complemented network carries data centre networking, and IBM Storage Scale based storage plus additional resources stage datasets, checkpoints and results; parameters unpublished.
+
+- Extend and reuse heat: Hybrid workflows can reach co-located LUMI-IQ, a separate quantum platform, while direct liquid cooling captures excess heat for Kajaani district heating on renewable power.
+
+**Inside the signature blocks (Level-2)**
+
+#### BullSequana XH3500 MI430X and EPYC core with BXI, Nokia networking and IBM storage
+
+**Internal organisation:** Internal organisation: primary sources publish the recipe at system level only: BullSequana XH3500 liquid-cooled architecture, AMD Instinct MI430X GPUs, 6th Gen EPYC 256-core processors, Bull BXI interconnect, Nokia data centre networking complementing BXI, IBM Storage Scale based storage, additional compute and storage resources, multi-tenant architecture and extensive API-based access. The tender page adds expected outperformance in performance per TCO, usability, versatility, security including Secure Processing Environments, reliability and energy efficiency, without numbers. No node, GPU or CPU counts, memory, fabric speeds or topology, storage capacity or bandwidth, power or cooling capacity are published in the primary sources read, and generic MI430X, EPYC or XH3500 specifications are not LUMI-AI facts. The existing LUMI next door is a separate system.
+
+**Trace:** a tenant stages a large, dynamic or confidential dataset through Datasets-as-a-service into IBM Storage Scale based storage, submits through API-based multi-tenant access, EPYC processors handle host and preprocessing work, MI430X GPUs run training or inference, BXI carries collective and simulation traffic while the Nokia-complemented network carries surrounding data centre traffic, and checkpoints write back to storage. Bottleneck shape:: inside the node, unpublished GPU memory bounds model and batch size; between nodes, unpublished BXI and network topology bound collectives; at the boundary, unpublished storage bandwidth bounds dataset ingest and checkpointing.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the existing LUMI lifecycle ceiling for AI capacity, with tenfold AI and nearly double HPC capability expected for startups, SMEs, researchers and industry. Bottleneck created: an unauditable ratio headline with no counts or absolute peak, multi-tenancy contention, confidential-dataset isolation requirements, and dependence on next-generation silicon and a new data centre both arriving in 2027. Fabric, memory, storage and power, the numbers that would quantify this, are unpublished.
+
+**Governing numbers:** Governing numbers published: EUR 387,800,000 budget, 256 cores per EPYC processor, tenfold AI capacity and nearly double HPC capability expected, six consortium countries, deployment second half of 2027. Unpublished: node and GPU counts, absolute peak, datatype and baseline, memory, fabric speed and topology, storage capacity, power.
+
+**Sources:** Sources: EuroHPC contract release 2026-08-31, CSC contract release 2026-08-31, Bull release 2026-08-31, AMD newsroom 2026-08-28, LUMI AI Factory computing page, EuroHPC tender page, all read live 2026-12-27.
+
+#### Multi-tenant factory, datasets, new data centre and LUMI-IQ complement
+
+**Internal organisation:** Internal organisation: the factory layer integrates computing, high-value data and AI talent in CSC wording: Datasets-as-a-Service with examples including European Open Web Index, spatial and speech data, data wrangling and MLOps support, training and consultation, hubs beside ELLIS Institute at Aalto University in Espoo and at University of Helsinki Kumpula Campus, satellite hubs including Ostrava, and a virtual Service Center. The machine sits in a new data centre in an approximately 200-metre former paper machine hall at Renforsin Ranta, construction from January 2026, approximately 3.5 kilometres of welded liquid cooling pipework and approximately 450 cubic metres of cross-laminated timber in CSC construction wording, commissioning and load-bank testing from December 2026 toward readiness in summer 2027. LUMI-IQ is a separate IQM Halocene H4 platform with 150 high-quality qubits and a four-country consortium, tightly integrated in CSC wording. No tenant isolation mechanism, scheduler, API specification, data-centre power or cooling capacity, or quantum coupling mechanism is published in the primary sources read.
+
+**Trace:** the company enters through a hub or Service Center, receives consultation and dataset support, runs first on existing LUMI under factory services launched in 2025, then migrates training and inference to LUMI-AI after 2027 deployment, with hybrid quantum experiments reaching LUMI-IQ only as a separate platform. Bottleneck shape:: expert support, dataset rights and allocation bound onboarding before silicon does; data-centre commissioning and next-generation silicon bound the 2027 start; quantum integration bounds hybrid workflows to experimental scale.
+
+**Bottleneck relieved / created:** Bottleneck relieved: access barriers, data reachability and talent scarcity for European startups and SMEs, by bundling compute, datasets, hubs and expertise. Bottleneck created: service and allocation complexity across six consortium countries plus antennas, a new facility on the critical path, and superlative factory claims, biggest and most advanced in CSC wording, with no published metric. Isolation, scheduling and coupling internals are unpublished.
+
+**Governing numbers:** Governing numbers published: factory launch 2 April 2025, first thirteen services 6 October 2025, data centre construction January 2026, approximately 200-metre hall, approximately 3.5 kilometres of liquid cooling pipework, approximately 450 cubic metres of CLT, LUMI-IQ 150 qubits. Unpublished: tenant counts, scheduler and isolation internals, facility power and cooling capacity, exact availability date.
+
+**Sources:** Sources: CSC factory launch 2025-04-02, CSC first services 2025-10-06, CSC factory page, CSC data centre news 2026-09-03 and 2026-12-17, EuroHPC Finland factory page updated 2026-03-09, all read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### XH3500 accelerated core, BXI and storage primitives
+
+Down to the primitives, the published recipe decomposes into standard accelerated-system vocabulary, textbook-standard labelled where construction is generic. Published parameters are the 256-core EPYC processor and system ratios only; counts, queue depths, fabric, memory and storage internals for this installation are unpublished, and generic MI430X, EPYC or XH3500 specifications are not claimed as LUMI-AI facts.
+
+- MI430X GPU compute arrays: Multiplier arrays and adder trees in each GPU execute AI and high-precision simulation work; GPU count, array sizes, memory and datatype parameters unpublished for LUMI-AI.
+
+- EPYC CPU cores and caches: 256-core processors run host, preprocessing and HPC code and feed GPUs; processor count, cache sizes and memory unpublished for this system.
+
+- GPU and host memory hierarchy: Register files, SRAM cache banks and off-chip memory stage models, activations and simulation state; capacities and bandwidths unpublished.
+
+- Intra-node GPU and CPU links: Links, muxes and switch arbiters move data among GPUs and processors in a node; link family, width and topology unpublished.
+
+- BXI interconnect switches and NICs: Switch crossbars, NIC queues, credit counters and arbiters carry collective and simulation traffic; BXI speed, radix, topology and queue depths unpublished.
+
+- Nokia data centre network: Ethernet-style switch crossbars, packet buffers and priority queues complement BXI for surrounding networking in generic textbook-standard terms; products and speeds unpublished.
+
+- IBM Storage Scale servers: Metadata and data servers, journaling, tiering FSMs and parallel file-system clients stage datasets and checkpoints; capacity, bandwidth and media unpublished.
+
+- Direct liquid cooling distribution: Cold plates, manifolds, pumps and warm-water loops remove node heat for district-heating reuse; analogue thermal plant, capacity unpublished, named not decomposed.
+
+Primitive parameters beyond the published 256-core processor and ratios are not published for LUMI-AI and are not invented here.
+
+#### Multi-tenant factory, data centre and quantum-complement primitives
+
+The factory layer decomposes into service and facility primitives, textbook-standard labelled where generic. Tenant isolation, scheduler, API and quantum coupling internals are unpublished in primary sources read; LUMI-IQ qubit count is published for that separate platform only.
+
+- Tenant isolation boundaries: Namespaces, cgroups, virtual networks and access-control comparators separate tenants in generic textbook-standard construction; LUMI-AI mechanism unpublished.
+
+- Scheduler queues and allocation counters: Priority queues, credit counters and FSMs arbitrate joint EuroHPC and consortium allocation in generic terms; scheduler and policy parameters unpublished.
+
+- API gateway and identity checks: Request queues, token comparators and rate-limit counters front extensive API-based access in generic terms; API specification unpublished.
+
+- Dataset catalogue and data-space connectors: Metadata indexes, CAM-like key lookups and transfer queues implement Datasets-as-a-Service in generic terms; catalogue internals unpublished.
+
+- Data centre power distribution: Switchgear, UPS, regulators and telemetry counters feed the hall; facility power capacity unpublished, analogue stages named not decomposed.
+
+- Cooling pipework and heat exchange: Approximately 3.5 kilometres of welded liquid cooling pipework, pumps, valves and heat exchangers move heat to district heating; thermal capacity unpublished.
+
+- Commissioning load banks and sensors: Load banks, temperature and flow sensors and acceptance-test FSMs validate facility systems before summer 2027 readiness in CSC wording; test parameters unpublished.
+
+- LUMI-IQ quantum interface: Control electronics, cryogenic or analogue stages and classical-quantum job queues belong to the separate 150-qubit IQM platform; coupling mechanism unpublished and not a LUMI-AI primitive count.
+
+Factory and facility primitive parameters beyond published construction figures are not published and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### XH3500 core, BXI and storage gates
+
+Down to the gates, each primitive reduces to textbook-standard cell construction, labelled generic and never as a fact about this installation. No LUMI-AI transistor counts, cell libraries, process nodes or unpublished parameters are claimed; AMD and Bull publish no gate-level internals for this system in the sources read.
+
+- GPU multiplier arrays: Textbook-standard: multiplier arrays are AND-gate partial-product generators feeding adder trees of full adders, each full adder two half adders of XOR, AND and OR gates; MI430X counts unpublished.
+
+- CPU cores, caches and register files: Textbook-standard: register files are flip-flop or SRAM cells with decoder trees and read muxes, caches are 6T SRAM banks with row decoders, column muxes and sense amplifiers; EPYC internals unpublished here.
+
+- Memory controllers and queues: Textbook-standard: request FIFOs are register or SRAM arrays with pointer counters and full and empty comparators, arbiters are priority-encoder trees; depths unpublished.
+
+- Intra-node links and SerDes: Textbook-standard: serializers are shift-register chains, muxes are transmission gates or NAND and NOR trees, clock recovery is analogue and named not decomposed; link parameters unpublished.
+
+- BXI switch crossbars: Textbook-standard: crossbars are mux trees per output port with arbiter FSMs, credit counters are up-down counter chains with comparators; BXI radix and depths unpublished.
+
+- Nokia network switch ASICs: Textbook-standard: packet buffers are SRAM banks, lookup tables are CAM or TCAM cells of SRAM plus XOR match logic, schedulers are priority encoders; products unpublished.
+
+- Storage controllers: Textbook-standard: DMA engines are descriptor FIFOs and address counters, ECC is XOR parity trees, metadata caches are SRAM banks; Storage Scale internals unpublished.
+
+- Cooling and power control: Textbook-standard digital control is sensor ADCs, comparator thresholds and FSMs driving pumps and valves; analogue power and thermal stages named not decomposed, capacities unpublished.
+
+Gate and transistor constructions above are textbook-standard generic forms, not published LUMI-AI, MI430X, EPYC, BXI or Storage Scale internals.
+
+#### Factory service, facility and quantum-interface gates
+
+Service and facility primitives bottom out in the same textbook-standard gates, labelled generic. No scheduler, isolation, API, facility-control or quantum-coupling gate internals are published for LUMI-AI in the sources read, and LUMI-IQ quantum devices are not decomposed into classical gates.
+
+- Isolation and access-control logic: Textbook-standard: address comparators, permission-bit AND gates and TLB-like CAM lookups enforce boundaries in generic construction; LUMI-AI mechanism unpublished.
+
+- Scheduler and allocation counters: Textbook-standard: priority queues are comparator trees, credit counters are adder and subtractor chains, policy FSMs are flip-flops with next-state NAND and NOR logic; parameters unpublished.
+
+- API gateway logic: Textbook-standard: token checks are XOR comparator trees, rate limiters are counters with threshold comparators, request FIFOs are SRAM arrays with pointer counters; specification unpublished.
+
+- Dataset catalogue indexes: Textbook-standard: hash indexes are XOR and adder hash trees over SRAM buckets, key search is CAM match logic; catalogue internals unpublished.
+
+- Facility power and cooling controllers: Textbook-standard: telemetry counters, threshold comparators and interlock FSMs supervise analogue switchgear, pumps and valves; capacities unpublished, analogue stages named not decomposed.
+
+- Sensor and load-bank test logic: Textbook-standard: ADCs are comparator ladders or successive-approximation FSMs, test sequencers are counters and FSMs; acceptance parameters unpublished.
+
+- Classical-quantum job interface: Textbook-standard classical control is queue FIFOs, counters and FSMs; the separate LUMI-IQ quantum processor itself is not a gate-level classical primitive and is not decomposed here.
+
+- Universal leaf cells: Textbook-standard: NAND2 is four transistors, a transmission-gate mux leg is two transistors, a D flip-flop is two cross-coupled latch stages of roughly twenty to twenty-eight transistors in standard-cell libraries, and an SRAM cell is six transistors; none is a LUMI-AI-specific count.
+
+All gate constructions are textbook-standard generic forms; unpublished LUMI-AI parameters remain unpublished at gate level too.
+
+**Key numbers**
+
+- Status: Finland selected December 2024 among first seven AI Factories; factory launched April 2025 and first services October 2025 on existing LUMI; tender launched May 2025, deadline 8 July 2025; Bull contract signed 31 August 2026; deployment second half of 2027; contracted, not operational
+
+- Compute: liquid-cooled BullSequana XH3500, AMD Instinct MI430X GPUs alongside 6th Gen AMD EPYC 256-core processors; node count, GPU count, CPU count and memory unpublished in primary sources read
+
+- Performance: expected tenfold AI capacity and nearly double HPC capability versus current LUMI; datatype, baseline definition and absolute peak unpublished; do not read as FP64, Linpack or exaflops
+
+- Network and storage: Bull BXI interconnect complemented by Nokia data centre networking; IBM Storage Scale based storage plus additional compute and storage resources; speeds, topology, capacity and bandwidth unpublished
+
+- Access: multi-tenant architecture, extensive API-based access, primarily startups and SMEs and also wider research community; allocation jointly by EuroHPC JU and consortium in line with investments; factory services free for startups, SMEs and academic researchers, fee-based for large enterprises in CSC wording
+
+- Site: CSC new data centre, Renforsin Ranta business park, Kajaani, next to existing LUMI, in a former paper mill and approximately 200-metre former paper machine hall; construction started January 2026, commissioning from December 2026, ready for systems summer 2027 in CSC wording
+
+- Money: EUR 387,800,000 total for acquisition, delivery, installation and maintenance; EuroHPC JU 50 percent through Digital Europe Programme, consortium 50 percent; tender estimated total value was the same EUR 387,800,000
+
+- Consortium scopes kept separate: six-country LUMI AI Factory consortium Finland, Czechia, Denmark, Estonia, Norway, Poland; existing LUMI hosted by 11-country consortium; LUMI-IQ consortium Czech Republic, Finland, Norway, Poland; antennas Belgium, Iceland, Latvia, Switzerland in CSC wording
+
+- Quantum complement: LUMI-IQ experimental platform, IQM Halocene H4, 150 high-quality qubits, deployment autumn or end of 2027 in CSC and factory wording; separate system, not part of LUMI-AI compute counts
+
+- Sustainability: 100 percent renewable or carbon-free renewable power in CSC wording, direct liquid cooling with warm water in Bull wording, excess heat to Kajaani district heating; power and heat quantities unpublished
+
+- Not a gigafactory: EuroHPC AI Gigafactories call launched 30 July 2026 for up to seven industry-led facilities, selection expected early 2027 in launch wording; Finland conditional up to EUR 80 million computing-power commitment December 2026 is a separate procurement and does not ensure a Finnish gigafactory
+
+- Existing LUMI is a separate EuroHPC supercomputer in the wiki, leveraged by the factory since April 2025 and gradually replaced by LUMI-AI; its figures are never LUMI-AI figures
+
+- Year shown is the 2026 contract year, not an operational year; unpublished in primary sources read: node and GPU counts, absolute peak, memory, fabric speed and topology, storage capacity, power and exact availability date
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: succeeding rather than upgrading LUMI; AMD AI plus HPC silicon with Bull BXI and direct liquid cooling; multi-tenant API access with datasets-as-a-service and hubs; co-located quantum complement; renewable power with district-heat reuse. Limits and tradeoffs: ratios without counts, datatype, baseline or absolute peak; next-generation silicon and a new data centre both on the 2027 critical path; six-country allocation and service complexity; confidential multi-tenant workloads raise isolation requirements whose mechanism is unpublished; and the EUR 387.8 million budget, equal to the tender estimate, buys breadth whose measured return cannot be judged until deployment. Lineage: first-seven AI Factory selected December 2024, factory services on existing LUMI from April 2025, tender May 2025, Bull contract August 2026 as EuroHPC sixth AI Factory procurement contract, deployment second half of 2027, gradually replacing LUMI; sibling entries HammerHAI, IT4LIA, MIMER and MeluXina-AI show the NVIDIA-heavy alternative, while the separate AI Gigafactory call is the next, larger, industry-led tier and not this machine. One-line summary: LUMI-AI is Europe's contracted AMD and Bull AI Factory flagship for Finland, architecturally rich and numerically unpublished, due in Kajaani in 2027.
+
+**Honesty / disputes**
+
+Honesty and disputes: tenfold AI and nearly double HPC are expected ratios with datatype, baseline and absolute peak unpublished, and no GPU or node count appears in primary sources read, so secondary GPU-count, power and exaflops estimates are unverifiable and excluded. Timing scopes differ: EuroHPC says installed and available to users in 2027, CSC and Bull say deployment second half of 2027, CSC data centre news says ready to accommodate systems in summer 2027 and earlier construction news said the data centre is scheduled to begin operations at the end of 2027; facility readiness, deployment and user availability are kept separate. Consortium scopes differ by system: six countries for the AI Factory, eleven for existing LUMI, four for LUMI-IQ, plus antennas. CSC biggest AI Factory and most advanced public quantum-accelerated claims carry no published metric. AMD newsroom publication date 28 August 2026 precedes the 31 August contract announcements. Bull ownership descriptions in secondary coverage conflict and are not used. Finland's EUR 80 million gigafactory commitment and any gigafactory bid are separate from LUMI-AI and do not make it a gigafactory.
+
+**Fact records**
+
+98 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 85, 'unverifiable': 5}); primary EuroHPC, CSC, Bull, AMD, LUMI AI Factory and Finnish Ministry of Finance sources read live 2026-12-27; secondary estimates search-extracted only, unverifiable or disputed with null quotes
+
+### BSC AI Factory — Spain's EuroHPC AI Factory: MareNostrum 5 GB300 NVL72 + GB200 NVL4 AI Upgrade at BSC Barcelona (contract 2026)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+The BSC AI Factory is Spain's EuroHPC AI Factory, selected in December 2024 among the first seven AI Factories and operating services since April 2025 for European startups and SMEs, and its machine is not a new supercomputer but an AI upgrade of MareNostrum 5, the EuroHPC pre-exascale system hosted and operated by the Barcelona Supercomputing Center (BSC) in Barcelona, whose existing ACC partition is a separate entry in this wiki. EuroHPC JU signed the upgrade contract on 26 January 2026 with the consortium led by FSAS Technologies and Telefonica, selected after a tender launched in July 2025, for a total budget of around EUR 129,000,000 for acquisition, delivery, installation and maintenance, funded 50 percent by EuroHPC JU through the Digital Europe Programme and 50 percent by Spain, Portugal and Türkiye within the consortium; the factory itself is a joint initiative of Spain, Portugal, Türkiye and Romania. NVIDIA's June 2026 ISC announcement names the silicon: the upgrade expands MareNostrum 5 with NVIDIA GB300 NVL72 and GB200 NVL4 systems connected by the NVIDIA Quantum-X800 InfiniBand platform, delivering up to approximately 20 exaflops of AI training and 33 exaflops of AI inference performance, with the datatype unpublished. The Spanish government adds the shape: two new compute partitions, one to train language models and one to apply them in inference, a new high-performance AI filesystem, specialised software, and two interconnected spaces, the BSC data centre that already houses MareNostrum 5 and the Torre Girona chapel, with Supermicro hardware, IBM storage and software, VAST storage and NVIDIA software and hardware; which system type serves which partition is not stated in the primary sources read. Installation was to start in early 2026, during the first half of 2026 in Spanish-government wording; no primary source read confirms the upgrade partitions are operational as of 27 December 2026, so factory service operation since April 2025 must not be read as upgrade operation.
+
+Why it matters: BSC is the upgrade path among the first seven AI Factories, five of which deploy brand new machines, so it tests whether an existing pre-exascale flagship can be turned into a specialised AI platform by grafting next-generation GPU partitions, a new AI filesystem and a service layer onto it, rather than by replacement as at LUMI. NVIDIA calls it the first EuroHPC AI-specific installation, a vendor claim kept labelled as such, and the approximately 20 exaflops training and 33 exaflops inference figures, datatype unpublished, make it one of the largest announced AI Factory capacities in Europe. Its access model is the other half of the design: account managers, maturity onboarding and joint EuroHPC and consortium allocation aimed primarily at startups and SMEs across health, climate and agriculture, finance, legal, energy, communications and media and the public sector. Just as important is what the primary sources do not publish: no GPU or node counts, memory, storage capacity or bandwidth, fabric speed or topology, power, cooling capacity, partition split or scheduler and isolation internals, and no primary confirmation that the upgrade partitions were operational at the end of 2026.
+
+**Building blocks**
+
+- GB300 NVL72 and GB200 NVL4 partition core: NVIDIA systems expanding MareNostrum 5, arranged as two new partitions for LLM training and LLM inference in Spanish-government wording; system-type-to-partition mapping, counts and memory unpublished and not inferred from generic NVIDIA specifications.
+
+- Quantum-X800 InfiniBand fabric: NVIDIA Quantum-X800 InfiniBand platform connecting the systems, the high-speed interconnect layer for fast data movement in EuroHPC wording; speed, topology and port counts unpublished for this installation.
+
+- AI filesystem and storage layer: New high-performance AI filesystem and massive data-storage capacity, with IBM storage and software and VAST storage; capacity, bandwidth, tiering and metadata design unpublished.
+
+- Specialised AI software and repository: Dedicated and specialised AI software, extensive data repository, Software Library core service and NVIDIA software, the stack users actually program against; versions and internals unpublished.
+
+- Account-manager service and allocation layer: Account managers identify AI opportunities in startups, SMEs and the public sector, run eligibility and maturity onboarding, and direct users to services; resources allocated jointly by EuroHPC JU and the consortium in line with investments.
+
+- Data Space and ecosystem mechanisms: Data Space core service plus start-up accelerators, incubators and co-working spaces, sectorial hubs, hackathons and an annual BSC AI Factory event around the machine.
+
+- Two-space Barcelona site and cooling: BSC data centre shared with MareNostrum 5 plus the Torre Girona chapel, adequately interconnected in Spanish-government wording, with energy-efficient cooling; power and cooling capacity unpublished.
+
+- Advanced experimental AI platform: Third factory pillar: a platform to test new computing technologies as they appear on the market, shared with Finland among the first seven; configuration unpublished and distinct from the production partitions.
+
+**The piece that makes it special**
+
+The piece that makes the BSC AI Factory special is the graft, not a single chip: instead of a brand new machine, an existing pre-exascale flagship gains two purpose-split LLM partitions, training and inference, a new AI filesystem and a maturity-gated account-manager service layer, spread across a data centre and a chapel, so the factory that has served startups since April 2025 and the silicon contracted in January 2026 are one product with two clocks. That duality is also its honesty problem: the approximately 20 and 33 exaflops figures arrive with no datatype, counts or partition mapping, and no primary source read confirms the partitions were operational at the end of 2026, so the special mechanism is auditable as architecture and access model, not yet as delivered capacity.
+
+**The architecture**
+
+The architecture is a service-wrapped dual-partition accelerator graft on an existing flagship. A startup, SME, public-sector body or researcher enters through the account-manager team, passes eligibility and maturity onboarding, and moves through Discovery, Engagement, Service Allocation and Utilization, and Feedback phases. Allocated work runs on the two new MareNostrum 5 AI partitions, one for training language models and one for inference, built from GB300 NVL72 and GB200 NVL4 systems, mapping unpublished, connected by Quantum-X800 InfiniBand, fed by the new high-performance AI filesystem, IBM and VAST storage, the Data Space and the Software Library. The factory's three pillars are the high-value AI services, the MareNostrum 5 upgrade itself, and an advanced experimental AI platform for testing new technologies. The hardware lives across two interconnected Barcelona spaces, the BSC data centre and the Torre Girona chapel, integrated by FSAS Technologies and Telefonica, who also assume support and operation through July 2029 in Fujitsu Spain wording, with network, security and management architectures for efficient, scalable and secure use from outside BSC and reinforced cybersecurity layers. What is not published matters: counts, memory, fabric and storage parameters, power, cooling capacity, partition split, scheduler and isolation internals, and operational status of the upgrade partitions in primary sources read, and none is inferred from generic GB300 or GB200 specifications.
+
+**How work flows through it**
+
+- Enter through account managers: A startup, SME or public-sector team reaches the factory through its account-manager team, trained to identify AI-based opportunities and guide eligibility and maturity onboarding.
+
+- Discover and engage: Discovery Phase outreach identifies prospects; Engagement Phase assesses them into registered users with an access level compliant with established access policies.
+
+- Get allocated: In the Service Allocation and Utilization Phase users receive computational or other resources based on readiness and requirements, allocated jointly by EuroHPC JU and the consortium in line with investments.
+
+- Bring data and software: Data and Software Access, the Data Space, the extensive data repository and the Software Library stage datasets and the specialised AI software set close to the partitions.
+
+- Train and infer: LLM training runs in the training partition and inference in the inference partition, on GB300 NVL72 and GB200 NVL4 systems, mapping unpublished, over Quantum-X800 InfiniBand, checkpointing to the AI filesystem.
+
+- Feedback and extend: The Feedback Phase feeds quality assurance and service refinement, while accelerators, sectorial hubs, hackathons and the experimental platform extend users toward new technologies.
+
+**Inside the signature blocks (Level-2)**
+
+#### Dual-partition GB300 NVL72 and GB200 NVL4 core on Quantum-X800 InfiniBand
+
+**Internal organisation:** Internal organisation: primary sources publish the recipe at system level only. NVIDIA names GB300 NVL72 and GB200 NVL4 systems connected by the Quantum-X800 InfiniBand platform, delivering up to approximately 20 exaflops of AI training and 33 exaflops of AI inference, datatype unpublished. The Spanish government names two new partitions, one to train language models and one to apply them, plus Supermicro hardware and NVIDIA software and hardware, across the BSC data centre and Torre Girona chapel. EuroHPC names next-generation GPUs, accelerated hardware, high-speed interconnects, massive storage and energy-efficient cooling. No source read maps GB300 or GB200 to the training or inference partition, and no GPU or node counts, memory, fabric speed or topology, storage capacity or bandwidth, power, cooling capacity, partition split or scheduler and isolation internals are published; generic GB300 and GB200 specifications are not BSC facts. Secondary accelerator counts are recorded unverifiable and excluded.
+
+**Trace:** a tenant's dataset is staged from the Data Space through the AI filesystem, the job is allocated to the training partition, batches stream to the GPUs, forward and backward passes run as dense tensor operations, gradients are reduced across the Quantum-X800 fabric, the optimiser step updates weights, and checkpoints write back to IBM and VAST backed storage; an inference request instead enters the inference partition, loads weights once, and streams tokens out under latency pressure. This trace is the standard shape of such work, not a published BSC pipeline. Bottleneck shape:: inside the partition, unpublished GPU memory bounds model and batch size; between systems, unpublished fabric topology bounds gradient reduction; at the boundary, unpublished filesystem bandwidth bounds dataset ingest and checkpointing, and the training and inference split trades utilisation against latency isolation.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the existing MareNostrum 5 ceiling for large-scale LLM training and inference for startups, SMEs and researchers, with purpose-split partitions and a specialised AI platform. Bottleneck created: a two-space physical split, an unauditable exaflops headline with no datatype or counts, dependence on an unpublished partition mapping, and an operational status no primary source read confirms for late 2026. Fabric, memory, storage and power, the numbers that would quantify this, are unpublished.
+
+**Governing numbers:** Governing numbers published: around EUR 129,000,000 budget, approximately 20 exaflops AI training and 33 exaflops AI inference up to, datatype unpublished, two partitions, two interconnected spaces, contract 26 January 2026, installation from early or first half of 2026, support and operation through July 2029 in Fujitsu Spain wording. Unpublished: GPU and node counts, memory, fabric speed and topology, storage capacity and bandwidth, power, cooling capacity, partition split.
+
+**Sources:** Sources: EuroHPC contract release 2026-01-26, NVIDIA newsroom 2026-06-22 ISC release, La Moncloa Spanish-government release 2026-01-26, Fujitsu Spain release 2026-02-27, EuroHPC tender page, all read live 2026-12-27.
+
+#### AI filesystem, Data Space, software library and account-manager allocation layer
+
+**Internal organisation:** Internal organisation: the service layer is published in unusual detail. Entry is through account managers who identify AI opportunities in startups, SMEs and the public sector and run eligibility and maturity onboarding. Services are Basic Guidance, AI-Optimised HPC Access, Technical Support, Data and Software Access, Training Programmes and a Networking Factory Hub, delivered through Discovery, Engagement, Service Allocation and Utilization, and Feedback phases. Core services are AI-optimised HPC access, Data Space, Software Library and Advanced User Support, with accelerators, incubators, co-working, sectorial hubs, hackathons and an annual event around them. Underneath sit the new high-performance AI filesystem, IBM storage and software, VAST storage, the extensive data repository and specialised software. FSAS Technologies and Telefonica integrate the complete solution with network, security and management architectures for use from outside BSC and reinforced cybersecurity. No filesystem design, metadata or data-path internals, scheduler, isolation mechanism, access-level definitions or allocation algorithm are published in the primary sources read.
+
+**Trace:** account managers spot the opportunity, eligibility and maturity checks route the company to Basic Guidance, Training or direct AI-Optimised HPC Access, data moves into the Data Space and repository, allocation is granted jointly by EuroHPC JU and the consortium, training runs in the training partition with checkpoints on the AI filesystem, the model is served from the inference partition, and Feedback Phase comments refine the service. Bottleneck shape:: maturity, data readiness and expert support bound onboarding before silicon does; filesystem bandwidth bounds checkpoint-heavy training; allocation policy bounds who waits; external-access security bounds how open the platform can be.
+
+**Bottleneck relieved / created:** Bottleneck relieved: access, data and expertise barriers for European startups, SMEs and public administrations, by bundling account management, data, software and compute. Bottleneck created: a human-gated pipeline whose throughput is unpublished, four-country factory governance against three-country upgrade funding, and external-access cybersecurity complexity. Scheduler, isolation and filesystem internals are unpublished.
+
+**Governing numbers:** Governing numbers published: factory services since April 2025, six named services, four named phases, four core services, three pillars, 19 AI factories and 13 antennas in the wider network in EuroHPC wording, Spain share EUR 60,000,000. Unpublished: user and tenant counts, allocation quotas, filesystem capacity and bandwidth, onboarding throughput.
+
+**Sources:** Sources: EuroHPC Spain AI Factory page updated 2026-06-19, EuroHPC contract release 2026-01-26, EuroHPC first-seven selection release published 2024-12-11, La Moncloa release 2026-01-26, Fujitsu Spain release 2026-02-27, all read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### Partition core and Quantum-X800 fabric primitives
+
+Down to the primitives, the published recipe decomposes into standard accelerated-system vocabulary, textbook-standard labelled where construction is generic. Published parameters are the two system types, two partitions and the approximately 20 and 33 exaflops figures only; counts, queue depths, fabric, memory and storage internals for this installation are unpublished, and generic GB300, GB200 or Quantum-X800 specifications are not claimed as BSC facts.
+
+- Tensor-core multiplier arrays (textbook-standard): The dense matrix-multiply engines inside the GPUs that carry LLM training and inference arithmetic; array dimensions and datatypes for this installation unpublished, and the exaflops datatype is unpublished.
+
+- GPU SRAM banks and register files (textbook-standard): On-chip storage staging tiles, activations and optimiser state next to the arithmetic; capacities for this installation unpublished.
+
+- HBM stacks and memory controllers (textbook-standard): The high-bandwidth memory tier holding weights and KV cache in generic GPU construction; whether and how configured here, capacity and bandwidth unpublished.
+
+- NVLink-style scale-up links (generic-labelled): Short-reach GPU-to-GPU links inside NVL72 and NVL4 system forms in generic construction; link counts, speeds and topology for this installation unpublished.
+
+- InfiniBand switch arbiters and crossbars (textbook-standard): Quantum-X800 switch fabrics arbitrate packet flows between systems for gradient reduction and data movement; radix, topology and port counts unpublished.
+
+- NIC queues and credit counters (textbook-standard): Network interface send and receive queues with credit-based flow control bound in-flight collectives; queue depths and credit parameters unpublished.
+
+- Host CPUs, PCIe-style root complexes and DMA engines (generic-labelled): Supermicro hardware hosts the accelerators and moves data between storage, network and GPUs; host model, counts and link parameters unpublished.
+
+- Power regulators, clock PLLs and cooling loops (not gate-decomposable): Energy-efficient cooling in EuroHPC wording sustains intensive AI work across two spaces; regulator, clocking and cooling capacity parameters unpublished and these are analogue and thermal systems, not logic.
+
+Parameters published for this installation stop at system types, partition count and headline exaflops; every primitive parameter above is unpublished in the primary sources read.
+
+#### AI filesystem, Data Space and service-layer primitives
+
+Down to the primitives, the storage and service layers decompose into standard distributed-system vocabulary, textbook-standard labelled where construction is generic. IBM and VAST storage, the AI filesystem, Data Space, Software Library and account-manager allocation are published as roles only; capacities, bandwidths and internals are unpublished.
+
+- Filesystem metadata servers and directory trees (textbook-standard): Name, permission and layout lookups for the high-performance AI filesystem; metadata design and rates unpublished.
+
+- Object and block data paths (textbook-standard): IBM and VAST backed storage moves dataset shards and checkpoints to the partitions; protocol, capacity and bandwidth unpublished.
+
+- Erasure-code and replica placement engines (generic-labelled): Durability machinery generic to large storage systems; scheme and overhead for this installation unpublished and not asserted.
+
+- Scheduler queues and allocation counters (textbook-standard): Joint EuroHPC and consortium allocation is enforced as queues, quotas and accounting counters; scheduler, policy and quotas unpublished.
+
+- Identity, access-level and policy checks (textbook-standard): Engagement Phase access levels and reinforced cybersecurity gate external use; mechanisms unpublished.
+
+- Data Space catalogues and repository indexes (textbook-standard): The extensive data repository and Data Space are indexed for discovery and Data and Software Access; catalogue design and size unpublished.
+
+- Software Library package and container registries (generic-labelled): Specialised AI software and NVIDIA software are distributed to tenants as versioned stacks; contents and versions unpublished.
+
+- Account-manager workflow queues (organisational primitive): Discovery, Engagement, Allocation and Feedback phases are human workflow queues with maturity gates; staffing and throughput unpublished, and this primitive is organisational, not silicon.
+
+The service layer is the most completely published part of the design and still publishes no internals; primitive roles are named, parameters are not.
+
+**Down to the gates (Level-4)**
+
+#### Partition core and fabric gates
+
+Down to the gates, each primitive reduces to textbook-standard cell construction, labelled generic throughout: nothing at this level is a published fact about the BSC installation, whose counts and parameters are unpublished. Cooling, optics, SerDes analogue front ends, PLLs and power regulators are not gate-decomposable and stop at the device level.
+
+- Tensor-core multiplier array gates (textbook-standard): Multiplier arrays are adder trees of full adders, each full adder two half adders of XOR, AND and OR gates, each gate a handful of transistors; NAND2 is four transistors in standard CMOS construction.
+
+- SRAM bank gates (textbook-standard): SRAM banks are 6T cells, four transistors of cross-coupled inverters plus two access transistors, with row decoders, column muxes and sense amplifiers.
+
+- Register file and pipeline register gates (textbook-standard): D flip-flops are two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library, clocked by gated clock trees.
+
+- Mux and crossbar gates (textbook-standard): Muxes are transmission gates, two transistors per input leg, or NAND and NOR trees; crossbars are mux arrays plus arbiter logic of comparators and priority encoders.
+
+- FIFO and queue gates (textbook-standard): Queues are register or SRAM arrays plus read and write pointer counters, full and empty comparators, and credit counters of adder and register cells.
+
+- CAM and TLB gates (textbook-standard): Content-addressable cells are SRAM cells plus XOR match logic feeding a matchline, with priority encoders selecting the winning entry.
+
+- SerDes and optical links (not gate-decomposable): Serialiser logic is gates, but the analogue front end, PLLs and any optics are device physics and photonics, where decomposition stops.
+
+- Cooling, regulators and power delivery (not gate-decomposable): Energy-efficient cooling, voltage regulators and power delivery are thermal and analogue systems; no gate decomposition applies and capacities are unpublished.
+
+Gate-level content is textbook-standard construction of the named primitives, never a claim about BSC silicon; the transistor is the atom where decomposition stops.
+
+#### Storage, scheduler and service-layer gates
+
+Down to the gates, the storage and service primitives run on conventional servers and reduce to the same textbook-standard cells, labelled generic. The account-manager workflow itself has no gates; only the systems recording it do.
+
+- Metadata server CPU gates (textbook-standard): Directory and permission logic runs on processor pipelines of flip-flops, SRAM caches and adder trees; host configuration for this installation unpublished.
+
+- Storage controller queues (textbook-standard): Data-path queues are SRAM arrays with pointer counters and comparators, arbitrated by priority encoders; depths unpublished.
+
+- Erasure-code arithmetic gates (textbook-standard): Parity computation is XOR trees and finite-field multiplier arrays of AND and XOR gates where such schemes are used; scheme here unpublished.
+
+- Scheduler and accounting counters (textbook-standard): Quota and allocation enforcement is counters, comparators and FSM controllers in server logic; policy unpublished.
+
+- Cryptography and access-check gates (textbook-standard): Reinforced cybersecurity reduces in hardware to AES and hash round logic, XOR and S-box tables in SRAM or gates; mechanisms here unpublished.
+
+- Network interface and switch gates (textbook-standard): External-access networking is crossbar mux arrays, arbiter priority encoders and queue FIFOs; topology unpublished.
+
+- Catalogue index memory gates (textbook-standard): Repository indexes live in DRAM and SRAM, 6T cells and sense amplifiers behind row decoders and column muxes; sizes unpublished.
+
+- Human workflow layer (not gate-decomposable): Account managers, maturity assessment and feedback are organisational processes; decomposition stops at the people and policy level.
+
+As with the compute core, gate content is generic textbook construction; no BSC-specific gate, cell or count is published or claimed.
+
+**Key numbers**
+
+- Status: Spain selected December 2024 among first seven AI Factories; factory services operating since April 2025 on existing MareNostrum 5; tender published 29 July 2025, deadline 15 September 2025; upgrade contract signed 26 January 2026; installation from early or first half of 2026; upgrade operation unconfirmed in primary sources read as of 27 December 2026
+
+- Compute: NVIDIA GB300 NVL72 and GB200 NVL4 systems expanding MareNostrum 5, in two new partitions, one for LLM training and one for LLM inference; which system type serves which partition, GPU count, node count and memory unpublished in primary sources read
+
+- Performance: up to approximately 20 exaflops AI training and 33 exaflops AI inference in NVIDIA wording; datatype, precision, sparsity and measurement basis unpublished; do not read as FP64, Linpack or HPC exaflops
+
+- Network and storage: NVIDIA Quantum-X800 InfiniBand platform; new high-performance AI filesystem, massive data-storage capacity, IBM storage and software, VAST storage; fabric speed, topology, storage capacity and bandwidth unpublished
+
+- Access: primarily startups and SMEs, also wider research community and public sector; account-manager entry point with eligibility and maturity onboarding; allocation jointly by EuroHPC JU and the BSC AI Factory consortium in line with respective investments
+
+- Services: Basic Guidance, AI-Optimised HPC Access, Technical Support, Data and Software Access, Training Programmes, Networking Factory Hub; core services AI-optimised HPC, Data Space, Software Library, Advanced User Support; accelerators, incubators, co-working, sectorial hubs, hackathons, annual event
+
+- Site: hosted and operated by BSC in Barcelona; two interconnected spaces, the BSC data centre housing MareNostrum 5 and the Torre Girona chapel; energy-efficient cooling in EuroHPC wording; power and cooling capacity unpublished
+
+- Money: around EUR 129,000,000 total for acquisition, delivery, installation and maintenance; EuroHPC JU 50 percent through Digital Europe Programme, Spain, Portugal and Türkiye 50 percent; Spain share EUR 60,000,000 from two Spanish ministries and the Generalitat; tender estimate EUR 128,792,280.00 and Fujitsu Spain contract figure EUR 128.79 million kept as separate scopes
+
+- Consortium scopes kept separate: factory joint initiative of Spain, Portugal, Türkiye and Romania represented by BSC, FCT, TÜBİTAK and ICI București; upgrade funding by Spain, Portugal and Türkiye; NVIDIA quote names Spain, Portugal and Türkiye only
+
+- Integrators: consortium led by FSAS Technologies, the Fujitsu HPC and AI branch in Spanish-government wording, and Telefonica; Supermicro hardware, IBM storage and software, VAST storage, NVIDIA software and hardware; support and operation through July 2029 in Fujitsu Spain wording
+
+- Sectors and pillars: health, climate and agriculture, finance, legal, energy, communications and media, public sector; three pillars are high-value AI services, the MareNostrum 5 upgrade, and an advanced experimental AI platform
+
+- Existing MareNostrum 5 ACC, the BullSequana XH3000 H100 system in the wiki, is the predecessor machine the factory already runs on; its figures are never upgrade figures, and factory service operation is not upgrade operation
+
+- Year shown is the 2026 contract year, not an operational year; unpublished in primary sources read: GPU and node counts, memory, storage capacity and bandwidth, fabric speed and topology, power, cooling capacity, partition split, scheduler and isolation internals
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: upgrade instead of replace, grafting purpose-split LLM training and inference partitions onto a pre-exascale flagship; a maturity-gated account-manager service layer as a first-class architectural block; a two-space site pairing a data centre with the Torre Girona chapel; and a four-country factory funded for its upgrade by three. Limits and tradeoffs: headline exaflops with no datatype, counts or partition mapping; operational status of the partitions unconfirmed in primary sources at the end of 2026; external-access security and human onboarding throughput as scaling limits; dependence on a single vendor's silicon and software. Lineage: selected December 2024 among the first seven AI Factories alongside Finland, Germany, Italy, Luxembourg, Sweden and Greece; Spain is one of three countries with two factories after the CESGA Galicia approval in Spanish-government wording; the existing MareNostrum 5 ACC entry is the predecessor, and LUMI-AI is the replacement-path sibling. One-line summary: Spain's AI Factory is a service layer that has run since April 2025, waiting on, or quietly absorbing, a GB300 and GB200 dual-partition upgrade whose delivered capacity primary sources had not confirmed by late December 2026.
+
+**Honesty / disputes**
+
+Honesty and disputes: tender deadline is 16:00 CEST in the details block and 16:00 CET in the description text, kept disputed. Consortium scopes differ by sentence: four-country factory initiative, three-country upgrade funding, three-country NVIDIA quote with Romania absent. Money scopes differ: around EUR 129,000,000 budget, EUR 128,792,280.00 tender estimate, EUR 128.79 million Fujitsu Spain contract figure, EUR 60,000,000 Spain share. Timing scopes differ: installation starts early 2026, installed during the first half of 2026, and no primary confirmation of operation by 27 December 2026. Selection release URL is dated 2024-12-10 and published 2024-12-11. NVIDIA first EuroHPC AI-specific installation is a vendor claim against a factory operating services since April 2025. Fujitsu Spain carries an odd footnote denying connection with a Fujitsu 26 January announcement. Secondary accelerator counts, non-operation claims, inauguration-cancellation claims and accelerator-programme counts are unverifiable with null quotes and excluded from the entry's claims. No GPU or node counts, memory, storage capacity or bandwidth, fabric speed or topology, power, cooling capacity, partition split or scheduler internals are published in the primary sources read, and none is inferred from generic GB300 or GB200 specifications.
+
+**Fact records**
+
+99 fact records appended to fact-records.json in the same run ({'disputed': 15, 'verified': 81, 'unverifiable': 3}); exact quotes only where read live as clean sentences, null otherwise.
+
+### Pharos — Greece's EuroHPC AI Factory: DAEDALUS-Backed National AI Service Layer at GRNET Athens (selected 2024, launched 2025)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+Pharos is Greece's EuroHPC AI Factory, the service and ecosystem layer built around DAEDALUS, the Greek EuroHPC supercomputer at Lavrion that already has its own entry in this wiki as Daedalus — HPE GH200 EuroHPC System at Lavrion (2026); Pharos itself is not a second machine and DAEDALUS figures are never Pharos figures. Greece was selected in December 2024 among the first seven AI Factories, alongside Finland, Germany, Italy, Luxembourg, Spain and Sweden, on the Ministry of Digital Governance proposal Pharos – The Greek AI Factory for accelerating AI innovation. The project officially launched on 1 April 2025 with a 36-month implementation period and an inaugural event on 15 April 2025, on a total budget of EUR 30 million funded 50 percent by the EuroHPC Joint Undertaking and 50 percent by national resources, implemented under Horizon Europe in launch wording. It is coordinated by GRNET, the National Infrastructures for Research and Technology, operating under the Greek Ministry of Digital Governance, with NCSR Demokritos, the National Technical University of Athens, the Athena Research Center and Growthfund as consortium partners, a wider ring of affiliated bodies, and Pharos AI Factory S.A., established under Law 5263/2025 and owned by Growth Fund and the Hellenic Republic, as operating entity and point of contact. The factory offers startups, SMEs, academic institutions, research centres and public bodies computing power on DAEDALUS, advanced AI tools, AI-ready datasets, pre-trained models, training and expert support, focused on health, Greek language and culture, and sustainability. A significant percentage of DAEDALUS capacity is to be reserved for exclusive use by AI applications through Pharos, percentage unpublished; DAEDALUS was inaugurated on 19 October 2026 and Pharos reported onboarding its first users and a first open large language model for Greek in June 2026, while broader business-service timing, access conditions and pricing remain unconfirmed in primary sources read.
+
+Why it matters: Pharos is the associated-machine path among the first seven AI Factories — five sites deploy brand new AI-optimised supercomputers and Spain upgrades MareNostrum 5, while Greece establishes a factory around DAEDALUS, a mid-range EuroHPC system already under deployment for general HPC — so it tests whether a national service layer, a reserved AI share of a shared machine, curated datasets and Greek-language models can turn a general supercomputer into an AI product for startups and public bodies. Its sector choice is equally distinctive: health, Greek language and culture, and sustainability, a language-and-culture vertical no sibling factory leads with, backed by a state-owned operating company created by law rather than only a project consortium. The antenna links to Cyprus, Malta, North Macedonia and Serbia make it a regional hub, not only a national one. Just as important is what primary sources do not publish: the reserved DAEDALUS percentage, allocation and pricing rules, scheduler and isolation internals, dataset and model inventories beyond examples, storage capacity and bandwidth, and confirmed general business-service operation, none of which is inferred here from generic GH200 or H200 specifications.
+
+**Building blocks**
+
+- DAEDALUS compute core: The separately entered DAEDALUS EuroHPC system at Lavrion is the computing platform and computational backbone; a significant percentage is reserved for exclusive AI use through Pharos, percentage unpublished, and machine figures stay in the Daedalus entry.
+
+- Front-desk access layer: A dedicated Front Desk as central point of interaction in EuroHPC wording; currently an expression-of-interest form via the Pharos website, evaluated by specialists who grant access, with Pharos AI Factory S.A. as point of contact.
+
+- AI-ready data layer: Cleaned, trustworthy and anonymized datasets, big data and data-storage services, with anonymised health-data and satellite-data patterns in launch examples; inventory, capacity and bandwidth unpublished.
+
+- Models, tools and platform layer: Advanced AI tools, pre-trained and open language models, the first open Greek large language model announced in June 2026, AI pipelines, strategic workflows, frameworks and ready-to-use software stacks for application building and model training.
+
+- HPC interaction layer: HPC-demanding services interact with DAEDALUS for computational-heavy resources, storage resources, job scheduling, high-speed network connectivity and software stacks; GRNET and RE-Cloud up to 400 Gbps by 2026 claimed, delivery unconfirmed.
+
+- Trust and compliance layer: Data and AI services enabling ethical, trustworthy products compliant with the EU AI Act and sector-specific regulations, reliable-AI support through scientific methods and consultation on proofs of concept and small projects.
+
+- Business, skills and ecosystem layer: Business innovation support for growth, fundraising, promotion and networking, training programmes for upskilling and talent, four pillars from Development and Testing to Skills Development, and four linked antennas.
+
+- Consortium and governance layer: GRNET coordinates under the ministry with Demokritos, NTUA, Athena and Growthfund, affiliated universities and institutes around them, and Pharos AI Factory S.A. under Law 5263/2025 as operating entity.
+
+**The piece that makes it special**
+
+The piece that makes Pharos special is the reserved-share service layer over a shared national machine, joined to a language-and-culture mission: Greece did not buy a dedicated AI supercomputer for its factory or upgrade an AI partition, it wrapped DAEDALUS, a general EuroHPC system, in a front desk, curated datasets, open Greek-language models, AI Act compliance support and a state-owned operating company, and reserved an unpublished significant share of the machine for AI through the factory. That makes Pharos auditable as an access, data and governance architecture whose silicon is deliberately borrowed from the Daedalus entry, and its honesty problem is the mirror image: without the reserved percentage, allocation rules or pricing, delivered AI capacity cannot be read off the machine headline numbers.
+
+**The architecture**
+
+The architecture is a national service layer wrapped around a shared EuroHPC machine. A startup, SME, research institution or public body enters through the Front Desk or the Pharos AI Factory S.A. expression-of-interest form, is evaluated by specialists, and is routed to computing power on DAEDALUS, AI-ready datasets, pre-trained models, AI tools, training, or business and compliance support. HPC-demanding work crosses into DAEDALUS infrastructure for compute, storage, job scheduling, high-speed connectivity and ready-to-use software stacks, with a significant unpublished share of the machine reserved for AI applications through Pharos; the machine itself, its GH200 pool, partitions, fabric and cooling, is documented in the Daedalus entry and not repeated as Pharos design. Around that path sit the trust layer for AI Act compliant, ethical and trustworthy services, the four pillars of Development and Testing, Commercialisation and Scaling, Networking, and Skills Development, and the consortium of GRNET, Demokritos, NTUA, Athena and Growthfund with affiliated bodies and four linked antennas. Status runs on three clocks that must not be merged: selection in December 2024, project launch in April 2025 for 36 months, and DAEDALUS inauguration in October 2026, with first Pharos users onboarded by June 2026 in Pharos wording and general business-service operation unconfirmed in primary sources read.
+
+**How work flows through it**
+
+- Enter through the front desk: A startup, SME, research institution or public body reaches Pharos through the Front Desk or submits an expression of interest via the Pharos AI Factory website.
+
+- Get evaluated: A team of specialists evaluates the request and is responsible to grant access to computing power, tools, data and specialised expertise; criteria and pricing unpublished.
+
+- Bring or borrow data and models: The user works with cleaned, trustworthy and anonymized AI-ready datasets, text data and open language models, or satellite and health data patterns from the launch examples.
+
+- Cross into DAEDALUS: HPC-demanding services interact with DAEDALUS infrastructure for compute, storage, job scheduling, high-speed connectivity and ready-to-use software stacks, inside the reserved AI share.
+
+- Build, test and comply: AI pipelines, strategic workflows and platform access support application building, model training and product operation, with reliable-AI and AI Act compliance support and proof-of-concept consultation.
+
+- Scale and connect: Commercialisation and Scaling, Networking and Skills Development pillars, business innovation support and the Cyprus, Malta, North Macedonia and Serbia antennas extend the result beyond one project.
+
+**Inside the signature blocks (Level-2)**
+
+#### DAEDALUS-backed HPC access path and reserved AI share
+
+**Internal organisation:** Internal organisation, as published: Pharos does not publish its own compute design; the signature block is the boundary between the factory and DAEDALUS. On the factory side sit platform access, strategic workflows, AI pipelines, use-case support and product operation; on the machine side, documented in the Daedalus entry, sits the GH200 pool at Lavrion. Between them the published mechanisms are the reserved significant percentage for exclusive AI use through Pharos, job scheduling interaction, storage resources, high-speed network connectivity and ready-to-use software stacks, plus GRNET and RE-Cloud connectivity claimed up to 400 Gbps by 2026. Allocation algorithm, queue structure, isolation between Pharos and general EuroHPC access, and the reserved percentage itself are unpublished in primary sources read, and no generic GH200 parameters are substituted.
+
+**Trace:** the SME is evaluated through the expression-of-interest path, stages satellite data through the data layer, submits through platform access and AI pipelines, the job crosses into DAEDALUS scheduling inside the reserved AI share, runs against ready-to-use software stacks, and returns results for natural-resource or climate analysis, with product-operation support if it becomes a service. Bottleneck shape:: the reserved share relieves contention with general HPC demand in principle, but an unpublished percentage makes the relief unmeasurable from outside.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Greek startups and public bodies gain a national route to EuroHPC-scale compute, data and expertise without buying capacity abroad. Bottleneck created: a human evaluation gate, an unquantified reserved share and a shared machine whose general-access demand, scheduling policy and pricing are unpublished, so throughput for factory users is governance-bound before it is silicon-bound.
+
+**Governing numbers:** Governing numbers published: EUR 30 million factory budget at 50/50 EuroHPC and national funding; 36-month implementation from April 2025; up to 400 Gbps GRNET and RE-Cloud connectivity by 2026 claimed; four service pillars; three priority sectors; four linked antennas. Unpublished: reserved DAEDALUS percentage, user counts, queue depths, allocation units, pricing, storage capacity and bandwidth, delivered network speed.
+
+**Sources:** Sources: EuroHPC JU Greece factory page published 2025-03-27 updated 2025-07-29, first-seven selection release published 2024-12-11, DAEDALUS inauguration release 2026-10-19/20, Pharos homepage and April 2025 launch release, read live 2026-12-27. Machine internals cross-referenced to the Daedalus entry, not restated.
+
+#### Front desk, data and model service layer
+
+**Internal organisation:** Internal organisation, as published: the Front Desk is the central point of interaction between users and services; Pharos AI Factory S.A. is the point of contact for communities wishing to use the national infrastructure, receives expression-of-interest forms, and specialists evaluate and grant access. Behind it sit service groups for AI tools, AI-ready datasets, HPC resources, pre-trained models and training, plus reliable-AI support, business innovation support, data storage, platform access, workflows, pipelines, use-case support and product operation, organised for the company into Development and Testing, Commercialisation and Scaling, Networking, and Skills Development. Dataset catalogue structure, model registry design, identity and tenancy internals, and evaluation criteria are unpublished in primary sources read.
+
+**Trace:** the body enters through the front desk, specialists evaluate fit against health, language and culture, or sustainability priorities, text data and open language models are provided through Pharos, a proof of concept is built with AI Act compliance consultation, training upskills the team, and commercialisation or product-operation support carries it toward a citizen-facing assistant. Bottleneck shape:: curation and compliance help relieve the cold-start problem for small teams, while specialist evaluation throughput becomes the new limit.
+
+**Bottleneck relieved / created:** Bottleneck relieved: users who lack data, models, HPC experience or regulatory capacity get a one-stop path from idea to compliant product, including Greek-language assets. Bottleneck created: human evaluation and curation scale linearly, dataset and model inventories are unpublished, and without access conditions or pricing the service promise cannot be capacity-planned from primary sources.
+
+**Governing numbers:** Governing numbers published: three priority sectors; four company service pillars; first users onboarded and first open Greek large language model announced June 2026, counts and model size unpublished; 19 factories and 13 antennas in the wider network. Unpublished: evaluation criteria and turnaround, dataset counts and sizes, model inventory, tenancy and isolation design, service-level targets.
+
+**Sources:** Sources: EuroHPC JU Greece factory page and antennas page, Pharos homepage, April 2025 launch release and June 2026 Growthfund summit report, read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### DAEDALUS access-path primitives
+
+Decomposed at the factory boundary only; DAEDALUS internal primitives belong to the Daedalus entry. Textbook-standard labels mark generic constructions, never Pharos-specific published design.
+
+- Scheduler queues and allocation counters (textbook-standard): Job scheduling interaction with DAEDALUS implies queues and accounting for the reserved AI share; queue structure, priorities and units unpublished.
+
+- Identity, access-level and policy checks (textbook-standard): Specialist-granted access implies identity and eligibility checks before compute, data or models are released; mechanism unpublished.
+
+- Storage data paths and metadata services (textbook-standard): Storage resources and data-storage services stage datasets near DAEDALUS; capacity, bandwidth, tiering and metadata design unpublished.
+
+- Network interface queues and credit counters (textbook-standard): High-speed connectivity and the claimed up to 400 Gbps GRNET and RE-Cloud path imply NIC queues and flow control; delivered parameters unpublished.
+
+- GPU tensor-core multiplier arrays (textbook-standard, machine-side): AI training and inference execute on DAEDALUS accelerators documented in the Daedalus entry; no Pharos-specific accelerator parameters published or inferred.
+
+- SRAM banks and register files (textbook-standard, machine-side): On-chip storage inside the borrowed machine; sizes and organisation are machine-entry material, not Pharos claims.
+
+- Crossbars and switch arbiters (textbook-standard, machine-side): Fabric switching inside DAEDALUS and the external network path; topology and arbitration unpublished at factory scope.
+
+- Power, cooling and facility loops (not gate-decomposable): The Lavrion data centre and machine cooling are facility and machine scope; Pharos publishes no power or cooling parameters.
+
+No queue depths, port counts, reserved percentage, storage parameters or network topology are published for Pharos in primary sources read; none is inferred from generic GH200 or H200 specifications.
+
+#### Front-desk, data and model service primitives
+
+The service layer decomposes into software and organisational primitives; human workflow is named honestly rather than dressed as circuitry.
+
+- Expression-of-interest intake queues (organisational primitive): Forms submitted via the Pharos website wait for specialist evaluation; intake volume, criteria and turnaround unpublished.
+
+- Dataset catalogues and anonymisation pipelines (textbook-standard): Cleaned, trustworthy and anonymized datasets imply catalogue indexes and de-identification transforms; inventory and methods unpublished.
+
+- Model registry and version store (textbook-standard): Pre-trained and open language models, including the Greek model, imply a registry with versions and access control; inventory unpublished.
+
+- Pipeline and workflow schedulers (textbook-standard): AI pipelines and strategic workflows sequence data preparation, training and deployment steps; engine and semantics unpublished.
+
+- Policy and compliance checkers (textbook-standard): AI Act and sector-regulation support implies rule checks and documentation workflows; automation level unpublished.
+
+- Training and skills delivery systems (organisational primitive): Training programmes, upskilling and talent attraction run as human-led services with platform support; scale unpublished.
+
+- Business-support workflow queues (organisational primitive): Growth, fundraising, promotion and networking support are casework queues, not circuits; throughput unpublished.
+
+- Antenna link gateways (generic-labelled): Cyprus, Malta, North Macedonia and Serbia antennas connect users to Pharos and DAEDALUS; gateway design and quotas unpublished.
+
+Service primitives are labelled organisational or textbook-standard because Pharos publishes service names and pillars, not software internals.
+
+**Down to the gates (Level-4)**
+
+#### Access-path gates
+
+Gate level only where a primitive is genuinely circuitry; textbook-standard constructions, not Pharos or DAEDALUS layout facts.
+
+- Scheduler and accounting counter gates (textbook-standard): Allocation counters are binary counter chains of D flip-flops with increment adders and comparators against quota registers.
+
+- Access-check comparator gates (textbook-standard): Identity and policy checks reduce to CAM or SRAM lookups plus comparator trees feeding AND/OR allow-deny logic.
+
+- FIFO and queue gates (textbook-standard): Interface and scheduler queues are register or SRAM arrays with pointer counters and full/empty comparators.
+
+- Mux and crossbar gates (textbook-standard): Data-path selection uses transmission-gate muxes or NAND/NOR trees; crossbar arbiters are priority-encoder and grant-logic networks.
+
+- SRAM bank gates (textbook-standard): 6T SRAM cells with row decoders, column muxes and sense amplifiers underlie catalogues, queues and on-chip storage.
+
+- Multiplier array gates (textbook-standard, machine-side): Tensor-core arithmetic in the borrowed machine is full-adder trees of XOR, AND and OR gates; no Pharos-specific cell claims.
+
+- SerDes and optical links (not gate-decomposable): High-speed network physical layers are analogue SerDes and optics, named as the floor rather than decomposed into gates.
+
+- Cooling, regulators and power delivery (not gate-decomposable): Facility power and cooling are analogue and mechanical systems outside gate decomposition.
+
+Transistor-level cell counts, where standard references publish them, are textbook-standard; Pharos publishes no cell, queue or fabric parameters.
+
+#### Service-layer gates
+
+Servers under the service layer are ordinary circuitry; the human and governance parts stop at the organisational floor.
+
+- Metadata server CPU gates (textbook-standard): Catalogue and registry servers execute on pipelined CPUs built from latch, flip-flop, adder and mux primitives.
+
+- Storage controller queue gates (textbook-standard): Dataset and model storage paths use FIFO queues, DMA engines and error-correction arithmetic of XOR trees.
+
+- Cryptography and access-check gates (textbook-standard): Secure data environments imply AES/SHA-style substitution, XOR and adder networks; Pharos algorithm choices unpublished.
+
+- Network interface and switch gates (textbook-standard): Antenna and user connectivity passes through NIC queues, CRC LFSR logic and switch arbiters.
+
+- Catalogue index memory gates (textbook-standard): Dataset and model indexes live in SRAM and DRAM banks of 6T and 1T1C cells with decoder and sense-amplifier periphery.
+
+- Pipeline register and FSM gates (textbook-standard): Workflow engines are finite-state controllers over pipeline registers, comparators and priority encoders.
+
+- Human evaluation workflow (not gate-decomposable): Specialist evaluation, training, business support and compliance consultation are human work, honestly not circuitry.
+
+- Governance and law layer (not gate-decomposable): Law 5263/2025, consortium agreements and AI Act obligations are institutional primitives with no gate decomposition.
+
+The analogue and human-workflow honesty rule applies: optics, cooling, evaluation, training and governance are named as floors, never dressed as gates.
+
+**Key numbers**
+
+- Status: selected December 2024 among first seven AI Factories; scheduled to commence March 2025 in December 2024 joint wording; official launch 1 April 2025, inaugural event 15 April 2025, 36-month implementation; DAEDALUS inaugurated 19 October 2026; first Pharos users onboarded by June 2026 in Pharos wording; general business-service operation unconfirmed in primary sources read
+
+- Machine relationship: Pharos is the factory and service layer, DAEDALUS is the computing platform and backbone, documented separately as Daedalus — HPE GH200 EuroHPC System at Lavrion (2026); a significant percentage of DAEDALUS is reserved for exclusive AI use through Pharos, percentage unpublished; DAEDALUS performance, cost and ranking figures are not Pharos figures
+
+- Money: Pharos project total budget EUR 30 million, 50 percent EuroHPC Joint Undertaking and 50 percent national resources, Horizon Europe in launch wording; DAEDALUS acquisition EUR 36 million at 35 percent EuroHPC JU and 65 percent Greece 2.0 is a separate machine scope, and secondary EUR 58.9 million total-investment wording is kept separate
+
+- Operators: coordinated and managed by GRNET under the Greek Ministry of Digital Governance, later Digital Governance and Artificial Intelligence in Pharos wording; partners NCSR Demokritos, NTUA, Athena Research Center and Growthfund; Pharos AI Factory S.A. established under Law 5263/2025, owned by Growth Fund and the Hellenic Republic, operating entity and point of contact, ownership shares unpublished in primary sources read
+
+- Access: startups, SMEs, academic institutions, research centres, public bodies and private enterprises; dedicated Front Desk in EuroHPC wording; expression-of-interest form evaluated by specialists who grant access in Pharos wording; allocation rules, eligibility detail and pricing unpublished in primary sources read
+
+- Services: advanced AI tools, AI-ready cleaned trustworthy anonymized datasets, HPC access via DAEDALUS, pre-trained AI models, training programmes, reliable-AI and AI Act support, proof-of-concept consultation, business innovation support, data storage, platform access, strategic workflows, AI pipelines, use-case support and product operation
+
+- Pillars and sectors: four service pillars Development and Testing, Commercialisation and Scaling, Networking, and Skills Development; priority sectors health, culture and language or Greek language and culture, and sustainability covering energy, environment and climate, naming variants kept
+
+- Connectivity claim: DAEDALUS connected via GRNET and RE-Cloud with speeds of up to 400 Gbps by 2026 in Pharos homepage wording; delivered speed, topology and per-user bandwidth unpublished and delivery unconfirmed in primary sources read
+
+- Examples: personalised medicine and medical image analysis on anonymised data; digital assistants from text data and open language models for administrative procedures and disability support; satellite-data analysis for natural resources and climate; first open large language model for Greek announced June 2026, model identity and size unpublished in sources read
+
+- Consortium ring: affiliated bodies CERTH, Aristotle University of Thessaloniki, National and Kapodistrian University of Athens, FORTH, University of Piraeus, National Documentation Centre and IDIKA S.A. in EuroHPC wording, with count and membership variants across sources kept disputed
+
+- Regional reach: linked AI Factory Antennas Pharos-CY in Cyprus including DAEDALUS access, CALYPSO in Malta, VEZILKA in North Macedonia, and SAIFA in Serbia also linked to IT4LIA; 19 AI Factories and 13 Antennas in the wider network in October 2026 EuroHPC wording
+
+- Site scopes kept separate: Pharos at GRNET Athens in selection wording, DAEDALUS hosted at Lavrion Technological Cultural Park in a former power station building, Pharos S.A. point of contact for the national infrastructure; no single Pharos building specification published in primary sources read
+
+- Year shown is the 2024 selection year, not an operational year; unpublished in primary sources read: reserved DAEDALUS percentage, allocation and pricing rules, scheduler and isolation internals, storage capacity and bandwidth, dataset and model inventories, user counts, and confirmed general business-service start
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a reserved AI share of a shared general EuroHPC machine instead of a dedicated AI system; Greek language and culture as a first-class factory vertical with an open Greek large language model; a state-owned operating company created by law beside the project consortium; and a regional antenna hub reaching Cyprus, Malta, North Macedonia and Serbia. Limits and tradeoffs: the reserved percentage, allocation rules and pricing are unpublished, so delivered capacity is unmeasurable from primary sources; human evaluation gates scale; the factory clock, machine clock and business-service clock run at different speeds; and sector naming, consortium counts and operator wording vary across sources. Lineage: selected December 2024 among the first seven AI Factories with HammerHAI, IT4LIA, MIMER, MeluXina-AI, LUMI-AI and the BSC AI Factory; DAEDALUS is the machine entry it wraps; antennas extend it regionally within the 19-factory, 13-antenna network. One-line summary: Pharos is Greece wrapping its shared DAEDALUS supercomputer in a front desk, curated data, Greek-language models and a state operating company, with the size of its reserved AI share still unpublished.
+
+**Honesty / disputes**
+
+Honesty and disputes: first seven AI Factories in EuroHPC and December 2024 wording versus first thirteen in the April 2025 launch release, after later selections. Start scheduled March 2025 versus official launch 1 April 2025 versus inaugural event 15 April 2025. DAEDALUS total computing power 89 Pflops in 2025 Pharos wording versus sustained 85.69 and peak 115 petaflops in October 2026 EuroHPC machine wording, different scopes and dates, neither a Pharos figure. Money scopes separate: EUR 30 million Pharos budget, EUR 36 million DAEDALUS acquisition, secondary EUR 58.9 million total investment. Operator wording varies: GRNET managed and operated, GRNET project coordinator, Pharos AI Factory S.A. operating entity and point of contact. Consortium counts vary: five institutions plus six affiliated on the homepage with IDIKA absent from that list, seven affiliated bodies including IDIKA in EuroHPC wording. Ministry and fund naming variants, sector naming variants, and stale deployment wording on pages updated in 2025 are kept as read. Secondary claims on March 2027 broader business services, free SME access within state-aid limits, usage charging, 70/30 ownership shares and DAEDALUS full operation before February 2027 are unverifiable with null quotes and excluded from entry claims. No reserved percentage, allocation or pricing rules, scheduler internals, storage parameters, dataset or model inventories or user counts are published in primary sources read, and none is inferred from generic GH200 or H200 specifications.
+
+**Fact records**
+
+109 fact records appended to fact-records.json in the same run ({'disputed': 24, 'verified': 80, 'unverifiable': 5}); exact quotes only where read live as clean sentences, null otherwise.
+
+### JAIF — Germany's Second EuroHPC AI Factory: JUPITER Exascale Training + JARVIS Inference at Jülich (selected 2025)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+JAIF, the JUPITER AI Factory, is Germany's second EuroHPC AI Factory, selected in March 2025 in the second round of six factories alongside Austria, Bulgaria, France, Poland and Slovenia, after HammerHAI was selected as Germany's first in December 2024. It is built around JUPITER, Europe's first exascale supercomputer at the Jülich Supercomputing Centre (JSC) of Forschungszentrum Jülich, which already has its own entry in this wiki as JUPITER — Europe's First Exascale Supercomputer: GH200 Booster + Rhea1 Cluster at Jülich (2025); JAIF is the factory and service layer around that machine, plus one genuinely new hardware piece, JARVIS, a planned cloud-based inference module. The consortium is led by Forschungszentrum Jülich with the AI Center at RWTH Aachen University, Fraunhofer FIT, Fraunhofer IAIS and hessian.AI as main partners, associated partners including KI Bundesverband, WestAI, hessian.AISC and LAMARR, and Belgian and Hungarian AI Factory Antennas joined since October 2025. Funding is around EUR 55 million in total, split in later consortium wording into EUR 25 million for JAIF from EuroHPC JU, the German federal government and the states of North Rhine-Westphalia and Hesse, and EUR 30 million for JARVIS from the federal government and North Rhine-Westphalia, under grant agreement 101250682. The consortium kick-off took place on 7 November 2025 in Aachen, after JUPITER's inauguration on 5 September 2025. JAIF acts as a one-stop shop for startups, SMEs, industry, the public sector and research across healthcare, energy, climate and environment, education, culture and media, the public sector, finance and insurance, and manufacturing in the widest sector list, with model development, data, productisation, onboarding, consulting and HPC optimisation services, while JARVIS hardware, delivered inference capacity and JAIF-specific allocation shares remain unpublished in primary sources read.
+
+Why it matters: JAIF is the exascale-anchored path in the AI Factory programme, paired with AI Factory France around Alice Recoque, Europe's second exascale system, while HammerHAI, Germany's first factory, buys a dedicated GB200 NVL4 machine and Pharos wraps a shared mid-range system. JAIF instead asks whether Europe's single most powerful training machine, opened to startups and SMEs through a one-stop shop, plus a purpose-built inference module, can serve both frontier foundation-model training and the long tail of industrial AI adoption. The JARVIS half is the architectural novelty: training on JUPITER's fully scalable connectivity, then inference on many small islands of 4 to 16 large-memory nodes accessed through industry-standard cloud technologies, sized for inference time-scaling and reasoning models rather than for batch throughput alone. The planned federation with France toward federated learning across the two exascale systems is a second distinctive bet. Just as important is what primary sources do not publish: JARVIS node count, accelerator type, memory per node, interconnect, delivered throughput and confirmed operation date, JAIF's share of JUPITER time, user counts and allocation outcomes, none of which is inferred here from generic GH200 specifications.
+
+**Building blocks**
+
+- JUPITER training core: Europe's first exascale system at JSC, documented in its own entry; the Booster module handles intensive training and JAIF simplifies access for startups, SMEs, industry and research rather than duplicating the machine.
+
+- JARVIS inference module: Planned cloud-based inference platform and experimental platform with experimental European technologies, many islands of 4 to 16 tightly connected large-memory nodes, inference time-scaling and refinement learning; hardware detail unpublished.
+
+- One-stop-shop access layer: Single point of contact bundling all offerings, with EuroHPC Playground, Fast Lane up to 50,000 GPU hours and Large Scale above 50,000 GPU hours, free to AI SMEs including startups for innovation.
+
+- Model development layer: Virtual development spaces, AI MVPs, foundation model catalog and custom hosting, fine-tuning, HPC training, reinforcement learning, performance improvement and hyperparameter optimisation.
+
+- Data layer: High-speed transfer, storage and management, acquisition through JAIF data spaces, annotation and preparation, synthetic data generation; inventory, capacity and bandwidth unpublished.
+
+- Productisation layer: Model complexity reduction, collaborative benchmarking and validation, standardised automated deployment, monitoring and performance tracking, legal assessment for regulatory compliance.
+
+- Onboarding, consulting and HPC optimisation layer: Self-learn resources, user-centred interfaces, co-working with experts, exploration, feasibility and lifecycle consulting, first-level support, parallelisation, memory reduction and scale-out advice.
+
+- Consortium and ecosystem layer: JSC, RWTH AI Center, Fraunhofer FIT and IAIS, hessian.AI, associated partners, Belgian and Hungarian antennas, planned orchestrator role across European AI Factories starting with France.
+
+**The piece that makes it special**
+
+The piece that makes JAIF special is the split of labour between an exascale training core it does not own outright and an inference module built for the factory: JUPITER provides fully scalable training connectivity for the largest models, while JARVIS is designed as many small islands of 4 to 16 large-memory nodes behind industry-standard cloud access, sized for inference time-scaling, reasoning traces and thousands of concurrent users rather than for one giant synchronised job. Wrapped in a one-stop shop with free SME access tiers and a planned federation with AI Factory France across Europe's two exascale systems, JAIF is auditable as an access, inference-architecture and ecosystem design whose training silicon is deliberately borrowed from the JUPITER entry. Its honesty problem is the mirror image: without JARVIS hardware, delivered capacity or JAIF's share of JUPITER time, factory throughput cannot be read off exascale headline numbers.
+
+**The architecture**
+
+The architecture is a service and access layer wrapped around an exascale training machine, with a planned inference sibling. A startup, SME, industrial user, public body or researcher enters through the JAIF one-stop shop or the EuroHPC access modes, is routed by consulting and onboarding services to data preparation, foundation-model catalog hosting, fine-tuning or full HPC training on JUPITER, and productises through benchmarking, deployment workflows, monitoring and legal assessment. Training crosses into JUPITER infrastructure documented in the JUPITER entry; inference is meant to cross into JARVIS, a cloud platform of tightly connected large-memory node islands with experimental European components, supporting generative text, image and video models, inference time-scaling and refinement learning for thousands of users in JAIF wording. Around that path sit the consortium of JSC, RWTH, Fraunhofer FIT and IAIS and hessian.AI, associated partners WestAI, hessian.AISC, KI Bundesverband and LAMARR, Belgian and Hungarian antennas, and the European factory network with a special France link for federated learning across JUPITER and Alice Recoque. Status runs on separate clocks that must not be merged: selection in March 2025, JUPITER inauguration in September 2025, JAIF kick-off in November 2025, grant-period wording from November 2025, and JARVIS operation scheduled for mid-2026 in one consortium account with no primary confirmation of delivered operation in sources read.
+
+**How work flows through it**
+
+- Enter through the one-stop shop: A startup, SME, industrial user, public body or researcher reaches JAIF as single point of contact, or applies through EuroHPC Playground, Fast Lane or Large Scale access.
+
+- Get onboarded and scoped: Self-learn resources, exploration and feasibility consulting and co-working with AI experts match the use case to data, model and compute needs.
+
+- Prepare data and pick a model: Data acquisition through data spaces, annotation, synthetic data, and the foundation model catalog with custom hosting set up the starting point.
+
+- Train or fine-tune on JUPITER: HPC model training, task-specific fine-tuning, reinforcement learning and hyperparameter optimisation run on the exascale core documented in the JUPITER entry.
+
+- Serve and refine on JARVIS: Inference crosses to the planned JARVIS cloud islands for generative text, image and video models, inference time-scaling and refinement learning.
+
+- Productise and connect: Benchmarking, deployment workflows, monitoring and legal assessment carry the result to product, with antennas and the France federation extending reach.
+
+**Inside the signature blocks (Level-2)**
+
+#### JARVIS inference islands and cloud serving path
+
+**Internal organisation:** Internal organisation, as published: JARVIS is a planned additional JUPITER module complementing Booster and Cluster, a cloud-based inference platform integrating experimental European technologies. CORDIS wording gives the one structural detail: in contrast to JUPITER's fully scalable connectivity, JARVIS will feature many islands of tightly connected nodes comprising between 4 and 16 large-memory nodes, matched to current and anticipated model sizes, accessed through industry-standard cloud technologies for maximum inference throughput. JAIF wording adds generative text, image and video models, inference time-scaling with longer simulated reasoning, refinement learning, and a highly scalable platform accessible to thousands of users. Node count, island count, accelerator type, memory per node, interconnect within and between islands, serving stack and delivered throughput are unpublished in primary sources read, and no generic accelerator parameters are substituted.
+
+**Trace:** a user submits a prompt through cloud access, the request is routed to an island whose large-memory nodes hold the model, inference time-scaling spends extra simulated reasoning steps with error correction, tokens stream back, and usage feeds refinement learning or a later fine-tuning run on JUPITER. Bottleneck shape:: small islands relieve the mismatch between one huge synchronised training fabric and many independent inference sessions, but island size caps the largest servable model per island.
+
+**Bottleneck relieved / created:** Bottleneck relieved: trained models gain a dedicated, cloud-accessible inference home instead of competing with batch training on an exascale scheduler, and reasoning-style inference gets capacity shaped for long, memory-heavy sessions. Bottleneck created: a fixed island granularity of 4 to 16 nodes, unpublished hardware and unconfirmed operation timing, so delivered tokens per second, latency and cost per request cannot be audited from primary sources.
+
+**Governing numbers:** Governing numbers published: islands of between 4 and 16 large-memory nodes; EUR 30 million JARVIS financing from federal government and North Rhine-Westphalia; thousands of users in JAIF design wording; mid-2026 operation scheduled in one consortium account. Unpublished: island and node counts, accelerator and memory specification, interconnect, throughput, latency, energy per token, confirmed operation date.
+
+**Sources:** Sources: EuroHPC JU second-round selection release 2025-03-12, JAIF infrastructure page, CORDIS JARVIS fact sheet project 101250607, RWTH Aachen and hessian.AI consortium pages, read live 2026-12-27.
+
+#### One-stop-shop access, training path and France federation
+
+**Internal organisation:** Internal organisation, as published: JAIF bundles model development, data, productisation, onboarding, consulting and HPC optimisation services behind a single point of contact, led by JSC with RWTH, Fraunhofer FIT and IAIS and hessian.AI, associated partners and Belgian and Hungarian antennas. Compute access runs through EuroHPC modes: Playground limited resources for entry-level users, Fast Lane up to 50,000 GPU hours for HPC-familiar users, Large Scale above 50,000 GPU hours, free of charge to AI SMEs including startups for innovation, with pay-per-use commercial access for other industrial applications. Training itself executes on JUPITER, documented separately. The ecosystem layer adds a planned orchestrator role, annual networking event, and close partnership with AI Factory France to federate JUPITER and Alice Recoque toward federated learning. JAIF's share of JUPITER time, review criteria detail, queue structure and allocation outcomes are unpublished in primary sources read.
+
+**Trace:** the SME enters through the one-stop shop, feasibility consulting scopes the use case, data services prepare training data, a Fast Lane allocation up to 50,000 GPU hours runs fine-tuning on JUPITER, benchmarking and legal assessment productise the model, and JARVIS is the intended serving home. Bottleneck shape:: tiered free access relieves the cold-start cost barrier, while review, allocation share and expert throughput become the new limits.
+
+**Bottleneck relieved / created:** Bottleneck relieved: European startups and SMEs gain a guided route from idea to exascale training and compliant product without buying commercial cloud at frontier scale. Bottleneck created: human consulting and review scale linearly, the factory's share of a shared exascale machine is unpublished, and EuroHPC wording still lists services available from as NA against launch claims.
+
+**Governing numbers:** Governing numbers published: Fast Lane up to 50,000 GPU hours, Large Scale above 50,000 GPU hours; EUR 25 million JAIF financing; grant 101250682; 19 AI Factories in the network; two antennas since October 2025. Unpublished: JAIF share of JUPITER, user counts, allocation outcomes, review turnaround at JAIF scope, storage parameters.
+
+**Sources:** Sources: EuroHPC JU Germany factory page published 2025-04-22 updated 2026-06-19, access modes page updated 2026-01-22, selection release 2025-03-12, hessian.AI kick-off report published 2025-11-13, read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### JARVIS inference-island primitives
+
+Decomposed at the published island structure only; JARVIS hardware internals are unpublished, so textbook-standard labels mark generic constructions, never JAIF-specific design.
+
+- Large-memory node islands, 4 to 16 nodes (published structure): Tightly connected node groups sized to hold current and anticipated foundation models for inference; island count and node specification unpublished.
+
+- Cloud request queues and admission control (textbook-standard): Industry-standard cloud access for thousands of users implies request queues, admission and rate limiting; parameters unpublished.
+
+- KV-cache SRAM and HBM banks (textbook-standard): Reasoning inference holds key-value cache in accelerator memory; capacity and organisation unpublished for JARVIS.
+
+- Tensor-core multiplier arrays (textbook-standard): Generative inference executes matrix multiplication on accelerators of unpublished type; no parameters inferred.
+
+- Intra-island crossbars and switch arbiters (textbook-standard): Tight connection within an island implies high-bandwidth switching and arbitration; topology unpublished.
+
+- Inter-island network interface queues and credit counters (textbook-standard): Many islands behind one cloud front door imply NIC queues and flow control; delivered parameters unpublished.
+
+- Scheduler and autoscaling controllers (textbook-standard): Routing sessions to islands and scaling serving capacity imply controller state machines; design unpublished.
+
+- Power, cooling and facility loops (not gate-decomposable): Jülich facility power and cooling are machine and site scope; JAIF publishes no JARVIS power parameters.
+
+Only the 4 to 16 node island range is published structure; every deeper parameter is labelled textbook-standard or unpublished, none inferred.
+
+#### Access, training-path and service primitives
+
+The factory layer decomposes into software and organisational primitives around the borrowed JUPITER core; human workflow is named honestly rather than dressed as circuitry.
+
+- Access-tier allocation counters (textbook-standard): Playground, Fast Lane up to 50,000 GPU hours and Large Scale above that imply accounting counters per allocation; JAIF share unpublished.
+
+- Identity, eligibility and policy checks (textbook-standard): Free SME access versus pay-per-use commercial access implies eligibility checks; mechanism unpublished.
+
+- Dataset catalogues and data-space connectors (textbook-standard): Acquisition through JAIF data spaces, annotation and synthetic data imply catalogue indexes and connectors; inventory unpublished.
+
+- Foundation model catalog and version store (textbook-standard): Catalog hosting and fine-tuning imply a model registry with versions and access control; inventory unpublished.
+
+- Pipeline and workflow schedulers (textbook-standard): Virtual development spaces, MVPs and deployment workflows imply orchestration state machines; engine unpublished.
+
+- Benchmarking and compliance checkers (textbook-standard): Collaborative validation and legal assessment imply evaluation harnesses and rule checks; automation level unpublished.
+
+- Consulting and onboarding workflow queues (organisational primitive): Exploration, feasibility, lifecycle consulting and expert co-working are casework queues, not circuits; throughput unpublished.
+
+- Federation gateways to France and antennas (generic-labelled): Federated learning with AI Factory France and Belgian and Hungarian antennas imply cross-site gateways; design and quotas unpublished.
+
+Service primitives are labelled organisational or textbook-standard because JAIF publishes service names and access tiers, not software internals.
+
+**Down to the gates (Level-4)**
+
+#### JARVIS island gates
+
+Gate level only where a primitive is genuinely circuitry; textbook-standard constructions, not JARVIS layout facts.
+
+- Multiplier array gates (textbook-standard): Tensor-core multiplication reduces to partial-product AND arrays, adder trees of full adders, and accumulation registers.
+
+- SRAM bank gates (textbook-standard): 6T SRAM cells with row decoders, column muxes and sense amplifiers underlie caches and queue storage.
+
+- FIFO and queue gates (textbook-standard): Request and interface queues are register or SRAM arrays with pointer counters and full/empty comparators.
+
+- Mux and crossbar gates (textbook-standard): Data-path selection uses transmission-gate muxes or NAND/NOR trees; arbiters are priority-encoder and grant-logic networks.
+
+- Counter and comparator gates (textbook-standard): Admission, rate limiting and accounting counters are D flip-flop chains with increment adders and quota comparators.
+
+- Access-check comparator gates (textbook-standard): Identity and policy checks reduce to CAM or SRAM lookups plus comparator trees feeding allow-deny logic.
+
+- SerDes and optical links (not gate-decomposable): Cloud and fabric links end in analogue SerDes and optics; no JARVIS link parameters published.
+
+- Cooling, regulators and power delivery (not gate-decomposable): Facility cooling and power delivery are not gate structures; parameters unpublished at JAIF scope.
+
+No JARVIS transistor, process or cell data is published; gate constructions are textbook-standard labels only.
+
+#### Access-path and service gates
+
+Gate level only where a primitive is genuinely circuitry; textbook-standard constructions, not JAIF or JUPITER layout facts.
+
+- Allocation counter gates (textbook-standard): GPU-hour accounting counters are binary counter chains with comparators against tier limits such as 50,000 GPU hours.
+
+- Eligibility comparator gates (textbook-standard): SME and access-mode checks reduce to register compares and AND/OR policy logic over stored attributes.
+
+- Catalogue index SRAM gates (textbook-standard): Dataset and model catalogues sit in SRAM and DRAM hierarchies built from 6T cells, decoders and sense amplifiers.
+
+- Queue and scheduler gates (textbook-standard): Workflow and job queues are FIFO arrays with pointer counters, priority encoders and grant logic.
+
+- Hash and checksum datapath gates (textbook-standard): Data transfer integrity implies CRC or hash datapaths of XOR trees and shift registers; mechanism unpublished.
+
+- Human consulting workflow (not gate-decomposable): Onboarding, feasibility and lifecycle consulting are expert casework, honestly not circuitry.
+
+- Legal assessment workflow (not gate-decomposable): Regulatory compliance advice and checking tools are organisational and software process, not gates.
+
+- Federation and antenna links (not gate-decomposable): Cross-site links to France, Belgium and Hungary are network services; no gate-level design published.
+
+Service-layer gate labels apply only to the computing substrate; human and governance primitives stay labelled as such.
+
+**Key numbers**
+
+- Status: selected March 2025 among six second-round AI Factories, Germany's second after HammerHAI; JUPITER inaugurated 5 September 2025; JAIF consortium kick-off 7 November 2025 in Aachen; grant agreement 101250682; EuroHPC Germany page lists services available from as NA in wording updated June 2026, kept as a dispute against launch wording
+
+- Machine relationship: JAIF is the factory and service layer, JUPITER is the exascale training core documented separately as JUPITER — Europe's First Exascale Supercomputer: GH200 Booster + Rhea1 Cluster at Jülich (2025); JUPITER performance, cost and ranking figures are not JAIF figures, and JAIF's share of JUPITER time is unpublished
+
+- JARVIS: JUPITER Advanced Research Vehicle for Inference Services, planned cloud-based inference module and experimental platform with experimental European technologies; many islands of tightly connected nodes of between 4 and 16 large-memory nodes in CORDIS wording; inference time-scaling, refinement learning, generative text, image and video models; node count, accelerator, memory and interconnect unpublished; mid-2026 operation scheduled in one consortium account, delivered operation unconfirmed in primary sources read
+
+- Money: around EUR 55 million total in March 2025 consortium wording; later split EUR 25 million JAIF from EuroHPC JU, German federal government, North Rhine-Westphalia and Hesse plus EUR 30 million JARVIS from federal government and North Rhine-Westphalia; CORDIS net EU contributions for the four listed beneficiaries sum to about EUR 12.5 million, an EU-contribution scope only, not the project total
+
+- Operators: led and coordinated by Forschungszentrum Jülich through JSC; main partners RWTH Aachen AI Center, Fraunhofer FIT, Fraunhofer IAIS, hessian.AI; associated partners KI Bundesverband, WestAI, hessian.AISC, LAMARR; Belgian BE-AIFA and Hungarian HunAIFA antennas since October 2025
+
+- Access: one-stop shop with single point of contact for startups, SMEs, industry, public sector and research; EuroHPC Playground for entry-level users, Fast Lane up to 50,000 GPU hours, Large Scale above 50,000 GPU hours; industrial innovation modes free of charge to AI SMEs including startups, other industrial use pay-per-use commercial access in EuroHPC wording
+
+- Services: model development including virtual development spaces, AI MVPs, foundation model catalog and custom hosting, fine-tuning, HPC training, reinforcement learning, hyperparameter optimisation; data acquisition, annotation, synthetic data; productisation, benchmarking, deployment, monitoring, legal assessment; onboarding, consulting and HPC optimisation
+
+- Sectors: healthcare, energy, climate change and environment, education, culture and media, public sector, finance and insurance, and manufacturing in the widest EuroHPC Germany list; shorter consortium lists omit manufacturing, insurance or environment, variants kept disputed
+
+- European role: planned orchestrator of the AI Factory ecosystem with annual networking event in RWTH wording; close partnership with AI Factory France around Alice Recoque toward federated learning across the two exascale systems; links to HammerHAI, IT4LIA, BSC AIF, MeluXina-AI, LUMI AIF, MIMER and Pharos in selection wording
+
+- Trust scope: high-performance, secure and privacy-compliant AI applications in consortium wording; GDPR compliance and trustworthy AI practices in CORDIS wording; legal assessment and automated compliance checking tools in EuroHPC service list; certification outcomes unpublished
+
+- Site scopes kept separate: JAIF at Jülich around JUPITER at JSC, kick-off in Aachen, partners across North Rhine-Westphalia and Hesse, antennas in Belgium and Hungary; no single JAIF building specification published in primary sources read
+
+- Year shown is the 2025 selection year, not a full-operation year; unpublished in primary sources read: JARVIS hardware and delivered capacity, JAIF share of JUPITER, allocation outcomes, user counts, storage capacity and bandwidth, dataset and model inventories
+
+- Project-period wording: partner page gives 1 November 2025 to 31 October 2028 and three years for grant 101250682, RWTH project page gives project start 7 November 2025, kept as variants; ministry naming shifts from BMBF to BMFTR across sources
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: exascale training opened to SMEs through tiered free access; JARVIS inference islands of 4 to 16 large-memory nodes behind cloud access, shaped for inference time-scaling; one-stop-shop service stack from data spaces to legal assessment; planned orchestrator role and France federation across Europe's two exascale systems. Limits and tradeoffs: JAIF owns no dedicated training machine, so delivered capacity depends on an unpublished share of a shared exascale system; JARVIS hardware, throughput and confirmed operation are unpublished, making the inference half unauditable today; sector, funding-scope and services-available wording varies across primary sources; expert consulting scales linearly against startup demand. Lineage: selected in the March 2025 second round beside AI2F, BRAIN++, SLAIF, AI:AT and PIAST, Germany's second factory after HammerHAI, descended from JSC exascale operations and the Gauss Centre partnership, aimed at sovereign European AI across healthcare, energy, climate, education, media, public sector, finance and manufacturing. One-line summary: JAIF is Germany's second EuroHPC AI Factory at Jülich, a one-stop-shop service layer over the JUPITER exascale training core with a planned JARVIS cloud inference module, selected in 2025 and kicked off in November 2025.
+
+**Honesty / disputes**
+
+Honesty and disputes: selection in March 2025, JUPITER inauguration in September 2025, JAIF kick-off in November 2025 and JARVIS scheduled operation are separate clocks, and EuroHPC Germany wording lists services available from as NA against launch claims. Funding scopes must not merge: around EUR 55 million total, EUR 25 million JAIF plus EUR 30 million JARVIS in later split, CORDIS net EU contributions about EUR 12.5 million for four beneficiaries, and JUPITER machine money belongs to the JUPITER entry. Hessian wording calls JAIF the only factory built around a European exascale supercomputer while AI Factory France is built around Alice Recoque, so the pair framing stands. Sector lists vary on manufacturing, insurance and environment; ministry naming shifts BMBF to BMFTR; consortium pages print interference system where inference system is meant; project start wording varies between 1 and 7 November 2025. JARVIS node count, accelerator, memory, interconnect, throughput and confirmed operation, JAIF share of JUPITER, user counts and allocation outcomes are unpublished in primary sources read and none is inferred.
+
+**Fact records**
+
+83 fact records appended to fact-records.json in the same run ({'disputed': 9, 'verified': 68, 'unverifiable': 6}); exact quotes only where read live as clean sentences, null otherwise.
+
+### AI2F — France's EuroHPC AI Factory: GENCI One-Stop Shop over Jean Zay, Adastra, Joliot-Curie and Alice Recoque (selected 2025)
+
+**Added: 2026-12-27**
+
+**What it is / why it matters**
+
+AI2F, AI Factory France, is France's EuroHPC AI Factory, selected in March 2025 in the second round of six factories alongside Austria, Bulgaria, Germany, Poland and Slovenia, after the first seven were selected in December 2024. It is not a supercomputer: it is the factory and service layer coordinated by GENCI and co-piloted with Inria as the digital programmes agency, federating France's existing national machines Jean Zay at IDRIS (CNRS), Adastra at CINES and Joliot-Curie at TGCC (CEA) while preparing for Alice Recoque, Europe's second EuroHPC exascale system, which already has its own entry in this wiki as Alice Recoque — Europe's Second Exascale System: AMD Venice + MI430X + Rhea2 Scalar Partition at TGCC (announced 2025); Alice Recoque performance, cost and hardware figures live in that entry and are not reused here as AI2F facts. GENCI's launch wording gives a budget of EUR 30.7 million over 3 years with 20 partners, while CORDIS grant 101260391 lists 16 participants plus the GENCI coordinator and later GENCI wording says a consortium of 16 partners, a counting dispute kept open below. The official launch was held at Station F in November 2025 with more than 150 participants, the portal at aifactory-france.eu opened to all on 3 June 2026 in GENCI's news listing, and the AI2F x NVIDIA Inception programme opened operationally at VivaTech on 18 June 2026, with GENCI reporting first results on 3 December. Services span expertise and matchmaking, compute from initial training through fine-tuning to inference at scale, data spaces and model repositories, talent and training, startup incubation and venture links, and a planned federation with Germany's JAIF around the two exascale systems. What share of any machine AI2F controls, its scheduler and isolation internals, absolute user and application counts, and pricing beyond free EuroHPC access time remain unpublished in primary sources read, and none are inferred here.
+
+Why it matters: AI2F is the clearest test of whether an AI Factory can be a federation rather than a machine. JAIF wraps one exascale system plus a planned inference module, HammerHAI buys a dedicated system, and Pharos wraps a shared mid-range system; AI2F instead starts from a decentralised national ecosystem that already had Jean Zay serving research and industry since 2019, nine AI clusters and more than 1000 startups in CORDIS wording, and asks whether a GENCI-coordinated front desk can turn three national centres, university clusters, Station F, French Tech and venture actors into one sovereign compute-data-skills offer before Alice Recoque arrives. Its early NVIDIA Inception results, with about two thirds of applicants from that startup programme, are the first published demand signal for that model.
+
+**Building blocks**
+
+- Federated public compute continuum: Jean Zay at IDRIS, Adastra at CINES and Joliot-Curie at TGCC today, Alice Recoque as the future exascale anchor documented in its own entry; AI2F routes work across GENCI infrastructures rather than owning a new training machine.
+
+- One-stop-shop portal and front desk: The aifactory-france.eu portal, opened to all in June 2026, centralises objectives, partners, digital resources, service procedures and an online advice-and-orientation form.
+
+- Expertise and matchmaking layer: Account managers, community builders and HPC, AI and domain experts qualify needs, identify AI opportunities and match users to centres, clusters and partners.
+
+- Data spaces and model repositories: Access to European public and private data spaces including sensitive data, stewardship and curation, model and dataset repositories, benchmarking and trustworthy-AI compliance support.
+
+- Talent, training and innovation layer: Training and upskilling, talent detection and management, startup incubators, venture-capital links and intellectual-property legal advice.
+
+- Sector vertical communities: Twelve key sectors in later GENCI wording, organised as specialised communities supplying adapted data, methods, tools and domain expertise.
+
+- Public-private and quantum continuum: Facilitated private compute for commercial deployment after public-machine development, plus hybrid HPC-quantum emulators and two QPUs in EuroHPC wording.
+
+- European federation layer: Links to other AI Factories, a special JAIF exascale-federation relationship, and the Irish antenna primarily linked to AI2F; out-of-ecosystem applicants are redirected home.
+
+**The piece that makes it special**
+
+The piece that makes AI2F special is federation as the product. Most AI Factories are anchored to one new or upgraded machine; AI2F was selected before its exascale anchor existed in production and had to make three existing national centres, nine AI clusters, a startup campus, a tech mission and venture actors behave as one factory. That makes its real architecture the routing layer: portal intake, expert qualification, matchmaking to the right centre or vertical, and a public-to-private continuum for work that outgrows open research. The NVIDIA Inception funnel is the first measurable piece of that routing layer, and its published percentages show demand arriving through an external startup programme rather than only through national academic allocation. The risk is symmetric: a federation is only as coherent as its allocation rules, and AI2F publishes neither its share of each machine nor its queueing and isolation internals, so the coherence claim cannot yet be audited from primary sources.
+
+**The architecture**
+
+The architecture is a routing and service layer over other people's machines. A researcher, startup, SME, large company or public service enters through the portal form or an access call, is qualified by account managers and experts, and is matched to compute, data, model, training or incubation services. Compute requests cross into GENCI's national centres or, later, Alice Recoque; data and model services draw on European data spaces and open-source model repositories; sector verticals supply domain data, methods and expertise; and work that outgrows public open-research access is meant to continue into private French and European resources for commercial deployment. EuroHPC access modes Playground, Fast Lane and Large Scale, free of charge through EuroHPC access calls, sit alongside national routes, while the NVIDIA Inception funnel feeds eligible startups into the same portfolio and redirects out-of-ecosystem European applicants to their own factory or antenna.
+
+**How work flows through it**
+
+- Enter: A researcher, startup, SME, large company or public service arrives via the portal form, a EuroHPC access mode or the NVIDIA Inception route.
+
+- Qualify: Account managers and experts assess the need across compute, data and skills and identify the right service bundle.
+
+- Match: The request is routed to a national centre, a sector vertical, a data space, a model repository, training or an incubator partner.
+
+- Compute: Training, fine-tuning or inference runs on Jean Zay, Adastra or Joliot-Curie today and is prepared for Alice Recoque later; machine internals live in their own entries.
+
+- Productise: Benchmarking, trustworthy-AI checks, IP advice and facilitated private compute carry the result toward commercial deployment.
+
+- Federate: Out-of-ecosystem European applicants are redirected to their own factory or antenna; JAIF federation is the planned exascale-to-exascale path.
+
+**Inside the signature blocks (Level-2)**
+
+#### Federated compute continuum: three national centres now, Alice Recoque later
+
+**Internal organisation:** The compute block is a continuum, not a cluster. EuroHPC wording promises access to public and private French and EU HPC infrastructure spanning initial training, fine-tuning and inference at scale, with GENCI's Jean Zay at IDRIS, Adastra at CINES and Joliot-Curie at TGCC as the public machines before Alice Recoque. GENCI launch wording adds the continuity rule: private French and European resources complete the offer for commercial deployment of solutions developed on public machines. EuroHPC France wording also adds hybrid HPC-quantum access, emulators and two QPUs from Pasqal and Quandela, for evaluating quantum machine learning. No AI2F-specific partition, reserved percentage or scheduler is published for any of these machines.
+
+**Trace:** a startup fine-tuning job enters through the portal or Inception route, Qualify:: experts check eligibility and whether the work is open research or commercial, Route:: the job is matched to a national centre with suitable accelerators and data access, Run:: training or inference executes inside that centre's own scheduling and isolation, which AI2F sources do not describe, Continue:: results move to benchmarking and, if commercial, toward private continuum resources rather than staying on public allocation.
+
+**Bottleneck relieved / created:** It relieves the cold-start bottleneck: users get sovereign public compute immediately instead of waiting for the exascale machine. It creates a coherence bottleneck: three centres with separate allocations must present one factory, and without published shares or queue rules the user cannot predict wait or capacity from AI2F sources.
+
+**Governing numbers:** Governing numbers published: three existing national infrastructures; two QPUs in EuroHPC wording; Alice Recoque deployment wording disputed between 2026 and end of 2027; a virtual supercomputer of 50 000 GPUs in EuroHPC France federation wording. Reserved shares, GPU counts per AI2F allocation, storage and interconnect figures for AI2F itself are unpublished and machine figures are cross-referenced to their own entries, not reused.
+
+**Sources:** EuroHPC JU selection release 2025-03-12 and France factory page; GENCI launch release and portal release; CORDIS project 101260391. All read live 2026-12-27.
+
+#### One-stop-shop intake and the NVIDIA Inception funnel
+
+**Internal organisation:** The service block is a front desk with three intake paths: the portal advice-and-orientation form, EuroHPC access modes Playground, Fast Lane and Large Scale with free access time, and the NVIDIA Inception route for startups and SMEs with R and D in France. Behind intake sit account managers, community builders, sector verticals, data and model services, training and incubator and venture links. GENCI's December results are the first published funnel telemetry: nearly two thirds of monthly applications from Inception members, 2.7 benefit requests on average in September, computing about 32 percent of requests and accelerator services about 30 percent, with roughly half of Inception applicants in June, July and September redirected to their own country's factory or antenna. Absolute counts are not published.
+
+**Trace:** an Inception startup applies for compute plus accelerator help, Triage:: AI2F checks ecosystem fit and redirects out-of-scope European applicants home, Bundle:: compute on Jean Zay is combined with tools, engineering environments and expert support, as in the Pleias example, Deliver:: the startup produces a model or dataset, such as the Nemotron-Personas synthetic datasets in GENCI wording, Measure:: request mix and member share are reported as percentages, without absolute denominators.
+
+**Bottleneck relieved / created:** It relieves the discovery bottleneck: startups that would never find a national allocation call arrive through a programme they already belong to. It creates a triage bottleneck: roughly half of funnel applicants belong to another factory, so routing quality, not raw demand, decides whether the funnel helps or floods the front desk.
+
+**Governing numbers:** Governing numbers published: nearly 2/3 Inception share of monthly applications; 70 percent June-to-October wording whose exact referent is ambiguous in GENCI text; 2.7 benefit requests average in September; about 32 percent computing and about 30 percent accelerator requests; roughly half redirected in three named months; Large Scale 2 cut-off dates per month. Absolute applications, acceptance rates, wait times and pricing are unpublished.
+
+**Sources:** GENCI portal, VivaTech and December results releases; EuroHPC JU AI Factories FAQ. All read live 2026-12-27.
+
+**Down to the primitives (Level-3)**
+
+#### Federated compute continuum, down to primitives
+
+AI2F publishes no machine internals of its own, so these primitives describe the class of hardware its routing layer sends work to, labelled textbook-standard where they are generic; specific machine parameters live in the Jean Zay, Adastra, Joliot-Curie and Alice Recoque entries and are not reused here.
+
+- GPU tensor-core multiplier arrays (textbook-standard): Dense training and inference arithmetic on the routed-to accelerators reduces to matrix multiply-accumulate arrays; AI2F publishes no per-allocation accelerator counts.
+
+- HBM and SRAM memory banks (textbook-standard): Model weights and activations sit in high-bandwidth memory and on-chip SRAM tiles; capacity per AI2F user is unpublished.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Multi-GPU training crosses node and rack fabrics whose arbiters decide contention; AI2F publishes no fabric topology for its allocations.
+
+- Job queues and FIFO dispatch (role published, parameters unpublished): Centre schedulers queue AI2F-routed jobs, but queue names, depths and priorities are not in AI2F primary sources.
+
+- Credit and allocation counters (textbook-standard): GPU-hour accounting must debit each allocation; AI2F shares and balances are unpublished.
+
+- Tenant isolation muxes and partition registers (textbook-standard): Multi-tenant accelerators partition compute and memory between users; AI2F isolation mechanisms are unpublished.
+
+- Data staging FIFOs and storage tiers (textbook-standard): Datasets move from data spaces through staging buffers to compute; AI2F storage capacity and bandwidth are unpublished.
+
+- Quantum control interfaces, two QPUs (published count, internals unpublished): EuroHPC wording offers emulator and two-QPU access for quantum machine learning evaluation; control-stack internals are not described.
+
+Honesty note: every primitive above except the published machine names and two-QPU count is a textbook-standard description of the hardware class, not a measured AI2F parameter.
+
+#### Intake and matchmaking layer, down to primitives
+
+The front desk is software and people, so its primitives are the data structures any such routing layer needs, labelled textbook-standard; published parameters are the funnel percentages and access-mode cadences.
+
+- Intake FIFO queue (textbook-standard): Portal and Inception applications wait for qualification in arrival order unless triage reorders them; queue depth and wait are unpublished.
+
+- Eligibility CAM-style lookup (textbook-standard): Country, sector and programme membership checks decide keep-versus-redirect, the decision GENCI reports for roughly half of Inception applicants in three months.
+
+- Priority encoder over access modes (textbook-standard): Playground, Fast Lane and Large Scale requests must be ordered against centre capacity; AI2F priority rules are unpublished.
+
+- Request-mix counters (published percentages): Counters behind the 2.7 average benefit requests and about 32 and 30 percent service shares; absolute denominators unpublished.
+
+- Matchmaking crossbar (textbook-standard): Users are switched to centres, verticals, data spaces or incubators; matching criteria beyond expert judgement are unpublished.
+
+- Catalogue SRAM-style index (textbook-standard): The portal resource list of training, software and datasets is an indexed catalogue; its size is unpublished.
+
+- Workflow FSM controller (textbook-standard): Qualify, match, compute, productise and federate states govern each case; transition rules and service-level targets are unpublished.
+
+- Redirection demultiplexer (published behaviour): Out-of-ecosystem applicants are demultiplexed to their own factory or antenna, the gateway role GENCI describes.
+
+Honesty note: funnel percentages and access cadences are published; the queueing, matching and workflow internals are textbook-standard reconstructions, not AI2F disclosures.
+
+**Down to the gates (Level-4)**
+
+#### Federated compute continuum, down to the gates
+
+Gate-level structure here is textbook-standard for the accelerator and fabric primitives AI2F routes to; no AI2F source publishes transistor-level design, and machine-specific silicon belongs to the machine entries.
+
+- Multiplier array gates (textbook-standard): Tensor-core multiplication reduces to partial-product AND arrays, adder trees of full adders and accumulation registers.
+
+- Full adder cells (textbook-standard): Two half adders of XOR, AND and OR gates; the leaf cell under every accumulation tree.
+
+- SRAM cell and sense amplifiers (textbook-standard): Six-transistor cells with row decoders, column muxes and sense amplifiers form the on-chip memory banks.
+
+- Crossbar transmission gates (textbook-standard): Fabric switching legs are transmission-gate muxes steered by arbiter FSMs granting one requester per output.
+
+- Queue pointer counters and comparators (textbook-standard): FIFO head and tail counters with full and empty comparators implement job and staging queues.
+
+- Allocation counter chains (textbook-standard): Binary counter chains with comparators against allocation limits implement GPU-hour accounting.
+
+- Partition register flip-flops (textbook-standard): Cross-coupled latch pairs hold tenant partition configuration until reprogrammed between jobs.
+
+- CAM matchline logic (textbook-standard): SRAM cells plus XOR match logic drive matchlines in tag and eligibility lookups.
+
+Honesty note: all gate and transistor descriptions are textbook-standard cell constructions, not facts about any specific AI2F-routed chip.
+
+#### Intake and matchmaking layer, down to the gates
+
+The front desk runs on conventional servers, so its gate level is the standard-cell construction of queues, counters and lookup logic, labelled textbook-standard throughout.
+
+- FIFO register array and pointers (textbook-standard): Application records sit in register or SRAM arrays addressed by incrementing pointer counters.
+
+- Eligibility comparator trees (textbook-standard): Country and programme codes are compared by XOR and AND reduction trees feeding keep-or-redirect logic.
+
+- Priority encoder gates (textbook-standard): Access-mode requests are encoded by NAND and NOR priority trees into a grant order.
+
+- Percentage counter arithmetic (textbook-standard): Request-mix percentages come from counter registers divided by totals in software; denominators stay unpublished.
+
+- Crossbar mux trees (textbook-standard): Matchmaking switches are mux trees whose select lines encode centre, vertical or partner choice.
+
+- Catalogue decoder logic (textbook-standard): Resource-index lookups reduce to address decoders and SRAM read paths.
+
+- FSM state registers (textbook-standard): Workflow states are flip-flop registers with next-state combinational logic per case.
+
+- Demultiplexer gates (textbook-standard): Redirection is a demux steering each out-of-scope case to its home factory or antenna.
+
+Honesty note: no AI2F source describes server hardware; this layer is the textbook-standard gate construction of the named primitives.
+
+**Key numbers**
+
+- Status: selected March 2025 among six second-round AI Factories (Austria, Bulgaria, France, Germany, Poland, Slovenia) after seven first-round factories; official launch at Station F in November 2025 with more than 150 participants; portal opened 3 June 2026 in GENCI news listing; NVIDIA Inception programme operational 18 June 2026 at VivaTech; first results reported 3 December
+
+- Budget and duration: EUR 30.7 million over 3 years in GENCI launch wording, rounded to EUR 30 million in later GENCI material; co-funded by the French government and the EuroHPC Joint Undertaking; CORDIS grant 101260391 net EU contributions sum to about EUR 14.98 million across coordinator and participants, consistent with roughly half EU funding but not stated as a split in sources read
+
+- Partners: GENCI coordinator, Inria co-pilot as digital programmes agency; 20 partners in GENCI launch wording versus 16 participants in CORDIS and a consortium of 16 in later GENCI wording, kept as a dispute; named partners include AMIAD, CEA, CINES, CNRS, France Universites representing the 74 French universities, French Tech, Station F, HubFranceIA and the AI-cluster universities
+
+- Machine relationship: AI2F is the factory and service layer, not a supercomputer; Jean Zay at IDRIS, Adastra at CINES and Joliot-Curie at TGCC are the existing GENCI infrastructures, and Alice Recoque is the future exascale anchor documented separately as Alice Recoque — Europe's Second Exascale System: AMD Venice + MI430X + Rhea2 Scalar Partition at TGCC (announced 2025); its figures are cross-referenced, not reused
+
+- Alice Recoque timing wording: deployment starting in 2026 and availability in 2026 in March 2025 EuroHPC wording, against later GENCI wording that it will see the light of day at the end of 2027; kept as a schedule dispute, not an AI2F performance claim
+
+- Services: expertise and matchmaking, compute across initial training, fine-tuning and inference at scale, data spaces and model and dataset repositories, benchmarking and trustworthy-AI support, talent and training, incubators, venture links and IP legal advice, hybrid HPC-quantum emulators and two QPUs in EuroHPC wording
+
+- Sectors: twelve key sectors in later GENCI wording (health, aerospace, earth science, materials, defence and cybersecurity, robotics, finance, mobility, edtech, energy and others), against thirteen categories in GENCI launch wording, kept as a dispute
+
+- Access: EuroHPC Playground and Fast Lane continuously open with rolling assessment, Large Scale with 2 cut-off dates per month, access time free of charge through EuroHPC access calls; AI2F-specific allocation shares, scheduler, pricing and absolute user counts unpublished in primary sources read
+
+- NVIDIA Inception demand signal: nearly 2/3 of monthly applications from Inception members, 70 percent wording for June to October in GENCI results, 2.7 benefit requests on average in September, computing about 32 percent of requests and startup accelerator services about 30 percent; absolute application counts unpublished
+
+- Federation: special JAIF relationship to federate the two EuroHPC exascale systems, described in EuroHPC France wording as a virtual supercomputer of 50 000 GPUs for federated learning at scale; Irish AIF IRL-Antenna primarily linked with AI2F
+
+- Ecosystem baseline in CORDIS wording: France AI strategy launched in 2018, over 1000 startups, 9 AI clusters, 2.8 billion euros invested through 2 successive phases; these are ecosystem figures, not AI2F budget or output
+
+- Unpublished internals: reserved share of Jean Zay, Adastra, Joliot-Curie or Alice Recoque, allocation percentages, scheduler and tenant isolation, storage capacity, queue waits, success rates and pricing beyond free EuroHPC access time are not published in primary sources read and are not inferred
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: federation before exascale, starting from three national centres and a decentralised ecosystem instead of waiting for Alice Recoque; a single front desk over compute, data and skills with sector verticals; a public-to-private continuum so commercial deployment does not strand work developed on public machines; and an external startup funnel, NVIDIA Inception, with published demand telemetry and a gateway redirection role for Europe. Limits and tradeoffs: the factory's coherence depends on allocation shares and queue rules it does not publish; partner, sector and schedule counts disagree across its own primary sources; the exascale anchor slipped in wording from 2026 to end of 2027, so the flagship capacity is still ahead; and funnel success is reported only in percentages without denominators, acceptance rates or waits. Lineage: France AI strategy from 2018 and the Jean Zay open-access model, extended through EuroHPC AI Factories under the AI Continent vision, paired with JAIF as the two exascale-anchored factories, and feeding the later AI Gigafactory debate rather than replacing national centres.
+
+**Honesty / disputes**
+
+Honesty and disputes: partner count is 20 in GENCI launch wording against 16 participants in CORDIS and a consortium of 16 in later GENCI wording; budget is EUR 30.7 million in launch wording against EUR 30 million rounded later, with CORDIS net EU contributions summing to about EUR 14.98 million and no stated split; sector verticals are 13 categories at launch against 12 later; Alice Recoque timing is deployment or availability in 2026 in March 2025 wording against end of 2027 in later GENCI wording; services were listed from the second half of 2025 while the portal opened in June 2026; university wording varies between 9 universities representing 8 clusters and 10 representing 9 clusters; and the December funnel 70 percent figure has an ambiguous referent in GENCI text. AI2F is a service layer, not a machine: Alice Recoque, Jean Zay, Adastra and Joliot-Curie figures belong to their own entries and are not reused. Reserved shares, allocation percentages, scheduler and isolation internals, storage, absolute user and application counts, acceptance rates, waits and pricing beyond free EuroHPC access time are unpublished in primary sources read and are never inferred in this entry.
+
+**Fact records**
+
+86 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 69, 'unverifiable': 6}); AI2F selected March 2025, EUR 30.7M over 3 years launch wording, portal June 2026, NVIDIA Inception funnel percentages without denominators; partner/sector/schedule disputes kept, Alice Recoque figures cross-referenced not reused, allocation/scheduler/pricing unpublished.
+
+### BRAIN++ — Bulgaria's EuroHPC AI Factory: Sofia Tech Park + INSAIT One-Stop Shop around Discoverer++ (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+BRAIN++, the Bulgarian Robotics & AI Nexus, is Bulgaria's EuroHPC AI Factory, selected in March 2025 in the second round of six factories alongside Austria, France, Germany, Poland and Slovenia, after the first seven were selected in December 2024. It is not itself a supercomputer: EuroHPC wording gives it two key components operating in synergy, Discoverer++, a next-generation supercomputer tailored for advanced AI workloads, and the Bulgarian AI Factory hub offering a one-stop shop to governmental, education and private companies. It is located at Sofia Tech Park in Sofia, led by Sofia Tech Park with support from INSAIT, the Institute for Computer Science, Artificial Intelligence, and Technology, and the Discoverer team in EuroHPC Bulgaria wording, while INSAIT and the Bulgarian ministry describe a collaboration and joint work between Sofia Tech Park and INSAIT, a leadership-wording dispute kept open below. The existing machine is documented separately as Discoverer — BullSequana XH2000 EuroHPC System at Sofia Tech Park (2021); Discoverer and Discoverer+ performance, node and GPU figures live in that entry and are not reused here as BRAIN++ facts. INSAIT and ministry wording value the project at EUR 90 million with a government commitment to 50 percent national funding from 2026, while the EuroHPC Discoverer++ tender alone carries an estimated total value of EUR 54,228,600 and CORDIS grant 101250707 is a separate project record whose EU contribution is reported at about EUR 10 million in secondary indexing, so the three money figures have different scopes and must not be added or equated. CORDIS wording promises five pillars and four specialised foundation models, BgGPT, RoboticsBG, FORSE and MEDBG, plus COMPL-AI governance; the factory's own 2026 site adds tiered project access with scoring thresholds, CHAIN++ federated data governance, workspace, training and business support. Discoverer++ was planned for installation by the end of 2026 in EuroHPC tender wording, with the tender closing 16 October 2026; a later secondary account says delivery slipped to the second half of 2027, kept as a schedule dispute. Reserved share, national quota size, allocation percentages, scheduler and isolation internals, absolute user counts and market-investor participation terms remain unpublished in primary sources read, and none are inferred here.
+
+Why it matters: BRAIN++ tests whether a small member state can turn one petascale site, one new AI institute and a science park into a sovereign AI production line rather than only a compute allocation. France's AI2F federates existing national centres, Germany's JAIF wraps an exascale system, and HammerHAI buys a dedicated system; BRAIN++ instead pairs a procured AI machine with named national foundation models for language, robotics, Earth observation and medicine, and with a data-governance and compliance stack, CHAIN++ and COMPL-AI, that most factories describe only as services. Its tiered scoring and market-investor participation for private Big Projects are also unusually explicit for an AI Factory, making BRAIN++ the clearest published example of a factory run as a managed portfolio rather than a queue. The open question is delivery: the machine, the 175-billion-parameter BgGPT ambition in CORDIS wording and the trust layer are all still being built, and the factory publishes neither its national quota size nor user outcomes to audit against.
+
+**Building blocks**
+
+- Discoverer++ compute anchor: New AI-optimised supercomputer procured and to be owned by EuroHPC JU at Sofia Tech Park for training, fine-tuning and inference; machine figures belong to the procurement, not the factory layer.
+
+- One-stop-shop tiered intake: Small, Big, Strategic and Core project tiers with scoring thresholds 60, 70, 80 and predefined, durations from days to continuous, and free or market-investor cost models.
+
+- Four foundation models: BgGPT for Bulgarian, RoboticsBG for industrial robotics, FORSE for Earth observation and MEDBG for biomedicine in CORDIS wording, as reusable national assets.
+
+- Federated data layer, CHAIN++: Federated AI Data Lake developed as CHAIN++: metadata, governed access, federated learning, cryptographic smart contracts, local policy enforcement and tamper-evident audit.
+
+- Trustworthy-AI layer, COMPL-AI: Compliance framework for EU AI Act alignment with automated bias, transparency, robustness and security evaluation attuned to the Bulgarian context.
+
+- BulgAI Sandbox and workspace: Collaborative office and virtual AI workspaces, cloud-based SME prototyping environments and co-working facilities at Sofia Tech Park.
+
+- Talent and business support: Training, bootcamps, expert consultancy on architecture and data strategy, investor readiness, pitch coaching and ecosystem engagement.
+
+- Sector and European federation layer: Bulgarian LLMs, robotics, space observation, consumer goods, healthcare and agriculture sectors, integrated with the other EuroHPC AI Factories.
+
+**The piece that makes it special**
+
+The piece that makes BRAIN++ special is that it is a managed portfolio with named national models and a trust stack, not only a machine plus a help desk. Most AI Factories publish services; BRAIN++ publishes decision rules: scoring thresholds that gate Small, Big and Strategic tiers, free public routes beside market-investor participation for private Big Projects, geographic preference ordering, and five operating principles including separation of quality assessment from commercial participation. Around that portfolio it builds reusable sovereign assets, four foundation models for Bulgarian language, robotics, Earth observation and medicine, and CHAIN++ plus COMPL-AI so data can be used without surrendering control and models can be evaluated for AI Act readiness. That makes its real architecture the governance layer between applicants, data owners, compute and compliance. The risk is symmetric: governance is published in unusual detail while delivery is not, with the machine tender closing in October 2026, CHAIN++ at proof of concept, and no quota size, user counts or model delivery metrics to audit the portfolio against.
+
+**The architecture**
+
+The architecture is a managed portfolio over a procured machine. A startup, SME, researcher, public body or strategic initiative enters through BRAIN++ contact and evaluation, is scored against published thresholds, and is routed into a Small, Big, Strategic or Core tier with a duration, cost model and governance level. Compute requests cross into Discoverer++ once installed, or into EuroHPC access calls and the limited national quota until the new system is built in the factory's own capacity wording; data requests cross into the federated data lake and CHAIN++ controls so owners keep control of distributed datasets; model work draws on BgGPT, RoboticsBG, FORSE and MEDBG as reusable national assets; and COMPL-AI evaluation wraps the result for AI Act readiness. Expert support, sandbox workspaces, co-working, training and business acceleration sit around that core so a project can move from feasibility to deployment without leaving the factory. EuroHPC access modes and the other AI Factories form the outer federation, while geographic preference for Bulgarian, then South-East European, then other EU projects orders equivalent proposals.
+
+**How work flows through it**
+
+- Enter: A startup, SME, researcher, public body or strategic initiative contacts BRAIN++ or arrives through EuroHPC access calls.
+
+- Score: The proposal is evaluated against published thresholds: 60 for Small, 70 for Big, 80 for Strategic, 85+ for Strategic Fast-Track in factory wording.
+
+- Tier: The project is routed to a duration, cost model and governance level, with geographic preference for Bulgarian, South-East European then EU proposals of equal quality.
+
+- Compute and data: Work runs on Discoverer++ once installed, or through the limited national quota and EuroHPC calls until then; data stays governed through the federated lake and CHAIN++ controls.
+
+- Build on models: BgGPT, RoboticsBG, FORSE or MEDBG provide the reusable national starting point instead of training from zero.
+
+- Validate and deploy: COMPL-AI evaluation, sandbox testing, expert support and business acceleration carry the result toward deployment and scaling.
+
+**Inside the signature blocks (Level-2)**
+
+#### Tiered intake and scoring: the managed portfolio
+
+**Internal organisation:** The intake block is a portfolio manager. Factory wording describes structured access through three main project tiers, then tables five rows: Small Projects or Services for exploration and prototypes, Big Projects split into public/research and private-company routes, Strategic Projects for national or EU initiatives, and Core Projects for predefined foundational work. Each tier carries duration, cost model, participation and minimum score. Five operating principles govern decisions: transparency, non-discrimination, proportionality, auditability and separation of quality assessment from commercial participation. Capacity wording adds the constraint that until the new system is built only a limited number of national projects fit the national quota, with remaining resources dedicated to EuroHPC access calls and factory services.
+
+**Trace:** a Bulgarian SME with a robotics inspection idea contacts BRAIN++, Score:: evaluators assess quality against the 60, 70 and 80 thresholds, separately from any commercial participation decision, Tier:: a feasibility idea enters Small Projects for days to a week free, a mature concept enters Big Projects for usually 6-9 months with market-investor participation for a private company, Resource:: compute comes through the national quota if space exists, otherwise the factory recommends EuroHPC AI Factories access calls, Govern:: monitoring and reporting scale with project size, and decisions are documented for auditability.
+
+**Bottleneck relieved / created:** It relieves the allocation-opacity bottleneck: applicants can see thresholds, durations and cost models before applying, unlike factories that publish only services. It creates a capacity bottleneck: explicit tiers promise a portfolio the pre-Discoverer++ quota cannot yet serve at scale, and without quota size or acceptance counts the promise cannot be sized.
+
+**Governing numbers:** Governing numbers published: minimum scores 60, 70, 80 with 75+ priority and 85+ fast-track; Small duration few days to one week; Big usually 6-9 months; Strategic multi-year; Core continuous. Quota size, applications, acceptance rate and compute per tier are unpublished.
+
+**Sources:** BRAIN++ services, pricing and eligibility and AI Factory pages, updated November 2026, read live 2026-12-28; EuroHPC selection release 2025-03-12 for one-stop-shop framing.
+
+#### CHAIN++ and COMPL-AI: the trust layer
+
+**Internal organisation:** The trust block has two connected layers. CHAIN++ is a federated data infrastructure and permissioned data-governance chain combining metadata management, governed access, federated learning, cryptographic smart contracts, local policy enforcement and tamper-evident audit trails. Factory wording decomposes it into three layers: cryptographic smart contracts recording residency, processing, duration and environment conditions on a permissioned chain; a data guardian, a local client that inspects and classifies outgoing data and can block non-compliant transfer before it leaves the owner; and tamper-evident audit trails using kernel-level eBPF monitoring with cryptographic fingerprints. COMPL-AI then evaluates resulting systems for safety, transparency, bias, robustness and regulatory readiness, supporting documentation, risk analysis, benchmarking and EU AI Act readiness. CHAIN++ is at proof-of-concept stage with public GitLab release planned, not yet open source in sources read.
+
+**Trace:** a hospital dataset is offered for a MEDBG-style biomedical project without centralising it, Contract:: data-use conditions become cryptographically protected rules covering residency, approved processing and expiration, Guard:: the local data guardian compares each proposed transfer against contract and policy and blocks violations at the boundary, Audit:: eBPF monitoring records file, data-access and container activity with cryptographic fingerprints for compliance review, Evaluate:: COMPL-AI assesses the trained system for bias, transparency, robustness and AI Act readiness before deployment.
+
+**Bottleneck relieved / created:** It relieves the data-sharing trust bottleneck: owners can collaborate on sensitive health, finance or public data without surrendering control or centralising it in the factory. It creates a maturity bottleneck: proof-of-concept enforcement, unpublished audit performance and no public code yet mean the trust claim rests on factory description rather than independent inspection.
+
+**Governing numbers:** Governing numbers published: three CHAIN++ layers; five pillars and four foundation models in CORDIS wording; proof-of-concept stage. Throughput, audit overhead, dataset counts and evaluation scores are unpublished.
+
+**Sources:** BRAIN++ AI infrastructure page updated 2026-11-23 and CORDIS grant 101250707, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### Tiered intake and scoring, down to primitives
+
+BRAIN++ publishes decision rules, not machine internals, so these primitives describe the allocation and accounting machinery its tiers require, labelled textbook-standard where generic; Discoverer++ parameters belong to the procurement and are not reused here.
+
+- Scoring comparators and threshold registers (published thresholds, internals unpublished): Proposal scores are compared against 60, 70, 75, 80 and 85 thresholds to gate tiers; scoring rubric weights are not published in sources read.
+
+- Priority encoders for geographic preference (role published, parameters unpublished): Equal-quality proposals are ordered Bulgarian, South-East European, then other EU; tie-break mechanics beyond that order are unpublished.
+
+- Job queues and FIFO dispatch (textbook-standard): Accepted projects queue for national-quota or EuroHPC-call compute; queue names, depths and priorities are unpublished.
+
+- Credit and quota counters (textbook-standard): National quota and allocation accounting must debit each project; quota size and balances are unpublished.
+
+- Tenant isolation muxes and partition registers (textbook-standard): Multi-tenant GPU access partitions compute and memory between projects; BRAIN++ isolation mechanisms are unpublished.
+
+- GPU tensor-core multiplier arrays (textbook-standard): Training and inference on the anchor machine reduce to matrix multiply-accumulate arrays; per-project accelerator counts are unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Weights and activations sit in high-bandwidth memory and on-chip SRAM; capacity per BRAIN++ user is unpublished.
+
+- Audit log FIFOs and counters (role published, parameters unpublished): Decision auditability requires append-only records of scoring and allocation; log format and retention are unpublished.
+
+Honesty note: thresholds, durations and cost models are published factory facts; every hardware primitive above is a textbook-standard description of the class, not a measured BRAIN++ parameter.
+
+#### CHAIN++ and COMPL-AI, down to primitives
+
+CHAIN++ publishes its software layers, so primitives here map those layers to circuit and systems building blocks, labelled textbook-standard where generic; no throughput or overhead parameters are published.
+
+- Cryptographic hash and signature units (role published, parameters unpublished): Smart-contract rules and audit fingerprints need hash and signature operations; algorithms and key sizes are unpublished.
+
+- CAM-like policy match tables (textbook-standard): The data guardian matches each proposed transfer against residency, processing and expiration rules; table size and match latency are unpublished.
+
+- Comparators for expiration and duration windows (role published, parameters unpublished): Access duration and expiration conditions are checked before transfer; clock source and granularity are unpublished.
+
+- eBPF event ring buffers and FIFOs (role published, parameters unpublished): Kernel monitoring streams file, data-access and container events to the audit trail; buffer depth and drop behaviour are unpublished.
+
+- Metadata register files and SRAM banks (textbook-standard): Federated discovery indexes distributed datasets without centralising data; catalogue size is unpublished.
+
+- Federated-learning adder trees (textbook-standard): Model updates from data owners are aggregated without moving raw data; participant counts and aggregation topology are unpublished.
+
+- Sandbox isolation muxes and partition registers (textbook-standard): BulgAI Sandbox environments separate SME prototyping tenants; isolation mechanism is unpublished.
+
+- Evaluation comparators and counters (role published, parameters unpublished): COMPL-AI scores bias, robustness and transparency against regulatory expectations; benchmark suites and pass thresholds are unpublished.
+
+Honesty note: CHAIN++ layers and COMPL-AI functions are published factory facts at proof-of-concept stage; primitive parameters are textbook-standard or unpublished, never inferred.
+
+**Down to the gates (Level-4)**
+
+#### Tiered intake and scoring, down to the gates
+
+Gate-level decomposition of the intake primitives is generic textbook construction, labelled textbook-standard; BRAIN++ publishes no silicon, scheduler or accounting-hardware internals.
+
+- Threshold comparators (textbook-standard): A magnitude comparator is a subtractor of full adders, each two half adders of XOR, AND and OR gates, with borrow logic deciding score against threshold; NAND2 is 4 transistors in standard-cell construction.
+
+- Priority encoder tree (textbook-standard): Geographic preference ordering reduces to a priority-encoder tree of OR and AND gates selecting the highest-ranked ready proposal class.
+
+- Queue FIFO pointers (textbook-standard): A FIFO is a register or SRAM array plus write and read pointer counters, each counter a chain of toggle flip-flops, plus full and empty comparators.
+
+- Quota counters (textbook-standard): Credit counters are up-down counter registers of D flip-flops, each two cross-coupled latch stages, with adder-subtractor logic debiting allocations.
+
+- Isolation muxes (textbook-standard): Tenant partition selection is a mux tree of transmission gates, 2 transistors per input leg, or NAND and NOR trees in standard-cell form.
+
+- Tensor multiplier arrays (textbook-standard): Multiply-accumulate arrays are multiplier trees of AND gates and full adders feeding adder trees and pipeline registers; no BRAIN++-specific array is published.
+
+- SRAM banks (textbook-standard): An SRAM bank is 6T cells with row decoder, column muxes and sense amplifiers; the 6T cell is two cross-coupled inverters plus two access transistors.
+
+- Audit log append registers (textbook-standard): Append-only logging reduces to address counters, write-enable gating and SRAM or register arrays; retention hardware is unpublished.
+
+Honesty note: all gate and transistor constructions above are textbook-standard, not facts about Discoverer++ silicon, which is still in procurement in sources read.
+
+#### CHAIN++ and COMPL-AI, down to the gates
+
+Gate-level decomposition of the trust-layer primitives is generic textbook construction, labelled textbook-standard; CHAIN++ is software at proof-of-concept stage and publishes no hardware acceleration internals.
+
+- Hash and signature logic (textbook-standard): Hash compression rounds are XOR, AND, OR and adder networks with barrel shifters for rotations; signature verification adds modular multiplier arrays.
+
+- Policy CAM cells (textbook-standard): A CAM cell is an SRAM cell plus XOR match logic feeding a matchline; a policy table is rows of such cells with priority encoding of hits.
+
+- Expiration comparators (textbook-standard): Time-window checks are magnitude comparators of full-adder subtractors against expiry registers of D flip-flops.
+
+- eBPF ring buffer (textbook-standard): An event ring is an SRAM array with head and tail pointer counters, full and empty comparators and overwrite or drop gating logic.
+
+- Metadata SRAM banks (textbook-standard): Catalogue storage is 6T SRAM cells with decoder trees, column muxes and sense amplifiers; catalogue capacity is unpublished.
+
+- Federated adder trees (textbook-standard): Update aggregation is an adder tree of full adders with pipeline registers between levels, width set by model precision, unpublished here.
+
+- Sandbox partition registers (textbook-standard): Tenant separation state lives in configuration registers of D flip-flops driving mux and address-comparator isolation logic.
+
+- Evaluation counters (textbook-standard): Benchmark scoring reduces to counters, comparators and accumulator registers; COMPL-AI thresholds are unpublished.
+
+Honesty note: all gate and transistor constructions above are textbook-standard; the published BRAIN++ facts are the software layers, not their silicon implementation.
+
+**Key numbers**
+
+- Status: selected March 2025 among six second-round AI Factories (Austria, Bulgaria, France, Germany, Poland, Slovenia) after seven first-round factories; second cut-off 1 February 2025; located at Sofia Tech Park, Sofia; CORDIS and factory project number 101250707
+
+- Budget scopes, not one number: EUR 90 million project value in INSAIT and ministry wording with 50 percent national funding committed from 2026; EUR 54,228,600 estimated total value for the Discoverer++ tender alone, closing 16 October 2026; CORDIS grant 101250707 EU contribution reported at about EUR 10 million in secondary indexing, scope separate from both
+
+- Leadership wording dispute: led by Sofia Tech Park with support of INSAIT and the Discoverer team in EuroHPC Bulgaria wording, against collaboration and joint work between Sofia Tech Park and INSAIT in INSAIT and ministry wording, and a secondary account calling Sofia Tech Park sole grant beneficiary
+
+- Machine relationship: BRAIN++ is the factory and service layer, not a supercomputer; Discoverer++ is the procured AI-optimised anchor to be owned by EuroHPC JU, and the existing machine is documented separately as Discoverer — BullSequana XH2000 EuroHPC System at Sofia Tech Park (2021); its figures are cross-referenced, not reused
+
+- Schedule wording dispute: construction beginning in 2026 in ministry wording and Discoverer++ installation planned by end of 2026 in EuroHPC tender wording, against a secondary account of delivery delayed to second half of 2027; services-available field NA in EuroHPC Bulgaria page metadata against tiered services published on the factory site in 2026
+
+- Foundation models in CORDIS wording: BgGPT Bulgarian language model with 175 billion parameters as a project ambition, RoboticsBG modular industrial robotics models, FORSE Earth-observation vision-language models, MEDBG biomedical models; delivered parameter counts and training data are not published in sources read
+
+- Trust layer: COMPL-AI for EU AI Act compliance, bias detection, transparency and security assessment in CORDIS wording; CHAIN++ federated data governance with cryptographic smart contracts, a local data guardian and eBPF-based tamper-evident audit trails in factory wording, at proof-of-concept stage with public code release planned
+
+- Access tiers in factory wording: Small Projects few days to one week, always free, minimum score 60; Big Projects usually 6-9 months, free for public/research and market-investor participation for private companies, minimum 70; Strategic multi-year, free, minimum 80; Core continuous, programme funded, predefined; 75+ priority and 85+ Strategic Fast-Track in scoring wording
+
+- Sectors: LLMs for Bulgarian language, space observation, robotics, consumer goods, agriculture and food production and healthcare in EuroHPC Bulgaria wording, against a longer ministry list adding industry, aerospace, pharmaceuticals, disaster management, logistics and urban planning, kept as a scope dispute
+
+- Capacity honesty: until the new system is built only a limited number of national projects through the national quota, remaining resources dedicated to EuroHPC access calls and AI Factory services in factory wording; quota size and allocation percentages unpublished
+
+- Unpublished internals: reserved share of Discoverer++, national quota size, allocation percentages, scheduler and tenant isolation, storage delivered, queue waits, absolute user and project counts, success rates and market-investor participation terms are not published in primary sources read and are not inferred
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a managed portfolio with published scoring thresholds and separation of quality from commercial participation; four named national foundation models as reusable sovereign assets; a trust stack, CHAIN++ data governance plus COMPL-AI compliance, built as factory infrastructure rather than advice; and geographic preference ordering Bulgaria, South-East Europe and the EU. Limits and tradeoffs: the factory's governance detail runs ahead of delivery, with Discoverer++ in procurement until October 2026 tender close, installation wording for end of 2026 against a secondary delay account, CHAIN++ at proof of concept without public code, and BgGPT at 175 billion parameters an ambition rather than a delivered model in sources read. Market-investor participation for private Big Projects may deter exactly the SMEs the factory courts, and its terms are unpublished. Lineage: BRAIN++ descends from Discoverer, the 2021 petascale system documented separately, and its 2025 Discoverer+ AI upgrade, and from INSAIT's Bulgarian-language model work; it sits in the March 2025 second AI Factory round beside AI2F, JAIF, AI:AT, PIAST and SLAIF. One-line summary: Bulgaria's AI Factory as a scored portfolio over a procured machine, four national models and a data-trust stack, still proving delivery.
+
+**Honesty / disputes**
+
+Honesty and disputes: budget is EUR 90 million project value with 50 percent national funding in INSAIT and ministry wording, against EUR 54,228,600 estimated value for the Discoverer++ tender alone and about EUR 10 million EU contribution for CORDIS grant 101250707 in secondary indexing, three different scopes that must not be equated; leadership is led by Sofia Tech Park with INSAIT support in EuroHPC wording against collaboration and joint work in INSAIT and ministry wording and sole-beneficiary in a secondary account; schedule is construction in 2026 and installation by end of 2026 in primary wording against delivery delayed to second half of 2027 in a secondary account; sector lists differ between EuroHPC Bulgaria wording and the longer ministry list; services-available is NA in EuroHPC page metadata against tiered services on the 2026 factory site; tier count is three main tiers in factory prose against five table rows counting split Big Projects and Strategic and Core; scoring prose reaches 85+ while the tier table tops at 80; BgGPT 175 billion parameters is a CORDIS project ambition, not a delivered model figure; storage over 7.5 PB and dedicated partitions appear in ministry wording only, with tender hardware still in procurement; close to 1,000 GPUs appears only in secondary wording and is not used. BRAIN++ is a factory and service layer, not a machine: Discoverer and Discoverer+ figures belong to their entry and are not reused. Reserved share, national quota size, allocation percentages, scheduler and isolation internals, absolute user counts, success rates, waits and market-investor terms are unpublished in primary sources read and are never inferred in this entry.
+
+**Fact records**
+
+85 fact records appended to fact-records.json in the same run ({'disputed': 14, 'verified': 64, 'unverifiable': 7}); facts 63722->63807; BRAIN++ selected March 2025, EUR 90M project value versus EUR 54,228,600 tender versus about EUR 10M CORDIS EU scope, tiered scoring 60/70/80, CHAIN++ proof of concept; leadership/sector/schedule disputes kept, Discoverer figures cross-referenced not reused, quota/scheduler/user counts unpublished.
+
+### SLAIF — Slovenia's EuroHPC AI Factory: IZUM-Hosted Vega 2 Anchor and Ten-Partner One-Stop Shop (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+SLAIF, the Slovenian Artificial Intelligence Factory (also styled Slovenian AI Factory), is Slovenia's EuroHPC AI Factory, selected on 12 March 2025 in the second round of six factories alongside Austria, Bulgaria, France, Germany and Poland, after seven first-round factories. It is not itself a supercomputer: it pairs a new dedicated AI-optimised system, called HPC Vega 2 in the factory's own terms, with a ten-partner service consortium. IZUM is hosting entity and overall coordinator, the Jozef Stefan Institute is technical coordinator of the AI Factory part, and ARNES plus five universities, the Chamber of Commerce and Industry of Slovenia and Technology Park Ljubljana complete the consortium. The new system will be developed and managed by IZUM with the Jozef Stefan Institute and ARNES at a new ARNES advanced data centre near the Mariborski otok hydroelectric power plant in Maribor, Obrezna ulica 170a in factory terms; until Vega 2 is operational SLAIF uses resources on the existing HPC Vega. That machine is documented separately as Vega — BullSequana XH2000 A100 EuroHPC System at IZUM Maribor (2021); its figures live in that entry and are not reused here as SLAIF facts. Money scopes differ and must not be equated: the bid was reported at up to EUR 150 million with up to EUR 75 million national and up to EUR 75 million EU, while the launched project is presented as two projects totalling EUR 135 million, EUR 123.32 million for the AI-optimised supercomputer under Digital Europe and EUR 11.68 million for factory services under Horizon Europe, and CORDIS grant 101254461 records EUR 5.84 million of net EU contribution for the services part alone. SLING wording promised replacement of Vega by 2027 with 10 exaflops mixed precision and 100 petaflops double precision, Jozef Stefan slides in May 2026 put operation by end of 2027 with a 2029 upgrade, and current factory terms expect Vega 2 operational in 2028, a schedule dispute kept open below. Four verticals, green transition, health and biotechnology, digital society and AI for science, plus FAIR data spaces, ready-to-deploy models, regional hubs and published access modes from 5,000 GPU-hour Playground to over-50,000 GPU-hour Large Scale define the offer. National quota size, scheduler and isolation internals, absolute user counts and commercial price-list values remain unpublished in primary sources read, and none are inferred here.
+
+Why it matters: SLAIF tests whether a small, SME-driven and regionally distributed country can unify expertise spread over ten institutions into one coordinated hub instead of scattering it across universities. Its distinguishing choices are structural: a two-project budget that separates the machine (Digital Europe) from services (Horizon Europe) more cleanly than most factories publish, an interim-service bridge on Vega while Vega 2 is built, a hydro-powered ARNES data centre tying AI capacity to renewable energy, and unusually explicit access arithmetic, from 5,000 GPU-hour Playground allocations in two working days to percentage caps for industrial, science, strategic and commercial shares. It also carries named Slovenian model work, the GaMS Slovenian large language model and SViLa vision-language model currently trained on Leonardo in institute wording, as the workload the new machine is meant to bring home. The open question is timing and audit: operation wording has moved from end of 2026 or early 2027 to end of 2027 to 2028 across primary sources, and no user counts, queue waits or delivered model metrics are published to judge the hub against.
+
+**Building blocks**
+
+- Vega 2 compute anchor: New dedicated AI-optimised supercomputer hosted by IZUM with Jozef Stefan Institute and ARNES at the ARNES Maribor hydro-powered data centre, CPU plus GPU, two-phase procurement.
+
+- Interim Vega bridge: Until Vega 2 is operational SLAIF supports users through existing HPC Vega, so services precede the new machine.
+
+- One-stop-shop access layer: Playground, Fast Lane, Large Scale, AI for Science, strategic, emergency and commercial modes with published GPU-hour sizes and percentage caps.
+
+- Four verticals: Green transition, health and biotechnology, digital society and AI for science, from precision agriculture to medical diagnostics and smart energy.
+
+- FAIR data layer: Secure FAIR-aligned data spaces, semantic catalogues, data connectors and a curated repository of datasets, open models and pipelines.
+
+- Trust layer: Explainability, auditing and compliance mechanisms for trustworthy transparent AI, with AI Act compliance in access evaluation.
+
+- Talent and regional onboarding: Hubs in Ljubljana, Maribor and Novo Mesto, workshops, consultancy, help desk, courses, micro-credentials and certification registry aim.
+
+- Ecosystem federation: SLING national access point, KCUI, DIH Slovenia and the EuroHPC AI Factory network around the ten-partner consortium.
+
+**The piece that makes it special**
+
+The piece that makes SLAIF special is that it is a unification architecture for a fragmented national ecosystem, with its money and access rules published in unusual detail. Ten partners, five universities, two institutes, the academic network, the chamber and a technology park, are bound into one hub with IZUM coordinating overall and the Jozef Stefan Institute leading technically, while SLING, KCUI and DIH Slovenia form the surrounding access, competence and innovation layers. The budget is split in public into a Digital Europe machine project and a Horizon Europe services project, and access is specified as arithmetic: 5,000 GPU-hour Playground, 50,000 GPU-hour Fast Lane, percentage caps for industrial, science, strategic and commercial shares. The hydro-powered ARNES data centre and the interim bridge on Vega make energy and continuity part of the architecture rather than footnotes. The risk is symmetric: specification detail runs ahead of delivery, with operation wording slipping across 2026, 2027 and 2028 in primary sources and no user or outcome counts to audit the hub against.
+
+**The architecture**
+
+The architecture is a coordinated hub over a two-phase machine. A company, researcher or public institution enters through SLAIF, SLING or the EuroHPC access portal and is routed by readiness: Playground for first steps on current infrastructure, Fast Lane for ready workloads and Large Scale for over 50,000 GPU hours once Vega 2 arrives, AI for Science for collaborative EU projects, and strategic, emergency or commercial routes beside them. Expert support, regional hubs in Ljubljana, Maribor and Novo Mesto, co-working and training wrap the allocation so onboarding is sized to the workload. Data work draws on secure FAIR-aligned data spaces, semantic catalogues and connectors rather than centralising national data, model work draws on general workflows for language, speech, vision-language and multimodal foundation models plus domain workflows for the four verticals, and explainability, auditing and compliance checks wrap deployment. Compute crosses from HPC Vega today to Vega 2 in the ARNES hydro-powered data centre, with a second-phase upgrade extending lifespan, while SLING, KCUI, DIH Slovenia and the EuroHPC factory network form the outer federation.
+
+**How work flows through it**
+
+- Enter: A company, researcher or public institution contacts SLAIF or SLING, or applies through the EuroHPC access portal.
+
+- Route by readiness: Beginners enter Playground, ready workloads Fast Lane, large training Large Scale, collaborative EU research AI for Science.
+
+- Evaluate: Eligibility, technical assessment by IZUM and, where required, independent peer review including AI Act compliance checks.
+
+- Compute and data: Work runs on HPC Vega until Vega 2 is operational, drawing on FAIR data spaces, catalogues, connectors and repository models.
+
+- Build and validate: General and domain workflows train or fine-tune models for the four verticals, wrapped in explainability, auditing and compliance.
+
+- Deploy and learn: Expert support, regional hubs, co-working, training and micro-credentials carry the result into production and skills.
+
+**Inside the signature blocks (Level-2)**
+
+#### Vega 2 anchor and interim Vega bridge
+
+**Internal organisation:** The compute block is two machines in sequence. Today IZUM provides SLAIF computing resources and services on HPC Vega, documented separately, while the new dedicated AI-optimised supercomputer is built for the ARNES data centre near the Mariborski otok hydroelectric plant, directly connected to renewable Drava energy in SLING wording and to the GEANT backbone. Institute wording describes a CPU plus GPU combination supporting traditional HPC and AI, procured in two phases to extend operational lifespan, with cloud infrastructure for companies to integrate AI into operations. Three consortium members run it: IZUM as hosting entity, Jozef Stefan Institute and ARNES, whose building houses the hardware. No vendor, accelerator model, node count or interconnect is published in primary sources read, so the block is specified by performance wording and schedule, both disputed, rather than by hardware.
+
+**Trace:** a Slovenian-language model team training GaMS-style workloads on Leonardo in Bologna today, Bridge:: SLAIF supports current AI users on HPC Vega while Vega 2 is built, Move:: the workload transfers to Vega 2 in the ARNES Maribor data centre when operational, Scale:: phase 1 GPU capacity serves initial training, phase 2 upgrade extends lifespan and competitiveness, Integrate:: cloud infrastructure lets companies embed the resulting model into operations.
+
+**Bottleneck relieved / created:** It relieves the continuity bottleneck: services, onboarding and Playground access run now on Vega instead of waiting for the new machine, and two-phase procurement hedges accelerator obsolescence. It creates a schedule-credibility bottleneck: operation wording moved from end of 2026 or early 2027 to end of 2027 to 2028 across primary sources, so users cannot plan large training against a firm date.
+
+**Governing numbers:** Governing numbers published, disputed: 10 exaflops mixed and 100 petaflops double precision in SLING wording against approx. 10 petaflops CPU plus 30 plus 70 petaflops GPU phases in institute slides; EUR 123.32 million machine project; upgrade 2028-2029 in SLING wording, 2029 in slides. Vendor, GPU count, memory, storage and interconnect unpublished.
+
+**Sources:** SLING SLAIF and ARNES data centre pages, Jozef Stefan Institute SLAIF slides 2026-05-20, SLAIF terms, read live 2026-12-28.
+
+#### Access modes: the published arithmetic
+
+**Internal organisation:** The access block is a rulebook. Industrial innovation reserves up to 30 percent of EU-funded factory capacity and splits into Playground for beginners, Fast Lane for ready workloads and Large Scale for over 50,000 GPU hours, the latter two tied to Vega 2 in 2028 wording. AI for Science and collaborative EU projects take up to 25 percent of the EuroHPC share with six evaluation rounds a year and three-month allocations extendable by a month or 10 percent. Strategic access caps at 10 percent without standard peer review, emergency access aims to start within 24 hours, and commercial access may take up to 20 percent on pay-per-use pricing. Actors are named: SLAIF Executive Board defines policy, EuroHPC Peer-Review Sector runs calls, Access Resource Committee and AIF Expert Group evaluate, IZUM assesses technically and provides Vega resources.
+
+**Trace:** an SME with a first AI prototype applies through the EuroHPC portal, Playground:: eligibility and lightweight technical check only, 5,000 GPU hours typically within two working days, no peer review, Grow:: a ready workload moves to Fast Lane up to 50,000 GPU hours within four working days in the Vega 2 era, Scale:: over 50,000 GPU hours enters Large Scale peer review on innovation and impact, allocation up to one year, Report:: outcomes or results report closes the allocation; SME results stay commercial and models need not be published.
+
+**Bottleneck relieved / created:** It relieves the entry bottleneck: a beginner can size a first allocation and its wait from published numbers, and percentage caps protect industrial, science, strategic and commercial shares from each other. It creates a two-speed bottleneck: the generous modes are Vega 2 era while only Playground, strategic, emergency and commercial are marked available now, so scale waits on the machine.
+
+**Governing numbers:** Governing numbers published: 5,000 and 50,000 GPU-hour thresholds; two and four working-day grants; 10 working days Large Scale; caps 30, 25, 10, 10 and 20 percent; six science rounds a year; three months plus one. Quota size, applications and waits in practice unpublished.
+
+**Sources:** SLAIF terms and conditions including Annex A access summary, read live 2026-12-28; EuroHPC Slovenia page for services.
+
+**Down to the primitives (Level-3)**
+
+#### Vega 2 anchor, down to primitives
+
+SLAIF publishes performance wording, not silicon internals, so these primitives describe the machinery a CPU plus GPU AI system requires, labelled textbook-standard where generic; Vega figures belong to its own entry and are not reused.
+
+- GPU tensor-core multiplier arrays (textbook-standard): Large-model training and inference reduce to matrix multiply-accumulate arrays; Vega 2 accelerator vendor and count are unpublished.
+
+- CPU cores and vector units (role published, parameters unpublished): Traditional HPC and host work run on the CPU partition, approx. 10 petaflops in institute wording; core counts unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Weights and activations sit in high-bandwidth memory and on-chip SRAM; capacity per user unpublished.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Distributed training exchanges gradients through node and rack switches; topology and bandwidth unpublished.
+
+- Job queues and FIFO dispatch (textbook-standard): Allocations queue for CPU and GPU partitions; queue names, depths and priorities unpublished.
+
+- Tenant isolation muxes and partition registers (textbook-standard): Multi-tenant access partitions compute and memory between projects; isolation mechanism unpublished.
+
+- Storage controllers and ECC engines (textbook-standard): Datasets and checkpoints flow through parallel storage with error correction; delivered capacity unpublished.
+
+- Power and cooling controllers, FSMs (role published, parameters unpublished): Hydro-powered data centre operation needs power capping and thermal control loops; PUE and limits unpublished in primary sources read.
+
+Honesty note: performance and phase wording are published SLAIF facts, disputed as recorded; every hardware primitive above is textbook-standard, not a measured Vega 2 parameter.
+
+#### Access modes and data layer, down to primitives
+
+Access percentages and data-space functions are published, so primitives map those rules to accounting and catalogue machinery, labelled textbook-standard where generic; no scheduler parameters are published.
+
+- GPU-hour credit counters (published sizes, internals unpublished): Playground, Fast Lane and Large Scale allocations debit 5,000 to over 50,000 GPU-hour budgets; accounting granularity unpublished.
+
+- Percentage-cap comparators and registers (published caps, internals unpublished): Industrial 30, science 25, strategic 10 and commercial 20 percent caps gate each share; enforcement mechanics unpublished.
+
+- Priority queues for access modes (textbook-standard): First-come Playground and Fast Lane requests order ahead of peer-reviewed Large Scale cut-offs; queue depths unpublished.
+
+- Eligibility CAM-like match tables (textbook-standard): Country, programme and SME-status checks match applicants against EuroHPC rules; table size and latency unpublished.
+
+- Semantic catalogue register files and SRAM banks (textbook-standard): FAIR data spaces index distributed datasets and models without centralising them; catalogue size unpublished.
+
+- Data connector FIFOs and DMA engines (role published, parameters unpublished): Connectors including Copernicus stream data into workflows; throughput and buffer depths unpublished.
+
+- Audit log FIFOs and counters (role published, parameters unpublished): Explainability, auditing and compliance records append evaluation and usage events; format and retention unpublished.
+
+- Repository storage banks (role published, parameters unpublished): Curated datasets, open models and pipelines persist in the SLAIF repository; capacity unpublished, long-term archiving explicitly not provided.
+
+Honesty note: access sizes, caps and data functions are published factory facts; primitive parameters are textbook-standard or unpublished, never inferred.
+
+**Down to the gates (Level-4)**
+
+#### Vega 2 anchor, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; SLAIF publishes no silicon, board or scheduler-hardware internals for Vega 2.
+
+- Tensor multiplier arrays (textbook-standard): Multiply-accumulate arrays are multiplier trees of AND gates and full adders, each full adder two half adders of XOR, AND and OR gates, feeding adder trees and pipeline registers.
+
+- Vector adder trees (textbook-standard): CPU vector units sum lanes through full-adder trees with carry-lookahead logic; NAND2 is 4 transistors in standard-cell construction.
+
+- SRAM banks (textbook-standard): An SRAM bank is 6T cells, two cross-coupled inverters plus two access transistors, with row decoder, column muxes and sense amplifiers.
+
+- Crossbar arbiters (textbook-standard): Switch arbitration reduces to priority-encoder trees of OR and AND gates granting one requester per output port per cycle.
+
+- Queue FIFO pointers (textbook-standard): A FIFO is a register or SRAM array plus write and read pointer counters of toggle flip-flops plus full and empty comparators.
+
+- Isolation muxes (textbook-standard): Tenant partition selection is a mux tree of transmission gates, 2 transistors per input leg, or NAND and NOR trees.
+
+- ECC check logic (textbook-standard): Error correction is XOR parity trees over data words with syndrome comparators and correction muxes.
+
+- Thermal control FSMs (textbook-standard): Power and cooling loops are finite-state controllers of D flip-flops, each two cross-coupled latch stages, driving comparator thresholds.
+
+Honesty note: all gate and transistor constructions above are textbook-standard, not facts about Vega 2 silicon, whose vendor is unpublished in sources read.
+
+#### Access modes and data layer, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; SLAIF access and data layers are policy and software, with no published hardware acceleration internals.
+
+- Credit counters (textbook-standard): GPU-hour budgets are up-down counter registers of D flip-flops with adder-subtractor debit logic and zero comparators.
+
+- Cap comparators (textbook-standard): Percentage caps are magnitude comparators, subtractors of full adders deciding share against threshold registers.
+
+- Priority encoder tree (textbook-standard): Access-mode ordering reduces to a priority-encoder tree selecting the highest-ranked ready request class.
+
+- Eligibility CAM cells (textbook-standard): A CAM cell is an SRAM cell plus XOR match logic feeding a matchline; rule tables are rows of such cells with hit priority encoding.
+
+- Catalogue SRAM banks (textbook-standard): Semantic catalogue storage is 6T SRAM cells with decoder trees, column muxes and sense amplifiers.
+
+- Connector DMA FIFOs (textbook-standard): Streaming buffers are SRAM arrays with head and tail pointer counters, full and empty comparators and burst gating.
+
+- Audit append registers (textbook-standard): Append-only logging reduces to address counters, write-enable gating and SRAM or register arrays.
+
+- Repository storage cells (textbook-standard): Persistent repository media bottom out in NAND flash cells or magnetic recording, below architecture; capacity unpublished.
+
+Honesty note: all gate and transistor constructions above are textbook-standard; the published SLAIF facts are the access rules and data functions, not their silicon implementation.
+
+**Key numbers**
+
+- Status: selected 12 March 2025 among six second-round AI Factories (Austria, Bulgaria, France, Germany, Poland, Slovenia); second cut-off 1 February 2025; call EUROHPC-2024-CEI-AI-02; launched 1 September 2025 for three years 2025-2028; grand opening 9-10 February 2026 in institute wording; CORDIS grant 101254461
+
+- Leadership: IZUM hosting entity and overall coordinator, Jozef Stefan Institute technical coordinator of the AI Factory part, in EuroHPC wording; CORDIS coordinator is Institut Informacijskih Znanosti (IZUM) with nine participants, ten partners in total; institute slides split IZUM administrative coordinator and Jozef Stefan technical lead
+
+- Budget scopes, not one number: up to EUR 150 million bid value with up to EUR 75 million national and up to EUR 75 million EU in 2025 ministerial reporting, against EUR 135 million launched total split EUR 123.32 million supercomputer (Digital Europe) plus EUR 11.68 million factory services (Horizon Europe) in institute wording, and EUR 5.84 million net EU contribution summed from CORDIS participant records for the services grant alone
+
+- Machine relationship: SLAIF is the factory and service layer, not a supercomputer; HPC Vega 2 is the new dedicated AI-optimised anchor at the ARNES Maribor data centre, Obrezna ulica 170a in factory terms, near Mariborski otok hydro plant; interim service runs on HPC Vega, documented separately as Vega — BullSequana XH2000 A100 EuroHPC System at IZUM Maribor (2021); its figures are cross-referenced, not reused
+
+- Performance wording dispute: 10 exaflops mixed precision and 100 petaflops double precision in SLING wording, against approx. 10 petaflops CPU plus 30 petaflops GPU phase 1 and 70 petaflops phase 2 totalling 100 petaflops GPU in May 2026 institute slides; no vendor, GPU model or node count is published in primary sources read
+
+- Schedule wording dispute: ARNES centre completion 2026 and supercomputer operational end of 2026 or early 2027 in May 2025 SLING wording, replace Vega by 2027 in SLING factory wording, operational by end of 2027 with 2029 upgrade in May 2026 institute slides, and expected operational in 2028 in current factory terms; services-available NA in EuroHPC Slovenia page metadata against launched services and Playground availability
+
+- Access arithmetic: Playground 5,000 GPU hours within two working days; Fast Lane up to 50,000 GPU hours within four working days, Vega 2 era; Large Scale over 50,000 GPU hours up to one year, Vega 2 era; AI for Science up to 25 percent of EuroHPC share, industrial innovation up to 30 percent, Playground plus Fast Lane combined 10 percent of EU access-time share, strategic maximum 10 percent, commercial up to 20 percent
+
+- Verticals and sectors: green transition, health and biotechnology, digital society and AI for science in CORDIS and EuroHPC key-sector wording, against EuroHPC prose adding pharmaceutical industry and language technologies in digital services, and institute wording adding green energy, smart agriculture and scientific research phrasing
+
+- Data and trust layer: secure FAIR-aligned data spaces, semantic catalogues, explainability, auditing and compliance mechanisms in CORDIS wording; data connectors including Copernicus in work-package wording; curated datasets, open models and pipelines in the SLAIF repository; no long-term archiving service in factory terms
+
+- Named model work: GaMS Slovenian large language model and SViLa first Slovenian vision-language model trained on Leonardo in Bologna in institute wording, to be supported by the new machine; ready-to-deploy models such as energy grid optimisation and crop prediction in factory wording; delivered parameter counts unpublished
+
+- Talent numbers in institute wording: 88 unique training activities planned, 59 workshops and webinars, 16 hands-on sessions, 13 EQF-aligned micro-credentials, 10 partner institutions contributing; hubs in Ljubljana, Maribor and Novo Mesto in EuroHPC wording
+
+- Unpublished internals: national quota size, scheduler and tenant isolation, GPU vendor and counts, storage delivered, queue waits, absolute user and project counts, success rates and commercial price-list values are not published in primary sources read and are not inferred
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a ten-partner unification hub for a fragmented national ecosystem with split administrative and technical coordination; a publicly split two-project budget, Digital Europe machine plus Horizon Europe services; published access arithmetic from Playground to Large Scale with percentage caps; and a hydro-powered data centre with an interim Vega bridge and two-phase GPU procurement. Limits and tradeoffs: schedule wording slipped from 2026 to 2027 to 2028 across primary sources, performance wording conflicts between exaflop and petaflop framings, the generous access modes wait for Vega 2, and no vendor, user counts, waits or delivered model metrics are published to audit against. A three-year factory project ending in 2028 also ends just as its machine is expected operational in current terms, leaving continuity funding unstated in sources read. Lineage: SLAIF descends from Vega, the first operational EuroHPC system documented separately, from SLING and the national competence centre, and from Slovenian language-model work GaMS and SViLa trained on Leonardo; it sits in the March 2025 second AI Factory round beside AI:AT, BRAIN++, AI2F, JAIF and PIAST, with a Slovenian stake in IT4LIA. One-line summary: Slovenia's AI Factory as a ten-partner hub with published access arithmetic over a hydro-powered Vega 2, still proving its dates.
+
+**Honesty / disputes**
+
+Honesty and disputes: budget is up to EUR 150 million bid value with up to EUR 75 million each side in 2025 ministerial reporting, against EUR 135 million launched total split EUR 123.32 million plus EUR 11.68 million in institute wording and EUR 5.84 million net EU contribution for CORDIS grant 101254461 services alone, three different scopes that must not be equated; schedule is operational end of 2026 or early 2027 in May 2025 SLING wording, replace Vega by 2027, operational end of 2027 with 2029 upgrade in May 2026 slides, and expected 2028 in current factory terms; performance is 10 exaflops mixed plus 100 petaflops double in SLING wording against approx. 10 petaflops CPU plus 30 plus 70 petaflops GPU in slides; ministries are Digital Transformation plus Higher Education, Science and Innovation in 2025 wording against Interior and Public Administration plus Education, Science and Youth in terms annex and a single ministry on the factory about page; sector lists differ between four key sectors, prose adding pharma and language technologies, and institute phrasing; services-available is NA in EuroHPC metadata against launched services, February 2026 opening and Playground availability; name is Slovenian AI Factory against Slovenian Artificial Intelligence Factory; address Obrezna ulica 170a in factory terms against 170b in secondary listing. SLAIF is a factory and service layer, not a machine: Vega figures belong to their entry and are not reused. National quota size, scheduler and isolation internals, vendor and GPU counts, storage, waits, user counts, success rates and commercial prices are unpublished in primary sources read and are never inferred in this entry.
+
+**Fact records**
+
+114 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 87, 'unverifiable': 7}); primary EuroHPC, CORDIS, SLING, SLAIF and Jozef Stefan Institute sources; budget, schedule, performance, ministry, sector and services-metadata disputes kept open.
+
+### AI:AT — Austria's EuroHPC AI Factory: ACA/AIT One-Stop Shop, TU Wien Anchor System and SOLARIS Hub (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+AI:AT, the AI Factory Austria, is Austria's EuroHPC AI Factory, selected on 12 March 2025 in the second round of six factories alongside Bulgaria, France, Germany, Poland and Slovenia, after seven first-round factories. It is not itself a supercomputer: it pairs a new dedicated AI-optimised system, to be installed at TU Wien in Vienna and operated by Advanced Computing Austria (ACA), with a twelve-institution service consortium jointly led by ACA and the AIT Austrian Institute of Technology. The other partners are TU Wien, the University of Vienna, BOKU University, the University of Innsbruck, TU Graz, Johannes Kepler University Linz, the Institute of Science and Technology Austria, the Austrian Academy of Sciences, the INiTS high-tech incubator and the EODC Earth Observation Data Centre. Building on the Vienna Scientific Cluster (VSC) in AIT wording, the factory launched in July 2025 in its own FAQ wording, ran first co-workers from October 2025 and officially opened its physical Coworking Hub at SOLARIS, Karl-Farkas-Gasse 22, Vienna-St. Marx, on 24 February 2026, while the anchor machine remains in procurement for operation in 2027. Until then AI:AT brokers access to European EuroHPC systems such as Leonardo, LUMI, MareNostrum 5 and JUPITER, documented separately as Leonardo — BullSequana XH2000 A100 EuroHPC System at CINECA (2022), LUMI — AMD Milan + MI250X Slingshot Exascale System (2022), MareNostrum 5 ACC — BullSequana XH3000 H100 EuroHPC System at BSC (2023) and JUPITER — Europe's First Exascale Supercomputer: GH200 Booster + Rhea1 Cluster at Jülich (2025); their figures live in those entries and are not reused here as AI:AT facts, and no VSC or MUSICA entry exists in this wiki to cross-reference. Money scopes differ and must not be equated: CORDIS grant 101253078 records about EUR 30 million of services-project cost with about EUR 15 million net EU contribution summed from participant records, the EuroHPC machine tender carries an estimated EUR 32 million value, the Austrian innovation ministry put the machine investment at EUR 53 million in June 2026, and the Austrian Federal Economic Chamber put total project volume at about EUR 80 million, half EU and half national, in December 2026. Seven services, Start, Build and Scale AI bundles, an Executive Track, free access for start-ups, SMEs and public administration, and access routes named Playground, Fast Lane, Development and Large Scale define the offer. Anchor vendor, GPU count, performance, quota sizes and large-industry prices remain unpublished in primary sources read, and none are inferred here.
+
+Why it matters: AI:AT tests whether a country with strong universities but no EuroHPC-scale AI machine of its own can buy sovereignty as a service layer first and hardware second. Its distinguishing choices are structural: joint leadership by a computing operator, ACA, and an applied research institute, AIT, rather than a single hosting entity; a physical coworking hub in Vienna-St. Marx opened before the anchor machine exists, so community and training run years ahead of silicon; free services, coworking and European compute access for start-ups, SMEs and public administration, with a valid VAT number as the main stated gate; and an explicit market-neutral stance that complements consultants instead of replacing them, leaving roll-out and operation with the company or an implementation partner. The open question is delivery of the machine and audit of the hub: the anchor is specified by tender value and ministry investment wording that do not match, no vendor or performance is published, and outcome counts are self-reported first-year figures without queue waits, success rates or delivered model metrics to judge against.
+
+**Building blocks**
+
+- TU Wien anchor system: New dedicated AI-optimised supercomputer at TU Wien, Vienna, owned by EuroHPC JU and operated by ACA, building on the Vienna Scientific Cluster, operation planned 2027.
+
+- Interim European bridge: Until the Vienna system operates, AI:AT brokers up to twelve months on EuroHPC systems including Leonardo, LUMI, MareNostrum 5 and JUPITER.
+
+- One-stop-shop access layer: Playground, Fast Lane, Development and Large Scale routes with onboarding documents, technical onboarding and two-week follow-up; sizes unpublished.
+
+- SOLARIS Coworking Hub: Physical hub at Karl-Farkas-Gasse 22, Vienna-St. Marx, opened 24 February 2026, free coworking and community space, 94 workstations at opening.
+
+- Seven services: Advisory, computing infrastructure, trustworthy AI, adoption bundles, AI and data implementation, community services and learning.
+
+- Trust layer: GDPR and EU AI Act guidance, secure data environments, access rights and result rights agreed before a project starts.
+
+- Talent and onboarding: Learning Center, self-learning platform, near-weekly live training, Start, Build and Scale AI bundles and two-day Executive Track.
+
+- Ecosystem federation: Twelve-institution consortium, EuroCC heritage, EDIHs beside it, Slovak SKAIAT antenna linked to AI:AT, 19-factory European network.
+
+**The piece that makes it special**
+
+The piece that makes AI:AT special is that the hub arrived before the hardware. Most factories are specified machine-first; AI:AT opened a physical coworking hub, training programme and free brokerage into other countries' EuroHPC supercomputers while its own anchor system is still a tender, so the architecture being tested is demand aggregation: twelve Austrian institutions, jointly led by an operator and an applied institute, pooling start-up, SME, public-administration and research demand into one market-neutral front door, then converting that demand into allocations abroad today and a TU Wien machine in 2027. The free-service and free-coworking rules, the VAT-number gate, the Start, Build and Scale bundles and the refusal to own roll-out make it an adoption machine rather than a cloud vendor. The risk is symmetric: the anchor is specified only by mismatched money wording, EUR 32 million tender estimate against EUR 53 million ministry investment, with no vendor or performance published, so the hub's credibility rests on borrowed compute until Vienna delivers.
+
+**The architecture**
+
+The architecture is a market-neutral hub over borrowed compute, then a national anchor. An organisation from industry, public administration or applied research enters by email or contact form, receives a reply within one working day in factory wording, and is routed by readiness: orientation, a Start, Build or Scale AI bundle, training, proof-of-concept support or computing access. Compute requests are matched to Playground, Fast Lane, Development or Large Scale routes on European EuroHPC systems for up to twelve months, with onboarding documents, technical, business or legal support and a follow-up conversation two weeks later; a TU Wien pilot platform adds a cloud-style Compute API over Slurm batch and Kubernetes services on the TU Wien GPU cluster, with MUSICA named as the next system to join. Data and trust work clarifies where data is processed, which access rights apply and what GDPR and the EU AI Act require before a project starts. The SOLARIS hub, Learning Center and consortium partners wrap the allocation in coworking, courses and matchmaking, while SKAIAT and the 19-factory European network form the outer federation and the TU Wien anchor system, due in 2027, is meant to bring the compute home.
+
+**How work flows through it**
+
+- Enter: An organisation emails AI:AT or uses the contact form; the team forwards the request and replies within one working day in factory wording.
+
+- Orient: An initial conversation clarifies the starting point: orientation, a bundle, training, proof-of-concept support or computing access.
+
+- Route: Compute requests are matched to Playground, Fast Lane, Development or Large Scale routes on European EuroHPC systems, up to twelve months.
+
+- Onboard: Onboarding documents, technical, business or legal support as needed, and a follow-up conversation two weeks later.
+
+- Build: Training and fine-tuning run on the allocated system, wrapped in data-protection, GDPR and EU AI Act clarification; inference is testing only.
+
+- Hand over: Roll-out and ongoing operation stay with the company or an implementation partner; AI:AT complements consultants rather than replacing them.
+
+**Inside the signature blocks (Level-2)**
+
+#### TU Wien anchor and interim European bridge
+
+**Internal organisation:** The compute block is borrowed machines now, a national machine later. AIT wording says a new AI-optimised supercomputer will be acquired building on the Vienna Scientific Cluster, available to researchers, start-ups, companies and public administration, enabling larger models than previous infrastructure allowed. The EuroHPC tender of 25 February 2026 specifies the anchor by ownership and criteria, not hardware: installed at TU Wien, owned by the Joint Undertaking, operated by ACA, single contract for acquisition, delivery, installation and maintenance, judged on performance per total cost, AI usability including inference, versatility, security, industry reliability and energy efficiency, at an estimated EUR 32 million against a EUR 53 million ministry investment figure. Meanwhile the FAQ brokers LUMI, Leonardo, MareNostrum 5 and JUPITER access, the ministry names Leonardo in Bologna as the interim route, and TU Wien pilot documentation runs a cloud-style platform on the TU Wien GPU cluster with MUSICA as the next system to join. No vendor, accelerator, node count or performance is published.
+
+**Trace:** a Viennese medical-data start-up, Zenta Solutions, needs GPU capacity to structure clinical data, Bridge:: AI:AT supports its access to the Leonardo EuroHPC system in Bologna, first such company case in November 2025 wording, Test:: open-source models are tested on open and simulated data so sensitive health data stays local in production design, Grow:: further projects route through Playground to Large Scale on European systems for up to twelve months, Home:: the workload is meant to move to the TU Wien anchor when it operates in 2027, date wording disputed.
+
+**Bottleneck relieved / created:** It relieves the waiting bottleneck: Austrian users train on European machines today instead of queueing for a 2027 national system, and the tender criteria buy AI usability and security, not just flops. It creates a specification bottleneck: with no vendor, performance or quota published and money wording split across EUR 32 million and EUR 53 million scopes, users cannot size future Vienna capacity or judge value.
+
+**Governing numbers:** Governing numbers published, scopes separate: EUR 32 million tender estimate; EUR 53 million ministry machine investment; up to twelve months access; tender reference EUROHPC/2026/CD/0002. Anchor performance, GPU count, memory, storage, interconnect and national quota unpublished.
+
+**Sources:** EuroHPC selection release and AI:AT tender page, AIT March and November 2025 releases, BMIMI February and June 2026 releases, AI:AT FAQ, TU Wien pilot documentation, read live 2026-12-28.
+
+#### Access, services and the SOLARIS hub
+
+**Internal organisation:** The service block is a funnel with a building. Seven services span advisory, infrastructure, trustworthy AI, adoption bundles, implementation, community and learning; Start, Build and Scale AI move companies from use-case list to roadmap in one-day and half-day workshops, and the Executive Track gives management two free workshop days including EU AI Act classification. Access routes are named Playground, Fast Lane, Development and Large Scale without published GPU-hour sizes, unlike SLAIF's arithmetic; eligibility needs a valid VAT number, services are free for start-ups, SMEs and public administration, and access, costs and rights are assessed before every project. The SOLARIS hub physicalises the funnel: free community desk, dedicated desk or private office for three to six months, twelve at most, for organisations registered in a EuroHPC participating country. TU Wien pilot documentation adds the software layer: a Compute API over Slurm batch jobs and Kubernetes services, Harbor registry, MLflow model store, per-customer namespace, API keys and private registry project, explicitly a pilot, not a finished product.
+
+**Trace:** an SME unsure where AI creates value enters through the contact form, Start:: a full-day Start AI workshop produces its use-case list with technical, legal and ethical assessment, Build:: a half-day Build AI workshop prioritises the first idea, with prompting, API, RAG and law courses, Compute:: a Playground allocation tests the idea on a European system, growing toward Large Scale if it works, Scale:: the Scale AI roadmap hands implementation to the company or a partner, with hub coworking beside it.
+
+**Bottleneck relieved / created:** It relieves the adoption bottleneck: orientation, skills, community and compute sit behind one free front door, and first-year counts show demand. It creates an opacity bottleneck: without published route sizes, quotas, waits or success rates, an applicant cannot predict allocation size or timing from public rules.
+
+**Governing numbers:** Governing numbers published: reply within one working day; follow-up at two weeks; hub terms three to six months, twelve maximum; 94 workstations and 67 members at opening; more than 70 GPU projects by August 2026. Route GPU-hour sizes and quotas unpublished.
+
+**Sources:** AI:AT FAQ, hub-opening release and Cluster Conference 2026 report, EuroHPC Austria page, TU Wien pilot documentation, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### Anchor and interim compute, down to primitives
+
+AI:AT publishes tender criteria and access routes, not silicon internals, so these primitives describe the machinery an AI-optimised system and its interim EuroHPC hosts require, labelled textbook-standard where generic; host-machine figures belong to their own entries.
+
+- GPU tensor-core multiplier arrays (textbook-standard): Training and fine-tuning reduce to matrix multiply-accumulate arrays; anchor vendor and count are unpublished.
+
+- CPU host cores and vector units (textbook-standard): Data preparation, orchestration and traditional HPC work run on host processors; anchor core counts unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Weights and activations sit in high-bandwidth memory and on-chip SRAM; capacity per project unpublished.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Distributed training exchanges gradients through node and rack switches; anchor topology and bandwidth unpublished.
+
+- Job queues and FIFO dispatch (role published, parameters unpublished): Slurm clusters run batch and training jobs in TU Wien pilot documentation; queue depths and priorities unpublished.
+
+- Kubernetes service schedulers and namespace registers (role published, parameters unpublished): Stateful services and KServe model servers stay online behind URLs, per-customer namespace and API keys; limits unpublished.
+
+- Storage controllers, registries and ECC engines (textbook-standard): Harbor container registry and MLflow model store version artefacts; delivered storage capacity unpublished.
+
+- Power, cooling and security controllers, FSMs (criteria published, parameters unpublished): Energy efficiency and Secure Processing Environments are tender criteria; PUE, caps and isolation hardware unpublished.
+
+Honesty note: tender criteria, routes and pilot-platform roles are published AI:AT facts; every hardware primitive above is textbook-standard, not a measured anchor parameter.
+
+#### Access and hub layer, down to primitives
+
+Route names, free-service rules and hub terms are published, so primitives map those rules to accounting, identity and catalogue machinery, labelled textbook-standard where generic; no quota parameters are published.
+
+- Allocation credit counters (routes published, sizes unpublished): Playground to Large Scale debits an access budget for up to twelve months; GPU-hour sizes unpublished.
+
+- Eligibility comparators and VAT checks (rule published, internals unpublished): A valid VAT number and target-group status gate free services; scoring thresholds unpublished.
+
+- Request queues and routing muxes (role published, parameters unpublished): Enquiries are forwarded to the right people with one-working-day reply wording; queue discipline unpublished.
+
+- Identity registers, API keys and namespace partitions (role published, parameters unpublished): Each pilot customer holds its own namespace, keys and private registry project; key policy unpublished.
+
+- Catalogue CAMs and search indexes (textbook-standard): Training, events, partners and success stories are searchable catalogues; index structure unpublished.
+
+- Audit logs and usage counters (role published, parameters unpublished): Job logs and model usage and health are visible to pilot customers; retention and metering granularity unpublished.
+
+- Desk and office allocation registers (terms published, internals unpublished): Community desk, dedicated desk and private office terms run three to six months, twelve maximum; waitlists unpublished.
+
+- Notification FSMs and follow-up timers (role published, parameters unpublished): Onboarding documents and a two-week follow-up conversation pace each project; automation internals unpublished.
+
+Honesty note: rules and terms above are published; the accounting and identity machinery implementing them is textbook-standard, not disclosed AI:AT internals.
+
+**Down to the gates (Level-4)**
+
+#### Anchor and interim compute, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; AI:AT publishes no silicon, board or scheduler-hardware internals for the anchor system.
+
+- Tensor multiplier arrays (textbook-standard): Multiplier arrays are Wallace or Dadda adder trees of full adders, each two half adders of XOR, AND and OR gates; NAND2 is four transistors.
+
+- Register files and pipeline registers (textbook-standard): D flip-flops are two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library, clocked between pipeline stages.
+
+- SRAM banks and HBM interfaces (textbook-standard): A 6T SRAM cell is two cross-coupled inverters plus two access transistors, read by row decoder, column muxes and sense amplifiers.
+
+- Crossbar switches and arbiters (textbook-standard): Crosspoints are transmission-gate muxes, two transistors per input leg, selected by priority-encoder arbiter trees.
+
+- Queue FIFOs and pointer counters (textbook-standard): A FIFO is a register or SRAM array plus write and read pointer counters and full and empty comparators.
+
+- Comparators and priority encoders (textbook-standard): Magnitude comparison is XOR equality trees feeding AND-OR priority logic; schedulers pick the highest-priority ready entry.
+
+- ECC and CRC engines (textbook-standard): Parity and syndrome logic are XOR trees over data words, correcting single-bit errors in memory and storage paths.
+
+- Clock, power and thermal FSMs (textbook-standard): Controllers are state registers plus next-state combinational logic driving clock gates, voltage regulators and fan or pump loops.
+
+Honesty note: leaf-cell transistor counts are textbook-standard values, not facts about the unpublished anchor silicon.
+
+#### Access and hub layer, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; AI:AT publishes rules and pilot software roles, not the hardware implementing them.
+
+- Credit counters (textbook-standard): Allocation budgets are binary up-down counters, ripple or carry-lookahead adder chains of full adders clocked by usage events.
+
+- Eligibility comparators (textbook-standard): VAT and status checks are equality comparators, XOR gates per bit feeding an AND reduction tree.
+
+- Routing muxes and demuxes (textbook-standard): Request forwarding selects a team queue through transmission-gate mux trees decoded from category registers.
+
+- Key and namespace registers (textbook-standard): API keys and tenant identifiers sit in flip-flop registers, matched by CAM cells of SRAM plus XOR match logic on a matchline.
+
+- Catalogue search CAMs (textbook-standard): Content-addressable lookup compares a search key against every entry in parallel through per-cell XOR match gates.
+
+- Audit-log SRAM banks (textbook-standard): Append-only logs are SRAM arrays of 6T cells with a write-pointer counter and timestamp counter registers.
+
+- Desk allocation registers (textbook-standard): Occupancy is a bitmap of latch bits set and cleared by allocation and expiry events, scanned by priority encoders.
+
+- Timer counters and FSMs (textbook-standard): Follow-up and term timers are prescaled binary counters whose terminal-count comparator triggers the next state.
+
+Honesty note: these gates implement any such rulebook; AI:AT-specific circuitry is unpublished and not claimed here.
+
+**Key numbers**
+
+- Status: selected 12 March 2025 among six second-round AI Factories (Austria, Bulgaria, France, Germany, Poland, Slovenia); second cut-off 1 February 2025; two submissions under EUROHPC-2024-CEI-AI-01 and four under EUROHPC-2024-CEI-AI-02, Austria's call assignment unpublished in sources read; launched July 2025 in FAQ wording, September 2025 in October 2026 wording; CORDIS grant 101253078
+
+- Leadership: jointly led by Advanced Computing Austria (ACA) and the AIT Austrian Institute of Technology in EuroHPC, AIT and factory wording, order varying by source; CORDIS coordinator is Advanced Computing Austria ACA GmbH alone, with eleven participants, twelve institutions in total; co-leads Karl Kugler and Markus Stoehr named at hub opening
+
+- Budget scopes, not one number: CORDIS services grant about EUR 30 million total cost (ACA EUR 20,023,788.94 plus AIT EUR 9,976,209.85) with about EUR 15 million net EU contribution summed from participant records; EuroHPC machine tender estimated EUR 32 million; ministry machine investment EUR 53 million in June 2026; chamber total volume about EUR 80 million, 50 percent EU and 50 percent national, in December 2026
+
+- Machine relationship: AI:AT is the factory and service layer, not a supercomputer; the unnamed AI-optimised anchor will be installed at TU Wien, Vienna, owned by the EuroHPC Joint Undertaking and operated by ACA, building on the Vienna Scientific Cluster in AIT wording; interim access runs on European systems including Leonardo, documented separately as Leonardo — BullSequana XH2000 A100 EuroHPC System at CINECA (2022); its figures are cross-referenced, not reused
+
+- Performance and hardware: no anchor vendor, GPU model or count, node count, memory, storage, interconnect or performance figure is published in primary sources read; tender criteria name performance per total cost, AI usability including inference, versatility, security with Secure Processing Environments, industry reliability and energy efficiency
+
+- Schedule wording dispute: operation planned for 2027 in factory FAQ and ministry June 2026 wording, expected to go live at the end of 2027 in ministry February 2026 wording; tender published 25 February 2026 with deadline 14 April 2026 in its details block against 1 April in its description; services-available NA in EuroHPC Austria page metadata against operating services
+
+- Access routes without published sizes: Playground for first tests by SMEs and start-ups, Fast Lane, Development and Large Scale for resource-intensive research and development, up to twelve months on EuroHPC systems; training and fine-tuning purpose, inference for testing only, production hosting not supported in FAQ wording; quota and GPU-hour sizes unpublished
+
+- Services and price: seven services from advisory and orientation to learning and skill development; Start AI, Build AI and Scale AI bundles plus a free two-day Executive Track; services, European compute access, Coworking Hub and Executive Track free for start-ups, SMEs and public administration, with access, costs and eligibility assessed before every project and a valid VAT number required
+
+- Sectors wording dispute: biotech, manufacturing, public administration, physics, health, fintech, lawtech and sustainability in EuroHPC key-sector metadata, against biotechnology, sustainability, energy and production efficiency in AIT wording and manufacturing integration in EuroHPC prose
+
+- First-year figures, self-reported as of August 2026: more than 70 projects with GPU access, more than 210 co-workers, more than 70 courses with over 3,000 participants, more than 80 events, team of more than 50; at hub opening in February 2026, 67 members from 28 companies across five sectors and 94 workstations; about 60 employees planned in March 2025 wording
+
+- Named early work: Zenta Solutions, a Medical University of Vienna spin-off, first company to access Leonardo through AI:AT in November 2025 wording; APA AustroBERT language model trained on its own news reports using EuroHPC infrastructure; AI Baseline 20,000 GPU hours on Leonardo according to the start-up in factory wording
+
+- Unpublished internals: anchor vendor and performance, national quota size, access-route GPU-hour sizes, scheduler and tenant isolation beyond TU Wien pilot documentation, queue waits, application success rates, delivered model metrics and large-industry price values are not published in primary sources read and are not inferred
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: hub before hardware, a physical coworking and training centre opened while the anchor is still a tender; joint operator-plus-institute leadership across a twelve-institution consortium; free services, coworking and European compute brokerage for start-ups, SMEs and public administration behind a VAT-number gate; a market-neutral adoption funnel, Start, Build and Scale AI plus Executive Track, that hands roll-out to companies and partners; and a Slovak antenna, SKAIAT, extending the factory across the border. Limits and tradeoffs: the anchor machine is unnamed and unspecified in public, with EUR 32 million tender and EUR 53 million ministry money wording unreconciled and operation wording split between 2027 and end of 2027; access routes publish no GPU-hour sizes, quotas, waits or success rates, so allocation is relationship-mediated rather than rule-predictable; inference is testing only with production hosting unsupported in FAQ wording, against a TU Wien pilot that serves models behind URLs; and first-year impact counts are self-reported without delivered model metrics. Lineage: descended from EuroCC Austria competence-centre work and the Vienna Scientific Cluster tradition, selected in the March 2025 second wave beside BRAIN++, AI2F, JAIF, PIAST and SLAIF, building toward a TU Wien anchor while brokering Leonardo and other EuroHPC systems, with MUSICA named as the next national system to join its pilot platform. One-line summary: Austria's AI Factory as a free adoption hub and compute brokerage first, national anchor machine second, still proving the machine.
+
+**Honesty / disputes**
+
+Honesty and disputes: budget is about EUR 30 million CORDIS services cost with about EUR 15 million net EU contribution, against EUR 32 million tender estimate, EUR 53 million ministry machine investment and about EUR 80 million chamber total volume, scopes kept separate and never added or equated; secondary totals of about EUR 95 million and EUR 40 million EU funds are unverifiable. Launch wording splits July 2025, September 2025 and operational since October 2025 across factory, conference and EuroCC sources. Machine operation wording splits 2027 and end of 2027, and the tender page itself gives both 14 April and 1 April 2026 deadlines. Leadership wording is joint ACA and AIT with varying order, against ACA alone as CORDIS coordinator and machine operator. Sector lists differ between EuroHPC metadata, EuroHPC prose and AIT wording. Inference is testing only in FAQ wording against model serving in TU Wien pilot documentation, itself labelled pilot, not finished product. EuroHPC Austria page metadata still says services available NA against operating services and first-year counts. The factory name appears as AT:AI in one European Commission list against AI:AT everywhere in primary sources. Anchor vendor, performance, GPU counts, quota sizes, route GPU-hour sizes, queue waits, success rates and large-industry prices are unpublished in primary sources read and are not inferred; Leonardo, LUMI, MareNostrum 5 and JUPITER figures belong to their own entries, and VSC and MUSICA have no wiki entry to reuse.
+
+**Fact records**
+
+120 fact records appended to fact-records.json in the same run ({'disputed': 18, 'verified': 96, 'unverifiable': 6}); primary EuroHPC, AIT, AI:AT, CORDIS, BMIMI and TU Wien sources read live; budget scopes kept separate, anchor hardware unpublished.
+
+### PIAST-AI — Poland's EuroHPC AI Factory: PSNC-Led GPU Cluster, PIAST-Q Quantum Integration and FAIMA Antenna (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+PIAST-AI, also written PIAST AIF, PIAST and Piast-AI, is Poland's first EuroHPC AI Factory, selected on 12 March 2025 in the second round of six factories alongside Austria, Bulgaria, France, Germany and Slovenia, after seven first-round factories; sibling second-wave entries in this wiki are AI:AT — Austria's EuroHPC AI Factory: ACA/AIT One-Stop Shop, TU Wien Anchor System and SOLARIS Hub (selected 2025) and SLAIF — Slovenia's EuroHPC AI Factory: IZUM-Hosted Vega 2 Anchor and Ten-Partner One-Stop Shop (selected 2025), whose figures are not reused here. It is led by the Poznan Supercomputing and Networking Center, written PSNC in EuroHPC wording and PCSS from its Polish name, with Poznan University of Technology, Adam Mickiewicz University in Poznan and Nicolaus Copernicus University in Torun, plus regional clusters particularly the Wielkopolska ICT Cluster, supported by the Polish ministries of Digital Affairs, Science and Higher Education and Finance. A hosting agreement confirming the Poznan location was signed at the beginning of June 2025 and the consortium was established in July 2025. The factory is not one delivered supercomputer: PSNC says over 450 specialised graphics cards already operate in its data centre, a new AI-optimised system is in EuroHPC procurement, and the ultimate farm is stated as 1,000+ GPUs in primary PSNC wording, over 1000 graphics cards in launch wording, and over 1,500 GPUs only in secondary reporting, so the counts are kept separate. Its distinguishing coupling is to PIAST-Q, the laser-based trapped-ion EuroHPC quantum computer at the same centre, 20 physical qubits in EuroHPC wording and over 20 in PSNC project wording, first coupled to ALTAIR and later to the PIAST-AI system, for which no wiki entry exists to cross-reference; and outward to FAIMA, the Moldovan AI Factory Antenna linked to PIAST. Money scopes differ: EUR 100 million project budget funded 50 percent EU and 50 percent state, EUR 59.5 million estimated machine tender, and CORDIS grant 101250730 services records summing to EUR 12.5 million total cost and EUR 6.25 million net EU contribution. Comprehensive services were set for the third quarter of 2026 in launch wording, while full operability is planned for 2028 on the current PSNC main page, launched in 2027-2028 in December 2026 NCU wording, and 2027 in secondary summary of an earlier page. Gaia in Krakow is Poland's second AI Factory, selected later; it has no entry in this wiki yet and none of its figures are used here. Anchor vendor, GPU model, quota sizes and prices beyond free or low-cost wording remain unpublished in primary sources read.
+
+Why it matters: PIAST-AI is the quantum-coupled member of the EuroHPC factory network. Other factories pair a service layer with a GPU machine; Poznan pairs it with a working trapped-ion quantum computer in the same data centre and a stated quantum-enhanced AI programme, so hybrid classical-quantum workflows are an architectural feature, not a roadmap slide. It also inverts the usual greenfield story: the centre already runs hundreds of AI graphics cards, cloud services, labs and a quantum system, and the factory money scales an operating ecosystem rather than creating one, which the GEANT CONNECT piece, authored by PCSS staff, calls its practical strength. The open questions are specification and schedule: the anchor is still a competitive-dialogue tender with no vendor, GPU model or performance published, GPU targets split between 1,000+ primary and over 1,500 secondary, the printed FP8 figure cannot be right as written, and full-operability wording spans 2027, 2027-2028 and 2028 depending on source and date.
+
+**Building blocks**
+
+- Existing PSNC GPU estate: Over 450 specialised AI graphics cards already operating in the Poznan data centre, printed 680 PFLOPS FP16 and 1.377 PFLOPS FP8, the FP8 figure flagged as implausible as printed.
+
+- Procured anchor system: EuroHPC AI-optimised supercomputer in competitive-dialogue tender EUROHPC/2026/CD/0012, estimated EUR 59.5 million, deadline 20 January 2027, vendor unpublished.
+
+- Scale-up GPU farm: Over 1000 graphics cards in launch wording, 1,000+ GPU farm with NVMe-oF and petabytes of archival storage in science wording, over 1,500 only in secondary reports.
+
+- PIAST-Q quantum integration: 20-physical-qubit trapped-ion system from AQT at the same centre, room temperature, under 2 kW, coupled first to ALTAIR and later to PIAST-AI.
+
+- Cloud and platform layer: HPC plus cloud services, PaaS environments, Vanilla Kubernetes, Kubeflow pipelines, ready APIs and open foundation models.
+
+- Service suite and Academy: Seven services from project analysis to training, AI Factory Academy certified programmes and hands-on workshops, free start-up and SME access wording.
+
+- Consortium and labs: PSNC leader, Poznan UT, Adam Mickiewicz and Nicolaus Copernicus universities, Wielkopolska cluster, FutureLabs, AerospaceLab, Kakolewo robot testing centre.
+
+- Federation and antenna: 19 other centres and 13 antennas in PSNC wording, FAIMA Moldova linked to PIAST-AI, Gaia Krakow the second Polish factory.
+
+**The piece that makes it special**
+
+The piece that makes PIAST-AI special is that the quantum computer arrived before the AI anchor. PIAST-Q was inaugurated in June 2025 as the first operational EuroHPC quantum deployment, a 20-qubit trapped-ion system in two racks drawing under two kilowatts, while the GPU anchor is still a tender closing in January 2027. So the factory architecture is a classical estate that already exists, over 450 AI cards, cloud tooling, labs and three universities, being scaled toward a 1,000+ GPU farm and wired to a working quantum processor for quantum-enhanced AI, with a Moldovan antenna extending it across a border. The risk is specification drift: GPU targets split 1,000+ primary against over 1,500 secondary, the printed FP8 performance cannot be right as written, and full-operability dates span 2027 to 2028, so the ecosystem is real while the headline machine is not yet bought.
+
+**The architecture**
+
+The architecture is an operating ecosystem being scaled, then federated. A science, business, public-sector, SME or start-up user enters through the factory offer, which PSNC frames as a six-stage lifecycle: idea analysis and architecture design, data gathering and secure data management, model selection and training, verification and secure deployment, operation and monitoring, and real-world evaluation. Compute today runs on the existing PSNC estate, over 450 AI graphics cards behind PaaS, Kubernetes and Kubeflow tooling, with high-end clusters for deep learning and mid-range clusters for real-time inference in science-page wording; the procured anchor is meant to lift the farm to 1,000+ GPUs with NVMe-oF and archival storage. Data work is GDPR and AI Act framed, with data-sharing agreements with medical and scientific institutions in EuroHPC wording. Quantum work routes through PIAST-Q, coupled first to ALTAIR and later to the PIAST-AI system, with Qiskit and PennyLane access in PSNC wording. Around the machines sit the Academy, FutureLabs, AerospaceLab and Kakolewo testing ground, the three-university consortium, FAIMA in Moldova as the outward antenna, and Gaia in Krakow as the sibling Polish factory.
+
+**How work flows through it**
+
+- Enter: A science, business, public-sector, SME or start-up user approaches the factory; start-ups and SMEs are promised free computing access and business support in PSNC wording.
+
+- Analyse: Idea analysis, planning and architecture design, then data gathering and secure data management under GDPR and AI Act framing.
+
+- Train: Model selection, training and customisation run on the existing GPU estate today, high-end clusters for deep learning and mid-range for inference, scaling to the procured anchor.
+
+- Quantum: Hybrid work routes suitable subproblems to PIAST-Q, coupled first to ALTAIR and later to PIAST-AI, through Qiskit and PennyLane in PSNC wording.
+
+- Deploy: Verification, validation, integration and secure deployment, with application services for healthcare, cybersecurity, robotics and industrial IoT.
+
+- Operate: Operation, performance monitoring, continuous improvement and real-world evaluation, wrapped in Academy training and FAIMA antenna support outward.
+
+**Inside the signature blocks (Level-2)**
+
+#### GPU estate, anchor tender and scale-up target
+
+**Internal organisation:** The compute block is an operating estate plus an unbought anchor. Science-page wording puts over 450 specialised graphics cards in the PCSS data centre now, behind PaaS environments, Vanilla Kubernetes and Kubeflow pipelines, with high-end clusters optimised for deep learning and mid-range clusters for real-time inference, scaling ultimately to a 1,000+ GPU farm with high-speed NVMe-oF storage and petabytes of archival capacity. Launch wording promised a purchased server equipped with over 1000 graphics cards integrated with the quantum and computing ecosystem. The EuroHPC tender of 26 October 2026, reference EUROHPC/2026/CD/0012, buys acquisition, delivery, assembly, installation and maintenance plus training and support at an estimated EUR 59.5 million, deadline now 20 January 2027 on the live page. Secondary reports raise the target to over 1,500 GPUs and add 72-month duration and competitive-dialogue procedure; no primary source read names a vendor, GPU model, node count, interconnect or delivered performance, and the printed 1.377 PFLOPS FP8 beside 680 PFLOPS FP16 is arithmetically implausible as written.
+
+**Trace:** a research team training a large language model enters through the science offer, Today:: it runs on the existing 450-plus card estate through Kubernetes and Kubeflow tooling, Data:: datasets arrive through secure, GDPR-framed data management and ready APIs, Scale:: the workload is meant to grow onto the 1,000+ GPU farm once the tendered anchor is installed, Judge:: full operability is 2028 in current main-page wording, 2027-2028 in NCU wording.
+
+**Bottleneck relieved / created:** It relieves the cold-start bottleneck: users compute on an existing estate and cloud stack while the anchor is procured, unlike factories waiting on a first machine. It creates a specification bottleneck: with vendor, model, performance and quotas unpublished, GPU targets split between 1,000+ and over 1,500, and the FP8 figure misprinted, users cannot size future capacity from public numbers.
+
+**Governing numbers:** Governing numbers published, scopes separate: over 450 cards now; 680 PFLOPS FP16 and 1.377 PFLOPS FP8 as printed, FP8 disputed; 1,000+ GPU target primary, over 1,500 secondary; EUR 59.5 million tender estimate; EUR 100 million project budget; CORDIS services EUR 12.5 million total. Anchor performance, memory, interconnect and quotas unpublished.
+
+**Sources:** EuroHPC selection release, Poland factory page and tender page, PSNC main, science, launch and services pages, CORDIS grant 101250730, NCU December 2026 article, secondary DataCentral and cloudhive, read live 2026-12-28.
+
+#### PIAST-Q coupling and the FAIMA antenna
+
+**Internal organisation:** The signature coupling is classical-quantum in one data centre, plus an outward antenna. PIAST-Q is a laser-based trapped-ion quantum computer hosted and operated by PCSS and supplied by AQT in Innsbruck, inaugurated 23 June 2025 as the first operational EuroHPC quantum deployment, offering 20 physical qubits in EuroHPC wording, over 20 in PSNC project wording, with high-fidelity universal gates, all-to-all connectivity and long coherence, in two 19-inch racks at room temperature under two kilowatts. PSNC project wording adds gate fidelity exceeding 99 percent, coherence of 10,000 to 100,000 microseconds, Qiskit and PennyLane access and open pilot calls. It couples first to the ALTAIR supercomputer and later to the PIAST-AI system for optimisation, chemistry, materials science and machine learning. Outward, FAIMA, the Moldovan antenna selected in October 2025, links Moldova's ecosystem to PIAST for agriculture and food, healthcare and life sciences and public sector work, with trusted data facilities and advanced AI services; EuroHPC wording spells it both FAIMA and AIFAM.
+
+**Trace:** a quantum machine-learning experiment needs classical training and quantum sampling, Classical:: data preparation and model training run on the PSNC GPU estate, Quantum:: the quantum subproblem is submitted to PIAST-Q through Qiskit or PennyLane access, Hybrid:: results return to the classical stack, today via ALTAIR coupling, later via PIAST-AI, Outward:: a Moldovan team reaches the same factory through the FAIMA antenna gateway.
+
+**Bottleneck relieved / created:** It relieves the access bottleneck for hybrid work: a working trapped-ion system with all-to-all connectivity sits beside the GPU estate instead of behind a separate national programme. It creates a scale bottleneck: 20 physical qubits, calibration and pilot-call access bound what quantum-enhanced AI can mean in practice, and the PIAST-AI coupling waits on the unbought anchor.
+
+**Governing numbers:** Governing numbers published: 20 physical qubits EuroHPC wording, over 20 PSNC wording; under 2 kW, two 19-inch racks, room temperature; gate fidelity exceeding 99 percent and coherence 10,000 to 100,000 microseconds in PSNC wording; EUR 12.28 million acquisition, 50/50 EuroHPC and Polish ministries; 13 antennas, around EUR 55 million EU antenna investment matched by states.
+
+**Sources:** EuroHPC PIAST-Q inauguration release and antenna selection release, PSNC PIAST-Q project and main pages, GEANT CONNECT PCSS-authored piece, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### GPU estate and anchor, down to primitives
+
+PSNC publishes card counts, platform names and storage classes, not silicon internals, so these primitives describe the machinery a 450-plus card estate scaling to 1,000+ GPUs requires, labelled textbook-standard where generic; anchor vendor and model are unpublished.
+
+- GPU tensor-core multiplier arrays (textbook-standard): Training and inference reduce to matrix multiply-accumulate arrays across the card farm; card model and count per node unpublished.
+
+- CPU host cores and vector units (textbook-standard): Data preparation, orchestration and simulation run on host processors beside the GPUs; core counts unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Weights and activations sit in high-bandwidth memory and on-chip SRAM; capacity per card unpublished.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Distributed training exchanges gradients through node and rack switches; topology and bandwidth unpublished.
+
+- Job queues and FIFO dispatch (platform published, parameters unpublished): Kubernetes and Kubeflow pipelines schedule training and inference work; queue depths and priorities unpublished.
+
+- NVMe-oF storage controllers and ECC engines (class published, parameters unpublished): High-speed NVMe-oF and petabytes of archival storage feed datasets; delivered capacities and tiers unpublished.
+
+- Allocation credit counters (free-access rule published, sizes unpublished): Free start-up and SME access debits an allocation budget; GPU-hour sizes unpublished.
+
+- Power, cooling and security controllers, FSMs (textbook-standard): Data-centre power and cooling bound the farm; PUE, caps and isolation hardware unpublished.
+
+Honesty note: card counts, platform names and storage classes are published PIAST-AI facts; every hardware primitive above is textbook-standard, not a measured anchor parameter.
+
+#### PIAST-Q and access layer, down to primitives
+
+Trapped-ion operation, rack, power and access frameworks are published, so primitives map those facts to ion-trap, laser-control and accounting machinery, labelled textbook-standard where generic; control-electronics internals are unpublished.
+
+- Ion trap electrodes and RF drive (technology published, parameters unpublished): Electromagnetic fields trap charged ions as qubits, 20 physical in EuroHPC wording; trap geometry unpublished.
+
+- Laser pulse sequencers and timing FSMs (technology published, parameters unpublished): High-precision lasers manipulate the ions to perform universal gates; pulse schedules unpublished.
+
+- All-to-all connectivity routing (property published, mechanism textbook-standard): Any qubit pair can interact through shared motional modes in trapped-ion construction; mode parameters unpublished.
+
+- Classical control processors and register files (textbook-standard): Circuit compilation, calibration and result handling run on classical hosts coupled to ALTAIR, later PIAST-AI.
+
+- Queue FIFOs and pilot-call arbiters (access route published, parameters unpublished): EuroHPC and national pilot calls allocate QPU time; queue discipline and quotas unpublished in primary sources read.
+
+- Identity registers and API keys (frameworks published, internals unpublished): Qiskit and PennyLane environments authenticate users; key policy unpublished.
+
+- Antenna routing muxes (link published, parameters unpublished): FAIMA requests route from Moldova into PIAST services; bandwidth and allocation sizes unpublished.
+
+- Calibration counters and fidelity monitors (figures published, internals unpublished): Gate fidelity exceeding 99 percent and coherence figures are monitored quantities; calibration cadence unpublished.
+
+Honesty note: qubit count, fidelity, coherence, rack and power figures are published; the control and accounting machinery implementing them is textbook-standard, not disclosed PIAST-Q internals.
+
+**Down to the gates (Level-4)**
+
+#### GPU estate and anchor, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; PIAST-AI publishes no silicon, board or scheduler-hardware internals for the existing estate or the tendered anchor.
+
+- Tensor multiplier arrays (textbook-standard): Multiplier arrays are Wallace or Dadda adder trees of full adders, each two half adders of XOR, AND and OR gates; NAND2 is four transistors.
+
+- Register files and pipeline registers (textbook-standard): D flip-flops are two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library, clocked between pipeline stages.
+
+- SRAM banks and HBM interfaces (textbook-standard): A 6T SRAM cell is two cross-coupled inverters plus two access transistors, read by row decoder, column muxes and sense amplifiers.
+
+- Crossbar switches and arbiters (textbook-standard): Crosspoints are transmission-gate muxes, two transistors per input leg, selected by priority-encoder arbiter trees.
+
+- Queue FIFOs and pointer counters (textbook-standard): A FIFO is a register or SRAM array plus write and read pointer counters and full and empty comparators.
+
+- Comparators and priority encoders (textbook-standard): Magnitude comparison is XOR equality trees feeding AND-OR priority logic; schedulers pick the highest-priority ready entry.
+
+- ECC and CRC engines (textbook-standard): Parity and syndrome logic are XOR trees over data words, correcting single-bit errors in memory and storage paths.
+
+- Clock, power and thermal FSMs (textbook-standard): Controllers are state registers plus next-state combinational logic driving clock gates, voltage regulators and fan or pump loops.
+
+Honesty note: leaf-cell transistor counts are textbook-standard values, not facts about the unpublished anchor silicon.
+
+#### PIAST-Q control and access layer, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; the qubits themselves are trapped ions, not gates or transistors, and decomposition stops at the classical control electronics and the ion trap as published.
+
+- Laser-driver DACs and pulse counters (textbook-standard): Pulse amplitude and timing are set by DAC registers and binary counters clocked against a reference oscillator.
+
+- RF trap-drive synthesisers (textbook-standard): Phase-locked loops of counters, comparators and loop filters generate the trap drive; frequencies unpublished.
+
+- Control register files (textbook-standard): Circuit and calibration parameters sit in flip-flop registers, roughly 20 to 28 transistors per D flip-flop in a standard-cell library.
+
+- Result SRAM banks (textbook-standard): Measurement outcomes buffer in 6T SRAM cells, two cross-coupled inverters plus two access transistors, read through column muxes and sense amplifiers.
+
+- Queue FIFOs and pointer counters (textbook-standard): Pilot-call job queues are register or SRAM arrays plus write and read pointer counters and full and empty comparators.
+
+- Key-matching CAMs (textbook-standard): API keys match in CAM cells, an SRAM cell plus XOR match logic feeding a matchline.
+
+- Routing muxes and demuxes (textbook-standard): Antenna and user requests select service queues through transmission-gate mux trees, two transistors per input leg.
+
+- Timer counters and calibration FSMs (textbook-standard): Coherence and calibration timers are prescaled binary counters whose terminal-count comparator triggers the next state.
+
+Honesty note: these gates implement any such control and access layer; PIAST-Q-specific circuitry is unpublished and not claimed here, and the ion qubits themselves do not decompose into transistors.
+
+**Key numbers**
+
+- Status: selected 12 March 2025 among six second-round AI Factories (Austria, Bulgaria, France, Germany, Poland, Slovenia); second cut-off 1 February 2025, two submissions under EUROHPC-2024-CEI-AI-01 and four under EUROHPC-2024-CEI-AI-02, Poland's call assignment unpublished in sources read; hosting agreement signed beginning of June 2025, consortium established July 2025; CORDIS grant 101250730
+
+- Names and host: PIAST-AI, PIAST AIF, PIAST and Piast-AI variants across primary sources; led by Poznan Supercomputing and Networking Center, PSNC in EuroHPC wording, PCSS from the Polish name, affiliated with the Institute of Bioorganic Chemistry of the Polish Academy of Sciences; partners Poznan University of Technology, Adam Mickiewicz University, Nicolaus Copernicus University in Torun, Wielkopolska ICT Cluster
+
+- Budget scopes, not one number: EUR 100 million project budget, 50 percent EU and 50 percent state, in PSNC and NCU wording; EUR 59.5 million estimated tender value for the machine contract; CORDIS services grant records sum to EUR 12.5 million total cost and EUR 6.25 million net EU contribution; PIAST-Q acquisition EUR 12.28 million is a separate quantum scope; combined second-wave investment around EUR 350 million in PSNC wording against around EUR 485 million in secondary summary
+
+- Existing estate: over 450 specialised graphics cards operating for AI in the PCSS data centre in science-page wording, delivering 680 PFLOPS FP16 and 1.377 PFLOPS FP8 as printed; the FP8 figure is implausible beside the FP16 figure and the card count, likely a thousands-separator error for 1,377, but it is recorded as printed and disputed, not corrected; GPU model unpublished
+
+- Scale-up target dispute: over 1000 graphics cards in June 2025 launch wording, 1,000+ state-of-the-art GPUs with NVMe-oF and petabytes of archival storage in science-page wording, over 1,500 GPUs in secondary Dublin and cloudhive reporting; no primary source read states 1,500
+
+- Tender: reference EUROHPC/2026/CD/0012, published and opened 26 October 2026, estimated EUR 59,500,000, deadline 20 January 2027 16:00 CET on the live EuroHPC page after extension from 10 December 2026 in secondary reporting; acquisition, delivery, assembly, installation, maintenance plus training and support; 72-month duration and competitive dialogue in secondary tender reporting; vendor, GPU model and performance unpublished
+
+- Schedule wording dispute: comprehensive services set for third quarter of 2026 in launch wording; full infrastructure operability planned for 2028 on the current PSNC main page; full infrastructure scheduled to launch in 2027-2028 in NCU December 2026 wording; procurement planned 2027 and full operations 2028 in GEANT wording; full operability 2027 in secondary summary of earlier PSNC wording
+
+- PIAST-Q: laser-based trapped-ion quantum computer hosted and operated by PCSS, supplied by AQT of Innsbruck, inaugurated 23 June 2025 as the first operational EuroHPC quantum deployment; 20 physical qubits in EuroHPC wording, over 20 and around 20 elsewhere; high-fidelity universal gates, all-to-all connectivity, long coherence, two 19-inch racks, room temperature, under 2 kW; gate fidelity exceeding 99 percent and coherence 10,000 to 100,000 microseconds in PSNC project wording; coupled first to ALTAIR, later to PIAST-AI; acquisition EUR 12.28 million, 50 percent EuroHPC and 50 percent Polish ministries
+
+- Access and price: free access to computing power and business support for start-ups and SMEs on the PSNC main page, free or low-cost access in project-page wording, free experimental phase only in secondary cloudhive reporting attributed to PCSS; quota sizes, GPU-hour allocations and large-industry prices unpublished in primary sources read
+
+- Services: seven named services from project analysis to training and education, AI Factory Academy with certified programmes and DevOps, AI and data-engineering workshops, PaaS, Vanilla Kubernetes and Kubeflow, ready APIs and open foundation models from native LLMs to OCR tools; sectors health and life sciences, IT and cybersecurity including quantum, space and robotics, sustainability and public sector in selection wording, wider lists on current PSNC pages
+
+- Federation: one of two Polish AI Factories with Gaia in Krakow, which has no wiki entry yet and whose figures are not reused; 19 other centres and 13 satellites, nodes or antennas in varying PSNC wording; FAIMA, the Moldovan antenna, strategically linked to PIAST-AI, sectors agriculture and food, healthcare and life sciences and public sector in EuroHPC antenna wording, with FAIMA and AIFAM spellings both appearing there
+
+- Unpublished internals: anchor vendor and GPU model, node count, memory, interconnect, delivered performance, quota and allocation sizes, queue waits, application success rates, delivered model metrics and commercial prices are not published in primary sources read and are not inferred
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: quantum before anchor, a working 20-qubit trapped-ion system inaugurated in June 2025 while the GPU machine is still a tender; scale an operating ecosystem, 450-plus AI cards, cloud tooling, labs and three universities, rather than a greenfield build; a six-stage lifecycle service model with an Academy and free start-up and SME access; an outward antenna, FAIMA in Moldova, making Poznan a cross-border gateway; and a two-factory national layout with Gaia in Krakow. Limits and tradeoffs: the anchor vendor, GPU model, performance and quotas are unpublished and the tender deadline has already slipped to January 2027; GPU targets split 1,000+ primary against over 1,500 secondary; the printed FP8 figure is implausible as written; full-operability wording spans 2027 to 2028; and 20 physical qubits bound quantum-enhanced AI to pilot-scale hybrid experiments. Lineage: descended from PSNC's three decades of HPC, PIONIER networking and EuroQCS-Poland work, selected in the March 2025 second wave beside AI:AT and SLAIF, coupled first to ALTAIR and later to its own anchor, with Gaia selected later as Poland's second factory. One-line summary: Poland's AI Factory as a quantum-coupled scaling of an operating Poznan ecosystem, still proving its headline GPU machine.
+
+**Honesty / disputes**
+
+Honesty and disputes: name variants PIAST-AI, PIAST AIF, PIAST and Piast-AI, and host variants PSNC and PCSS, all appear in primary sources; the quantum computer is Piast and Piast-Q in selection wording. Money is EUR 100 million project budget 50/50, EUR 59.5 million tender estimate, EUR 12.5 million CORDIS services total with EUR 6.25 million net EU contribution, and EUR 12.28 million PIAST-Q acquisition, scopes kept separate and never added or equated. GPU counts split over 450 now, over 1000 and 1,000+ primary targets, over 1,500 secondary; the science page FP8 figure of 1.377 PFLOPS beside 680 PFLOPS FP16 is recorded as printed and disputed as a likely thousands-separator error, not silently corrected. Schedule splits services in third quarter 2026, full operability 2028 current main page, 2027-2028 NCU, 2027 secondary summary, procurement 2027 GEANT wording against a tender already open in October 2026. Qubit count splits 20, over 20 and around 20. Free access splits free for start-ups and SMEs, free or low-cost, and free experimental phase in secondary reporting. Sector lists widen between selection, EuroHPC page and current PSNC pages. FAIMA is also spelled AIFAM in EuroHPC antenna wording. Anchor vendor, GPU model, performance, quotas, waits, success rates and commercial prices are unpublished in primary sources read and are not inferred; Gaia and ALTAIR have no wiki entry to reuse, and AI:AT and SLAIF figures belong to their own entries.
+
+**Fact records**
+
+119 fact records appended to fact-records.json in the same run ({'disputed': 26, 'verified': 84, 'unverifiable': 9}); primary EuroHPC, PSNC, CORDIS, NCU and PUT sources read live, secondary labelled
+
+### CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+CZAI, the Czech AI Factory (also written CZ AI Factory), is Czechia's national EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Lithuania, the Netherlands, Poland, Romania and Spain, after seven first-round and six second-round factories brought the network to 19. It is coordinated by VSB - Technical University of Ostrava through its IT4Innovations National Supercomputing Center, with five partners: Brno University of Technology, Charles University, the Czech Technical University in Prague, the International Neurodegenerative Disorders Research Center (INDRC) and the Institute of Organic Chemistry and Biochemistry (IOCB Prague). The factory is built around KarolAIna, a new AI-optimised supercomputer planned at approximately 340 state-of-the-art AI chips and 850 PFlop/s in AI operations, building on the existing EuroHPC petascale system Karolina at the same centre (see the wiki entry Karolina — HPE Apollo A100 EuroHPC Petascale System with Superdome Flex Fat Node at IT4Innovations (2021)). The project was officially launched in Ostrava on 12 May 2026 and runs May 2026 to April 2029 under grant agreement 101314740. Its total budget is nearly CZK 1 billion (approximately EUR 40 million), half from EuroHPC JU and half from the Czech Republic through the Ministry of Education, Youth and Sports, with roughly half for acquiring and operating KarolAIna and the rest for services. Czechia is simultaneously a member of the six-country LUMI AI Factory consortium (see LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027)), so CZAI is a national factory layered on top of an existing federation membership, not a first entry into the network. No CZAI entry existed in this wiki before this one; sibling third-wave factories LitAI, NLAIF, Gaia AI, RO AI and 1HealthAI likewise have no entries yet.
+
+Why it matters: CZAI is the dual-membership factory. Czechia already sat inside the LUMI AI Factory, selected in the first round and described by its partners as the largest European AI Factory to date, with access to LUMI resources in Kajaani; CZAI adds a sovereign national anchor and service hub in Ostrava on top of that. The design question it answers is what a mid-size country buys when it already has federation access: a performance-specified machine of its own (vendor deliberately unnamed until a 2027 procurement), a six-institution service layer aimed at SMEs, industry, public administration and research, and physical campuses in Prague and Brno next to the LUMI-linked Ostrava hub. It also shows the factory model's budget anatomy cleanly: roughly half machine, half people and services, and a grant record (EUR 19,993,050 total, EUR 9,996,525 EU support) that covers only part of the headline EUR 40 million project scope.
+
+**Building blocks**
+
+- KarolAIna anchor system: Planned AI-optimised supercomputer at IT4Innovations in Ostrava: approximately 340 state-of-the-art AI chips, 850 PFlop/s in AI operations, bought by performance-only public procurement, purchase not until 2027; vendor and GPU type deliberately unnamed.
+
+- Existing IT4Innovations estate: Karolina (2021, 15.7 PFlop/s theoretical peak, 576 NVIDIA A100 accelerators) plus the VLQ quantum computer connected to it; the operating base CZAI services run on until KarolAIna arrives.
+
+- AI Factory Service Hub: Single user-oriented access point delivering compute capacity, advanced software stacks, curated data access, secure data environments, testing environments and expert support across the full AI lifecycle.
+
+- Six-partner consortium: VSB-TUO/IT4Innovations coordinate; CIIRC CTU owns AI services and industry testbeds, Charles University leads models and algorithms, BUT leads education and training, INDRC leads business development and technology transfer, IOCB Prague covers healthcare and life sciences.
+
+- Sector application lines: Industry, healthcare, energy, public administration, cybersecurity and future mobility, each with a named coordinator; first shown application is the 112 emergency-line AI voicebot already in testing.
+
+- Campuses and Training Academy: New AI campuses in Prague and Brno for students and young professionals, complementing the Ostrava campus developed under the LUMI AI Factory; distributed AI Training Academy in the grant abstract.
+
+- Access and allocation layer: EuroHPC JU utilises 50% of KarolAIna computing time and related services; the factory serves Czech and European industrial, academic and public institutions; CZAI quotas and prices unpublished.
+
+- Federation links: Member of the 19-factory EuroHPC network and simultaneously of the six-country LUMI AI Factory consortium; interoperable services, federated and cross-border workflows, links to TEFs and EDIHs.
+
+**The piece that makes it special**
+
+The piece that makes CZAI special is dual membership with a deliberately unnamed anchor. Czechia already held a seat in the LUMI AI Factory, the first-round consortium its partners call the largest European AI Factory to date, and IT4Innovations already operated Karolina and the VLQ quantum computer. CZAI therefore does not buy entry into European AI infrastructure; it buys a national layer on top of it: a roughly EUR 40 million project split about half machine, half services, six Czech institutions each owning a named slice, and campuses in Prague and Brno beside the LUMI-linked Ostrava hub. The anchor itself is specified as an outcome, approximately 340 AI chips and 850 PFlop/s, with the coordinator stating publicly that the procurement will require performance only, not a supplier or GPU type, and that purchase waits until 2027 after preliminary market consultations. Few factory entries in this wiki state their vendor-agnosticism that explicitly; the architecture being bought is a performance envelope plus a service organisation, and the silicon is intentionally the last thing fixed.
+
+**The architecture**
+
+The architecture is a service hub wrapped around a machine that does not exist yet, federated from day one. A company, start-up, public institution or research team enters through the single access point; consortium experts scope the problem, prepare data in secure environments, and run training, deployment and validation either on existing IT4Innovations systems and LUMI participation now, or on KarolAIna once procured. Sector coordinators own the application lines: industrial testbeds and digital twins, drug discovery and diagnostics, energy prediction and grid management, public-sector and cybersecurity services, and transport and future mobility, with Charles University leading foundational text, vision, speech and multimodal models, including for Czech. The first concrete application shown at launch was an AI voicebot for the 112 emergency line, built by IT4Innovations and Brno University of Technology for the Fire Rescue Service and already being tested in the 112 environment. Trustworthy, explainable and energy-efficient AI aligned with European values and the AI Act is stated as a design constraint throughout, and the consortium frames CZAI as a foundation for future large-scale European programmes, including a possible AI Gigafactory evolution.
+
+**How work flows through it**
+
+- Enter: An SME, start-up, industrial, public-sector or research user approaches the single access point; the factory is designed to serve all Czech and European AI industrial, academic and public institutions.
+
+- Scope: Consortium experts analyse the problem and data; CIIRC CTU leads AI services, testbed collaboration and the national AI ecosystem work, INDRC leads business development and technology transfer.
+
+- Prepare: Data is gathered into secure data environments with curated, AI-ready dataset access; trustworthy, explainable and energy-efficient AI aligned with the AI Act is the stated constraint.
+
+- Train: Model training runs on existing IT4Innovations systems and LUMI participation until KarolAIna is procured in 2027, then on its approximately 340 AI chips at a planned 850 PFlop/s.
+
+- Deploy: Deployment and validation in sector settings: industrial testbeds, healthcare, energy grids, public administration, cybersecurity and mobility; the 112 voicebot is the first shown deployment, already in testing.
+
+- Federate: Workflows can extend across the 19-factory network and the LUMI AI Factory, with interoperable services and cross-border access; EuroHPC JU utilises 50% of KarolAIna time and related services.
+
+**Inside the signature blocks (Level-2)**
+
+#### KarolAIna anchor: performance envelope, procurement and the existing estate
+
+**Internal organisation:** The compute block is an operating estate plus an unbought anchor. Karolina, installed in 2021 as an EuroHPC petascale system, provides approximately 720 universal servers at 3.8 PFlop/s, 72 accelerated servers with 8 GPU accelerators each (576 NVIDIA A100 in total, 11.6 PFlop/s for standard HPC simulations and up to 360 PFlop/s for AI computations as printed), a 24 TB shared-memory part, 36 cloud servers, up to 200 Gb/s interconnect and 1.4 PB of user-data storage, for a 15.7 PFlop/s theoretical peak. The VLQ quantum computer, inaugurated in September 2025 as the first quantum computer in the Czech Republic, is connected to Karolina so suitable subproblems shift to the quantum system. KarolAIna is layered on this base as a new AI-optimised system of approximately 340 state-of-the-art AI chips delivering 850 PFlop/s in AI operations. No vendor, chip model, node count, interconnect, memory, storage, power or cooling figure is published; the coordinator states the public procurement will require fulfilment of performance requirements only, not a specific supplier or GPU type, preceded by preliminary market consultations, with purchase not until 2027.
+
+**Trace:** one large training job through the compute block as published. Today:: the job is scoped by the Service Hub and scheduled on Karolina's 576 A100 accelerators or through Czech participation in LUMI, the interim route the coordinator names explicitly until 2027. Data:: datasets move through secure data environments and curated access; Karolina's published storage is 1.4 PB for user data with high-speed storage at 1 TB/s as printed on the IT4Innovations Karolina page. Anchor:: once procured, the same job targets KarolAIna's approximately 340 AI chips; at the printed 850 PFlop/s the envelope is about 2.5 PFlop/s per chip by simple division, an arithmetic consequence of the two published figures, not a published per-chip specification, and its precision basis is unpublished. Judge:: half the machine's computing time is utilised by EuroHPC JU, so allocation is a two-owner scheduling problem from the first day of operation.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the stated shortage of specialised AI infrastructure in Czechia and Central and Eastern Europe, where Karolina's A100 partition and federation access were the only routes to large-scale AI compute. Bottleneck created: a 2027 procurement against a moving chip market, where the performance-only specification protects against vendor lock-in but leaves the delivered architecture, precision basis and efficiency unknown until tender evaluation; and a 50% EuroHPC utilisation share that halves nationally discretionary capacity.
+
+**Governing numbers:** Governing numbers: approximately 340 AI chips; 850 PFlop/s planned AI performance; Karolina 15.7 PFlop/s theoretical peak, 720 plus 72 plus 36 servers in its main parts, 576 A100 accelerators, up to 200 Gb/s network, 1.4 PB user storage; roughly half of nearly CZK 1 billion (approximately EUR 40 million) for KarolAIna purchase and operation; 50% of computing time utilised by EuroHPC JU; purchase not until 2027; project May 2026 to April 2029.
+
+**Sources:** Sources: EuroHPC JU selection release 2025-10-10 and Czechia factory page; IT4Innovations selection release 2025-10-10, launch release 2026-05-12, Karolina system page and research-projects page; CTU news service selection report and 2026-05-27 media screening quoting the coordinator on procurement; CIIRC CTU project page and CORDIS grant 101314740.
+
+#### Service Hub, consortium slices and the 112 voicebot
+
+**Internal organisation:** The service block is six institutions with named ownership. VSB-TUO and IT4Innovations coordinate and operate the national supercomputing infrastructure. CIIRC CTU develops AI services across application areas, collaborates with testbeds and industry and develops the national AI ecosystem, with FEE CTU also involved for CTU. Charles University (MFF UK) leads AI tools, models and algorithms, including foundational text, vision, speech and multimodal models for Czech and other languages. Brno University of Technology contributes FIT, FCE and CEITEC teams in speech processing, cybersecurity, mobility and medical applications and leads educational and training activities. INDRC, a private non-profit research institute, leads business development and technology transfer and trains in ethics, regulatory compliance and innovation management. IOCB Prague contributes chemical biology and data-driven research for healthcare and life sciences. Around them sit the Prague and Brno AI campuses, the Ostrava campus developed under the LUMI AI Factory, and a distributed AI Training Academy. Sector coordinators are named for industry, healthcare and life sciences, energy and sustainability, public administration and cybersecurity, and transport and future mobility.
+
+**Trace:** one concrete unit of work, the 112 emergency-line voicebot shown at launch. Enter:: the Fire Rescue Service of the Czech Republic is the public-sector user; IT4Innovations and Brno University of Technology jointly developed the system within CZAI. Serve:: the voicebot automatically communicates with callers, collects basic information about emergencies and passes it to emergency operators, drawing on BUT speech-processing expertise. Test:: the technology is already being tested in the 112 environment, the only CZAI application primary sources describe as in testing at launch. Scale:: further development is stated to use advanced language models, speech technologies and high-performance computing, tying the service layer back to KarolAIna-class capacity once procured.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the gap between a laboratory model and a solution that operates on a production line, in a hospital, in an energy grid or in an autonomous vehicle, which the launch release identifies as deep domain expertise rather than raw compute. Bottleneck created: coordination across six institutions, three campus cities and two factory memberships (CZAI and LUMI), where routing a user to the right slice, and keeping CZAI services distinct from LUMI AI Factory services offered from the same Ostrava hub, becomes the operating problem.
+
+**Governing numbers:** Governing numbers: six consortium institutions; six sector lines; two new campuses (Prague, Brno) plus the Ostrava campus; grant record total EUR 19,993,050 with EU support EUR 9,996,525 and CIIRC CTU support EUR 2,696,737.50; 36-month duration May 2026 to April 2029; CZAI-specific service quotas, response times and prices unpublished in primary sources read.
+
+**Sources:** Sources: IT4Innovations launch release 2026-05-12 and selection release 2025-10-10; CIIRC CTU project page and CORDIS grant 101314740 abstract; BUT consortium release 2025-10-20 and launch report 2026-05-13; EuroHPC JU AI Factories page for network-level free-support wording.
+
+**Down to the primitives (Level-3)**
+
+#### KarolAIna and Karolina estate, down to primitives
+
+Karolina's published configuration names servers, accelerators, network speed and storage, and KarolAIna publishes only a chip count and a performance envelope, so these primitives describe the machinery such an estate requires; parameters are given only where primary sources publish them and are otherwise stated unpublished.
+
+- AI-chip multiplier arrays (textbook-standard): KarolAIna's approximately 340 AI chips exist to multiply-accumulate training and inference matrices; chip model, array size and precision are unpublished, so the 850 PFlop/s envelope cannot be decomposed further from primary sources.
+
+- GPU accelerator partitions (published for Karolina): Karolina's 72 servers with 8 NVIDIA A100 accelerators each, 576 in total, are the current AI partition; whether KarolAIna keeps an 8-per-node pattern is unpublished.
+
+- CPU host cores and vector units (textbook-standard): Karolina's approximately 720 universal servers carry standard numerical simulation and host duties; KarolAIna host processors are unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Accelerator-local memory feeds the multiplier arrays and bounds model shard size; capacities for KarolAIna are unpublished, and Karolina's 24 TB shared-memory part is a separate published tier.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Karolina connects its parts and servers at up to 200 Gb/s as published; KarolAIna interconnect type, topology and bandwidth are unpublished.
+
+- Job queues and FIFO dispatch (platform implied, parameters unpublished): A two-owner allocation, 50% EuroHPC JU utilisation against national use, requires queueing and fair-share arbitration; queue depths, priorities and preemption rules are unpublished.
+
+- Storage controllers and ECC engines (class published, parameters unpublished): Karolina publishes 1.4 PB of user-data storage and 1 TB/s high-speed storage as printed; KarolAIna storage class, capacity and bandwidth are unpublished.
+
+- Allocation credit counters (split published, sizes unpublished): The 50% EuroHPC utilisation share must be metered in credits or node-hours; the accounting unit and any CZAI GPU-hour tiers are unpublished, unlike the separate LUMI AI Factory access tiers.
+
+Primitive parameters beyond Karolina's published server, accelerator, network and storage figures are not published for CZAI; nothing here should be read as a KarolAIna specification.
+
+#### Service Hub and access layer, down to primitives
+
+The hub is an organisational machine, but it still runs on queues, registers, arbiters and counters; these primitives name that machinery, with parameters only where primary sources publish them.
+
+- Intake queues and triage FIFOs (route published, parameters unpublished): The single access point must queue SME, industry, public-sector and research requests across six sector lines; triage order, waiting times and rejection rules are unpublished.
+
+- Sector routing muxes (slices published, mechanism unpublished): Requests are demultiplexed to named owners: CIIRC CTU services, Charles University models, BUT training, INDRC business development, IOCB life sciences; the routing criteria are unpublished.
+
+- Identity registers and access keys (framework implied, internals unpublished): Secure data environments and AI-ready dataset access require authenticated identities and dataset permissions; the identity system and key management are unpublished.
+
+- Dataset catalogue CAMs (curated access published, internals unpublished): Curated data access and federated, cross-border workflows imply searchable dataset metadata matched against user entitlements; catalogue size and matching mechanism are unpublished.
+
+- Testbed arbiters (testbeds published, parameters unpublished): Industrial testbeds, AI testing environments and the 112 voicebot test deployment share finite rigs; scheduling and safety interlocks for live-environment testing are unpublished.
+
+- Training Academy counters (academy published, sizes unpublished): The distributed AI Training Academy and Prague, Brno and Ostrava campuses must count seats, cohorts and completions; cohort sizes and curricula are unpublished in sources read.
+
+- Federation routing muxes (links published, parameters unpublished): Work can be routed between CZAI, the LUMI AI Factory and the wider 19-factory network; the decision rule for when a Czech user is sent to Kajaani rather than Ostrava is unpublished.
+
+- Compliance FSMs (AI Act alignment published, internals unpublished): Trustworthy, explainable and energy-efficient AI aligned with European values and the AI Act implies review states a project passes through; the state machine, evidence and sign-off owners are unpublished.
+
+Service-layer primitive parameters are unpublished; the published facts are the owners, sector lines, campuses and the one tested application, not the internal machinery.
+
+**Down to the gates (Level-4)**
+
+#### KarolAIna and Karolina estate, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; CZAI publishes no silicon, board or scheduler-hardware internals for KarolAIna, whose vendor is not yet selected, and Karolina's A100 internals belong to that system's own entry.
+
+- Multiplier arrays (textbook-standard): Each multiply-accumulate lane is a multiplier tree of AND gates and full adders (two half adders: XOR, AND, OR) feeding an adder tree and accumulator register; transistor counts per lane are library-specific and unpublished for KarolAIna.
+
+- Register files and pipeline registers (textbook-standard): Operand registers are D flip-flops, two cross-coupled latch stages of NAND or NOR gates, roughly 20 to 28 transistors per flip-flop in a standard-cell library; file sizes are unpublished.
+
+- SRAM banks and HBM interfaces (textbook-standard): On-chip SRAM is 6T cells with row decoders, column muxes and sense amplifiers; HBM stacks bond DRAM dies over a logic base die; capacities and stack counts for KarolAIna are unpublished.
+
+- Crossbar switches and arbiters (textbook-standard): Interconnect switches are transmission-gate or NAND/NOR mux trees, 2 transistors per transmission-gate leg, with arbiter FSMs granting ports; Karolina's up to 200 Gb/s is published, KarolAIna's fabric is not.
+
+- Queue FIFOs and pointer counters (textbook-standard): Dispatch queues are register or SRAM arrays with write and read pointer counters and full/empty comparators; depths for CZAI scheduling are unpublished.
+
+- Comparators and priority encoders (textbook-standard): Fair-share allocation between the EuroHPC 50% share and national use reduces to magnitude comparators and priority-encoder trees over credit counters; the policy encoded is unpublished.
+
+- ECC and CRC engines (textbook-standard): Storage and memory protection use XOR-tree parity and CRC generators, linear-feedback shift registers of flip-flops and XOR gates; code rates for KarolAIna are unpublished.
+
+- Clock, power and thermal FSMs (textbook-standard): DVFS and thermal controllers are finite-state machines of flip-flops and combinational next-state logic driving clock muxes and power gates; KarolAIna power and cooling envelopes are unpublished.
+
+All gate and transistor figures here are textbook-standard constructions, not facts about KarolAIna silicon, which has no selected vendor in primary sources read.
+
+#### Service Hub and access layer, down to the gates
+
+The hub's servers, network interfaces and storage bottom out in the same textbook cells; labelled textbook-standard throughout, since CZAI publishes no hub hardware internals.
+
+- Intake-queue FIFOs (textbook-standard): Request queues in hub software ultimately sit in SRAM-backed FIFO structures, pointer counters plus full/empty comparators over 6T-cell arrays; depths are unpublished.
+
+- Routing muxes and demuxes (textbook-standard): Sector and federation routing decisions compile to mux trees, transmission gates at 2 transistors per leg or NAND/NOR equivalents, steered by register-held policy bits; policy contents are unpublished.
+
+- Identity key-matching CAMs (textbook-standard): Credential and dataset-entitlement lookups match keys in CAM arrays, SRAM cells plus XOR match logic feeding a matchline, or hashed SRAM tables; the chosen structure is unpublished.
+
+- Catalogue SRAM banks (textbook-standard): Dataset metadata indexes live in SRAM and DRAM banks of 6T cells with row decoders, column muxes and sense amplifiers; catalogue scale is unpublished.
+
+- Arbiter FSMs (textbook-standard): Testbed and campus-resource arbitration is finite-state control, flip-flop state registers with combinational grant logic and priority encoders; grant policies are unpublished.
+
+- Counter chains (textbook-standard): Training, allocation and utilisation accounting is ripple or synchronous counters of toggle flip-flops with terminal-count comparators; counter widths and accounting units are unpublished.
+
+- Network interface SerDes (textbook-standard): Federation links to LUMI and partner factories leave through serializer/deserializer lanes, shift registers clocked by PLLs, with CRC engines for link integrity; link rates for CZAI federation are unpublished.
+
+- Compliance state registers (textbook-standard): AI Act review states are held in flip-flop registers, two cross-coupled latch stages each, with next-state gates encoding allowed transitions; the transition table is unpublished.
+
+Gate-level content is textbook-standard only; CZAI-specific facts stop at owners, sectors, campuses, grant figures and the tested 112 voicebot.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories total after 7 (December 2024) plus 6 (March 2025) plus 6 (October 2025); project launched 12 May 2026 in Ostrava; grant duration May 2026 to April 2029 (36 months), grant agreement 101314740, topic HORIZON-JU-EUROHPC-2025-AI-01-IBA-01.
+
+- Host and consortium: coordinated by VSB - Technical University of Ostrava and its IT4Innovations National Supercomputing Center; partners Brno University of Technology, Charles University, Czech Technical University in Prague (CIIRC CTU and FEE CTU), INDRC and IOCB Prague; six institutions in total; project coordinator Vit Vondrak, IT4Innovations director.
+
+- Anchor system KarolAIna: approximately 340 state-of-the-art AI chips, planned total performance 850 PFlop/s in AI operations (worded common, standard or simply AI operations by source); vendor, GPU model, node count, interconnect, memory and storage unpublished; procurement is performance-specification only, no supplier or GPU type named.
+
+- Anchor schedule: October 2025 wording said KarolAIna would be installed over the next three years; May 2026 wording says preliminary market consultations first and the supercomputer will not be purchased until 2027, with existing systems and LUMI participation used until then; launch releases calling it newly acquired or newly deployed conflict with that and are flagged, not adopted.
+
+- Existing estate: Karolina installed 2021, theoretical peak 15.7 PFlop/s, approximately 720 universal servers (3.8 PFlop/s), 72 accelerated servers with 8 GPU accelerators each (576 NVIDIA A100 in total; 11.6 PFlop/s HPC, up to 360 PFlop/s AI computations as printed), 24 TB shared-memory part, 36 cloud servers, up to 200 Gb/s network, 1.4 PB user-data storage; VLQ quantum computer added September 2025 and connected to Karolina.
+
+- Money, scopes kept separate: total project nearly CZK 1 billion, approximately EUR 40 million; half EuroHPC JU, half Czech Republic through the Ministry of Education, Youth and Sports; roughly half of funds to KarolAIna purchase and operation, the rest to services; grant record 101314740 separately lists total budget EUR 19,993,050, EU support EUR 9,996,525 and CIIRC CTU support EUR 2,696,737.50, a narrower scope than the headline project total.
+
+- Access split: EuroHPC JU utilises 50% of KarolAIna computing time and related AI services per October 2025 releases; CZAI-specific quotas, GPU-hour tiers and commercial prices are unpublished in primary sources read; EuroHPC-level wording promises free, customised support to SMEs and start-ups across the 19 factories and 13 antennas, which is network wording, not a CZAI price list.
+
+- Users and sectors: SMEs, industry, start-ups, public administration and research institutions, Czech and European; sector lines industry, healthcare (health and life sciences), energy (sustainable energy), public administration, cybersecurity and future mobility (transport), exact wording varies by source and is recorded as a dispute.
+
+- Campuses and training: two new AI campuses in Prague and Brno as student and young-professional contact points, complementing the Ostrava AI campus developed under the LUMI AI Factory; distributed AI Training Academy and campus network in the grant abstract; Brno University of Technology leads educational and training activities.
+
+- Federation: Czechia is one of six LUMI AI Factory consortium countries (Czechia, Denmark, Estonia, Finland, Norway, Poland) through IT4Innovations, with LUMI AI resources planned in Kajaani, Finland from 2027; CZAI also links to Testing and Experimentation Facilities, European Digital Innovation Hubs and the wider 19-factory network; no Czech AI Factory Antenna is listed among the 13 antennas.
+
+- First application: AI voicebot for the 112 emergency line, jointly developed by IT4Innovations and Brno University of Technology for the Fire Rescue Service of the Czech Republic, presented at the 12 May 2026 launch and already being tested in the 112 environment; further development with advanced language models, speech technologies and HPC is stated.
+
+- Unpublished internals: KarolAIna vendor, chip model, precision basis of the 850 PFlop/s figure, node and rack counts, interconnect, memory, storage, power and cooling are not published in primary sources read; any secondary claim naming a GPU model for KarolAIna is unverifiable and is not adopted here.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: dual membership, a national factory layered on an existing LUMI AI Factory seat rather than bought as first entry; a performance-only anchor specification, approximately 340 AI chips and 850 PFlop/s with vendor and GPU type deliberately unnamed until a 2027 procurement after market consultations; half machine, half services budgeting across six institutions with named slices; and campuses in Prague and Brno complementing the LUMI-linked Ostrava hub. Limits and tradeoffs: the anchor does not exist yet and launch wording calling it newly acquired or newly deployed overstates the procurement reality the coordinator states elsewhere; 850 PFlop/s has no published precision basis, so it cannot be compared cleanly with Karolina's 15.7 PFlop/s theoretical peak or its printed 360 PFlop/s AI figure; EuroHPC JU utilises 50% of computing time, halving national discretion; CZAI quotas, prices and service levels are unpublished, so the free-support promise remains network wording; and running two factory memberships from one hub risks user confusion between CZAI and LUMI services. Lineage: descends from IT4Innovations' Karolina (2021) and VLQ quantum deployment (2025), from Czech membership of the LUMI consortium and first-round LUMI AI Factory, and from the EuroHPC factory waves of December 2024 and March 2025; it points forward to a possible AI Gigafactory evolution stated in the grant abstract. One-line summary: CZAI is Czechia's national AI Factory, a six-partner service hub around the performance-specified, not-yet-procured KarolAIna, federated with the LUMI AI Factory it already belonged to.
+
+**Honesty / disputes**
+
+Honesty and disputes: name variants CZAI, Czech AI Factory and CZ AI Factory all appear in primary sources, as do VSB-TUO and VSB - Technical University of Ostrava. Money scopes differ and are kept separate: nearly CZK 1 billion (approximately EUR 40 million) total project, half EuroHPC JU and half Czech, roughly half machine and half services, against a grant record of EUR 19,993,050 total and EUR 9,996,525 EU support that covers a narrower scope; neither figure is silently substituted for the other. KarolAIna status wording conflicts: October 2025 releases say it will be installed over the next three years, May 2026 launch releases call it newly acquired or newly deployed, while the coordinator quoted in May 2026 says preliminary market consultations come first and the supercomputer will not be purchased until 2027; the procurement wording is the one this entry adopts for status, with the conflict recorded. The 850 PFlop/s figure is worded in common, standard or simply AI operations with no precision basis, and Karolina's printed 360 PFlop/s AI figure sits beside its 15.7 PFlop/s theoretical peak without a stated precision reconciliation. Sector lists vary (healthcare against health and life sciences, energy against sustainable energy, future mobility against transport). Selection announcement dates vary across 9, 10, 13 and 20 October 2025 depending on source. Secondary claims naming a GPU model for KarolAIna, placing CZAI in the December 2024 round, or attaching Czech gigafactory bid figures are unverifiable in primary sources read and are not adopted. Vendor, chip model, quotas and prices are unpublished, stated plainly rather than invented.
+
+**Fact records**
+
+128 fact records appended to fact-records.json in the same run ({'disputed': 16, 'verified': 103, 'unverifiable': 9}); primary sources EuroHPC JU selection release and Czechia page, IT4Innovations selection and launch releases, Karolina page and projects page, CIIRC CTU and CORDIS grant 101314740, CTU and BUT and INDRC partner releases, LUMI AI Factory consortium and hub pages; disputes on KarolAIna status wording, budget scope, sector wording, announcement dates and 850 PFlop/s precision wording kept with both sources; secondary round, GPU-model and gigafactory-bid claims unverifiable and not adopted.
+
+### LitAI — Lithuania's EuroHPC AI Factory: Vilnius University One-Stop Shop and VDC3-Hosted AI Supercomputer (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+LitAI (also written LitAI Factory, and LitAi in one Vilnius University headline) is Lithuania's national EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Czechia, the Netherlands, Poland, Romania and Spain, after seven first-round and six second-round factories brought the network to 19 (see the wiki entry CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025), its third-wave sibling). It is coordinated by Vilnius University, leading a broad national consortium of Kaunas University of Technology, VILNIUS TECH, Vytautas Magnus University, the State Data Agency, Telecentras (the Lithuanian Radio and Television Centre, LRTC), the Innovation Agency, the State Digital Solutions Agency and the business associations INFOBALT, the Lithuanian Confederation of Industrialists (LPK) and LINPRA. The anchor is a new AI-optimised supercomputer to be installed in the upgrade-ready LRTC VDC3 state data centre in Vilnius and to start operating in 2028; no vendor, GPU type or count, performance figure, interconnect, memory or storage specification is published in primary sources read. The funding agreement was signed on 16 December 2026 by Vilnius University, the Ministry of the Economy and Innovation (EIMIN) and the Innovation Agency: about EUR 130 million in total, almost EUR 65 million from the Lithuanian state budget and the remainder from the European Union, split about EUR 100 million for procuring and operating the supercomputer (EuroHPC JU under the Digital Europe Programme plus the Lithuanian state) and about EUR 30 million for developing and operating the factory itself (Horizon Europe plus Lithuanian state funds). Lithuania is the only Baltic state selected to host a dedicated EuroHPC AI Factory: Estonia participates in Finland's LUMI AI Factory (see LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027)) and Latvia was selected for an AI Factory Antenna linked to LUMI. No Lithuanian HPC system and no LitAI entry existed in this wiki before this one; sibling third-wave factories NLAIF, Gaia AI, RO AI and 1HealthAI likewise have no entries yet.
+
+Why it matters: LitAI is the Baltic factory bought at national scale. Where Estonia joined the Finnish LUMI AI Factory and Latvia took an antenna into it, Lithuania bought its own anchor: about EUR 130 million, the largest single AI infrastructure commitment in the Baltic states in these sources, split roughly three quarters machine and one quarter factory services, coordinated by a university rather than a supercomputing centre, and hosted not on a campus but in the state's Tier III data centre beside the Vilnius TV tower. It also shows the factory model's two-programme funding anatomy cleanly: Digital Europe money through EuroHPC JU for the machine, Horizon Europe money for the services around it, each matched by the Lithuanian state. The honest caveat is that as of the December 2026 funding signature the architecture is a budget, a host hall, a consortium and a service catalogue: the silicon, its performance and its access terms are all still to be procured and published, for a 2028 start.
+
+**Building blocks**
+
+- Anchor AI supercomputer (unbought): AI-optimised supercomputer to be procured, installed and operated for about EUR 100 million, operating from 2028 at VDC3 in Vilnius; vendor, accelerator type and count, performance, interconnect, memory and storage unpublished.
+
+- VDC3 host data centre: Telecentras state data centre in Vilnius, Tier III as printed, 99.982 percent uninterrupted service delivery, PUE not exceeding 1.2, waste heat to district heating; EuroHPC calls it upgrade-ready.
+
+- One-stop-shop service centre: National AI competence and technology centre: supercomputer access, secure data spaces, technological tools and expert consultations for researchers, start-ups, companies and public institutions; over 80 services promised at selection.
+
+- Eleven-member national consortium: Vilnius University coordinates four universities, the State Data Agency, Telecentras, the Innovation Agency, the State Digital Solutions Agency and three business associations (INFOBALT, LPK, LINPRA).
+
+- Sector application lines: Personalised medicine, cybersecurity, industrial automation, energy and the green transition in December 2026 wording; cybersecurity, green energy, smart industry and digital health at selection.
+
+- Secure data layer: Secure data spaces and data storage inside the offer, with the State Data Agency and State Digital Solutions Agency in the consortium; data and solutions created and processed in Lithuania as a stated constraint.
+
+- Open models and talent layer: About 90 open AI models by 2030, publicly downloadable; more than 100 jobs, over 3,000 specialists trained, over 1,400 users served, about 1,700 new ecosystem participants.
+
+- Federation links: One of 19 EuroHPC AI Factories with 13 antennas; synergies with Polish HPC and quantum sites; separate unconfirmed Polish-led AI Gigafactory bid stated to complement LitAI.
+
+**The piece that makes it special**
+
+The piece that makes LitAI special is scale bought outright by a small state, coordinated by a university and hosted in the state's own data centre. Lithuania did not join a neighbour's factory as Estonia did with LUMI, nor take an antenna as Latvia did; it committed about EUR 130 million, roughly three quarters of it for the machine, to put a sovereign AI-optimised supercomputer in the Tier III VDC3 hall in Vilnius and wrap it in an eleven-member national consortium spanning four universities, the data agencies, the data-centre operator and the industrial associations. The funding anatomy is equally distinctive: Digital Europe money through EuroHPC JU buys the silicon, Horizon Europe money buys the services, and the Lithuanian state matches both. What is not yet special, because it does not yet exist on paper, is the machine itself: no vendor, accelerator, performance or access terms are published, so the architecture being bought today is a host hall, a consortium and a service catalogue with a 2028 start, and the procurement will decide the rest.
+
+**The architecture**
+
+The architecture is a national one-stop shop wrapped around an unbought machine in an existing state data centre. A researcher, start-up, company or public institution enters through the single access point; consortium experts scope the problem, data is held in secure data spaces, and models are developed, trained, tested and deployed on the AI-optimised supercomputer once it operates from 2028, with Vilnius University's existing HPC experience (its Information Technology Open Access Centre and the HPC Saulėtekis infrastructure) as the operating base until then. The Innovation Agency's stated task is to pull in companies from traditional sectors, not only AI developers, lowering the cost of testing an idea and shortening the path to market. Sector work targets personalised medicine and medical data analysis, cybersecurity and safer digital infrastructure, industrial automation, energy and the green transition, and smarter public services. About 90 open AI models, adapted and trained with businesses and the public sector and made publicly downloadable, are the stated output artefact by 2030. Data and solutions created and processed in Lithuania, technological sovereignty and data security are stated design constraints, and the factory is framed as Lithuania's entry ticket into the European network of supercomputers and AI factories, with synergies toward Polish HPC and quantum sites.
+
+**How work flows through it**
+
+- Enter: A researcher, start-up, company or public institution approaches the one-stop shop; the Innovation Agency's stated task is to reach traditional-sector companies as well as AI developers.
+
+- Scope: Consortium experts scope the problem across the sector lines; over 80 services were promised at selection, from HPC resources and data storage to accelerator access and innovation promotion.
+
+- Prepare: Data is held in secure data spaces, with data and solutions created and processed in Lithuania as the stated sovereignty constraint.
+
+- Train: Models are developed, trained and tested on the AI-optimised supercomputer once it operates from 2028; interim compute arrangements before then are unpublished, with Vilnius University's Saulėtekis HPC the existing base.
+
+- Deploy: Solutions deploy into personalised medicine, cybersecurity, industrial automation, energy and public services, shortening the product's path to market in the Innovation Agency's framing.
+
+- Publish: About 90 open AI models by 2030 are to be made publicly available for companies, start-ups and public institutions to download and use; work can extend into the 19-factory network and Polish HPC and quantum synergies.
+
+**Inside the signature blocks (Level-2)**
+
+#### Anchor supercomputer and VDC3 host: budget envelope, hall and the existing base
+
+**Internal organisation:** The compute block is an existing hall plus an unbought machine plus a university HPC base. VDC3, the Telecentras state data centre in Vilnius, was handed over and entered operation in May 2025, is Tier III certified as printed with an uninterrupted service delivery rate of 99.982 percent, a PUE that does not exceed 1.2, and waste heat to be supplied to the Vilnius district heating networks, about 1 megawatt of residual heat estimated at full load; EuroHPC describes it as upgrade-ready, and LitAI's share of its power, racks and cooling is unpublished. Into it goes a new AI-optimised supercomputer, about EUR 100 million of the about EUR 130 million project for procurement, installation and operation, financed by EuroHPC JU under the Digital Europe Programme and the Lithuanian state, to start operating in 2028. No vendor, accelerator type or count, performance figure, node count, interconnect, memory, storage, power or cooling specification is published in primary sources read; secondary reporting of the December 2026 signing adds only that about half the planned investment is earmarked for GPUs and that funding ensures five years of operations. The operating base is Vilnius University's HPC experience: the Information Technology Open Access Centre and HPC Saulėtekis, published as a BullSequana X1000 cluster with up to 143 compute nodes per task at 64 cores and 376 GB RAM per node, 100 Gbps InfiniBand, 46 TB and 289 TB file systems, two GPU nodes with 4 Tesla V100 cards each and SLURM queues, a pre-petascale estate the EUR 100 million anchor is meant to leapfrog.
+
+**Trace:** one large training job through the compute block as published. Today:: no LitAI machine exists; the job would run on existing university HPC such as Saulėtekis or through European access routes, and any interim LitAI access arrangement is unpublished. Data:: datasets move into secure data spaces at the factory; storage capacity, bandwidth and data-residency mechanics beyond the created-and-processed-in-Lithuania statement are unpublished. Anchor:: from 2028 the job targets the VDC3-hosted supercomputer; with no published accelerator count or performance, its throughput cannot be stated, only its about EUR 100 million procurement-and-operation envelope. Judge:: allocation between national users and any EuroHPC share, quotas and prices are unpublished, so who queues behind whom is an open procurement-and-policy question.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Lithuania's stated lack of national AI infrastructure, where businesses and the public sector could not access the computing capacity they need and smaller companies could not afford HPC or a specialist team. Bottleneck created: a 2028 machine bought with a 2026 budget, where accelerator generations move on before switch-on and the unpublished specification means the delivered capacity per euro is unknowable until tender; and a single Vilnius hall whose LitAI power and rack share inside a shared state data centre is unpublished.
+
+**Governing numbers:** Governing numbers: about EUR 130 million total, almost EUR 65 million Lithuanian state, remainder EU, 50 percent EU co-financing at selection; about EUR 100 million machine, about EUR 30 million factory; operations from 2028; VDC3 Tier III, 99.982 percent uninterrupted service delivery, PUE at most 1.2, about 1 megawatt residual heat at full load; Saulėtekis up to 143 nodes per task, 64 cores and 376 GB per node, 100 Gbps InfiniBand, 8 Tesla V100 cards in two GPU nodes.
+
+**Sources:** Sources: EuroHPC JU selection release 2025-10-10 and Lithuania factory page; EIMIN selection release 2025-10-10; Vilnius University funding release 2026-12-16; lithuania.lt report 2026-12-17; Telecentras VDC3 operation release 2025-05-23; Vilnius University supercomputing page; Baltic Times signing report for the GPU-share and five-years wording.
+
+#### One-stop shop, consortium and the open-model output
+
+**Internal organisation:** The service block is eleven institutions behind one door. Vilnius University coordinates; Kaunas University of Technology, VILNIUS TECH and Vytautas Magnus University bring the other university competencies; the State Data Agency and State Digital Solutions Agency bring data infrastructure and public-service modernisation; Telecentras brings the hall; the Innovation Agency brings business uptake, with the stated task of reaching traditional-sector companies; INFOBALT, LPK and LINPRA bring the ICT, industrial and engineering associations. EuroHPC's selection wording names seven of these plus other affiliated partners, so the roster grew or was spelled out between October 2025 and December 2026. The offer is over 80 services at selection wording, delivered as a national AI competence and technology centre on the one-stop-shop principle: supercomputer access, secure data spaces, technological tools and expert consultations across development, training, testing and deployment. The stated outputs are countable: more than 100 high-skilled jobs, over 3,000 specialists trained, services to more than 1,400 AI users, about 1,700 new ecosystem participants and about 90 open AI models by 2030, adapted with businesses and the public sector and publicly downloadable. Sector focus is personalised medicine, cybersecurity, industrial automation, energy and the green transition in December 2026 wording.
+
+**Trace:** one concrete unit of work, an open model built with a company or public institution. Enter:: the partner brings a need; consortium experts scope it, in the dean's framing adapting and training models for specific company, start-up or public-sector needs. Prepare:: data is assembled in secure data spaces under the created-and-processed-in-Lithuania constraint. Train:: training and testing run on the anchor supercomputer from 2028, with expert consultations through the one-stop shop. Publish:: the finished model joins the about 90 open AI models expected by 2030, made publicly available for others to download and use.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the barrier that a company with a promising AI idea cannot afford HPC infrastructure or a specialised expert team, and the talent-retention problem of specialists leaving for want of national infrastructure. Bottleneck created: coordination across eleven institutions and five sector lines behind one door, where routing, quotas and prices decide whether the one-stop shop is a queue or a catalogue; none of those terms is published yet.
+
+**Governing numbers:** Governing numbers: eleven named consortium members, four universities; over 80 services; more than 100 jobs; over 3,000 specialists trained; more than 1,400 users; about 1,700 new participants; about 90 open models by 2030; about EUR 30 million for factory development and operation; LitAI quotas, prices and service levels unpublished.
+
+**Sources:** Sources: Vilnius University funding release 2026-12-16; EIMIN selection release 2025-10-10; EuroHPC JU selection release and Lithuania page; lithuania.lt report 2026-12-17; EuroHPC JU AI Factories page for network free-support wording; Baltic Times signing report for the open-model download wording.
+
+**Down to the primitives (Level-3)**
+
+#### Anchor supercomputer and VDC3 host, down to primitives
+
+The anchor publishes a budget and a hall, not a configuration, so these primitives name the machinery such a system requires; parameters are given only where primary sources publish them (VDC3 and Saulėtekis) and are otherwise stated unpublished.
+
+- Accelerator multiplier arrays (textbook-standard): The AI-optimised supercomputer exists to multiply-accumulate training and inference matrices; accelerator vendor, type, count and precision are unpublished, and secondary wording puts about half the investment into GPUs.
+
+- GPU nodes (published for Saulėtekis, not LitAI): The existing base publishes two GPU nodes with 4 Tesla V100 cards each, 64 cores and 376 GB RAM per node; whether the anchor keeps any such pattern is unpublished.
+
+- CPU host cores and vector units (textbook-standard): Saulėtekis nodes publish 64 cores with AVX-512 and 376 GB RAM; anchor host processors are unpublished.
+
+- HBM and SRAM memory banks (textbook-standard): Accelerator-local memory feeds the multiplier arrays and bounds model shard size; capacities for the anchor are unpublished.
+
+- Interconnect crossbars and switch arbiters (textbook-standard): Saulėtekis connects nodes at 100 Gbps InfiniBand as published; anchor interconnect type, topology and bandwidth are unpublished.
+
+- Job queues and FIFO dispatch (published for Saulėtekis): Saulėtekis publishes SLURM task queues; the anchor scheduler, queue depths, priorities and preemption rules are unpublished.
+
+- Storage controllers and ECC engines (class published, parameters unpublished): Saulėtekis publishes 46 TB and 289 TB file systems; LitAI data storage is promised as a service with capacity and bandwidth unpublished.
+
+- Power, cooling and heat-recovery plant (published for VDC3): VDC3 publishes Tier III, PUE at most 1.2 and about 1 megawatt of residual heat to district heating at full load; LitAI's power draw, rack count and cooling design inside it are unpublished.
+
+Primitive parameters beyond VDC3 and Saulėtekis published figures are not published for LitAI; nothing here should be read as an anchor specification.
+
+#### One-stop shop and access layer, down to primitives
+
+The hub is an organisational machine, but it still runs on queues, registers, arbiters and counters; these primitives name that machinery, with parameters only where primary sources publish them.
+
+- Intake queues and triage FIFOs (route published, parameters unpublished): The one-stop shop must queue researcher, start-up, company and public-sector requests across five sector lines; triage order and waiting times are unpublished.
+
+- Sector routing muxes (lines published, mechanism unpublished): Requests are demultiplexed to consortium competencies from HPC and data to cybersecurity and industry deployment; routing criteria are unpublished.
+
+- Identity registers and access keys (framework implied, internals unpublished): Secure data spaces require authenticated identities and dataset permissions; the identity system and key management are unpublished.
+
+- Dataset catalogue CAMs (secure access published, internals unpublished): Data storage and secure data spaces imply searchable dataset metadata matched against entitlements; catalogue scale and mechanism are unpublished.
+
+- Service catalogue registers (count published, contents unpublished): Over 80 services were promised at selection; the catalogue itself, its prices and service levels are unpublished in primary sources read.
+
+- Open-model registry counters (target published, mechanism unpublished): About 90 open models by 2030, publicly downloadable, require a registry with versioning and licence metadata; the platform is unpublished.
+
+- Training and user counters (targets published, sizes unpublished): Over 3,000 specialists, over 1,400 users and about 1,700 new participants must be counted against targets; cohort sizes and curricula are unpublished.
+
+- Federation routing muxes (links published, parameters unpublished): Work can extend to the 19-factory network and Polish HPC and quantum sites; the rule for sending a Lithuanian user abroad rather than to VDC3 is unpublished.
+
+Service-layer primitive parameters are unpublished; the published facts are the members, sector lines, service count and targets, not the internal machinery.
+
+**Down to the gates (Level-4)**
+
+#### Anchor supercomputer and VDC3 host, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; LitAI publishes no silicon, board or scheduler-hardware internals for the anchor, whose vendor is not yet selected.
+
+- Multiplier arrays (textbook-standard): Each multiply-accumulate lane is a multiplier tree of AND gates and full adders (two half adders: XOR, AND, OR) feeding an adder tree and accumulator register; transistor counts per lane are library-specific and unpublished for LitAI.
+
+- Register files and pipeline registers (textbook-standard): Operand registers are D flip-flops, two cross-coupled latch stages of NAND or NOR gates, roughly 20 to 28 transistors per flip-flop in a standard-cell library; file sizes are unpublished.
+
+- SRAM banks and HBM interfaces (textbook-standard): On-chip SRAM is 6T cells with row decoders, column muxes and sense amplifiers; HBM stacks bond DRAM dies over a logic base die; capacities and stack counts for the anchor are unpublished.
+
+- Crossbar switches and arbiters (textbook-standard): Interconnect switches are transmission-gate or NAND/NOR mux trees, 2 transistors per transmission-gate leg, with arbiter FSMs granting ports; Saulėtekis 100 Gbps InfiniBand is published, the anchor fabric is not.
+
+- Queue FIFOs and pointer counters (textbook-standard): Dispatch queues are register or SRAM arrays with write and read pointer counters and full/empty comparators; depths for LitAI scheduling are unpublished.
+
+- Comparators and priority encoders (textbook-standard): Fair-share allocation between user classes reduces to magnitude comparators and priority-encoder trees over credit counters; the policy encoded is unpublished.
+
+- ECC and CRC engines (textbook-standard): Storage and memory protection use XOR-tree parity and CRC generators, linear-feedback shift registers of flip-flops and XOR gates; code rates for the anchor are unpublished.
+
+- Clock, power and thermal FSMs (textbook-standard): DVFS and thermal controllers are finite-state machines of flip-flops and combinational next-state logic driving clock muxes and power gates; VDC3 PUE and heat recovery are published at hall level, anchor envelopes are not.
+
+All gate and transistor figures here are textbook-standard constructions, not facts about LitAI silicon, which has no selected vendor in primary sources read.
+
+#### One-stop shop and access layer, down to the gates
+
+The hub's servers, network interfaces and storage bottom out in the same textbook cells; labelled textbook-standard throughout, since LitAI publishes no hub hardware internals.
+
+- Intake-queue FIFOs (textbook-standard): Request queues in hub software ultimately sit in SRAM-backed FIFO structures, pointer counters plus full/empty comparators over 6T-cell arrays; depths are unpublished.
+
+- Routing muxes and demuxes (textbook-standard): Sector and federation routing decisions compile to mux trees, transmission gates at 2 transistors per leg or NAND/NOR equivalents, steered by register-held policy bits; policy contents are unpublished.
+
+- Identity key-matching CAMs (textbook-standard): Credential and dataset-entitlement lookups match keys in CAM arrays, SRAM cells plus XOR match logic feeding a matchline, or hashed SRAM tables; the chosen structure is unpublished.
+
+- Catalogue SRAM banks (textbook-standard): Service and dataset metadata indexes live in SRAM and DRAM banks of 6T cells with row decoders, column muxes and sense amplifiers; catalogue scale is unpublished.
+
+- Model-registry counters (textbook-standard): Counting toward about 90 open models, 1,400 users and 3,000 trainees is ripple or synchronous counters of flip-flops with comparator thresholds; the counting rules are unpublished.
+
+- Checksum and hash engines (textbook-standard): Downloadable open models and secure data spaces need integrity hashes, XOR and adder-tree rounds over pipeline registers; algorithms chosen are unpublished.
+
+- Network interface SerDes (textbook-standard): Federation links to Polish HPC and quantum sites and the wider network bottom out in serializer/deserializer lanes, PLLs and clock-recovery FSMs; link speeds for LitAI are unpublished.
+
+- Audit-log append registers (textbook-standard): Sovereignty and data-security constraints imply append-only audit trails, write-pointer counters over storage arrays with hash chaining; retention and review mechanics are unpublished.
+
+All gate and transistor figures here are textbook-standard constructions, not facts about LitAI hub hardware, which is unpublished.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories total after 7 (December 2024) plus 6 (March 2025) plus 6 (October 2025); funding agreement signed 16 December 2026; infrastructure to start operating in 2028, month unpublished; no grant agreement number found in primary sources read.
+
+- Host and consortium: coordinated by Vilnius University; consortium Kaunas University of Technology, VILNIUS TECH, Vytautas Magnus University, State Data Agency, Telecentras (LRTC), Innovation Agency, State Digital Solutions Agency, INFOBALT, Lithuanian Confederation of Industrialists (LPK) and LINPRA, eleven named members in December 2026 wording against seven named plus other affiliated partners in EuroHPC wording; EIMIN responsible for strategic development and competitiveness.
+
+- Anchor system: new AI-optimised supercomputer installed in the Telecentras (LRTC VDC3) data centre in Vilnius, described by EuroHPC as upgrade-ready; vendor, GPU or accelerator type and count, performance in PFlop/s, node and rack counts, interconnect, memory, storage, power and cooling are unpublished in primary sources read; secondary reporting of the signing says about half the planned investment is earmarked for GPUs, which is not the same scope as the EUR 100 million machine line.
+
+- Host hall VDC3: state data centre operated by Telecentras, handed over and entering operation in May 2025; Tier III certified as printed; uninterrupted service delivery 99.982 percent as printed; PUE does not exceed 1.2; first Lithuanian data centre whose waste heat will be supplied to city district heating, about 1 megawatt of residual heat estimated at full load; ISO 22301 certified management as printed; LitAI's share of its capacity unpublished.
+
+- Money, scopes kept separate: total project about EUR 130 million (worded EUR 130 million, about, almost and nearly by source); almost EUR 65 million from the Lithuanian state budget via EIMIN, remainder European Union; EuroHPC JU co-finances 50 percent of the project from EU funds at selection, EUR 65 million EU co-financing won; about EUR 100 million for procuring, installing and operating the supercomputer (EuroHPC JU under Digital Europe plus Lithuanian state); about EUR 30 million for developing and operating the factory (Horizon Europe plus Lithuanian state funds); funding stated at the signing to ensure five years of operations in secondary reporting of the minister's words.
+
+- Economic-return claims, kept as claims: up to EUR 360 million in economic returns (vice minister, October 2025) against about EUR 100 million saved plus about EUR 150 million additional benefit (minister, December 2026), EUR 250 million combined; ministry estimates, not audited figures, and the two vintages disagree.
+
+- Services and users: over 80 services promised at selection, including HPC resources, data storage, accelerator access and innovation promotion throughout Lithuania and its regions; one-stop-shop access for researchers, start-ups, companies and public sector institutions to the supercomputer, secure data spaces, technological tools and expert consultations; LitAI-specific quotas, GPU-hour tiers, prices and service levels unpublished; EuroHPC-level wording promises free, customised support to SMEs and start-ups across the 19 factories and 13 antennas, which is network wording, not a LitAI price list.
+
+- Targets: more than 100 high-skilled jobs, more than 3,000 specialists trained, services to more than 1,400 AI users, about 1,700 new participants in the AI ecosystem, about 90 open AI models by 2030 developed with businesses and the public sector and made publicly available for download.
+
+- Sectors, wording varies: cybersecurity, green energy, smart industry and digital health (EuroHPC and EIMIN, October 2025) against personalised medicine, cybersecurity, industrial automation, energy and the green transition (Vilnius University, December 2026); defence mentioned once in secondary reporting of the signing, not in the primary sector lists.
+
+- Baltic position: only Baltic state selected to host a dedicated EuroHPC AI Factory, and the only AI factory of this scale in the Baltic States in EIMIN wording; Estonia participates in Finland's LUMI AI Factory; Latvia's AIFA-LAT antenna is linked to the LUMI AI Factory in Finland; no Lithuanian antenna is listed among the 13 antennas.
+
+- Existing base: Vilnius University HPC experience at the Information Technology Open Access Centre of the Faculty of Mathematics and Informatics and the HPC Saulėtekis infrastructure of the Faculty of Physics; Saulėtekis published as a BullSequana X1000 cluster with up to 143 compute nodes per task, 64 cores and 376 GB RAM per node, 100 Gbps InfiniBand, 46 TB and 289 TB file systems, two GPU nodes with 4 Tesla V100 cards each, SLURM queues; whether LitAI users get interim access to it is unpublished.
+
+- Federation and gigafactory: member of the 19-factory network; stated synergies with Polish HPC and quantum sites; separately, Lithuania joined a joint proposal with Poland for an AI Gigafactory (joint procurement agreement signed 7 July 2026 in secondary reporting), stated to complement LitAI, contingent on a Polish business-led consortium winning EU funding, so not a confirmed investment and not part of the EUR 130 million.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a dedicated national factory where the other Baltic states joined or antennad into LUMI; a university-coordinated eleven-member consortium spanning academia, data agencies, the state data-centre operator and industrial associations; two-programme funding anatomy, Digital Europe for the machine and Horizon Europe for the services, each state-matched; hosting in the Tier III VDC3 state hall with PUE at most 1.2 and district-heating heat recovery; and countable outputs, about 90 open downloadable models by 2030 with user, trainee and jobs targets. Limits and tradeoffs: the anchor does not exist yet and no specification, vendor, performance, quota or price is published, so EUR 100 million buys an unknown quantity of 2028 compute; operations start in 2028, over two years after selection, leaving interim access unpublished; economic-return claims shrank from up to EUR 360 million to about EUR 250 million combined between vintages and remain ministry estimates; sector and consortium rosters shifted between selection and funding wording; and the Polish gigafactory complement is contingent, not funded. Lineage: descends from Vilnius University's Saulėtekis HPC and open-access centre, from the VDC3 state data centre programme, and from the EuroHPC factory waves of December 2024 and March 2025; it points forward to Polish HPC and quantum synergies and a possible AI Gigafactory complement. One-line summary: LitAI is Lithuania's national AI Factory, an eleven-member one-stop shop around an as-yet-unspecified AI supercomputer in the VDC3 state data centre, the Baltic states' only dedicated factory.
+
+**Honesty / disputes**
+
+Honesty and disputes: name variants LitAI, LitAI Factory and LitAi all appear in primary sources, as do Telecentras and LRTC for the host operator. Money scopes are kept separate: about EUR 130 million total, almost EUR 65 million state and the remainder EU with 50 percent EU co-financing at selection, about EUR 100 million machine against about EUR 30 million factory, and a secondary about-half-for-GPUs wording that matches neither line exactly. Economic returns disagree by vintage, up to EUR 360 million in October 2025 against about EUR 100 million saved plus about EUR 150 million benefit in December 2026. Sector lists vary (digital health and smart industry against personalised medicine and industrial automation) and the consortium roster grew from seven named plus affiliated partners to eleven named. Announcement dates vary across 9 and 10 October 2025, and the Commission calls the October 2025 round a launch where EuroHPC says selection. No CORDIS grant record or grant number was found in searches, unlike some sibling factories. Vendor, accelerator type and count, performance, scheduler, quotas and prices are unpublished, stated plainly rather than invented; secondary gigafactory contribution figures are unverifiable in primary sources read and are not adopted.
+
+**Fact records**
+
+107 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 79, 'unverifiable': 18}); primary sources EuroHPC JU selection release, Lithuania page, AI Factories and Antennas pages, European Commission AI Factories page, EIMIN selection release, Vilnius University funding release, lithuania.lt report, Telecentras VDC3 release and Vilnius University Saulėtekis page; disputes on sector lists, consortium roster, economic-return vintages, exact-vs-about money wording, announcement dates and GPU-share scope kept with both sources; secondary five-years, defence, gigafactory and contribution claims unverifiable and not adopted as LitAI facts.
