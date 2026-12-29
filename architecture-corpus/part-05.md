@@ -40344,3 +40344,4813 @@ Honesty and disputes: name variants LitAI, LitAI Factory and LitAi all appear in
 **Fact records**
 
 107 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 79, 'unverifiable': 18}); primary sources EuroHPC JU selection release, Lithuania page, AI Factories and Antennas pages, European Commission AI Factories page, EIMIN selection release, Vilnius University funding release, lithuania.lt report, Telecentras VDC3 release and Vilnius University Saulėtekis page; disputes on sector lists, consortium roster, economic-return vintages, exact-vs-about money wording, announcement dates and GPU-share scope kept with both sources; secondary five-years, defence, gigafactory and contribution claims unverifiable and not adopted as LitAI facts.
+
+### NLAIF — Netherlands' EuroHPC AI Factory: Sensitive-Data One-Stop Shop, Niemeyer Expertise Centre and Eurofiber-Hosted Groningen Supercomputer (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+NLAIF, the Dutch AI Factory (Nederlandse AI-fabriek), is the Netherlands' national EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Czechia, Lithuania, Poland, Romania and Spain, after seven first-round and six second-round factories brought the network to 19 (see the wiki entries CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025) and LitAI — Lithuania's EuroHPC AI Factory: Vilnius University One-Stop Shop and VDC3-Hosted AI Supercomputer (selected 2025), its third-wave siblings; sibling third-wave factories Gaia AI, RO AI and 1HealthAI have no entries yet, and no Dutch HPC entry existed in this wiki before this one). It is led by the Dutch AI Factory foundation — named the AIFNL Foundation by EuroHPC JU at selection and Stichting Nederlandse AI-fabriek / Stichting NLAIF in Dutch sources — with a consortium of SURF, Samenwerking Noord, TNO and AIC4NL, the Dutch AI Coalition. The factory has two physical halves in Groningen: an expertise centre in the former Niemeyer tobacco factory, planned to start in April 2026 and already supporting first projects by September 2026, and a newly acquired AI-optimised supercomputer to be installed in 2027 at Eurofiber's existing data centre on the Zernike Campus and fully operational by early 2028. Its signature is sensitive data: EuroHPC JU puts special emphasis on health information and IP-protected datasets, on secure, scalable, EU-regulation-compliant infrastructure, with healthcare, safety and agriculture named at selection. The money is about EUR 200 million in headline terms — EUR 70 million EuroHPC, EUR 70 million Dutch government and EUR 60 million Nij Begun regional funds at announcement, refined in the December 2025 parliamentary letter to EUR 202.635 million (EUR 71.7 million EuroHPC JU, EUR 70.935 million from six ministries, EUR 60 million regional). The machine itself is a EUR 64.1 million EuroHPC procurement; vendor, accelerator type and count, performance, interconnect, memory and storage are unpublished in primary sources read, and a secondary figure of about 1,800 GPUs is not adopted.
+
+Why it matters: NLAIF is the factory as regional-repair instrument as much as compute. A third of its headline budget is Nij Begun money — the Groningen and North Drenthe recovery programme after gas-extraction earthquakes — and 23 percent of the compute and expertise effort is contractually reserved for the north, so a European sovereignty programme is simultaneously a northern-Netherlands industrial policy. It is also the sensitive-data factory: where siblings sell raw training capacity, NLAIF's stated edge is handling health and IP-protected data compliantly, the bottleneck that keeps Dutch hospitals, manufacturers and government off foreign platforms. And it shows the factory model's discipline: the Netherlands took the EUR 200 million pre-competitive factory, with half its capacity federated to Europe, while explicitly refusing the far larger gigafactory commitment in March 2026 for lack of budget room. The honest caveat is that as of late 2026 the architecture is a budget, two Groningen buildings, a consortium and an access ladder: the silicon is still in procurement, its size unpublished, for an early-2028 start that has already slipped about a year from the first 2027 promise.
+
+**Building blocks**
+
+- Anchor AI supercomputer (in procurement): Newly acquired AI-optimised supercomputer, owned by EuroHPC JU, single EUR 64.1 million contract for acquisition, delivery, installation and maintenance; installed 2027 at Eurofiber Zernike, fully operational early 2028; vendor, accelerator type/count, performance, interconnect, memory, storage unpublished.
+
+- Eurofiber Zernike host data centre: Existing Eurofiber data centre on the Zernike Campus in Groningen, awarded the hosting tender in September 2026; already grid-integrated (no added congestion in SURF wording), virtually all waste heat to WarmteStad, no surface or drinking water for cooling.
+
+- Niemeyer expertise centre: The human half in the former Niemeyer tobacco factory in Groningen: scoping, software parallelisation, data preparation, training and application support, running before the machine and routing users to other European factories meanwhile.
+
+- Foundation-led five-member consortium: Dutch AI Factory foundation leading SURF (supercomputer management), AIC4NL (national ecosystem and calls), Samenwerking Noord (regional anchoring and northern calls) and TNO (expertise centre, responsible AI); five-year project.
+
+- Sensitive-data and secure-processing layer: Secure, scalable, EU-regulation-compliant infrastructure for health and IP-protected data: secure processing environments and confidential computing are procurement criteria; SURF sensitive-data experience is the stated base.
+
+- Ruled capacity split and access tiers: Half the capacity for other European countries, 23 percent northern Netherlands, 27 percent rest of the country; Playground / Fast Lane / Large Scale GPU-hour tiers through EuroHPC calls, free subject to European funding rules.
+
+- Sector lines: Healthcare, safety and agriculture at selection; Dutch sources widen to energy, mobility, manufacturing, agri-food, precision agriculture and hospital-data analysis, with defence among the six funding ministries.
+
+- EuroHPC federation, no gigafactory: One of 19 AI Factories with 13 antennas; interim Dutch access to factories already running in Europe; cabinet declined AI-gigafactory co-funding in March 2026, keeping NLAIF the national public anchor.
+
+**The piece that makes it special**
+
+The piece that makes NLAIF special is that sovereignty, sensitive data and regional repair are wired into the allocation rules, not just the brochure. The Netherlands did not simply buy training capacity: it accepted a machine half of whose capacity belongs to other European countries, reserved 23 percent of compute and expertise for the earthquake-damaged north that co-funded it through Nij Begun, split the factory across a former tobacco factory (people) and an existing commercial data centre (silicon) in the same city, and made compliant handling of health and IP-protected data the headline capability. Compare its third-wave siblings: CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025) anchors on an existing supercomputing centre's lineage, and LitAI — Lithuania's EuroHPC AI Factory: Vilnius University One-Stop Shop and VDC3-Hosted AI Supercomputer (selected 2025) buys national scale through a university and a state data centre; NLAIF instead federates by rule and differentiates on data trust. The same discipline shows in what it refused: no gigafactory commitment when the budget had no room.
+
+**The architecture**
+
+The architecture is a two-site, one-stop-shop factory wrapped around an unbought machine. A start-up, innovative SME, researcher, education institution or public body enters through the expertise centre at Niemeyer; consortium experts scope the problem, help parallelise software and prepare data under sensitive-data rules, and the work runs first on other European AI Factories through regular EuroHPC calls — Playground up to 5,000 GPU-hours, Fast Lane 5,000 to 50,000, Large Scale above 50,000 — then on the Groningen machine once it is installed at Eurofiber Zernike in 2027 and fully operational in early 2028. Capacity is split by rule, not by market: half for other European countries, 23 percent of the total for the northern Netherlands, 27 percent for the rest of the country, with EuroHPC calls and Dutch open calls dividing time equally in TNO's wording. The factory is explicitly pre-competitive research, development and testing: once a model is ready for commercial production it must move to commercial infrastructure, and the hardware stays in European ownership, not resold to commercial parties. SURF, operator of the national Snellius supercomputer in Amsterdam, manages the machine; the CORDIS ecosystem action (grant 101314093) connects it to distributed data sources including the common European Data Spaces. Sector work targets health data, precision agriculture, energy, safety, mobility and manufacturing, with defence among the funding ministries.
+
+**How work flows through it**
+
+- Enter: A start-up, innovative SME, researcher, education institution or public body approaches the Niemeyer expertise centre; the focus is organisations developing concrete AI applications, especially innovative SMEs.
+
+- Scope: Consortium experts scope the problem and the data: sensitive health or IP-protected datasets are prepared under EU-compliant, secure-processing rules before any training run.
+
+- Prepare: The centre helps parallelise software, scale the project to EuroHPC level and accustom the team to HPC working, the stated technical groundwork for first-time users.
+
+- Apply: Compute is requested through regular EuroHPC calls in three tiers: Playground up to 5,000 GPU-hours within days, Fast Lane 5,000 to 50,000 every two months, Large Scale above 50,000 with rigorous review; free subject to European funding rules.
+
+- Run: Until early 2028 the work runs on other European AI Factories already operating; then on the Groningen machine at Eurofiber Zernike, inside the 50 / 23 / 27 capacity split.
+
+- Graduate: The factory is pre-competitive research, development and testing: once a model is ready for commercial production it transfers to commercial infrastructure, and knowledge is shared through open publication and community events.
+
+**Inside the signature blocks (Level-2)**
+
+#### Anchor supercomputer and Eurofiber host: procurement envelope, hall and rules
+
+**Internal organisation:** The compute block is an existing hall plus an unbought machine plus a rulebook. Eurofiber's Zernike Campus data centre in Groningen won the hosting tender announced 21 September 2026; it is already integrated into the electricity grid, reuses virtually all waste heat through WarmteStad and uses no surface or drinking water for cooling. The machine is a single EuroHPC JU contract (estimated EUR 64,100,000; requests to participate closed 30 April 2026) covering acquisition, delivery, installation and hardware and software maintenance, judged on performance/TCO, usability, versatility, security including secure processing environments, reliability and energy efficiency. It will be owned by EuroHPC JU and managed by the foundation consortium, with SURF offering supercomputer management — the same operator as Snellius, the national supercomputer in Amsterdam. AIC4NL describes high-end GPUs interconnected to function as a single large computer, without type or count; secondary reporting of about 1,800 GPUs, a 25-metre-pool footprint, 2-3 MW and 2,000 heated homes is not in primary sources read and is not adopted. Installation is in 2027, full operation early 2028, slipped from full capacity in 2027 at announcement.
+
+**Trace:** EuroHPC JU runs the competitive procurement with the consortium; prospective contractors must show proven supercomputer delivery in comparable environments. Award and install: A single contract is awarded for acquisition, delivery, installation and maintenance; the system is installed at Eurofiber Zernike during 2027. Accept: The machine becomes fully operational by early 2028 in SURF and parliamentary wording, the date users can plan against. Allocate: Capacity is divided by rule: half to other European countries, 23 percent to the northern Netherlands, 27 percent to the rest, through EuroHPC and Dutch open calls. Operate: SURF manages the system inside the five-year project; waste heat flows to WarmteStad and the existing grid connection avoids added congestion.
+
+**Bottleneck relieved / created:** Relieves the absence of domestic, compliant training capacity that pushes Dutch health, manufacturing and government workloads to foreign platforms. Creates a procurement bottleneck: a fixed EUR 64.1 million envelope in a rising accelerator market, a year of timeline slip already, and half the resulting capacity federated away by design.
+
+**Governing numbers:** EUR 64,100,000 estimated procurement value; closing 30 April 2026 16:00 CET for requests to participate; installation 2027; fully operational early 2028; capacity 50 / 23 / 27 percent; vendor, accelerator count, performance, interconnect, memory, storage and power unpublished in primary sources read.
+
+**Sources:** EuroHPC JU selection release 2025-10-10 and NLAIF procurement page; SURF releases 2025-10-10 and 2026-09-21; parliamentary letters 2025-12-19 (nr. 1451), 2026-03-31 (nr. 1499) and 2026-07-01 (nr. 1538); AIC4NL update 2026-04-28.
+
+#### Niemeyer expertise centre and one-stop-shop access layer
+
+**Internal organisation:** The service block is a foundation-led consortium operating from the former Niemeyer factory in Groningen. Roles are explicit: the foundation leads; SURF manages the supercomputer; AIC4NL orchestrates the national ecosystem and national call definition and evaluation; Samenwerking Noord does the same regionally for the north, plus usage mobilisation, outreach, onboarding and feedback; TNO contributes expertise-centre depth on responsible AI, compliance, security and data sharing. A supervisory board was appointed in early 2026 and a two-person executive team was being recruited; Samenwerking Noord later reported a general director starting 11 January 2027. The centre was planned to start in April 2026, was to make a mid-2026 start in the July 2026 parliamentary wording, and was supporting first projects by September 2026, mainly by linking them to other European factories. Access is tiered by GPU-hours and free subject to European funding rules; the CORDIS ecosystem action connects distributed data sources including the common European Data Spaces.
+
+**Trace:** An SME, researcher or public body enters through the one-stop shop; primary target groups are entrepreneurs (SMEs), government, research and education institutions. Scope and prepare: Experts scope the use case, prepare sensitive data compliantly, parallelise software and scale the project toward EuroHPC level. Apply in a tier: Playground (up to 5,000 GPU-hours, days, no consortium needed), Fast Lane (5,000-50,000, two-monthly rounds, reasoned plan) or Large Scale (over 50,000, rigorous review, often consortia). Run federated, then local: Work runs on European factories already operating until the Groningen machine is fully operational in early 2028. Share and graduate: Knowledge is shared via open publications and community events; commercially ready models move to commercial infrastructure.
+
+**Bottleneck relieved / created:** Relieves the expertise and access bottleneck: Dutch SMEs and public bodies gain a guided, free-at-point-of-use path to European compute before any Dutch silicon exists. Creates a throughput bottleneck of human review and guidance — tier reviews, call evaluation and onboarding scale with staff, and 23 percent of that effort is reserved for the north.
+
+**Governing numbers:** Playground up to 5,000 GPU-hours; Fast Lane 5,000-50,000 GPU-hours, review rounds every two months; Large Scale over 50,000 GPU-hours; four access tracks in the factory's own early wording including AI for Science; five-year project; 23 percent of expertise effort for the north; user, model and training targets unpublished in primary sources read.
+
+**Sources:** EuroHPC JU AI Factories page (updated 2026-03-11); AIC4NL update 2026-04-28; TNO AI Factory page; Samenwerking Noord releases 2025-10-20 and 2026 archive; NLAIF preparation note (2026, crawled 2026-03-30); CORDIS grant 101314093.
+
+**Down to the primitives (Level-3)**
+
+#### Anchor supercomputer and Eurofiber host, down to primitives
+
+The anchor publishes a budget, a hall and criteria, not a configuration, so these primitives name the machinery such a system requires; parameters are given only where primary sources publish them and are otherwise stated as unpublished.
+
+- Accelerator array: High-end GPUs interconnected as one large computer in AIC4NL wording; type and count unpublished, secondary about-1,800 figure not adopted.
+
+- Interconnect fabric: Carries model-parallel and data-parallel traffic between accelerators; topology and bandwidth unpublished.
+
+- Host processors and memory: Feed accelerators and stage sensitive datasets; core counts and memory unpublished.
+
+- Storage and data staging: Storage capacity and high-speed connectivity are promised at selection; capacities and tiers unpublished.
+
+- Secure processing environment: Isolation primitive for health and IP-protected data, named as a procurement criterion; mechanism unpublished.
+
+- Job scheduler and queues: Implements the Playground / Fast Lane / Large Scale tiers and the 50 / 23 / 27 capacity split as admission control; software unpublished.
+
+- Power and cooling plant: Existing grid integration, no surface or drinking water cooling, virtually all waste heat to WarmteStad; megawatts unpublished in primary sources read.
+
+- Operations and maintenance: Single contract covers hardware and software maintenance; service levels unpublished in sources read.
+
+Primitive vocabulary is shared with the wiki Basic blocks primer; no depth, width or port parameter is claimed for NLAIF beyond the published budget, dates and capacity split.
+
+#### Expertise centre and access layer, down to primitives
+
+The service layer decomposes into organisational primitives that behave like queues, arbiters and registers; parameters are the published tier thresholds and shares.
+
+- Intake queue: One-stop-shop entry for SMEs, researchers, education and government; queue depth and staffing unpublished.
+
+- Scoping and data-preparation stage: Turns a use case plus sensitive dataset into a compliant, parallelised workload; throughput unpublished.
+
+- Tier arbiter: Playground / Fast Lane / Large Scale admission by GPU-hour size: 5,000 and 50,000 GPU-hour thresholds, two-monthly Fast Lane rounds.
+
+- Capacity register: The 50 / 23 / 27 split and the 23 percent northern expertise share, accounted against EuroHPC and Dutch calls.
+
+- Federation router: Routes Dutch projects to European factories already operating until early 2028, and European users into half of NLAIF capacity thereafter.
+
+- Data-space connector: Links distributed data sources including common European Data Spaces per CORDIS; interfaces unpublished.
+
+- Training and community channel: Skills development, open publications and community events; participant targets unpublished.
+
+- Graduation gate: Pre-competitive boundary: commercially ready models transfer to commercial infrastructure; criteria unpublished.
+
+These are service primitives, not circuits; they are named in the shared vocabulary so the access machinery compares with sibling factories.
+
+**Down to the gates (Level-4)**
+
+#### Anchor supercomputer and Eurofiber host, down to the gates
+
+Gate-level decomposition is generic textbook construction, labelled textbook-standard; NLAIF publishes no silicon, board or scheduler-hardware internals and its vendor is not yet selected, so nothing here is a fact about the specific machine.
+
+- Accelerator multiply-accumulate array: Textbook-standard: multiplier arrays feeding adder trees, built from full adders (two half adders: XOR/AND/OR gates) and pipeline registers of cross-coupled latch stages.
+
+- On-chip SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes (transmission gates, 2 transistors per input leg) and sense amplifiers.
+
+- Register files and queues: Textbook-standard: flip-flop arrays (D flip-flop about 20-28 transistors in a standard-cell library) with pointer counters and full/empty comparators forming FIFOs.
+
+- Interconnect switches: Textbook-standard: crossbars of transmission-gate muxes with arbiters built from priority encoders, comparators and FSM controllers.
+
+- Address translation and protection: Textbook-standard: CAM/TCAM cells (SRAM cell plus XOR match logic on a matchline) underpinning the isolation a secure processing environment requires; NLAIF mechanism unpublished.
+
+- Clock and reset distribution: Textbook-standard: buffer trees and synchronisers of latch stages; NLAIF clocking unpublished.
+
+- Power delivery and cooling control: Textbook-standard: comparator-and-counter control loops driving regulators and pumps; NLAIF plant parameters unpublished beyond heat reuse and water-free cooling.
+
+- Error detection and correction: Textbook-standard: XOR-tree parity and ECC checkers over SRAM and links; NLAIF scheme unpublished.
+
+Transistor counts are textbook-standard leaf-cell figures from the Basic blocks primer, not NLAIF specifications.
+
+#### Expertise centre and access layer, down to the gates
+
+The service layer has no published gate structure; its computing substrate decomposes generically, labelled textbook-standard, and its human stages bottom out at decisions, not transistors.
+
+- Application portal servers: Textbook-standard: processors whose register files, SRAM caches (6T cells, decoders, sense amplifiers) and ALUs (full-adder trees) run the intake queue.
+
+- Review workflow state machines: Textbook-standard: FSM controllers in software over database records; tier thresholds 5,000 and 50,000 GPU-hours are comparators against requested size.
+
+- Capacity accounting counters: Textbook-standard: counters and comparators enforcing the 50 / 23 / 27 split, implemented in scheduler software on generic servers.
+
+- Identity and access control: Textbook-standard: CAM-like match logic and cryptographic primitives (XOR, AND, rotation by barrel shifters) in generic hardware; NLAIF scheme unpublished.
+
+- Data-space connectors: Textbook-standard: network interfaces with FIFO queues, muxes and credit counters; NLAIF interfaces unpublished.
+
+- Training platforms: Textbook-standard: generic server and accelerator primitives as above; no NLAIF-specific structure published.
+
+- Human review stages: Not decomposable to gates: scoping, evaluation and onboarding are expert decisions, the deliberate human primitive of the factory model.
+
+- Governance registers: Supervisory board and foundation statutes act as the configuration registers of the system; no circuit analogue is claimed.
+
+Labelling is explicit: generic textbook construction for the substrate, organisational primitives for the human layer, nothing presented as NLAIF silicon fact.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories and 13 antennas in the network
+
+- Lead and consortium: Dutch AI Factory foundation (AIFNL Foundation in EuroHPC wording; Stichting Nederlandse AI-fabriek / Stichting NLAIF in Dutch sources) leading SURF, Samenwerking Noord, TNO and AIC4NL; five-year project duration per Samenwerking Noord
+
+- Headline budget EUR 200 million: EUR 70 million EuroHPC JU, EUR 70 million Dutch government, EUR 60 million Nij Begun (Groningen / North Drenthe Economic Agenda)
+
+- Refined budget EUR 202.635 million (December 2025 parliamentary letter): EUR 71.7 million EuroHPC JU plus EUR 130.935 million state and region; state EUR 70.935 million across six ministries (Economic Affairs 31, Defence 30, Education 3.935, Interior 2, Agriculture 2, Health 2), region EUR 60 million
+
+- Anchor machine procurement: single EuroHPC JU contract, estimated total value EUR 64,100,000, requests to participate closing 30 April 2026 16:00 CET; machine owned by EuroHPC JU, managed by the foundation consortium
+
+- Hardware unpublished: vendor, accelerator type and count, performance, interconnect, memory, storage and power not in primary sources read; secondary about-1,800-GPU figure not adopted
+
+- Expertise centre: former Niemeyer factory, Groningen; planned start April 2026, supporting first projects and applications to other European factories by September 2026
+
+- Supercomputer host: Eurofiber existing data centre, Zernike Campus, Groningen, awarded September 2026; installation 2027, fully operational early 2028 (slipped from full capacity in 2027 at announcement)
+
+- Host sustainability: virtually all waste heat reused via WarmteStad, no surface or drinking water for cooling, existing grid integration so no additional grid congestion (SURF wording)
+
+- Capacity split: 50 percent other European countries, 23 percent northern Netherlands, 27 percent rest of the Netherlands; 23 percent of expertise-centre effort also reserved for the north
+
+- Access tiers via EuroHPC calls: Playground up to 5,000 GPU-hours, Fast Lane 5,000-50,000 reviewed every two months, Large Scale over 50,000; free in all categories subject to European funding rules
+
+- CORDIS ecosystem grant 101314093 (Netherlands AI Factory, building on Netherlands EuroHPC AI Facility); its budget and dates are not in the CORDIS text read and secondary figures are not adopted; no AI gigafactory co-funding commitment (cabinet position 31 March 2026)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: sensitive-data-first positioning (health and IP-protected datasets on compliant infrastructure); regional repair wired into allocation (Nij Begun co-funding, 23 percent northern share of compute and expertise); two-site Groningen split between Niemeyer people and Eurofiber silicon; federation by rule (half the capacity European, interim access abroad) paired with refusal of the gigafactory tier. Limits and tradeoffs: the machine is unbought inside a fixed EUR 64.1 million envelope while accelerator prices rise, so final size is genuinely unknown; the start slipped from 2027 to early 2028; half the capacity is not Dutch to allocate; pre-competitive rules force successful users to graduate to commercial infrastructure; and no user, model or training targets are published to judge uptake against. Lineage: NLAIF descends from SURF's national-supercomputer line (Snellius in Amsterdam, no wiki entry yet) and the EuroHPC factory programme's third wave alongside CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025) and LitAI — Lithuania's EuroHPC AI Factory: Vilnius University One-Stop Shop and VDC3-Hosted AI Supercomputer (selected 2025); it complements rather than replaces Snellius and European capacity, and its gigafactory non-bid marks the boundary the Netherlands drew between public factory and market frontier compute. One-line summary: a EUR 200 million sensitive-data factory in Groningen whose rules — half European, a quarter northern, pre-competitive — are as much the architecture as its unbought supercomputer.
+
+**Honesty / disputes**
+
+Honesty and disputes: names vary by source — NLAIF, Dutch AI Factory, Nederlandse AI-fabriek, and the lead foundation as AIFNL Foundation (EuroHPC), Stichting Nederlandse AI-fabriek and Stichting NLAIF (Dutch sources); all are kept. Money scopes are kept separate: EUR 200 million headline (70/70/60) against EUR 202.635 million refined (71.7 EuroHPC, 70.935 state, 60 regional), EUR 64.1 million machine procurement inside it, and CORDIS ecosystem grant 101314093 whose budget and dates are absent from the CORDIS text read, so secondary figures (about EUR 14.1 million total, EUR 7.05 million EU, July 2026-June 2029) are recorded unverifiable and not adopted or added. Timeline slipped: full capacity in 2027 at announcement, fully operational early 2028 later; expertise-centre start April 2026 planned, mid-2026 in July 2026 wording, supporting projects by September 2026. Hardware is unpublished in primary sources: the about-1,800-GPU, pool-footprint, megawatt and 2,000-homes figures are secondary only, and one secondary source warns earlier GPU numbers no longer hold as prices rose. Sector lists differ by source and date. Access wording differs: three tiers in AIC4NL, four tracks including AI for Science in the factory's own note. No antenna is attached to NLAIF in sources read.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 82, 'unverifiable': 11}); primary EuroHPC/SURF/government/consortium sources, secondary claims labelled.
+
+### RO AI — Romania's EuroHPC AI Factory: ICI Bucharest-Hosted AI Supercomputer and SME Innovator One-Stop Shop (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+RO AI Factory, the Romanian EuroHPC AI Factory at ICI Bucharest, is Romania's national EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Czechia, Lithuania, the Netherlands, Poland and Spain, after seven first-round and six second-round factories brought the network to 19 factories and 13 antennas (see the wiki entries CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025), LitAI — Lithuania's EuroHPC AI Factory: Vilnius University One-Stop Shop and VDC3-Hosted AI Supercomputer (selected 2025) and NLAIF — Netherlands' EuroHPC AI Factory: Sensitive-Data One-Stop Shop, Niemeyer Expertise Centre and Eurofiber-Hosted Groningen Supercomputer (selected 2025), its third-wave siblings; sibling third-wave factories Gaia AI and 1HealthAI have no entries yet, and no Romanian HPC entry existed in this wiki before this one). It is hosted and co-coordinated in Bucharest by the National Institute for Research and Development in Informatics, ICI Bucharest, with the National University of Science and Technology POLITEHNICA Bucharest, and a consortium of the Technical University of Cluj-Napoca (UTCN), the National Institute of Research and Development for Biological Sciences (INCDSB), the Transilvania IT Association (ATIT), the Mihai Draganescu Research Institute for Artificial Intelligence (ICIA), the National Council of Small and Medium Sized Private Enterprises in Romania (CNIPMMR) and the Romanian Digital Innovation Hubs Association (RoDIH) — eight institutions in all. Its stated mission is the sharpest SME formulation in the third wave: transform SMEs from passive technology adopters into active AI innovators, by prioritising services, training and infrastructural access. The factory aims to acquire and deploy an AI-optimised supercomputer at the ICI Bucharest data centre, wrapped in HPC access, AI model development and training support, data-space hosting, algorithm libraries and tools for responsible and trustworthy AI, aimed first at manufacturing and industry, cybersecurity, life sciences, digital public services and autonomous systems. Implementation of the service project (grant 101314645) began on 1 September 2026 and the factory is expected to become operational by the end of 2027. The money must be read in separate scopes: ICI's director general put the total estimated budget at EUR 50 million covering hardware and software acquisition, implementation and five years of operation, with services, training and start-up support over a three-year contractual period; the CORDIS ecosystem grant's net EU contributions sum to EUR 4.0 million across the eight partners, and secondary reports put that service project at EUR 8 million total, half EU — a different, smaller scope that must not be added to or confused with the EUR 50 million headline. No EuroHPC machine procurement page, vendor, accelerator type or count, interconnect, memory, storage or power figure was found in the primary sources read; the one performance number in circulation, a theoretical peak exceeding 5 exaFLOPS in AI operations, comes from the host director's interview and is recorded as a claim, not a specification.
+
+Why it matters: RO AI is Romania's first national AI infrastructure and its entry ticket into the EuroHPC factory network as a host rather than only a partner — Romania already sat in the BSC AI Factory consortium, but the machine, the data spaces and the service portfolio will now be in Bucharest. For a country whose firms are described by the project itself as passive technology adopters, the design bet is that compute alone changes nothing: the factory pairs the supercomputer with training, mentoring, algorithm libraries, an accelerator and regional offices, and puts the SME council inside the governance. It is also a sovereignty play: confidential-data applications running on national infrastructure instead of external services, with a human final decision over autonomous agents. The honest caveat is scale and proof: the EUR 50 million headline and the over-5-exaFLOPS claim rest on the host director's interview, no procurement or hardware specification has been published in the sources read, and what fully operational by the end of 2027 means in capacity, access rules and user cost is not yet defined publicly.
+
+**Building blocks**
+
+- Anchor AI supercomputer (to be acquired): AI-optimised EuroHPC-class system for AI workloads, advanced modelling and foundation/LLM training, to be acquired and deployed at ICI Bucharest; vendor, accelerator type/count, interconnect, memory, storage and power unpublished; over 5 exaFLOPS theoretical AI peak is a host-director interview claim, not a specification.
+
+- ICI Bucharest host data centre: Existing enterprise-grade critical-systems facility in Bucharest: dedicated high-density space, redundant power, liquid and air cooling, climate control, monitoring, physical security; RoEduNet connection to GEANT with bandwidth-expansion possibility; power and cooling upgrades under way.
+
+- Eight-institution consortium: ICI Bucharest hosting entity and POLITEHNICA Bucharest co-coordinator, with UTCN, INCDSB, Transilvania IT, ICIA, CNIPMMR and RoDIH; universities for skills, institutes for life-science and data-modelling applications, associations for the private-sector, start-up and SME connection.
+
+- One-stop-shop service portfolio: HPC access, AI model development and training support, data infrastructures and federated data-space management, algorithm libraries and reusable software repositories, responsible/trustworthy AI tools, plus user assistance, consulting and mentoring.
+
+- Skills and start-up layer: National AI Training and Skills Development Programme for students, professionals and policymakers; AI Start-up Accelerator and Incubation Network with mentorship, expertise access and co-working facilities for entrepreneurship and technology transfer.
+
+- Regional access layer (Cluj-Napoca): Transilvania IT coordinates North-West activities for SMEs and public institutions, building on nine years of the TEDIHT hub, TEDIHT 2.0 and the Regional AI Office in Transilvania as a regional access point to the Bucharest infrastructure.
+
+- Sector lines and confidential data: Manufacturing and industry, cybersecurity, life sciences, digital public services and autonomous systems; confidential-data applications on national infrastructure, data sovereignty and a human final decision over autonomous agents stressed by the host.
+
+- EuroHPC federation, no antenna: One of 19 AI Factories with 13 antennas; Romania already a partner in the first-wave BSC AI Factory consortium with Portugal and Turkiye; no RO AI antenna found; the separate AI gigafactory programme is not part of RO AI.
+
+**The piece that makes it special**
+
+The piece that makes RO AI special is the adopter-to-innovator mandate built into the consortium itself. EuroHPC's selection text gives Romania the sharpest SME formulation of the third wave — transform SMEs from passive technology adopters into active AI innovators — and the governance matches the slogan: the National Council of Small and Medium Sized Private Enterprises and the Romanian Digital Innovation Hubs Association are consortium members with funded shares, Transilvania IT runs a regional front door in Cluj-Napoca, and the CORDIS portfolio adds a national skills programme and a start-up accelerator with co-working around the machine. Where sibling factories are defined by a site or a data class, RO AI is defined by a conversion: firms that buy technology becoming firms that build it, with the supercomputer as the shared instrument. The second special piece is the split leadership — an informatics institute hosts and operates the hardware while the country's largest technical university co-coordinates the service portfolio — which is also its main ambiguity, since sources variously call ICI national coordinator, hosting entity, or one of two co-coordinators, and CORDIS lists ICI as coordinator while POLITEHNICA holds the largest EU share.
+
+**The architecture**
+
+The architecture is a hosted machine wrapped in a national service ecosystem, federated into Europe. A start-up, SME, researcher, technology company or public institution enters through the consortium — nationally through ICI and POLITEHNICA, regionally through Transilvania IT and the digital innovation hubs, or through the SME council — and is scoped by consortium experts before it ever touches the machine. Data is prepared into the factory's data infrastructures and federated data spaces; models are built from its algorithm libraries and reusable software repositories with development and training support; large training and modelling runs execute on the AI-optimised supercomputer in the ICI data centre, reached over RoEduNet and GEANT; responsible and trustworthy AI tools, consulting and mentoring run alongside, and the accelerator and skills programme convert one-off projects into companies and trained staff. Access is envisaged through calls for projects and proposals or subscription-based models depending on user category, while the wider EuroHPC factory network offers free customised support to SMEs and start-ups; RO AI's own prices, quotas and capacity split are unpublished. Implementation is phased: hosting preparation and hardware installation first, then service integration and connection to national and European infrastructures, operational by the end of 2027 with services expanding progressively.
+
+**How work flows through it**
+
+- Enter: A start-up, SME, researcher, technology company or public institution approaches the factory nationally through ICI/POLITEHNICA, regionally through Transilvania IT and the innovation hubs, or via the SME council; particular attention is promised to start-ups and SMEs.
+
+- Scope: Consortium experts scope the problem with consulting and mentoring, checking whether the need is compute, data, skills or product validation, and which sector line and partner owns it.
+
+- Prepare: Data is prepared into the factory's data infrastructures and federated data spaces; models start from algorithm libraries and reusable software repositories with development support.
+
+- Apply: Access to compute is envisaged through calls for projects and proposals or subscription-based models depending on user category; RO AI prices, quotas and review cadence are unpublished, while the EuroHPC network advertises free customised SME/start-up support.
+
+- Run: Training, modelling and validation execute on the AI-optimised supercomputer in the ICI Bucharest data centre, reached over RoEduNet/GEANT, with trustworthy-AI tools and confidential-data handling alongside.
+
+- Graduate: Results feed the accelerator and incubation network, the national skills programme and regional adoption work, converting a compute allocation into a product, a company capability or a public service.
+
+**Inside the signature blocks (Level-2)**
+
+#### Anchor supercomputer and ICI host: claimed machine, real hall
+
+**Internal organisation:** Internally this block is two unlike halves. The hall is described concretely by the host: an existing ICI Bucharest data centre for critical systems, a dedicated space equipped for high-density hardware, redundant power supply, modern liquid- and air-cooling, climate control, monitoring and physical security, RoEduNet connectivity to GEANT with bandwidth-expansion possibility, and power and cooling capacity upgrades in parallel. The machine inside it is, in primary sources, a mission statement: EuroHPC says the factory aims to acquire and deploy an AI-optimised supercomputer; ICI says it will host the HPC infrastructure and provide technical and operational support for installation, integration and operation; the director's interview adds EuroHPC-class, foundation/LLM training, and a theoretical peak exceeding 5 exaFLOPS in AI operations. No procurement notice, vendor, accelerator, interconnect, memory, storage, power or scheduler specification was found, so sub-blocks beyond hall, network edge and operations team cannot be named without inventing them.
+
+**Trace:** A validated SME training job and its dataset reach ICI over RoEduNet/GEANT or the factory data spaces; ingress bandwidth and data-staging rules are unpublished. Stage: Data is placed in the factory data infrastructure; storage tiers, capacity and file/object interfaces are unpublished. Schedule: The job enters an access route — call, proposal or subscription by category; scheduler, queue policy, quotas and prices are unpublished. Train: Accelerators train or fine-tune the model; accelerator type/count, precision behind the 5-exaFLOPS claim, interconnect and memory are unpublished. Return: The model and validation results return to the user with mentoring and trustworthy-AI checks; egress, retention and confidential-data deletion rules are unpublished.
+
+**Bottleneck relieved / created:** Relieves Romania's absence of a national AI-scale machine and dependence on external platforms for confidential-data work. Creates the classic factory bottleneck in sharper form: a single Bucharest hall, an unpublished procurement, and demand from every sector at once, with no published capacity split to arbitrate between research, SMEs and public administration.
+
+**Governing numbers:** EUR 50 million headline including five years of operation (interview); over 5 exaFLOPS theoretical AI peak claimed (interview, precision unstated); over 50 specialists initially (interview); operational by end of 2027. Vendor, accelerator count, interconnect, memory, storage, power, PUE and bandwidth: unpublished.
+
+**Sources:** EuroHPC selection and Romania pages 2025-10-10/09; ICI launch release 2026-09-01; Vevera interview, Datacenter Forum, 2025-10-22; Digitalio 2026-11-12 on unspecified capacity/cost.
+
+#### SME innovator one-stop shop: consortium, services and regional doors
+
+**Internal organisation:** The service block is organised as a division of labour across eight institutions. ICI hosts and operates; POLITEHNICA co-coordinates the service portfolio and holds the largest CORDIS EU share; UTCN and POLITEHNICA supply academic expertise and skills development; INCDSB and ICIA support applications such as life sciences and data modelling; Transilvania IT, CNIPMMR and RoDIH connect the private sector, start-ups, SMEs and regional ecosystems. Around them sit the named instruments: HPC access, model development and training support, federated data-space management, algorithm libraries, reusable software repositories, trustworthy-AI tools, user assistance, consulting and mentoring, the National AI Training and Skills Development Programme, and the AI Start-up Accelerator and Incubation Network. Transilvania IT adds a physical regional layer in Cluj-Napoca through TEDIHT/TEDIHT 2.0 and the Regional AI Office.
+
+**Trace:** An SME in Cluj-Napoca with a product idea enters via Transilvania IT or the Regional AI Office rather than Bucharest. Diagnose: Experts establish whether the barrier is data, model, compute, skills or validation, and route the firm to the owning partner. Build: The firm develops with algorithm libraries, data spaces and mentoring, training staff through the national skills programme. Validate: The solution is tested on factory infrastructure, including confidential-data handling where needed, under trustworthy-AI tools. Scale: The accelerator/incubation network and SME-council channels carry the product toward market and public-sector adoption.
+
+**Bottleneck relieved / created:** Relieves the adoption bottleneck — firms that cannot scope, staff or validate an AI project even when compute exists. Creates a coordination bottleneck: eight institutions, two leadership titles, regional doors and a three-year service contract must stay aligned after the machine arrives, and success is measured in converted firms, a metric no source yet defines.
+
+**Governing numbers:** Eight consortium institutions; CORDIS net EU shares EUR 0.175–1.35 million summing to EUR 4.0 million; three-year contractual period for services/training/start-up support (interview); secondary service-project total EUR 8 million, September 2026 to August 2029. User, SME, training and accelerator targets: unpublished.
+
+**Sources:** EuroHPC selection 2025-10-10; CORDIS grant 101314645 objective and participants; ICI releases 2025-10 and 2026-09-01; Transilvania IT release 2026-11-27.
+
+**Down to the primitives (Level-3)**
+
+#### Anchor supercomputer and ICI host, down to primitives
+
+No RO AI hardware specification is published, so these are the primitives any AI-optimised supercomputer in that hall must contain, named by role in this factory; parameters are unpublished unless stated. The claimed over-5-exaFLOPS AI peak implies dense low-precision tensor arithmetic, but precision, accelerator and count are not published and must not be back-derived.
+
+- Accelerator array: Dense tensor/matrix units for foundation-model training and inference; type, count and precision unpublished, 5-exaFLOPS claim not convertible to a count.
+
+- Host processors and memory: CPU hosts feeding accelerators and running the software stack; cores, DRAM capacity and bandwidth unpublished.
+
+- Scale-out interconnect: Node-to-node fabric carrying gradient/all-reduce traffic; topology, link rate and latency unpublished.
+
+- Scale-up links: Intra-node accelerator-to-accelerator links for tensor parallelism; protocol and bandwidth unpublished.
+
+- Storage and data staging: Parallel file/object tiers behind the data spaces; capacity, bandwidth and interfaces unpublished.
+
+- Network edge: RoEduNet to GEANT uplink for users and federation; bandwidth unpublished, expansion possible per host.
+
+- Power delivery: Redundant supply and upgraded capacity for high-density racks; MW, redundancy class and PUE unpublished.
+
+- Cooling plant: Liquid plus air cooling with climate control; coolant temperatures, heat reuse and water use unpublished.
+
+Parameters unpublished in primary sources read; primitives are role-level decomposition, not a bill of materials.
+
+#### SME one-stop shop, down to primitives
+
+The service block decomposes into organisational primitives — the queues, registries and arbiters that decide who gets compute, data and expert time. Their parameters (quotas, prices, review cadence) are unpublished for RO AI; EuroHPC network free-support wording is the only published access rule.
+
+- Intake queue: National and regional entry points (ICI, POLITEHNICA, Transilvania IT, hubs, SME council) triaging demand; volumes and SLAs unpublished.
+
+- Access arbiter: Calls/proposals or subscription by user category allocating machine time; quotas, prices and split unpublished.
+
+- Data-space registry: Federated data-space management cataloguing datasets and access rights; governance and residency rules unpublished.
+
+- Algorithm library: Reusable models, software assets and repositories users start from; catalogue size and licensing unpublished.
+
+- Mentoring pool: Consulting, user assistance and over-50-specialist team (interview) as the human scheduler; ratios unpublished.
+
+- Skills pipeline: National training programme for students, professionals and policymakers; cohort sizes and curricula unpublished.
+
+- Accelerator funnel: Start-up accelerator/incubation with mentorship and co-working selecting firms to scale; cohort and funding unpublished.
+
+- Trust layer: Responsible/trustworthy AI tools, confidential-data handling and human-final-decision rule; audit mechanism unpublished.
+
+Organisational primitives of this factory; no queue depths or quotas are published, so none are stated.
+
+**Down to the gates (Level-4)**
+
+#### Anchor supercomputer and ICI host, down to the gates
+
+Gate-level decomposition here is textbook-standard construction of the primitives above, labelled as such; nothing below is a fact about RO AI's unpublished hardware. Facility systems (power, cooling) do not decompose to gates and stop at plant level.
+
+- Tensor multiplier array: Textbook: multiplier arrays feeding adder trees with pipeline registers; each multiplier is AND-gate partial products plus full-adder compression, a full adder being two half adders of XOR/AND/OR gates.
+
+- Register files and SRAM banks: Textbook: 6T SRAM cells (two cross-coupled inverters plus two access transistors) with row decoders, column muxes and sense amplifiers; capacities here unpublished.
+
+- Interconnect switches: Textbook: crossbar muxes steered by arbiters, input FIFOs with credit counters, synchronizers between clock domains; RO AI topology unpublished.
+
+- Queues and FIFOs: Textbook: register/SRAM array plus read/write pointer counters and full/empty comparators; depths in any RO AI queue unpublished.
+
+- Control FSMs: Textbook: state registers of D flip-flops (two cross-coupled latch stages, roughly 20-28 transistors in standard cells) with next-state NAND/NOR logic.
+
+- Muxes and demuxes: Textbook: transmission gates (2 transistors per input leg) or NAND/NOR trees selecting data paths throughout accelerators and switches.
+
+- Network edge silicon: Textbook: SerDes, MAC and packet-buffer SRAM in NIC/switch ASICs at the RoEduNet boundary; devices used unpublished.
+
+- Power and cooling plant: Analogue/facility layer: transformers, UPS, chillers and pumps do not decompose to logic gates; decomposition stops at plant, parameters unpublished.
+
+Textbook-standard cell constructions only; no RO AI chip, board or facility parameter is claimed.
+
+#### SME one-stop shop, down to the gates
+
+Only the digital substrate of the service block reaches gates; the human primitives (mentoring, training, incubation) do not decompose and are stated as such. Gate descriptions are textbook-standard.
+
+- Portal and registry servers: Textbook: CPU cores of pipeline registers, register files, caches of 6T SRAM and TLB CAMs running intake and data-space registries; hardware unpublished.
+
+- Access-control checks: Textbook: comparators and CAM/TCAM-style match logic in identity and policy enforcement; RO AI mechanism unpublished.
+
+- Job scheduler state: Textbook: priority encoders and counters over queue state in scheduler software on general-purpose cores; policy unpublished.
+
+- Storage controllers: Textbook: ECC adder trees, CRC/LFSR counters and DMA FIFOs in storage ASICs behind data spaces; devices unpublished.
+
+- Crypto accelerators: Textbook: AES S-box mux/lookup networks and SHA adder/compressor trees protecting confidential data; presence in RO AI unpublished.
+
+- Monitoring sensors: Analogue front ends plus ADC comparators for power/cooling telemetry; sensor types and thresholds unpublished.
+
+- Mentoring and training: Human layer: expert judgement and teaching do not decompose to gates; decomposition stops at the over-50-specialist team.
+
+- Governance decisions: Human/institutional layer: consortium allocation and human-final-decision rule are policy, not circuitry.
+
+Textbook-standard constructions for the digital substrate; human and policy layers explicitly do not decompose.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories and 13 antennas in the network
+
+- Lead and consortium: hosted and co-coordinated in Bucharest by ICI Bucharest (hosting entity) with POLITEHNICA Bucharest (co-coordinator); partners UTCN, INCDSB, Transilvania IT (ATIT), ICIA, CNIPMMR and RoDIH; eight institutions in all
+
+- Headline budget EUR 50 million (ICI director general interview, October 2025): hardware and software acquisition and implementation plus five years of operation (energy, maintenance, staffing, connectivity); services, training and start-up support over a three-year contractual period; EuroHPC/national split unpublished
+
+- Ecosystem grant 101314645 (HORIZON-JU-EUROHPC-2025-AI, HORIZON-JU-RIA): net EU contributions in CORDIS sum to EUR 4.0 million (POLITEHNICA 1.35, ICI 0.725, UTCN 0.625, INCDSB 0.325, ICIA 0.325, ATIT 0.300, CNIPMMR 0.175, RoDIH 0.175); secondary EUR 8 million total, half EU, September 2026 to August 2029, not in CORDIS text read
+
+- Anchor machine: AI-optimised EuroHPC-class supercomputer to be acquired and deployed at the ICI Bucharest data centre; no EuroHPC procurement page found; vendor, accelerator type/count, interconnect, memory, storage and power unpublished
+
+- Performance claim: theoretical peak exceeding 5 exaFLOPS in AI operations, foundation/LLM training, most advanced in Central and Eastern Europe (host director interview only; precision and configuration unstated, not a specification)
+
+- Host site: ICI Bucharest data centre, enterprise-grade critical-systems facility, high-density space, redundant power, liquid and air cooling, RoEduNet to GEANT connectivity, power and cooling upgrades under way (interview wording)
+
+- Timeline: selected October 2025; service project implementation began 1 September 2026, launch meeting October 2026; hosting preparation and hardware installation, then service integration; operational by end of 2027, services expanding progressively
+
+- Focus sectors: manufacturing and industry, cybersecurity, life sciences, digital public services, autonomous systems; confidential-data/data-sovereignty use and human final decision stressed November 2026
+
+- Access model: open to academia, research, start-ups, SMEs, technology companies and public institutions via calls/proposals or subscription by category (interview); EuroHPC network free customised SME/start-up support; RO AI prices, quotas and capacity split unpublished
+
+- People and ecosystem: over 50 specialists initially (interview); National AI Training and Skills Development Programme; AI Start-up Accelerator and Incubation Network with co-working; Transilvania Regional AI Office via TEDIHT
+
+- Federation: Romania partner in first-wave BSC AI Factory (with Portugal and Turkiye) before hosting RO AI; no RO AI antenna; separate AI gigafactory programme is not RO AI and Romanian participation is disputed/unverifiable in sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the adopter-to-innovator SME mandate with the SME council and hub association inside the consortium; split leadership between a hosting informatics institute and a co-coordinating technical university; a Bucharest machine with a Cluj-Napoca regional front door; and data spaces, algorithm libraries, skills and an accelerator funded as first-class blocks beside the supercomputer. Limits and tradeoffs: the hardware is the least specified part — no procurement, vendor or configuration in primary sources, a performance claim without precision, and a EUR 50 million headline whose EuroHPC/national split is unpublished; leadership titles conflict across sources; access prices, quotas and the meaning of fully operational are undefined; and a three-year service contract must convert firms faster than skills shortages and brain drain erode the team. Lineage: Romania entered as a partner in the first-wave BSC AI Factory with Portugal and Turkiye, campaigned from May 2025 through a national platform convened by MEP Victor Negrescu and ICI, and was selected in the third wave with CZAI, LitAI, NLAIF, Gaia AI and 1HealthAI; the separate AI gigafactory programme, where Romanian participation is disputed in secondary sources, is a different scale and not part of RO AI. One-line summary: Romania's first AI factory bets that an ICI-hosted supercomputer plus an SME-owned service ecosystem can turn passive technology adopters into AI innovators by the end of 2027.
+
+**Honesty / disputes**
+
+Honesty and disputes: the EUR 50 million budget, over-5-exaFLOPS peak, over-50 team, data-centre details and subscription access model come from one interview with the host director (October 2025) and are recorded as claims; later primary releases repeat neither the budget nor the performance, and November 2026 reporting notes capacity and user cost unspecified and fully operational undefined. Leadership wording conflicts: EuroHPC and ICI say hosted and co-coordinated by ICI with POLITEHNICA, CORDIS lists ICI as coordinator, the interview calls ICI national coordinator, and secondary reporting calls POLITEHNICA the project coordinator while it holds the largest EU share. Money scopes are kept separate: EUR 50 million headline with five-year operation, CORDIS net EU EUR 4.0 million summed from partner shares, secondary EUR 8 million service-project total; a secondary EUR 180 million EU-framework figure and a two-factories-over-EUR-70-million figure are not adopted. Vendor, accelerator, interconnect, memory, storage, power, scheduler, prices and quotas are unpublished; no antenna and no gigafactory commitment is claimed.
+
+**Fact records**
+
+117 fact records appended to fact-records.json in the same run ({'disputed': 8, 'verified': 98, 'unverifiable': 11}); primary EuroHPC selection/Romania/AI-Factories pages, ICI releases Oct 2025 and 2026-09-01, CORDIS 101314645, Transilvania IT release and Vevera interview read live 2026-12-28; EUR 50M headline, >5 exaFLOPS, team and subscription access are interview claims, CORDIS EU shares sum EUR 4.0M with secondary EUR 8M service total kept separate, leadership titles disputed, hardware/procurement/prices/quotas unpublished
+
+### 1HealthAI — Spain's EuroHPC One-Health AI Factory: CESGA/CSIC AI Supercomputer, Federated Health Dataspace and Trust Sandbox (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+1HealthAI, the European One-Health AI Factory, is Spain's second EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Czechia, Lithuania, the Netherlands, Poland and Romania, bringing the network to 19 factories (see the wiki entries RO AI — Romania's EuroHPC AI Factory: ICI Bucharest-Hosted AI Supercomputer and SME Innovator One-Stop Shop (selected 2025), CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025) and BSC AI Factory — Spain's EuroHPC AI Factory: MareNostrum 5 GB300 NVL72 + GB200 NVL4 AI Upgrade at BSC Barcelona (contract 2026), its Spanish sibling; the remaining third-wave factory, Gaia AI in Poland, has no entry yet, and no CESGA or Finisterrae entry existed in this wiki before this one). It is led by the Galicia Supercomputing Center, CESGA, a foundation whose trustees are the Xunta de Galicia and the Spanish National Research Council, CSIC, and co-led by CSIC, with the three Galician public universities (A Coruna, Santiago de Compostela and Vigo) and their CIGUS One Health and AI excellence centres, the DATAlife European Digital Innovation Hub and the Gradiant technology centre; the candidacy was backed by more than 60 state, European and international entities. Its specialisation is the sharpest domain bet in the third wave: One Health, trustworthy AI integrating human, animal and environmental health as one connected system, across climate-health interactions, genomics, personalised medicine, healthy ageing, marine resources, sustainable agri-food, blue biotechnology, pharmaceutical and vaccine innovation and environmental health. The factory will acquire an AI-specific supercomputer and an advanced supercomputing platform optimised for experimental AI, to be located in a data centre in the A Sionlla industrial park in Santiago de Compostela, the new CESGA headquarters, and will provide comprehensive support services to companies and research centres free of charge. The investment is EUR 82 million, co-financed in equal halves by the EuroHPC Joint Undertaking (EUR 41 million) and Spain (EUR 24 million from the Ministry of Science, Innovation and Universities through the recovery plan, EUR 17 million from the Xunta de Galicia). The CORDIS ecosystem grant 101314617 is a separate, smaller scope: net EU contributions across the seven participants sum to EUR 12.0 million exactly, and must not be added to the EUR 82 million headline. Its architecture, in the project's own formulation, integrates three core components: a sovereign EuroHPC AI-optimised supercomputing node, a federated One-Health dataspace, and a regulation-ready trust sandbox for validating high-risk AI models. The dataspace is not starting from zero: the predecessor OneHealth DataSpace platform, funded with EUR 3 million of recovery-plan money, reported 36 adhered entities and 43 active use cases in July 2026. The factory website opened for advisory services on 3 November 2026, inviting users to register interest as services open; no vendor, accelerator type or count, interconnect, memory, storage, power or performance figure for the AI supercomputer was found in the primary sources read, and no operational date is published there.
+
+Why it matters: most AI Factories are general-purpose national one-stop shops; 1HealthAI is a domain machine. By fusing AI-optimised supercomputing, a federated health dataspace and a regulatory trust sandbox in one European facility, it attacks the real bottleneck of health AI, which is rarely raw FLOPS: it is governed access to sensitive human, animal and environmental data, and validation strong enough for high-risk models under European law. The One Health framing also matches Galicia's productive map, from marine resources and blue biotechnology to agri-food, forestry and pharmaceuticals, so the factory doubles as regional industrial policy. For the zoo, it is the clearest example yet of an architecture whose signature blocks are not only silicon but data governance and compliance machinery wrapped around an as-yet-unspecified AI supercomputer.
+
+**Building blocks**
+
+- AI-specific supercomputer (to be acquired): Sovereign EuroHPC AI-optimised node for training, fine-tuning, performance engineering and secure inference on One Health models; vendor, accelerators, interconnect, memory, storage, power and performance unpublished in primary sources read.
+
+- Experimental AI platform: Advanced supercomputing platform optimised for experimental AI, for developing and testing innovative models and applications and promoting European collaboration, kept distinct from production service.
+
+- A Sionlla data centre: New CESGA headquarters in the A Sionlla industrial park, Santiago de Compostela, co-financed via PERTE Chip and Xunta funds, housing the factory; cost, power and cooling unpublished in primary sources read.
+
+- Federated One-Health dataspace: Governed interoperable secure sharing where data stays with providers and approved users collaborate across boundaries, building on OneHealth DataSpace (36 entities, 43 use cases, July 2026) toward national and European health data spaces.
+
+- Trust sandbox: Regulation-ready validation of high-risk AI models: risk assessment, bias and robustness testing, ethical and regulatory compliance and documentation, aligned with EuroHPC and the AI Act.
+
+- Consortium: CESGA host/coordinator, CSIC co-lead with nationwide centres, three Galician public universities and CIGUS centres, DATAlife innovation hub and Gradiant technology centre; more than 60 supporting entities.
+
+- One-stop-shop services: Free comprehensive support with preferential SME access channels, personalised advice, mentoring, tailored training and start-up support, entered through 1healthai.eu since 3 November 2026.
+
+- EuroHPC federation: One of 19 AI Factories and Spain's second after BSC, collaborating with BSC AI Factory, IT4LIA, HammerHAI and national supercomputing centres; no antenna named in sources read.
+
+**The piece that makes it special**
+
+The piece that makes 1HealthAI special is the fusion, in one European facility, of the three things health AI usually procures separately: AI-optimised supercomputing, governed federated health data, and regulatory validation. The factory's own formulation is exact: raw supercomputing, governed health data and regulatory validation are usually three separate procurement problems; here they are one service. The dataspace-plus-trust-sandbox pair is the signature: data stays with its providers under European jurisdiction while models are trained on sovereign compute and then stress-tested for bias, robustness and AI Act compliance before release. That makes 1HealthAI less a smaller BSC and more a domain architecture, where the scarce resource being engineered is lawful, trustworthy access to human, animal and environmental data at supercomputing scale.
+
+**The architecture**
+
+The architecture is a three-layer stack with a service shell. At the bottom, compute: an AI-specific EuroHPC supercomputer for production training, fine-tuning, performance engineering and secure inference, beside an experimental platform where new AI models, applications and computing technologies can be tested without disturbing production service. In the middle, data: a federated One-Health dataspace in which hospitals, administrations, universities, companies and environmental agencies keep custody of protected datasets and grant governed, interoperable access, so models can learn across human, animal and environmental domains without centralising the raw data. On top, trust: a regulation-ready sandbox that subjects candidate models to risk assessment, bias and robustness testing, compliance checks and documentation before they become services. Around the stack sits the one-stop shop: account-style intake through the website, preferential access channels for SMEs, mentoring, tailored training and start-up support, free of charge, delivered by CESGA, CSIC, the universities, DATAlife and Gradiant. Work flows downward as a research question becomes a governed dataset, a training run and a validated model, and outward as the factory collaborates with BSC AI Factory, IT4LIA, HammerHAI and other European centres. The money mirrors the stack: EUR 82 million total, half EuroHPC JU and half Spain, with the EUR 12.0 million net-EU ecosystem grant and the EUR 3 million predecessor dataspace as separate, smaller scopes that must not be conflated with the headline.
+
+**How work flows through it**
+
+- Enter: An SME, start-up, research group or public body registers interest through 1healthai.eu and receives personalised advice and mentoring to frame a One Health problem and identify needed computing, data and validation capabilities.
+
+- Govern: Relevant human, animal and environmental datasets are connected through the federated dataspace under provider custody, with governance and interoperability support rather than raw-data centralisation.
+
+- Train: Models are trained, fine-tuned and performance-engineered on the AI-optimised supercomputer, with specialists supporting preparation and scaling; experimental ideas can be tried on the experimental platform.
+
+- Validate: Candidate models enter the trust sandbox for risk assessment, bias and robustness testing, ethical and regulatory compliance checks and documentation for high-risk use.
+
+- Deploy: Validated models become trusted AI services for health, agri-food, marine, pharmaceutical or environmental users, with secure inference and continuing support.
+
+- Federate: Work that exceeds local capacity or needs complementary expertise is routed through collaboration with BSC AI Factory, IT4LIA, HammerHAI and other European supercomputing centres.
+
+**Inside the signature blocks (Level-2)**
+
+#### AI supercomputer and experimental platform at A Sionlla: specified mission, unspecified silicon
+
+**Internal organisation:** Internally this block is two machines and a building, described at mission level only. The production half is an AI-specific EuroHPC supercomputer to be acquired for training, fine-tuning, performance engineering and secure inference; the experimental half is an advanced platform optimised for experimental AI, explicitly for developing and testing innovative models and applications and promoting collaboration across Europe, the same production-versus-experimental split the BSC factory uses. Both sit in the new CESGA data centre at A Sionlla, co-financed through PERTE Chip European funds and Xunta funds. No primary source read names a vendor, accelerator, node count, interconnect, memory, storage, power envelope or performance target, and secondary claims that the heart is Finisterrae IV or that EUR 54 million of the EUR 82 million is the supercomputer are recorded as unverifiable, not adopted. Where a vendor publishes no internals, this entry says so plainly rather than inventing sub-blocks.
+
+**Trace:** A Galician biotechnology SME arrives via the website with a genomic variant model that needs training data it cannot legally centralise. Frame: Mentors scope the work: which datasets, which model class, what validation the high-risk use will require. Stage: Governed dataset access is arranged through the dataspace; data remains with providers. Train: The model trains and is fine-tuned on the AI supercomputer with performance-engineering support; a riskier architecture variant is tried on the experimental platform. Validate: The candidate passes through the trust sandbox for bias, robustness and compliance documentation. Serve: The validated model is offered back as a secure-inference service.
+
+**Bottleneck relieved / created:** Relieves Galicia's and Spain's health sector's lack of sovereign AI-scale compute paired with lawful data access, and the dependence on non-European clouds for sensitive health workloads. Creates new bottlenecks: procurement and installation of an unspecified machine in a new building, scarce specialist staff to run mentoring and validation at SME scale, and the governance throughput of data-sharing agreements, which will likely gate utilisation more than FLOPS.
+
+**Governing numbers:** EUR 82 million total (EuroHPC JU 41, Ministry 24, Xunta 17); two machines to be acquired (AI-specific plus experimental); site A Sionlla, Santiago de Compostela; selected 10 October 2025; website advisory services from 3 November 2026; accelerator, interconnect, memory, storage, power, performance and operational date unpublished in primary sources read.
+
+**Sources:** EuroHPC JU selection release and Spain 1HealthAI page, 2025-10-10/09; La Moncloa and Ministry of Science releases, October-December 2025; CSIC Galicia delegation release, 2025; Xunta de Galicia release, 2026-11-03; 1healthai.eu, read live 2026-12-28.
+
+#### Federated One-Health dataspace and trust sandbox: the governance machine
+
+**Internal organisation:** This is the signature block with real published structure. The dataspace layer federates protected human, animal and environmental datasets through interoperable, governed environments: data stays with its providers, approved users collaborate across organisational boundaries, and the predecessor OneHealth DataSpace already operates this pattern with 36 adhered entities and 43 active use cases across administrations, research centres, universities and companies, designed to fit Spain's National Health Data Space and the European Health Data Space. The trust sandbox sits above it as a validation pipeline for high-risk AI: technical robustness testing, bias and robustness evaluation, ethical and regulatory compliance checking and documentation, under European jurisdiction in alignment with EuroHPC and the AI Act. Together they convert the legal constraints of health data from a project-by-project negotiation into shared infrastructure.
+
+**Trace:** A hospital, a veterinary service and an environmental agency propose a zoonotic-risk model needing clinical, animal-surveillance and ecosystem data. Federate: Each provider keeps custody; the dataspace brokers governed, interoperable access under agreed purposes. Compute: Training runs on the factory supercomputer against the federated data, with secure inference for evaluation. Stress: The sandbox tests bias across populations and species data, robustness to missing feeds, and documentation completeness. Certify: Compliance evidence is packaged for high-risk deployment under European rules. Monitor: The service returns to the one-stop shop for mentoring, retraining and revalidation as data drifts.
+
+**Bottleneck relieved / created:** Relieves the dominant health-AI bottleneck: lawful, governed access to sensitive cross-domain data and credible validation, which no amount of raw compute solves. Creates new bottlenecks: dataspace governance throughput, interoperability engineering across heterogeneous providers, sandbox validation capacity, and the risk that compliance rigour slows SME iteration unless mentoring keeps the path short.
+
+**Governing numbers:** OneHealth DataSpace predecessor: EUR 3 million PRTR/NextGenerationEU, 36 entities and 43 use cases in July 2026, up from 22 entities in April 2026 and 7 initial use cases, activity extended to 31 August 2026; ecosystem grant net EU EUR 12.0 million across seven participants; sandbox criteria, throughput, prices and quotas unpublished.
+
+**Sources:** CORDIS grant 101314617 objective, read live 2026-12-28; CESGA OneHealth DataSpace release, 2026-07-27; 1healthai.eu service pages, read live 2026-12-28; Xunta de Galicia release, 2026-11-03.
+
+**Down to the primitives (Level-3)**
+
+#### AI supercomputer and experimental platform, down to primitives
+
+No 1HealthAI hardware specification is published, so these are the primitives any AI-optimised EuroHPC node and experimental platform are built from, named at role level; parameters are not published and none are invented.
+
+- Accelerator array: Dense tensor/matrix units for model training, fine-tuning and secure inference; type and count unpublished.
+
+- Host processors and memory hierarchy: Feed accelerators, run data pipelines and checkpointing; capacities unpublished.
+
+- High-speed interconnect: Crossbar/switch fabric with arbiters and credit-based flow control joining nodes for distributed training; topology and bandwidth unpublished.
+
+- Storage tiers and I/O queues: Parallel file system and staging buffers feeding training jobs; capacity and bandwidth unpublished.
+
+- Job scheduler queues: Priority queues and fair-share arbiters allocating the machine among SMEs, researchers and public bodies; policy unpublished.
+
+- Experimental-platform reconfigurable/test nodes: Isolated nodes for testing new models and computing technologies without disturbing production; composition unpublished.
+
+- Facility power and cooling plant: Power distribution, cooling and monitoring for the A Sionlla hall; ratings unpublished in primary sources read.
+
+- Management and telemetry controllers: FSM-based controllers for provisioning, health monitoring and accounting; design unpublished.
+
+Parameters unpublished in primary sources read; primitives are role-level decomposition of the announced machine class, not a 1HealthAI specification.
+
+#### Federated dataspace and trust sandbox, down to primitives
+
+The governance machine decomposes into data-plane and control-plane primitives; counts, depths and latencies are unpublished, so roles only are named.
+
+- Identity and access-control CAMs/tables: Match users, purposes and datasets against provider policies before any data flows.
+
+- Policy decision FSMs: State machines evaluating consent, purpose limitation and jurisdiction rules per request.
+
+- Audit-log FIFOs and append-only stores: Ordered, tamper-evident records of who accessed what, feeding compliance documentation.
+
+- Metadata catalogues and indexes: Hash/CAM-indexed registries making federated datasets discoverable without moving raw data.
+
+- Secure enclaves and encrypted channels: Isolated execution and transport so computation can meet protected data under provider custody.
+
+- Validation test harnesses: Queued bias, robustness and stress-test pipelines run against candidate models in the sandbox.
+
+- Metrics comparators and thresholds: Comparators scoring model behaviour against risk and fairness criteria, flagging failures for review.
+
+- Documentation and evidence stores: Versioned repositories assembling the regulatory evidence package for high-risk models.
+
+Primitive roles follow the published dataspace and sandbox functions; implementations, parameters and throughputs are unpublished.
+
+**Down to the gates (Level-4)**
+
+#### AI supercomputer and experimental platform, down to the gates
+
+Gate-level decomposition here is textbook-standard construction of the primitives, labelled as such; no 1HealthAI chip, board or facility parameter is claimed.
+
+- Tensor multiplier array: Textbook: multiplier arrays feeding adder trees with pipeline registers; each multiplier is partial-product AND gates reduced by full adders (two half adders: XOR/AND/OR), bottoming out in NAND/NOR gates of 4 transistors each.
+
+- Register files and SRAM banks: Textbook: 6T SRAM cells with row decoders, column muxes and sense amplifiers; pipeline registers are D flip-flops of two cross-coupled latch stages, roughly 20-28 transistors in standard-cell libraries.
+
+- Interconnect switch and arbiter: Textbook: crossbar of transmission-gate muxes (2 transistors per input leg) steered by priority encoders and credit counters built from full-adder chains.
+
+- Queue FIFOs: Textbook: register or SRAM array plus write/read pointer counters and full/empty comparators (XNOR match logic).
+
+- Scheduler priority logic: Textbook: comparator trees and priority encoders over queue heads, sequenced by FSM controllers of flip-flops and NAND/NOR next-state logic.
+
+- Storage controllers: Textbook: DMA engines, ECC adder/XOR trees and synchroniser flip-flops crossing clock domains.
+
+- Telemetry and management: Textbook: counters, comparators against thresholds and interrupt priority encoders, all standard-cell gates.
+
+- Power and cooling control: Textbook digital control only: sensor comparators and PWM counters; the power plant itself is analogue and does not decompose into gates.
+
+Textbook-standard cell constructions only; no 1HealthAI silicon or facility parameter is published or claimed.
+
+#### Federated dataspace and trust sandbox, down to the gates
+
+The governance primitives bottom out in the same universal cells; constructions are textbook-standard, not facts about 1HealthAI's unpublished implementation.
+
+- Access-control CAM: Textbook: CAM cells of an SRAM cell plus XOR match logic feeding a matchline, with priority encoder selecting the winning policy entry.
+
+- Policy FSM: Textbook: state register of D flip-flops plus NAND/NOR next-state and output logic.
+
+- Audit FIFO: Textbook: SRAM/register array with pointer counters and full/empty comparators; hash chaining uses XOR/adder-tree compression logic.
+
+- Catalogue index: Textbook: hash computation in XOR/adder trees addressing SRAM banks of 6T cells.
+
+- Encryption datapath: Textbook: substitution boxes as mux trees or NAND/NOR networks, XOR mixers and counter-mode address generators.
+
+- Validation harness queues: Textbook: job FIFOs, arbiter priority encoders and watchdog counters sequencing test runs.
+
+- Metrics comparators: Textbook: subtractor chains of full adders with sign/zero detection NOR trees comparing scores to thresholds.
+
+- Evidence store: Textbook: SRAM/Flash arrays with ECC XOR trees and version counters; Flash cells are charge-storage devices, below gate decomposition.
+
+Textbook-standard constructions only; 1HealthAI publishes no implementation detail for dataspace or sandbox internals.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories selected in total; candidacy presented June 2025
+
+- Lead and consortium: led/hosted by CESGA (trustees Xunta de Galicia and CSIC), co-led by CSIC; partners the universities of A Coruna, Santiago de Compostela and Vigo with CIGUS centres, DATAlife and Gradiant; seven CORDIS participants; more than 60 supporting entities
+
+- Investment EUR 82 million: EuroHPC JU EUR 41 million, Spanish Ministry of Science, Innovation and Universities EUR 24 million (recovery plan PRTR, via the Spanish Supercomputing Network RES), Xunta de Galicia EUR 17 million
+
+- Ecosystem grant 101314617 (HORIZON-JU-EUROHPC-2025-AI, HORIZON-JU-RIA): net EU contributions sum to EUR 12.0 million exactly (CESGA 4.056, CSIC 2.230, A Coruna 1.762, Santiago 1.292, Vigo 1.292, DATAlife 0.782, Gradiant 0.587); separate scope from the EUR 82 million headline
+
+- Machines: one AI-specific supercomputer plus one advanced platform optimised for experimental AI, both to be acquired; vendor, accelerator type/count, interconnect, memory, storage, power and performance unpublished in primary sources read
+
+- Site: data centre in A Sionlla industrial park, Santiago de Compostela, the new CESGA headquarters co-financed via PERTE Chip European funds and Xunta funds; building cost/power/cooling not in primary sources read (secondary EUR 56 million building claim unverifiable)
+
+- Three core components (project formulation): sovereign EuroHPC AI-optimised supercomputing node, federated One-Health dataspace, regulation-ready trust sandbox for validating high-risk AI models
+
+- Predecessor OneHealth DataSpace: EUR 3 million PRTR/NextGenerationEU, 36 adhered entities and 43 active use cases in July 2026 (from 22 entities in April and 7 initial use cases), activity extended to 31 August 2026, fit with National and European Health Data Spaces
+
+- Sectors: climate-health interactions, genomics, personalised medicine, healthy ageing, marine resources, sustainable agri-food and livestock, forestry, blue biotechnology, functional foods and nutraceuticals, pharmaceutical and vaccine development, environmental biotechnology, circular economy and bioenergy
+
+- Access model: comprehensive support services free of charge; preferential SME access channels, personalised advice, mentoring and tailored training; website 1healthai.eu opened 3 November 2026, register interest as services open; prices, quotas and capacity split unpublished
+
+- Federation: Spain's second AI Factory after BSC (Spain, Germany and Poland the only countries with two, October 2025); collaborates with BSC AI Factory, IT4LIA and HammerHAI; no 1HealthAI antenna named in sources read
+
+- Unverified secondary claims, not adopted: EUR 54M supercomputer / EUR 24M services / EUR 4M experimental platform split, Finisterrae IV as the factory heart, about 100 direct jobs, third-best-rated factory overall (Xunta claim, no EuroHPC ranking published)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: One Health as an architecture, fusing human, animal and environmental data in one governed system; compute, data and compliance as one service rather than three procurements; a federated dataspace that keeps custody with providers; a regulation-ready trust sandbox for high-risk AI; and a regional-industrial match between Galicia's marine, agri-food and biotechnology base and the factory's sectors. Limits and tradeoffs: the silicon is still unspecified, so every performance comparison is premature; a new building, procurement and specialist hiring gate the timeline, and no operational date is published; governance and validation rigour can become the throughput bottleneck for SMEs; domain specialisation trades generality for depth, duplicating some BSC capability inside Spain; and free services need a sustainable operating model after the investment period, which sources read do not specify. Lineage: descends from CESGA's OneHealth DataSpace and Spain's RES supercomputing network, joins BSC AI Factory as Spain's second factory, and federates with IT4LIA, HammerHAI and the 19-factory EuroHPC network; it is the domain-specialist counterpart to generalist siblings such as RO AI and CZAI. One-line summary: 1HealthAI is Europe's One Health AI Factory, an EUR 82 million CESGA/CSIC bet that the scarce resource in health AI is governed data and trustworthy validation wrapped around sovereign supercomputing.
+
+**Honesty / disputes**
+
+Honesty and disputes: the EUR 82 million split (41 EuroHPC JU, 24 Ministry, 17 Xunta) is consistent across EuroHPC, Moncloa, Ministry, CSIC and Xunta sources and is adopted; the CORDIS net-EU EUR 12.0 million ecosystem grant and the EUR 3 million predecessor dataspace are separate scopes, not additions. The EUR 54M/24M/4M internal split, Finisterrae IV as the factory heart, the EUR 56 million building cost and about 100 direct jobs appear only in secondary or interview reporting and are recorded unverifiable, not adopted; the Xunta claim that 1HealthAI was the third-best-rated factory across all three calls and second in its round has no published EuroHPC ranking behind it and is likewise unverifiable. No machine vendor, accelerator, interconnect, memory, storage, power, performance, price, quota or operational date was found in primary sources read; the November 2026 website launch is advisory intake, not full operation. Leadership wording varies (led by CESGA, co-led by CSIC, hosted at CESGA) without material conflict. Generic Level-3/4 primitives are role-level and textbook-standard respectively, never presented as 1HealthAI specifications.
+
+**Fact records**
+
+75 fact records appended to fact-records.json in the same run ({'verified': 64, 'unverifiable': 11}); primary sources EuroHPC JU, La Moncloa, Ministry of Science, CSIC, Xunta, CESGA, CORDIS grant 101314617 and 1healthai.eu read live 2026-12-28; machine specification unpublished and secondary split/Finisterrae IV/jobs claims unverifiable, not adopted
+
+### Gaia AI — Poland's EuroHPC AI Factory: Cyfronet AGH Over-1,000-GPU Supercomputer in Kraków and Nationwide One-Stop Shop (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+Gaia AI Factory is Poland's second EuroHPC AI Factory, selected on 10 October 2025 in the third selection round of six factories alongside Czechia, Lithuania, the Netherlands, Romania and Spain, bringing the network to 19 factories (see the wiki entries PIAST-AI — Poland's EuroHPC AI Factory: PSNC-Led GPU Cluster, PIAST-Q Quantum Integration and FAIMA Antenna (selected 2025), its Polish sibling in Poznań, LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027), and the third-wave siblings 1HealthAI — Spain's EuroHPC One-Health AI Factory: CESGA/CSIC AI Supercomputer, Federated Health Dataspace and Trust Sandbox (selected 2025), RO AI — Romania's EuroHPC AI Factory: ICI Bucharest-Hosted AI Supercomputer and SME Innovator One-Stop Shop (selected 2025) and CZAI — Czechia's EuroHPC AI Factory: KarolAIna Anchor, Six-Partner Service Hub and LUMI Federation (selected 2025); no Gaia AI, Cyfronet or PLGrid entry existed in this wiki before this one). It is led and operated in Kraków by the Academic Computer Centre Cyfronet AGH, within the national PLGrid infrastructure, heading a nationwide consortium covering the entire geographical area of Poland: the AGH Faculty of Space Technologies, the Wrocław Centre for Networking and Supercomputing, CI TASK in Gdańsk, the Interdisciplinary Centre for Mathematical and Computational Modelling in Warsaw, the National Centre for Nuclear Research, NASK, OPI, the Sano Centre for Computational Personalised Medicine, the Małopolska Centre of Biotechnology, the Institute of Mother and Child and Krakow Technology Park, with coordinated support from four ministries. At its heart will be a new AI-optimised supercomputer with over a thousand GPU accelerators, divided into dedicated partitions for training and inference, delivering several times the computational power of Helios, Poland's current fastest system, and tightly integrated with PLGrid, through which access will be provided once the machine is installed and running; a partner source puts launch by the end of 2027. The investment is EUR 70 million (nearly PLN 300 million), co-financed in equal parts by Poland and the European Union: EUR 57.5 million for the supercomputer and EUR 12.5 million for AI Factory services, the latter being CORDIS grant 101314359, whose EU funding share is EUR 6.25 million. The project runs from 1 May 2026 to 30 April 2029 and was ceremonially inaugurated on 11 May 2026 in Kraków's Cloth Hall. Its target sectors are healthcare, space and large language models, with public administration named alongside them in the grant objective, and it targets entrepreneurs, students, researchers and public administration with comprehensive support throughout the entire AI lifecycle, from data preparation through training, validation and deployment to monitoring, via pre-configured tools and a PLGrid-integrated portal. No vendor, GPU type, interconnect, memory, storage, power or performance figure for the machine was found in the primary sources read; a secondary 10-exaflop claim is recorded as unverifiable and not adopted.
+
+Why it matters: Gaia AI completes Poland's two-factory architecture, Poznań and Kraków, and anchors it in the country's existing supercomputing capital: the same centre that runs Helios, Poland's fastest system, now builds a machine several times more powerful, aimed not at simulation records but at training and serving AI models for healthcare, space, Polish-language LLMs and public administration. Its architectural bet is integration over novelty: a thousand-plus-GPU machine fused into PLGrid, the national grid Polish researchers already use, wrapped in a nationwide consortium of domain institutes and a full lifecycle service layer, so the scarce resources being engineered are access, data, expertise and trust rather than raw accelerators alone. For the zoo it is the generalist counterpart to domain factories such as 1HealthAI, and a clean example of the EuroHPC pattern in which the signature block is the federation and service shell around a still-unspecified GPU supercomputer.
+
+**Building blocks**
+
+- AI-optimised supercomputer: New EuroHPC machine in Kraków with over a thousand GPU accelerators for large-scale training, testing and deployment, several times Helios; vendor, GPU type, interconnect, memory, storage, power and performance unpublished in primary sources read.
+
+- Training and inference partitions: The roughly thousand GPUs divided into dedicated partitions for training and for inference, spanning research, prototyping and production; partition sizes unpublished.
+
+- PLGrid integration and portal: Deployed within the national PLGrid infrastructure; access through PLGrid once installed, via a PLGrid-integrated portal with pre-configured tools, ready environments, sandboxes and cloud.
+
+- Nationwide consortium: Cyfronet AGH coordinating space, supercomputing, nuclear, network, personalised-medicine, biotechnology, maternal-health and technology-park partners covering the entire country, backed by four ministries.
+
+- Lifecycle service layer: End-to-end support from data preparation through training, validation and deployment to monitoring, plus advisory services, for entrepreneurs, students, researchers and public administration.
+
+- Skills engine: Training programmes, online courses, workshops, hackathons, expert networks, mentoring and a talent development programme building national AI capacity.
+
+- Trust layer: Trustworthy and responsible AI by design: AI Act and GDPR compliance, ethical governance, European values of trust, transparency and accountability.
+
+- EuroHPC federation: Close collaboration with PIAST in Poznań and LUMI AI in Finland as an integrated Central European ecosystem, and a testing environment for future AI Gigafactories.
+
+**The piece that makes it special**
+
+The piece that makes Gaia AI special is not a novel accelerator, none is even named, but the fusion of a thousand-plus-GPU machine into Poland's existing national supercomputing fabric and expertise map. The supercomputer lands at Cyfronet, operator of Helios, is reached through PLGrid, the grid Polish science already uses, and is surrounded by a consortium that puts space technologists, personalised-medicine and biotechnology institutes, the national research network and a technology park inside the same factory as the GPUs. Partitioning the machine for training and inference, and wrapping it in a full lifecycle service layer under AI Act and GDPR rules, turns a procurement into national infrastructure: the scarce resource being engineered is governed, expert-assisted access to AI-scale compute for healthcare, space, Polish-language models and public administration, federated with Poznań and Finland rather than standing alone.
+
+**The architecture**
+
+The architecture is a machine, a grid and a service shell. At the bottom, compute: an AI-optimised supercomputer of over a thousand GPU accelerators in Kraków, partitioned for training and inference, several times Helios, acquired and operated with EuroHPC JU co-funding through the Digital Europe Programme and Poland. In the middle, access: tight integration with the national PLGrid infrastructure and a PLGrid-integrated portal offering pre-configured tools, ready-to-use working environments, testing sandboxes, cloud environments and data access, so a user enters through the same national fabric that already reaches Poland's supercomputing centres. On top, the one-stop shop: a nationwide consortium delivering the entire AI lifecycle, data preparation, training, validation, deployment and monitoring, with advisory services, training, mentoring and talent development, under AI Act and GDPR compliance. Work flows from an entrepreneur, student, researcher or public body through portal intake and expert framing, onto the training partition for model building, across to the inference partition for testing and production, and outward through collaboration with PIAST in Poznań and LUMI AI in Finland when a problem needs complementary capacity. The money mirrors the stack: EUR 70 million total, half Poland and half the European Union, split EUR 57.5 million supercomputer and EUR 12.5 million services, the services grant being CORDIS 101314359 with EUR 6.25 million of EU funding; the two scopes sum to the headline and must not be double-counted.
+
+**How work flows through it**
+
+- Enter: An entrepreneur, student, researcher or public body enters through the PLGrid-integrated portal and the factory's advisory services, framing a problem in healthcare, space, LLMs or public administration.
+
+- Prepare: Data preparation support and access to large-scale data repositories shape an AI-ready dataset, with domain partners such as Sano, MCB or the Faculty of Space Technologies advising.
+
+- Train: The model trains at scale on the training partition of the over-1,000-GPU supercomputer, with pre-configured tools and expert support.
+
+- Validate: The candidate model is validated and tested, in sandboxes and ready-to-use environments, under trustworthy-AI, AI Act and GDPR checks.
+
+- Deploy: The model moves to the inference partition for deployment and production serving, with monitoring through the lifecycle service layer.
+
+- Federate: Work needing complementary capacity or expertise is routed through collaboration with PIAST AI Factory in Poznań and LUMI AI Factory in Finland.
+
+**Inside the signature blocks (Level-2)**
+
+#### The over-1,000-GPU supercomputer and its training/inference partitions: specified scale, unspecified silicon
+
+**Internal organisation:** Internally this block is a partition plan wrapped around an unnamed machine. The published structure is real but coarse: a new AI-optimised EuroHPC supercomputer in Kraków, managed by Cyfronet AGH like Helios before it, with over a thousand GPU accelerators by the host's wording, around 1,000 GPU units by the grant objective, divided into dedicated partitions for training and inference so that scalable processing runs from research and prototyping to production. It will deliver several times the computational power of Helios, Poland's current fastest system, is tightly integrated with PLGrid, and access will be provided within PLGrid once it is fully installed and running, with a partner-stated launch by the end of 2027. No primary source read names a vendor, GPU model, node count, interconnect, memory, storage, power envelope or performance target, and a secondary 10-exaflop claim is recorded as unverifiable, not adopted. Where a vendor publishes no internals, this entry says so plainly rather than inventing sub-blocks.
+
+**Trace:** A Polish start-up building a medical-imaging model arrives through the PLGrid portal with data it cannot process on its own hardware. Frame: Advisors and Sano or MCB domain experts scope the dataset, model class and validation the clinical use will require. Stage: Data preparation services shape the training set and connect it to large-scale repositories. Train: The model trains on the training partition across the GPU array, several times beyond what Helios could offer. Validate: The candidate is tested in a sandbox environment under trustworthy-AI and GDPR checks. Serve: The validated model is deployed on the inference partition and monitored in production.
+
+**Bottleneck relieved / created:** Relieves Poland's lack of sovereign AI-scale training capacity, where Helios-class simulation machines are the current ceiling and large-model work otherwise leaves for foreign clouds. Creates new bottlenecks: procurement, installation and commissioning of an unspecified machine toward an end-2027 launch, the training-versus-inference partition balance once real demand arrives, PLGrid access policy and queueing among academia, start-ups and administration, and specialist staffing for the service layer, which will likely gate utilisation more than GPU count.
+
+**Governing numbers:** Over 1,000 GPU accelerators (Cyfronet, Sano, OPI) / around 1,000 GPU units in training and inference partitions (CORDIS); several times Helios; EUR 57.5 million of the EUR 70 million investment; Kraków, Cyfronet AGH, PLGrid-integrated; launch by end of 2027 per partner Sano; vendor, GPU type, interconnect, memory, storage, power and performance unpublished in primary sources read.
+
+**Sources:** EuroHPC JU selection release and Poland Gaia AI Factory page, 2025-10-10/09; Cyfronet AGH selection release 2025-10-10, project pages and inauguration release 2026-05-12; CORDIS grant 101314359 objective; OPI and Sano partner pages, read live 2026-12-28.
+
+#### The PLGrid one-stop shop: nationwide consortium, lifecycle services and trust layer
+
+**Internal organisation:** This is the signature block with the richest published structure. The access plane is PLGrid: the factory is deployed within the national grid infrastructure, services are accessible through a PLGrid-integrated portal, and Cyfronet is responsible for the central user portal, cloud environments, data access and specialised technical support. The expertise plane is the consortium: eleven Polish institutions from Kraków, Wrocław, Gdańsk and Warsaw, spanning space technologies, supercomputing centres, nuclear research, the NASK research network, OPI, personalised medicine, biotechnology, mother-and-child health and the Krakow Technology Park, with coordinated support from the science, digital affairs, finance and development ministries. The service plane covers the entire AI lifecycle, data preparation, training, validation, deployment and monitoring, with pre-configured tools, ready-to-use environments, testing sandboxes, advisory services, training, mentoring and talent development. The trust plane embeds AI Act and GDPR compliance and responsible-AI principles across all of it. Together these convert a GPU procurement into a national centre of excellence that a first-time SME and a research group can both actually use.
+
+**Trace:** A public administration team proposes a multilingual citizen-services model and enters through the portal. Frame: Advisors assess its AI level, data readiness and the compliance path under the AI Act and GDPR. Build: Training and mentoring raise the team's skills while the model is built with pre-configured tools on the training partition. Test: The service is validated in a sandbox with domain and legal checks before any citizen sees it. Deploy: The model serves from the inference partition, monitored through the lifecycle layer. Scale: Success is generalised through workshops, expert networks and federation with PIAST and LUMI AI.
+
+**Bottleneck relieved / created:** Relieves the adoption bottleneck: most Polish firms, institutes and offices lack not only GPUs but data readiness, AI skills, validation know-how and a lawful path to deployment, which the consortium and lifecycle services supply in one place. Creates new bottlenecks: advisory and mentoring throughput across eleven institutions, portal and access-policy design that must serve students and ministries at once, coordination overhead in a nationwide consortium, and sustainable operating funding after the 2026-2029 project window, which sources read do not specify.
+
+**Governing numbers:** EUR 12.5 million services scope, EUR 6.25 million EU funding, OPI share EUR 750,000; project 1 May 2026 to 30 April 2029; inaugurated 11 May 2026; eleven consortium institutions, four supporting ministries; users from entrepreneurs and students to researchers and public administration; prices, quotas and capacity split unpublished.
+
+**Sources:** CORDIS grant 101314359 objective; Cyfronet AGH Gaia AIF project page and inauguration release 2026-05-12; EuroHPC JU Poland page; OPI partner page, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### The GPU supercomputer and partitions, down to primitives
+
+No Gaia hardware specification is published, so these are the primitives any AI-optimised EuroHPC GPU system with training and inference partitions is built from, named at role level; parameters are not published and none are invented.
+
+- GPU accelerator array: Dense tensor/matrix units across over a thousand accelerators for training and inference; type and exact count unpublished.
+
+- Host processors and memory hierarchy: Feed accelerators, run data pipelines and checkpointing; capacities unpublished.
+
+- High-speed interconnect: Crossbar/switch fabric with arbiters and credit-based flow control joining nodes for distributed training; topology and bandwidth unpublished.
+
+- Storage tiers and I/O queues: Parallel storage and staging buffers feeding training jobs and data repositories; capacity and bandwidth unpublished.
+
+- Partition and job scheduler queues: Priority queues and fair-share arbiters splitting the machine between training and inference partitions and among user classes; policy unpublished.
+
+- PLGrid access gateway: Authentication, accounting and job-routing controllers connecting the machine to the national grid; design unpublished.
+
+- Facility power and cooling plant: Power distribution, cooling and monitoring for the Kraków hall; ratings unpublished in primary sources read.
+
+- Management and telemetry controllers: FSM-based controllers for provisioning, health monitoring and accounting; design unpublished.
+
+Parameters unpublished in primary sources read; primitives are role-level decomposition of the announced machine class, not a Gaia specification.
+
+#### The PLGrid one-stop shop, down to primitives
+
+The service shell decomposes into portal, data-plane and control-plane primitives; counts, depths and latencies are unpublished, so roles only are named.
+
+- Identity and access-control tables: Match users, institutions and purposes against access policies before compute or data is granted through PLGrid.
+
+- Portal workflow FSMs: State machines sequencing intake, advisory framing, allocation, training, validation and deployment per project.
+
+- Job and request queues: Ordered queues with priority arbiters for training jobs, inference services, sandboxes and expert support.
+
+- Data catalogue and indexes: Hash/CAM-indexed registries making large-scale data repositories discoverable to approved users.
+
+- Sandbox isolation enclaves: Isolated environments where candidate models are tested without touching production services or protected data.
+
+- Validation test harnesses: Queued bias, robustness and compliance test pipelines run against candidate models under AI Act and GDPR rules.
+
+- Metrics comparators and thresholds: Comparators scoring model behaviour and service quality against trustworthy-AI criteria, flagging failures for review.
+
+- Audit-log stores: Append-only, versioned records of access, training and deployment decisions feeding accountability documentation.
+
+Primitive roles follow the published portal, lifecycle and trust functions; implementations, parameters and throughputs are unpublished.
+
+**Down to the gates (Level-4)**
+
+#### The GPU supercomputer and partitions, down to the gates
+
+Gate-level decomposition here is textbook-standard construction of the primitives, labelled as such; no Gaia chip, board or facility parameter is claimed.
+
+- Tensor multiplier array: Textbook: multiplier arrays feeding adder trees with pipeline registers; each multiplier is partial-product AND gates reduced by full adders (two half adders: XOR/AND/OR), bottoming out in NAND/NOR gates of 4 transistors each.
+
+- Register files and SRAM banks: Textbook: 6T SRAM cells with row decoders, column muxes and sense amplifiers; pipeline registers are D flip-flops of two cross-coupled latch stages, roughly 20-28 transistors in standard-cell libraries.
+
+- Interconnect switch and arbiter: Textbook: crossbar of transmission-gate muxes (2 transistors per input leg) steered by priority encoders and credit counters built from full-adder chains.
+
+- Queue FIFOs: Textbook: register or SRAM array plus write/read pointer counters and full/empty comparators (XNOR match logic).
+
+- Scheduler priority logic: Textbook: comparator trees and priority encoders over queue heads, sequenced by FSM controllers of flip-flops and NAND/NOR next-state logic.
+
+- Storage controllers: Textbook: DMA engines, ECC adder/XOR trees and synchroniser flip-flops crossing clock domains.
+
+- Telemetry and management: Textbook: counters, comparators against thresholds and interrupt priority encoders, all standard-cell gates.
+
+- Power and cooling control: Textbook digital control only: sensor comparators and PWM counters; the power plant itself is analogue and does not decompose into gates.
+
+Textbook-standard cell constructions only; no Gaia silicon or facility parameter is published or claimed.
+
+#### The PLGrid one-stop shop, down to the gates
+
+The service primitives bottom out in the same universal cells; constructions are textbook-standard, not facts about Gaia's unpublished implementation.
+
+- Access-control CAM: Textbook: CAM cells of an SRAM cell plus XOR match logic feeding a matchline, with priority encoder selecting the winning policy entry.
+
+- Workflow FSM: Textbook: state register of D flip-flops plus NAND/NOR next-state and output logic.
+
+- Request FIFO: Textbook: SRAM/register array with pointer counters and full/empty comparators; hash chaining uses XOR/adder-tree compression logic.
+
+- Catalogue index: Textbook: hash computation in XOR/adder trees addressing SRAM banks of 6T cells.
+
+- Encryption datapath: Textbook: substitution boxes as mux trees or NAND/NOR networks, XOR mixers and counter-mode address generators.
+
+- Validation harness queues: Textbook: job FIFOs, arbiter priority encoders and watchdog counters sequencing test runs.
+
+- Metrics comparators: Textbook: subtractor chains of full adders with sign/zero detection NOR trees comparing scores to thresholds.
+
+- Audit store: Textbook: SRAM/Flash arrays with ECC XOR trees and version counters; Flash cells are charge-storage devices, below gate decomposition.
+
+Textbook-standard constructions only; Gaia publishes no implementation detail for portal or service internals.
+
+**Key numbers**
+
+- Status: selected 10 October 2025 among six third-round AI Factories (Czechia, Lithuania, Netherlands, Poland, Romania, Spain); third cut-off 30 June 2025 under call EUROHPC-2024-CEI-AI-02; 19 factories selected in total; Poland's second factory after PIAST in Poznań
+
+- Lead and consortium: led, deployed and operated by ACC Cyfronet AGH in Kraków within PLGrid; partners AGH Faculty of Space Technologies, WCSS Wrocław, CI TASK Gdańsk, ICM Warsaw, NCBJ, NASK, OPI, Sano, MCB Jagiellonian University, Institute of Mother and Child, Krakow Technology Park; four supporting ministries, Polish share from the Science and Digital Affairs budgets
+
+- Investment EUR 70 million (nearly PLN 300 million), co-financed in equal parts by Poland and the European Union under EuroHPC JU; split EUR 57.5 million supercomputer and EUR 12.5 million AI Factory services
+
+- Services grant 101314359 (Gaia AIF): project cost EUR 12.5 million, EU funding EUR 6.25 million, OPI share EUR 750,000; supercomputer acquisition and operation co-funded by EuroHPC JU through Digital Europe and Poland; scopes sum to the EUR 70 million headline
+
+- Machine: new AI-optimised supercomputer in Kraków, over a thousand GPU accelerators (Cyfronet) / around 1,000 GPU units in dedicated training and inference partitions (CORDIS), several times Helios, Poland's current fastest system; vendor, GPU type, interconnect, memory, storage, power and performance unpublished in primary sources read
+
+- Timeline: project 1 May 2026 to 30 April 2029; ceremonial inauguration 11 May 2026 in Kraków's Cloth Hall (Sukiennice); supercomputer to be launched by the end of 2027 per partner Sano; access via PLGrid once installed and running
+
+- Sectors: healthcare, space and LLMs (EuroHPC selection), public administration named in the grant objective; examples include imaging diagnostics and personalised therapies, satellite climate and disaster monitoring, multilingual public services, education and start-up products
+
+- Users and services: entrepreneurs, students, researchers and public administration at various AI levels; full lifecycle data preparation, training, validation, deployment, monitoring; pre-configured tools, ready environments, sandboxes, cloud, advisory, training, mentoring, talent programme; prices, quotas and capacity split unpublished
+
+- Trust: trustworthy, transparent, accountable AI aligned with European values, AI Act and GDPR compliance and ethical governance embedded in the factory design
+
+- Federation: collaborates with PIAST AI Factory in Poznań and LUMI AI Factory in Finland for an integrated Central European ecosystem; contributes to Digital Europe, Horizon Europe and the AI Continent Action Plan; acceleration and testing environment for future AI Gigafactories
+
+- Unverified secondary claims, not adopted: 10-exaflop performance, full operations in 2026; GPU count wording differs between over a thousand (Cyfronet, Sano, OPI) and around 1,000 (CORDIS), both recorded
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a thousand-plus-GPU machine partitioned for training and inference inside the national PLGrid fabric; a nationwide eleven-institution consortium putting domain expertise beside the accelerators; a full lifecycle one-stop shop from data preparation to monitoring under AI Act and GDPR rules; a two-factory Polish architecture with PIAST, federated with LUMI AI in Central Europe; and an explicit bridge role toward future AI Gigafactories. Limits and tradeoffs: the silicon is still unspecified, so every performance comparison beyond several-times-Helios is premature; launch by end of 2027 leaves a long commissioning runway inside a 2026-2029 project; generalist scope trades domain depth for breadth, duplicating some PIAST capability inside Poland; advisory throughput and access policy, not GPU count, may gate real adoption; and post-2029 operating funding is unspecified in sources read. Lineage: descends from Cyfronet's Helios and the PLGrid national infrastructure, joins PIAST-AI as Poland's second factory, federates with LUMI-AI, and closes the third EuroHPC selection wave alongside CZAI, LitAI, NLAIF, RO AI and 1HealthAI. One-line summary: Gaia AI is Poland's Kraków AI Factory, an EUR 70 million Cyfronet-led bet that fusing over a thousand GPUs into PLGrid and a nationwide expert consortium turns a supercomputer procurement into national AI infrastructure.
+
+**Honesty / disputes**
+
+Honesty and disputes: the EUR 70 million total, equal Poland/EU co-financing, and the EUR 57.5 million supercomputer plus EUR 12.5 million services split are consistent across Cyfronet, partner and grant sources and are adopted, with the CORDIS EUR 6.25 million EU funding share understood as half of the services scope, not an addition. GPU count wording differs, over a thousand in host and partner sources versus around 1,000 in the CORDIS objective, and both wordings are recorded rather than reconciled into a false exact figure. The end-2027 launch date comes from partner Sano, not the host, and is labelled as such. A secondary 10-exaflop claim and a secondary full-operations-in-2026 claim have no primary support and are recorded unverifiable, not adopted. No vendor, GPU type, interconnect, memory, storage, power, performance, price, quota or capacity-split figure was found in primary sources read. Generic Level-3/4 primitives are role-level and textbook-standard respectively, never presented as Gaia specifications.
+
+**Fact records**
+
+62 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 53, 'unverifiable': 8}); facts 64697 -> 64759
+
+### BE-AIFA — Belgium's EuroHPC AI Factory Antenna: imec-Led Single Entry Point to LUMI-AI and JAIF (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+BE-AIFA, the Belgian AI Factory Antenna, is Belgium's connection to Europe's AI Factory network: selected on 13 October 2025 among 13 AI Factory Antennas that complement the 19 AI Factories, it offers every service an AI Factory offers except the machine itself, linking Belgian users to LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027) in Finland and JAIF — Germany's Second EuroHPC AI Factory: JUPITER Exascale Training + JARVIS Inference at Jülich (selected 2025) in Germany (see those wiki entries; no BE-AIFA or Belgian antenna entry existed in this wiki before this one). Belgium has no AI Factory of its own, so the antenna is the architectural answer: a single entry point, inaugurated in Brussels on 16 September 2026, coordinated by imec across a 23-organisation consortium spanning Flanders, Wallonia, Brussels and the Federal State, running March 2026 to February 2029 on a EUR 10 million budget co-funded by EuroHPC and the Belgian federal and regional governments, with the CORDIS grant 101263203 EU contribution summing to exactly EUR 5 million. Its users are SMEs, startups, public bodies and researchers; its focus sectors are defence and security, health, biotech and life sciences, manufacturing, robotics and process control, space and aeronautics, and public-services digital transformation. Compute itself is allocated through EuroHPC standing calls in three tiers, Playground up to 5,000 GPU hours, Fast Lane up to 50,000, and Large Scale above 50,000 for up to a year, free for SME and startup R&D; the antenna's work is routing each use case to the right expertise and the right machine, from a university cluster or the Flemish supercomputer up to LUMI and JUPITER.
+
+Why it matters: BE-AIFA is the purest example in the zoo of architecture without silicon. Belgium skipped the EUR 50-million-plus machine and bought the routing layer instead: EUR 10 million of coordination that turns two foreign exascale-class factories, a national university and research-centre map, and EuroHPC's allocation calls into one door a Belgian SME can knock on. The scarce resources it engineers are not FLOPS but application quality, software adaptation, data readiness and expert matching, the things that actually gate whether a mid-size company ever trains a large model. For the zoo it opens the Antenna tier of the EuroHPC network, thirteen national gateways that federate countries without factories into the nineteen that have them, and it shows the factory pattern generalising from a building into a protocol.
+
+**Building blocks**
+
+- Single entry point: One address, be-aifa.eu Get support intake, inaugurated Brussels 16 September 2026; support starts from a company use case with clear ambition.
+
+- Routing and triage layer: Coordination sending each question to the right expertise and right machine, from university cluster or Flemish supercomputer to LUMI and JUPITER; only top-tier cases go to the factories.
+
+- Dual factory link: Association with LUMI AI Factory in Finland and JUPITER AI-Factory in Germany, whose AI-optimised supercomputers Belgian users reach; no Belgian factory machine.
+
+- 23-organisation consortium: imec coordinating universities, research centres, federal agencies and innovation bodies across Flanders, Wallonia, Brussels and the Federal State.
+
+- Application and access engine: EuroHPC application writing, research-versus-industry call selection, and matching to Playground, Fast Lane and Large Scale allocation tiers.
+
+- Engineering support layer: Software-stack and data adaptation to less plug-and-play supercomputers, training and NDAs where needed.
+
+- Data and talent layer: Easier access to AI-ready compute and quality data, services growing Europe's AI talent pool.
+
+- Trust and sovereignty layer: Ethical, human-centric frame and European sovereignty, co-funded by EU, EuroHPC JU and Belgian federal and regional governments.
+
+**The piece that makes it special**
+
+The piece that makes BE-AIFA special is that it is a factory with the factory removed. Every other EuroHPC entry in this zoo wraps services around a machine; BE-AIFA keeps the services, the consortium, the allocation engineering and the trust frame, and replaces the supercomputer with two links, to LUMI-AI in Finland and JAIF in Germany, plus a triage rule that most cases should never reach them. EUR 10 million buys no silicon at all: it buys imec-led coordination across 23 Belgian organisations, application craft that gets allocations approved, and software adaptation that makes exascale machines usable by firms that have never left the cloud. It is the antenna idea at its cleanest, a national router federating a country without a factory into the nineteen that have them.
+
+**The architecture**
+
+The architecture is a router, a consortium and two remote machines. At the bottom, compute it does not own: LUMI in Finland and JUPITER in Germany, reached through EuroHPC standing access calls, with smaller Belgian capacity, university clusters and the Flemish supercomputer, absorbing cases that do not need the top tier; antennas may also provide smaller-scale resources for fine-tuning, testing and validation. In the middle, allocation: three tiers, Playground up to 5,000 GPU hours over one to three months, Fast Lane up to 50,000, Large Scale above 50,000 for up to a year, with separate research and industry calls, R&D-only and free for SMEs and startups. On top, the Belgian shell: imec-coordinated intake and triage, application writing, call selection, software and data adaptation, training, and domain expertise from 23 organisations across defence, health, biotech, manufacturing, robotics, space and public services. Work flows from a company use case through intake and routing, onto the smallest machine that fits, up to LUMI or JUPITER only when scale demands it, with the antenna staying beside the user through adaptation and training. The money mirrors the design: EUR 10 million total, EUR 5 million EU contribution in grant 101263203 matched by Belgian federal and regional co-funding, inside a roughly EUR 55 million EU antenna programme matched by participating states; the EUR 10 million buys coordination, not computers.
+
+**How work flows through it**
+
+- Arrive: A Belgian company, startup, public body or research group arrives at be-aifa.eu with a use case and clear ambition.
+
+- Triage: The antenna routes the question to the right consortium expertise and sizes the compute the case really needs.
+
+- Match: The case is matched to the smallest sufficient machine, university cluster, Flemish supercomputer, or up to LUMI and JUPITER, and to a Playground, Fast Lane or Large Scale tier.
+
+- Apply: BE-AIFA helps write the EuroHPC application and picks the research or industry call fitting the consortium mix.
+
+- Adapt: Software stack and data are adapted to the target machine, with training and NDAs where needed.
+
+- Train and scale: The model trains on allocated GPU hours, free for SME and startup R&D, and scales tiers as evidence justifies investment.
+
+**Inside the signature blocks (Level-2)**
+
+#### The dual factory link and allocation tiers: borrowed exascale, metered in GPU hours
+
+**Internal organisation:** Internally this block is two associations and a metering scheme. The associations bind BE-AIFA to LUMI AI Factory in Finland, one of four LUMI antenna partnerships alongside Iceland, Latvia and Switzerland, and to JUPITER AI-Factory in Germany, with a memorandum of understanding between antennas and linked factories due by mid-2026 in the selection release. The metering scheme is EuroHPC's standing access calls, open all year in three tiers: Playground up to 5,000 GPU hours over one to three months, Fast Lane up to 50,000, Large Scale more than 50,000 for up to a year, split into separate research and industry calls. Compute is R&D-only and free for SMEs and startups, support services are currently uncharged, and most companies never approach 5,000 GPU hours, which is why triage to smaller Belgian machines matters as much as the exascale link. No BE-AIFA-owned machine, GPU count, interconnect or performance figure exists to publish; the silicon lives in Kajaani and Juelich and is documented in the LUMI-AI and JAIF entries.
+
+**Trace:** A Flemish process-control firm with heavy simulation models wants to train an AI surrogate it cannot afford on commercial cloud. Size: Triage estimates the training run and finds it fits Fast Lane rather than Large Scale. Route: The case is pointed at the linked factory whose machine and queue fit, LUMI or JUPITER, not both. Apply: The antenna helps write the application and choose the industry call for the consortium mix. Adapt: The software stack and data are ported from cloud assumptions to the supercomputer environment. Run: Training runs on allocated GPU hours inside the tier window, with results deciding further investment.
+
+**Bottleneck relieved / created:** Relieves the capital and access bottleneck: Belgian firms get exascale-class training without Belgium building a factory or the firm paying cloud rates, one followed company saving EUR 200,000-250,000. Creates new bottlenecks: allocation windows of one to three months to a year that must be planned around data readiness, application quality as the real gate, queueing on two foreign factories Belgium does not control, and dependence on MoU terms and EuroHPC call policy for the whole value proposition.
+
+**Governing numbers:** 13 antennas selected 13 October 2025; around EUR 55 million EU antenna funding matched by states; tiers 5,000 / 50,000 / more than 50,000 GPU hours; windows one to three months to one year; free SME and startup R&D compute; BE-AIFA budget EUR 10 million, EU share EUR 5 million; no owned machine.
+
+**Sources:** EuroHPC JU antenna selection release via CSC, 2025-10-13; EuroHPC JU AI Factory Antennas page, published 2025-10-15; Catalisti BE-AIFA explainer, 2026-12-21, read live 2026-12-28.
+
+#### The imec-led consortium shell: 23 organisations as one door
+
+**Internal organisation:** This is the signature block with the richest published structure. The coordination plane is imec, holding the largest grant share, EUR 984,222.48 of the EUR 5 million EU contribution, and running the single entry point inaugurated in Brussels on 16 September 2026. The expertise plane is 22 further organisations: all major Belgian universities, KU Leuven, UGent, UAntwerpen, UHasselt, UCLouvain, ULB, ULiege, UMONS, UNamur and VUB, research centres Cenaero, CETIC, Multitel, Sciensano, SCK CEN, Sirris and VIB, the Belnet research network, and federal and regional bodies AdN, Belspo, FPS BOSA and FPS Economy, spanning Flanders, Wallonia, Brussels and the Federal State. The service plane covers intake, routing, application writing, call selection, software and data adaptation, training and talent-pool growth across defence, health, biotech, manufacturing, robotics, space and public services. The funding plane is explicitly multi-level: EU, EuroHPC JU, Belgian Federal Government, Flemish, Walloon and Brussels-Capital regions, matching Belgium's own federal architecture inside the project.
+
+**Trace:** A Walloon biotech startup proposes a large model over sensitive health data. Frame: Intake matches it to VIB, Sciensano and university expertise and frames the data and compliance path. Route: Triage sizes the compute and chooses between Belgian capacity and the LUMI or JUPITER link. Apply: The consortium helps write the EuroHPC application under the fitting call, with NDA where needed. Adapt: Data and software are adapted to the target machine with partner engineering support. Grow: Training and talent services leave the startup able to run the next scale-up itself.
+
+**Bottleneck relieved / created:** Relieves the discovery bottleneck: a Belgian SME no longer has to know which university, research centre, call or foreign supercomputer fits its problem, one question to one address suffices. Creates new bottlenecks: coordination overhead across 23 organisations and three regions plus the federal level, advisory throughput inside a three-year EUR 10 million project, and sustainability after February 2029, which sources read do not specify.
+
+**Governing numbers:** 23 organisations, imec coordinator; grant 101263203 EU contribution exactly EUR 5,000,000, imec EUR 984,222.48; budget EUR 10 million; March 2026 to February 2029; inaugurated 16 September 2026, Brussels; five co-funders from EU to Brussels-Capital Region.
+
+**Sources:** CORDIS grant 101263203 fact sheet, last update 2026-11-07; Catalisti BE-AIFA explainer, 2026-12-21; BE-AIFA inauguration announcement via LinkedIn, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### The borrowed-compute link, down to primitives
+
+BE-AIFA owns no machine, so these are the primitives of the allocation and remote-execution path it brokers; parameters belong to LUMI and JUPITER and are documented there, none are invented here.
+
+- Allocation tier queues: Playground, Fast Lane and Large Scale request queues with priority and eligibility arbiters metering GPU hours.
+
+- GPU-hour accounting counters: Credit counters debiting allocated hours against tier ceilings of 5,000 and 50,000 and above.
+
+- Remote GPU accelerator arrays: Tensor units in Finland and Germany executing Belgian training jobs; type and count are factory facts, not antenna facts.
+
+- Interconnect fabrics: Switch and arbiter fabrics inside the parent machines joining nodes for distributed training.
+
+- Data staging buffers: Staging storage and transfer queues moving Belgian datasets to remote machines and results back.
+
+- Identity and access tables: Match users, institutions and NDAs against call eligibility before compute is granted.
+
+- Job scheduler FSMs: State machines sequencing application, allocation window, execution and expiry per project.
+
+- Belnet network path: Research-network links carrying traffic between Belgian users and European factories.
+
+Primitive roles follow the published allocation scheme; implementations and parameters are EuroHPC and parent-factory matters, unpublished for BE-AIFA itself.
+
+#### The consortium shell, down to primitives
+
+The service shell decomposes into intake, routing and control primitives; counts and latencies are unpublished, so roles only are named.
+
+- Intake request FIFO: Ordered queue of use cases arriving through the single entry point, awaiting triage.
+
+- Expertise match tables: CAM-like matching of sector and problem type against 23 organisations' capabilities.
+
+- Routing arbiters: Priority logic choosing smallest sufficient machine and tier for each case.
+
+- Application workflow FSMs: State machines sequencing framing, call selection, writing, submission and adaptation.
+
+- Data catalogue indexes: Hash-indexed registries of quality datasets available to approved users.
+
+- Training delivery queues: Scheduled cohorts and materials growing the AI talent pool.
+
+- Compliance comparators: Checks scoring proposals against ethical, human-centric and call criteria.
+
+- Audit-log stores: Versioned records of routing, allocation and support decisions across the consortium.
+
+Primitive roles follow the published intake, routing and service functions; implementations are unpublished.
+
+**Down to the gates (Level-4)**
+
+#### The borrowed-compute link, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no BE-AIFA chip or board parameter is claimed, and parent-machine silicon is covered in the LUMI-AI and JAIF entries.
+
+- Tensor multiplier array: Textbook: multiplier arrays feeding adder trees; full adders of XOR/AND/OR gates bottoming out in NAND/NOR gates of 4 transistors each.
+
+- Register files and SRAM banks: Textbook: 6T SRAM cells with row decoders, column muxes and sense amplifiers; D flip-flops of two latch stages, roughly 20-28 transistors.
+
+- Queue FIFOs: Textbook: SRAM or register array plus pointer counters and full/empty comparators.
+
+- Credit counters: Textbook: full-adder counter chains with comparator trees against tier ceilings.
+
+- Access-control CAM: Textbook: SRAM cell plus XOR match logic feeding a matchline, priority encoder selecting the winning entry.
+
+- Scheduler FSM: Textbook: flip-flop state register plus NAND/NOR next-state logic.
+
+- Network interface: Textbook digital logic only: DMA engines, ECC XOR trees and synchroniser flip-flops; optics and PHY are analogue and do not decompose into gates.
+
+- Storage controllers: Textbook: DMA, ECC adder/XOR trees and clock-domain synchronisers.
+
+Textbook-standard cell constructions only; no BE-AIFA silicon parameter is published or claimed.
+
+#### The consortium shell, down to the gates
+
+The service primitives bottom out in the same universal cells; constructions are textbook-standard, not facts about BE-AIFA's unpublished implementation.
+
+- Intake FIFO: Textbook: SRAM/register array with pointer counters and full/empty comparators.
+
+- Expertise CAM: Textbook: CAM cells of SRAM plus XOR match logic with priority encoder.
+
+- Routing arbiter: Textbook: comparator trees and priority encoders over candidate machines and tiers.
+
+- Workflow FSM: Textbook: D flip-flop state register plus NAND/NOR next-state and output logic.
+
+- Hash index: Textbook: XOR/adder-tree hash logic addressing SRAM banks of 6T cells.
+
+- Encryption datapath: Textbook: substitution boxes as mux trees or NAND/NOR networks with XOR mixers.
+
+- Threshold comparators: Textbook: subtractor chains of full adders with sign detection for compliance scoring.
+
+- Audit store: Textbook: SRAM banks and append pointers, counters built from full-adder chains.
+
+Textbook-standard constructions only; BE-AIFA implementation parameters are unpublished.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories, under call HORIZON-EUROHPC-JU-2025-AIFA-01 (April 2025); inaugurated 16 September 2026 in Brussels; project March 2026 to February 2029
+
+- Parent factories: linked with LUMI AI Factory in Finland and JUPITER AI-Factory (JAIF) in Germany; Belgium has no AI Factory of its own; antenna offers factory services except the machine itself
+
+- Coordinator and consortium: imec (Interuniversity Microelectronics Centre) coordinating 23 organisations, AdN, Belnet, Belspo, Cenaero, CETIC, FPS BOSA, FPS Economy, KU Leuven, Multitel, Sciensano, SCK CEN, Sirris, UAntwerpen, UCLouvain, UGent, UHasselt, ULB, ULiege, UMONS, UNamur, VIB, VUB, across Flanders, Wallonia, Brussels and the Federal State
+
+- Budget EUR 10 million co-funded by EuroHPC and Belgian federal and regional governments; CORDIS grant 101263203 net EU contributions sum to exactly EUR 5,000,000 (imec EUR 984,222.48, largest share); antenna programme around EUR 55 million EU matched by participating states
+
+- Users: SMEs, startups, public bodies and researchers, focus on enterprises; support starts from a company use case with clear ambition, the antenna does not hunt for use cases
+
+- Sectors: defence and security, health, biotech and life sciences, manufacturing, robotics and process control, space and aeronautics, public-services digital transformation
+
+- Access tiers: EuroHPC standing calls open all year, Playground up to 5,000 GPU hours over one to three months, Fast Lane up to 50,000, Large Scale more than 50,000 for up to a year; separate research and industry calls
+
+- Cost: compute R&D-only and free for SMEs and startups; antenna support services not charged to companies at present, larger-company terms case by case; one followed company calculated EUR 200,000-250,000 saved versus cloud
+
+- Services: single entry point and routing to expertise and machine, EuroHPC application help, call selection, software-stack and data adaptation, training, NDAs, quality-data access, AI talent-pool growth
+
+- Trust frame: ethical, human-centric principles, European sovereignty, co-funded by EU, EuroHPC JU, Belgian Federal Government, Flemish Region, Walloon Region and Brussels-Capital Region; MoU with linked factories due by mid-2026 per selection release, signing unconfirmed in sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a factory without the machine, services and consortium kept, silicon borrowed from LUMI-AI and JAIF; triage that reserves exascale for cases that need it and routes the rest to Belgian capacity; allocation engineering across Playground, Fast Lane and Large Scale tiers as a designed product; a 23-organisation, three-region-plus-federal consortium mirroring Belgium's own structure behind one door; and EUR 10 million spent entirely on coordination rather than computers. Limits and tradeoffs: total dependence on two foreign factories, EuroHPC call policy and MoU terms Belgium does not control; allocation windows force data readiness on EuroHPC's clock; advisory throughput across 23 partners inside a three-year project may gate adoption more than GPU hours; support pricing for larger companies and post-2029 sustainability are unspecified; and success is measured in other people's machines' utilisation. Lineage: descends from the EuroHPC AI Factories initiative and its April 2025 antenna call, joins twelve sibling antennas selected 13 October 2025, links upward to LUMI-AI and JAIF, and opens the antenna tier in this wiki. One-line summary: BE-AIFA is Belgium's imec-led antenna, a EUR 10 million single entry point that federates Belgian users into LUMI and JUPITER through triage, allocation craft and a 23-organisation consortium, with no machine of its own.
+
+**Honesty / disputes**
+
+Honesty and disputes: the EUR 10 million budget and March 2026 to February 2029 span come from the Catalisti explainer, the fullest operational source read, and are consistent with the CORDIS EU contribution summing to exactly EUR 5 million, half the budget, matching the programme's matched-funding design; the EUR 5 million is a computed sum of published per-participant contributions, labelled as such. Consortium size is 23 organisations including coordinator imec, reconciling CORDIS coordinator-plus-22-participants with the partner list. Tier sizes and free SME compute come from Catalisti describing EuroHPC standing calls, not from a BE-AIFA specification. The mid-2026 MoU deadline is from the selection release; signing was not confirmed in sources read. No BE-AIFA-owned machine, GPU count, performance, queue, price beyond free SME R&D, or post-2029 funding figure was found. Generic Level-3/4 primitives are role-level and textbook-standard respectively, never presented as BE-AIFA specifications.
+
+**Fact records**
+
+36 fact records appended to fact-records.json in the same run ({'verified': 31, 'unverifiable': 5}); sources: EuroHPC JU antennas page and selection release via CSC, CORDIS grant 101263203, Catalisti explainer, read live 2026-12-28
+
+### Pharos-CY — Cyprus's EuroHPC AI Factory Antenna: Cyprus Institute One-Stop Shop to Greece's Pharos and DAEDALUS (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+Pharos-CY is the AI Factory Antenna of Cyprus, selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories, and linked to Pharos — Greece's EuroHPC AI Factory: DAEDALUS-Backed National AI Service Layer at GRNET Athens (selected 2024, launched 2025) in Greece including access to the DAEDALUS supercomputer (see that wiki entry; Pharos-CY was named there only as a linked antenna, with no entry of its own before this one). Coordinated by The Cyprus Institute through its Computation-based Science and Technology Research Center (CaSToRC), with project coordinator Adj. Prof. Dr. Constantine Dovrolis, it runs April 2026 to March 2029 under grant agreement 101263007, call HORIZON-JU-EUROHPC-2025-AIFA-01, funded by the EuroHPC Joint Undertaking and the Deputy Ministry of Research, Innovation and Digital Policy of Cyprus. CORDIS lists the coordinator plus eight Cypriot participants whose net EU contributions sum to exactly EUR 3,000,000, half the EUR 6 million total cost reported from European Commission project data. Its one-stop-shop model connects startups, SMEs, public institutions and researchers to advanced AI tools, curated datasets and high-performance computing, delivering modular AI services, secure data environments and domain-specific tools in three national sectors: Health (genomics, diagnostics, digital health), Sustainability (energy, water, transport, climate resilience), and Culture and Language (preserving Cyprus' linguistic and cultural heritage through AI applications and language models). Unusually for an antenna it also brokers a local machine first: services started on the brand-new Aphroditi GPU cluster hosted at The Cyprus Institute's HPC Facility, with DAEDALUS access through Pharos to follow.
+
+Why it matters: Pharos-CY shows the antenna pattern adapted to a small island state with no factory of its own and a linguistic-cultural agenda a generic cloud cannot serve. Cyprus buys no EuroHPC supercomputer; EUR 6 million over three years buys coordination across essentially its entire research system, all its Centres of Excellence plus both universities and the research network, a local GPU cluster for immediate access, and a bridge to Greece's DAEDALUS for scale. The three-sector focus is the design statement: health data, island sustainability (energy, water, climate) and Greek-language heritage are exactly the datasets and problems where a national antenna beats a foreign factory, because the data, the language and the regulators are Cypriot even when the FLOPS are Greek.
+
+**Building blocks**
+
+- One-stop shop: National access point at pharos-cy.eu for startups, SMEs, public institutions and researchers, aiming to democratize access to AI.
+
+- Pharos and DAEDALUS link: Close alignment with Greece's Pharos AI Factory including DAEDALUS supercomputer access for training, testing and scaling.
+
+- Local Aphroditi cluster: Brand-new GPU cluster at The Cyprus Institute HPC Facility where HPC access services began, before DAEDALUS.
+
+- Nine-beneficiary consortium: Cyprus Institute coordinating CING, CYENS, UCY, CYNET, Phaethon, CMMI, CUT and Eratosthenes, sub-centres KIOS, Biobank, CARE-C.
+
+- Three domain toolchains: Health genomics/diagnostics, sustainability energy/water/transport/climate, culture and language heritage models.
+
+- Modular services and secure data: Modular AI services, secure data environments, curated datasets, domain tools, technical consultation.
+
+- National AI training hub: Tailored programs, workshops, hackathons and awareness series addressing skill gaps and talent.
+
+- Trust and policy layer: EU AI Act and GDPR alignment, National Data Policy contribution, Common European Data Spaces.
+
+**The piece that makes it special**
+
+The piece that makes Pharos-CY special is that it is an antenna with a local machine and a national language agenda. Belgium's BE-AIFA, the previous antenna in this zoo, owns no silicon at all; Pharos-CY starts users on Aphroditi, a brand-new GPU cluster inside The Cyprus Institute, and only then bridges to DAEDALUS through Greece's Pharos, a two-tier path sized for an island whose firms prototype small and scale abroad. Wrapped around that path is essentially the whole Cypriot research system, nine beneficiaries and every Centre of Excellence, aimed at three problems only Cyprus can frame: its health data, its energy-water-climate exposure, and its linguistic and cultural heritage. EUR 6 million buys no EuroHPC factory; it buys the routing, data, trust and training layer that makes Greek FLOPS usable for Cypriot questions.
+
+**The architecture**
+
+The architecture is a local-first gateway with a Greek scale-up path. At the bottom, two compute tiers: the Aphroditi cluster at The Cyprus Institute, where services started, and DAEDALUS in Greece reached through the Pharos AI Factory for larger training, testing and scaling. In the middle, the service plane: modular AI services, secure data environments, curated datasets and domain-specific tools, plus technical consultation, business-oriented innovation support and close work with the Digital Innovation Hub Cyprus (DiGiNN) offering complementary services. On top, the consortium and trust plane: nine CORDIS beneficiaries coordinated by The Cyprus Institute, the largest EU shares going to the University of Cyprus (EUR 750,000), the coordinator (EUR 600,000), CYENS (EUR 500,000) and CING (EUR 450,000), inside a EUR 6 million project half-funded by the EU and matched by Cyprus through its Deputy Ministry. Work flows from a Cypriot organisation's use case through intake and consultation, onto Aphroditi for prototyping and fine-tuning, and up to DAEDALUS when scale demands it, wrapped in AI Act and GDPR alignment and a training hub that leaves skills behind. Outreach is part of the machine: a first Limassol event on 12 November 2026 and a November 2026 awareness series show the antenna actively recruiting its user base.
+
+**How work flows through it**
+
+- Arrive: A Cypriot startup, SME, public body or research group arrives through pharos-cy.eu with a health, sustainability or culture-and-language use case.
+
+- Consult: Technical consultation matches the case to consortium expertise, curated datasets and a secure data environment where needed.
+
+- Prototype: Work starts locally on the Aphroditi GPU cluster at The Cyprus Institute, close to the data and the engineers.
+
+- Scale: Computationally demanding training, testing and scaling move through Pharos to DAEDALUS in Greece.
+
+- Comply: AI Act and GDPR alignment and National Data Policy framing wrap the deployment, especially for health data.
+
+- Train: Workshops, hackathons and the training hub leave skills inside the organisation for the next iteration.
+
+**Inside the signature blocks (Level-2)**
+
+#### The two-tier compute path: Aphroditi first, DAEDALUS for scale
+
+**Internal organisation:** Internally this block is a sequencing decision. The coordinator's service announcement states HPC access is offered for now on the brand-new Aphroditi cluster hosted at The Cyprus Institute's HPC Facility, and soon on the DAEDALUS supercomputer through the PHAROS AI Factory in Greece, alongside technical consultation and development, tailored training and business-oriented innovation support, working closely with the Digital Innovation Hub Cyprus (DiGiNN). EuroHPC's antenna page frames the same link from the other side: linked with the Pharos AI Factory in Greece including access to DAEDALUS, delivering modular AI services, secure data environments and domain-specific tools. KIOS describes the DAEDALUS tier as supporting developing, training, testing and scaling computationally demanding AI solutions. No Aphroditi GPU type, count, interconnect or performance figure is adopted here: secondary posts name GPU models, but no primary specification was read, so the local tier is recorded as state-of-the-art GPU hardware, parameters unpublished in sources read. DAEDALUS silicon itself is documented in the Pharos entry.
+
+**Trace:** A Cypriot health startup wants to train a diagnostics model on sensitive local data. Consult: Pharos-CY frames the secure data environment and matches CING and Biobank expertise. Prototype: Fine-tuning runs on Aphroditi inside Cyprus, near the data. Scale: Larger training moves through Pharos to DAEDALUS in Greece. Validate: Testing and scaling results return for clinical-workflow validation. Grow: Training hub programs leave the team able to run the next model cycle.
+
+**Bottleneck relieved / created:** Relieves the cold-start bottleneck: Cypriot users get GPU access immediately on a local cluster instead of waiting for foreign allocation, and a defined scale-up path when they outgrow it. Creates new bottlenecks: Aphroditi's unpublished capacity becomes the first ceiling, DAEDALUS access depends on Pharos and EuroHPC allocation policy Cyprus does not control, and health-data governance across two jurisdictions must be engineered per case.
+
+**Governing numbers:** Grant 101263007; April 2026 to March 2029; EUR 6 million total, EUR 3,000,000 EU contribution computed from nine beneficiaries; selected 13 October 2025 among 13 antennas; Aphroditi parameters unpublished in primary sources read; DAEDALUS via Pharos grant 101234269.
+
+**Sources:** EuroHPC JU AI Factory Antennas page, published 2025-10-15, updated 2026-08-31; KIOS Pharos-CY project page; coordinator service announcement via LinkedIn, read live 2026-12-28.
+
+#### The whole-island consortium shell: nine beneficiaries, three sectors
+
+**Internal organisation:** The coordination plane is The Cyprus Institute's CaSToRC, coordinator Constantine Dovrolis, holding EUR 600,000 of the EU contribution. The expertise plane is eight further beneficiaries: University of Cyprus EUR 750,000 (the largest share, hosting KIOS), CYENS EUR 500,000, CING EUR 450,000 leading health-AI work through its Bioinformatics Department per secondary reporting, CYNET, CMMI, Cyprus University of Technology and Eratosthenes EUR 150,000 each, and Phaethon EUR 100,000; partner pages also name Biobank and CARE-C, sub-centres inside the legal beneficiaries, which is why consortium counts vary by source. The sector plane maps beneficiaries to the three domains: CING and Biobank to health genomics and diagnostics, KIOS, Phaethon, CMMI and Eratosthenes to energy, water, transport, marine and climate sustainability, CYENS and the universities to culture and language heritage. The policy plane aligns work with the EU AI Act and GDPR, contributes to Cyprus' National Data Policy and Common European Data Spaces, and runs outreach, Limassol 12 November 2026 and the November 2026 awareness series, as a recruitment mechanism.
+
+**Trace:** A municipality proposes AI for water-network leak prediction. Frame: Intake matches KIOS and Eratosthenes expertise and frames data readiness. Route: Prototyping is sized for Aphroditi, scale-up reserved for DAEDALUS. Build: Modular services and domain tools are adapted with partner engineers. Comply: GDPR and AI Act framing is applied before public deployment. Train: Municipal staff join training-hub programs to operate the system.
+
+**Bottleneck relieved / created:** Relieves the fragmentation bottleneck: a small state pools every Centre of Excellence, both universities and its research network behind one door instead of nine competing ones. Creates new bottlenecks: coordination across nine beneficiaries inside a three-year EUR 6 million project, sector breadth (health to heritage language) stretching advisory throughput, and post-March-2029 sustainability, unspecified in sources read.
+
+**Governing numbers:** 9 CORDIS beneficiaries, EU shares 750k/600k/500k/450k/150k x4/100k summing to EUR 3,000,000; 3 sectors; 36 months April 2026-March 2029; first outreach Limassol 12 November 2026; awareness series November 2026.
+
+**Sources:** CORDIS grant 101263007 fact sheet, last update 2026-04-08; biobank.cy Pharos-CY page; KIOS project page, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### The two-tier compute path, down to primitives
+
+Aphroditi and DAEDALUS parameters belong to their operators; these are the primitives of the access path Pharos-CY brokers, roles only where parameters are unpublished.
+
+- Local GPU accelerator arrays: Aphroditi GPU hardware at The Cyprus Institute executing Cypriot prototyping and fine-tuning; type and count unpublished in primary sources read.
+
+- Remote GPU accelerator arrays: DAEDALUS tensor units in Greece executing scaled training through Pharos; documented in the Pharos entry.
+
+- Job scheduler queues: Queues sequencing local jobs and remote allocations by project and eligibility.
+
+- Secure data enclaves: Isolated storage and access tables keeping health and public-sector data inside governed environments.
+
+- Data staging buffers: Transfer queues moving datasets between Cyprus, Aphroditi and DAEDALUS and results back.
+
+- Identity and access tables: Match users and institutions against service eligibility before compute is granted.
+
+- CYNET network path: Cyprus Research and Academic Network links carrying traffic to Greek and European factories.
+
+- Accounting counters: Credit counters metering local and allocated compute against project envelopes.
+
+Primitive roles follow the published service model; implementations and parameters are operator matters, unpublished for Pharos-CY itself.
+
+#### The consortium shell, down to primitives
+
+The service shell decomposes into intake, matching and control primitives; counts and latencies are unpublished, so roles only are named.
+
+- Intake request FIFO: Ordered queue of use cases arriving through the one-stop shop awaiting consultation.
+
+- Expertise match tables: CAM-like matching of sector and problem type against nine beneficiaries' capabilities.
+
+- Sector routing arbiters: Priority logic choosing health, sustainability or culture-and-language toolchain and tier.
+
+- Dataset catalogue indexes: Hash-indexed registries of curated and AI-ready datasets available to approved users.
+
+- Compliance comparators: Checks scoring proposals against AI Act, GDPR and call criteria.
+
+- Training delivery queues: Scheduled programs, workshops, hackathons and awareness sessions.
+
+- Workflow FSMs: State machines sequencing intake, consultation, prototyping, scaling and deployment.
+
+- Audit-log stores: Versioned records of routing, data-access and support decisions across the consortium.
+
+Primitive roles follow the published intake, sector and service functions; implementations are unpublished.
+
+**Down to the gates (Level-4)**
+
+#### The two-tier compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no Aphroditi or DAEDALUS chip parameter is claimed here, and DAEDALUS silicon is covered in the Pharos entry.
+
+- Tensor multiplier array: Textbook: multiplier arrays feeding adder trees; full adders of XOR/AND/OR gates bottoming out in NAND/NOR gates of 4 transistors each.
+
+- Register files and SRAM banks: Textbook: 6T SRAM cells with row decoders, column muxes and sense amplifiers; D flip-flops of two latch stages, roughly 20-28 transistors.
+
+- Queue FIFOs: Textbook: SRAM or register array plus pointer counters and full/empty comparators.
+
+- Access-control CAM: Textbook: SRAM cell plus XOR match logic feeding a matchline, priority encoder selecting the winning entry.
+
+- Scheduler FSM: Textbook: flip-flop state register plus NAND/NOR next-state logic.
+
+- Encryption datapath: Textbook: substitution boxes as mux trees or NAND/NOR networks with XOR mixers, for secure data environments.
+
+- Network interface: Textbook digital logic only: DMA engines, ECC XOR trees and synchroniser flip-flops; optics and PHY are analogue.
+
+- Storage controllers: Textbook: DMA, ECC adder/XOR trees and clock-domain synchronisers.
+
+Textbook-standard cell constructions only; no Pharos-CY silicon parameter is published or claimed.
+
+#### The consortium shell, down to the gates
+
+The service primitives bottom out in the same universal cells; constructions are textbook-standard, not facts about Pharos-CY's unpublished implementation.
+
+- Intake FIFO: Textbook: SRAM/register array with pointer counters and full/empty comparators.
+
+- Expertise CAM: Textbook: CAM cells of SRAM plus XOR match logic with priority encoder.
+
+- Routing arbiter: Textbook: comparator trees and priority encoders over candidate toolchains and tiers.
+
+- Hash index: Textbook: XOR/adder-tree hash logic addressing SRAM banks of 6T cells.
+
+- Threshold comparators: Textbook: subtractor chains of full adders with sign detection for compliance scoring.
+
+- Workflow FSM: Textbook: D flip-flop state register plus NAND/NOR next-state and output logic.
+
+- Credit counters: Textbook: full-adder counter chains with comparator trees against envelopes.
+
+- Audit store: Textbook: SRAM banks and append pointers, counters built from full-adder chains.
+
+Textbook-standard constructions only; Pharos-CY implementation parameters are unpublished.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; project April 2026 to March 2029 (36 months); services started during 2026, first outreach event Limassol 12 November 2026
+
+- Parent factory: linked with Pharos AI Factory in Greece (grant 101234269) including access to the DAEDALUS EuroHPC supercomputer; Cyprus has no AI Factory of its own
+
+- Local compute: HPC access began on the brand-new Aphroditi GPU cluster hosted at The Cyprus Institute HPC Facility, DAEDALUS access through Pharos to follow; GPU types and counts not adopted from secondary posts
+
+- Coordinator and consortium: The Cyprus Institute (CaSToRC), coordinator Constantine Dovrolis, plus CING, CYENS, University of Cyprus, CYNET, Phaethon, CMMI, Cyprus University of Technology, Eratosthenes Centre of Excellence; KIOS, Biobank and CARE-C named as sub-centres
+
+- Money: grant 101263007, call HORIZON-JU-EUROHPC-2025-AIFA-01, scheme HORIZON-JU-RIA; net EU contributions sum to exactly EUR 3,000,000 (UCY 750,000, CyI 600,000, CYENS 500,000, CING 450,000, CYNET/CMMI/CUT/Eratosthenes 150,000 each, Phaethon 100,000); total cost EUR 6 million per EC project data
+
+- Funders: EuroHPC Joint Undertaking and Deputy Ministry of Research, Innovation and Digital Policy of Cyprus
+
+- Users: startups, SMEs, public institutions and researchers; one-stop-shop model to democratize access and position Cyprus as a regional AI leader
+
+- Sectors: Health (genomics, diagnostics, digital health), Sustainability (energy, water, transport, climate resilience), Culture and Language (linguistic and cultural heritage, language models)
+
+- Services: modular AI services, secure data environments, curated datasets, domain-specific tools, technical consultation and development, business innovation support, national AI training hub with programs, workshops and hackathons
+
+- Trust frame: EU AI Act and GDPR alignment, contribution to Cyprus National Data Policy, Common European Data Spaces, cross-border co-development with Pharos and the EuroHPC ecosystem
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: an antenna with a local first tier, Aphroditi now and DAEDALUS soon, sequencing access instead of only brokering it; the whole island behind one door, nine beneficiaries and every Centre of Excellence pooled; a three-sector national agenda, health, sustainability and culture-and-language, where data and language are Cypriot even when FLOPS are Greek; secure data environments and AI Act/GDPR alignment as first-class blocks, not paperwork; and outreach and training as recruitment machinery for a user base that must be built, not assumed. Limits and tradeoffs: Aphroditi capacity is unpublished and will ceiling local work; DAEDALUS scale depends on Pharos and EuroHPC allocation Cyprus does not control; nine beneficiaries and three sectors stretch a EUR 6 million, three-year project; health-data governance across jurisdictions is per-case engineering; and post-2029 funding is unspecified. Lineage: descends from the EuroHPC AI Factories initiative and its 2025 antenna call, joins BE-AIFA as the second antenna in this wiki, links upward to Greece's Pharos and DAEDALUS, and precedes sibling Pharos antennas CALYPSO, VEZILKA and SAIFA in the backlog. One-line summary: Pharos-CY is Cyprus' EUR 6 million one-stop-shop antenna, pooling its entire research system to start users on the local Aphroditi cluster and scale them through Greece's Pharos to DAEDALUS across health, sustainability and culture-and-language AI.
+
+**Honesty / disputes**
+
+Honesty and disputes: consortium size is nine legal beneficiaries on CORDIS (coordinator plus eight participants) while KIOS names KIOS, Biobank and CARE-C additionally; those are sub-centres inside legal beneficiaries, so both counts are recorded with the reconciliation rather than either adopted alone. The EUR 3,000,000 EU contribution is a computed sum of nine published per-beneficiary contributions; the EUR 6 million total comes from European Commission project data via OpenAIRE and Cyprus reporting, consistent with matched funding, and a July 2026 EUR 6 million state-aid scheme is secondary reporting, not adopted as a separate fact. Aphroditi GPU models named in secondary posts (B200, RTX 6000 PRO, GH200) are unverifiable from primary sources read and are not adopted; only brand-new state-of-the-art GPU hardware at The Cyprus Institute is claimed. CING leading health work is secondary reporting consistent with its EUR 450,000 share. DAEDALUS access was announced as soon, not yet operating, in the coordinator's service post. Generic Level-3/4 primitives are role-level and textbook-standard respectively, never presented as Pharos-CY specifications.
+
+**Fact records**
+
+27 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 20, 'unverifiable': 6}); sources: EuroHPC JU antennas page, CORDIS grant 101263007, KIOS and biobank.cy partner pages, read live 2026-12-28
+
+### HunAIFA — Hungary's EuroHPC AI Factory Antenna: HUN-REN SZTAKI One-Stop Shop to JAIF and JUPITER (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+HunAIFA, the Hungarian AI Factory Antenna, was selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories, and is linked to JAIF — Germany's Second EuroHPC AI Factory: JUPITER Exascale Training + JARVIS Inference at Jülich (selected 2025) in Germany, giving Hungarian users a guided path to JUPITER — Europe's First Exascale Supercomputer: GH200 Booster + Rhea1 Cluster at Jülich (2025) (see those wiki entries; HunAIFA was named in the Levente entry only as a tag, with no entry of its own before this one). It is established under the strategic leadership of the HUN-REN Hungarian Research Network and led and coordinated by the HUN-REN Institute for Computer Science and Control (HUN-REN SZTAKI), with project coordinator Prof. Dr. Róbert Lovas, in a consortium comprising HUN-REN HQ, HUN-REN SZTAKI, the HUN-REN Wigner Research Centre for Physics, Eötvös Loránd University (ELTE), the Hungarian Chamber of Commerce and Industry (HCCI) and the Neumann Technology Platform, implemented with technical support from the Jülich Supercomputing Centre. It is a three-year project with a budget of approximately EUR 10 million. Its model is a sustainable one-stop shop for HPC-accelerated AI infrastructure: sector-specific support in healthcare, energy, agriculture and manufacturing — HUN-REN's announcement adds autonomous systems, collaborating with ZalaZONE, as a fifth priority — while offering access to the local HUN-REN Cloud and to remote HPC resources through JAIF. The public site presents it as Hungary's local access point to the European AI Factories ecosystem for researchers, universities, startups, SMEs, large enterprises and public organisations, supported by 20 domain ambassadors across four focus areas.
+
+Why it matters: HunAIFA is the antenna pattern pointed at Europe's single biggest machine. Belgium's BE-AIFA, two antennas earlier in this zoo, splits its link between LUMI-AI and JAIF; Cyprus's Pharos-CY brokers a local cluster first and DAEDALUS second. HunAIFA instead pairs an existing national research cloud, already operated by two of its own consortium members, with a direct line to JUPITER, a machine HUN-REN puts at around 200 times Hungary's current maximum capacity. The architecture question it answers is how a mid-sized member state converts a three-year, roughly EUR 10 million service project into durable national capability: local quota-based cloud for everyday work, exascale access for the jobs that justify it, and a chamber-of-commerce channel so the users are not only academics. If it works, Hungary gains AI-factory reach without buying an AI-factory supercomputer; the planned Levente system then lands into an ecosystem that already knows how to route users to large machines.
+
+**Building blocks**
+
+- One-stop shop: National access point at hunaifa.eu; three-step journey from idea intake through needs assessment to tailored support for researchers, universities, startups, SMEs, large enterprises and public organisations.
+
+- JAIF and JUPITER link: Guided access to JUPITER AI Factory computing resources, expertise and collaboration, with technical support from the Jülich Supercomputing Centre; the remote exascale tier.
+
+- HUN-REN Cloud local tier: Federated research cloud operated by SZTAKI and Wigner; project quotas, reference architectures, 7,344 vCPU, 72 GPU cards, 100 Gbit/s internal bandwidth.
+
+- Six-party consortium: HUN-REN HQ, SZTAKI coordinating, Wigner, ELTE, Hungarian Chamber of Commerce and Industry and Neumann Technology Platform; ZalaZONE collaborating on autonomous systems.
+
+- Domain ambassadors: 20 ambassadors across the four focus areas, carrying sector knowledge into intake, assessment and support.
+
+- Sector toolchains: Healthcare diagnostics and data analysis; manufacturing automation and quality optimisation; precision agriculture; energy production, distribution and efficiency.
+
+- Expert services: AI strategy shaping, specialists in AI, data, optimisation and trustworthy AI, data-source connection and European partnership building.
+
+- Skills layer: Training and hands-on learning building practical AI skills, supporting teams from early exploration to advanced development and deployment.
+
+**The piece that makes it special**
+
+The piece that makes HunAIFA special is that both of its compute tiers are already real and one of them is Europe's largest. Pharos-CY sequences a brand-new local cluster before DAEDALUS; BE-AIFA owns no silicon and brokers two factories. HunAIFA's local tier, HUN-REN Cloud, has run since 2016 under two of its own consortium members, with published capacity and a quota-and-reference-architecture operating model, while its remote tier is JUPITER itself — around 200 times Hungary's current maximum capacity by HUN-REN's own comparison. The antenna therefore does not have to build infrastructure or wait for a machine; its entire budget buys routing: intake, assessment, ambassadors, sector support and the JAIF relationship. That is the purest form of the antenna idea in this zoo so far, and its risk is equally pure — when the three-year project ends, what remains is whatever user capability and institutional habit the routing created.
+
+**The architecture**
+
+The architecture is a two-tier gateway with a human routing layer. At the bottom, local compute: HUN-REN Cloud, an IaaS e-infrastructure built on the 2016 MTA Cloud, where accepted projects receive a resource quota and build isolated environments — Spark or Kubernetes clusters, deep-learning setups, SLURM HPC clusters — from tested reference architectures, with GPU flavours and a SLURM-based GPU allocation policy since January 2025. In the middle, the antenna itself: intake through hunaifa.eu, needs assessment, then tailored support drawing on consortium expertise, 20 domain ambassadors and the four sector toolchains. At the top, remote scale: JAIF at Jülich, the only AI Factory built around a European exascale supercomputer, where JUPITER delivers 1 exaFLOP/s in FP64 and more than 40 exaFLOP/s in FP8, with JAIF's consortium — Jülich Supercomputing Centre, RWTH Aachen AI Center, Fraunhofer FIT and IAIS, hessian.AI, plus the Belgian and Hungarian antennas — serving as a one-stop shop for in-depth JUPITER support. Control flows down as guidance and access brokering; work flows up only as far as it needs to: explore and prototype locally, scale remotely. Governance is EuroHPC-shaped: selected under call HORIZON-EUROHPC-JU-2025-AIFA-01, in an antenna programme the EU funds with around EUR 55 million matched by participating states, with a memorandum of understanding between each antenna and its linked factory due by mid-2026.
+
+**How work flows through it**
+
+- Arrive: A Hungarian research group, startup, SME, large enterprise or public organisation arrives through hunaifa.eu with an AI, data-intensive or compute-intensive challenge.
+
+- Assess: HunAIFA assesses needs together with the user, identifying the most appropriate support and opportunities, with domain ambassadors for the sector.
+
+- Prototype locally: Work that fits runs on HUN-REN Cloud inside a project quota, built from reference architectures — Kubernetes, Spark, deep-learning or SLURM environments — isolated from other projects.
+
+- Scale remotely: Work that outgrows the local tier is guided into JAIF services and JUPITER computing resources at Jülich, with in-depth support from the JAIF consortium.
+
+- Build capability: Training, expert connection and partnership building run alongside, so the user's team can repeat the journey with less help.
+
+- Sustain: The stated aim is a sustainable one-stop shop that outlives the three-year project, strengthening Hungary's position in the European AI and HPC landscape.
+
+**Inside the signature blocks (Level-2)**
+
+#### The two-tier compute path: HUN-REN Cloud locally, JUPITER remotely
+
+**Internal organisation:** Internally this block is a capacity ladder with a published bottom rung and an exascale top. The local rung, HUN-REN Cloud, is an IaaS framework: a project manager requests a project with purpose, duration and resource needs; accepted projects receive a quota and build isolated e-infrastructures from reference architectures, dynamically adjustable, with GPU flavours (SZTAKI-side NVIDIA Tesla V100, divisible into 8 or 16 GB vGPUs) and, since 1 January 2025, a SLURM-based GPU allocation policy with project phases and four-monthly evaluation cycles. It is jointly operated by SZTAKI and Wigner, the same two HUN-REN institutes inside the HunAIFA consortium, so the antenna's local tier needs no new operator. The remote rung is JAIF: JUPITER at the Jülich Supercomputing Centre, early access from May 2025, inaugurated 5 September 2025, full technical acceptance expected February 2026, combining AI and simulation on one machine; JAIF adds domain solutions, a state-of-the-art inference infrastructure and in-depth user support, and HunAIFA has been part of that consortium network as an antenna since October 2025. Between the rungs sits the assessment step that decides how far up a given job climbs.
+
+**Trace:** A manufacturing SME brings a quality-optimisation model that needs training data pipelines and periodic retraining. Assess: Ambassadors and experts scope the work: data preparation and first training fit the local cloud; large hyperparameter sweeps do not. Local run: A HUN-REN Cloud project quota is allocated; a deep-learning reference architecture is deployed, GPU flavours requested, data staged inside the isolated project environment. Bottleneck found: Training throughput on the local GPU pool becomes the limit; the job is a candidate for remote scale rather than more local queue time. Remote run: Through HunAIFA guidance the team accesses JAIF services and JUPITER resources, where the same workload runs at exascale-class throughput with JAIF support. Return: The trained model and the know-how come back to Hungary; retraining cadence is split between local cloud runs and occasional remote scale-ups.
+
+**Bottleneck relieved / created:** Relieves the access bottleneck: Hungarian users previously faced either a modest national cloud or an unmediated application to European-scale infrastructure; HunAIFA makes the ladder climbable with guidance at each rung. Creates a routing bottleneck: every scale-up passes through assessment, quota and JAIF access processes, and the local tier's 72 GPU cards remain a hard ceiling for work that stays home.
+
+**Governing numbers:** Local: 7,344 vCPU, 35 TB RAM, 72 GPU cards, 2,560 GB GPU memory, 622 TFLOPS double, 100 Gbit/s internal bandwidth. Remote: JUPITER 1 exaFLOP/s FP64, more than 40 exaFLOP/s FP8, around 200 times Hungary's current maximum capacity. GPU allocation cycles four-monthly from 1 January 2025.
+
+**Sources:** EuroHPC JU selection release 13 Oct 2025; HUN-REN announcement via Science|Business; hunaifa.eu; science-cloud.hu capacity and GPU policy pages; RWTH Aachen JAIF kick-off release 13 Nov 2025.
+
+#### The consortium and ambassador intake machine
+
+**Internal organisation:** Internally this block is a division of labour designed to cover the whole user journey. HUN-REN HQ holds strategic leadership; SZTAKI leads and coordinates, bringing the AI and research-computing infrastructure experience and the project coordinator, Róbert Lovas; Wigner adds physics-scale computing and co-operates the cloud; ELTE brings the university population; the Hungarian Chamber of Commerce and Industry is the enterprise channel, the route by which SMEs and large companies hear about the antenna at all; the Neumann Technology Platform connects the national technology-policy layer; ZalaZONE collaborates on the autonomous-systems priority that HUN-REN lists beyond EuroHPC's four sectors. On top of the consortium sits the ambassador layer, 20 domain ambassadors across energy, health, manufacturing and agriculture, and a deliberately simple public interface: share goals, challenges and requirements; joint needs assessment; tailored support. The services behind the interface are strategy shaping, compute access, technical experts, skills training, data connection and European partnerships. What is not published is equally structural: no grant number, no per-partner budget split and no service-level targets appear in the sources read, so the machine's internal economics cannot be audited from outside yet.
+
+**Trace:** The Chamber channel surfaces an agriculture company with crop-monitoring imagery and no ML team. Intake: The company shares goals and requirements through hunaifa.eu; an agriculture ambassador joins the assessment. Match: SZTAKI and ELTE expertise is matched to the problem; a precision-agriculture toolchain and data sources are identified. Support: Expert guidance and training build the company's own capability while a first model is prototyped on HUN-REN Cloud. Partner: European partnership building connects the company into AI Factory ecosystem opportunities beyond Hungary. Sustain: The engagement is meant to leave a repeatable national pathway, not a one-off consultancy, as the one-stop shop aims to be sustainable.
+
+**Bottleneck relieved / created:** Relieves the discovery bottleneck: capable users who would never find EuroHPC access calls on their own are reached through the Chamber, universities and ambassadors. Creates a coordination bottleneck: six consortium parties plus ambassadors must keep intake, assessment and support coherent, and unpublished budgets make it hard to see where capacity will pinch first.
+
+**Governing numbers:** Six consortium parties plus ZalaZONE collaboration; 20 domain ambassadors; four EuroHPC focus areas, five HUN-REN priority sectors; three-year project, approximately EUR 10 million; antenna programme around EUR 55 million EU matched by states; MoU with JAIF due by mid-2026.
+
+**Sources:** HUN-REN announcement via Science|Business (consortium, sectors, budget); hunaifa.eu (ambassadors, journey, services, coordinator); EuroHPC JU release (programme funding, MoU).
+
+**Down to the primitives (Level-3)**
+
+#### The two-tier compute path, down to primitives
+
+HUN-REN Cloud parameters are published by its operators; JUPITER parameters belong to the JUPITER and JAIF entries. These are the primitives of the path HunAIFA brokers, roles only where parameters are unpublished.
+
+- Local GPU accelerator arrays: HUN-REN Cloud's 72 GPU cards with 2,560 GB aggregate GPU memory, the local training and inference workhorse; SZTAKI-side V100s divisible into 8 or 16 GB vGPUs.
+
+- Remote GPU accelerator arrays: JUPITER's booster accelerators reached through JAIF, the exascale rung; silicon detail lives in the JUPITER entry, not repeated here.
+
+- Quota counters: Project resource quotas in HUN-REN Cloud: the credit counters that bound each project's vCPU, memory and GPU draw.
+
+- Job scheduler queues: SLURM queues governing GPU allocation since January 2025, with project phases and four-monthly evaluation cycles as the arbitration policy.
+
+- Reference-architecture templates: Premade, tested infrastructure patterns — Kubernetes, Spark, deep-learning, SLURM — deployed by parameter substitution instead of hand-built stacks.
+
+- Project isolation enclaves: Per-project isolated environments that cannot access each other's data, the multi-tenancy boundary of the local tier.
+
+- Data staging buffers: HDD and SSD tiers, 1,248 TB and 338 TB, holding scientific data while applications process it, secured by OpenStack middleware.
+
+- Network path: 100 Gbit/s internal cloud bandwidth locally; the wide-area path to Jülich is an access process, not a published link budget.
+
+Primitive parameters are HUN-REN Cloud's published capacity table where given; JAIF and JUPITER internals are covered in their own entries and not re-derived here.
+
+#### The intake machine, down to primitives
+
+The consortium's internal tooling is not published; these are the functional primitives its published journey and services imply, roles only.
+
+- Intake request FIFO: The hunaifa.eu front door queue: ideas arrive with goals, challenges and requirements and wait for assessment.
+
+- Expertise match tables: The mapping from user problem to consortium capability — SZTAKI, Wigner, ELTE, Chamber, Neumann Platform — consulted at assessment.
+
+- Ambassador routing arbiters: 20 domain ambassadors across four focus areas deciding which sector toolchain and experts a case draws on.
+
+- Sector toolchain indexes: Healthcare, manufacturing, agriculture and energy solution patterns, plus autonomous systems with ZalaZONE, indexed for reuse.
+
+- Training delivery queues: Courses and hands-on learning scheduled against team skill gaps, the capability-building pipeline.
+
+- Partnership link tables: European AI Factory ecosystem connections maintained so Hungarian users can be routed beyond the national antenna.
+
+- Workflow FSMs: The three-step journey as a state machine: intake, assessment, tailored support, with sustainability as the terminal aim.
+
+- Accounting counters: The three-year, approximately EUR 10 million budget tracked across six parties; per-partner splits are unpublished.
+
+No internal tooling, queue depth or service-level parameter is published in the sources read; primitives are named by role only.
+
+**Down to the gates (Level-4)**
+
+#### The two-tier compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no HUN-REN Cloud or JUPITER chip parameter is claimed here beyond the published capacity table.
+
+- Tensor multiplier array: Textbook-standard: GPU tensor cores are arrays of multiply-accumulate units, multiplier trees feeding adder trees, the leaf arithmetic of both tiers' accelerators.
+
+- Register files and SRAM banks: Textbook-standard: accelerator register files and shared-memory SRAM banks built from 6T cells with row decoders, column muxes and sense amplifiers.
+
+- Quota credit counters: Textbook-standard: up/down counters with comparators against quota limits, full and empty flags gating allocation, the gate form of the cloud quota.
+
+- Scheduler FSM: Textbook-standard: SLURM's policy realised in software over queue FIFOs, priority encoders and credit counters in the nodes it drives.
+
+- Template muxes: Textbook-standard: reference-architecture selection as a wide mux over prebuilt configurations, parameter registers steering the choice.
+
+- Isolation comparators: Textbook-standard: address and identity comparators enforcing project boundaries, CAM-style tag matching on every access.
+
+- Storage controllers: Textbook-standard: SSD and HDD controllers as FSMs over ECC datapaths, XOR parity trees and DMA queue FIFOs.
+
+- Network interface: Textbook-standard: NIC datapaths of serializer/deserializer shift registers, credit-based flow-control counters and packet FIFOs at the 100 Gbit/s internal tier.
+
+All gate constructions are generic textbook forms of the named primitives, not claims about specific HUN-REN Cloud or JUPITER silicon.
+
+#### The intake machine, down to the gates
+
+The intake machine is organisational; its gate-level reading is the textbook construction of the equivalent circuit primitives, labelled as such.
+
+- Intake FIFO: Textbook-standard: circular register or SRAM array with read and write pointer counters and full/empty comparators.
+
+- Expertise CAM: Textbook-standard: content-addressable match, SRAM cells with XOR match logic feeding a matchline and priority encoder, the gate form of capability lookup.
+
+- Routing arbiter: Textbook-standard: round-robin or priority arbitration as a token ring of flip-flops masking request lines into a grant mux.
+
+- Hash index: Textbook-standard: toolchain catalogue lookup as hash datapath over SRAM bucket arrays with comparator chains.
+
+- Threshold comparators: Textbook-standard: magnitude comparators, subtractor plus sign logic, deciding whether a case stays local or scales to JAIF.
+
+- Workflow FSM: Textbook-standard: state register of D flip-flops, next-state combinational logic and output decode, the three-step journey in gates.
+
+- Credit counters: Textbook-standard: budget and quota accounting as adder/subtractor counters with saturation comparators.
+
+- Audit store: Textbook-standard: append-only log in SRAM or flash arrays, write pointer counter and ECC-protected entries.
+
+No HunAIFA-internal hardware is claimed; this is the primer's bottom layer applied to the intake primitives by analogy, labelled textbook-standard.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; call HORIZON-EUROHPC-JU-2025-AIFA-01; antenna programme EU investment around EUR 55 million matched by participating states; antenna-factory MoU due by mid-2026
+
+- Consortium: HUN-REN HQ (strategic leadership), HUN-REN SZTAKI (lead/coordinator, Prof. Dr. Róbert Lovas), HUN-REN Wigner Research Centre for Physics, Eötvös Loránd University (ELTE), Hungarian Chamber of Commerce and Industry (HCCI), Neumann Technology Platform; ZalaZONE collaborating on autonomous systems; technical support from Jülich Supercomputing Centre
+
+- Budget and duration: three-year project, approximately EUR 10 million (HUN-REN); a secondary report citing the CORDIS record lists a EUR 5 million European Commission contribution and a 1 May 2026 start — not adopted here as primary, grant number unpublished in sources read
+
+- Sectors: healthcare, energy, agriculture, manufacturing (EuroHPC and hunaifa.eu, four focus areas, 20 domain ambassadors); HUN-REN adds autonomous systems as a fifth priority sector
+
+- Local tier, HUN-REN Cloud published capacity: 7,344 vCPU, 35 TB RAM, 1,248 TB HDD, 338 TB SSD, 100 Gbit/s internal bandwidth, 72 GPU cards, 2,560 GB GPU memory, 622 TFLOPS GPU double, 1,252 TFLOPS single, 14,984 TFLOPS FP16 tensor; operated by SZTAKI and Wigner; project-quota IaaS with reference architectures
+
+- Remote tier: JAIF, the only AI Factory built around a European exascale supercomputer; JUPITER inaugurated 5 September 2025 at Jülich, 1 exaFLOP/s FP64, more than 40 exaFLOP/s FP8, fourth on the June 2025 TOP500; HUN-REN puts it at around 200 times Hungary's current maximum capacity
+
+- JAIF context: financed with EUR 25 million from EuroHPC JU, the German federal government and the states of North Rhine-Westphalia and Hesse; JARVIS inference system EUR 30 million separately; JAIF kick-off 7 November 2025 in Aachen with HunAIFA and BE-AIFA as antennas since October 2025
+
+- Users: researchers, universities, startups, SMEs, large enterprises and public organisations; three-step journey — share the idea, needs assessment, tailored support; services span AI strategy, compute access, technical experts, skills training, data connection and European partnerships
+
+- Lineage: MTA Cloud (2016) to HUN-REN Cloud; John von Neumann Programme and updated Hungarian Artificial Intelligence Strategy set the sector priorities; planned Levente EuroHPC system is the national machine this antenna ecosystem would feed
+
+- One-line summary: Hungary's SZTAKI-led one-stop shop pairing the local HUN-REN Cloud with guided access to JAIF and the exascale JUPITER, across healthcare, energy, agriculture, manufacturing and autonomous systems.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: an antenna whose local tier already exists, HUN-REN Cloud operated by two consortium members since 2016, so the budget buys routing rather than infrastructure; a direct line to the continent's largest machine, JUPITER at around 200 times national capacity, instead of a mid-range factory; an enterprise channel built in from the start through the Chamber of Commerce and Industry, with 20 domain ambassadors as the human routing layer; and a fifth national priority, autonomous systems with ZalaZONE, layered over EuroHPC's four sectors. Limits and tradeoffs: HunAIFA owns no AI-factory supercomputer, so scale is always someone else's queue and someone else's acceptance process; the local tier's 72 GPU cards cap what stays home; the project is three years and roughly EUR 10 million, with sustainability asserted but post-project funding unpublished; and transparency is thin — no grant number or per-partner budget in the sources read, and the EUR 5 million EU contribution figure circulates only secondarily. Lineage: MTA Cloud to HUN-REN Cloud; the John von Neumann Programme and updated AI Strategy set priorities; JAIF and JUPITER are the linked factory and machine; BE-AIFA shares the JAIF link, Pharos-CY is the local-first contrast, and Hungary's planned Levente is the national system this ecosystem would feed. One-line summary: Hungary's SZTAKI-led one-stop shop pairing the local HUN-REN Cloud with guided access to JAIF and exascale JUPITER.
+
+**Honesty / disputes**
+
+Honesty and disputes: sector count is four in EuroHPC's release and on hunaifa.eu (healthcare, energy, agriculture, manufacturing; four focus areas) and five in HUN-REN's announcement, which adds autonomous systems with ZalaZONE collaboration; both are recorded, with the fifth treated as a national priority layered over the EuroHPC four rather than either count adopted alone. Budget is approximately EUR 10 million over three years from HUN-REN; a EUR 5 million European Commission contribution, a 1 May 2026 start and a 24 November 2026 signing date circulate in secondary posts citing the CORDIS record, which was not readable as a primary source in this run, so those figures are recorded as unverifiable and the grant number is left unpublished rather than guessed. The around-200-times capacity comparison is HUN-REN's own framing against Hungary's current maximum, not an independent benchmark. HUN-REN Cloud's capacity table is the operators' published post-development figure and may lag later GPU additions, including H200-class servers reported secondarily in 2026, which are not adopted into the numbers here. Whether the antenna-factory MoU due by mid-2026 was signed, and what funds the one-stop shop after the three-year project, are unpublished in the sources read.
+
+**Fact records**
+
+34 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 29, 'unverifiable': 4}); sources EuroHPC JU, HUN-REN, hunaifa.eu, RWTH Aachen and HUN-REN Cloud read live 2026-12-28; sector count disputed 4 vs 5, EUR 5m EU contribution secondary only
+
+### AIFA-ICE — Iceland's EuroHPC AI Factory Antenna: Almannarómur-Led National Centre to LUMI AI Factory and Icelandic Language Models (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+AIFA-ICE will establish Iceland's national AI Factory Antenna, selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories, addressing the AI and HPC needs of startups, SMEs and public sector organisations through access to advanced AI and HPC resources via the LUMI AI Factory in Finland, complemented by a small-scale local AI system for testing and training (see the wiki entries LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027) and LUMI — AMD Milan + MI250X Slingshot Exascale System (2022); AIFA-ICE did not appear anywhere in this wiki before this entry). It is coordinated by Almannarómur, Iceland's centre for artificial intelligence and language technology, in a six-institution consortium with the University of Iceland, Reykjavík University, the University of Iceland Science Park, the Icelandic Meteorological Office and the Árni Magnússon Institute for Icelandic Studies, based at the Almannarómur office in the Science Park in Gróska. The total scope is approximately ISK 1.4 billion, jointly funded half by EuroHPC JU (a grant of over ISK 700 million) and half by the Icelandic collaborators in work, facilities and project capital; the CORDIS record 101263254 lists net EU contributions summing to EUR 4,998,830.01 across coordinator and five participants. Its sectors build on Iceland's strategic strengths in healthcare, public administration, renewable energy, climate change, manufacturing and language technologies, with Icelandic language models the signature deliverable and trustworthy, sovereign AI the stated aim.
+
+Why it matters: AIFA-ICE is the antenna pattern run by a language-technology foundation rather than a computing centre, and that inversion is the architecture. Belgium's BE-AIFA is imec-led and splits its link between LUMI-AI and JAIF; Hungary's HunAIFA is led by a computer-science institute with an existing national cloud; Iceland hands coordination to Almannarómur, whose founding mission since 2014 is that Icelandic stands on an equal footing in the technology world, and seats the antenna in a science park rather than a data centre. The compute is deliberately borrowed: a small local system for testing and training, and the LUMI AI Factory for scale, so roughly ISK 1.4 billion buys routing, datasets, expertise and language models rather than a supercomputer. For a small language community the stakes are concrete: without Icelandic data, evaluation and models built into the access path, every Icelandic user of European AI infrastructure works in someone else's language. AIFA-ICE makes the language layer a first-class block of the compute architecture, not an application on top of it.
+
+**Building blocks**
+
+- National centre at Gróska: Access point at the Almannarómur office in the University of Iceland Science Park; compute, AI software, datasets and expert consultation for development-stage projects, easy and free access as the stated aim.
+
+- LUMI AI Factory link: Seamless access to advanced AI/HPC resources through the LUMI AI Factory in Finland; one of four LUMI antenna partnerships with Belgium, Latvia and Switzerland.
+
+- Small-scale local AI system: Local system for testing and training complementing the remote factory; vendor, GPU type and size unpublished in the primary sources read.
+
+- Six-institution consortium: Almannarómur coordinating; University of Iceland, Reykjavík University, Science Park, Meteorological Office and Árni Magnússon Institute.
+
+- Language-technology layer: Icelandic language models, Language Bank dataset expansion, and measurement of models' Icelandic capability across all sectors.
+
+- Sector toolchains: Healthcare, public administration, renewable energy, climate and environmental research, manufacturing and engineering solutions.
+
+- Talent layer: Structured training programmes, expert consulting, academic and industry-cluster collaboration to grow the national AI talent pool.
+
+- Policy frame: Icelandic AI Strategy and 2025-2027 Action Plan, Innovation Strategy, Language Technology Programme, European AI Act, Nordic-Baltic integration via New Nordics AI.
+
+**The piece that makes it special**
+
+The piece that makes AIFA-ICE special is who coordinates it and what that makes load-bearing. Every other antenna in this zoo so far is led by a computing or research-technology institution; AIFA-ICE is led by Almannarómur, a non-profit foundation founded in 2014 to keep Icelandic on an equal footing in technology, and its consortium embeds the Árni Magnússon Institute and the Icelandic Language Bank as core infrastructure alongside the universities and the Meteorological Office. The result is an antenna whose signature deliverable is not a queue or a cluster but Icelandic language models and the datasets and evaluations behind them, threaded through healthcare, public administration, energy, climate and manufacturing work. The compute design is deliberately thin, a small local test-and-train system plus borrowed LUMI scale, because the scarce resource being engineered is not FLOPS but Icelandic-language capability inside European AI infrastructure. That is a genuinely different answer to what an AI Factory Antenna is for.
+
+**The architecture**
+
+The architecture is a two-tier gateway with a language layer threaded through both tiers. At the bottom, local capability: the Gróska centre, the small-scale AI system for testing and training, the Icelandic Language Bank's public language data, and consortium facilities from Reykjavík University's VR and robotics labs to the Meteorological Office's climate modelling. In the middle, the antenna's services: tailored sector-specific AI solutions and data services, expert consultation, structured training, and support for development-stage projects until they are ready for general deployment. At the top, remote scale: the LUMI AI Factory, whose existing LUMI system and contracted LUMI-AI successor (deployment second half of 2027) provide the advanced AI/HPC resources, with CSC stating the four LUMI antennas' efforts will be aligned with the factory's services, plans and ambitions. Governance is EuroHPC-shaped: selected under call HORIZON-EUROHPC-JU-2025-AIFA-01 in an antenna programme the EU funds with around EUR 55 million matched by participating states, funded through Horizon Europe as CORDIS grant 101263254 under HORIZON-JU-RIA, with an antenna-factory memorandum of understanding due by mid-2026. Control flows down as guidance, datasets and access brokering; work flows up only as far as it needs to, from local testing to LUMI-scale training, with Icelandic-language data and evaluation attached at every rung.
+
+**How work flows through it**
+
+- Arrive: An Icelandic startup, SME or public institution arrives at the Gróska centre with a development-stage AI project.
+
+- Assess: Almannarómur and consortium experts scope the need: data, language requirements, compute size and sector fit.
+
+- Test locally: Prototyping, fine-tuning and validation run on the small-scale local AI system, with Language Bank data where Icelandic matters.
+
+- Scale remotely: Training or simulation that outgrows the local tier moves through the antenna to LUMI AI Factory resources in Finland.
+
+- Evaluate in Icelandic: Models are measured for Icelandic language capability by the Árni Magnússon Institute's experts before deployment.
+
+- Deploy and train: The solution bridges to general deployment while structured training builds the user's own team capability.
+
+**Inside the signature blocks (Level-2)**
+
+#### The two-tier compute path: small local system, LUMI AI Factory scale
+
+**Internal organisation:** Internally this block is a capacity ladder whose bottom rung is deliberately unspecified in public and whose top rung is one of Europe's flagship factories. The local rung is a small-scale AI system for testing and training, in EuroHPC wording also the fine-tuning, testing and validation role antennas may provide; no vendor, accelerator type, node count or performance figure appears in the EuroHPC release, the CORDIS objective or the University of Iceland announcement, so its size cannot be audited from primary sources. Around it sit existing consortium facilities: Reykjavík University's specialised AI facilities including virtual reality and robotics, the Meteorological Office's climate and natural-hazard modelling built through Destination Earth and ECMWF membership, and the University of Iceland's IHPC community connecting HPC users across science, industry and institutions. The remote rung is the LUMI AI Factory: CSC, announcing four antenna partnerships to Belgium, Iceland, Latvia and Switzerland, states the efforts will be aligned with the factory's services, plans and ambitions; the factory's compute today is the existing LUMI system and from the second half of 2027 the contracted LUMI-AI successor, whose entry in this wiki carries the silicon detail. Between the rungs sits the antenna's assessment and consultation layer, deciding what tests locally and what trains remotely, with the memorandum of understanding between antenna and factory due by mid-2026 setting the collaboration terms.
+
+**Trace:** A public institution brings an Icelandic-language document-processing project at development stage. Assess: Experts scope data sensitivity, language requirements and model size against local and remote tiers. Local run: A prototype is fine-tuned and validated on the small local system using Language Bank datasets. Bottleneck found: Full training of the language model exceeds local capacity; the job is a candidate for LUMI scale. Remote run: Through the antenna the team accesses LUMI AI Factory resources, training at factory scale with Icelandic data attached. Return: The model returns for Icelandic capability measurement and deployment bridging in Iceland.
+
+**Bottleneck relieved / created:** Relieves the access bottleneck: Icelandic users previously faced European-scale infrastructure without a national guide, local testbed or language-data path; AIFA-ICE makes the ladder climbable from Gróska. Creates a specification bottleneck: the local system's unpublished size and the unpublished access terms to LUMI mean users cannot yet plan around known capacities, and scale remains another country's queue.
+
+**Governing numbers:** Budget approximately ISK 1.4 billion total, over ISK 700 million EuroHPC grant, CORDIS EU contributions summing to EUR 4,998,830.01; antenna programme around EUR 55 million EU matched by states; local system size unpublished; LUMI-AI deployment second half of 2027 per its wiki entry.
+
+**Sources:** EuroHPC JU selection release 13 Oct 2025; CORDIS project 101263254 objective and contributions; University of Iceland announcement 16 Oct 2025; CSC antenna release 13 Oct 2025.
+
+#### The language-and-consortium machine
+
+**Internal organisation:** Internally this block is a division of labour that puts language infrastructure at the centre. Almannarómur coordinates, overseeing project management, information dissemination and ecosystem support, and brings the national Language Technology Programmes it manages plus founding membership of New Nordics AI. The Árni Magnússon Institute maintains the Icelandic Language Bank, a public collection of Icelandic language data for language-technology solutions and Icelandic language models, and its experts research and measure models' Icelandic capability; the collaboration expands and enhances those datasets. The University of Iceland contributes HPC leadership, the IHPC user community, data-science education and large European project experience, and receives the largest CORDIS EU contribution, EUR 1,528,005. Reykjavík University contributes its AI master's programme with an ethical-AI emphasis and specialised facilities. The Science Park provides the Gróska headquarters among innovation companies and startups, with an AI Campus planned during the project period. The Meteorological Office contributes climate, natural-hazard and environmental AI. The policy frame binds them: national AI Strategy, Action Plan 2025-2027, Innovation Strategy, Language Technology Programme and the European AI Act, with trustworthy and sovereign AI as the stated outcome. What is not published is equally structural: no project start or end date in the CORDIS fact sheet read, no service-level targets and no local-system specification, so the machine's operating tempo cannot be audited from outside yet.
+
+**Trace:** A healthcare SME needs Icelandic clinical-text processing and has no language data of its own. Intake: The centre scopes the project; Language Bank datasets and Árni Magnússon expertise are matched to it. Build: University partners and the SME develop the solution, testing locally and training remotely as needed. Measure: The model's Icelandic capability is researched and measured before any deployment claim is made. Train: Structured training builds the SME's team so the capability stays in Iceland after the project. Sustain: Datasets, evaluations and the AI Campus are the durable residue the consortium aims to leave.
+
+**Bottleneck relieved / created:** Relieves the language-data bottleneck: Icelandic data, evaluation and expertise are supplied as shared infrastructure instead of each user sourcing them alone. Creates a coordination bottleneck: six institutions across language, universities, science park and weather service must keep one coherent service, and unpublished dates and targets make capacity hard to judge.
+
+**Governing numbers:** Six institutions; CORDIS EU contributions EUR 982,440 coordinator, EUR 1,528,005 University of Iceland, EUR 878,668.13 Reykjavík University, EUR 760,463.13 Árni Magnússon Institute, EUR 513,680 Meteorological Office, EUR 335,573.75 Science Park; Almannarómur founded 2014.
+
+**Sources:** University of Iceland announcement 16 Oct 2025 (consortium roles, budget, Gróska); CORDIS 101263254 (contributions, alignment); EuroHPC JU release (sectors, language models).
+
+**Down to the primitives (Level-3)**
+
+#### The two-tier compute path, down to primitives
+
+No AIFA-ICE local-system parameter is published in the primary sources read; LUMI and LUMI-AI parameters belong to their own entries. Primitives are named by role only.
+
+- Local accelerator arrays: The small-scale local AI system's accelerators for testing, training, fine-tuning and validation; type and count unpublished.
+
+- Remote accelerator arrays: LUMI and later LUMI-AI accelerators reached through the factory link; silicon detail lives in those entries.
+
+- Access request queues: Intake and allocation queues deciding what runs locally and what is brokered to LUMI; depths and policy unpublished.
+
+- Dataset staging buffers: Language Bank and sector datasets staged for local testing and remote training; capacities unpublished.
+
+- Evaluation harnesses: Icelandic capability measurement pipelines run against models before deployment; benchmark composition unpublished here.
+
+- Expert consultation routing: Matching of user problems to consortium expertise across six institutions.
+
+- Training delivery queues: Structured training programmes scheduled against national talent gaps.
+
+- Network path: The Iceland-to-Finland access path to LUMI; link budget and data-transfer terms unpublished.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+#### The language-and-consortium machine, down to primitives
+
+Internal tooling is not published; these are the functional primitives the published roles and services imply, roles only.
+
+- Language corpus stores: The Icelandic Language Bank's public language data, expanded and enhanced for model development.
+
+- Tokenisation and normalisation: Icelandic text preparation primitives feeding training and evaluation; specific pipelines unpublished.
+
+- Capability comparators: Measurement of models' Icelandic performance against reference expectations, the gate before deployment.
+
+- Expertise match tables: Mapping from user sector and problem to the six institutions' capabilities.
+
+- Intake request FIFO: Development-stage projects arriving at the Gróska centre awaiting assessment and support.
+
+- Workflow FSMs: Assess, test locally, scale remotely, evaluate, deploy: the antenna journey as a state machine.
+
+- Accounting counters: Approximately ISK 1.4 billion scope tracked across EuroHPC and Icelandic halves; CORDIS EU contributions per participant published.
+
+- Policy compliance checks: Trustworthy-AI and European AI Act alignment checks threaded through sector solutions.
+
+No internal tooling parameter is published; primitives named by role only.
+
+**Down to the gates (Level-4)**
+
+#### The two-tier compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no AIFA-ICE or LUMI chip parameter is claimed here.
+
+- Tensor multiplier array: Textbook-standard: accelerator tensor cores as multiply-accumulate arrays, multiplier trees feeding adder trees.
+
+- Register files and SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes and sense amplifiers.
+
+- Queue FIFOs: Textbook-standard: circular SRAM or register arrays with pointer counters and full/empty comparators, the gate form of access queues.
+
+- Staging buffers: Textbook-standard: SRAM and flash arrays behind DMA queue FIFOs and ECC XOR parity trees.
+
+- Score comparators: Textbook-standard: magnitude comparators and subtractors deciding pass thresholds in evaluation harnesses.
+
+- Routing arbiters: Textbook-standard: priority encoders and grant muxes matching requests to expert capacity.
+
+- Credit counters: Textbook-standard: adder/subtractor counters with saturation comparators tracking allocations and budget.
+
+- Network interface: Textbook-standard: serializer/deserializer shift registers, credit-based flow control and packet FIFOs on the wide-area path.
+
+All gate constructions are generic textbook forms, not claims about AIFA-ICE or LUMI silicon.
+
+#### The language-and-consortium machine, down to the gates
+
+The consortium machine is organisational; its gate-level reading is the textbook construction of the equivalent circuit primitives, labelled as such.
+
+- Corpus store arrays: Textbook-standard: SRAM and flash arrays with row decoders and ECC, holding language data.
+
+- Hash indexes: Textbook-standard: hash datapaths over SRAM bucket arrays with comparator chains, the lookup form of corpus indexing.
+
+- Capability CAM: Textbook-standard: SRAM cells with XOR match logic and matchlines, the gate form of capability lookup.
+
+- Threshold comparators: Textbook-standard: subtractor plus sign logic deciding local versus remote execution.
+
+- Intake FIFO: Textbook-standard: pointer counters and full/empty comparators over a circular array.
+
+- Workflow FSM: Textbook-standard: D flip-flop state register, next-state logic and output decode.
+
+- Budget counters: Textbook-standard: up/down counters with limit comparators tracking the two funding halves.
+
+- Audit store: Textbook-standard: append-only ECC-protected log arrays for compliance records.
+
+No AIFA-ICE-internal hardware is claimed; primer bottom layer applied by analogy, labelled textbook-standard.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; call HORIZON-EUROHPC-JU-2025-AIFA-01; antenna programme EU investment around EUR 55 million matched by participating states; antenna-factory MoU due by mid-2026; CORDIS grant 101263254, HORIZON-JU-RIA
+
+- Consortium: Almannarómur (coordinator; Managing Director Lilja Dögg Jónsdóttir), University of Iceland, Reykjavík University, University of Iceland Science Park, Icelandic Meteorological Office, Árni Magnússon Institute for Icelandic Studies; based at Almannarómur office, Science Park, Gróska; AI Campus planned during project period
+
+- Budget: total scope approximately ISK 1.4 billion, half EuroHPC JU (grant over ISK 700 million) and half Icelandic collaborators in work, facilities and project capital; CORDIS net EU contributions: Almannarómur EUR 982,440, University of Iceland EUR 1,528,005, Science Park EUR 335,573.75, Meteorological Office EUR 513,680, Árni Magnússon Institute EUR 760,463.13, Reykjavík University EUR 878,668.13, summing to EUR 4,998,830.01
+
+- Dates: selected October 2025; project start and end dates not shown in the CORDIS fact sheet read, a secondary index listing 2026-2028 and EUR 5 million EU contribution is recorded as unverifiable and not adopted as primary
+
+- Sectors: healthcare, public administration, renewable energy, climate change, manufacturing and language technologies (CORDIS); University of Iceland wording adds engineering and puts language technology and Icelandic as the main focal point across the board
+
+- Users and services: startups, SMEs and public sector organisations; computational power, AI software, datasets and expert consultation for developing, training and testing AI solutions; structured training and expert consulting; easy and free access to compute and expertise as the stated aim
+
+- Compute tiers: small-scale local AI system for testing and training (vendor, GPU type, size unpublished in primary sources read) plus seamless access to advanced AI/HPC resources through the LUMI AI Factory; one of four LUMI antenna partnerships (Belgium, Iceland, Latvia, Switzerland) per CSC
+
+- Language layer: development of Icelandic language models; Icelandic Language Bank datasets expanded and enhanced; research and measurement of AI models' Icelandic capability; aligned with national AI Strategy, Innovation Strategy, Language Technology Programme and European AI Act
+
+- Lineage: Almannarómur founded 2014, runs the national Language Technology Programmes, founding member of New Nordics AI; University of Iceland IHPC community; Action Plan for Artificial Intelligence 2025-2027; sibling antennas BE-AIFA and HunAIFA in this wiki
+
+- One-line summary: Iceland's Almannarómur-led national antenna pairing a small local test-and-train system and the Icelandic Language Bank with LUMI AI Factory scale, so Icelandic language capability is built into the compute path.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a language-technology foundation, not a computing centre, coordinating a national AI antenna, making Icelandic language models, datasets and evaluation core infrastructure; a deliberately thin local tier, small test-and-train system plus borrowed LUMI scale, so the budget buys routing and capability rather than a supercomputer; a consortium spanning language institute, two universities, science park and meteorological office, covering the sectors where Iceland is strategically strong; and a Gróska science-park seat with a planned AI Campus, embedding the antenna in the startup ecosystem. Limits and tradeoffs: AIFA-ICE owns no AI-factory supercomputer, so scale is LUMI's queue and terms; the local system's size, the project dates and service targets are unpublished in the primary sources read, so capacity cannot be planned or audited yet; half the ISK 1.4 billion scope is in-kind Icelandic work, facilities and project capital rather than cash; and sustainability after the grant rests on datasets, talent and the AI Campus rather than a funded machine. Lineage: Almannarómur and the Language Technology Programmes since 2014, New Nordics AI founding membership, University of Iceland IHPC, the 2025-2027 AI Action Plan; linked factory LUMI AI Factory with LUMI — AMD Milan + MI250X Slingshot Exascale System (2022) today and LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027) from 2027; sibling antennas BE-AIFA — Belgium's EuroHPC AI Factory Antenna: imec-Led Single Entry Point to LUMI-AI and JAIF (selected 2025) and HunAIFA — Hungary's EuroHPC AI Factory Antenna: HUN-REN SZTAKI One-Stop Shop to JAIF and JUPITER (selected 2025). One-line summary: Iceland's Almannarómur-led antenna pairing a small local system and the Icelandic Language Bank with LUMI scale, building Icelandic language capability into the compute path.
+
+**Honesty / disputes**
+
+Honesty and disputes: sector wording differs by source, CORDIS lists healthcare, public administration, renewable energy, climate change, manufacturing and language technologies, while the University of Iceland announcement lists healthcare, climate and environmental research, renewable energy, manufacturing and engineering and public administration with language technology as the focal point across the board; both are recorded rather than merged silently. Budget is stated in krónur by the Icelandic announcement, approximately ISK 1.4 billion total with over ISK 700 million EuroHPC grant, while CORDIS lists per-participant net EU contributions summing to EUR 4,998,830.01; the two are consistent with a half-funded project but no exchange-rate conversion is adopted here. Project start and end dates do not appear in the CORDIS fact sheet read; a secondary index listing 2026-2028 and EUR 5 million EU contribution is recorded as unverifiable. The small-scale local AI system's vendor, accelerators and size, LUMI access terms and quotas, whether the antenna-factory MoU due by mid-2026 was signed, and post-grant funding are unpublished in the sources read. EuroHPC's heading spells the name AIFA ICE while its text and CORDIS use AIFA-ICE; the hyphenated form is used here.
+
+**Fact records**
+
+35 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 29, 'unverifiable': 5}); primary sources EuroHPC JU, CORDIS 101263254, University of Iceland and CSC read live; dates and local-system specification unpublished in primary sources.
+
+### AIF IRL-Antenna — Ireland's EuroHPC AI Factory Antenna: ICHEC-Led National Gateway to AI2F and MeluXina-AI (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+AIF IRL-Antenna is Ireland's EuroHPC AI Factory Antenna, selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories, serving as the central hub for connecting and supporting Ireland's AI ecosystem and primarily linked with AI2F, the AI Factory in France, as well as with the Luxembourg AI Factory (see the wiki entries AI2F — France's EuroHPC AI Factory: GENCI One-Stop Shop over Jean Zay, Adastra, Joliot-Curie and Alice Recoque (selected 2025) and MeluXina-AI — Luxembourg's EuroHPC AI Factory: GB200 NVL4 System at LuxProvide, Bissen & Bettembourg (contract 2026); AIF IRL-Antenna was mentioned inside the AI2F entry before this one but had no entry of its own). It is led by ICHEC, the Irish Centre for High-End Computing hosted at University of Galway, with CeADAR, Ireland's centre for applied AI, as core partner, plus a network of enterprise accelerators and digital skills networks as associated partners, and was endorsed by DETE, Enterprise Ireland and Research Ireland. The award is EUR 10 million, evenly co-funded by the EU and DFHERIS (EUR 5 million European funding matched by national funding); the CORDIS record is grant 101263091. It offers access to national and European AI infrastructure such as secure data environments, AI Sandboxes, AI-optimised HPC resources and data spaces, with hands-on support, user-friendly tools and tailored training for startups, SMEs, public sector bodies and researchers, across twin-transition sectors from energy, agriculture and climate to healthcare, smart cities, Space, deeptech and manufacturing. A CeADAR launch announcement published 2 July 2026 describes it as Ireland's national access point, with seven regional innovation hubs in the partnership.
+
+Why it matters: AIF IRL-Antenna is the dual-link antenna pattern, and its pairing is the architecture. Belgium's BE-AIFA splits between LUMI-AI and JAIF and Iceland's AIFA-ICE runs a single LUMI link under a language foundation; Ireland instead anchors primarily to France's AI2F, a federation over Jean Zay, Adastra, Joliot-Curie and the coming Alice Recoque, and adds a second, domain-specialised link to Luxembourg's MeluXina-AI for climate, environment, energy, Space, smart mobility and digital health. One link buys exascale-class scale and ecosystem strategy, the other buys specialisation. Domestically the design is equally deliberate: an HPC centre and an applied-AI centre as the two core partners, then seven associated accelerator and skills partners spreading intake across regions, so EUR 10 million buys routing, sandboxing, secure data handling, expertise and training rather than a supercomputer, while CASPIr is procured separately as the national machine. For a small open economy whose AI users are mostly startups, SMEs and public bodies, the scarce resource is not raw FLOPS but a trusted path to sovereign European compute with data governance attached, and that path is what this entry documents.
+
+**Building blocks**
+
+- National gateway: Central hub and national access point connecting Ireland's AI ecosystem to European infrastructure, expertise and networks.
+
+- Primary AI2F link: Primarily linked with AI2F in France for large-scale AI-optimised infrastructure, Alice Recoque access in ICHEC wording, and ecosystem partnership.
+
+- Luxembourg second link: Domain specialisation in climate, environment, energy, Space, smart mobility and digital health, with MeluXina-AI access.
+
+- Sandbox and secure data layer: AI Sandbox, Secure Data Environment, data spaces, tools and experts; local system specification unpublished.
+
+- ICHEC-CeADAR core: National HPC centre leading, applied-AI centre as core partner, pairing compute with delivery.
+
+- Associated-partner mesh: Five enterprise accelerators and two digital skills networks as associated partners, seven regional hubs at launch.
+
+- Sector and strategy layer: Twin-transition sectors and three objectives: strategy, lower entry barrier, enterprise and public-sector needs.
+
+- CASPIr complement: Separate national HPC infrastructure under its own hosting agreement, leveraged by but not part of the antenna.
+
+**The piece that makes it special**
+
+The piece that makes AIF IRL-Antenna special is its asymmetric dual link. Most antennas in this zoo attach to one factory, and the exceptions split for capacity or geography; Ireland's primary link to AI2F is explicitly strategic, covering infrastructure and data sharing, joint talent development, data spaces, federated infrastructures and strategy and policy co-development, with exascale-class Alice Recoque access as the compute prize, while the second Luxembourg link is explicitly domain-specialised, climate, environment, energy, Space, smart mobility and digital health through MeluXina-AI. That makes the antenna a router with two different kinds of destination, scale and strategy in one direction, specialisation in the other, rather than a queue for a single machine. The domestic half mirrors it: ICHEC brings HPC and data platforms, CeADAR brings applied AI, and seven accelerator and skills partners bring regional intake, so the scarce resource being engineered is a trusted, governed path from an Irish SME or public body to sovereign European compute. EUR 10 million buys that path, not a supercomputer; CASPIr is procured separately.
+
+**The architecture**
+
+The architecture is a national front door with two foreign scale tiers and a domestic delivery mesh. At the bottom, Irish users arrive through ICHEC, CeADAR or the associated accelerator and skills partners, bringing a startup product, SME process, public-sector service or research workload. In the middle, the antenna's services assess the problem, provide AI Sandbox and Secure Data Environment access, data spaces, user-friendly tools, technical experts and tailored training for all skill levels, and decide what develops locally and what needs factory scale. At the top, work routes primarily to AI2F in France for large-scale AI-optimised infrastructure and the Alice Recoque path, or through the second link to Luxembourg's MeluXina-AI for its domain specialisations, while the wider EuroHPC factory and antenna network, National Competence Centres, Centres of Excellence and European Digital Innovation Hubs form the surrounding federation in CORDIS wording. Governance is EuroHPC-shaped: selected under the April 2025 antenna call, funded evenly by the EU and DFHERIS, with an antenna-factory memorandum of understanding due by mid-2026 in EuroHPC wording, and CASPIr arriving separately as national compute the antenna will leverage. Control flows down as guidance, training and access brokering; data and workloads flow up only as far as their scale and sensitivity require.
+
+**How work flows through it**
+
+- Arrive: A startup, SME, public body or researcher reaches the gateway through ICHEC, CeADAR or a regional partner.
+
+- Assess: Experts scope the problem, data sensitivity, skills gap and whether sandbox, secure data or factory scale fits.
+
+- Sandbox: The solution is developed and tested with AI Sandbox, Secure Data Environment, tools and training.
+
+- Route: Scale work routes primarily to AI2F, specialised domain work through the Luxembourg link.
+
+- Scale: Training or deployment runs on AI-optimised HPC resources at the linked factory.
+
+- Return: The capability returns to Ireland as a product, service, skills and ecosystem connection.
+
+**Inside the signature blocks (Level-2)**
+
+#### The dual-link compute path: AI2F scale, MeluXina-AI specialisation
+
+**Internal organisation:** Internally this block is a two-destination router whose destinations differ in kind. The primary destination is AI2F, France's factory, itself a federation over Jean Zay, Adastra and Joliot-Curie preparing for Alice Recoque, so Irish scale work inherits a federated French continuum rather than a single cluster; ICHEC frames the prize as access to an exascale-class supercomputer and a partnership covering infrastructure and data sharing, joint talent development, data spaces and federated infrastructures, and strategy and policy co-development. The second destination is Luxembourg's factory, framed not by scale but by domain: climate, environment, energy, Space, smart mobility and digital health, with MeluXina-AI providing secure, hyperconnected and scalable computing power in ICHEC wording; MeluXina-AI silicon detail lives in its own entry. Between the user and either destination sit the antenna's assessment, sandbox and secure-data services, and around them the wider EuroHPC network of factories, antennas, National Competence Centres, Centres of Excellence and European Digital Innovation Hubs in CORDIS wording. The memorandum of understanding between antennas and linked factories, due by mid-2026 in EuroHPC wording, is the contract that turns these links from announcement into terms; whether it was signed, and what quotas or access terms it sets, is unpublished in the sources read. CASPIr, the separate national system, will add a domestic destination the antenna leverages, but its specification is a separate procurement.
+
+**Trace:** An Irish climate-data SME brings a model that needs training beyond laptop and cloud scale. Assess: ICHEC and CeADAR experts scope data sensitivity, model size and domain fit against both links. Sandbox: A prototype is developed in the AI Sandbox with secure data handling and tailored training. Route choice: Climate specialisation points to Luxembourg, raw scale would point to AI2F; the router decides. Remote run: Through the antenna the team accesses the linked factory's AI-optimised HPC resources. Return: The model returns for deployment in Ireland, with skills and ecosystem links retained.
+
+**Bottleneck relieved / created:** Relieves the access and trust bottleneck: Irish users previously faced European-scale infrastructure without a national guide, secure-data path or domain routing; the antenna makes two factories reachable through one door. Creates a terms bottleneck: MoU status, quotas, access terms and the local sandbox specification are unpublished, so capacity cannot yet be planned or audited, and scale remains other countries' queues.
+
+**Governing numbers:** EUR 10 million evenly EU and DFHERIS; EUR 5 million European funding matched nationally; 13 antennas, 19 factories, around EUR 55 million EU antenna programme; CORDIS grant 101263091; MoU due by mid-2026; local system and access quotas unpublished.
+
+**Sources:** EuroHPC JU selection release 13 Oct 2025; CORDIS project 101263091 objective; ICHEC announcement; Department of Further and Higher Education, Research, Innovation and Science release 13 Oct 2025; CeADAR launch announcement 2 Jul 2026.
+
+#### The domestic delivery mesh: ICHEC, CeADAR and seven regional partners
+
+**Internal organisation:** Internally this block is a hub-and-spoke delivery organisation. The hub pairs two national centres with complementary halves: ICHEC, Ireland's national centre for HPC and data platforms hosted at University of Galway, leading the consortium, and CeADAR, Ireland's centre for applied AI, as core partner providing applied support to companies across Ireland in its CEO's launch wording. The spokes are five enterprise accelerators, PorterShed, Dogpatch Labs, RDI Hub, Republic of Works and Advanced Innovation in Manufacturing, and two digital skills networks, Innovation Technology AtlanTec Gateway and Digital Technology Skills Ltd, all as associated partners; at the July 2026 launch ICHEC's director described seven regional innovation hubs ensuring companies benefit irrespective of location, a count matching the seven associated partners though the mapping is not spelled out. Above the mesh sit the endorsers and funders, DFHERIS as national co-funder, DETE, Enterprise Ireland and Research Ireland as endorsers, and the three stated objectives, advanced-computing strategy, lowering the AI entry barrier, and serving enterprise and public-sector infrastructure, support and skills, act as its control plane. Sector coverage, energy, agriculture, biodiversity, climate, life science in ICHEC wording, healthcare, smart cities, Space, deeptech and manufacturing, is delivered through this mesh rather than through sector silos inside a data centre.
+
+**Trace:** An SME reaches its regional accelerator rather than a Galway or Dublin front desk. Triage: The partner and CeADAR scope whether the need is skills, data, sandbox or scale compute. Expert match: ICHEC or CeADAR experts support development and optimisation of the AI solution. Training: Tailored training for the team's skill level runs alongside the technical work. Escalation: Work needing factory scale escalates through the AI2F or Luxembourg link. Adoption: The solution is adopted in the business or public service, lowering the next project's barrier.
+
+**Bottleneck relieved / created:** Relieves the geography and capability bottleneck: AI adoption support concentrated in two national centres would miss regional SMEs; the seven-partner mesh distributes intake and skills. Creates a coordination bottleneck: two core partners, seven associated partners, four national endorsers or funders and two foreign factories must stay aligned on intake, terms and sector priorities, with no published service targets to audit against.
+
+**Governing numbers:** Two core partners, seven associated partners (five accelerators, two skills networks), seven regional innovation hubs at launch, three primary objectives, EUR 10 million total; service targets, user counts and per-partner funding split unpublished in sources read.
+
+**Sources:** ICHEC announcement (consortium, objectives, endorsers); Department release 13 Oct 2025 (consortium list); CeADAR launch announcement 2 Jul 2026 (seven hubs, roles); CORDIS 101263091 (ICHEC and CeADAR roles).
+
+**Down to the primitives (Level-3)**
+
+#### The dual-link compute path, down to primitives
+
+No AIF IRL-Antenna local-system, sandbox or access-quota parameter is published in the primary sources read; AI2F, Alice Recoque and MeluXina-AI parameters belong to their own entries. Primitives are named by role only.
+
+- Remote accelerator arrays: AI2F and MeluXina-AI accelerators reached through the two links; silicon detail lives in those entries.
+
+- Sandbox compute: AI Sandbox resources for developing and testing solutions; type, size and isolation unpublished.
+
+- Secure data enclaves: Secure Data Environment and data spaces holding sensitive data under governance; mechanism unpublished.
+
+- Access request queues: Intake and allocation queues deciding local, AI2F or Luxembourg routing; depths and policy unpublished.
+
+- Dataset staging buffers: Sector datasets staged for sandbox testing and factory training; capacities unpublished.
+
+- Expertise match tables: Matching of user problems to ICHEC, CeADAR and partner expertise across the mesh.
+
+- Training delivery queues: Tailored training scheduled by skill level against national talent gaps.
+
+- Network paths: Ireland-to-France and Ireland-to-Luxembourg access paths; link budgets and transfer terms unpublished.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+#### The domestic delivery mesh, down to primitives
+
+The mesh is an organisation, not a chip; its primitives are the intake, matching and accounting structures its services run on, named by role with parameters unpublished.
+
+- Intake request FIFO: Regional partner intake queues feeding triage at the ICHEC-CeADAR hub; depths unpublished.
+
+- Expertise CAM: Content-addressable matching of problem sector and skill to expert capacity across partners.
+
+- Sector routing mux: Selection between AI2F scale, Luxembourg specialisation and local sandbox destinations.
+
+- Workflow FSMs: Assessment, sandbox, escalation and adoption state machines governing each engagement.
+
+- Skills counters: Training completion and capability counters tracking talent development; targets unpublished.
+
+- Budget counters: EUR 10 million programme accounting across core and associated partners; split unpublished.
+
+- Policy compliance checks: Data-governance and trustworthy-AI checks before secure-data or factory access.
+
+- Audit store: Engagement records supporting reporting to DFHERIS, EuroHPC JU and endorsers.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+**Down to the gates (Level-4)**
+
+#### The dual-link compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no AIF IRL-Antenna, AI2F or MeluXina-AI chip parameter is claimed here.
+
+- Tensor multiplier array: Textbook-standard: accelerator tensor cores as multiply-accumulate arrays, multiplier trees feeding adder trees.
+
+- Register files and SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes and sense amplifiers.
+
+- Queue FIFOs: Textbook-standard: circular SRAM or register arrays with pointer counters and full/empty comparators, the gate form of access queues.
+
+- Enclave isolation logic: Textbook-standard: comparators and permission-bit AND gates enforcing secure-data boundaries in hardware.
+
+- Staging buffers: Textbook-standard: SRAM and flash arrays behind DMA queue FIFOs and ECC XOR parity trees.
+
+- Routing arbiters: Textbook-standard: priority encoders and grant muxes matching requests to destination capacity.
+
+- Credit counters: Textbook-standard: adder/subtractor counters with saturation comparators tracking allocations and budget.
+
+- Network interface: Textbook-standard: serializer/deserializer shift registers, credit-based flow control and packet FIFOs on wide-area paths.
+
+All gate constructions are generic textbook forms, not claims about AIF IRL-Antenna or linked-factory silicon.
+
+#### The domestic delivery mesh, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the mesh primitives, labelled as such; the mesh itself is an organisation, not silicon.
+
+- Intake FIFO: Textbook-standard: register array with read and write pointer counters and full/empty comparators.
+
+- Expertise CAM: Textbook-standard: SRAM cell plus XOR match logic per bit feeding a matchline and priority encoder.
+
+- Routing mux: Textbook-standard: transmission gates or a NAND/NOR tree selecting among destination paths.
+
+- Workflow FSM: Textbook-standard: state register of D flip-flops, each two cross-coupled latch stages, plus next-state logic.
+
+- Skills counters: Textbook-standard: ripple or carry-lookahead adder counters with terminal-count comparators.
+
+- Budget counters: Textbook-standard: adder/subtractor counters with saturation comparators tracking spend.
+
+- Compliance comparators: Textbook-standard: magnitude comparators and subtractors deciding policy thresholds.
+
+- Audit store arrays: Textbook-standard: 6T SRAM cells or flash arrays behind row decoders and column muxes.
+
+All gate constructions are generic textbook forms, not claims about any specific chip.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; call HORIZON-EUROHPC-JU-2025-AIFA-01 issued April 2025 in EuroHPC wording; antenna programme EU investment around EUR 55 million matched by participating states; antenna-factory MoU due by mid-2026; launch announcement published by CeADAR 2 July 2026
+
+- Consortium: ICHEC (Irish Centre for High-End Computing, hosted at University of Galway; Director Professor Jean-Christophe Desplat) leading, CeADAR (Ireland's centre for applied AI) core partner; associated partners PorterShed, Dogpatch Labs, RDI Hub, Republic of Works, Advanced Innovation in Manufacturing, Innovation Technology AtlanTec Gateway and Digital Technology Skills Ltd; endorsed by DETE, Enterprise Ireland and Research Ireland
+
+- Budget: EUR 10 million total, evenly co-funded by the EU and DFHERIS in ICHEC wording; EUR 5 million European funding matched by national funding in the Department release; CORDIS grant 101263091, whose fact sheet read lists the objective but no participant contributions, start or end dates
+
+- Dates: selected October 2025; CeADAR launch announcement published 2 July 2026; project start and end dates not shown in the CORDIS fact sheet read, a secondary index listing 1 April 2026 to 31 March 2029 is recorded as unverifiable and not adopted as primary
+
+- Links: primarily linked with AI2F, the AI Factory in France, plus a second link with the Luxembourg AI Factory; ICHEC wording adds Alice Recoque access via AI2F and MeluXina-AI access via Luxembourg for climate, environment, energy, Space, smart mobility and digital health
+
+- Sectors: energy, agriculture, biodiversity, climate, healthcare, smart cities, Space, deeptech and manufacturing in CORDIS wording; ICHEC wording adds life science to a similar list, a wording difference recorded rather than merged
+
+- Users and services: startups, SMEs, public sector bodies and researchers; secure data environments, AI Sandboxes, AI-optimised HPC resources and data spaces; hands-on support, user-friendly tools, tailored training for all skill levels, technical experts and talent development
+
+- Local compute: no Ireland-specific small-scale system vendor, accelerator type, node count or size published in the primary sources read; EuroHPC generic antenna wording says antennas may also provide smaller-scale AI computing resources for fine-tuning, testing and validation
+
+- National complement: CASPIr, the next national HPC infrastructure under a separate hosting agreement between EuroHPC JU and University of Galway, which the antenna is complemented by and will leverage; CASPIr figures belong to its own procurement and are not antenna facts
+
+- One-line summary: Ireland's ICHEC-led, CeADAR-partnered antenna pairing a seven-partner domestic delivery mesh and secure sandbox layer with primary AI2F scale and a specialised MeluXina-AI second link.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: an asymmetric dual link, primary AI2F for scale and ecosystem strategy plus a domain-specialised Luxembourg second link; a two-centre core pairing the national HPC centre ICHEC with the applied-AI centre CeADAR; a seven-partner regional accelerator and skills mesh distributing intake beyond Galway and Dublin; and a sandbox plus Secure Data Environment layer making governed data handling part of the compute path, with CASPIr procured separately as national compute. Limits and tradeoffs: the antenna owns no AI-factory supercomputer, so scale is AI2F and MeluXina-AI queues and terms; MoU status, quotas, access terms, local sandbox specification, per-partner funding split and service targets are unpublished in the sources read, so capacity cannot be planned or audited yet; and coordination across two core partners, seven associated partners, national endorsers and two foreign factories is itself the operating cost. Lineage: ICHEC at University of Galway and CeADAR as national centres, Ireland as a founding EuroHPC JU member represented by DFHERIS, the AI – Here for Good strategy in CORDIS wording, CASPIr as the separate national system; linked factories AI2F — France's EuroHPC AI Factory: GENCI One-Stop Shop over Jean Zay, Adastra, Joliot-Curie and Alice Recoque (selected 2025) and MeluXina-AI — Luxembourg's EuroHPC AI Factory: GB200 NVL4 System at LuxProvide, Bissen & Bettembourg (contract 2026); sibling antennas BE-AIFA — Belgium's EuroHPC AI Factory Antenna: imec-Led Single Entry Point to LUMI-AI and JAIF (selected 2025), HunAIFA — Hungary's EuroHPC AI Factory Antenna: HUN-REN SZTAKI One-Stop Shop to JAIF and JUPITER (selected 2025) and AIFA-ICE — Iceland's EuroHPC AI Factory Antenna: Almannarómur-Led National Centre to LUMI AI Factory and Icelandic Language Models (selected 2025). One-line summary: Ireland's ICHEC-led antenna routing a regional delivery mesh and secure sandbox layer primarily to AI2F scale and secondarily to MeluXina-AI specialisation.
+
+**Honesty / disputes**
+
+Honesty and disputes: sector wording differs by source, CORDIS lists energy, agriculture, biodiversity, climate, healthcare, smart cities, Space, deeptech and manufacturing, while ICHEC adds life science to a similar list; both are recorded rather than merged silently. The associated partner is named Advanced Innovation in Manufacturing in the Department and ICHEC lists, while later launch coverage uses Advancing Innovation in Manufacturing and AIM Centre forms; the October 2025 primary form is used here. The July 2026 launch described seven regional innovation hubs, matching the seven associated partners in count, but no source read maps hubs to partners one by one. Project start and end dates, participant contributions and per-partner funding do not appear in the CORDIS fact sheet read; a secondary index listing 1 April 2026 to 31 March 2029 with University of Galway and UCD contributions summing to EUR 5 million is recorded as unverifiable. The local sandbox and Secure Data Environment specification, whether the antenna-factory MoU due by mid-2026 was signed, access terms and quotas at AI2F and MeluXina-AI, and post-grant funding are unpublished in the sources read. CASPIr is a separate procurement and its figures are not used as antenna facts.
+
+**Fact records**
+
+39 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 32, 'unverifiable': 5}); sector wording disputed CORDIS vs ICHEC; dates/contributions secondary only; sandbox spec, MoU status, quotas unpublished.
+
+
+### AIFA-LAT — Latvia's EuroHPC AI Factory Antenna: RTU-Led National Competence Centre to LUMI AI Factory (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+AIFA-LAT is Latvia's EuroHPC AI Factory Antenna, selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories and linked with the LUMI AI Factory in Finland. It is a national-level competence centre led by Riga Technical University (RTU) with six partners, building a technologically robust, modular and scalable system for research, experimentation and adoption of AI across the economy, academia and public administration. Unlike a pure access desk, it also buys hardware: over a three-year period it will acquire new AI-tailored servers expanding RTU's existing HPC Centre, and it plans to provide industry and researchers with nearly five million HPC hours. The national announcement puts the planned budget at EUR 8.4 million including EUR 3.98 million of Ministry of Education and Science co-funding and private contributions, running 2026 to 2028; the CORDIS grant record (101262604) lists net EU contributions summing to EUR 3,863,745.03 across the coordinator and six participants.
+
+Why it matters: AIFA-LAT is the single-link, hardware-owning antenna pattern. Ireland's AIF IRL-Antenna splits across two factories and Belgium's BE-AIFA splits between LUMI-AI and JAIF; Latvia instead attaches to one factory, LUMI, and spends part of its budget on its own AI servers inside an existing national HPC centre, so the antenna is simultaneously a gateway abroad and a capacity upgrade at home. That pairing — a quantified hours pool, a local server tier and a foreign exascale neighbour — is the architecture: small-country AI sovereignty bought as a service catalogue rather than as a national supercomputer. Its niche list is also unusually concrete for an antenna, naming language technologies for Latvian and other small EU languages, health data analytics over genomics and diagnostic imaging, and cybersecurity of critical infrastructure, so the entry doubles as a map of where a small state thinks its AI edge actually is.
+
+**Building blocks**
+
+- National competence centre: National contact point and computing node connecting Latvian users to international supercomputing with local infrastructure and expertise.
+
+- LUMI AI Factory link: Single foreign scale tier in Finland; European-level supercomputing capacity, algorithmic support and skills development.
+
+- Local AI server tier: New AI-tailored servers procured over three years expanding RTU's existing HPC Centre, offered as a service; specification unpublished.
+
+- Compute-hours pool: Nearly five million HPC hours planned for industry and researchers, over 530 years of continuous computing; several million training hours for the public sector.
+
+- Seven-partner consortium: RTU coordinating with the University of Latvia, Culture Information Systems Centre, State Digital Development Agency, AI Association, IT Cluster and AI Centre.
+
+- Niche specialisations: Language technologies, health data analytics and cybersecurity, the fields Latvia already specialises in.
+
+- Services layer: Expert consultancy, training, mentoring and pilot-project support moving technology from laboratories to finished products.
+
+- Governance and funding frame: Horizon Europe with EuroHPC JU and Latvian state co-funding, CORDIS grant 101262604, antenna-factory MoU due by mid-2026.
+
+**The piece that makes it special**
+
+The piece that makes AIFA-LAT special is that the antenna owns iron. Most antennas in this zoo are access and services layers in front of a foreign factory; Latvia pairs its single LUMI link with a domestic procurement of AI-tailored servers inside RTU's existing HPC Centre and a quantified pool of nearly five million HPC hours, so the national node is a real computing tier, not only a help desk with a foreign login. The second special piece is the niche discipline: instead of a generic sector list, the national announcement names three fields Latvia already specialises in — language technologies, health data analytics and cybersecurity — and the rector's wording extends them to small-language preservation, precision medicine, satellite technologies and autonomous systems, giving the antenna a defensible edge a small state can actually staff. Together they make AIFA-LAT the clearest small-country sovereignty pattern in the antenna family: buy local capacity and foreign scale in one contract, and spend both on named national strengths.
+
+**The architecture**
+
+The architecture is a national front door with one foreign scale tier, one domestic server tier and a partner mesh. At the bottom, Latvian researchers, start-ups, industry and public institutions arrive through RTU or a partner with a language, health, cybersecurity or public-service workload. In the middle, the competence centre assesses fit, offers local experimentation on the expanded RTU HPC Centre servers as a service, and wraps the work in consultancy, training, mentoring and pilot support. At the top, scale work routes through the single link to the LUMI AI Factory in Finland, giving access to European-level supercomputing capacity, algorithmic support and AI skills development; the nearly five million planned HPC hours are the currency that meters the whole system. Around the tiers sits the consortium: the university pair (RTU, University of Latvia) for research and compute, the culture and digital agencies for data and public-sector reach, and the AI association, IT cluster and AI centre for industry adoption. The conceptual framework in CORDIS wording layers innovation-system theory, AI-as-a-service infrastructure models with data pipelines and HPC integration, and OECD and European Commission governance frameworks over the hardware.
+
+**How work flows through it**
+
+- Arrive: A researcher, start-up, company or public institution reaches the competence centre through RTU or a consortium partner.
+
+- Assess: Experts scope the workload against the niche specialisations, data sensitivity and whether local or LUMI scale fits.
+
+- Experiment locally: The prototype runs on the expanded RTU HPC Centre AI servers as a service, in a data and experimentation environment.
+
+- Route: Scale work routes through the single link to the LUMI AI Factory in Finland, metered against the hours pool.
+
+- Scale: Training or deployment runs on AI-optimised supercomputing resources at LUMI with algorithmic support.
+
+- Return: The capability returns to Latvia as a pilot product, public service, skills and ecosystem connection.
+
+**Inside the signature blocks (Level-2)**
+
+#### The single-link compute path: local AI servers under a LUMI scale tier
+
+**Internal organisation:** Internally this block is a two-tier router with one foreign destination. The domestic tier is RTU's existing HPC Centre, expanded over three years with new servers specially tailored for AI needs and offered to local users as a service with a data and experimentation environment; no server count, accelerator type, interconnect or capacity figure is published in the primary sources read, so the tier is specified by role, not by silicon. The foreign tier is the LUMI AI Factory in Finland, reached by the antenna's only link, with the consortium already spanning Finland, the Czech Republic, Denmark, Estonia, Norway and Poland; LUMI and LUMI-AI silicon detail lives in their own entries. Between the user and either tier sits the hours pool — nearly five million HPC hours planned for industry and researchers, framed as more than 530 years of continuous computing — which is the allocation currency deciding what runs where, plus several million AI training hours aimed at the public sector. The memorandum of understanding between antennas and linked factories, due by mid-2026 in EuroHPC wording, is the contract that turns the link from announcement into terms; whether it was signed, and what quotas or access terms it sets, is unpublished in the sources read. RTU's September 2026 launch wording presents the project as already launching, which postdates the MoU deadline without confirming it.
+
+**Trace:** A Latvian language-technology start-up brings a speech-recognition model that needs training beyond local scale. Assess: Competence-centre experts scope data, model size and niche fit, and whether the local tier suffices. Experiment: A prototype is developed on the RTU HPC Centre AI servers with consultancy and pilot support. Route: The full training run is allocated hours from the pool and routed through the single LUMI link. Scale: Training runs on LUMI AI Factory resources with algorithmic support from the consortium. Return: The trained model returns to Latvia as a deployable product and a reference pilot for the next user.
+
+**Bottleneck relieved / created:** Relieves Latvia's lack of AI-scale compute and of a single national door to European supercomputing, and the local tier relieves the round-trip cost of sending every experiment abroad. Creates a new bottleneck at allocation: one foreign link and a finite hours pool shared across research, industry and the public sector, with the split, quotas and queue policy unpublished; and a procurement bottleneck, since the local tier's value depends on server specifications that are not yet public.
+
+**Governing numbers:** Nearly five million HPC hours planned, more than 530 years of continuous computing in RTU wording; several million AI training hours for the public sector; three-year server acquisition period; local server count, accelerator type and capacity unpublished; LUMI quota and access terms unpublished.
+
+**Sources:** EuroHPC JU selection release 2025-10-13; RTU launch announcement 2026-09-29; Research Latvia national announcement; CORDIS grant 101262604.
+
+#### The consortium mesh: seven partners, three niches
+
+**Internal organisation:** Internally this block is a division of labour across seven named partners. RTU coordinates and hosts the HPC Centre and server tier; the University of Latvia is the second research pillar and the largest participant by CORDIS net EU contribution after the coordinator; the Culture Information Systems Centre and the State Digital Development Agency carry data, culture and public-sector reach, the latter pairing with the Artificial Intelligence Centre to deliver the public-sector training hours; the Latvian Artificial Intelligence Association and the Latvian IT Cluster carry industry adoption. CORDIS net EU contributions make the weighting explicit: RTU EUR 1,951,942.50, University of Latvia EUR 1,148,496.88, Culture Information Systems Centre EUR 432,749.38, and the remaining four partners each between roughly EUR 60,000 and EUR 141,000, summing to EUR 3,863,745.03 computed. Over the mesh sit the three niche specialisations — language technologies, health data analytics and cybersecurity — and the CORDIS conceptual framework of innovation-system theory, AI-as-a-service infrastructure models and OECD and European Commission governance frameworks. What the mesh does not publish is any per-partner service target, user quota or post-grant operating model.
+
+**Trace:** A public institution wants an AI service trained on its own administrative data. Match: The State Digital Development Agency and AI Centre route it into the public-sector training-hours stream. Build: RTU and University of Latvia experts scope the model and run experiments on the local tier. Scale: Larger training draws on the hours pool and the LUMI link if local capacity is insufficient. Adopt: The IT Cluster and AI Association carry the pilot toward a finished, deployable product. Learn: Training and mentoring leave skills inside the institution, not only a delivered model.
+
+**Bottleneck relieved / created:** Relieves the fragmentation of a small national ecosystem by giving research, data holders, public administration and industry one coordinated platform. Creates a coordination bottleneck: seven partners with very unequal funding shares must keep one service catalogue coherent, and the small-share partners who own adoption and public-sector reach are the least resourced in the CORDIS split.
+
+**Governing numbers:** Seven partners (coordinator plus six participants); CORDIS net EU contributions EUR 1,951,942.50 coordinator down to EUR 60,515.63 smallest participant, EUR 3,863,745.03 computed total; planned budget EUR 8.4 million with EUR 3.98 million national co-funding; per-partner service targets unpublished.
+
+**Sources:** CORDIS grant 101262604 fact sheet, last update 13 September 2026; Research Latvia national announcement; RTU launch announcement 2026-09-29.
+
+**Down to the primitives (Level-3)**
+
+#### The single-link compute path, down to primitives
+
+No AIFA-LAT local server, hours-pool allocation or LUMI quota parameter is published in the primary sources read; LUMI and LUMI-AI parameters belong to their own entries. Primitives are named by role only.
+
+- Local AI accelerator servers: New AI-tailored servers expanding RTU HPC Centre; count, accelerator type and capacity unpublished.
+
+- Remote accelerator arrays: LUMI AI Factory accelerators reached through the single link; silicon detail lives in the LUMI-AI entry.
+
+- Hours-pool allocation queues: Nearly five million HPC hours allocated across research, industry and public sector; policy and quotas unpublished.
+
+- Experimentation environment: Data and experimentation environment offered as a service on the local tier; isolation and tooling unpublished.
+
+- Dataset staging buffers: Language, health and cybersecurity datasets staged for local experiments and LUMI training; capacities unpublished.
+
+- Expertise match tables: Matching of user problems to RTU, university and partner expertise across the mesh.
+
+- Training delivery queues: Consultancy, training and mentoring scheduled against national skills gaps.
+
+- Network path: Latvia-to-Finland access path to LUMI; link budget and transfer terms unpublished.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+#### The consortium mesh, down to primitives
+
+Consortium primitives are organisational; the only published parameters are the CORDIS funding shares. Roles only otherwise.
+
+- Coordinator node: RTU as single coordination point for the seven-partner mesh and host of the server tier.
+
+- Research pillars: RTU and University of Latvia as the two largest funded partners carrying research and compute.
+
+- Data and public-sector channels: Culture Information Systems Centre, State Digital Development Agency and AI Centre carrying data and administration reach.
+
+- Industry adoption channels: Latvian AI Association and Latvian IT Cluster carrying start-up and SME adoption.
+
+- Niche service queues: Language, health-data and cybersecurity workloads queued against the three specialisations.
+
+- Pilot-project pipeline: Pilots moving from laboratory to finished product with consultancy and mentoring.
+
+- Governance framework: OECD and European Commission AI governance and readiness frameworks in CORDIS wording.
+
+- Funding split table: CORDIS net EU contributions per partner, EUR 60,515.63 to EUR 1,951,942.50, the mesh's published weighting.
+
+Primitive parameters beyond the CORDIS funding split are unpublished in the sources read; roles only, per GOAL.md.
+
+**Down to the gates (Level-4)**
+
+#### The single-link compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no AIFA-LAT, RTU server or LUMI gate-level detail is claimed as a chip fact.
+
+- Tensor multiplier array: Textbook-standard: accelerator tensor cores as multiply-accumulate arrays, multiplier trees feeding adder trees.
+
+- Register files and SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes and sense amplifiers.
+
+- Allocation queue FIFO: Textbook-standard: register or SRAM array with read and write pointer counters and full and empty comparators.
+
+- Scheduler arbiter: Textbook-standard: priority-encoder tree over request lines feeding grant muxes.
+
+- Credit counters: Textbook-standard: up-down counters with comparators gating issue against remaining hours credit.
+
+- Network interface queues: Textbook-standard: packet FIFOs with credit-based flow control and synchronisers between clock domains.
+
+- Match table CAM: Textbook-standard: SRAM cells plus XOR match logic feeding a matchline and priority encoder.
+
+- Control FSMs: Textbook-standard: state registers with next-state combinational logic built from NAND and NOR gates.
+
+Textbook-standard constructions only; no AIFA-LAT-specific gate or transistor fact is published in the sources read.
+
+#### The consortium mesh, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; organisational primitives bottom out at the same cells wherever they are implemented in software on servers.
+
+- Coordinator dispatch mux: Textbook-standard: transmission-gate or NAND-tree mux selecting one destination per request.
+
+- Request queues: Textbook-standard: FIFO arrays with pointer counters and full and empty comparators.
+
+- Funding ledger adders: Textbook-standard: full adders from two half adders, XOR, AND and OR gates, chained into ripple or carry-lookahead trees.
+
+- Quota comparators: Textbook-standard: XOR and AND trees comparing counters against limits.
+
+- State registers: Textbook-standard: D flip-flops from two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library.
+
+- Priority encoders: Textbook-standard: OR-tree encoders resolving the highest-priority pending request.
+
+- Lookup SRAM banks: Textbook-standard: 6T SRAM cells, row decoder, column muxes and sense amplifiers.
+
+- Clock and reset synchronisers: Textbook-standard: two-flop synchroniser chains between asynchronous domains.
+
+Textbook-standard constructions only; no AIFA-LAT-specific gate or transistor fact is published in the sources read.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; call HORIZON-EUROHPC-JU-2025-AIFA-01 issued April 2025; antenna programme EU investment around EUR 55 million matched by participating states; antenna-factory MoU due by mid-2026, signing unconfirmed in sources read
+
+- Link: single link to the LUMI AI Factory in Finland, one of four LUMI-linked antennas (Belgium, Iceland, Latvia, Switzerland); LUMI consortium members named as Finland, Czech Republic, Denmark, Estonia, Norway and Poland
+
+- Money: planned budget EUR 8.4 million including EUR 3.98 million Ministry of Education and Science national co-funding plus private contributions; CORDIS net EU contributions sum to EUR 3,863,745.03 (computed) across RTU EUR 1,951,942.50 and six participants
+
+- Compute: nearly five million HPC hours planned for industry and researchers, more than 530 years of continuous computing; several million AI training hours for the public sector; new AI-tailored servers over three years expanding RTU HPC Centre, specification unpublished
+
+- Consortium: RTU coordinator plus University of Latvia, Culture Information Systems Centre, State Digital Development Agency, Latvian Artificial Intelligence Association, Latvian IT Cluster, Artificial Intelligence Centre; CORDIS grant 101262604, HORIZON-JU-RIA
+
+- Dates: national announcement says implementation 2026 to 2028 and RTU says a three-year period from its September 2026 launch; exact grant start and end dates are not shown on the CORDIS fact sheet read, so the end year is disputed
+
+- Niches: language technologies, health data analytics (genomics, microbiomes, diagnostic imaging), cybersecurity of critical infrastructure; ministerial extensions to satellite technologies, autonomous systems, precision medicine and small-language preservation
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: an antenna that owns iron, pairing a single LUMI link with a domestic AI server tier inside an existing national HPC centre; a quantified hours pool, nearly five million HPC hours, as the allocation currency across research, industry and the public sector; niche discipline, three named national specialisations instead of a generic sector list; and a seven-partner mesh whose CORDIS funding split makes the research-heavy weighting explicit. Limits and tradeoffs: one foreign link means one scale destination and one negotiation, where dual-link antennas hedge; the local tier's specification is unpublished, so its real capacity cannot be judged yet; the hours pool is finite and its allocation policy unpublished, so the binding constraint may be queueing, not compute; the adoption-facing partners hold the smallest funding shares; and the project end year is disputed between the national 2026 to 2028 wording and the three-year period from a September 2026 launch. Lineage: AIFA-LAT descends from the EuroHPC AI Factories initiative launched September 2024 and the April 2025 antenna call HORIZON-EUROHPC-JU-2025-AIFA-01, sits beside the other three LUMI-linked antennas BE-AIFA, AIFA-ICE and HEARTS in this zoo, and builds on RTU's existing HPC Centre rather than a greenfield site. One-line summary: Latvia's antenna is a national competence centre that buys local AI servers and nearly five million hours of LUMI-scale compute in one contract, spent on language, health-data and cybersecurity niches.
+
+**Honesty / disputes**
+
+Honesty and disputes: the project end year is disputed — the national announcement says implementation from 2026 to 2028, RTU's September 2026 launch says a three-year period, and the CORDIS fact sheet read shows no start or end dates, so no exact grant dates are claimed. The EUR 8.4 million planned budget and the EUR 3,863,745.03 computed sum of CORDIS net EU contributions are different quantities (total planned budget including national and private money versus net EU contribution) and are not reconciled in the sources read; the private contribution amount is unpublished. The nearly five million hours figure is a plan in RTU wording, not a delivered allocation, and its split between local and LUMI resources is unpublished. Local server specification, MoU signing and access terms, per-partner service targets and post-grant funding are unpublished in the primary sources read. Partner names vary slightly by source (Latvian Artificial Intelligence Association versus Artificial Intelligence Association of Latvia; Latvian IT Cluster versus Latvian Information Technology Cluster) and are treated as the same partners.
+
+**Fact records**
+
+38 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 31, 'unverifiable': 6}); primary sources EuroHPC JU, RTU, Research Latvia and CORDIS grant 101262604 read live 2026-12-28
+
+
+### CALYPSO — Malta's EuroHPC AI Factory Antenna: MDIA-Led National Innovation Hub to Greece's Pharos (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+CALYPSO — the Computational AI factory Link Yielding Performance, Services, and Outreach — is Malta's EuroHPC AI Factory Antenna, selected on 13 October 2025 among 13 AI Factory Antennas complementing the 19 EuroHPC AI Factories and linked to Greece's PHAROS AI Factory. Led by the Malta Digital Innovation Authority (MDIA) in conjunction with the Malta Information Technology Agency (MITA) and the University of Malta, it functions as both an extension of PHAROS and a national innovation hub, providing Maltese startups, SMEs, researchers and public bodies with access to EuroHPC AI supercomputing, algorithmic support, training and datasets in finance, transport and health. The CORDIS grant record (101263950) describes interoperable MLOps platforms, reusable HPC-ready workflows, containerised development environments and a secure data governance framework aligned with the EU AI Act and Common European Data Spaces, underpinned by a signed Letter of Intent with PHAROS and an MoU to be concluded early into the project. A EUR 10 million headline value circulates in secondary and commercial-profile wording; the CORDIS fact sheet read live does not show its funding, dates or per-participant contributions, so no CORDIS money figure is adopted here as verified.
+
+Why it matters: CALYPSO is the regulator-led, trust-first antenna pattern. Most antennas in this zoo are led by a university, a supercomputing centre or a research institute; Malta instead puts its digital innovation authority — the body also designated lead competent authority for national EU AI Act implementation in MDIA wording — in charge of the compute gateway, so access, compliance-by-design documentation, logging and data governance are designed by the regulator rather than bolted on by users. That pairing is the architecture: a small island state with no national AI supercomputer buys a governed service path into a neighbour's factory, and spends its own budget on MLOps, workflows, datasets, skills and business acceleration rather than iron. Its sector choice is equally pointed — finance, transport and health are the three systems a dense island economy cannot afford to get wrong — and its placement inside Malta's second National AI Strategy, with 86 measures for 2026 to 2030, makes CALYPSO a named national instrument, not only a European project. Just as important is what primary sources do not publish: any local CALYPSO hardware specification, PHAROS quota or access terms, MoU signing, per-participant funding split and post-grant funding, none of which is inferred here; Malta's separate first national HPC under DiHubMT is a different facility and its figures are not CALYPSO figures.
+
+**Building blocks**
+
+- National innovation hub: MDIA-led antenna operating as a national extension of PHAROS and Malta's single front door to EuroHPC AI resources.
+
+- PHAROS link: Single foreign scale tier in Greece; signed Letter of Intent for technical alignment and knowledge transfer, MoU to be concluded early into the project; quota unpublished.
+
+- User support desk: Onboarding and advisory services scoping workloads for startups, SMEs, researchers and public bodies.
+
+- MLOps and workflow layer: Interoperable MLOps platforms, reusable HPC-ready workflows and containerised development environments for training and fine-tuning.
+
+- Data governance and datasets: Secure data governance aligned with the EU AI Act and Common European Data Spaces; compliance-by-design documentation and logging; curated national and European datasets.
+
+- Three priority sectors: Finance, transport and health, the domains Malta aims its borrowed compute at.
+
+- Talent and business layer: National AI skills plan with higher-education and vocational institutions, PHAROS training and placements, business acceleration, collaboration spaces, virtual labs, National AI Stakeholder Forum.
+
+- Consortium and governance frame: MDIA with MITA and the University of Malta; CORDIS grant 101263950; complementary to EDIHs, TEFs, CoEs and future NCC functions.
+
+**The piece that makes it special**
+
+The piece that makes CALYPSO special is that the regulator runs the gateway. The MDIA is Malta's digital innovation authority, designated in its own annual-report wording as lead competent authority for national EU AI Act implementation, and CALYPSO's CORDIS description is built around that identity: a secure data governance framework aligned with the EU AI Act and Common European Data Spaces, compliance-by-design documentation and logging, and curated dataset access, wrapped around interoperable MLOps platforms and reusable HPC-ready workflows. Where sibling antennas sell access and expertise, CALYPSO sells governed access — the compliance path is part of the compute path. The second special piece is the explicit extension model: CORDIS calls it a national extension of the PHAROS AI Factory and EuroHPC calls it both an extension of PHAROS and a national innovation hub, with a signed Letter of Intent already underpinning technical alignment and knowledge transfer before the MoU. Together they make CALYPSO the clearest small-state sovereignty pattern of the trust kind: no national AI supercomputer, one governed link to a neighbour's factory, and national money spent on the service, data and skills layers Malta can actually staff.
+
+**The architecture**
+
+The architecture is a national front door with one foreign scale tier and a trust layer wrapped around every step. At the bottom, a Maltese startup, SME, researcher or public body arrives at the MDIA-led support desk with a finance, transport or health workload. In the middle, onboarding and advisory scope the problem, containerised development environments and reusable HPC-ready workflows make it portable, and the data governance framework checks datasets, documentation and logging against EU AI Act and Common European Data Spaces alignment before anything scales. At the top, training and fine-tuning of general-purpose and sector-specific models run on AI-optimised EuroHPC resources reached through the single PHAROS link, under the signed Letter of Intent and the MoU to be concluded early into the project; PHAROS and its DAEDALUS backbone are documented in their own entries and their figures are not CALYPSO figures. Around the path sit the skills plan, PHAROS placements, business acceleration programme, collaboration spaces, virtual labs and the National AI Stakeholder Forum, converting compute access into capability and market outcomes, and the consortium of MDIA, MITA and the University of Malta coordinating industry, academia and the public sector. Status runs on separate clocks that must not be merged: selection in October 2025, a Letter of Intent already signed in CORDIS wording, an MoU still to be concluded early into the project, and grant dates and funding that the CORDIS fact sheet read live does not display.
+
+**How work flows through it**
+
+- Arrive: A Maltese startup, SME, researcher or public body reaches the MDIA-led support desk with a finance, transport or health workload.
+
+- Onboard: Onboarding and advisory scope the problem, the data and whether PHAROS scale is needed.
+
+- Package: The workload is built in containerised development environments as a reusable HPC-ready workflow on the MLOps platform.
+
+- Govern: Datasets, documentation and logging are checked against the EU AI Act and Common European Data Spaces aligned governance framework.
+
+- Scale: Training or fine-tuning runs on AI-optimised EuroHPC resources through the single PHAROS link.
+
+- Return: The model, skills and business case return to Malta through the acceleration programme, placements and stakeholder forum.
+
+**Inside the signature blocks (Level-2)**
+
+#### The single-link compute path: Malta front door to PHAROS scale
+
+**Internal organisation:** Internally this block is a one-destination router with a contract stack. The domestic end is the MDIA-led hub with its support desk, containerised development environments and reusable HPC-ready workflows; no local CALYPSO server, accelerator or capacity specification is published in the primary sources read, and Malta's first national HPC, launched under DiHubMT, is a separate facility that MDIA's annual report elsewhere distinguishes from the CALYPSO selection, so no local iron is claimed for the antenna. The foreign end is Greece's PHAROS AI Factory, reached by the antenna's only link, with CALYPSO operating as its national extension; PHAROS silicon and its DAEDALUS backbone live in their own entries, and whether CALYPSO users receive a defined DAEDALUS share is unpublished. Between the ends sit two instruments on different clocks: a signed Letter of Intent with PHAROS underpinning technical alignment and knowledge transfer in CORDIS wording, and an MoU to be concluded early into the project, matching EuroHPC's programme-wide mid-2026 MoU deadline; whether the MoU was signed, and what quota, pricing or access terms it sets, is unpublished in the sources read. The workload currency is training and fine-tuning of general-purpose and sector-specific models, with no published hours pool or allocation policy.
+
+**Trace:** A Maltese health SME brings a diagnostic-support model that needs fine-tuning beyond local means. Onboard: The support desk scopes data sensitivity, model size and sector fit against the three priority domains. Package: The job is containerised as a reusable HPC-ready workflow with compliance documentation and logging. Route: The fine-tuning run crosses the single link to PHAROS AI-optimised EuroHPC resources. Scale: Training runs under the Letter of Intent alignment, with algorithmic support and curated datasets. Return: The tuned model returns to Malta with documentation, skills and a deployment path.
+
+**Bottleneck relieved / created:** Relieves Malta's lack of AI-scale compute and of a single national door to European supercomputing, without requiring large-scale national supercomputing investment, in EuroHPC call wording. Creates a new bottleneck at the single link: one foreign factory, one MoU negotiation and an unpublished quota shared across finance, transport and health users, so the binding constraint may be allocation terms that are not yet public rather than raw compute.
+
+**Governing numbers:** One linked factory (PHAROS); 13 antennas and 19 factories in the network; around EUR 55 million programme EU investment matched by participating states; CALYPSO quota, hours pool, pricing and local hardware specification unpublished; EUR 10 million headline value secondary only.
+
+**Sources:** EuroHPC JU selection release 2025-10-13; CORDIS grant 101263950 fact sheet read live 2026-12-28; MDIA Annual Report 2025.
+
+#### The trust stack: MLOps, data governance and compliance by design
+
+**Internal organisation:** Internally this block couples three layers. The execution layer is interoperable MLOps platforms with reusable HPC-ready workflows and containerised development environments, so a workload packaged in Malta runs unchanged at PHAROS scale. The governance layer is a secure data governance framework aligned with the EU AI Act and Common European Data Spaces, with compliance-by-design documentation and logging and curated access to national and European datasets, so provenance and obligations travel with the job. The ecosystem layer is a national AI skills plan co-designed with higher-education and vocational institutions, targeted training and placements with PHAROS, an AI business acceleration programme, collaboration spaces and virtual labs, and a National AI Stakeholder Forum coordinating industry, academia and the public sector, with explicit complementarity to European Digital Innovation Hubs, Testing and Experimentation Facilities, Centres of Excellence and future National Competence Centre functions. The consortium weighting behind the stack — MDIA leading, MITA and the University of Malta as partners — is named in CORDIS wording, but per-participant funding, service targets and dataset inventories are not shown on the fact sheet read.
+
+**Trace:** A public body wants an AI service trained on sensitive administrative data. Assess: Advisory checks the use case against EU AI Act alignment and dataset governance before any compute is booked. Build: The service is developed in a containerised environment with documentation and logging by design. Scale: Training draws on curated datasets and PHAROS resources through the governed path. Adopt: The business acceleration programme and stakeholder forum carry the pilot toward deployment. Learn: Training, placements and the skills plan leave capability inside Maltese institutions.
+
+**Bottleneck relieved / created:** Relieves the trust bottleneck that stops small-state users, especially in finance and health, from putting sensitive workloads on foreign infrastructure at all. Creates a new bottleneck at governance throughput: documentation, dataset curation and compliance review are human-paced layers in front of machine-paced compute, and their staffing and service targets are unpublished.
+
+**Governing numbers:** Three priority domains (finance, transport, health); three consortium partners (MDIA, MITA, University of Malta); 86 measures in Malta's second National AI Strategy for 2026 to 2030 naming CALYPSO as the business compute and data access route; dataset inventory, service targets and per-participant funding unpublished in sources read.
+
+**Sources:** CORDIS grant 101263950 fact sheet read live 2026-12-28; Malta Department of Information press release on AI Strategy 2.0; MDIA Annual Report 2025.
+
+**Down to the primitives (Level-3)**
+
+#### The single-link compute path, down to primitives
+
+No CALYPSO local hardware, PHAROS quota or allocation parameter is published in the primary sources read; PHAROS and DAEDALUS parameters belong to their own entries. Primitives are named by role only.
+
+- Remote accelerator arrays: PHAROS AI-optimised EuroHPC accelerators reached through the single link; silicon detail lives in the Pharos and Daedalus entries.
+
+- Containerised development environments: Portable job packaging so Malta-built workloads run unchanged at PHAROS scale; isolation and tooling parameters unpublished.
+
+- Reusable HPC-ready workflows: Workflow templates carrying training and fine-tuning jobs across the link.
+
+- Allocation queues: Startups, SMEs, researchers and public bodies queued against an unpublished PHAROS quota; policy unpublished.
+
+- Dataset staging buffers: Curated national and European datasets staged for training; capacities unpublished.
+
+- Support-desk match tables: Matching of user problems to MDIA, MITA, university and PHAROS expertise.
+
+- Contract instruments: Signed Letter of Intent now, MoU to be concluded early into the project; terms unpublished.
+
+- Network path: Malta-to-Greece access path to PHAROS; link budget and transfer terms unpublished.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+#### The trust stack, down to primitives
+
+Trust-stack primitives are organisational and software; no published parameters beyond the named frameworks. Roles only otherwise.
+
+- MLOps platform: Interoperable platform coupling experiment tracking, workflow execution and model delivery.
+
+- Compliance documentation store: Compliance-by-design documentation and logging attached to every workload.
+
+- Data governance framework: Secure governance aligned with the EU AI Act and Common European Data Spaces.
+
+- Curated dataset catalogue: National and European datasets with governed access; inventory unpublished.
+
+- Skills-plan pipeline: National AI skills plan co-designed with higher-education and vocational institutions.
+
+- Placement channel: Targeted training and placements with PHAROS carrying knowledge back to Malta.
+
+- Business acceleration queue: Startups and SMEs moved from compute access to market outcomes.
+
+- Stakeholder forum: National AI Stakeholder Forum coordinating industry, academia and the public sector.
+
+Primitive parameters are unpublished in the sources read; roles only, per GOAL.md.
+
+**Down to the gates (Level-4)**
+
+#### The single-link compute path, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; no CALYPSO, PHAROS or DAEDALUS gate-level detail is claimed as a chip fact.
+
+- Tensor multiplier array: Textbook-standard: accelerator tensor cores as multiply-accumulate arrays, multiplier trees feeding adder trees.
+
+- Register files and SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes and sense amplifiers.
+
+- Allocation queue FIFO: Textbook-standard: register or SRAM array with read and write pointer counters and full and empty comparators.
+
+- Scheduler arbiter: Textbook-standard: priority-encoder tree over request lines feeding grant muxes.
+
+- Credit counters: Textbook-standard: up-down counters with comparators gating issue against remaining quota credit.
+
+- Network interface queues: Textbook-standard: packet FIFOs with credit-based flow control and synchronisers between clock domains.
+
+- Match table CAM: Textbook-standard: SRAM cells plus XOR match logic feeding a matchline and priority encoder.
+
+- Control FSMs: Textbook-standard: state registers with next-state combinational logic built from NAND and NOR gates.
+
+Textbook-standard constructions only; no CALYPSO-specific gate or transistor fact is published in the sources read.
+
+#### The trust stack, down to the gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such; organisational and software primitives bottom out at the same cells wherever they are implemented on servers.
+
+- Coordinator dispatch mux: Textbook-standard: transmission-gate or NAND-tree mux selecting one destination per request.
+
+- Request queues: Textbook-standard: FIFO arrays with pointer counters and full and empty comparators.
+
+- Logging ledger adders: Textbook-standard: full adders from two half adders, XOR, AND and OR gates, chained into ripple or carry-lookahead trees.
+
+- Policy comparators: Textbook-standard: XOR and AND trees comparing requests against governance limits.
+
+- State registers: Textbook-standard: D flip-flops from two cross-coupled latch stages, roughly 20 to 28 transistors in a standard-cell library.
+
+- Priority encoders: Textbook-standard: OR-tree encoders resolving the highest-priority pending request.
+
+- Catalogue SRAM banks: Textbook-standard: 6T SRAM cells, row decoder, column muxes and sense amplifiers.
+
+- Clock and reset synchronisers: Textbook-standard: two-flop synchroniser chains between asynchronous domains.
+
+Textbook-standard constructions only; no CALYPSO-specific gate or transistor fact is published in the sources read.
+
+**Key numbers**
+
+- Status: selected 13 October 2025 among 13 AI Factory Antennas complementing 19 AI Factories; call HORIZON-EUROHPC-JU-2025-AIFA-01 issued April 2025; antenna programme EU investment around EUR 55 million matched by participating states; antenna-factory MoU due by mid-2026 in EuroHPC wording and to be concluded early into the project in CORDIS wording, signing unconfirmed in sources read
+
+- Link: single link to Greece's PHAROS AI Factory, as both an extension of PHAROS and a national innovation hub; signed Letter of Intent with PHAROS underpins technical alignment and knowledge transfer; PHAROS quota and access terms unpublished
+
+- Money: EUR 10 million headline value in secondary and commercial-profile wording only, not adopted as verified; CORDIS grant 101263950 fact sheet read live shows no funding, dates or per-participant net EU contributions, so no CORDIS sum is computed or adopted; secondary reports of EUR 9,655,564 total cost and EUR 4,827,782 EU contribution are recorded as unverifiable
+
+- Consortium: MDIA leading in conjunction with the Malta Information Technology Agency (MITA) and the University of Malta; per-participant funding split unpublished in sources read
+
+- Services: user support desk with onboarding and advisory, interoperable MLOps platforms, reusable HPC-ready workflows, containerised development environments, compliance-by-design documentation and logging, curated national and European datasets, collaboration spaces and virtual labs
+
+- Sectors and users: finance, transport and health priority domains; Maltese startups, SMEs, researchers and public bodies; training and fine-tuning of general-purpose and sector-specific models
+
+- National frame: named in Malta's second National AI Strategy, 86 measures for 2026 to 2030, as the business access route to computing resources and data; grant start and end dates unverifiable in primary sources read, secondary wording says 1 September 2026 to 31 August 2029
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a regulator-led antenna, with the MDIA running the compute gateway it also polices for EU AI Act implementation; governed access as the product, coupling MLOps and reusable HPC-ready workflows to EU AI Act and Common European Data Spaces aligned data governance, compliance-by-design documentation and logging; an explicit national-extension model of PHAROS with a signed Letter of Intent before the MoU; and three pointed priority sectors, finance, transport and health, inside an 86-measure national AI strategy. Limits and tradeoffs: one foreign link means one scale destination and one negotiation, where dual-link antennas hedge; the quota, access terms and MoU signing are unpublished, so the real capacity on offer cannot be judged yet; governance layers are human-paced and may throttle machine-paced compute; and the money is unusually opaque in primary sources read, with a EUR 10 million headline only in secondary wording and no funding or dates displayed on the CORDIS fact sheet. Lineage: CALYPSO descends from the EuroHPC AI Factories initiative launched September 2024 and the April 2025 antenna call HORIZON-EUROHPC-JU-2025-AIFA-01, sits beside the other PHAROS-linked antennas Pharos-CY, VEZILKA and SAIFA in this zoo, and complements Malta's DiHubMT European Digital Innovation Hub and its separate first national HPC rather than replacing them. One-line summary: Malta's antenna is a regulator-run, trust-first front door that turns a single governed link to Greece's PHAROS into finance, transport and health AI capability at home.
+
+**Honesty / disputes**
+
+Honesty and disputes: the acronym expansion is disputed inside MDIA's own annual report — EuroHPC, CORDIS and the report's CALYPSO section give Computational AI factory Link Yielding Performance, Services, and Outreach, while the chairperson's address calls Malta's commissioned High-Performance Computer CALYPSO with the expansion Computational AI Factory for Learning, Yielding Performance, Services and Outreach, conflating the antenna with the separate DiHubMT national HPC that the minister's foreword and CEO's message distinguish from the CALYPSO selection; the EuroHPC and CORDIS expansion is adopted and no local HPC hardware is claimed for the antenna. Money scopes are kept separate and neither is verified from a primary source read live: the EUR 10 million headline appears in a commercial-profile article and secondary reporting, and secondary reports attribute EUR 9,655,564 total cost, EUR 4,827,782 EU contribution and 1 September 2026 to 31 August 2029 dates to CORDIS grant 101263950, but the CORDIS fact sheet fetched live shows only the objective text, with no funding, dates, coordinator table or per-participant net EU contributions, so no sum is computed and those figures are recorded as unverifiable rather than adopted. MoU signing and access terms, PHAROS quota, local hardware, dataset inventory, per-participant split and post-grant funding are unpublished in the primary sources read. CORDIS wording also carries a typographical missing parenthesis in the MITA and University of Malta phrase, quoted exactly in the fact records.
+
+**Fact records**
+
+32 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 22, 'unverifiable': 9}); facts 64968->65000
+
+### FAIMA — Moldova's EuroHPC AI Factory Antenna: Gateway to Poland's PIAST-AI for Agriculture, Health and Public Sector (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+FAIMA, the Moldova AI Factory Antenna, is Moldova's EuroHPC AI Factory Antenna, selected on 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories and linked to the PIAST AI Factory in Poland, whose entry in this wiki is PIAST-AI — Poland's EuroHPC AI Factory: PSNC-Led GPU Cluster, PIAST-Q Quantum Integration and FAIMA Antenna (selected 2025). EuroHPC wording aims it as a gateway between Moldova and Europe for startups, SMEs, researchers and public institutions to design, test and scale AI solutions, with seamless access to AI-optimised supercomputing resources, trusted data facilities and advanced AI services, focused on agriculture and food, healthcare and life sciences, and the public sector; PSNC wording adds education as a public-sector segment. Moldovan government wording credits consolidated cooperation between the Ministry of Economic Development and Digitalisation (MDED), the Ministry of Education and Research (MEC), the Technical University of Moldova (UTM) and the European Commission, with the e-Governance Agency (AGE) connecting for pilot projects, training with MITP, MDED, UTM and AmCham, and data quality standards; MITP wording in December 2026 says it became involved in the European FAIMA project in 2026. No single coordinator, local hardware specification, PIAST-AI quota or CORDIS grant record was found in the primary sources read, so none is claimed. Money scopes are kept separate: around EUR 55 million EU investment for all 13 antennas matched by participating states, a call ceiling of up to EUR 5 million EU contribution per antenna at up to 50 percent of eligible costs, and no verified FAIMA-specific grant amount.
+
+Why it matters: FAIMA is the accession-country antenna pattern at its purest. Moldova joined EuroHPC as its 37th participating state on 8 October 2025 and five days later held a selected antenna into a Polish factory, without investing in its own costly supercomputing infrastructure, in PCSS director wording. The architecture is therefore institutional before it is silicon: ministries, a technical university, an e-governance agency and an IT park form the local side, PIAST supplies the AI-optimised compute, and the value being built is access, data trust, skills and sector pilots in agriculture, health and public services. Its honesty test is equally clear: primary sources name no coordinator, no local machine, no quota and no FAIMA-specific grant, and EuroHPC wording itself spells the antenna both FAIMA and AIFAM, so this entry records the gateway that is documented and leaves the unpublished terms unpublished.
+
+**Building blocks**
+
+- Moldovan gateway: The antenna as national front door between Moldova and Europe for startups, SMEs, researchers and public institutions.
+
+- PIAST-AI link: Close coordination with the PIAST-AI Factory at PCSS in Poznan for AI-optimised supercomputing, experience sharing and technical support.
+
+- National cooperation frame: MDED, MEC, UTM and the European Commission credited with the launch; AGE, MITP and AmCham named for pilots and training; coordinator unnamed.
+
+- Access layer: Seamless access to AI-optimised supercomputing for design, testing and scaling; generic smaller-scale local tier permitted, Moldovan spec unpublished.
+
+- Trusted data facilities: Trusted data facilities in EuroHPC wording; AGE quality standards and clear data-use rules under European ethical principles.
+
+- Sector tracks: Agriculture and food, healthcare and life sciences, and public sector, with education named as a public-sector segment by PSNC.
+
+- Skills and pilots: AGE pilot projects, training and continuing education with MITP, MDED, UTM and AmCham for researchers, developers and IT professionals.
+
+- EuroHPC frame: Call HORIZON-EUROHPC-JU-2025-AIFA-01, 37th participating state accession, MoU with linked factory due by mid-2026, signing unconfirmed.
+
+**The piece that makes it special**
+
+What makes FAIMA special is speed of institutional coupling: Moldova became a full EuroHPC participating state at the 50th Governing Board meeting, published 8 October 2025, and its antenna was selected five days later, linking a non-EU candidate country's ministries, technical university, e-governance agency and virtual IT park directly into a Polish AI Factory. There is no Moldovan supercomputer in the documented design and no coordinator named in primary sources; the special piece is the gateway contract itself, pre-agreed association with PIAST plus trusted data, sector pilots and skills, bought instead of hardware. That makes FAIMA a clean test of whether access architecture alone, without local silicon, can move an ecosystem.
+
+**The architecture**
+
+The architecture is a two-sided gateway. On the Moldovan side, startups, SMEs, researchers and public institutions enter through national actors: MDED and MEC as ministries, UTM as the technical university, AGE for e-governance pilots, training and data standards, and MITP, the virtual IT park, involved from 2026 in its own wording. Work is scoped to agriculture and food, healthcare and life sciences, or public sector and education, data is prepared under trusted-data and quality-standard rules, and pilots demonstrate feasibility before scaling. On the Polish side, PIAST-AI at PCSS provides the AI-optimised supercomputing resources, advanced AI services, experience sharing and technical support; the compute silicon itself lives in the PIAST-AI entry and is not duplicated here. Between the sides sits the antenna contract: a pre-agreed association with an established factory was an eligibility condition of the call, and an MoU setting collaboration terms was due by mid-2026, with signing and quota terms unpublished in sources read. A smaller-scale local tier for fine-tuning, testing and validation is permitted by generic EuroHPC antenna wording but no Moldovan hardware is specified, so the documented machine is remote.
+
+**How work flows through it**
+
+- Arrive: A Moldovan startup, SME, researcher or public institution brings an agriculture, health or public-sector AI problem to the national gateway.
+
+- Scope: National actors scope the pilot, sector fit and data sensitivity; AGE standards govern data quality and use.
+
+- Prepare: Data and model are prepared for trusted facilities; any local fine-tuning tier is generic antenna provision, spec unpublished.
+
+- Cross: The workload crosses the single link to PIAST-AI AI-optimised supercomputing at PCSS under the antenna association.
+
+- Scale: Design, testing and scaling run with advanced AI services, experience sharing and technical support from the linked factory.
+
+- Return: Results return as a demonstrated pilot, trained people and a deployment path in the Moldovan sector track.
+
+**Inside the signature blocks (Level-2)**
+
+#### PIAST-AI gateway link
+
+**Internal organisation:** Sub-blocks: the pre-agreed association with an established AI Factory required by the call; close coordination with PIAST-AI at PCSS; seamless access to AI-optimised supercomputing, trusted data facilities and advanced AI services; experience sharing, technical support and cross-border collaboration in Moldovan wording; and the MoU due by mid-2026 setting collaboration terms. No quota, allocation policy, price, bandwidth or latency figure is published in sources read, and the PIAST silicon itself is documented in its own wiki entry, not repeated here.
+
+**Trace:** A Moldovan agri-food SME needs model training beyond local means. Associate: The request enters under FAIMA's pre-agreed association with PIAST, not as an unaffiliated foreign job. Route: Work crosses to PIAST-AI AI-optimised resources in Poznan. Support: Advanced AI services and technical support accompany the run. Validate: The model is tested against the sector problem with trusted data. Return: The scaled solution and know-how return to the Moldovan ecosystem.
+
+**Bottleneck relieved / created:** Relieves the absence of domestic AI supercomputing and the cost of building a full factory; creates dependence on one foreign factory's unpublished quota, schedule and MoU terms, and on cross-border data trust.
+
+**Governing numbers:** 13 antennas selected 13 October 2025; 19 AI Factories in Commission wording; MoU due by mid-2026; quota, bandwidth and latency unpublished.
+
+**Sources:** EuroHPC JU selection release 2025-10-13; EuroHPC antenna call page; PSNC antenna release; Moldovan e-Governance Agency release, all read live 2026-12-28.
+
+#### Moldovan national front door
+
+**Internal organisation:** Sub-blocks: MDED and MEC as the two ministries, UTM as technical university, the European Commission as partner, AGE connecting to the European AI network for pilot projects and developing data quality standards, training partnerships with MITP, MDED, UTM and AmCham, and MITP involvement from 2026 in its own December 2026 wording. Primary sources credit cooperation and roles but name no single coordinator or lead institution, so this entry does not invent one; secondary transcript wording attributing the project and EUR 5 million to MITP is recorded as unverifiable.
+
+**Trace:** A public institution or SME arrives with a health or public-service use case. Pilot: AGE-style pilot scoping demonstrates feasibility and impact. Govern: Data quality standards and clear use rules are applied before compute. Train: Researchers, developers and IT professionals join training with MITP, UTM and partners. Escalate: Work needing scale escalates through the gateway to PIAST-AI. Embed: Skills and the demonstrated solution embed in the national ecosystem.
+
+**Bottleneck relieved / created:** Relieves fragmentation between ministries, university, e-governance and the IT park by giving them one European door; creates coordination risk precisely because no coordinator, service catalogue or targets are published.
+
+**Governing numbers:** 37th EuroHPC participating state, October 2025; Digital Europe Programme signatory since February 2024; three sector tracks; coordinator and targets unpublished.
+
+**Sources:** Moldovan e-Governance Agency release; EuroHPC Moldova accession release 2025-10-08; MITP December 2026 release, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### PIAST-AI gateway link — primitives
+
+The gateway decomposes into remote compute and the queues, networks and controllers that reach it; parameters are unpublished for FAIMA, so primitives are named by role only.
+
+- Remote accelerator arrays: PIAST-AI AI-optimised accelerators reached through the link; silicon detail lives in the PIAST-AI entry, parameters not restated here.
+
+- Job queues / FIFOs: Submission queues ordering Moldovan design, test and scale jobs against the linked factory; depths unpublished.
+
+- Schedulers / arbiters: Factory-side allocation arbitrating antenna users against other PIAST users; policy and quota unpublished.
+
+- Crossbar / interconnect fabric: Factory internal fabric moving data between accelerators; topology belongs to the PIAST-AI entry.
+
+- Network interface / synchronizers: Cross-border network path from Chisinau-side users to Poznan; bandwidth and latency unpublished.
+
+- SRAM banks / register files: On-accelerator storage for model tiles and activations during training and inference; sizes not FAIMA-published.
+
+- CAM / lookup tables: Routing, tenant and dataset-access lookups enforcing trusted-data boundaries; implementation unpublished.
+
+- FSM controllers / credit counters: Access, accounting and flow-control state machines governing the antenna association; terms unpublished.
+
+No FAIMA-specific primitive parameter is published in primary sources read; roles above are architectural, not measured.
+
+#### Moldovan national front door — primitives
+
+The local side is people, pilots and data governance running on ordinary institutional IT; any smaller-scale local AI tier is generic antenna provision with no Moldovan specification published.
+
+- Local test / fine-tuning tier: Generic antenna provision for smaller-scale fine-tuning, testing and validation; Moldovan hardware unpublished, none claimed.
+
+- Data staging queues / FIFOs: Pilot datasets staged under AGE quality standards before crossing to PIAST; capacities unpublished.
+
+- Mux / demux routing: Sector-track routing of agriculture, health and public-sector work to the right pilot and training path.
+
+- Register files / SRAM banks: Ordinary server and workstation storage for data preparation; no FAIMA specification published.
+
+- Comparators / priority encoders: Pilot selection and data-quality checks ranking feasibility and impact; criteria unpublished.
+
+- Counters / accounting registers: Usage and training accounting for the antenna; targets and counts unpublished.
+
+- FSM controllers: Workflow state from intake through pilot, governance, training and escalation; service catalogue unpublished.
+
+- Synchronizers: Coordination points between ministries, UTM, AGE, MITP and the linked factory; MoU terms unpublished.
+
+Local primitives are institutional-IT roles, not a claimed Moldovan machine; parameters unpublished.
+
+**Down to the gates (Level-4)**
+
+#### PIAST-AI gateway link — gates
+
+Gate-level decomposition is textbook-standard construction of the primitives, labelled as such, never a fact about PIAST or FAIMA silicon.
+
+- Tensor multiplier array: Textbook-standard: multiply-accumulate arrays, multiplier trees feeding adder trees; full adder equals two half adders, XOR/AND/OR gates.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write and read pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority-encoder tree over request lines with grant flip-flops; D flip-flop equals two cross-coupled latch stages.
+
+- Crossbar switch: Textbook-standard: transmission-gate or NAND/NOR mux trees per output, two transistors per transmission-gate leg.
+
+- Network interface: Textbook-standard: serializer/deserializer shift registers, clock-domain synchronizer flip-flop chains, CRC XOR trees.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder, column muxes and sense amplifiers.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic feeding a matchline, priority encoder selecting the hit.
+
+- Credit counter: Textbook-standard: binary counter of full adders with zero comparator gating further issue.
+
+All gate constructions textbook-standard; no FAIMA or PIAST gate-level fact claimed.
+
+#### Moldovan national front door — gates
+
+Local institutional IT bottoms out at the same universal cells; textbook-standard only, no Moldovan hardware claimed.
+
+- Local accelerator (if any): Textbook-standard: multiplier arrays and adder trees as above; existence and spec in Moldova unpublished.
+
+- Staging FIFO: Textbook-standard: SRAM array, pointer counters, full/empty comparators.
+
+- Sector mux: Textbook-standard: transmission gates or NAND/NOR tree selecting among sector tracks.
+
+- SRAM / register file: Textbook-standard: 6T SRAM cells with decoders and sense amplifiers; register file as flip-flop arrays with muxed read ports.
+
+- Comparator: Textbook-standard: XOR equality tree or subtractor borrow chain feeding AND/OR reduction.
+
+- Counter: Textbook-standard: toggle flip-flops or adder-based incrementer with terminal-count comparator.
+
+- FSM controller: Textbook-standard: state flip-flops, next-state NAND/NOR combinational logic, output gates.
+
+- Synchronizer: Textbook-standard: cascaded D flip-flops, each two latch stages, resolving metastability before use.
+
+Textbook-standard cells only; transistor is the floor, below it device physics.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; linked factory PIAST AI Factory, Poland
+
+- Moldova became 37th EuroHPC participating state, published 8 October 2025, days before selection
+
+- Sectors: agriculture and food, healthcare and life sciences, public sector (education named by PSNC)
+
+- Around EUR 55 million EU investment for all 13 antennas, matched by participating states; not a FAIMA figure
+
+- Call HORIZON-EUROHPC-JU-2025-AIFA-01: up to EUR 70 million indicative, up to EUR 5 million EU per antenna, up to 50 percent of eligible costs
+
+- National actors named: MDED, MEC, UTM, European Commission, AGE, MITP, AmCham; coordinator unpublished
+
+- No CORDIS grant record, local hardware spec, PIAST-AI quota or MoU signing found in primary sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: accession-speed coupling, joining EuroHPC and winning an antenna within days; gateway instead of hardware, buying PIAST access, trusted data and skills rather than a domestic machine; and sector-first pilots in agriculture and food, healthcare and life sciences and public services, run through ministries, a technical university, an e-governance agency and a virtual IT park. Limits and tradeoffs: no coordinator, service catalogue, local hardware, quota, price or MoU signing is published in primary sources read; the documented compute is entirely remote and single-linked to PIAST, whose own anchor specification is documented separately; money is known only as programme scopes, around EUR 55 million for 13 antennas and a EUR 5 million per-antenna EU ceiling, with a secondary EUR 5 million MITP attribution unverifiable; and EuroHPC wording spells the name both FAIMA and AIFAM. Lineage: descended from Moldova's Horizon 2020 association since 2012 and Digital Europe Programme signature in February 2024, through 37th-state EuroHPC accession in October 2025, selected under call HORIZON-EUROHPC-JU-2025-AIFA-01 beside CALYPSO and the other 11 antennas, linked to PIAST-AI in Poland. One-line summary: Moldova's AI Factory Antenna as a ministry-and-university gateway into Polish supercomputing, documented as access architecture, not local silicon.
+
+**Honesty / disputes**
+
+Honesty and disputes: FAIMA versus AIFAM spelling both appear in the same EuroHPC selection text, FAIMA in the heading and sector sentence, AIFAM in the access sentence; this entry uses FAIMA, the heading and Moldovan form. Sector wording differs in granularity, healthcare and life sciences in EuroHPC wording against healthcare plus education as a public-sector segment in PSNC wording; both are recorded, neither overrides. No single lead or coordinator is named in primary sources read: Moldovan wording credits MDED, MEC, UTM and the European Commission, AGE describes its own role, and MITP says it became involved in 2026, while a secondary broadcast transcript attributes obtaining the project and EUR 5 million to MITP; that attribution is unverifiable and not adopted, and EUR 5 million is also the generic call ceiling, which may explain the figure. No CORDIS grant record for FAIMA was found in searches read live, so there is no grant id, no per-participant net EU contributions to sum, and no grant dates; money scopes stay separate and programme-level. Local hardware, PIAST-AI quota and access terms, MoU signing, dataset inventory, service targets and post-grant funding are unpublished in primary sources read and are not inferred. Cross-reference PIAST-AI exact title verified in the live wiki; CALYPSO figures belong to its own entry and are not reused.
+
+**Fact records**
+
+40 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 32, 'unverifiable': 7}); facts 65000->65040 on landing.
+
+### VEZILKA — North Macedonia's EuroHPC AI Factory Antenna: UKIM/FINKI National Centre to Greece's Pharos for Language, Health, Energy, Agriculture and Public Administration (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+VEZILKA is North Macedonia's EuroHPC AI Factory Antenna, selected 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories and linked as an Antenna to the Pharos AI Factory in Greece, whose entry in this wiki is Pharos — Greece's EuroHPC AI Factory: DAEDALUS-Backed National AI Service Layer at GRNET Athens (selected 2024, launched 2025). EuroHPC wording calls it North Macedonia's strategic initiative to integrate trustworthy artificial intelligence into vital sectors, concentrating on health, energy, culture and language, agriculture, and the digital transformation of public administration, implemented by UKIM with Government support. FINKI wording hosts it at Ss. Cyril and Methodius University in Skopje (UKIM), implemented by the Faculty of Computer Science and Engineering (FCSE/FINKI), with the Ministry of Digital Transformation as principal institutional partner; ministry wording also names it the National Centre for Artificial Intelligence, led by FINKI. Project number 101263128, start 1 April 2026, duration 36 months, budget about EUR 6.2 million total including about EUR 3.1 million EU grant in FINKI wording (ministry wording: approximately 6 million euros total). It was formally launched 24 June 2026 in Skopje in GEANT wording. No local supercomputer specification, Pharos quota, or CORDIS grant page was found in sources read, so none is claimed; MARnet links are 2x10G now, slated 2x100G in GEANT wording.
+
+Why it matters: VEZILKA is the antenna pattern with a language-sovereignty core. Most antennas buy access; VEZILKA also has to manufacture the data asset global models lack, Macedonian corpora and language models, while serving health, energy, agriculture and public administration from a university-hosted national centre. The name means the embroiderer in FINKI wording: threads woven into one picture, a metaphor the architecture literalises, ministries, university, MARnet, Pharos compute and sector users woven through one gateway instead of a domestic supercomputer purchase. Its test is whether a roughly EUR 6.2 million, 36-month project can convert remote Greek/European compute plus local trust, training and corpora into a self-sustaining national centre, its stated long-term vision, before grant funding ends.
+
+**Building blocks**
+
+- National antenna front door: Single gateway connecting universities, start-ups, companies and institutions to EU supercomputers and digital resources.
+
+- Pharos link: Antenna to Greece's Pharos AI Factory for AI-optimised supercomputing and advanced data spaces; silicon in Pharos entry.
+
+- UKIM/FINKI host mesh: UKIM coordinator/host, FCSE/FINKI implementing, Ministry of Digital Transformation principal partner and co-financier.
+
+- Five sector playgrounds: Health, energy, culture and language, agriculture, public administration; datasets, pre-built models, workflows, tools.
+
+- Macedonian language core: Systematic corpora and foundational LLM for low-resource Macedonian; cultural heritage digitisation.
+
+- Trustworthy AI by design: Data governance, fairness/bias mitigation, explainability, human-in-the-loop; EU AI Act/GDPR policy support.
+
+- Service pipeline: Readiness assessment, help desk, training, mentoring, idea development, simple/DeepTech PoC, responsible-AI guidance.
+
+- MARnet lifeline + EuroHPC frame: 2x10G to GEANT slated 2x100G; grant 101263128, 36 months from 1 April 2026, MoU due mid-2026.
+
+**The piece that makes it special**
+
+What makes VEZILKA special is that the scarce resource is not only compute, it is Macedonian data. A low-resource language cannot rent its way to sovereignty from global models, so the antenna pairs remote Pharos/EuroHPC compute with local manufacture of corpora, language models and cultural-heritage digitisation, hosted by the university faculty that also trains the workforce. The embroiderer name is the architecture: government, university, network operator, Greek factory and five sector communities woven through one national centre, at about EUR 6.2 million over 36 months, instead of buying a domestic AI supercomputer.
+
+**The architecture**
+
+The architecture is a two-sided gateway with a local data factory. On the Macedonian side, an SME, startup, researcher or public institution enters through readiness assessment and help-desk triage, is routed to one of five sector playgrounds, and progresses through mentoring, idea validation, simple PoC or DeepTech co-creation under trustworthy-AI guidance. Sector data, health records, grid and renewables forecasts, Macedonian corpora, administrative processes, climate/soil/yield data, is prepared under data-governance rules. On the European side, work needing scale crosses MARnet and GEANT to Pharos AI-optimised supercomputing and data spaces; GEANT wording names DAEDALUS in Greece as the compute engine example, but no VEZILKA quota or allocation terms are published in sources read. Generic EuroHPC antenna wording permits smaller-scale local resources for fine-tuning, testing and validation, but no VEZILKA local hardware specification is published, so the documented machine is remote plus institutional IT. Training and policy run in parallel: upskilling, public AI literacy, and help aligning national strategy with the EU AI Act and GDPR.
+
+**How work flows through it**
+
+- Arrive: An SME, startup, researcher or public institution brings a sector problem to VEZILKA.
+
+- Assess: Readiness and needs assessment reviews challenge, data, team capacity and AI maturity.
+
+- Route: Help-desk triage routes work to a sector playground, training, mentoring or PoC path.
+
+- Prepare: Data is governed and prepared; Macedonian corpora are curated for language work.
+
+- Cross: Scale work crosses MARnet/GEANT to Pharos AI-optimised supercomputing and data spaces.
+
+- Return: Prototype, pilot results, trained people and policy guidance return to the national ecosystem.
+
+**Inside the signature blocks (Level-2)**
+
+#### Pharos gateway link and MARnet lifeline
+
+**Internal organisation:** Sub-blocks: Antenna association to Pharos AI Factory in Greece; access to European supercomputers and advanced data spaces in ministry wording; MARnet academic network providing 2x10G links to GEANT slated for 2x100G; Balkan backbone preparation in GEANT wording; MoU with linked factory due by mid-2026 in EuroHPC wording. No VEZILKA quota, allocation policy, price or measured latency is published in sources read; DAEDALUS silicon is documented in the Pharos entry, not repeated here.
+
+**Trace:** A Macedonian language-model training run exceeds local means. Associate: Request enters under VEZILKA's Antenna association to Pharos. Cross: Corpora move over MARnet/GEANT toward Greek/European compute. Train: AI-optimised supercomputing runs the training or fine-tuning job. Validate: Model is checked for Macedonian quality, bias and explainability. Return: Model, skills and deployment path return to Skopje users.
+
+**Bottleneck relieved / created:** Relieves absence of a domestic AI supercomputer and low-resource-language compute scarcity; creates dependence on one foreign factory's unpublished quota and on a 2x10G lifeline until the slated 2x100G upgrade lands.
+
+**Governing numbers:** 13 antennas selected 13 October 2025; MARnet 2x10G now, 2x100G slated; MoU due mid-2026; quota and latency unpublished.
+
+**Sources:** EuroHPC JU selection release 2025-10-13; Ministry of Digital Transformation release; GEANT CONNECT launch article 2026-07-22, read live 2026-12-28.
+
+#### UKIM/FINKI national centre and sector playgrounds
+
+**Internal organisation:** Sub-blocks: UKIM coordinator/host, FCSE/FINKI implementation and project leadership, Ministry of Digital Transformation principal partner/co-financier, Government support; five curated sector playgrounds with specialised datasets, pre-built models, custom workflows and advanced tools; service pipeline from readiness assessment through DeepTech PoC; trustworthy-AI governance and EU AI Act/GDPR policy support; upskilling, reskilling and public AI literacy. Long-term vision is a self-sustaining national centre after the EU-funded project.
+
+**Trace:** A hospital, energy firm, farm cooperative or ministry arrives with a use case. Assess: Readiness review clarifies challenge, data and maturity. Playground: Sector datasets, models and workflows shape a feasible concept. Prototype: Simple PoC pilots in a real setting, or DeepTech co-creation iterates. Govern: Responsible-AI guidance checks GDPR/EU AI Act and bias risks. Embed: Training and handover embed skills in the institution.
+
+**Bottleneck relieved / created:** Relieves fragmented AI adoption and scarce Macedonian data/skills by concentrating them in one university-hosted centre; creates sustainability risk when the 36-month grant ends and coordination load across five sectors.
+
+**Governing numbers:** Project 101263128; start 1 April 2026; 36 months; about EUR 6.2M total, about EUR 3.1M EU grant; five sectors.
+
+**Sources:** FINKI project page; VEZILKA goals and services pages; ministry release, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### Pharos gateway link — primitives
+
+Remote compute reached through network and queue primitives; VEZILKA-specific parameters unpublished except MARnet link rates, so roles are named, not measured.
+
+- Remote accelerator arrays: Pharos/DAEDALUS AI accelerators reached through the link; silicon detail in Pharos entry.
+
+- Job queues / FIFOs: Submission queues ordering Macedonian training and inference jobs; depths unpublished.
+
+- Schedulers / arbiters: Factory-side allocation among antenna and other users; quota unpublished.
+
+- Crossbar / interconnect fabric: Factory-internal data movement between accelerators; topology in Pharos entry.
+
+- Network interface / synchronizers: MARnet 2x10G to GEANT, slated 2x100G; clock/domain crossing to remote systems.
+
+- SRAM banks / register files: On-accelerator storage for model tiles and activations; sizes not VEZILKA-published.
+
+- CAM / lookup tables: Routing, tenant and dataset-access lookups; implementation unpublished.
+
+- FSM controllers / credit counters: Access, accounting and flow-control state for the antenna association; terms unpublished.
+
+Only MARnet rates are VEZILKA-specific numbers; other parameters unpublished in sources read.
+
+#### National centre — primitives
+
+Local side is corpora, sector data and institutional IT; generic smaller-scale local AI tier is permitted by antenna wording, no VEZILKA hardware spec published.
+
+- Local test / fine-tuning tier: Generic antenna provision for fine-tuning, testing, validation; VEZILKA spec unpublished, none claimed.
+
+- Corpus staging queues / FIFOs: Macedonian text/speech and sector datasets staged and curated before training; capacities unpublished.
+
+- Mux / demux routing: Sector routing to health, energy, language, agriculture or public-administration playground.
+
+- Register files / SRAM banks: Ordinary server/workstation storage for data preparation; no VEZILKA specification published.
+
+- Comparators / priority encoders: Readiness, feasibility and data-quality ranking; criteria unpublished.
+
+- Counters / accounting registers: Usage, training and grant accounting over 36 months; targets unpublished.
+
+- FSM controllers: Workflow state from intake through assessment, PoC, governance and handover.
+
+- Synchronizers: Coordination points among UKIM/FINKI, ministry, MARnet and Pharos; MoU terms unpublished.
+
+Local primitives are institutional-IT roles, not a claimed Macedonian machine.
+
+**Down to the gates (Level-4)**
+
+#### Pharos gateway link — gates
+
+Textbook-standard gate construction of the primitives, labelled as such, never a fact about Pharos or VEZILKA silicon.
+
+- Tensor multiplier array: Textbook-standard: multiply-accumulate arrays, multiplier trees feeding adder trees; full adder equals two half adders, XOR/AND/OR gates.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority-encoder tree over request lines with grant flip-flops; D flip-flop equals two cross-coupled latch stages.
+
+- Crossbar switch: Textbook-standard: transmission-gate or NAND/NOR mux trees per output, two transistors per transmission-gate leg.
+
+- Network interface: Textbook-standard: serializer/deserializer shift registers, synchronizer flip-flop chains, CRC XOR trees.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder, column muxes and sense amplifiers.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic feeding a matchline, priority encoder selecting the hit.
+
+- Credit counter: Textbook-standard: binary counter of full adders with zero comparator gating further issue.
+
+All gate constructions textbook-standard; no VEZILKA/Pharos gate-level fact claimed.
+
+#### National centre — gates
+
+Textbook-standard construction for institutional-IT primitives; no VEZILKA gate-level structure is published.
+
+- Queue / FIFO: Textbook-standard: SRAM/register array, pointer counters, full/empty comparators.
+
+- Mux / demux: Textbook-standard: transmission gates or NAND/NOR select trees, decoder for demux.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder, column muxes, sense amplifiers.
+
+- Comparator: Textbook-standard: XOR equality tree or subtractor borrow chain feeding AND/OR reduction.
+
+- Priority encoder: Textbook-standard: OR/NOR tree selecting highest-priority asserted request.
+
+- Counter: Textbook-standard: toggle flip-flops or adder-based incrementer with terminal-count comparator.
+
+- FSM controller: Textbook-standard: state register of D flip-flops plus NAND/NOR next-state and output decode logic.
+
+- Synchronizer: Textbook-standard: two-flop synchronizer chains per crossing signal, metastability settling in first stage.
+
+Textbook-standard only; VEZILKA publishes no gate-level design.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; linked factory Pharos AI Factory, Greece
+
+- Host/coordinator UKIM, implemented by FCSE/FINKI, Ministry of Digital Transformation principal partner; project 101263128
+
+- Start 1 April 2026, duration 36 months, formally launched 24 June 2026 in Skopje (GEANT wording)
+
+- Budget about EUR 6.2 million total incl. about EUR 3.1 million EU grant (FINKI); ministry: approximately 6 million euros
+
+- Five sectors: health, energy, culture and language, agriculture, digital transformation of public administration
+
+- MARnet 2x10G links to GEANT, slated upgrade to 2x100G (GEANT wording); Pharos quota unpublished
+
+- Around EUR 55 million EU for all 13 antennas matched by states; not a VEZILKA figure
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: language sovereignty as infrastructure, Macedonian corpora and foundational LLM built through an antenna; university-hosted national centre, FINKI both implements and trains; five sector playgrounds with datasets, models and workflows rather than compute alone; trustworthy-AI-by-design governance tied to EU AI Act/GDPR alignment. Limits and tradeoffs: no domestic supercomputer, dependence on Pharos quota and MARnet bandwidth, 36-month grant horizon against a self-sustaining-centre vision, five-sector breadth on about EUR 6.2 million, and unpublished local hardware, allocation terms and outcome targets. Lineage: EuroHPC AI Factories initiative from September 2024, antenna call April/May 2025, selection October 2025, project start April 2026, launch June 2026; peer antennas to Pharos include Pharos-CY and CALYPSO in this wiki, collaboration with Serbia and Cyprus antennas named in VEZILKA wording. One-line summary: VEZILKA weaves a university, a ministry, a network and Greek supercomputing into North Macedonia's national AI centre, with Macedonian language as its sovereign core.
+
+**Honesty / disputes**
+
+Honesty and disputes: budget wording differs by scope and rounding, FINKI about EUR 6.2 million total including about EUR 3.1 million EU grant against ministry approximately 6 million euros total; both recorded, FINKI figure used as the project-page value. Call identifier appears as HORIZON-EUROHPC-JU-2025-AIFA-01 in EuroHPC wording and HORIZON-JU-EUROHPC-2025-AIFA-01 on the FINKI page; EuroHPC form used in entry, variant recorded. Coordinator wording is consistent in substance, UKIM host/coordinator implemented by FCSE/FINKI, ministry principal partner, FINKI project leader. No CORDIS grant page was found by search for 101263128 in sources read, so no per-participant contributions are claimed. Local hardware, Pharos quota/access terms, MoU signing, dataset inventory and post-grant funding are unpublished in sources read.
+
+**Fact records**
+
+45 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 38, 'unverifiable': 5}); primary sources EuroHPC, FINKI, ministry, VEZILKA, GEANT read live
+
+### SAIFA — Serbia's EuroHPC AI Factory Antenna: ETF Belgrade Hub and AI Gateway to Pharos and IT4LIA for Culture, Health, Energy and Environment (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+SAIFA is Serbia's EuroHPC AI Factory Antenna, selected 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories and linked to two factories at once: Pharos in Greece, whose entry in this wiki is Pharos — Greece's EuroHPC AI Factory: DAEDALUS-Backed National AI Service Layer at GRNET Athens (selected 2024, launched 2025), and IT4LIA in Italy, whose entry is IT4LIA — Italy's EuroHPC AI Factory: GB200 NVL4 System at CINECA Bologna (contract 2026). CORDIS wording aims to make it a national hub for AI development and testing supporting the full lifecycle from model preparation and dataset curation to deployment, a one-stop shop through an integrated AI gateway, in four sectors: culture and language, environment, health, and energy. It is coordinated by the School of Electrical Engineering, University of Belgrade (ETF), coordinator prof. dr. Boško Nikolić in SAIFA deck wording, grant 101263280, start 1 May 2026, duration 36 months, total costs EUR 3,862,010 with EUR 1,931,004 funding in deck wording, kick-off 14 May 2026 at the Palace of Science in Belgrade. Unlike antennas with no domestic machine, SAIFA fronts real national tiers: PARADOX-IV at Institute of Physics Belgrade and the National AI Platform DGX clusters, with larger systems described as upcoming in June 2026 deck wording; factory quotas and access terms are unpublished in sources read.
+
+Why it matters: SAIFA is the antenna pattern with a domestic basement. Most antennas are gateways to someone else's supercomputer; Serbia already had PARADOX, a National AI Platform in the Kragujevac state data centre, and HPC Serbia, so the antenna's job is federation, not creation: one AI Gateway over national tiers, development locally, production scale at Pharos and IT4LIA. The dual link is also unusual, two parent factories instead of one, hedging quota and catalogue risk while obliging SAIFA to contribute models and synthetic data back to both. Its test is whether EUR 3.86 million over 36 months can turn existing national hardware and eight institutions into a coherent national hub users actually enter through, rather than another portal beside HPC Serbia, whose HPC/HPDA coordination explicitly continues in parallel.
+
+**Building blocks**
+
+- National antenna hub: Single entry point for academia, public administration, startups, industry to compute, tools, datasets, consulting.
+
+- AI Gateway: Integrated portal for models, data, training, support; interoperable with Pharos/IT4LIA; WP3 modular control layer.
+
+- Dual factory link: Pharos (Greece) plus IT4LIA (Italy) for validation, benchmarking, scalable deployment; contributions back to both catalogues.
+
+- Consortium mesh: ETF Belgrade coordinating eight partners across physics, Pupin, AI institute, Kragujevac, genetics, eGovernment, FEFA.
+
+- National compute tiers: PARADOX-IV and National AI Platform DGX-A100 now; DGX-H200 and BullSequana XH3000 expansions described upcoming.
+
+- Containerised runtime: Containerized computing, Kubernetes orchestration, dynamic resource scheduling in CORDIS wording.
+
+- Four sector verticals: Culture/language, environment, health, energy; hate-speech detection to flood prediction use cases.
+
+- Skills and KPI frame: 500 trained, 300 students, 18 researchers, 10 programs targeted; grant 101263280, 36 months from 1 May 2026.
+
+**The piece that makes it special**
+
+What makes SAIFA special is federation over existing national silicon plus a dual parent link. Serbia did not need an antenna to invent compute: PARADOX, the National AI Platform and HPC Serbia predate it. SAIFA's scarce piece is the AI Gateway as modular integration and control layer, common metadata, authorisation, quota/accounting, HPC bridge, audit and federation adapters, that makes national development tiers and two foreign factories, Pharos and IT4LIA, behave as one national hub, while contributing Serbian models, datasets and synthetic data back into both factory catalogues. HPC stays with HPC Serbia; AI services move to SAIFA, so the boundary itself is part of the architecture.
+
+**The architecture**
+
+The architecture is a three-tier federation behind one gateway. Users enter the AI Gateway for models, datasets, workflows, training and consulting; containerised workloads run under Kubernetes orchestration with dynamic scheduling. Development, integration and testing run on national resources, PARADOX and the National AI Platform DGX tiers, per SAIFA deliverable wording summarised on Zenodo; resource-intensive production runs use Pharos and IT4LIA resources as they become available, supplemented by other EuroHPC systems. Sector verticals supply use cases and data: Serbian-language NLP and knowledge graphs, diagnosis prediction and therapy analysis, energy generation/demand analytics and surrogate optimisation, flood prediction. Horizontal services, access policies, quota and accounting logic, HPC bridge, audit and federation adapters, are the gateway's own development focus in D3.1 wording. HPC Serbia keeps coordinating HPC/HPDA nationally while SAIFA manages AI applications, services and ecosystem, a deliberate split recorded at launch.
+
+**How work flows through it**
+
+- Arrive: A researcher, startup, public body or firm brings a sector problem to the AI Gateway.
+
+- Discover: Models, datasets, workflows, training and consulting are found through one entry point.
+
+- Develop: Containerised development and testing run on PARADOX / National AI Platform tiers.
+
+- Scale: Production-scale runs cross to Pharos or IT4LIA as resources become available.
+
+- Validate: Benchmarking and validation run against factory resources and sector criteria.
+
+- Return: Models, datasets, documentation and trained people return to Serbian users and both catalogues.
+
+**Inside the signature blocks (Level-2)**
+
+#### AI Gateway and dual factory link
+
+**Internal organisation:** Sub-blocks: unified portal; common metadata and authorisation rules; quota and accounting logic; HPC bridge; audit; federation adapters to Pharos and IT4LIA, per D3.1 executive summary on Zenodo. Contractual path D3.1 design M03, national infrastructure access M03, policies and online beta M12, D3.4 gateway functionalities M18. Extended Partnership Agreements convert Letters of Intent with both factories into operational instruments per Zenodo deliverable summary. Resource model: national resources for development/integration/testing/preparation, Pharos/IT4LIA for production, other EuroHPC systems supplementary. No quota, price or measured latency published in sources read.
+
+**Trace:** Serbian-language model team enters through the gateway. Authorise: Common metadata and authorisation rules check identity, data and quota. Develop: Dataset curation and prototyping run on national tiers. Federate: Production training request crosses a federation adapter to Pharos or IT4LIA. Benchmark: Validation and benchmarking run at factory scale. Publish: Model and synthetic data are contributed back to both catalogues.
+
+**Bottleneck relieved / created:** Relieves fragmented access across national clusters and two foreign factories; creates dependence on two factories' unpublished quotas and on gateway beta/full delivery at M12/M18.
+
+**Governing numbers:** Grant 101263280; 36 months from 1 May 2026; gateway beta M12, functionalities M18; quotas unpublished.
+
+**Sources:** CORDIS project 101263280; SAIFA general presentation; Zenodo D3.1/D3.2 summaries, read live 2026-12-28.
+
+#### National compute tiers: PARADOX and National AI Platform
+
+**Internal organisation:** Sub-blocks: PARADOX-IV at Institute of Physics Belgrade, 106 working nodes, 1,696 Intel Xeon cores, 106 NVIDIA Tesla M2090 accelerators, 105.8 TFlops peak, 3.3 TB memory, 100 TB Lustre, InfiniBand, in June 2026 deck wording; National AI Platform first generation, four NVIDIA DGX-A100 nodes up to 5 petaFLOPS with 120TB storage in deck wording (150 TB in other secondary wording, recorded disputed); upcoming six DGX-H200 adding 32 PFLOPs and BullSequana XH3000 160 nodes / 640 GH200 Grace Hopper Superchips over 22.5 PFLOPs peak, both described upcoming June 2026, while D2.1 summary Oct 2026 says combined operational capacity 37 PFLOPS and third Grace Hopper system planned early 2027. First-year plan: accounts on PARADOX and ITE clusters at Month 3.
+
+**Trace:** User accounts open on PARADOX and ITE clusters (Month 3 plan). Prototype: Small training or simulation runs on national tiers. Stage: Datasets curated in priority sectors by Month 8 plan. Outgrow: Workload exceeds national capacity or needs factory validation. Cross: Job moves to Pharos/IT4LIA production resources. Deploy: Validated model deploys back through gateway services.
+
+**Bottleneck relieved / created:** Relieves total dependence on foreign compute for development; creates a two-speed system where national tiers are modest and flagship GH200 capacity timing is disputed/planned.
+
+**Governing numbers:** PARADOX-IV 106 nodes, 105.8 TFlops; DGX-A100 x4 up to 5 PFLOPS; DGX-H200 x6 adding 32 PFLOPs described upcoming; XH3000 160 nodes, 640 GH200, over 22.5 PFLOPs described upcoming.
+
+**Sources:** SAIFA June 2026 energy/environment deck (events.saifa.rs); Zenodo D2.1 summary, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### AI Gateway — primitives
+
+Gateway is software federation; primitives are queues, lookups and controllers, parameters unpublished except milestones.
+
+- Request queues / FIFOs: Gateway submission queues ordering user jobs across national and factory tiers; depths unpublished.
+
+- Schedulers / arbiters: Dynamic resource scheduling and quota arbitration; policy parameters unpublished.
+
+- CAM / lookup tables: Identity, authorisation, metadata and catalogue lookups for models/datasets; implementation unpublished.
+
+- Mux / demux routing: Routing to PARADOX, National AI Platform, Pharos or IT4LIA by workload class.
+
+- Counters / accounting registers: Quota and accounting logic named in D3.1; units and limits unpublished.
+
+- FSM controllers: Workflow state from intake through authorisation, execution, audit, publication.
+
+- Synchronizers: Federation adapters aligning state with two factory catalogues and policies.
+
+- SRAM banks / register files: Ordinary gateway server storage; no SAIFA specification published.
+
+Only milestones M03/M12/M18 are SAIFA-specific; parameters unpublished.
+
+#### National compute tiers — primitives
+
+Real national silicon tiers; parameters only where deck wording publishes them.
+
+- Accelerator arrays: Tesla M2090 x106 in PARADOX-IV; DGX-A100 nodes x4; GH200 x640 in upcoming XH3000 wording.
+
+- CPU cores / register files: 1,696 Intel Xeon cores in PARADOX-IV deck wording; DGX host CPUs unspecified in deck.
+
+- SRAM banks / HBM stacks: On-accelerator storage in A100/H200/GH200 tiers; SAIFA deck publishes no per-device memory.
+
+- Crossbar / interconnect fabric: InfiniBand networking in PARADOX-IV wording; DGX internal fabric unspecified in deck.
+
+- Storage arrays / queues: 100 TB Lustre (PARADOX), 120TB platform storage in deck wording; I/O queue depths unpublished.
+
+- Job queues / FIFOs: Cluster submission queues for national accounts from Month 3 plan; depths unpublished.
+
+- Schedulers / arbiters: Cluster scheduling across 106 PARADOX nodes and DGX tiers; policy unpublished.
+
+- FSM controllers / synchronizers: Cluster management and cross-tier coordination state; implementation unpublished.
+
+Counts from June 2026 deck wording; upcoming tiers labelled as such, timing disputed in honesty note.
+
+**Down to the gates (Level-4)**
+
+#### AI Gateway — gates
+
+Textbook-standard gate construction, labelled as such, never a fact about SAIFA servers.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority-encoder tree over request lines with grant flip-flops; D flip-flop equals two cross-coupled latch stages.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic feeding a matchline, priority encoder selecting the hit.
+
+- Mux / demux: Textbook-standard: transmission gates or NAND/NOR select trees, decoder for demux; two transistors per transmission-gate leg.
+
+- Counter: Textbook-standard: toggle flip-flops or adder-based incrementer with terminal-count comparator.
+
+- FSM controller: Textbook-standard: state register of D flip-flops plus NAND/NOR next-state and output decode logic.
+
+- Synchronizer: Textbook-standard: two-flop synchronizer chains per crossing signal.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder, column muxes and sense amplifiers.
+
+All gate constructions textbook-standard; no SAIFA gate-level fact claimed.
+
+#### National compute tiers — gates
+
+Textbook-standard construction for accelerator/cluster primitives; vendor silicon detail lives in GPU entries, not claimed here.
+
+- Tensor multiplier array: Textbook-standard: multiply-accumulate arrays, multiplier trees feeding adder trees; full adder equals two half adders, XOR/AND/OR gates.
+
+- Register file: Textbook-standard: SRAM-like cells with multi-port read muxes and write decoders.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder, column muxes, sense amplifiers.
+
+- Crossbar switch: Textbook-standard: transmission-gate or NAND/NOR mux trees per output.
+
+- Network interface: Textbook-standard: serializer/deserializer shift registers, synchronizer flip-flop chains, CRC XOR trees.
+
+- Queue / FIFO: Textbook-standard: SRAM/register array, pointer counters, full/empty comparators.
+
+- Comparator: Textbook-standard: XOR equality tree or subtractor borrow chain feeding AND/OR reduction.
+
+- FSM controller: Textbook-standard: D flip-flop state register plus combinational next-state logic.
+
+Textbook-standard only; SAIFA publishes no gate-level design.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; linked factories Pharos (Greece) and IT4LIA (Italy)
+
+- Coordinator School of Electrical Engineering, University of Belgrade (ETF); grant 101263280; eight partners in deck wording
+
+- Start 1 May 2026, duration 36 months, kick-off 14 May 2026 Palace of Science Belgrade
+
+- Total costs EUR 3,862,010, funding EUR 1,931,004 (SAIFA deck wording)
+
+- Four sectors (CORDIS): culture and language, environment, health, energy; EuroHPC Oct 2025 wording said sustainability and agriculture instead
+
+- National tiers: PARADOX-IV 106 nodes / 105.8 TFlops peak; National AI Platform four DGX-A100 up to 5 petaFLOPS (deck wording); DGX-H200 and BullSequana XH3000 described upcoming June 2026
+
+- KPI targets: 500 trained, 300 students, 18 AI researchers, 10 training programs; factory quotas unpublished
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: dual parent factories, Pharos plus IT4LIA, instead of one; AI Gateway as modular federation/control layer with quota, audit and adapters; development-national / production-factory resource split over pre-existing PARADOX and National AI Platform tiers; explicit HPC Serbia vs SAIFA boundary, HPC/HPDA coordination stays, AI services move. Limits and tradeoffs: EUR 3.86 million over 36 months across eight partners and four sectors; factory quotas unpublished; gateway beta only at M12; flagship GH200 tier timing disputed between upcoming wording and early-2027 planning; sector list shifted between selection and CORDIS wording. Lineage: EuroHPC AI Factories September 2024, antenna call April 2025, selection 13 October 2025, grant start 1 May 2026, kick-off 14 May 2026; peer Pharos antennas VEZILKA, Pharos-CY and CALYPSO in this wiki, VEZILKA wording names collaboration with Serbia antenna. One-line summary: SAIFA federates Serbia's existing PARADOX and DGX tiers behind one AI Gateway into two European factories, Pharos and IT4LIA.
+
+**Honesty / disputes**
+
+Honesty and disputes: sector list differs by source and date, EuroHPC selection Oct 2025 culture/language, sustainability, healthcare, agriculture against CORDIS/deck culture/language, environment, health, energy; CORDIS four used in title, both recorded. Name expansion in EuroHPC wording reads Serbian Artificial Intelligence Antenna Factory against Serbian Artificial Intelligence Factory Antenna elsewhere; latter used. Call identifier HORIZON-EUROHPC-JU-2025-AIFA-01 in EuroHPC wording against HORIZON-JU-EUROHPC-2025-AIFA-01 in SAIFA deck; EuroHPC form in tags, variant recorded. Partner list: Pupin/IVI wording lists seven named partners without FEFA, deck says eight partners including FEFA/Metropolitan and Office for IT; eight used with wording noted. National AI Platform storage 120TB in deck against 150 TB in secondary wording; deck used. DGX-H200/XH3000 described upcoming June 2026 while D2.1 Oct 2026 summary says 37 PFLOPS combined operational and Grace Hopper system planned early 2027; timing recorded disputed, no operational claim for XH3000. End date 30 Apr 2029 appears in secondary CORDIS-derived wording, consistent with 36 months from 1 May 2026 but not read on CORDIS page itself. Factory quotas, access terms, MoU signing confirmation and post-grant funding unpublished in sources read.
+
+**Fact records**
+
+40 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 31, 'unverifiable': 4}); facts 65085->65125; primary sources EuroHPC, CORDIS, SAIFA deck, HPC Serbia, Pupin, June 2026 SAIFA deck read live
+
+### SKAIAT — Slovakia's EuroHPC AI Factory Antenna: VS SAV and FIIT STU National Consortium to Austria's AI:AT for Trustworthy Central European AI (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+SKAIAT, styled SK:AI:AT by its Slovak partners, is Slovakia's EuroHPC AI Factory Antenna, selected 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories and linked to one factory: AI:AT in Austria, whose entry in this wiki is AI:AT — Austria's EuroHPC AI Factory: ACA/AIT One-Stop Shop, TU Wien Anchor System and SOLARIS Hub (selected 2025). EuroHPC wording aims to enhance cross-border innovation and scientific excellence, accelerate trustworthy AI in the Central European region, foster interdisciplinary collaboration and industry-academia partnerships, and contribute to human-centric and sustainable AI; unlike most peer antennas, no sector verticals are named in that wording. The national consortium named at kick-off is two partners, the Computing Centre of the Slovak Academy of Sciences (VS SAV) and the Faculty of Informatics and Information Technologies of the Slovak University of Technology in Bratislava (FIIT STU), with Lucia Demovičová named Slovak Project Coordinator at SAS in November 2026 SAV wording. Internal kick-off was reported 9 October 2026 and a joint SKAIAT-AI:AT coordination meeting followed 5 November 2026. Grant number, start date, duration, SKAIAT-specific amount and AI:AT quota are unpublished in primary sources read; a secondary checker note naming grant 101263138 is recorded as disputed, not adopted.
+
+Why it matters: SKAIAT is the antenna pattern at its leanest and most cross-border. Slovakia has no AI Factory of its own in EuroHPC wording, but it is not compute-empty: VS SAV, one of only two named consortium partners, already operates Devana and the new PERUN, so the antenna's scarce piece is not silicon but a governed bridge, Slovak demand, expertise and talent on one side, Austria's AI:AT services and European AI-optimised supercomputing on the other. The Bratislava-Vienna pairing is geographically the closest antenna-factory link in the set, and the mandate is deliberately horizontal, trustworthy, human-centric, sustainable AI and industry-academia partnership, rather than sector verticals. Its test is whether a two-partner consortium with unpublished budget, quota and service catalogue can turn coordination meetings into concrete services Slovak companies and researchers actually use, without duplicating VS SAV's existing HPC access calls.
+
+**Building blocks**
+
+- National antenna hub: Slovakia's entry point to the AI Factories ecosystem for researchers, businesses, public sector.
+
+- AI:AT factory link: Single parent AI Factory Austria; strategic partner for knowledge, joint activities, AI-optimised supercomputing access.
+
+- Two-partner consortium: VS SAV plus FIIT STU; Lucia Demovičová Slovak Project Coordinator in SAV wording.
+
+- Trustworthy-AI mandate: Human-centric, sustainable, trustworthy AI for Central Europe; no sector list in EuroHPC wording.
+
+- Industry-academia mesh: Interdisciplinary collaboration; connect companies with experts across the AI Factories network.
+
+- Training and talent: Training opportunities, technical collaboration on chosen use cases, AI talent development environment.
+
+- Domestic HPC basement (context): VS SAV operates Devana and PERUN (up to 14.5 PFLOP/s); no SKAIAT quota claimed in sources read.
+
+- Governance/funding frame: Horizon Europe via EuroHPC JU, call AIFA-01; EUR 55m programme; MoU due mid-2026, signing unconfirmed.
+
+**The piece that makes it special**
+
+What makes SKAIAT special is a lean two-partner bridge between a real domestic HPC operator and the nearest foreign factory. VS SAV already runs Devana and PERUN and FIIT STU supplies informatics depth, so Slovakia did not need an antenna to invent compute or expertise; it needed a governed cross-border service layer into AI:AT and the wider AI Factories network, with a horizontal trustworthy, human-centric, sustainable mandate instead of sector verticals. That leanness is also the risk: budget, quota, service catalogue and routing between PERUN and factory resources are all unpublished in primary sources read, so the bridge is so far defined by coordination, not by published capacity.
+
+**The architecture**
+
+The architecture is a two-node national consortium behind one cross-border link. Slovak researchers, businesses and public bodies enter through SKAIAT; VS SAV brings HPC operations, user support and the Devana/PERUN environment it runs nationally, FIIT STU brings informatics research, doctoral talent and AI lifecycle emphasis in FIIT wording, and AI:AT brings the linked factory's experience, industry engagement, training and SME/startup support models discussed at the 5 November 2026 coordination meeting. Work is expected to flow as orientation, expert connection, training and technical collaboration on chosen use cases, with computing infrastructure access arranged through the European AI Factories network and AI-optimised supercomputing resources; the exact routing, whether a given job runs on PERUN, on AI:AT-accessed EuroHPC systems, or elsewhere, and under what quota, is unpublished in sources read. Trustworthy, human-centric and sustainable AI is the horizontal filter across all of it, not a sector silo.
+
+**How work flows through it**
+
+- Arrive: A Slovak researcher, company, SME, startup or public body brings an AI problem to SKAIAT.
+
+- Orient: VS SAV and FIIT STU align the problem with experts, training or a chosen use case.
+
+- Connect: The AI:AT link opens factory experience, joint activities and European network expertise.
+
+- Compute: AI-optimised supercomputing access is arranged; routing and quota unpublished in sources read.
+
+- Collaborate: Technical collaboration and training build the solution and the team together.
+
+- Return: Trustworthy, human-centric AI capability and talent remain in the Slovak ecosystem.
+
+**Inside the signature blocks (Level-2)**
+
+#### AI:AT factory link and cross-border coordination
+
+**Internal organisation:** Sub-blocks: strategic-partner link to AI Factory Austria; joint coordination meetings; knowledge sharing; industry engagement, training and SME/startup/researcher/public-administration support models; access path to AI-optimised supercomputing. Named people at the 5 November 2026 online meeting: Lucia Demovičová and Božidara Pellegrini (Slovak side), Tamara Papić (FIIT STU), Viktoria Punz and Maarten Pieters (AI:AT side) in SAV wording. AI:AT itself is jointly led by AIT and ACA with a Vienna-St. Marx hub in AI:AT FAQ wording; SKAIAT access terms into it are unpublished.
+
+**Trace:** A Slovak SME with a model to train arrives at SKAIAT. Orient: VS SAV/FIIT STU assess readiness, data and skills. Bridge: AI:AT experience and network routes are brought in through coordination. Run: Compute is arranged on AI-optimised resources; system and quota unpublished. Learn: Training and technical collaboration accompany the run, not just cycles.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Slovak users gain a named, staffed path into a foreign AI Factory and the EuroHPC network instead of cold-applying abroad. Bottleneck created: everything depends on unpublished MoU terms, quota and routing; a coordination layer without published capacity can become a queue in front of someone else's machine.
+
+**Governing numbers:** Governing numbers: selected 13 October 2025 among 13 antennas; 19 AI Factories and 13 antennas in AI:AT FAQ wording; coordination meeting 5 November 2026; MoUs due by mid-2026 in EuroHPC wording; AI:AT grant 101253078 is the factory's, not SKAIAT's. SKAIAT quota, amount, start and duration unpublished in primary sources read.
+
+**Sources:** Sources: EuroHPC selection and antennas pages; SAV cooperation article 13 Nov 2026; AI:AT FAQ, all read live 2026-12-28.
+
+#### VS SAV / FIIT STU consortium and domestic HPC basement
+
+**Internal organisation:** Sub-blocks: VS SAV, Computing Centre of the Slovak Academy of Sciences, HPC operator of Devana and PERUN; FIIT STU, informatics faculty in Bratislava, research and doctoral talent, AI lifecycle/NLP/compliance emphasis in FIIT doctoral wording; Slovak Project Coordinator Lucia Demovičová at SAS. PERUN context: BullSequana XH3000, 45 universal plus 15 cloud EPYC Turin 9845 nodes and 76 accelerated nodes each with four GH200 superchips, 96 GB HBM3 per GPU, in SAS user documentation; up to 14.5 PFLOP/s in SAV launch wording; EUR 36,305,501.51 PERUN project budget, a national project, not SKAIAT funding. No primary source read allocates PERUN/Devana capacity to SKAIAT.
+
+**Trace:** A research team needs GPU training plus AI expertise. Intake: SKAIAT partners align first steps, priorities and use case. Local: VS SAV HPC environment and FIIT STU expertise shape the work. Scale: Larger or factory-routed runs cross the AI:AT link if needed; terms unpublished. Grow: Training and talent development are explicit outputs alongside the model.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Slovakia's existing HPC operator and a leading informatics faculty are inside the antenna, so users meet operators, not brokers. Bottleneck created: two partners must cover a whole country's demand, and the boundary between SKAIAT services and VS SAV's ordinary Devana/PERUN access calls is unpublished, risking duplication or confusion.
+
+**Governing numbers:** Governing numbers: 2 named consortium partners; kick-off reported 9 October 2026; PERUN 14.5 PFLOP/s up to, 76x4 GH200, 60 EPYC nodes, EUR 36.3m national project budget (context only). SKAIAT budget, headcount, KPIs and service catalogue unpublished in primary sources read.
+
+**Sources:** Sources: SAV kick-off article 9 Oct 2026; FIIT STU doctoral page; SAV PERUN launch/project pages and SAS compute-node documentation, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### AI:AT link — primitives
+
+The link is a software and governance federation; primitives are queues, lookups and controllers, parameters unpublished.
+
+- Request queues / FIFOs: Intake queues ordering Slovak user requests toward AI:AT and network services; depth unpublished.
+
+- Directory / CAM lookup: Expert, service and partner lookup across SKAIAT, AI:AT and the factory network; size unpublished.
+
+- Arbiter / scheduler: Prioritisation of use cases, training slots and compute requests; policy unpublished.
+
+- Credit counter / quota: Factory access accounting implied by antenna model; SKAIAT quota unpublished, not invented.
+
+- Crossbar / routing mux: Routing a request to local expertise, AI:AT, or wider EuroHPC resources; rules unpublished.
+
+- FSM / controller: MoU, eligibility and onboarding state machine; states unpublished in sources read.
+
+- Register file / registry: Project, partner and use-case registry behind coordination meetings; schema unpublished.
+
+- Synchronizer: Cross-border meeting, reporting and knowledge-sharing cadence; 5 Nov 2026 meeting is the visible tick.
+
+Parameters unpublished in primary sources read; primitives named by role only, never sized.
+
+#### Domestic HPC basement — primitives
+
+Real national silicon operated by VS SAV as context; parameters only where SAS documentation publishes them, and no SKAIAT allocation is claimed.
+
+- Accelerator arrays: PERUN accelerated partition: 76 nodes x 4 GH200 superchips, Hopper GPUs with tensor cores (SAS docs).
+
+- CPU cores / register files: 45+15 nodes, 2x EPYC Turin 9845, 160 cores per CPU; Grace 72 Neoverse V2 cores per GH200.
+
+- SRAM / HBM banks: 96 GB HBM3 per Hopper GPU, 384 GB HBM3 plus 512 GB LPDDR5X per accelerated node (SAS docs).
+
+- Crossbar / interconnect: 4x 400 Gb/s InfiniBand NDR400 per accelerated node; 200 Gb/s NDR on CPU nodes; NVLink within node.
+
+- Queues / scheduler: National HPC access calls and job queues on Devana/PERUN; SKAIAT share unpublished.
+
+- Mux / partition selector: Universal, cloud and accelerated partitions selected per workload (SAS docs).
+
+- Counters / accounting: Core-hour and GPU-hour allocations in national calls; SKAIAT accounting unpublished.
+
+- FSM / controller: Open OnDemand and access-call controllers in SAV wording; SKAIAT workflow unpublished.
+
+PERUN numbers are national-infrastructure context from SAS documentation, not SKAIAT capacity claims.
+
+**Down to the gates (Level-4)**
+
+#### AI:AT link — gates
+
+Textbook-standard gate construction, labelled as such, never a fact about SKAIAT or AI:AT servers.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic per bit feeding a matchline and priority encoder.
+
+- Arbiter: Textbook-standard: priority-encoder tree with grant flip-flops and round-robin counter.
+
+- Credit counter: Textbook-standard: up/down counter built from full adders, XOR/AND/OR gates, with zero comparator.
+
+- Crossbar mux: Textbook-standard: transmission-gate mux legs, two transistors per leg, or NAND/NOR tree.
+
+- FSM controller: Textbook-standard: D flip-flops, two cross-coupled latch stages each, plus next-state NAND/NOR logic.
+
+- Register file: Textbook-standard: flip-flop or SRAM cells, row decoder, column muxes and sense amplifiers.
+
+- Synchronizer: Textbook-standard: two-flop synchronizer chain reducing metastability between clock domains.
+
+Generic textbook constructions only; no gate-level claim is made about any specific SKAIAT system.
+
+#### Domestic HPC basement — gates
+
+Textbook-standard construction for accelerator/cluster primitives; vendor silicon detail lives in GPU/CPU entries, not claimed here.
+
+- Tensor multiplier array: Textbook-standard: multiply-accumulate arrays, multiplier trees feeding adder trees of full adders.
+
+- Full adder: Textbook-standard: two half adders, XOR/AND/OR gates, NAND2 four transistors in CMOS.
+
+- SRAM bank: Textbook-standard: 6T cells, row decoder priority tree, column muxes, sense amplifiers.
+
+- Register file: Textbook-standard: multi-ported SRAM/flip-flop array with decoder and read mux trees.
+
+- Crossbar switch: Textbook-standard: mux matrix with arbiter priority encoders and grant registers.
+
+- Queue / FIFO: Textbook-standard: SRAM/register array, pointer counters, full/empty comparators.
+
+- Comparator / counter: Textbook-standard: XOR equality trees and adder-based counters for accounting and scheduling.
+
+- Pipeline register: Textbook-standard: D flip-flop banks, about 20-28 transistors per DFF in standard-cell libraries.
+
+Generic textbook constructions only; PERUN-specific facts stop at SAS-documented node, memory and interconnect numbers.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; linked factory AI:AT (Austria), single parent
+
+- National consortium named at kick-off: VS SAV and FIIT STU; Lucia Demovičová Slovak Project Coordinator (SAS) in Nov 2026 SAV wording
+
+- Internal kick-off reported 9 October 2026; joint SKAIAT-AI:AT coordination meeting 5 November 2026, reported 13 November 2026
+
+- Mandate: cross-border innovation, trustworthy, human-centric, sustainable AI in Central Europe; no sector verticals named in EuroHPC wording
+
+- Call HORIZON-EUROHPC-JU-2025-AIFA-01; around EUR 55 million EU for all 13 antennas matched by states, not a SKAIAT figure
+
+- Domestic context, not claimed allocation: PERUN up to 14.5 PFLOP/s (SAV launch wording); 76 accelerated nodes x 4 GH200, 45+15 EPYC Turin nodes (SAS docs)
+
+- Grant number, start/duration, SKAIAT amount, AI:AT quota and MoU signing unpublished in primary sources read; secondary grant 101263138 note disputed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: leanest named consortium in the antenna set, two partners, one an HPC operator and one an informatics faculty; single nearest-neighbour parent, Bratislava to Vienna's AI:AT; horizontal trustworthy, human-centric, sustainable mandate with no sector verticals; talent and training as first-class outputs beside compute access. Limits and tradeoffs: budget, quota, service catalogue, KPIs and PERUN-vs-factory routing all unpublished in primary sources read; two partners for national demand; boundary with VS SAV ordinary HPC calls undefined in public wording; coordination so far is the visible product. Lineage: EuroHPC AI Factories September 2024, antenna call April 2025, selection 13 October 2025, internal kick-off reported 9 October 2026, AI:AT coordination 5 November 2026; peer antennas in this wiki include SAIFA, VEZILKA and FAIMA, and the linked factory entry is AI:AT. One-line summary: SKAIAT is Slovakia's two-partner, trustworthy-AI bridge from VS SAV and FIIT STU into Austria's AI:AT and the EuroHPC factory network.
+
+**Honesty / disputes**
+
+Honesty and disputes: name form SKAIAT in EuroHPC and SAV November wording against SK:AI:AT in Slovak partner kick-off and FIIT wording; SKAIAT used as title, variant recorded. AI Factory Austria is truncated to AI in SAV November article wording against AI:AT elsewhere; AI:AT used. Grant 101263138 appears only in a secondary Frontier Atlas checker note attributing it to EuroHPC Work Programme 2026 Table 5a, with award total and EU contribution unknown there; no CORDIS record was found by search and no primary source read confirms the number, so it is recorded disputed and not adopted in title or tags. Coordinator: Lucia Demovičová is Slovak Project Coordinator at SAS in SAV wording, but which organisation legally coordinates the grant is unpublished in sources read. Partner count two is the named national consortium at kick-off; further partners, if any, are unpublished. PERUN and Devana are VS SAV national systems used as context only; no source read allocates their capacity to SKAIAT, and PERUN's EUR 36.3m budget and 14.5 PFLOP/s are not SKAIAT figures. Sector verticals, start date, duration, SKAIAT amount, AI:AT quota, MoU signing and post-grant funding are unpublished in primary sources read.
+
+**Fact records**
+
+42 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 34, 'unverifiable': 5}); facts 65125->65167; primary sources EuroHPC selection/antennas, SAV kick-off/cooperation, AI:AT FAQ, FIIT STU, SAV PERUN/SAS docs read live
+
+### HEARTS — Switzerland's EuroHPC AI Factory Antenna: CSCS Alps, ETH Zurich and EPFL Consortium to LUMI-AI, BSC, MIMER and IT4LIA for Weather and Sensitive-Data AI (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+HEARTS, HElvetic AI Resources, Technologies and Services, is Switzerland's EuroHPC AI Factory Antenna, selected 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories. It aims to make AI-optimised computing and data services more widely accessible through the Alps research infrastructure at CSCS, serving national and European users across academia, startups, SMEs and the public sector, in close partnership with the LUMI AI Factory and collaborating with the BSC AI Factory in Spain, the MIMER AI Factory in Sweden (now Sweden AI Factory in updated EuroHPC wording) and the IT4LIA AI Factory in Italy. The linked factory entries in this wiki are LUMI-AI — Finland's EuroHPC AI Factory: BullSequana XH3500 MI430X System at CSC Kajaani (contract 2026, deployment 2027), BSC AI Factory — Spain's EuroHPC AI Factory: MareNostrum 5 GB300 NVL72 + GB200 NVL4 AI Upgrade at BSC Barcelona (contract 2026), MIMER — Sweden's EuroHPC AI Factory: Boestad GB200 System at NAISS Linköping (contract 2026) and IT4LIA — Italy's EuroHPC AI Factory: GB200 NVL4 System at CINECA Bologna (contract 2026); the domestic system entry is Alps — Grace Hopper GH200 Slingshot System at CSCS (2024). Two high-impact use cases anchor the design, AI-driven weather forecasting and sensitive-data applications in healthcare, enabled by the ETH Zurich and EPFL AI Centres and the Swiss AI Initiative leveraging a fully open LLM. CSCS names five partner units, ETHZ CSCS, EPFL LiGHT, EPFL SCITAS, EPFL MLO and ETHZ EASL, across six work packages from SME engagement and training to scalable inference, foundation-model fine-tuning and the two use cases. Swiss federal co-financing records run 1 December 2025 to 31 May 2029 with CHF 4,694,265 granted total costs; the EU contribution, factory quotas and Alps allocation are unpublished in primary sources read, and a secondary EUR 5 million figure is recorded as disputed, not adopted.
+
+Why it matters: HEARTS is the antenna pattern inverted. Most antennas exist because a country lacks a large AI system; Switzerland already operates Alps, one of the world's most powerful supercomputers in EuroHPC wording, and had only just rejoined the EuroHPC JU as its 38th participating state on 11 November 2025, a month after HEARTS was selected. So the antenna is not a substitute for missing silicon but a service and federation layer on top of existing national silicon: inference and fine-tuning services, secure tiered data facilities, SME onboarding and training, and interoperability links to four foreign factories at once, the widest factory fan-out among the LUMI-linked antennas. Its two use cases are chosen where Switzerland is already strong and where trust is the bottleneck, operational weather forecasting with MeteoSwiss heritage and sensitive health data under EU AI Act compliance, rather than generic model training. The test is whether a country with a top-tier machine can turn an antenna grant into permanent CSCS services and hundreds of new AI projects, as CORDIS wording promises, without the factory quotas, Alps allocation and service pricing ever being published.
+
+**Building blocks**
+
+- National antenna hub: Switzerland's entry point to the EuroHPC AI Factory ecosystem for academia, startups, SMEs and the public sector, national and European.
+
+- Alps research infrastructure: CSCS HPE Cray EX, 2,688 GH200 nodes, geo-distributed versatile clusters including MeteoSwiss weather; HEARTS allocation unpublished.
+
+- Four-factory federation: LUMI AI close partnership (MoU signed), BSC, MIMER and IT4LIA collaboration (LoI) for interoperability; CORDIS abstract omits MIMER.
+
+- Five-unit consortium: ETHZ CSCS, EPFL LiGHT, EPFL SCITAS, EPFL MLO, ETHZ EASL across six work packages.
+
+- Inference + fine-tuning services: Scalable inference service and foundation-model fine-tuning service with training provenance, on Swiss open-LLM work.
+
+- Weather + sensitive-data use cases: AI weather forecasting toward operations; sensitive health-data fine-tuning/inference in secure tiered facilities, EU AI Act aligned.
+
+- SME engagement and talent: Readiness and use-case identification, tailored training for hundreds of participants, university collaboration.
+
+- Governance/funding frame: EuroHPC call AIFA-01, CORDIS 101262576, SERI co-financing CHF 4,694,265 Dec 2025-May 2029, CSCS permanent-portfolio sustainability.
+
+**The piece that makes it special**
+
+What makes HEARTS special is that it is an antenna attached to a machine its country already owns, federated to four factories at once. Alps gives it real domestic capacity, 10,752 GH200 sockets in CSCS wording, so unlike antennas that mainly broker foreign cycles, HEARTS can build and run inference and fine-tuning services at home and use the LUMI MoU and BSC, MIMER and IT4LIA letters of intent for interoperability and escalation. The second special piece is the trust architecture: secure, tiered data facilities and a sensitive-data inference blueprint, proven on health data, paired with operational weather forecasting where CSCS already hosts MeteoSwiss workflows. That combination, sovereign machine plus four-way federation plus tiered-trust services, is also the risk: quotas, allocation, pricing and the legal coordinator are unpublished, so the federation's real capacity cannot be checked from public sources.
+
+**The architecture**
+
+The architecture is a national service layer over Alps with a four-way European federation behind it. Users enter through HEARTS SME engagement and training, which assesses readiness and identifies use cases; work then routes to the scalable inference service or the foundation-model fine-tuning service running on Alps versatile clusters, with provenance tracking for trained models. Sensitive-data work detours into the secure, tiered data facilities and the EPFL-led blueprint for inference over models trained on sensitive data, while weather work demonstrates the same services inside numerical weather prediction and operational integration support for weather agencies. Behind the national layer, the signed LUMI MoU and the BSC, MIMER and IT4LIA letters of intent provide joint technical development, knowledge exchange and interoperability with four AI Factories, so a Swiss project can in principle escalate from Alps to factory-scale resources abroad, though quotas and routing rules are unpublished in sources read. Governance runs through six work packages, five led by ETHZ CSCS and the sensitive-data package led by EPFL, with open-source licensing as the default for consortium tools and a hybrid business model intended to keep services alive inside CSCS's permanent portfolio after the grant.
+
+**How work flows through it**
+
+- Arrive: A Swiss or European SME, startup, researcher or public body brings an AI problem to HEARTS.
+
+- Assess: WP2 SME engagement checks AI awareness, readiness and use-case fit; training fills skill gaps.
+
+- Route: Work is routed to the scalable inference service, the fine-tuning service, or the sensitive-data tier if data demands it.
+
+- Run: Jobs execute on Alps versatile clusters; escalation to LUMI, BSC, MIMER or IT4LIA resources follows MoU/LoI terms, unpublished.
+
+- Prove: Weather and health use cases demonstrate the services in operational and regulated settings, with training provenance recorded.
+
+- Sustain: Services are intended to fold into CSCS's permanent portfolio under a hybrid business model, tools open-source by default.
+
+**Inside the signature blocks (Level-2)**
+
+#### Alps service layer: inference, fine-tuning and tiered data facilities
+
+**Internal organisation:** Sub-blocks: WP3 scalable inference service (architecture task; its second task title repeats the WP2 training title on the CSCS page, a likely copy error); WP4 foundation-model fine-tuning service with advanced training-job capability and model training provenance; WP5 sensitive-data system for fine-tuning on sensitive data plus an inference blueprint for models trained on such data, led by EPFL; secure, tiered data facilities aligned with Digital Switzerland Strategy 2025 and EU AI Act compliance. Substrate: Alps versatile clusters tailored per user community while maintaining confidentiality in CSCS wording, including MeteoSwiss, User Lab and machine-learning vClusters, geo-distributed over Lugano, EPFL Lausanne, PSI archiving and ECMWF Bologna meteorological data access. The fully open LLM from the Swiss AI Initiative is the model substrate; EPFL MLO partner text names the Swiss Apertus LLM, while the abstract leaves the model unnamed.
+
+**Trace:** A hospital consortium wants a fine-tuned model on sensitive clinical data. Intake: WP2 readiness and use-case identification scopes data sensitivity and skills. Tier: Data lands in the secure tier; WP5 fine-tuning architecture governs access. Train: WP4 fine-tuning service runs on Alps GH200 nodes with provenance recorded. Serve: WP3-style inference follows the sensitive-data inference blueprint, not the open path. Audit: EU AI Act compliance and provenance are the deliverable beside the model.
+
+**Bottleneck relieved / created:** Bottleneck relieved: Swiss users, especially SMEs and health-data holders, get governed AI services on a national top-tier machine instead of assembling HPC access, compliance and MLOps themselves. Bottleneck created: Alps is a shared national infrastructure with many vCluster tenants; HEARTS's allocation, queue priority and pricing are unpublished, so service capacity rests on internal CSCS scheduling invisible to users.
+
+**Governing numbers:** Governing numbers: Alps 2,688 GH200 nodes, 10,752 sockets, 434.9 PF sustained peak and 10 EF BF16 in CSCS wording, Slingshot-11 200 Gbps injection per module/GPU; six work packages, five CSCS-led; training for hundreds of participants and hundreds of new AI projects as CORDIS targets. HEARTS Alps quota, inference throughput, latency and pricing unpublished in primary sources read.
+
+**Sources:** Sources: CSCS HEARTS page (partners, WP table); CSCS Alps page; CORDIS 101262576 abstract, all read live 2026-12-28.
+
+#### Four-factory federation and Swiss re-entry to EuroHPC
+
+**Internal organisation:** Sub-blocks: LUMI AI Factory close partnership with MoU signed in CSCS and CORDIS wording; letters of intent with BSC and IT4LIA in both abstracts, with MIMER added on the CSCS HEARTS page and in EuroHPC selection wording; joint technical development and knowledge exchange for interoperability; SME/training alignment with LUMI services in Pekka Manninen's quoted wording. Political substrate: Switzerland selected HEARTS on 13 October 2025, then rejoined the EuroHPC JU on 11 November 2025 as 38th participating state after Horizon Europe and Digital Europe association retroactive to 1 January 2025; Switzerland is also a LUMI consortium country in CSCS collaborations wording, so the LUMI link predates the antenna. Updated EuroHPC antennas wording renames MIMER as Sweden AI Factory, formerly MIMER.
+
+**Trace:** A Swiss SME outgrows its Alps allocation mid-project. Escalate: HEARTS invokes federation routes toward LUMI or a collaborating factory. Align: Interoperability work aims to make services and workflows portable across factories. Run: Larger training runs abroad under MoU/LoI terms; quota and cost unpublished. Return: Model, provenance and skills return to the Swiss ecosystem and CSCS portfolio.
+
+**Bottleneck relieved / created:** Bottleneck relieved: a non-EU country that had lost its EuroHPC seat regains a staffed, multi-factory bridge into European AI capacity, with four escalation paths instead of one. Bottleneck created: MoU and LoI are different instruments and their texts, quotas and routing precedence are unpublished; the CORDIS abstract omitting MIMER shows even the partner list is not consistently stated, so federation capacity is asserted, not demonstrated.
+
+**Governing numbers:** Governing numbers: 13 antennas selected 13 October 2025; 19 AI Factories in the network; four linked factories for HEARTS, the widest fan-out among LUMI-linked antennas; Switzerland 38th participating state from 11 November 2025; MoUs due by mid-2026 in EuroHPC wording, HEARTS LUMI MoU stated signed without date. Quotas, LoI dates and routing rules unpublished.
+
+**Sources:** Sources: EuroHPC selection and antennas pages; LUMI AI Factory antenna article; CSCS HEARTS and collaborations pages; EuroHPC Switzerland rejoins release, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### Alps service layer — primitives
+
+The service layer is software over a real GH200 machine; primitives are queues, tiers and controllers, service parameters unpublished.
+
+- Request queues / FIFOs: Inference and fine-tuning job queues onto Alps vClusters; depths and priority policy unpublished.
+
+- Arbiter / scheduler: CSCS scheduling across vCluster tenants including MeteoSwiss and ML communities; HEARTS share unpublished.
+
+- Crossbar / routing mux: Routing a request to open inference, fine-tuning, or the sensitive-data tier by data classification.
+
+- CAM / policy lookup: Eligibility, data-tier and EU AI Act compliance checks gating sensitive-data access; rules unpublished.
+
+- Register file / provenance log: Model training provenance records from WP4; schema unpublished.
+
+- Credit counter / quota: Alps allocation accounting implied by shared infrastructure; HEARTS quota unpublished, not invented.
+
+- FSM / controller: SME readiness, onboarding and use-case lifecycle state machine in WP2; states unpublished.
+
+- SRAM/register-file analogue: model cache: Served-model residency for scalable inference on GH200 HBM3; cache policy unpublished.
+
+Parameters unpublished in primary sources read; primitives named by role only, never sized. Alps hardware numbers are CSCS system figures, not HEARTS allocations.
+
+#### Four-factory federation — primitives
+
+The federation is a governance and interoperability fabric; primitives are directories, arbiters and synchronizers across four factories.
+
+- Directory / CAM lookup: Expert, service and factory-capability lookup across LUMI, BSC, MIMER and IT4LIA; size unpublished.
+
+- Routing mux / crossbar: Choosing which factory receives an escalated project; precedence rules unpublished.
+
+- Credit counter / quota: MoU/LoI access accounting implied by antenna model; quotas unpublished, not invented.
+
+- Arbiter: Prioritisation among Swiss demand competing for foreign factory capacity; policy unpublished.
+
+- FIFO queues: Intake queues ordering projects toward national services versus factory escalation; depth unpublished.
+
+- FSM / controller: MoU/LoI lifecycle, eligibility and onboarding states across five countries; states unpublished.
+
+- Synchronizer: Joint technical development and knowledge-exchange cadence for interoperability; schedule unpublished.
+
+- Register file / registry: Project, partner and use-case registry behind hundreds-of-projects target; schema unpublished.
+
+Parameters unpublished in primary sources read; primitives named by role only, never sized.
+
+**Down to the gates (Level-4)**
+
+#### Alps service layer — gates
+
+Gate level here is the GH200 substrate the services run on; constructions below are textbook-standard, not HEARTS-specific claims.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority-encoder tree over request lines with grant flip-flops and round-robin counter.
+
+- Routing mux: Textbook-standard: transmission-gate legs or NAND/NOR tree, two transistors per transmission-gate input leg.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic per bit feeding a matchline and priority encoder.
+
+- Provenance register file: Textbook-standard: D flip-flop array, each flip-flop two cross-coupled latch stages, roughly 20-28 transistors in standard cells.
+
+- Credit counter: Textbook-standard: synchronous up/down counter of full adders, each two half adders of XOR/AND/OR gates.
+
+- FSM controller: Textbook-standard: state register of D flip-flops plus NAND/NOR next-state and output decode logic.
+
+- SRAM bank / HBM interface: Textbook-standard: 6T SRAM cells with row decoder, column muxes and sense amplifiers; HBM3 stacks are vendor parts, internals unpublished.
+
+Generic textbook constructions only; no gate-level claim is made about Alps, GH200 or any HEARTS system.
+
+#### Four-factory federation — gates
+
+The federation has no silicon of its own; gates are those of the directory, routing and accounting machinery it runs on, textbook-standard.
+
+- Directory CAM: Textbook-standard: 6T SRAM cell plus XOR match logic per bit, matchline sensing and priority encoding.
+
+- Crossbar switch: Textbook-standard: mux per output port over input legs, transmission gates or NAND/NOR trees, with arbiter grants.
+
+- Quota counter: Textbook-standard: adder-tree increment/decrement counters with comparator full/empty flags.
+
+- FIFO intake queue: Textbook-standard: SRAM/register array with pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority encoder plus rotating priority counter built from flip-flops and gates.
+
+- FSM controller: Textbook-standard: latch/flip-flop state register with combinational NAND/NOR transition logic.
+
+- Synchronizer: Textbook-standard: two-flip-flop synchronizer chains for clock-domain crossing, metastability settling by design.
+
+- Registry SRAM bank: Textbook-standard: 6T cells, row decoder as priority-encoder tree, column muxes, sense amplifiers; NAND2 is four transistors.
+
+Generic textbook constructions only; no gate-level claim is made about any factory or federation system.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; close partnership LUMI AI (MoU signed in CSCS wording), LoI collaboration BSC, MIMER and IT4LIA
+
+- Consortium units named by CSCS: ETHZ CSCS, EPFL LiGHT, EPFL SCITAS, EPFL MLO, ETHZ EASL; six work packages, WP1-WP4 and WP6 led by ETHZ CSCS, WP5 sensitive data led by EPFL
+
+- Use cases: AI-driven weather forecasting and sensitive-data healthcare; training for hundreds of participants, hundreds of new AI projects in CORDIS wording (targets, not results)
+
+- Swiss co-financing (ARAMIS/SERI 25.EUROHPC.001): 1 Dec 2025 to 31 May 2029, CHF 4,694,265 granted total costs, in process; CORDIS project 101262576
+
+- Call HORIZON-EUROHPC-JU-2025-AIFA-01; around EUR 55 million EU for all 13 antennas matched by states, not a HEARTS figure
+
+- Domestic system context: Alps HPE Cray EX, 434.9 PF sustained peak, 10 EF BF16, 2,688 GH200 nodes / 10,752 sockets, Slingshot-11 200 Gbps per module (CSCS wording); HEARTS Alps allocation unpublished
+
+- Switzerland rejoined EuroHPC JU 11 Nov 2025 as 38th participating state, association retroactive to 1 Jan 2025
+
+- EU contribution, total budget, factory quotas, service catalogue and pricing unpublished in primary sources read; secondary EUR 5 million / 2026-2028 figures disputed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: antenna on a sovereign top-tier machine rather than a broker for foreign cycles; four-factory federation, LUMI MoU plus BSC, MIMER and IT4LIA LoIs, widest among LUMI-linked antennas; inference plus fine-tuning as named services with provenance, not just access; trust tiering proven on sensitive health data beside operational weather forecasting; sustainability by folding services into CSCS's permanent portfolio. Limits and tradeoffs: EU contribution, quotas, Alps allocation, pricing and KPIs unpublished in primary sources read; MoU versus LoI asymmetry across the four factories; partner list inconsistently stated, MIMER absent from CORDIS and CSCS collaborations abstracts; hundreds of projects and participants are targets, not measured results; shared Alps capacity means HEARTS competes with every other Swiss vCluster tenant. Lineage: Swiss AI Initiative and Alps inauguration 2024, EuroHPC AI Factories September 2024, antenna call April 2025, HEARTS selected 13 October 2025, Switzerland rejoined EuroHPC 11 November 2025, co-financing from 1 December 2025; peer LUMI-linked antennas in this wiki are BE-AIFA, AIFA-ICE and AIFA-LAT. One-line summary: HEARTS is Switzerland's Alps-based, four-factory-federated antenna turning a national supercomputer into governed AI services for weather, health data, SMEs and talent.
+
+**Honesty / disputes**
+
+Honesty and disputes: name expansion is Helvetic in the CORDIS title and EuroHPC selection heading context against HElvetic in the CORDIS abstract and CSCS pages; HEARTS used as title, both forms recorded. MIMER is a collaborating factory in EuroHPC selection wording and on the CSCS HEARTS page, but absent from the CORDIS abstract and the older CSCS collaborations abstract, which name only BSC and IT4LIA LoIs; updated EuroHPC antennas wording renames it Sweden AI Factory, formerly MIMER. Money: ARAMIS/SERI records CHF 4,694,265 granted total costs for national co-financing, 1 December 2025 to 31 May 2029, in process; secondary Frontier Atlas and euacc snippets claim EUR 5 million EU contribution and 2026-2028 runtime, not confirmed in primary sources read and not adopted as totals, since co-financing and EU contribution are different pots. CORDIS project 101262576 is taken from the primary record URL; its fact-sheet funding fields were not extracted. The fully open LLM is unnamed in the abstract; Apertus is named only in EPFL MLO partner text. WP3 Task 3.2 repeats the WP2 training title on the CSCS page, treated as a likely copy error, not a second training task. Alps figures are whole-system CSCS numbers, not HEARTS allocations. EU contribution, total budget, factory quotas, routing, service catalogue, pricing, MoU/LoI dates and texts, legal coordinator and post-grant funding are unpublished in primary sources read.
+
+**Fact records**
+
+50 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 42, 'unverifiable': 4}); facts 65167->65217; primary sources EuroHPC selection/antennas/rejoin, CSCS HEARTS/collaborations/Alps, CORDIS 101262576, ARAMIS/SERI, LUMI AI Factory read live
+
+### UKAIFA — United Kingdom's EuroHPC AI Factory Antenna: EPCC Pilot-UKAIFA in Edinburgh to HammerHAI for Health, Fintech, Energy, Engineering and Robotics (selected 2025)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+UKAIFA, the UK AI Factory Antenna, also branded Pilot-UKAIFA, is the United Kingdom's EuroHPC AI Factory Antenna, selected 13 October 2025 among 13 antennas complementing the EuroHPC AI Factories and based at the Edinburgh Parallel Computing Centre, EPCC, at the University of Edinburgh. It intends to support growing demand for AI adoption among start-ups, SMEs, larger industrial companies and the public sector, with a particular focus in EuroHPC selection wording on health, fintech, energy, advanced engineering and robotics, and in updated EuroHPC antennas wording on AI for health. It is linked to the HammerHAI AI Factory in Germany; the linked factory entry in this wiki is HammerHAI — Germany's First EuroHPC AI Factory: GB200 NVL4 System at HLRS Stuttgart (contract 2026, operation early 2027). EPCC delivers UKAIFA in partnership with HammerHAI, coordinated by HLRS, the High-Performance Computing Centre Stuttgart, together with a consortium of German research centres, under EuroHPC Joint Undertaking leadership and grant agreement 101263239. The project is EUR 10 million, GBP 8.6 million, over three years in HLRS wording, with the UK Department for Science, Innovation and Technology contributing GBP 2.5 million and a team of 20 full-time staff at EPCC; the exact EU and UK split beyond that contribution is not consistently stated in primary sources read. Domestically it offers consultancy Endeavours and application design, training for all levels, workshops and regional roadshows and targeted calls, with Endeavours able to use EPCC's Edinburgh International Data Facility, EIDF, and access pathways to European AI Factory resources, including large-scale AI compute for model training via HammerHAI in EPCC flyer wording. HammerHAI access quotas, routing rules, EIDF allocation, endeavour counts and pricing are unpublished in primary sources read, and secondary claims of free services and seven work packages are recorded as disputed, not adopted.
+
+Why it matters: UKAIFA is the post-Brexit antenna pattern in its purest form. AI Factory Antennas allow countries outside the EU, such as the UK, to partner with an AI Factory to bring the benefits to their countries, in University of Edinburgh wording, so a non-EU state buys a staffed bridge into EU AI-optimised supercomputing without hosting a factory machine itself. The bridge lands at an institution that already runs national infrastructure, EPCC hosting ARCHER2 and EIDF, and points at a German factory, HammerHAI, whose coordinators EPCC has worked with for more than 20 years through the Fortissimo industry programme that has worked with more than 3,000 companies since 2012. That makes UKAIFA less a new computer than a test of whether consultancy Endeavours, a domestic private research cloud and federated access to a foreign GB200-class factory can convert first-step AI literacy into deployed products in health, fintech, energy, engineering and robotics. The honest limits are equally architectural: the HammerHAI machine timeline slipped across sources from installation in early 2026 to operation in the second half of 2026 and early 2027 in the linked wiki entry, and quotas, routing, pricing and outcome counts remain unpublished, so the antenna's real capacity cannot yet be audited from public sources.
+
+**Building blocks**
+
+- National antenna hub at EPCC: UK entry point to EuroHPC AI Factories, hosted by EPCC Edinburgh, UK's first National Supercomputing Centre in Edinburgh wording.
+
+- Endeavours: Consultancy and application design projects applying AI in a specific operational context; the unit of delivery.
+
+- EIDF private research cloud: H100/H200/A100 GPUs, Cerebras CS-3, notebooks, data catalogue, confidential workspace; UKAIFA share unpublished.
+
+- HammerHAI federation link: Scale access to large-scale training compute in Stuttgart, federated data sharing and cross-platform compatibility.
+
+- Talent and engagement: Training all levels, workshops, regional roadshows, targeted calls; first steps and AI literacy.
+
+- Sector/regional focus: Health first, fintech, energy, advanced engineering, robotics; regional list wider in HLRS wording.
+
+- Six core elements: Talent, ecosystem, adoption, datasets, entrepreneurship, scale, per EPCC flyer.
+
+- Governance/funding frame: EuroHPC JU led, EPCC delivered, grant 101263239, EUR 10m/3 years, DSIT GBP 2.5m, 20 staff.
+
+**The piece that makes it special**
+
+What makes UKAIFA special is that it is a non-EU country's staffed bridge into an EU factory, anchored at a centre that already operates national supercomputing and a private research cloud, and pointed at a partner it has worked with for over 20 years. EPCC brings ARCHER2 hosting, EIDF GPUs and a Cerebras CS-3, plus Fortissimo industry-engagement heritage of more than 3,000 companies; HammerHAI brings the large-scale GB200-class training capacity the UK antenna does not host, with federated data sharing and cross-platform compatibility as explicit design goals rather than a simple allocation letter. The Endeavour is the second special piece: instead of selling cycles, UKAIFA sells scoped operational projects, consultancy, training and data, then escalates only the training that needs scale. That combination is also the risk: the factory machine timeline moved across sources, and quota, routing, pricing and outcomes are unpublished, so the bridge's load rating is asserted, not demonstrated.
+
+**The architecture**
+
+The architecture is a two-tier service stack with a federation link on top. A UK start-up, SME, larger industrial company or public sector body enters through workshops, regional roadshows or a targeted call, receives training matched to its AI expertise, and is scoped into an Endeavour, a consultancy and application design project applying AI in its specific operational context. The Endeavour runs domestically on EIDF where possible, using GPU accelerators, notebooks, virtual desktops, the data catalogue or the confidential data workspace for sensitive data, under EPCC expert support. When the work needs large-scale model training, the Scale element routes it through access pathways to European AI Factory resources, principally HammerHAI at HLRS, with secure federated data sharing and cross-platform compatibility as the stated interoperability goals and integration into the wider EuroHPC AI Factory network behind it. Around that path sit the other delivery elements: talent development, ecosystem connection, adoption guidance, dataset growth, and entrepreneurship and venture best practice, with success stories documented to pull in the next cohort. Governance is EuroHPC JU leadership, EPCC delivery, DSIT co-funding and a HammerHAI partnership whose MoU terms, quotas and routing precedence are unpublished in primary sources read.
+
+**How work flows through it**
+
+- Arrive: A UK start-up, SME, larger industrial firm or public body meets UKAIFA at a workshop, roadshow or targeted call.
+
+- Learn: Training for its level of AI expertise builds literacy and first-step capability.
+
+- Scope: An Endeavour defines the operational context, data, success criteria and compute needs.
+
+- Build: Work runs on EIDF GPUs, notebooks, catalogue data or the confidential workspace with EPCC support.
+
+- Scale: Large-scale model training escalates via HammerHAI and other EuroHPC resources, terms unpublished.
+
+- Show: Documented success stories and ecosystem events recruit the next cohort of organisations.
+
+**Inside the signature blocks (Level-2)**
+
+#### Endeavours on EIDF: consultancy projects over a private research cloud
+
+**Internal organisation:** Sub-blocks: targeted calls, workshops and regional roadshows as intake; consultancy and application design Endeavours as the scoped project unit; training for all levels wrapped around the project; EIDF as substrate, a private research cloud managed by EPCC with NVIDIA H100, H200 and A100 GPUs, Cerebras CS-3 for suitable AI workloads, Jupyter notebooks, S3-compatible storage, GitLab, virtual desktops up to 64 CPUs and 896 GB of memory, a research-ready data catalogue and a confidential data workspace with tighter controls for private, sensitive, consented personal or commercially confidential data, hosted at the Advanced Computing Facility near Edinburgh with no additional ingress or egress fees in EIDF wording. Six core elements organise delivery: talent development, ecosystem development, adoption, datasets, entrepreneurship and scale. EPCC also hosts ARCHER2, but no primary source read states ARCHER2 access for UKAIFA Endeavours, so it is context, not a claimed resource.
+
+**Trace:** A health SME wants a model over sensitive clinical-adjacent data. Intake: A targeted call or roadshow scopes readiness, sector fit and data sensitivity. Endeavour: EPCC consultants design the application and its operational success criteria. Data: Data lands in the EIDF confidential workspace or catalogue under project permissions. Train: Prototype training runs on EIDF GPUs or CS-3 where suitable, notebooks for iteration. Decide: If scale demands it, the project escalates toward HammerHAI; otherwise it deploys from EIDF.
+
+**Bottleneck relieved / created:** Bottleneck relieved: UK organisations without AI staff, GPUs or data infrastructure get experts, a governed cloud and a scoped project instead of assembling hyperscaler accounts and compliance alone. Bottleneck created: 20 full-time EPCC staff and an unpublished EIDF allocation bound how many Endeavours can run at once, and eligibility, pricing and queue rules are unpublished in primary sources read, so throughput cannot be checked.
+
+**Governing numbers:** Governing numbers: EUR 10 million, GBP 8.6 million, over 3 years in HLRS wording; 20 full-time staff; EIDF virtual desktops up to 64 CPUs and 896 GB; six core elements; sectors five in EuroHPC selection wording. Endeavour counts, EIDF GPU allocation to UKAIFA, training participant targets and pricing unpublished in primary sources read.
+
+**Sources:** Sources: EPCC Pilot-UKAIFA page and flyers; University of Edinburgh UKAIFA news and EIDF page; HLRS UKAIFA release, read live 2026-12-28.
+
+#### HammerHAI federation: federated data, cross-platform scale, 20-year partnership
+
+**Internal organisation:** Sub-blocks: the antenna agreement giving the UKAIFA user community access to HammerHAI's new large-scale AI-optimized supercomputer at HLRS; secure federated data sharing and cross-platform compatibility work; integration with the wider EuroHPC AI Factory network through HammerHAI connections; joint strategy alignment through periodic EPCC and HLRS meetings, including a July meeting at HLRS with work-package breakout sessions in EPCC article wording; complementary sector profiles, UKAIFA health, fintech, energy, creative, robotics and space against HammerHAI manufacturing, engineering, global challenges and research. Substrate: HammerHAI is Germany's first AI Factory, opened April 2025 on existing infrastructure, with a contracted HPE liquid-cooled NVIDIA GB200 NVL4 system, more than 15 Exaflops peak AI inference in EuroHPC contract wording, VAST DASE storage, an Axelera inference partition and Morpheus control plane; access jointly allocated in proportion to investments. Heritage: more than 20 years of EPCC and HLRS collaboration, Fortissimo since 2012 with more than 3,000 companies, FFplus coordinated by HLRS.
+
+**Trace:** A UK robotics firm outgrows EIDF prototype training. Escalate: UKAIFA invokes the HammerHAI access pathway for large-scale training compute. Federate: Data moves under secure federated sharing; workflows are made cross-platform compatible. Run: Training runs at HLRS under joint allocation rules; UKAIFA quota unpublished. Return: Model, skills and a documented success story return to the UK ecosystem.
+
+**Bottleneck relieved / created:** Bottleneck relieved: a non-EU country gains a staffed route to EU factory-scale AI compute and the wider 19-factory network without hosting a factory machine. Bottleneck created: the route depends on a foreign machine whose timeline moved from installation in early 2026 in HLRS wording to delivery in the second quarter and operation in the second half of 2026 in EuroHPC contract wording, and early 2027 in the linked wiki entry, with MoU text, quota and routing unpublished.
+
+**Governing numbers:** Governing numbers: 13 antennas and 19 AI Factories; MoUs due by mid-2026 in EuroHPC wording; HammerHAI system budget EUR 55 million in EuroHPC contract wording, not a UKAIFA figure; more than 15 Exaflops peak AI inference claimed for HammerHAI; Fortissimo more than 3,000 companies since 2012. UKAIFA HammerHAI quota, allocation share and data-transfer performance unpublished.
+
+**Sources:** Sources: EuroHPC selection, antennas and HammerHAI contract pages; HLRS UKAIFA release; EPCC Pilot-UKAIFA article, read live 2026-12-28.
+
+**Down to the primitives (Level-3)**
+
+#### Endeavours on EIDF — primitives
+
+The domestic tier is consultancy over a real private cloud; primitives are queues, workspaces and controllers, UKAIFA parameters unpublished.
+
+- Request queues / FIFOs: Targeted-call and Endeavour intake queues ordering organisations toward consultancy; depth unpublished.
+
+- Arbiter / scheduler: EIDF project and GPU scheduling across tenants; UKAIFA share and priority unpublished.
+
+- Crossbar / routing mux: Routing a project to GPU, CS-3, notebook, virtual desktop or confidential workspace by data and scale.
+
+- CAM / policy lookup: Eligibility, sector-fit and data-sensitivity checks gating confidential workspace access; rules unpublished.
+
+- Register file / data catalogue: EIDF catalogue of research-ready datasets and project registry; UKAIFA entries unpublished.
+
+- Credit counter / quota: EIDF allocation accounting implied by portal project applications; UKAIFA quota unpublished, not invented.
+
+- FSM / controller: Endeavour lifecycle from intake through design, build and deployment; states unpublished.
+
+- SRAM/register-file analogue: model cache: Served-model and notebook session residency on GPU memory; cache policy unpublished.
+
+Parameters unpublished in primary sources read; primitives named by role only, never sized. EIDF hardware types are facility figures, not UKAIFA allocations.
+
+#### HammerHAI federation — primitives
+
+The federation is a governance and data fabric between Edinburgh and Stuttgart; primitives are directories, arbiters and synchronizers.
+
+- Directory / CAM lookup: Expert, service and factory-capability lookup across UKAIFA, HammerHAI and the wider network; size unpublished.
+
+- Routing mux / crossbar: Choosing EIDF, HammerHAI or another EuroHPC resource for a workload; precedence rules unpublished.
+
+- Credit counter / quota: Joint allocation accounting in proportion to investments at HammerHAI; UKAIFA quota unpublished.
+
+- Arbiter: Prioritisation among UK demand competing for foreign factory capacity; policy unpublished.
+
+- FIFO queues: Escalation queues ordering projects from domestic build to factory scale; depth unpublished.
+
+- FSM / controller: Antenna agreement, MoU and onboarding lifecycle states across two countries; states unpublished.
+
+- Synchronizer: Periodic EPCC and HLRS meetings and cross-platform compatibility cadence; schedule unpublished beyond July meeting.
+
+- Register file / registry: Success-story, partner and project registry for ecosystem building; schema unpublished.
+
+Parameters unpublished in primary sources read; primitives named by role only, never sized.
+
+**Down to the gates (Level-4)**
+
+#### Endeavours on EIDF — gates
+
+Gate level here is the GPU, CS-3 and cloud substrate the Endeavours run on; constructions below are textbook-standard, not UKAIFA-specific claims.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority-encoder tree over request lines with grant flip-flops and round-robin counter.
+
+- Routing mux: Textbook-standard: transmission-gate legs or NAND/NOR tree, two transistors per transmission-gate input leg.
+
+- CAM lookup: Textbook-standard: SRAM cell plus XOR match logic per bit feeding a matchline and priority encoder.
+
+- Catalogue register file: Textbook-standard: D flip-flop array, each flip-flop two cross-coupled latch stages, roughly 20-28 transistors in standard cells.
+
+- Credit counter: Textbook-standard: synchronous up/down counter of full adders, each two half adders of XOR/AND/OR gates.
+
+- FSM controller: Textbook-standard: state register of D flip-flops plus NAND/NOR next-state and output decode logic.
+
+- SRAM bank / GPU memory interface: Textbook-standard: 6T SRAM cells with row decoder, column muxes and sense amplifiers; GPU and CS-3 internals are vendor parts, unpublished here.
+
+Generic textbook constructions only; no gate-level claim is made about EIDF, EPCC or any UKAIFA system.
+
+#### HammerHAI federation — gates
+
+The federation has no silicon of its own; gates are those of the directory, routing and accounting machinery it runs on, textbook-standard.
+
+- Directory CAM: Textbook-standard: 6T SRAM cell plus XOR match logic per bit, matchline sensing and priority encoding.
+
+- Crossbar switch: Textbook-standard: mux per output port over input legs, transmission gates or NAND/NOR trees, with arbiter grants.
+
+- Quota counter: Textbook-standard: adder-tree increment/decrement counters with comparator full/empty flags.
+
+- FIFO escalation queue: Textbook-standard: SRAM/register array with pointer counters and full/empty comparators.
+
+- Arbiter: Textbook-standard: priority encoder plus rotating priority counter built from flip-flops and gates.
+
+- FSM controller: Textbook-standard: latch/flip-flop state register with combinational NAND/NOR transition logic.
+
+- Synchronizer: Textbook-standard: two-flip-flop synchronizer chains for clock-domain crossing, metastability settling by design.
+
+- Registry SRAM bank: Textbook-standard: 6T cells, row decoder as priority-encoder tree, column muxes, sense amplifiers; NAND2 is four transistors.
+
+Generic textbook constructions only; no gate-level claim is made about HammerHAI or any federation system.
+
+**Key numbers**
+
+- Selected 13 October 2025 among 13 EuroHPC AI Factory Antennas; based at EPCC Edinburgh, linked to HammerHAI AI Factory in Germany (HLRS Stuttgart)
+
+- EUR 10 million (GBP 8.6 million) project over 3 years in HLRS wording; DSIT contributes GBP 2.5 million; 20 full-time staff at EPCC; grant agreement 101263239
+
+- Call HORIZON-EUROHPC-JU-2025-AIFA-01 (April 2025); UK EOI closed 11 June 2025, EuroHPC deadline 9 July 2025; around EUR 55 million EU for all 13 antennas matched by states
+
+- Sectors: health, fintech, energy, advanced engineering, robotics (EuroHPC selection); creative industries added by Edinburgh; updated antennas page stresses AI for health
+
+- Delivery: Endeavours consultancy/application design, training all levels, workshops/roadshows, targeted calls; six core elements talent, ecosystem, adoption, datasets, entrepreneurship, scale
+
+- Domestic substrate: EIDF private research cloud, NVIDIA H100/H200/A100, Cerebras CS-3, confidential data workspace, virtual desktops up to 64 CPUs/896 GB (EIDF wording); UKAIFA allocation unpublished
+
+- HammerHAI link: large-scale training compute via HammerHAI, secure federated data sharing, cross-platform compatibility; EPCC-HLRS collaboration over 20 years, Fortissimo over 3,000 companies since 2012
+
+- HammerHAI quota, routing, MoU text/date, endeavour counts, KPIs and pricing unpublished in primary sources read; free-service and seven-work-package claims secondary only, disputed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a non-EU antenna as a staffed bridge into an EU factory rather than a domestic machine purchase; Endeavours as the unit of work, consultancy and application design in operational context instead of raw cycles; a domestic private research cloud, EIDF with GPUs, CS-3 and a confidential workspace, as the build tier before factory scale; federated data sharing and cross-platform compatibility as explicit federation goals; a 20-year EPCC and HLRS partnership with Fortissimo industry heritage behind the link. Limits and tradeoffs: HammerHAI quota, routing, MoU terms, EIDF allocation, pricing, eligibility and outcome counts unpublished in primary sources read; sector lists differ across EuroHPC, Edinburgh, HLRS and EPCC flyer wording; the HammerHAI machine timeline slipped across sources; 20 staff bound Endeavour throughput; ARCHER2 access for UKAIFA is not stated and must not be assumed. Lineage: AI Factories launched September 2024, UK expression of interest May to June 2025, EuroHPC antenna call April to July 2025, UKAIFA selected 13 October 2025, operations from the new year in Edinburgh wording, HammerHAI contracted March 2026; peer antennas in this wiki include HEARTS, BE-AIFA, HunAIFA and AIFA-LAT. One-line summary: UKAIFA is EPCC's Edinburgh antenna turning consultancy Endeavours on EIDF plus federated HammerHAI scale into a UK bridge to Europe's AI Factories.
+
+**Honesty / disputes**
+
+Honesty and disputes: sector lists are not consistently stated, EuroHPC selection names health, fintech, energy, advanced engineering and robotics, Edinburgh adds creative industries, the updated EuroHPC antennas page stresses only AI for health, HLRS lists a wider Edinburgh regional set including food and drink, tourism and space and satellites, and the EPCC flyer generic aim names health, manufacturing, climate science, finance and space; the title uses the EuroHPC selection list. The UK co-funder is DSIT in 2025 Edinburgh and flyer wording and BIST, Department for Business, Innovation, Science and Trade, on later EPCC pages, treated as a department renaming, not two funders. Money: EUR 10 million is the total project and three-year budget in Edinburgh and HLRS wording with DSIT GBP 2.5 million, while an EPCC article says granted EUR 10 million in funding from EuroHPC JU and secondary reporting claims up to EUR 5 million EU matched funding; the split beyond DSIT is recorded disputed, not derived by subtraction. HammerHAI timing: installation in early 2026 in HLRS wording, delivery second quarter and operation second half of 2026 in EuroHPC contract wording, operation early 2027 in the linked wiki entry title. The EPCC article calls HammerHAI the German AI Factory Antenna, an error against every other source; HammerHAI is the factory, UKAIFA the antenna. Pilot-UKAIFA and UKAIFA name the same project; pilot-ukaifa.ai and ukaifa.ai both appear. No CORDIS record for grant 101263239 surfaced in search, so no abstract, dates or funding fields are claimed from CORDIS. Free training and consultancy and seven work packages appear only in secondary snippets and are not adopted. Quotas, routing, MoU text and date, EIDF allocation, endeavour counts, KPIs, eligibility, pricing and post-grant sustainability are unpublished in primary sources read.
+
+**Fact records**
+
+59 fact records appended to fact-records.json in the same run ({'disputed': 6, 'verified': 49, 'unverifiable': 4}); facts 65217->65276; primary sources: EuroHPC JU selection/antennas/HammerHAI contract, University of Edinburgh, EPCC Pilot-UKAIFA page/flyers/article, HLRS, GOV.UK, EIDF page, all read live 2026-12-28
+
+### Fractile — SRAM In-Memory Compute to DRAM Stacked on Logic: Memory-Compute Fusion for Frontier LLM Inference (exited stealth 2024, first chips targeted 2027)
+
+**Added: 2026-12-28**
+
+**What it is / why it matters**
+
+Fractile is a London and Bristol frontier-AI hardware company founded in summer 2022 by Walter Goodwin, which exited stealth on 26 July 2024 with a $15m seed round and a data-centre LLM inference accelerator based on in-memory compute: novel circuits intended to execute 99.99% of inference operations in on-chip memory, baking computation into memory instead of shuttling model parameters to separate processor chips. Goodwin told EE Times the design would use Fractile's own CMOS SRAM cell design, relatively standard albeit somewhat modified memory cells with custom circuit layout, while declining to say whether any analog compute elements were present; ARIA's Scaling Compute programme meanwhile describes Fractile as developing in-memory analog matrix multiplication arrays with reduced-precision computation, so the analog-versus-digital split is not consistently disclosed. By November 2026 investor Balderton described a different packaging point: DRAM packaged directly on top of the logic, giving far higher memory bandwidth than HBM and much more capacity than SRAM, so large models can run at thousands of tokens per second even at very long contexts. Whether that is a pivot away from the 2024 SRAM in-memory design, a complement to it, or investor shorthand is disputed in secondary coverage and is not resolved by Fractile's own sparse homepage, which says only that it works full-stack on chips and systems to generate output at thousands of tokens per second at very long contexts. No shipped silicon, die specification, SRAM or DRAM capacity, process node, bandwidth figure or independent benchmark is published in primary sources read; first chips and systems are a 2027 target in secondary reporting of company statements, and the 100x faster, 10x cheaper, 20x TOPS/W and later 25x claims are company targets, recorded as disputed, not measured results.
+
+Why it matters: Fractile is the memory-wall argument taken to its logical end, twice. Decode-phase LLM inference is matrix-vector work where weights vastly outnumber activations, so a GPU spends its life waiting for parameters; Fractile's 2024 answer was to stop moving weights at all and compute where they sit, in SRAM. Its 2026 investor-described answer concedes the SRAM capacity problem that also bounds Groq LPU and Cerebras WSE — the wiki entries Groq LPU and Cerebras WSE — The Wafer-Scale Lineage (WSE-1 → WSE-3) — by stacking DRAM on logic for capacity beyond SRAM with bandwidth beyond HBM, nearer in spirit to d-Matrix Jayhawk II / Corsair — Digital In-Memory Compute Chiplet and Mythic M1108 — Analog Compute-in-Memory: The Flash-Cell Matrix Processor than to Etched Sohu — Transformer-Only Inference ASIC, which specialises the datapath instead of the memory. Which of the two Fractile designs is the product, and whether either hits its targets, is exactly what 2027 silicon must prove; until then this is a well-funded, government-backed hypothesis about where inference arithmetic should live.
+
+**Building blocks**
+
+- In-memory compute array (2024 design): Novel circuits claimed to execute 99.99% of inference operations in on-chip memory; weights stationary, matrix-vector multiply where parameters sit.
+
+- Custom CMOS SRAM cell and layout: Fractile's own somewhat modified standard SRAM cells with custom circuit layout; transistor-level density and TOPS/W lever; analog content undisclosed.
+
+- DRAM stacked on logic (2026 description): Investor-described package: DRAM directly on top of logic for bandwidth beyond HBM and capacity beyond SRAM; bonding, layers, capacity unpublished.
+
+- Andes AX45MPV vector core: Licensed 64-bit RISC-V vector processor for first-generation accelerator; software-programmable control and non-matrix operations plane.
+
+- ACE custom extensions: Andes Automated Custom Extension plus Domain Library integrate vector core with in-memory architecture; robustness to changing model architectures.
+
+- Compiler and software stack: Maps variable-length prefill and decode onto stationary weights; avoids static-sequence padding; full-stack with systems and ML research.
+
+- Inference system: Chips plus systems aimed at thousands of tokens per second per user at very long contexts; scale-out topology unpublished.
+
+- Capital and anchor demand: Seed, ARIA grant, reported 2026 rounds, Sovereign AI and British Business Bank backing, UK Advance Market Commitment contract funding pre-silicon design.
+
+**The piece that makes it special**
+
+What makes Fractile special is that it attacks the memory wall at the cell and package level rather than with a faster datapath, and that its public design point appears to have moved: compute inside modified SRAM cells in 2024, DRAM stacked on logic in the 2026 investor telling, with the same stationary-weight, activation-streaming idea underneath both. The licensed Andes vector core is the deliberate hedge, a programmable shell around an exotic memory fabric so model change does not strand the silicon. Compare Groq LPU and Cerebras WSE — The Wafer-Scale Lineage (WSE-1 → WSE-3), which keep weights in SRAM and pay capacity; d-Matrix Jayhawk II / Corsair — Digital In-Memory Compute Chiplet and Mythic M1108 — Analog Compute-in-Memory: The Flash-Cell Matrix Processor, which compute in memory cells; and Etched Sohu — Transformer-Only Inference ASIC, which hardens the transformer instead. Fractile's wager is that memory placement, not arithmetic, is the frontier, and that long-context KV capacity forces DRAM density into that placement.
+
+**The architecture**
+
+The architecture, as disclosed, is a stationary-weight inference machine with a programmable vector shell. A model is compiled and its weights are placed once into the memory-compute fabric — on-chip SRAM arrays in the 2024 design, DRAM stacked on logic in the 2026 investor description — and each decode step streams the small activation vector through wide matrices that never move, so the dominant data motion collapses from parameter fetch to activation and KV-cache traffic. The Andes AX45MPV vector core, extended through ACE, handles control, sampling, normalisation and the operations the memory array does not, and gives the compiler a software-programmable escape hatch when model architectures change faster than silicon. Prefill, the matrix-matrix prompt phase, and decode, the matrix-vector generation phase, have uncertain and different durations, so the design point is flexible matrix-vector throughput rather than a fixed systolic schedule that pads to a static sequence length. Scaling is by system replication across chips and racks under a full-stack compiler, with long-context KV capacity as the stated reason DRAM capacity matters. Every quantitative element of that picture beyond the licensed core's published configuration space — array dimensions, precision, capacity per chip, interconnect, bandwidth, latency, power — is unpublished in primary sources read.
+
+**How work flows through it**
+
+- Compile and place: Model graph is compiled; weights are placed once into the memory-compute fabric and stay stationary.
+
+- Prefill: Prompt tokens run as matrix-matrix work over stationary weights, building the KV cache.
+
+- Decode step: One activation vector streams through wide weight matrices in memory; activations are roughly one ten-thousandth the weight count in Goodwin's framing.
+
+- Vector shell: AX45MPV with ACE extensions handles control, normalisation, sampling and operations outside the memory array.
+
+- Long context: KV cache growth at very long contexts is the capacity pressure the DRAM-on-logic description is meant to relieve.
+
+- Scale out: Chips replicate into systems under the full-stack compiler; interconnect and topology unpublished.
+
+**Inside the signature blocks (Level-2)**
+
+#### Memory-compute fusion array and package: SRAM cells, then DRAM on logic
+
+**Internal organisation:** Sub-blocks as disclosed: the custom CMOS SRAM cell array with somewhat modified standard cells and custom layout (2024, Goodwin via EE Times); novel circuits executing a claimed 99.99% of inference operations in on-chip memory (company release and Andes release); in-memory analog matrix multiplication arrays with reduced-precision computation (ARIA programme description, not confirmed as the product datapath by the company, which declined to say whether analog elements exist); and, in the November 2026 investor description, DRAM packaged directly on top of the logic die. No array dimensions, tile count, precision format, SRAM capacity, DRAM capacity, layer count, bonding process, bandwidth or latency figure is published in primary sources read, so internal organisation beyond cell-versus-package placement cannot be stated without inventing it.
+
+**Trace:** A frontier model's parameters are written once into the memory fabric and remain stationary across decode steps. Stream activation: A single decode activation vector enters the array; because activations are far fewer than weights, moving activations is cheap relative to fetching parameters. Multiply in place: Each weight matrix performs matrix-vector multiplication where the weights sit, in SRAM cells in the 2024 design or under stacked DRAM in the 2026 description; exact analog or digital mechanism undisclosed. Reduce and pass on: Partial sums reduce across the array and pass to the next layer and the vector shell for normalisation and sampling; reduction topology unpublished. Grow KV: Each generated token appends KV state; at very long contexts KV capacity, not weight bandwidth alone, becomes the binding constraint the DRAM description targets.
+
+**Bottleneck relieved / created:** Relieves the parameter-fetch bottleneck: decode no longer shuttles weights from HBM to arithmetic units each token, which is where GPU inference spends time and energy. Creates new bottlenecks in exchange: SRAM capacity and cost per bit in the 2024 design, which bounds model and KV size per chip; in the DRAM-on-logic description, package yield, thermal density of memory over hot logic, DRAM supply and bonding, and activation/KV movement between chips at system scale. Precision and accuracy of reduced-precision or analog multiplication, if present, is a further unquantified risk.
+
+**Governing numbers:** Governing numbers published: 99.99% of operations in on-chip memory (company claim); targets 100x faster and 10x cheaper and 20x TOPS/W (2024 company targets), later 25x faster at one-tenth cost in secondary reporting of investor materials; thousands of tokens per second at very long contexts (company homepage and Balderton). Not published: SRAM or DRAM capacity, array or tile dimensions, precision, bandwidth, latency, process node, die size, power, queue depths or port counts. No independent benchmark exists in sources read.
+
+**Sources:** Fractile seed release 2024-07-26 via Semi IP Hub; Andes licence release 2024-10-22; EE Times interview 2025-02-06; ARIA Scaling Compute pages 2024; fractile.ai homepage; Balderton Series C note 2026-11-11.
+
+#### Andes AX45MPV vector control plane with ACE custom extensions
+
+**Internal organisation:** Sub-blocks from Andes primary material: 64-bit in-order dual-issue 8-stage scalar pipeline; vector processing unit with up to 1024-bit VLEN/DLEN implementing RISC-V Vector 1.0, dual-issue vector instructions and up to 6 vector results per cycle in Andes wording; two 1024-bit memory interfaces including high-bandwidth vector local memory with 1 or 2 bank ports and an AXI-based HVM access port with external DMA; Andes Streaming Port for coprocessor control and data transfer; ACE framework for customer-defined scalar and vector instructions, with SoftMax given by Andes as the transformer example; optional multicore up to eight cores, shared L2, Linux support. Which configuration Fractile licensed — core count, VLEN, HVM size, custom instruction set — is unpublished; the IP configuration space is not a Fractile chip specification.
+
+**Trace:** Scalar core sequences a decode step and issues vector and custom ACE instructions for work outside the memory array. Vector operation: A normalisation or sampling kernel runs on the VPU at up to 1024-bit vector width in the IP's maximum configuration. Stream to array: Andes Streaming Port or ACE instructions hand operands and control to the in-memory fabric and collect reductions, in the integration Andes describes as via ACE. Background DMA: HVM access port DMA moves data chunks in the background while vector work proceeds, per Andes IP description. Adapt to model change: When model architecture shifts, compiler and ACE instruction choices change in software rather than requiring new silicon, Goodwin's stated reason for a programmable vector core.
+
+**Bottleneck relieved / created:** Relieves the rigidity bottleneck of a pure in-memory or transformer-hardened design: irregular, changing and non-matrix work has a programmable home, and the compiler can retarget as models evolve. Creates a new bottleneck at the seam: every operation that leaves the memory array crosses the vector-core interface, so ACE instruction design, streaming bandwidth and synchronisation between array and core decide how much of the claimed 99.99% in-memory fraction survives real models. The core also consumes die area and power that pure memory arrays would not.
+
+**Governing numbers:** IP numbers published by Andes: 8-stage dual-issue, up to 1024-bit VLEN/DLEN, up to 6 vector results per cycle, two 1024-bit memory interfaces, 1 or 2 HVM bank ports, up to eight cores in a cluster. Fractile-specific numbers published: none — core count, VLEN/DLEN choice, HVM capacity, clock, custom instruction count and array interface width are all unpublished in sources read.
+
+**Sources:** Andes Fractile licence release 2024-10-22; Andes AX45MPV general-availability release 2023-09-07; Andes AX45MPV product brief via search result, not opened in full.
+
+**Down to the primitives (Level-3)**
+
+#### Memory-compute fusion array — primitives
+
+Primitives of the memory fabric; Fractile parameters unpublished except company claims, so roles are named and parameters stated as unpublished.
+
+- SRAM cell array / banks: Holds stationary weights and, in the 2024 design, participates in computation; capacity, bank count and cell modification unpublished.
+
+- DRAM banks and row buffers: In the 2026 description, stacked DRAM holds weights and KV above logic; capacity, layers and interface width unpublished.
+
+- Matrix-vector multiply units: Perform the dominant decode operation at the weights; analog versus digital and precision undisclosed or disputed.
+
+- Adder / reduction trees: Sum partial products across array columns or tiles; width and topology unpublished.
+
+- Activation FIFOs / queues: Stream small activation vectors into the array and buffer reductions out; depth and width unpublished.
+
+- Muxes / demuxes: Select weight tiles, layers and KV blocks for each decode step; counts unpublished.
+
+- Crossbar / interconnect fabric: Moves activations and reductions between tiles and to the vector shell; topology and bandwidth unpublished.
+
+- FSM controllers and credit counters: Sequence prefill, decode and KV append, and throttle tile-to-tile flow; states and credit depths unpublished.
+
+No primitive parameter in this block is published by Fractile; the 99.99% figure is an operations-share claim, not a circuit parameter.
+
+#### AX45MPV vector control plane — primitives
+
+Primitives of the licensed Andes core; IP configuration space published by Andes, Fractile's chosen configuration unpublished.
+
+- Pipeline registers: Separate the 8 scalar pipeline stages and vector issue; Fractile clock and stage utilisation unpublished.
+
+- Register files: Scalar and vector register state, vector width up to 1024-bit VLEN in IP maximum; chosen VLEN unpublished.
+
+- Multiplier arrays / MAC units: Vector multiply-add datapath, dual-issue with up to 6 results per cycle in Andes IP wording; Fractile configuration unpublished.
+
+- Barrel shifters and comparators: Vector shifts, masks and comparisons for normalisation and sampling; widths follow unpublished VLEN choice.
+
+- SRAM banks: caches, local memory, HVM: I/D caches, local memory and high-bandwidth vector local memory with 1 or 2 bank ports in IP options; sizes chosen unpublished.
+
+- Load/store queues and DMA engine: Vector load/store plus AXI HVM access port DMA moving chunks in background; queue depths unpublished.
+
+- Arbiter / coherence manager: Multicore cluster arbitration up to eight cores in IP space; Fractile core count unpublished.
+
+- Custom-instruction decode (ACE): Decodes Fractile-defined scalar and vector instructions bridging core and memory array; instruction set unpublished.
+
+Andes publishes the IP envelope; nothing here should be read as Fractile's instantiated configuration.
+
+**Down to the gates (Level-4)**
+
+#### Memory-compute fusion array — gates
+
+Gate level is textbook-standard construction, labelled as such; Fractile publishes no gate structure, and its modified SRAM cell is precisely the undisclosed part.
+
+- 6T SRAM cell: Textbook-standard: two cross-coupled inverters (4 transistors) plus 2 access transistors; Fractile's modified cell departs from this in undisclosed ways.
+
+- DRAM cell: Textbook-standard: one access transistor plus one storage capacitor (1T1C), with sense amplifiers and refresh; stacked-DRAM cell design unpublished.
+
+- Sense amplifiers and column muxes: Textbook-standard: differential sense amps read bitline pairs, column muxes select outputs; Fractile organisation unpublished.
+
+- Row decoder: Textbook-standard: NAND/NOR predecoder tree driving wordlines; dimensions unpublished.
+
+- Full adder: Textbook-standard: two half adders, XOR/AND/OR gates, composing reduction trees; Fractile adder style unpublished.
+
+- Multiplier cell: Textbook-standard: AND partial-product array plus adder tree, or analog current summation if analog; which Fractile uses is undisclosed.
+
+- FIFO queue: Textbook-standard: register or SRAM array plus write/read pointer counters and full/empty comparators.
+
+- Mux: Textbook-standard: transmission gates (2 transistors per input leg) or NAND/NOR tree.
+
+All constructions textbook-standard, not Fractile chip facts; analog content itself is disputed between company silence and ARIA wording.
+
+#### AX45MPV vector control plane — gates
+
+Gate level is textbook-standard standard-cell construction; Andes and Fractile publish no gate-level design for this instantiation.
+
+- D flip-flop: Textbook-standard: two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library; pipeline registers built from these.
+
+- NAND2 / NOR2 gates: Textbook-standard: 4 transistors each, the universal gates control logic reduces to.
+
+- Register-file cell: Textbook-standard: latch or SRAM-like cells with write and read port transistors per port; port counts unpublished.
+
+- SRAM cache bank: Textbook-standard: 6T cells plus row decoder, column muxes and sense amplifiers.
+
+- Priority encoder / arbiter: Textbook-standard: comparator and encoder tree granting one requester per cycle.
+
+- Barrel shifter: Textbook-standard: log-depth mux stages shifting by power-of-two amounts.
+
+- Comparator: Textbook-standard: XOR equality tree or subtractor borrow chain for masks and branches.
+
+- Clock gating cell: Textbook-standard: latch plus AND gate suppressing clock to idle vector units; Fractile power design unpublished.
+
+Textbook-standard only; no transistor count here is a claim about Fractile or Andes silicon.
+
+**Key numbers**
+
+- Founded summer 2022 in London by Walter Goodwin; exited stealth 26 July 2024 with $15m (£12m) seed, $17.5m (£14m) raised to date at that point
+
+- 2024 design claim: novel circuits execute 99.99% of inference operations in on-chip memory; initial targets 100x faster, 10x cheaper, 20x TOPS/W — company targets, not benchmarks
+
+- Custom CMOS SRAM cell design, relatively standard albeit somewhat modified cells, custom layout (Goodwin via EE Times); analog content declined by company, analog arrays named by ARIA
+
+- Andes AX45MPV licensed 22 October 2024 with ACE and Andes Domain Library for first-generation data-centre accelerator; core IP itself is 64-bit, dual-issue 8-stage, up to 1024-bit VPU — Fractile configuration unpublished
+
+- ARIA Scaling Compute: one of 12 Creator teams, nearly £50m programme; Fractile £5m award reported in secondary coverage, amount not on ARIA pages read
+
+- 2026 investor description: DRAM packaged directly on top of logic, far higher bandwidth than HBM, much more capacity than SRAM, thousands of tokens per second at very long contexts (Balderton, 11 November 2026)
+
+- Series C November 2026: over £500m round valuing company over £5bn (GOV.UK); $720m at $7bn post-money (Balderton); reported $220m Series B May 2026 and ~$250m Anthropic deal are secondary-only, disputed
+
+- UK Advance Market Commitment contract to Fractile Ltd: £71,843,000 total value, awarded 25 November 2026, 30 November 2026 to 30 June 2029 (Contracts Finder); no shipped silicon, first chips targeted 2027 in secondary reporting
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: compute where weights sit so decode stops paying parameter fetch; transistor-level modified SRAM cells as the density and efficiency lever; a programmable RISC-V vector shell with custom extensions as insurance against model change; full-stack ownership from circuits to compiler to ML research; and, in the 2026 telling, DRAM-on-logic packaging to escape SRAM capacity while beating HBM bandwidth. Limits and tradeoffs: everything quantitative is pre-silicon and company-claimed, with headline multipliers already moderating from 100x to a reported 25x; SRAM capacity, DRAM-on-logic thermals and yield, analog or reduced-precision accuracy, compiler maturity against CUDA, and customer adoption are all unproven; the reported Anthropic deal and 2026 round terms are secondary-only. Lineage: descends from compute-in-memory research and the SRAM-resident inference line of Groq LPU and Cerebras WSE — The Wafer-Scale Lineage (WSE-1 → WSE-3), with cell-level kinship to d-Matrix Jayhawk II / Corsair — Digital In-Memory Compute Chiplet and Mythic M1108 — Analog Compute-in-Memory: The Flash-Cell Matrix Processor, and a packaging turn toward 3D-stacked memory; its influence is so far financial and governmental, a UK sovereign bet, rather than technical, pending 2027 silicon. One-line summary: Fractile bets frontier inference is a memory-placement problem, first in SRAM cells and now reportedly in DRAM stacked on logic, and has raised sovereign-scale capital to prove it in 2027.
+
+**Honesty / disputes**
+
+Honesty and disputes: Fractile publishes no die specs, SRAM or DRAM capacity, process node, bandwidth, latency, power, queue depths or gate structure in primary sources read, and its homepage gives no architecture detail beyond full-stack chips and systems for thousands of tokens per second at very long contexts. The 2024 SRAM in-memory design and the 2026 DRAM-on-logic investor description may be a pivot, a complement or shorthand; secondary coverage asserts a pivot, primary sources read do not confirm one, so both eras are recorded and neither is silently adopted as the final product. Analog compute is declined by Goodwin in EE Times and asserted by ARIA's programme description. Performance figures 100x, 25x, 20x TOPS/W, 99.99% and thousands of tokens per second are company or investor targets without independent benchmark. The $220m Series B, ~$1bn then $6.5-7bn valuations, ~$250m Anthropic deal, £5m ARIA amount and 2027 ship date are secondary-reported except where GOV.UK, Balderton and Contracts Finder state figures directly; Anthropic has not confirmed a deal in sources read. Founder credit varies: Goodwin alone in 2024 primary releases, Goodwin and Yuhang Song in later secondary coverage. Headquarters is London in 2024 releases, London and Bristol by 2026, with a Newbury registered address on Contracts Finder.
+
+**Fact records**
+
+54 fact records appended to fact-records.json in the same run ({'disputed': 18, 'verified': 28, 'unverifiable': 8}); primary sources fractile.ai, company seed release, Andes licence and AX45MPV releases, ARIA, GOV.UK, Balderton and Contracts Finder read live; performance, pivot, Series B, Anthropic and 2027 claims disputed or unverifiable, no shipped silicon or die specs published.
+
+### MatX One — Splittable Systolic Array with SRAM Weights and HBM KV Cache: An LLM-Only Chip for Training, RL, Prefill and Decode (announced 2026, shipping targeted 2027)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+MatX One is the first chip from MatX, founded by former Google TPU engineers Reiner Pope and Mike Gunter and publicly named on 24 February 2026 alongside a $500M Series B. It is deliberately narrow: one architecture for large language models across training, reinforcement learning, inference prefill and inference decode, explicitly not small models, convolutions or recommenders. The disclosed architecture has three linked bets. First, a splittable systolic array: a large matrix-multiply array for the energy and area efficiency large systolic arrays are known for, which can also run as smaller flexible shapes so decode, attention and mixture-of-experts matrices do not strand most of the array idle. Second, a split memory system: weights typically in on-chip SRAM for low latency, key-value caches typically in HBM for long-context capacity, trying to keep SRAM-first latency without giving up HBM context. Third, system scale: MatX claims the highest FLOPS per square millimetre, the most scale-up interconnect of any announced product, scale-out to hundreds of thousands of chips, and more than 2,000 output tokens per second for large 100-layer MoE models. Those are company claims for a pre-tapeout design, not measured silicon: in February 2026 tapeout was still under a year away, TechCrunch reported TSMC manufacturing with shipping planned in 2027, and MatX publishes no process node, die size, array dimensions, SRAM or HBM capacity, bandwidth, clock, power or numeric format. The entry therefore records the disclosed mechanisms exactly, labels every performance figure a target or claim, and uses textbook systolic, SRAM and HBM construction only where it is labelled as such.
+
+Why it matters: MatX One is the cleanest statement of the post-GPU thesis that frontier LLM compute is now large and stable enough to deserve silicon that does almost nothing else. A GPU spreads area across graphics, general cores and broad programmability; an SRAM-only inference chip wins latency and loses context capacity; an HBM training chip wins capacity and pays decode latency. MatX tries to refuse all three compromises at once: split the systolic array so one fabric serves both prefill-sized and decode-sized matrices, split memory so weights get SRAM latency while KV state gets HBM capacity, and spend the saved generality on interconnect so the unit of design is the cluster, not the chip. If the claims hold in silicon, the throughput-latency frontier for large models moves; if they do not, it is still the reference case for how far LLM-only specialisation can be pushed before programmability and model change strand the hardware.
+
+**Building blocks**
+
+- Splittable systolic array: Signature compute fabric: one large systolic matrix array for training/prefill efficiency, splittable into smaller flexible shapes for decode, attention and MoE utilisation; dimensions and split granularity unpublished.
+
+- SRAM weight store: Weights typically resident in on-chip SRAM for low-latency decode; capacity unpublished, so whole-model fit and cross-chip weight sharding are unknown.
+
+- HBM KV-cache store: Key-value caches typically in HBM for long-context capacity SRAM cannot provide; HBM generation, capacity and bandwidth unpublished.
+
+- Fresh numerics: Co-designed numeric format named but not specified; guard/round/sticky bits named as a team design concern; no published bit width.
+
+- Scale-up interconnect: Claimed most scale-up interconnect of any announced product, for tightly coupled tensor/expert parallelism; topology and link rate unpublished.
+
+- Scale-out interconnect: Cluster fabric claimed to support hundreds of thousands of chips for frontier training and large MoE serving; protocol unpublished.
+
+- Direct-control programming model: Software schedules hardware explicitly; ease of programming explicitly expendable in exchange for utilisation; no published ISA.
+
+- Capital and manufacturing shell: $500M Series B February 2026, tapeout in under a year, TSMC production and 2027 shipping as reported plans; Alchip and Marvell supply-chain investors.
+
+**The piece that makes it special**
+
+What makes MatX One special is that it splits both things other accelerators keep fixed. The array splits, so the same silicon is a large systolic engine for training and prefill and a set of smaller engines for decode shapes, attacking the utilisation cliff that makes fixed systolic arrays and tensor cores idle on matrix-vector work. Memory splits by operand lifetime, weights in SRAM and KV state in HBM, attacking the latency-versus-context tradeoff that separates SRAM-first designs such as Groq LPU and Cerebras WSE — The Wafer-Scale Lineage (WSE-1 to WSE-3) from HBM-first GPUs and TPUs such as Google TPU v1 — The Systolic-Array Inference Chip. Compare Etched Sohu — Transformer-Only Inference ASIC, which hardens the transformer block itself, and Fractile — SRAM In-Memory Compute to DRAM Stacked on Logic: Memory-Compute Fusion for Frontier LLM Inference (exited stealth 2024, first chips targeted 2027), which moves compute into memory; MatX instead keeps a conventional systolic datapath and reconfigures its shape and operand placement. The wager is that shape flexibility plus placement, not a new arithmetic primitive, is where the remaining LLM efficiency lives.
+
+**The architecture**
+
+The architecture is a dataflow split by operand lifetime. Weights are the long-lived, reused operand, so they sit in SRAM next to the array and are read at SRAM latency on every decode step. KV state is the growing operand, one entry per token per layer, so it sits in HBM where capacity exists, and attention streams the needed slice back. Activations are the transient operand, flowing through the systolic array itself. Training and prefill present large dense matrices, so the array runs unsplit and systolic reuse is maximal: each weight and activation is reused across many multiply-accumulates with only neighbour-to-neighbour movement. Decode presents a matrix-vector shape per token, where a fixed large array would idle, so the array splits into smaller shapes matched to attention heads, experts and concurrent sequences, and the bottleneck moves to weight and KV bandwidth, which the SRAM/HBM split is designed around. MoE routing makes the shape problem worse and the split more valuable: experts activate sparsely, so sub-arrays can be assigned per expert while scale-up links carry the all-to-all traffic. The compiler, under direct hardware control, owns placement, splitting and scheduling; there is no published instruction set, vector unit or general core, and MatX says ease of programming is explicitly expendable. Across chips, scale-up interconnect carries tensor and expert parallelism inside a tightly coupled domain and scale-out carries data and pipeline parallelism across the cluster, with no published topology for either.
+
+**How work flows through it**
+
+- Place weights: Model weights are loaded into SRAM, sharded across chips where they do not fit; placement is compiler-owned under direct hardware control.
+
+- Prefill: Prompt tokens run as large matrix multiplies on the unsplit array; KV entries are written to HBM layer by layer.
+
+- Decode step: One token per sequence: the array splits to match attention and expert shapes, weights read from SRAM at low latency, KV slices stream from HBM.
+
+- MoE routing: Tokens route to experts; sub-arrays serve active experts while scale-up links carry all-to-all token traffic.
+
+- Training step: Forward and backward passes run as large dense multiplies unsplit; gradients and optimiser state move over scale-up and scale-out links.
+
+- Scale out: Chips replicate into clusters claimed at hundreds of thousands of devices; topology and collective algorithms unpublished.
+
+**Inside the signature blocks (Level-2)**
+
+#### Splittable systolic array: one fabric, two shape regimes
+
+**Internal organisation:** Disclosed sub-blocks are only the array itself and its splitting property: MatX says the chip is based on a splittable systolic array with large-array energy and area efficiency and high utilisation on smaller flexible matrices. No processing-element design, array dimensions, split granularity, dataflow variant (weight-stationary, output-stationary or other), activation or partial-sum widths, or reconfiguration latency is published, and this entry invents none of them. What a systolic array necessarily contains, labelled textbook construction rather than MatX fact, is a grid of multiply-accumulate processing elements passing operands to neighbours, edge feed FIFOs for activations and weights, skew registers so operands arrive in step, and accumulator drain paths at the array edge. The splitting mechanism, whether boundary muxes that sever neighbour links, independent sub-array controllers, or both, is the undisclosed heart of the design.
+
+**Trace:** A large dense matrix multiply is tiled onto the unsplit array. Operand feed: Weight and activation tiles stream in from SRAM and HBM-side buffers at the array edges, skewed so matching operands meet in each processing element. Systolic march: Each element multiply-accumulates and forwards operands to neighbours, reusing every fetched value across a row or column instead of refetching it. Decode split: For a decode step the same fabric is partitioned into smaller shapes matched to attention heads, experts and concurrent sequences, so a matrix-vector workload fills the silicon instead of one row of it. Drain: Partial sums drain to accumulators, pass through the unpublished numeric rounding path, and become the next layer activations or logits.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the utilisation cliff of fixed large arrays on decode-sized and MoE-sparse matrices, and the operand-refetch energy of register-file datapaths. Bottleneck created: split boundaries waste edge elements, complicate operand skew and control, and make compiler scheduling, not hardware arbitration, responsible for keeping every sub-array fed; peak FLOPS per square millimetre and achieved utilisation pull in opposite directions at every split.
+
+**Governing numbers:** Governing numbers published: none for the array. No dimensions, element count, clock, FLOPS, split granularity or reconfiguration cost. The only quantitative claims attached to the fabric are the highest FLOPS/mm2 of any announced product and more than 2,000 output tokens/second on large 100-layer MoE models, both company claims for pre-tapeout silicon, recorded as disputed rather than verified performance.
+
+**Sources:** MatX, MatX One and our Series B, 24 February 2026, matx.com/research/series_b; MatX homepage, matx.com, read live 2026-12-29.
+
+#### Split memory system: SRAM weights, HBM KV cache, and the interconnect shell
+
+**Internal organisation:** Disclosed organisation is a placement rule, not a memory map: weights typically in SRAM for low latency, KVs typically in HBM to support long context well, inside a chip that combines SRAM-first latency with HBM long-context support. SRAM capacity, banking, port count and bandwidth, HBM generation, stack count, capacity and bandwidth, cache or scratchpad management, and the typically qualifier exceptions are all unpublished. Around the memory sit the two interconnect tiers, scale-up claimed as the most of any announced product and scale-out claimed for hundreds of thousands of chips, with no topology, link rate, protocol or latency published for either. Textbook construction, labelled as such: SRAM banks with row decoders and sense amplifiers feeding the array edges, HBM controllers and PHYs serving KV reads and writes, and credit-based link queues between chips.
+
+**Trace:** At model load, weights are placed in SRAM, sharded across the scale-up domain where one chip cannot hold them. Prefill KV write: Each prompt token writes its key and value vectors per layer into HBM, growing the cache the decode phase will stream. Decode attention: A decode step reads weight matrices from SRAM at on-chip latency while attention streams the relevant KV slice from HBM, so the two operands arrive over paths matched to their reuse. Long context: As context grows, KV capacity and HBM bandwidth, not SRAM, bound tokens per second; blockwise sparse attention and speculative decoding are the algorithmic levers MatX research explores. Cross-chip step: Expert and tensor-parallel traffic crosses scale-up links inside the domain; pipeline and data-parallel traffic crosses scale-out links between domains.
+
+**Bottleneck relieved / created:** Bottleneck relieved: decode weight-streaming latency and energy, the HBM round trip per token that caps SRAM-first rivals on context and HBM-first rivals on latency. Bottleneck created: SRAM capacity per chip bounds resident weights, forcing sharding and scale-up traffic for frontier models, while HBM bandwidth bounds long-context attention; the design moves the wall rather than removing it, and the unpublished capacities decide where it lands.
+
+**Governing numbers:** Governing numbers published: more than 2,000 output tokens/second for large 100-layer MoE models and clusters of hundreds of thousands of chips, both company claims. No SRAM megabytes, HBM gigabytes or terabytes per second, link gigabits per second, latency, clock or power figure is published in sources read; every capacity and bandwidth number in secondary coverage is unverifiable and none is used here.
+
+**Sources:** MatX homepage, matx.com; MatX, MatX One and our Series B, 24 February 2026; TechCrunch, 24 February 2026, read live 2026-12-29.
+
+**Down to the primitives (Level-3)**
+
+#### Splittable systolic array primitives
+
+Primitives a systolic array is built from, textbook construction labelled as such; MatX publishes no element, queue or port parameters, so no depths or widths are claimed for this chip.
+
+- Multiply-accumulate processing elements: The grid cells: each multiplies a weight by an activation, adds to a partial sum and forwards operands to neighbours; count and widths unpublished.
+
+- Operand forwarding registers: Pipeline registers between elements that make the march systolic, one hop per cycle, replacing register-file reads with neighbour wires.
+
+- Split-boundary muxes: The reconfiguration primitive the design implies: muxes that sever or join neighbour links so one array becomes several; mechanism unpublished.
+
+- Edge feed FIFOs: Queues at array edges holding skewed weight and activation tiles so operands arrive in step; depths unpublished.
+
+- Skew delay registers: Staggered register chains delaying each row or column input so matching operands meet inside the grid.
+
+- Accumulator register files: Partial-sum storage at drain, holding results across tiles before rounding and writeback; organisation unpublished.
+
+- Sub-array controllers (FSMs): Finite-state control sequencing tile feed, split configuration and drain per sub-array; MatX control design unpublished.
+
+- Credit counters: Flow-control counters matching producer and consumer rates between SRAM, array edges and drain paths; parameters unpublished.
+
+All parameters unpublished by MatX; primitive roles are the standard systolic vocabulary from the Basic blocks primer, not measured MatX structure.
+
+#### Split memory and interconnect primitives
+
+Primitives under the SRAM/HBM split and the two interconnect tiers, textbook construction labelled as such; capacities, bandwidths and link rates are unpublished.
+
+- SRAM banks: Weight storage arrays read at on-chip latency beside the systolic fabric; capacity and banking unpublished.
+
+- HBM controller queues: Request queues ordering KV reads and writes to HBM stacks; depth and scheduling unpublished.
+
+- Address generators and counters: Counters walking weight tiles, KV blocks and attention heads in compiler-scheduled order.
+
+- Crossbar or NoC switches: On-chip routing between SRAM banks, array sub-blocks and link ports; topology unpublished.
+
+- Switch arbiters: Arbitration where sub-arrays, memory ports and links contend; policy unpublished.
+
+- Link FIFOs and credit counters: Scale-up and scale-out link buffering with credit flow control for expert and tensor-parallel traffic; rates unpublished.
+
+- Comparators and priority encoders: Tag, bounds and routing comparisons in address decode and MoE expert selection paths.
+
+- Synchronizers: Clock-domain crossing between array, memory and link clock domains; MatX clocking unpublished.
+
+No primitive parameter in this block is a published MatX number; roles only, per the Level-3 standard.
+
+**Down to the gates (Level-4)**
+
+#### Array primitives down to gates
+
+Gate-level construction of the array primitives, textbook-standard throughout; MatX publishes no gate, cell or transistor information, and nothing here is a fact about its silicon.
+
+- Multiplier array: Textbook: partial-product AND gates feeding an adder tree of full adders, each full adder two half adders of XOR, AND and OR gates; low-precision formats shrink the tree.
+
+- Accumulator adder: Textbook: carry-propagate adder of full-adder cells with pipeline registers, wider than the multiplier inputs to hold partial sums.
+
+- Forwarding pipeline register: Textbook: D flip-flops, each two cross-coupled latch stages of NAND or NOR gates, roughly 20 to 28 transistors in a standard cell.
+
+- Split-boundary mux: Textbook: transmission gates, two transistors per input leg, or a NAND/NOR tree selecting neighbour link or sub-array edge feed.
+
+- Edge FIFO: Textbook: register or SRAM array plus write and read pointer counters and full/empty comparators.
+
+- Skew register chain: Textbook: cascaded D flip-flops, one stage per cycle of operand delay along each row or column.
+
+- Controller FSM: Textbook: state register of flip-flops plus next-state and output combinational logic in NAND/NOR form.
+
+- Credit counter: Textbook: up/down counter of toggle flip-flops with increment and decrement adder logic and zero comparators.
+
+Textbook-standard cell construction only; the transistor is the atom where decomposition stops.
+
+#### Memory and interconnect primitives down to gates
+
+Gate-level construction of the memory and link primitives, textbook-standard throughout; no MatX cell, PHY or transistor data is published.
+
+- SRAM cell: Textbook: 6T cell, two cross-coupled inverters plus two access transistors, read through bitlines by sense amplifiers.
+
+- Row decoder: Textbook: predecode AND/NOR trees selecting one wordline, a priority-encoder-like structure over address bits.
+
+- Column mux and sense amplifier: Textbook: transmission-gate column selection feeding a cross-coupled latch sense amplifier that resolves small bitline swings.
+
+- HBM interface: Textbook boundary: controller logic decomposes to queues, counters and FSMs; the analogue PHY does not decompose into gates and is not claimed to.
+
+- Crossbar switch: Textbook: mux trees per output port with arbiter logic, transmission gates or NAND/NOR selection per input leg.
+
+- Arbiter: Textbook: priority encoder of AND/OR gates with rotating priority state in flip-flops for round-robin fairness.
+
+- Link FIFO: Textbook: SRAM or register array with pointer counters, full/empty comparators and credit counters at each end.
+
+- Synchronizer: Textbook: two or three cascaded D flip-flops resolving metastability across clock domains.
+
+Textbook-standard only; HBM PHY and any analogue circuitry sit below the gate boundary and are labelled, not decomposed.
+
+**Key numbers**
+
+- Announced 24 February 2026 with a $500M Series B led by Jane Street and Situational Awareness LP (MatX); tapeout in under a year from that date, a plan, not a completed tapeout
+
+- Company claims, not benchmarks: highest FLOPS/mm2, most scale-up interconnect of any announced product, higher throughput than any announced product at SRAM-first latency (MatX homepage)
+
+- Company claim: weights typically in SRAM allow more than 2,000 output tokens/second for large 100-layer MoE models; KVs typically in HBM for long context (MatX homepage)
+
+- Target workloads: training, RL, inference prefill, inference decode; large MoE and large dense models, no upper limit on model size; no small models, no convolutions, no recommenders (MatX homepage)
+
+- Stated goal reported by TechCrunch: processors 10 times better than Nvidia GPUs at training LLMs and delivering results; a goal, not a measured result
+
+- Scale-out claim: clusters with hundreds of thousands of chips (MatX homepage); scale-up topology, link rates and protocols unpublished
+
+- Founders Reiner Pope (CEO, led AI software development for Google TPUs) and Mike Gunter (lead designer of TPU hardware) per TechCrunch; founding year disputed, 2022 versus 2023 in secondary sources
+
+- Manufacturing as reported February 2026: TSMC production, shipping planned 2027 (TechCrunch); process node, die size, SRAM/HBM capacity, bandwidth, clock, power and numeric format all unpublished; no shipped silicon
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: splitting the systolic array to kill the decode utilisation cliff; splitting memory by operand lifetime, SRAM for weights and HBM for KV state; refusing generality, no small models, convolutions or recommenders, and spending the area on FLOPS per square millimetre and interconnect; direct hardware control with ease of programming explicitly expendable. Limits and tradeoffs: everything quantitative is a pre-tapeout company claim, with no published node, capacities, bandwidths, numeric format or benchmark, so the design cannot yet be compared on measured terms; SRAM weight residency bounds model size per chip and pushes frontier models onto interconnect; LLM-only silicon is stranded if model architecture shifts away from dense and MoE transformers; a direct-control programming model raises the software burden on the frontier labs who are the only plausible customers. Lineage: descends from Google TPU systolic arrays through its founders, Pope on TPU software and Gunter on TPU hardware, and from the SRAM-first inference lineage of Groq and Cerebras and the HBM-first training lineage of GPUs and TPUs, whose latency and context compromises it tries to combine away. One-line summary: MatX One is a splittable systolic array with SRAM-resident weights and HBM-resident KV cache, an LLM-only bet that shape flexibility and operand placement, at cluster scale, beat general-purpose accelerators.
+
+**Honesty / disputes**
+
+Honesty and disputes: MatX One had not taped out, let alone shipped, in the February 2026 disclosure; tapeout in under a year and 2027 shipping are plans, and every performance figure, highest FLOPS/mm2, most scale-up interconnect, more than 2,000 tokens/second on 100-layer MoE, 10 times better than Nvidia GPUs, is a company claim or goal with no independent benchmark, recorded disputed. Founding year is disputed in secondary sources, 2022 versus 2023, as are Series A size, about $80M versus about $100M, and total raised. Secondary claims of specific HBM capacity, bandwidth, 4-bit numerics, array dimensions or process node appear in low-quality coverage and are not used; MatX publishes none of them. The typically qualifier on SRAM weights and HBM KVs is MatX wording and is preserved, since exceptions decide real model placement.
+
+**Fact records**
+
+41 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 22, 'unverifiable': 8}); MatX primary pages and TechCrunch read live; all performance figures company claims, disputes recorded.
+
+### Expedera Origin — Packet-Based NPU IP for Edge AI Inference: Contiguous Network Fragments Routed Through Discrete Blocks, Not Layer by Layer (Origin introduced 2021; Origin Evolution 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Expedera Origin is licensable neural processing unit IP from Expedera, founded in 2018 and headquartered in Santa Clara, California, introduced in 2021 and deployed, by the company account, in over 10 million devices by 2024 and tens of millions by 2025. It is not a chip a customer buys but a configurable engine a chipmaker integrates, delivered as soft IP in RTL or as GDS, sized from small edge cores to, in the 2025 Origin Evolution generation, a claimed 128 TFLOPS in a single core and PetaFLOPS with multiple cores. Its signature idea is packet-based execution: instead of executing a neural network layer by layer, storing each full activation tensor before the next layer may start, the software stack breaks layer computations into packets, contiguous fragments of the network carrying their required dependencies, which are reorderable, dispatchable to any available execution unit, and routed through discrete processing blocks. In Origin Evolution those blocks are named Feed Forward, Attention and Vector; earlier Origin E2 and E6 generations expose the same packet idea for CNN, RNN and transformer workloads in smartphones, automobiles, AR/VR and consumer devices. Because packets from different layers can be in flight at once, activations are consumed and freed as soon as their last consumer has run, which Expedera claims cuts external memory moves by more than 75 percent on Llama 3.2 1B and Qwen2 1.5B and sustains about 80 percent utilisation, up to 90 percent on the E6, against a claimed 20 to 40 percent industry norm. Every efficiency figure here is a vendor claim or vendor-datasheet example, not an independent benchmark, and generations must not be merged: the 2021 Origin scaled to 128 TOPS in a single engine, the E2 is a 0.5K to 10K INT8 MAC family claiming 18 TOPS/W, and Evolution is a floating-point LLM-era redesign with a DRAM and HBM streaming interface. Expedera publishes no packet format, queue depths, internal SRAM sizes beyond one example configuration, block-internal organisation or gate-level structure, so Levels 2 to 4 separate disclosed mechanism from labelled textbook construction throughout.
+
+Why it matters: most NPU IP is a tiled matrix engine with a layer scheduler, and layer-at-a-time execution is exactly where edge inference wastes its budget. Layers differ wildly in shape, so a fixed tile array idles on narrow layers; full activation tensors must be written out and read back between layers, so external memory traffic, not arithmetic, dominates power and latency; and a second network cannot start until the first yields the engine, so concurrency costs latency. Origin attacks the scheduling granularity itself: if the unit of work is a small dependency-carrying fragment rather than a whole layer, fragments from several layers and several networks can fill the MACs concurrently, activations die as soon as they are consumed, and performance becomes deterministic enough for Expedera to claim no back pressure. It is the NPU-IP counterpart of out-of-order execution in CPUs: rename the problem from layers to packets, track dependencies, and dispatch wherever capacity is free. Whether the claimed utilisation and memory-move reductions survive independent measurement is unproven in public sources, but the mechanism is concrete, shipped in customer silicon by the company account, and distinct from both systolic-array and tiled-engine lineages elsewhere in this zoo.
+
+**Building blocks**
+
+- Packetizer and packet scheduler: Signature piece: software breaks layer computations into reorderable, dependency-carrying packets, contiguous network fragments dispatchable to any available execution unit, replacing layer-at-a-time execution.
+
+- Discrete processing blocks: Feed Forward, Attention and Vector blocks in Origin Evolution, through which packets are routed by operation, data type and precision; earlier generations expose the same packet routing without published block names.
+
+- Configurable MAC compute: Customer-sized multiply-accumulate capacity: E2 0.5K-10K INT8 MACs, Evolution Edge up to 16K FP16 MACs, claimed 128 TOPS single engine (2021 Origin) to 128 TFLOPS single core (Evolution).
+
+- Internal memory: On-chip store for intermediate activations so packets need not round-trip to external DRAM; only published size is a 2MB example configuration, organisation unpublished.
+
+- External memory streaming interface: High-speed streaming to off-chip DRAM and, in Evolution, HBM, carrying weights and KV state; bandwidth appears only in vendor example configurations, 64GB/s Edge and 256 GB/s Automotive.
+
+- Mixed-precision datapath: INT4/8/10/12/16 plus FP16/BFloat16 in E2, FP16/FP32 plus the integer ladder in Evolution, mixed modes with Expedera, customer or third-party quantization, run as trained.
+
+- Multi-job and multi-core control: Simultaneous jobs and concurrent networks in all generations; Evolution adds centralized control of multiple cores within a chip, chiplet or system.
+
+- Software stack and IP delivery: TVM-based stack in E2, HuggingFace, Llama.cpp, PyTorch, TVM and ONNX in Evolution; compiler, estimator, scheduler, quantizer; soft IP RTL or GDS, customized per customer.
+
+**The piece that makes it special**
+
+What makes Origin special is that it changes the unit of scheduling. Layer-based NPUs, the tiled engines Expedera explicitly contrasts itself with, must finish and store a whole layer before the next begins, so shape variance idles MACs and activation tensors shuttle to external memory. Origin packetizes: a packet is a contiguous fragment of the network with its dependencies included, reorderable and dispatchable to any free execution unit, routed in Evolution through Feed Forward, Attention and Vector blocks. Fragments of several layers, and of several networks, therefore execute concurrently, activations are freed at last use, and the claimed results are deterministic performance with no back pressure, about 80 percent sustained utilisation, and more than 75 percent fewer external memory moves on small LLMs, all vendor claims awaiting independent measurement. The closest relatives in this zoo are dataflow and token machines rather than other NPU IP: compare the dependency-driven dispatch of dataflow architectures and the layer-fusion logic of compiler-scheduled accelerators, but Origin keeps a conventional MAC datapath and conventional trained models, run unchanged with no retraining, and moves the novelty entirely into fragmentation, routing and lifetime management. That is also its risk: the packet format, dependency hardware and queue structure that would prove the claims are exactly what Expedera does not publish.
+
+**The architecture**
+
+The architecture is a dependency-graph machine disguised as an NPU. A trained network arrives through the software stack, TVM-based in the E2 generation and HuggingFace, Llama.cpp, PyTorch, TVM or ONNX in Evolution, and is packetized: layer computations are decomposed into contiguous fragments, each packet carrying the data and dependencies needed to traverse its defined portion of the network, with layer fusion and fission available in Evolution to reshape work before dispatch. Packets are reorderable and dispatchable to any available execution unit, and in Evolution are routed through discrete Feed Forward, Attention and Vector blocks that accommodate the varying operations, data types and precisions of LLM and CNN networks running simultaneously or separately. Because a packet spanning parts of consecutive layers carries its intermediate activations with it, multiple layers execute concurrently and an activation is removed from memory once no longer needed, minimizing or, Expedera claims, eliminating activation moves to external DDR. Weights and, for LLMs, KV state stream through the external memory interface from DRAM or HBM, while internal memory holds intermediates. Mixed precision lets each packet run at the narrowest sufficient format, INT4 through INT16 or FP16, BFloat16 and FP32 depending on generation, without retraining or, by the company claim, accuracy loss: models run as trained. Multiple jobs and networks run concurrently under multi-job APIs, and Evolution adds centralized control across cores, chiplets or a system, scaling the same packet fabric from a 32 TFLOPS Edge core to a 96 TFLOPS Automotive core to a claimed PetaFLOPS multi-core system. What is not published matters as much: packet size and format, dependency-tracking structure, queue depths, internal memory organisation beyond one 2MB example, block-internal datapaths, clock targets beyond 1 GHz example conditions in TSMC 7nm, and any gate-level detail.
+
+**How work flows through it**
+
+- Import and packetize: A trained network is imported, TVM-based in E2 or HuggingFace, Llama.cpp, PyTorch, TVM and ONNX in Evolution, and broken into dependency-carrying packets, with layer fusion and fission reshaping work in Evolution.
+
+- Dispatch: Packets are reordered and dispatched to any available execution unit, routed to Feed Forward, Attention or Vector blocks by operation and precision in Evolution.
+
+- Concurrent layers: Fragments of consecutive layers run at once; each packet carries its intermediate activations, so no full layer tensor is stored before the next layer starts.
+
+- Activation lifetime: An activation is removed from internal memory after its last consumer packet runs, minimizing or eliminating activation moves to external DDR by the company account.
+
+- Streaming: Weights and LLM KV state stream in through the DRAM and HBM interface; internal memory holds intermediates, 2MB in the one published Edge example.
+
+- Concurrent jobs and scale-out: Multiple networks run simultaneously under multi-job APIs; Evolution centralizes control across cores, chiplets or a system toward claimed PetaFLOPS.
+
+**Inside the signature blocks (Level-2)**
+
+#### Packet-based execution: fragmentation, dependency dispatch and activation lifetime
+
+**Internal organisation:** Disclosed organisation is the packet abstraction and its routing, not a datapath diagram. Expedera defines packets as contiguous fragments of neural networks, small bundles of data including all required dependencies, reorderable and dispatchable to any available execution unit, routed in Origin Evolution through discrete Feed Forward, Attention and Vector blocks. The software stack analyses each network and packetizes based on its unique characteristics, with layer fusion and fission in Evolution, and centralized control of multiple cores. Packet size, header or descriptor format, dependency-tracking structure, dispatch queue depths, routing network topology, block-internal organisation and reordering window are all unpublished, and this entry invents none of them. What such a machine necessarily contains, labelled textbook construction rather than Expedera fact, is descriptor queues per block, a dependency scoreboard or credit counters releasing packets whose inputs are ready, arbiters choosing among ready packets, and tag-matched activation buffers so consumers find producer outputs without a global layer barrier.
+
+**Trace:** The compiler decomposes a transformer or CNN into packets spanning fragments of consecutive layers, each carrying its dependencies; fusion merges small ops, fission splits oversized ones in Evolution. Ready dispatch: A packet whose inputs are resident is dispatched to a free unit, Feed Forward for dense and convolution work, Attention for attention operations, Vector for elementwise and activation work in Evolution naming. Cross-layer overlap: While one packet finishes layer N for one fragment of the tensor, another already runs layer N+1 on an earlier fragment, so MACs stay filled despite layer shape variance. Last-use free: When the final consumer of an activation completes, the activation is removed from internal memory instead of being written to external DDR and read back. Deterministic completion: Because dispatch is dependency-driven rather than contention-driven, Expedera claims deterministic performance with no back pressure; the mechanism guaranteeing it is unpublished.
+
+**Bottleneck relieved / created:** Bottleneck relieved: layer-barrier serialisation, in which narrow layers idle a tiled array and full activation tensors round-trip to external memory between every pair of layers, the dominant power and latency cost Expedera identifies. Bottleneck created: dependency tracking, packet descriptor overhead and activation-buffer management become the critical path, packet granularity trades dispatch overhead against parallelism, and a poorly packetizable network, long sequential dependencies or huge single operators, reimposes the serialisation packets were meant to remove. The compiler, not the hardware alone, carries the utilisation claim.
+
+**Governing numbers:** Governing numbers published are claims and examples, not structure: sustained utilisation averaging 80 percent against a claimed 20 to 40 percent industry norm, up to 90 percent on the E6; external memory moves reduced by more than 75 percent for Llama 3.2 1B and Qwen2 1.5B, memory requirements by as much as 79 percent in variant listings; deterministic performance, no back pressure. No packet size, queue depth, dispatch rate, reordering window or latency figure is published in sources read.
+
+**Sources:** Expedera, Packet-Based AI Processing Architecture: An Introduction, 14 June 2024; Origin E2 and E6 product pages; Origin Evolution launch, 20 May 2025, expedera.com, read live 2026-12-29.
+
+#### Discrete blocks, mixed precision and the memory streaming shell
+
+**Internal organisation:** Disclosed sub-blocks in Origin Evolution are the three routed processing blocks, Feed Forward, Attention and Vector, accommodating varying operations, data types and precisions, plus internal memory for intermediates and a high-speed external memory streaming interface compatible with the latest DRAM and HBM standards. Earlier generations disclose capacity instead of block names: the E2 family spans 0.5K to 10K INT8 MACs with INT4 to INT16 and FP16/BFloat16 support and a programmable general FP function for sigmoid, tanh, exp and similar; Evolution lists FP16, FP32 and INT4 to INT16 with mixed precision. Internal SRAM capacity beyond a 2MB Edge example, banking and ports, MAC array organisation, accumulator widths, attention-internal structure, KV-cache management and streaming-interface width are unpublished. Textbook construction, labelled as such: MAC arrays with operand register files and accumulator banks per block, a vector lane unit for elementwise and softmax work, SRAM banks feeding all three blocks, and DMA-style streaming queues with credit flow control to DRAM or HBM controllers.
+
+**Trace:** Weights for the next packets stream from DRAM or HBM through the streaming interface into internal memory ahead of dispatch, 64GB/s external peak bandwidth in the Edge example, 256 GB/s in the Automotive example. Feed Forward packet: A dense, convolution or MLP fragment executes on the Feed Forward block at its chosen precision, INT4 weights with INT16 activations in the published Llama 3.1 1B Edge example. Attention packet: An attention fragment executes on the Attention block, consuming streamed KV state; attention-internal organisation is unpublished. Vector packet: Elementwise, activation, pooling or softmax work executes on the Vector block, including the programmable FP functions listed for the E2. Token out: In the Edge example the configuration sustains a claimed 80 tokens per second on Llama 3.1 1B; in the Automotive example a claimed 261 tokens per second on DeepSeek v3 at batch 512 and 4.391W peak, both vendor examples in TSMC 7nm at 1 GHz.
+
+**Bottleneck relieved / created:** Bottleneck relieved: forcing every operator through one tiled MAC array at one precision, and stalling compute on external memory latency; specialised blocks, per-packet precision and streaming prefetch keep the MACs fed. Bottleneck created: block balance becomes a configuration gamble, a workload heavy in one block type strands the others as dark silicon, the very waste Expedera claims to avoid, and LLM decode remains bound by weight and KV streaming bandwidth no packet schedule can exceed. Customization per customer mitigates the balance problem and simultaneously makes published examples non-transferable between configurations.
+
+**Governing numbers:** Governing numbers published: E2 0.5K to 10K INT8 MACs, 1 to 20 TOPS, claimed 18 TOPS/W, MobileNet V1 example 8750 IPS at 13,482 IPS/W, N7, 1 GHz; Evolution Edge 32 TFLOPS, up to 16K FP16 MACs, 80 tokens per second example with 2MB internal memory and 64GB/s; Automotive 96 TFLOPS, 261 tokens per second example at 256 GB/s and 4.391W; Evolution headline 128 TFLOPS single core, PetaFLOPS multi-core, 1000s of effective TFLOPS and dozens of tokens per second per mm2 claimed. All are vendor claims or vendor-derived datasheet examples; no independent benchmark was found in sources read.
+
+**Sources:** Expedera Origin Evolution launch, 20 May 2025; SemiIPHub vendor-derived listings for Origin E2, Evolution for Edge and Evolution for Automotive, read live 2026-12-29; provenance noted in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### Packet dispatch primitives
+
+Primitives a packet-dispatch machine is built from, textbook construction labelled as such; Expedera publishes no descriptor format, queue depth or arbiter design, so no parameters are claimed for Origin.
+
+- Packet descriptor queues (FIFOs): Hold ready and waiting packet descriptors per processing block so dispatch can choose among independent fragments; depths unpublished.
+
+- Dependency scoreboard / CAM tag match: Matches producer completion tags against waiting packet inputs, releasing a packet when its dependencies are resident; structure unpublished, role inferred from the disclosed dependency-carrying packet definition.
+
+- Dispatch arbiters and priority encoders: Choose which ready packet issues to a free Feed Forward, Attention or Vector unit each cycle; policy unpublished.
+
+- Routing crossbar or mux network: Steers packets and activations between blocks and internal memory; topology and width unpublished.
+
+- Activation buffer SRAM banks: Hold intermediate activations between producer and consumer packets until last use frees them; capacity published only as a 2MB Edge example, banking unpublished.
+
+- Credit counters: Track free buffer slots and block capacity so dispatch never overruns storage, the textbook mechanism behind a no-back-pressure claim; counts unpublished.
+
+- Reference counters / last-use comparators: Count remaining consumers per activation and trigger freeing at zero, implementing the disclosed remove-after-last-use behaviour; implementation unpublished.
+
+- Scheduler FSMs and multi-job context registers: Sequence simultaneous jobs and networks and, in Evolution, centralized multi-core control; context count and switch cost unpublished beyond a zero-penalty context-switching claim for the E6 use case.
+
+All parameters unpublished by Expedera; primitive roles are the standard queue, arbiter and SRAM vocabulary from the Basic blocks primer, not measured Origin structure.
+
+#### Compute block and memory streaming primitives
+
+Primitives under the Feed Forward, Attention and Vector blocks and the DRAM/HBM streaming shell, textbook construction labelled as such; MAC counts and example bandwidths are published, internal organisation is not.
+
+- MAC arrays and multiplier arrays: The arithmetic core, sized 0.5K to 10K INT8 MACs in E2 and up to 16K FP16 MACs in Evolution Edge as published; array shape and dataflow unpublished.
+
+- Accumulator register files and adder trees: Reduce partial products across MACs and packet fragments; widths unpublished, mixed-precision accumulation implied by INT4 weights with INT16 activations in the Edge example.
+
+- Vector lanes, barrel shifters and comparators: Elementwise, activation, pooling and softmax work in the Vector block, including programmable FP functions in E2; lane count unpublished.
+
+- Precision-conversion muxes and rounding units: Select INT4 to INT16, FP16, BFloat16 or FP32 formats per packet in mixed-precision operation; conversion points unpublished.
+
+- Internal SRAM banks with column muxes: Stage weights, activations and KV slices next to the blocks; 2MB in one Edge example, otherwise unpublished.
+
+- Streaming DMA queues and address generators: Prefetch weights and KV state through the DRAM and HBM interface ahead of packet dispatch; queue depths unpublished, example peak bandwidths 64GB/s and 256 GB/s.
+
+- Crossbar switches and switch arbiters: Share internal memory and the streaming interface among the three blocks and concurrent jobs; topology unpublished.
+
+- Synchronizers and clock-domain FIFOs: Cross between core, memory-interface and host clock domains in customer SoCs; domains and rates unpublished beyond 1 GHz example conditions.
+
+Published parameters are MAC counts, example bandwidths and the 2MB example memory only; every other primitive parameter is unpublished and roles only are claimed.
+
+**Down to the gates (Level-4)**
+
+#### Packet dispatch primitives down to gates
+
+Gate-level construction of the dispatch primitives, textbook-standard throughout; Expedera publishes no gate, cell or transistor information, and nothing here is a fact about its IP.
+
+- Descriptor FIFO: Textbook-standard: register or SRAM array with write and read pointer counters, full and empty comparators from pointer equality and wrap bits, output mux selecting the head descriptor.
+
+- Tag-match CAM: Textbook-standard: SRAM storage cells plus per-bit XOR match logic feeding a matchline, priority encoder selecting among matching entries; a CAM cell is an SRAM cell with match transistors added.
+
+- Arbiter and priority encoder: Textbook-standard: request mask registers, priority-encoder tree of AND/OR gates, grant registers; round-robin variants rotate the mask with a barrel shifter.
+
+- Routing mux and crossbar switch: Textbook-standard: transmission-gate mux legs, two transistors per input leg, or NAND/NOR mux trees, one mux per output in a crossbar.
+
+- Activation SRAM bank: Textbook-standard: 6T SRAM cells, row decoder as a NAND/NOR predecode tree, column muxes and sense amplifiers, write drivers per column.
+
+- Credit counter: Textbook-standard: up/down counter of D flip-flops with increment and decrement adder logic and zero and full comparators gating dispatch.
+
+- Reference counter and comparator: Textbook-standard: decrementing counter per activation with a zero-detect NOR tree freeing the buffer slot at last use.
+
+- Scheduler FSM: Textbook-standard: state register of D flip-flops, next-state combinational logic in NAND/NOR gates, output decode gates driving queue enables.
+
+Textbook-standard cell construction only; the transistor is the atom where decomposition stops.
+
+#### Compute and streaming primitives down to gates
+
+Gate-level construction of the MAC, vector and streaming primitives, textbook-standard throughout; no Expedera cell, PHY or transistor data is published.
+
+- Multiplier array: Textbook-standard: AND-gate partial-product generation feeding a Wallace or Dadda tree of full adders, each full adder two half adders of XOR, AND and OR gates, final carry-propagate adder.
+
+- Accumulator adder: Textbook-standard: carry-lookahead or carry-select adder of full-adder cells with generate and propagate gate logic, accumulator register of D flip-flops.
+
+- Vector lane shifter and comparator: Textbook-standard: barrel shifter as staged transmission-gate muxes, comparator as XOR equality trees and subtractor borrow logic.
+
+- Precision-conversion unit: Textbook-standard: format-select muxes, exponent adder and mantissa shifter for floating point, rounding incrementer with guard, round and sticky OR trees.
+
+- SRAM cell: Textbook-standard: six transistors, two cross-coupled inverters of two transistors each plus two access transistors gated by the wordline.
+
+- Row decoder and sense amplifier: Textbook-standard: predecode NAND gates and final decode drivers per row; sense amplifier as a cross-coupled latch resolving the bitline differential.
+
+- Streaming queue FIFO: Textbook-standard: dual-port SRAM or register array with Gray-code pointer counters and synchronizer flip-flop pairs where clock domains cross.
+
+- Synchronizer: Textbook-standard: two or three cascaded D flip-flops, each two cross-coupled latch stages of NAND or NOR gates, resolving metastability before use.
+
+Textbook-standard only; DRAM and HBM PHY analogue circuitry sits below the gate boundary and is labelled, not decomposed.
+
+**Key numbers**
+
+- Expedera founded 2018, headquartered Santa Clara, California; Origin NPU IP introduced 2021, scaling to 128 TOPS with a single engine (Expedera, May 2024); deployed in over 10M devices by 2024, tens of millions claimed by May 2025
+
+- Origin E2 family: 0.5K to 10K INT8 MACs, 1-20 TOPS, vendor claim 18 TOPS/W effective with no pruning, sparsity or compression required; example MobileNet V1 226x226 at 8750 IPS and 13,482 IPS/W in N7 at 1 GHz (vendor-derived datasheet listing)
+
+- Origin E6: vendor claim up to 90% processor utilization; packet-based parallel execution across layers, deterministic performance, trained networks run unchanged (Expedera product page)
+
+- Origin Evolution, launched 20 May 2025: claimed scalable to 128 TFLOPS single core and PetaFLOPS and beyond multi-core; Feed Forward, Attention and Vector blocks; DRAM and HBM streaming interface; HuggingFace, Llama.cpp and TVM support; mixed precision, layer fusion and fission, centralized multi-core, chiplet and system control (Expedera)
+
+- Evolution for Edge: 32 TFLOPS single core, up to 16K FP16 MACs; vendor example 80 tokens/second on Llama 3.1 1B with INT4 weights and INT16 activations on a 1 TOPS engine, 2MB internal memory, 64GB/s external peak bandwidth, TSMC 7nm at 1 GHz (vendor-derived listing)
+
+- Evolution for Automotive: 96 TFLOPS single core, multi-core to PetaFLOPs, ASIL-B readiness claimed; vendor example 261 tokens/second DeepSeek v3 token generation on a 64 TFLOPS engine at batch 512, 256 GB/s, 4.391W peak, TSMC 7nm at 1 GHz; its listed compute capacity of up to 48 FP16 MACs is inconsistent with 96 TFLOPS and is not adopted (vendor-derived listing)
+
+- Vendor efficiency claims, not independent benchmarks: sustained utilization averaging 80% versus a claimed 20-40% industry norm; packet processing reduces external memory moves by more than 75% for Llama 3.2 1B and Qwen2 1.5B, and memory requirements by as much as 79% for Llama 3.2 and Qwen1 in variant listings; 1000s of effective TFLOPS and dozens of tokens per second per mm2 in memory-bound cases (Expedera)
+
+- Data types: E2 INT4/INT8/INT10/INT12/INT16 and FP16/BFloat16 activations and weights; Evolution FP16/FP32/INT4/INT8/INT10/INT12/INT16; delivered as soft IP (RTL) or GDS; deterministic performance guarantees, no back pressure claimed in datasheet listings
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: packet-based execution replacing layer-at-a-time scheduling; dependency-carrying contiguous fragments dispatched to any free unit so layers and networks overlap; activation lifetime management that frees tensors at last use to cut external memory traffic; discrete Feed Forward, Attention and Vector blocks with per-packet mixed precision; and run-as-trained deployment with no retraining or claimed accuracy loss, sold as customizable IP rather than a fixed chip. Limits and tradeoffs: every efficiency number is a vendor claim or vendor-derived datasheet example with no independent benchmark in public sources, and examples are configuration-specific, so they do not transfer between customer designs; the packet format, dependency hardware, queue structure and block internals that would substantiate deterministic no-back-pressure performance are unpublished; block balance is a per-customer gamble and a workload skewed to one block strands the others; LLM decode stays bound by DRAM and HBM streaming bandwidth; IP licensing means performance depends on the customer SoC, memory system and process, none of which Expedera controls; and generation specs, 128 TOPS in 2021, 18 TOPS/W in E2, 128 TFLOPS in Evolution, describe different designs and must not be combined into one product. Lineage: descends from edge NPU IP practice and compiler-scheduled accelerators, with a TVM-based stack in the E2 generation, and conceptually from dataflow and out-of-order dependency dispatch rather than from systolic arrays; it competes with tiled NPU IP and fixed-function edge accelerators, and pairs in later announcements with host-side AI subsystem IP. One-line summary: Expedera Origin is packet-scheduled NPU IP that fragments networks into dependency-carrying packets routed through discrete blocks, trading layer barriers for compiler-driven overlap and activation-lifetime control at the edge.
+
+**Honesty / disputes**
+
+Honesty and disputes: Origin is licensed IP, so there is no single Origin chip, process node or measured product to benchmark; published figures are vendor claims and vendor-derived SemiIPHub datasheet listings whose provenance is recorded per fact, and performance claims, 18 TOPS/W, 80 to 90 percent utilisation, more than 75 and up to 79 percent memory-move reduction, 20X FPS and 40X PPA in the E2 smartphone case study, 1000s of effective TFLOPS, dozens of tokens per second per mm2, are recorded disputed, not as measured fact. Generations differ and are kept separate: 2021 Origin to 128 TOPS single engine, E2 at 0.5K to 10K INT8 MACs, E6 up to 90 percent utilisation, Evolution from 20 May 2025 to 128 TFLOPS single core with Edge at 32 and Automotive at 96 TFLOPS. The Automotive listing compute capacity of up to 48 FP16 MACs contradicts its own 96 TFLOPS figure and the Edge 16K MAC pattern, so it is recorded disputed and not adopted, likely a missing K in the listing. Device counts grow by company statement, over 10M in 2024 to tens of millions in 2025, with no customer named in sources read. Packet format, queue depths, internal memory organisation beyond a 2MB example, and all gate-level structure are unpublished; Levels 3 and 4 are textbook construction labelled as such.
+
+**Fact records**
+
+63 fact records appended to fact-records.json in the same run ({'disputed': 26, 'verified': 29, 'unverifiable': 8}); Expedera primary pages and SemiIPHub vendor-derived listings read live; all efficiency figures vendor claims, generations kept separate, Automotive 48-MAC listing inconsistency recorded disputed and not adopted.
+
+### DeepX DX-M1 — 25-TOPS INT8 Edge NPU on Samsung 5nm: IQ8 Quantization and Dedicated LPDDR Instead of On-Chip SRAM (mass production August 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+DeepX DX-M1 is a Korean fabless vendor's flagship on-device AI accelerator: a 25-TOPS INT8 neural processing unit mass-produced on Samsung Electronics' 5nm process from August 2025, sold as a bare FC-BGA chip and as an M.2 2280 module with its own LPDDR, and aimed at CCTV, smart factories, robotics, drones, machine-vision cameras and other edge systems that must run vision inference locally at a few watts rather than in the cloud. Its architectural bet is unusual in a field that usually spends die area on SRAM: DeepX says the design minimizes expensive on-chip SRAM and instead leans on purpose-built dedicated DRAM, so several models can stay resident in up to 8GB of LPDDR4x or LPDDR5 and run concurrently, while its IQ8 quantization path is meant to keep INT8 execution close to FP32 GPU accuracy. The vendor markets the same silicon as 200 eTOPS, an equivalence claim this entry records as disputed rather than adopting, because the only hard compute number published is 25 TOPS INT8.
+
+Why it matters: edge NPUs are usually judged on TOPS per watt, but deployed systems fail on three other axes — accuracy lost when a floating-point model is squeezed to INT8, memory capacity when several models must run at once, and heat in a fanless enclosure. DX-M1 is a clean test of designing around those failure modes instead of peak arithmetic. If IQ8 really holds accuracy within about a point of FP32 while running at INT8 speed, and if cheap external LPDDR really substitutes for SRAM without starving the array, then a small 5nm die can cover camera and robot workloads that would otherwise need a GPU module an order of magnitude hungrier. It is also a market datum: DeepX reports 77 commercial purchase orders worth over $13 million in the first year of mass production, with about 90 percent yield, which makes it one of the few edge-NPU startups whose silicon is demonstrably shipping in volume rather than sampling.
+
+**Building blocks**
+
+- INT8 NPU core complex: Executes the compiled neural-network graph at 25 TOPS INT8. DeepX publishes no processing-element count, array dimensions, clock frequency or SRAM capacity, so the core is documented here by its rating and interfaces only, not by invented internals.
+
+- IQ8 quantization path: The accuracy mechanism: compiler-side quantization in DX-COM plus INT8 execution in hardware, presented as high-accuracy processing using efficient INT8 operations. It is the piece that is supposed to let a 25-TOPS INT8 chip stand in for a much larger FP32 GPU.
+
+- Dedicated LPDDR subsystem: Four-channel x16 LPDDR4x/LPDDR5 memory, up to 8GB, holding weights and activations for one or several resident models. DeepX explicitly frames dedicated DRAM, and minimized on-chip SRAM, as the cost and multi-model strategy.
+
+- PCIe Gen3 x4 host interface: The only path between host and accelerator: model loading, input tensors, output tensors and runtime control, negotiable down to Gen1/2 and x1/x2 for small hosts such as a Raspberry Pi 5.
+
+- QSPI flash interface: NAND/NOR flash attachment for firmware, 1Gbit on the M.2 module brief, alongside UART and SWD debug pins shown in the module block diagram.
+
+- DX-COM compiler: Converts a pre-trained ONNX model and its JSON configuration into a hardware-optimized .dxnn binary, applying quantization, graph optimization and CPU/NPU partitioning, with an HTML compilation report showing partition reasons.
+
+- DX-RT runtime and drivers: Loads .dxnn models, manages I/O buffers, schedules inference tasks across NPU and host CPU, monitors hardware, and talks to the chip through firmware and drivers over PCIe, with C/C++ and Python APIs.
+
+- Module and family shell: M.2 2280 module with 4GB LPDDR5, DX-M1M with integrated LPDDR4x memory in a shorter 2242 module, and DX-H1 PCIe cards, all sharing one SDK so a compiled model moves across form factors.
+
+**The piece that makes it special**
+
+The piece that makes DX-M1 special is the pairing of IQ8 quantization with a DRAM-first memory design. Most edge NPUs buy performance with on-chip SRAM and accept whatever accuracy INT8 calibration gives; DeepX inverts both choices, spending its budget on quantization quality in the compiler and on gigabytes of cheap dedicated LPDDR, then claiming the result behaves like a far larger FP32 GPU. Whether the 200 eTOPS equivalence survives independent measurement is exactly the open question, and this entry keeps the claim labelled as the vendor's. The second special piece is commercial rather than architectural: a first mass-production chip reaching 77 orders and about 90 percent yield on Samsung 5nm within a year is rare evidence in a category full of announced silicon.
+
+**The architecture**
+
+The architecture is a host-attached, compiler-scheduled inference engine. A model trained in PyTorch, TensorFlow, Keras or Ultralytics is exported to ONNX; DX-COM quantizes and compiles it, with its JSON pre/post-processing configuration, into a .dxnn binary, deciding which operators run on the NPU and which fall back to the host CPU. At run time DX-RT loads the binary over PCIe Gen3 x4 into the chip's dedicated LPDDR, streams input tensors in, and the NPU executes the compiled graph at INT8 precision under IQ8 scaling, reading weights and intermediate activations from DRAM rather than from a large on-chip SRAM. Because the DRAM is dedicated to the accelerator and sized in gigabytes, multiple compiled models can be resident at once and, by the vendor account, run concurrently; the same memory headroom is what later let one module run quantized language and vision-language models of a few billion parameters at roughly 10 to 58 tokens per second in DeepX's November 2026 measurements. Results return over PCIe to the host, which owns capture, pre/post-processing that was not fused into the graph, and application logic. Power is specified in a 1 to 5W envelope depending on document and model, with optional heatsink cooling, and temperature grades run from commercial 0 to 70 degrees C through industrial and AEC-Q100 Grade 3 at -40 to 85 degrees C.
+
+**How work flows through it**
+
+- Compile: A PyTorch, TensorFlow, Keras or Ultralytics model is exported to ONNX; DX-COM reads the ONNX graph and weights plus a JSON configuration for pre/post-processing and compilation parameters, quantizes under IQ8, partitions operators between NPU and host CPU, and emits a .dxnn binary.
+
+- Load: DX-RT on the host opens the device over PCIe, loads the .dxnn binary into the chip's dedicated LPDDR, and allocates input and output buffers; several models can be loaded at once because the DRAM is sized in gigabytes.
+
+- Feed: Input tensors — a camera frame, a token batch, an audio segment — cross PCIe Gen3 x4 into DRAM; preprocessing fused into the compiled graph runs on the NPU, the rest on the host.
+
+- Execute: The NPU core runs the compiled graph at INT8 precision with IQ8 scaling, streaming weights and activations from LPDDR4x/LPDDR5 through its four x16 channels rather than from a large SRAM; operators partitioned to the CPU execute on the host in the order the runtime schedules.
+
+- Return: Output tensors cross PCIe back to host memory, DX-RT hands them to the application through its C/C++ or Python API, and post-processing such as non-maximum suppression produces detections, transcriptions or tokens.
+
+- Sustain: The runtime monitors the device and manages power within the 1 to 5W envelope; thermal throttling behaviour and the exact power-management policy are not published, only the temperature grades and optional heatsink.
+
+**Inside the signature blocks (Level-2)**
+
+#### IQ8 quantization path (compiler calibration plus INT8 execution)
+
+**Internal organisation:** Two halves. In DX-COM, a quantization stage converts FP32 weights and activation ranges into an INT8 representation with IQ8 scaling, using calibration settings from the JSON configuration; the compiler manual describes calibration as determining appropriate activation ranges to maintain accuracy after compilation. In hardware, the NPU executes INT8 multiply-accumulate operations and rescales results between layers under the compiled parameters. DeepX publishes no IQ8 algorithm detail — no scale granularity, no per-channel versus per-tensor statement, no rounding or clipping rule — so the internal organization beyond that split is not documented here. A distributor page claims IQ8 preserves the numerical range of FP32 without manual calibration; that is secondary and recorded unverifiable.
+
+**Trace:** at 640x640 through the path. The FP32 model is exported to ONNX; DX-COM quantizes it under IQ8 with Pro compilation and partitions any unsupported operators to the host CPU; the .dxnn binary loads into LPDDR; the frame crosses PCIe; the NPU runs the INT8 graph, rescaling activations layer by layer; detections return to the host. DeepX's table reports this exact model at 52.01 mAP against 52.57 for the FP32 GPU, 93.0 FPS, 3.60W NPU power and 25.84 FPS/W — vendor-measured numbers, recorded disputed. Accuracy step: the 0.56-point mAP gap on YOLOv8l, and gaps of 0.13 to 0.55 points across the six published YOLO rows, are the entire public evidence for IQ8 quality; no independent replication is published. Fallback step: operators the compiler cannot place on the NPU run on the host CPU, so end-to-end latency depends on the partition the HTML report shows, not on TOPS alone.
+
+**Bottleneck relieved / created:** Relieves the accuracy bottleneck that normally makes INT8 edge inference a compromise, and the memory-bandwidth bottleneck, since INT8 weights and activations move a quarter of the bytes of FP32. Creates a compiler-trust bottleneck: accuracy now depends on proprietary calibration the user cannot inspect, and on how much of a given graph partitions onto the NPU versus falling back to the host.
+
+**Governing numbers:** 25 TOPS INT8 peak; six YOLO rows at 640x640 from 19.5 to 236.0 FPS at 2.50 to 3.60W in DeepX's table; accuracy gaps 0.13 to 0.55 mAP points versus FP32 GPU in the same table. IQ8 scale granularity, calibration set size and rescale precision are unpublished.
+
+**Sources:** DeepX AI-chips page (IQ8 definition and YOLO table), DX-COM compiler overview and user manual (calibration and partitioning), DX-M1 M.2 brief (less than 1 percent accuracy-drop claim).
+
+#### Dedicated LPDDR memory subsystem and PCIe host shell
+
+**Internal organisation:** A four-channel x16 LPDDR interface — 64 bits of data width in total — accepting LPDDR4x up to 4266 Mbps or LPDDR5 up to 6400 Mbps per the chip brief, with capacity up to 8GB on the product page and 4GB of LPDDR5 at 5600 MT/s on the M.2 module. Around it sit the PCIe Gen3 x4 endpoint (negotiable to Gen1/2, x1/x2/x4), the QSPI flash interface, and firmware that the runtime drives. DeepX's stated reason for the shape is cost and concurrency: minimized on-chip SRAM, dedicated DRAM for simultaneous multi-model processing. No memory-controller organization, queue depths, arbitration policy, SRAM size or NoC structure is published.
+
+**Trace:** two compiled models, a detector and a classifier, are loaded by DX-RT over PCIe into separate regions of the 4GB module DRAM and both stay resident; frames are submitted to each in turn or concurrently, weights stream from DRAM on every inference because there is no large SRAM to pin them in, and results return over the same PCIe link. DeepX claims concurrent execution without performance degradation; no concurrent-throughput measurement is published, so the claim is recorded disputed. Bandwidth step: four x16 LPDDR5 channels at up to 6400 Mbps imply a theoretical ceiling near 51 GB/s by arithmetic on the published interface numbers, against about 4 GB/s of PCIe Gen3 x4 host bandwidth in the brief — the host link, not DRAM, bounds input rate for large frames. The 51 GB/s figure is derived here, not a DeepX specification. Capacity step: the same gigabytes that hold concurrent vision models later held quantized language models: DeepX's November 2026 table runs 21 language and vision-language models on a 4GB module, from Qwen2.5-0.5B at 58.3 tokens/s down to 4B-class models near 11 tokens/s.
+
+**Bottleneck relieved / created:** Relieves the capacity and cost bottlenecks of SRAM-centric NPUs: model size is bounded by cheap DRAM, and several models coexist. Creates a bandwidth-and-energy bottleneck instead — weights and activations must stream from LPDDR on every inference, so sustained utilization depends on DRAM traffic per frame, and the PCIe x4 host link caps how fast inputs can arrive.
+
+**Governing numbers:** LPDDR4x up to 4266 Mbps, LPDDR5 up to 6400 Mbps, x16 four-channel, up to 8GB; module 4GB LPDDR5 5600 MT/s; PCIe Gen3 x4 at 4GB/s in the brief; package FC-BGA 17x17mm 625-ball. SRAM capacity, controller queues and arbitration are unpublished.
+
+**Sources:** DeepX DX-M1 product page (interface, capacity, package, LLM table), DX-M1 chip brief D25-V1 (channels, rates, PCIe bandwidth), AI-chips page (dedicated DRAM and SRAM-minimization claims).
+
+**Down to the primitives (Level-3)**
+
+#### IQ8 quantization path, down to primitives
+
+Decomposed into the primitives any INT8 quantization path is built from; DeepX publishes no depths, widths or counts for these in DX-M1, so parameters are stated only where the public documents give them.
+
+- INT8 multiplier arrays: The multiply-accumulate fabric that produces the 25 TOPS INT8 rating; element count, array shape and clock are unpublished, so no per-cycle MAC count is claimed.
+
+- Accumulator registers: Widen INT8 products into higher-precision partial sums before rescaling; accumulator width is unpublished.
+
+- Rescale multipliers and barrel shifters: Apply IQ8 scale factors between layers, converting accumulator values back to INT8 activations; scale representation and shifter width are unpublished.
+
+- Clamp comparators: Saturate rescaled activations to the INT8 range; the clipping policy that calibration chooses is unpublished.
+
+- Activation FIFOs / queues: Buffer layer outputs between compute stages and DRAM writeback; depths unpublished.
+
+- Weight SRAM banks: Stage weight tiles fetched from LPDDR close to the multipliers; capacity unpublished, and DeepX's stated strategy is to minimize this SRAM.
+
+- DMA engines and descriptor queues: Move weights, activations and tensors between LPDDR, on-chip buffers and the PCIe endpoint under runtime control; channel count unpublished.
+
+- FSM controllers: Sequence compiled graph execution, layer by layer, including stalls on DRAM and host-partitioned operators; state structure unpublished.
+
+Primitive roles above are the standard construction of an INT8 quantization path; only the 25 TOPS rating and the IQ8 name are DeepX-published facts about this chip.
+
+#### Dedicated LPDDR and PCIe shell, down to primitives
+
+The memory and host shell decomposed into its standard primitives, with the published interface numbers attached where they exist.
+
+- LPDDR PHY and controller channels: Four x16 channels to LPDDR4x up to 4266 Mbps or LPDDR5 up to 6400 Mbps; controller queue depths and arbitration are unpublished.
+
+- Bank-group address muxes: Interleave requests across DRAM banks and channels to sustain streaming bandwidth; interleave granularity unpublished.
+
+- Read/write request FIFOs: Absorb bursts from the NPU, DMA and PCIe sides of the memory system; depths unpublished.
+
+- PCIe transaction-layer packet buffers: Hold model loads, input tensors and results crossing the Gen3 x4 link at 4GB/s per the brief; buffer sizes unpublished.
+
+- Credit counters: PCIe flow-control credits and any internal credit loops between DMA, memory and compute; counts unpublished.
+
+- QSPI flash controller: Reads firmware from NAND/NOR flash at boot, 1Gbit on the module; controller organization unpublished.
+
+- Clock and reset synchronizers: Cross between PCIe, DRAM, core and QSPI clock domains; domain frequencies unpublished.
+
+- Thermal and power-management FSM: Enforces the 1 to 5W envelope and temperature-grade limits; policy and sensor placement unpublished.
+
+Interface rates, channel count and capacity are DeepX-published; every queue depth and buffer size in this shell is unpublished and is named as a role only.
+
+**Down to the gates (Level-4)**
+
+#### IQ8 quantization path, down to the gates
+
+Gate-level construction of the Level-3 primitives. Everything in this section is textbook-standard construction, labelled as such; DeepX publishes no cell-level detail for DX-M1.
+
+- INT8 multiplier: Textbook-standard: an array of AND gates forming partial products, reduced by a Wallace or Dadda tree of full and half adders, finished by a carry-propagate adder; a signed INT8 Booth multiplier is the usual alternative.
+
+- Full adder: Textbook-standard: two half adders plus an OR gate — sum is XOR of the three inputs, carry is the majority function — about 28 transistors in static CMOS, fewer in transmission-gate forms.
+
+- Accumulator register: Textbook-standard: a bank of D flip-flops, each two cross-coupled latch stages (master and slave) built from NAND or NOR gates with transmission-gate input switches, roughly 20 to 28 transistors per bit in a standard-cell library.
+
+- Barrel shifter: Textbook-standard: log2(N) stages of 2-to-1 muxes, each mux two transmission gates (4 transistors) or a NAND/NOR tree, shifting by successive powers of two.
+
+- Clamp comparator: Textbook-standard: a subtractor or magnitude-comparator tree of XOR, AND and OR gates whose sign output drives muxes that select the saturated limit.
+
+- FIFO: Textbook-standard: a register or SRAM array plus write and read pointer counters — each counter a chain of toggle flip-flops with increment adders — and full/empty comparators on the pointers.
+
+- SRAM bank: Textbook-standard: 6-transistor cells (two cross-coupled inverters plus two access transistors) with a row decoder, column muxes and sense amplifiers.
+
+- FSM controller: Textbook-standard: a state register of D flip-flops feeding combinational next-state logic synthesized into NAND/NOR gates, the universal gates everything here reduces to.
+
+No gate count, cell library or transistor count is claimed for DX-M1 itself; these are the generic constructions of the named primitives.
+
+#### LPDDR and PCIe shell, down to the gates
+
+Gate-level construction of the shell primitives, textbook-standard throughout; the only chip-specific numbers remain the published interface rates and package.
+
+- DRAM cell (in the external LPDDR): Textbook-standard: one access transistor plus one storage capacitor per bit, read destructively and restored by sense amplifiers; this is the memory the DRAM-first design leans on instead of 6T SRAM.
+
+- Sense amplifier: Textbook-standard: a cross-coupled inverter pair (latch) that amplifies the small bitline differential to full logic levels, then drives column muxes.
+
+- Address decoder: Textbook-standard: a predecode tree of NAND/NOR gates with inverted inputs, selecting one wordline or bank from the address bits.
+
+- Mux / demux tree: Textbook-standard: transmission-gate legs, 2 transistors per input leg, or NAND/NOR trees where level restoration is needed.
+
+- Credit counter: Textbook-standard: an up/down counter of toggle flip-flops with increment/decrement adder logic and a zero comparator that stalls the sender.
+
+- Synchronizer: Textbook-standard: two or three cascaded D flip-flops in the destination clock domain, giving a metastable first stage time to resolve.
+
+- Serializer/deserializer (PCIe lanes): Textbook-standard: shift-register chains of D flip-flops with mux trees converting parallel words to the serial lane stream and back, under a PLL-generated clock.
+
+- QSPI controller logic: Textbook-standard: a small FSM plus shift registers and bit counters driving the four serial data lines.
+
+Textbook-standard only; DeepX publishes no PHY, controller or cell detail for this shell.
+
+**Key numbers**
+
+- Compute: 25 TOPS INT8 (DeepX product page and chip brief); marketed as 200 eTOPS, an equivalence claim recorded disputed in this entry, not adopted
+
+- Process and package: Samsung Electronics 5nm, mass production from August 2025; FC-BGA 17 x 17mm, 625-ball, 0.65mm pitch
+
+- Memory: LPDDR4x or LPDDR5, x16 four-channel in the chip brief (LPDDR4x up to 4266 Mbps, LPDDR5 up to 6400 Mbps), capacity up to 8GB; M.2 2280 module carries 4GB LPDDR5 at 5600 MT/s
+
+- Host interface: PCIe Gen3 x4 (supports Gen1/2/3 and x1/x2/x4); QSPI NAND/NOR flash; x86 and ARM hosts
+
+- Power: 1 to 5W on the current M.2 brief, 2 to 5W on the chip brief and AI-chips page — range depends on document and model, recorded disputed; optional heatsink
+
+- Accuracy claim: IQ8 INT8 within about 1 percent of FP32 GPU mAP on DeepX YOLO tables (for example YOLOv8l 52.01 vs 52.57 mAP at 93 FPS and 3.60W); vendor-measured, recorded disputed
+
+- Temperature: 0 to 70 degrees C commercial, -40 to 85 degrees C industrial and AEC-Q100 Grade 3
+
+- Software: DXNN SDK — DX-COM compiler (ONNX plus JSON to .dxnn), DX-RT runtime over PCIe, DX-ModelZoo, DX-STREAM GStreamer plugin; Windows, Debian-based Linux, Yocto, Android
+
+- Commercial state: first DeepX chip in mass production; 77 purchase orders over $13M in year one and about 90 percent yield by the company account (August 2026)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: IQ8 quantization as the headline mechanism rather than an afterthought; a DRAM-first, SRAM-minimal memory design that trades streaming bandwidth for capacity, cost and multi-model residency; one SDK and compiled format across chip, module and card; and a commercial focus on fanless few-watt enclosures, including industrial and AEC-Q100 temperature grades. Limits and tradeoffs: the internal architecture is essentially unpublished — no element count, clock, SRAM size or dataflow — so the 25 TOPS rating cannot be decomposed or independently modelled; the 200 eTOPS equivalence and the roughly 20x efficiency claims are vendor marketing recorded disputed here; power is quoted as 1 to 5W in one current document and 2 to 5W in others; accuracy evidence is six vendor-measured YOLO rows; and host-partitioned operators make real latency model-dependent. Lineage: DX-M1 is DeepX's first mass-production chip (August 2025), followed in the family by DX-M1M with integrated memory and DX-H1 cards, with DX-M2 on Samsung 2nm in development for generative AI; it competes in the M.2 edge-NPU class against Hailo-8, Google Coral and Jetson-class modules. One-line summary: a 5nm, 25-TOPS INT8 edge NPU that bets on quantization quality and cheap dedicated DRAM instead of SRAM, shipping in volume with its boldest equivalence claims still vendor-asserted.
+
+**Honesty / disputes**
+
+Honesty notes: the 200 eTOPS figure is DeepX's equivalence claim, not a measured 200 TOPS, and is recorded disputed; likewise the roughly 20x FPS/W efficiency claim, the less-than-1-percent accuracy-drop claim and concurrent multi-model execution without degradation are vendor statements without published independent replication. Power range differs by document (1 to 5W current M.2 brief; 2 to 5W chip brief and AI-chips page). DX-M1M memory integration is described inconsistently across DeepX pages (integrated into the same die on one page, in-package elsewhere), recorded disputed. Secondary claims of a Cortex-M55 control core, dual ARM cores with ISP, and zero-DRAM streaming dataflow appear only in distributor or blog sources and are recorded unverifiable, not adopted. The theoretical LPDDR bandwidth near 51 GB/s in Level-2 is arithmetic on published interface numbers, labelled derived, not a specification. Internal organization — element count, clock, SRAM, queues — is unpublished and is stated as such rather than filled in from class patterns.
+
+**Fact records**
+
+34 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 18, 'unverifiable': 5}); vendor equivalence, efficiency and accuracy claims recorded disputed; internals unpublished
+
+### Gyrfalcon Lightspeeur — APiM Processing-in-Memory CNN Accelerators: 28,224 MACs in a 16-Engine Clock-Skew Loop, SRAM then MRAM (2801S, 2802M and 2803S 2018; 5801 2019)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Gyrfalcon Technology Inc. (GTI), a Milpitas startup founded in 2017, built the Lightspeeur family around one idea stated in its name for the architecture: APiM, AI Processing in Memory. Instead of streaming weights from external DRAM into a compute array, a Lightspeeur chip preloads the whole CNN model into on-chip memory distributed among its processing engines and then runs inference without external memory at all. The first chip, the 28nm Lightspeeur 2801S (2018), contains 16 identical CNN processing engines with 28,224 multiply-accumulate units and 9MB of SRAM for coefficients, connected in a cyclic loop by a clock-skew circuit, and computes in a custom domain-specific floating-point format (9-bit activations, 15-bit coefficients). The 2802M (2018) replaced the coefficient SRAM with more than 40MB of embedded STT-MRAM on a 22nm process, so several models could stay resident non-volatilely on one die. The 2803S (2018) scaled the idea to 16.8 TOPS at 0.7W with a PCIe interface for multi-chip boards and servers, and the 5801 (2019) returned to the edge at 2.8 TOPS in 224mW with 10MB of memory and a 448x448 image input. GTI's headline efficiencies — 9.3, 9.9, 12.6 and 24 TOPS/W across the family — are vendor figures whose derivations this entry examines rather than adopts.
+
+Why it matters: Lightspeeur is an early, fully shipped test of the processing-in-memory thesis that later became central to AI accelerator design — that moving weights costs more energy than multiplying them, so the model should live where the arithmetic is. GTI pushed that thesis further than most contemporaries: not just a large SRAM cache, but a design with no external memory in the inference path at all, a custom 9/15-bit floating-point format sized to the workload, and then, in the 2802M, one of the first production AI accelerators with embedded MRAM, using non-volatility to keep multiple models resident on a single die. It also matters as a cautionary datum on efficiency claims: the famous 9.3 TOPS/W is derived in the paper from an estimated worst-case 0.4W, not from the 0.1356W actually measured on the bench, and the family's later TOPS/W figures are vendor announcements without published methodology. The architecture is genuinely interesting; the numbers need the scrutiny this entry applies.
+
+**Building blocks**
+
+- Matrix Processing Engine (MPE): 16 identical CNN processing engines in the 2801S, each computing 3x3 convolutions simultaneously at MxM pixel locations (M=14 published) with bias, rectification and 2x2 pooling; 42x42 MACs per engine, 28,224 in total. This fixed 3x3-convolution matrix is the whole compute fabric — there is no general-purpose core on the accelerator.
+
+- Distributed coefficient memory (APiM): 9MB of SRAM in the 2801S held in a second set of buffers inside the engines, preloaded with the model once so inference needs no external DRAM. This is the APiM claim in concrete form: weights resident beside the MACs that consume them.
+
+- Imagery and activation buffers: A first set of memory buffers per engine for input imagery and intermediate feature maps, separated from coefficient storage because activations are rewritten constantly while weights are read-only during inference — the split that later justified SRAM for activations and MRAM for weights.
+
+- Clock-skew cyclic loop: The ring interconnect joining the engines: a clock-skew circuit lets each engine receive imagery data from one neighbour while sending its own to the next, giving cyclic data access as feature maps circulate. Data layout in memory is arranged cyclically to match the loop.
+
+- CNN-DSFP arithmetic: Domain-specific floating point: 9 bits for activations (5 mantissa, 4 exponent), 15 bits for coefficients (12 mantissa, 2 exponent, 1 sign). Narrower operands shrink the 28,224 multipliers and the coefficient memory at the same time, at a measured accuracy cost.
+
+- Controller and host interface: An on-chip engine controller plus a coprocessor host link — USB or eMMC in the first generation, PCIe on the 2803S. The host loads weights and instructions, streams images in, and receives convolution results; fully-connected layers may stay on the host.
+
+- MRAM engine (2802M): More than 40MB of embedded STT-MRAM on the 22nm 2802M holding coefficients of several models at once, non-volatilely, with SRAM retaining activations. GTI called it the Gyrfalcon MRAM Engine (GME) and claimed the first production AI accelerator with embedded MRAM.
+
+- Multi-chip and software shell: Cascade mode spreads one large model across chips without host intervention; parallel mode runs separate models; boards run from 2-32 chips to the 64-chip GAINBOARD server. Around the silicon sit the model development kit, SDK and framework support that rewrite arbitrary CNNs into VGG-type 3x3 form.
+
+**The piece that makes it special**
+
+The piece that makes Lightspeeur special is the completeness of its processing-in-memory commitment: the model is preloaded into memory distributed inside the compute engines, activations circulate on a clock-skew ring, arithmetic is a bespoke 9/15-bit floating-point format, and external DRAM is removed from the inference path entirely — then, in the 2802M, the coefficient store becomes embedded MRAM so multiple models persist on-die through power-off. Most 2018 edge accelerators cached weights in SRAM and refilled from DRAM; GTI instead sized the whole chip around residency, accepting a hard model-size ceiling (9MB, later 10MB, 40MB with MRAM) and a CNN-only, 3x3-only instruction set in exchange for its efficiency. The honest qualifier, developed below, is that APiM is distributed near-memory computing — digital MACs beside SRAM/MRAM buffers — not computation inside memory cells, and that the headline TOPS/W figures are derivations and vendor announcements rather than independently replicated measurements.
+
+**The architecture**
+
+The architecture is a CNN-only coprocessor organised as a ring of identical engines. The host first loads weights and model-configuration instructions into the on-chip memory — SRAM in the 2801S and 5801, MRAM for coefficients plus SRAM for activations in the 2802M — arranging imagery data and filter coefficients in a cyclic scheme matched to the number of engines and the direction of the clock-skew loop. Each engine then performs 3x3 convolutions at MxM pixel locations in parallel (42x42 MACs per engine in the 2801S: 16 engines x 42 x 42 = 28,224 MAC units), adds bias, applies rectification, and optionally 2x2 max pooling, which shrinks the output by four. Feature maps circulate engine-to-engine through the clock-skew loop for cyclic data access rather than being written back to a central store. The hardware natively implements only VGG-type layers — 3x3 convolution, ReLU, max pooling — and everything else is compiler surgery: ResNet shortcuts, MobileNet depthwise-separable layers, Inception and ShiftNet are rewritten as equivalent stacks of 3x3 filters, some of them mostly zeros, and fully-connected layers are either approximated by stacked 3x3 convolutions or left to the host. Arithmetic is CNN-DSFP throughout: 9-bit activations and 15-bit coefficients. When one chip is not enough, chips cascade — a model spread across chips, processing handed chip to chip without host intervention — or run in parallel on separate models, up to 64-chip servers. The 2801S classifies 224x224 RGB images at over 140 fps in the paper's measurement; the 5801 quadruples the input area to 448x448 at a variable 50-200MHz clock; the 2803S targets 2ms latency in data-centre inference boards.
+
+**How work flows through it**
+
+- Compile and preload: A CNN trained in Caffe, TensorFlow or PyTorch is rewritten into VGG-type form — ResNet shortcuts, MobileNet depthwise layers and other constructs become equivalent 3x3-filter stacks — quantized to DSFP, and arranged cyclically across the engines. The host loads weights and configuration instructions into the on-chip SRAM (or MRAM on the 2802M) once.
+
+- Feed: The host sends an image (224x224 RGB on the 2801S, 448x448 on the 5801) over USB, eMMC or PCIe into the imagery buffers; audio can be rendered as an RGB-like image so the same CNN fabric handles it.
+
+- Convolve: Each engine computes 3x3 convolutions at MxM pixel locations in parallel from its imagery buffers and coefficient buffers, adds bias, applies ReLU, and optionally 2x2 max pooling, shrinking feature maps by four.
+
+- Circulate: Feature maps pass engine to engine around the clock-skew loop for the next layer, each engine receiving from one neighbour while sending to the next, so intermediate data stays on-chip and in motion rather than returning to a central memory or DRAM.
+
+- Classify: Convolution results return to the host, which runs any fully-connected layers left outside the accelerator — or those layers are approximated on-chip by stacked 3x3 convolutions and feature compression so a weak host or MCU suffices.
+
+- Scale: If the model or throughput exceeds one chip, chips cascade a single model chip-to-chip without host intervention, or run in parallel on separate models, from small boards to the 64-chip GAINBOARD server.
+
+**Inside the signature blocks (Level-2)**
+
+#### Matrix Processing Engine and clock-skew loop (with CNN-DSFP arithmetic)
+
+**Internal organisation:** Sixteen identical engines in the 2801S, each a CNN processing block flanked by imagery buffers and coefficient buffers, joined in a ring by the clock-skew circuit under a central engine controller. Each engine computes 3x3 convolution simultaneously at MxM pixel locations — M=14 in the published implementation, hence 42x42=1,764 MACs per engine and 28,224 per chip — reading an (M+2)x(M+2) imagery tile with padding, then bias, rectification and optional 2x2 pooling. Imagery and coefficients are stored in a cyclic scheme determined by the engine count and loop direction, so that when data arrives from the upstream neighbour the matching filter portion is already local. All arithmetic is CNN-DSFP: 9-bit activations, 15-bit coefficients. What is not published: the clock-skew circuit's actual implementation, buffer depths and port counts, the controller's instruction format, and the 2803S/5801 internal engine counts (the 5801 is described only as around 28,000 nodes).
+
+**Trace:** through the 2801S. Weights and instructions are already resident in the 9MB coefficient SRAM, arranged cyclically. The host streams the RGB image in over USB; engines convolve their tiles in parallel, pool, and circulate feature maps around the ring layer by layer. The paper measures this at 142.86 fps with a 66MHz clock, drawing 0.904V x 0.15A = 0.1356W on the bench. Results return to the host for fully-connected classification, unless the FC layers have been folded into stacked 3x3 convolutions on-chip. Accuracy step: the DSFP format and model compression cost measurable accuracy: Gnet-1 reaches 67.0% ImageNet top-1 at 5.5MB against VGG-16's 71.5% at 58.9MB — over 10x smaller for 4.5 points — and the paper's claim of accuracy comparable to the VGG benchmark should be read against that table. Generality step: anything that is not 3x3 convolution, ReLU or pooling is emulated: a ResNet shortcut becomes three constructed 3x3 layers, a MobileNet depthwise layer becomes a diagonal block of 3x3 filters surrounded by zeros — correct, but MACs spent multiplying zeros are the tax on a fixed-function matrix.
+
+**Bottleneck relieved / created:** Relieves the external-memory bottleneck completely for models that fit: no DRAM traffic during inference, and narrow DSFP operands cut both multiplier energy and storage. Creates a capacity and generality bottleneck instead — the model must fit in 9MB (later 10MB, or 40MB of MRAM), only shallow or narrow ResNets fit by the authors' own admission, and non-VGG layer types pay a zero-padding tax in wasted MACs.
+
+**Governing numbers:** 16 engines, M=14, 28,224 MACs, 9MB coefficient SRAM, 7x7mm, 28nm (2801S); 142.86 fps at 66MHz and 0.1356W measured, under 300mW at 50MHz, 2.8 TOPS at 300mW and 5.6 TOPS peak at 100MHz in product claims; DSFP 9-bit activations / 15-bit coefficients. The 9.3 TOPS/W headline divides peak MAC throughput at 66MHz by an estimated 0.4W worst case, not by the measured 0.1356W, and is recorded disputed.
+
+**Sources:** Sun et al., Ultra Power-Efficient CNN Domain Specific Accelerator with 9.3TOPS/Watt, CVPR 2018 workshop (arXiv:1805.00361) — architecture, DSFP, bench measurement and accuracy table; eeNews Europe 9 Oct 2018 for the 2801S product figures.
+
+#### APiM memory split: SRAM activations, MRAM coefficients, and multi-chip cascade
+
+**Internal organisation:** The memory system is split by access pattern. Coefficients are written rarely and read constantly, so in the 2802M they live in more than 40MB of embedded STT-MRAM — non-volatile, dense, low-leakage — while imagery and activations, rewritten every layer, stay in SRAM. The MRAM paper's chip has four major components (on-chip MRAM, SRAM, MAC array, control units), loads several models' coefficients into different MRAM regions, and runs them simultaneously or as an ensemble. Around the single chip, the same residency idea scales outward: cascade mode spreads one model across chips with processing handed chip-to-chip without host intervention, parallel mode runs independent models, and the GAINBOARD server packs 64 2803S chips on four PCIe cards (16 per card, four Xilinx FPGAs per card) behind dual Xeon hosts. Unpublished: MRAM macro organization, read/write latencies in the product (a 45-60ns read figure appears only in secondary coverage), cascade link bandwidth, and how work is partitioned across chips.
+
+**Trace:** on the 2802M. Coefficients for, say, image classification and voice recognition are preloaded into separate MRAM regions and persist through power-off; an image loads into SRAM; coefficients and activations meet in the MAC array; results go to the host. The paper reports image classification and voice recognition executed simultaneously on one chip, and 35 fps on 3x224x224 input at only 12.5MHz. Leakage step: the measured reason for MRAM: standby power 5.5mW (MRAM) vs 34.3mW (SRAM) at room temperature and 7.2mW vs 136mW at 70C, while dynamic power is nearly equal (38.3 vs 39.2mW) — the win is idle and density, not active energy. Efficiency step: the 9.9 TOPS/W figure is arithmetic, not a bench measurement: the authors estimate coefficient memory is a quarter of total power and MRAM current is three quarters of SRAM, giving 9.3/[3/4+(1/4)(3/4)] = 9.9 TOPS/W — recorded disputed as a derivation from the already-derived 9.3.
+
+**Bottleneck relieved / created:** Relieves the model-capacity and standby-power bottlenecks of SRAM residency: 4.5x more coefficient memory than the 9MB SRAM chip, multiple resident models, instant-on non-volatility, and far lower leakage at temperature. Creates new bottlenecks: MRAM write energy and endurance bound how often models can be swapped, embedded MRAM ties the design to a specific foundry offering (TSMC 22nm eMRAM), and cascade scaling depends on an unpublished chip-to-chip link.
+
+**Governing numbers:** 2802M: 22nm, more than 40MB MRAM (4.5x the 2801S's 9MB), retention 10 years at 85C claimed in the paper, standby 5.5/7.2mW vs SRAM 34.3/136mW (room/70C), 35 fps at 12.5MHz on 3x224x224; 2803S: 16.8 TOPS at 0.7W, 2ms latency, models 4.4-17.6MB; GAINBOARD: 64 chips, claimed 1,084 TOPS at 110W (disputed — 64x16.8=1,075 and 110W cannot be chips alone at 0.7W each plus hosts and FPGAs).
+
+**Sources:** Sun et al., MRAM Co-designed Processing-in-Memory CNN Accelerator, 2018 (arXiv:1811.12179) — MRAM/SRAM split, leakage table, 9.9 derivation; GTI GAINBOARD press release 29 Nov 2018 via PR Newswire — cascade mode and server configuration; eeNews Europe Nov 2018 for 2803 figures.
+
+**Down to the primitives (Level-3)**
+
+#### Matrix Processing Engine and clock-skew loop, down to primitives
+
+The published parameters are the engine count, tile size, MAC count and DSFP widths; buffer depths, port counts and the clock-skew implementation are not published, so those primitives are named by role only.
+
+- MAC array (28,224 units): 16 engines x 42x42 multipliers-accumulators performing 3x3 convolution at MxM=14x14 pixel locations per engine; the one fully published primitive count in the design.
+
+- DSFP multipliers: Multiply 9-bit activations by 15-bit coefficients — mantissa multiplication plus exponent handling — narrower than FP16/FP32 MACs, which is where much of the energy saving lives.
+
+- Imagery SRAM buffers: Per-engine first buffer set holding input tiles and feature maps, sized for (M+2)x(M+2) tile access with padding; depth and banking unpublished.
+
+- Coefficient SRAM buffers: Per-engine second buffer set, 9MB in total on the 2801S, holding the resident model; read-mostly during inference.
+
+- Clock-skew delay elements: Phase-shift the engines so each can receive from one neighbour while sending to the next in the cyclic loop; circuit implementation unpublished.
+
+- Pooling comparators: 2x2 max-pooling comparison trees that shrink feature maps by four after convolution; ReLU is a sign check and mux against zero.
+
+- Bias adders and activation registers: Add per-filter bias to the accumulated weighted sum and hold DSFP activations between layers; accumulator width unpublished.
+
+- Controller FSM and I/O bus interface: Sequences engines and layers under host-loaded instructions and moves images/results over USB, eMMC or PCIe; instruction format unpublished.
+
+Engine count, tile geometry, MAC total, SRAM capacity and DSFP widths are from GTI's paper; every queue depth, buffer banking and skew-circuit detail is unpublished and named as a role only.
+
+#### APiM memory split and cascade shell, down to primitives
+
+The MRAM/SRAM split and multi-chip shell decomposed into their standard primitives, with published capacities attached and unpublished parameters stated as such.
+
+- STT-MRAM arrays (more than 40MB): Embedded magnetic RAM holding multiple models' coefficients non-volatilely on the 2802M; macro size, bank count and read/write latency in the product are unpublished.
+
+- Activation SRAM banks: Hold imagery and intermediate results that are read and written repeatedly, the role MRAM is deliberately not given.
+
+- Address decoders and sense amplifiers: Select MRAM/SRAM rows and resolve stored values; MRAM sensing must distinguish two resistance states, a harder analogue problem than SRAM sensing — margins unpublished.
+
+- Write drivers (MRAM): Deliver the spin-transfer write current that flips the magnetic state; write energy and endurance figures for this chip are unpublished.
+
+- Model-region address muxes: Partition MRAM among resident models and select which model's coefficients feed the MAC array; partition granularity unpublished.
+
+- Cascade link FIFOs: Buffer feature maps handed chip-to-chip in cascade mode without host intervention; link width, rate and FIFO depth unpublished.
+
+- PCIe endpoint and card FPGAs (2803S/GAINBOARD): Host interface on the 2803S and, on GAINBOARD cards, four Xilinx FPGAs supporting 16 chips per card; their exact role is not specified in the release.
+
+- Clock and power management: Variable 50-200MHz clock on the 5801 trades performance against power; voltage/frequency policy and gating structure unpublished.
+
+Capacities, chip counts and the leakage measurements are published; MRAM macro internals, cascade link parameters and FPGA roles are not, and are named as roles only.
+
+**Down to the gates (Level-4)**
+
+#### Matrix Processing Engine and clock-skew loop, down to the gates
+
+Gate-level construction of the Level-3 primitives. Everything here is textbook-standard construction, labelled as such; GTI publishes no cell-level detail for Lightspeeur.
+
+- DSFP multiplier: Textbook-standard: a mantissa multiplier (AND-gate partial products reduced by a Wallace/Dadda tree of full and half adders) beside an exponent adder, with normalization shifters and rounding logic — the floating-point overhead a fixed-point MAC avoids, kept small by the 5/12-bit mantissas.
+
+- Full adder: Textbook-standard: two half adders plus an OR gate; sum is XOR of the three inputs, carry is the majority function; about 28 transistors in static CMOS.
+
+- Accumulator register: Textbook-standard: D flip-flops, each two cross-coupled latch stages (master and slave) from NAND/NOR gates with transmission-gate input switches, roughly 20-28 transistors per bit.
+
+- SRAM bank: Textbook-standard: 6-transistor cells (two cross-coupled inverters plus two access transistors) with row decoder, column muxes and sense amplifiers — the cell whose leakage the MRAM design was built to escape.
+
+- Max-pool comparator: Textbook-standard: a magnitude-comparator tree of XOR/AND/OR gates (or a subtractor whose sign bit drives muxes) selecting the largest of four DSFP values.
+
+- ReLU gate: Textbook-standard: the sign bit drives a mux between the value and zero — a handful of transmission gates per lane.
+
+- Delay / skew element: Textbook-standard: inverter chains or programmable delay lines in the clock path phase-shift each engine's clock; the actual Lightspeeur skew circuit is unpublished.
+
+- FSM controller: Textbook-standard: a state register of D flip-flops feeding combinational next-state logic synthesized into NAND/NOR gates, the universal gates everything here reduces to.
+
+No gate count, cell library or transistor count is claimed for Lightspeeur itself; these are the generic constructions of the named primitives.
+
+#### APiM memory split and cascade shell, down to the gates
+
+Gate- and device-level construction of the shell primitives, textbook-standard throughout except the published capacities and leakage numbers; the MRAM cell is the one place decomposition reaches a device, not a gate.
+
+- STT-MRAM cell: Textbook-standard: one access transistor in series with a magnetic tunnel junction — a free magnetic layer whose orientation relative to a fixed reference layer sets low or high resistance; spin-transfer current through the junction flips the free layer to write. Storage is magnetic, not charge, hence non-volatility and low standby leakage.
+
+- MRAM sense amplifier: Textbook-standard: a comparator against a reference resistance resolving the MTJ's two resistance states into a logic level; sensing margin, not gate count, is the design difficulty.
+
+- SRAM cell (activation buffers): Textbook-standard: 6 transistors — two cross-coupled inverters plus two access transistors — fast and endlessly rewritable, which is why activations stay in SRAM while coefficients move to MRAM.
+
+- Address decoder: Textbook-standard: predecode trees of NAND/NOR gates with inverted inputs selecting one wordline or model region.
+
+- Mux / demux tree: Textbook-standard: transmission-gate legs, 2 transistors per input leg, or NAND/NOR trees where level restoration is needed.
+
+- FIFO (cascade link): Textbook-standard: a register or SRAM array plus write/read pointer counters — toggle flip-flops with increment adders — and full/empty comparators on the pointers.
+
+- Serializer/deserializer (PCIe/USB lanes): Textbook-standard: shift-register chains of D flip-flops with mux trees converting parallel words to the serial stream and back, under a PLL-generated clock.
+
+- Clock gating and synchronizers: Textbook-standard: AND-gated clock branches for idle engines and two-flop synchronizers where host, link and core clock domains meet; GTI's actual gating structure is unpublished.
+
+Textbook-standard only; GTI publishes no PHY, MRAM macro or cell detail for this shell beyond capacity and measured leakage.
+
+**Key numbers**
+
+- 2801S (2018): 28nm, 16 CNN processing engines, 28,224 MAC units (16x42x42), 9MB SRAM for coefficients, 7x7mm; 2.8 TOPS at 300mW, peak 5.6 TOPS at 100MHz, 9.3 TOPS/W headline (derived from an estimated 0.4W worst case in the paper, recorded disputed)
+
+- Measured in the CVPR 2018 workshop paper: 224x224 RGB at 142.86 fps at 66MHz, 0.904V x 0.15A = 0.1356W on the bench; under 300mW at 50MHz
+
+- Arithmetic: CNN-DSFP — 9-bit image data/activations (5 mantissa, 4 exponent), 15-bit coefficients (12 mantissa, 2 exponent, 1 sign)
+
+- 2802M (2018): 22nm, more than 40MB embedded STT-MRAM for coefficients plus SRAM for activations, 9.9 TOPS/W (calculated in the paper from the SRAM chip's figure, recorded disputed); delivered by TSMC June 2018 per GTI
+
+- MRAM vs SRAM leakage measured in the MRAM paper: standby 5.5mW vs 34.3mW at room temperature, 7.2mW vs 136mW at 70C; dynamic 38.3mW vs 39.2mW at room temperature
+
+- 2803S (2018): 16.8 TOPS at 0.7W (24 TOPS/W headline, vendor figure), latency as low as 2ms, PCIe interface, model sizes 4.4 to 17.6MB; MAC count and process node not published in the sources read
+
+- GAINBOARD 2803S server: 64 chips on four PCIe cards with four Xilinx FPGAs and dual Xeon hosts, claimed 1,084 TOPS at 110W — inconsistent with 64 x 16.8 = 1,075 TOPS and with chip-only power, recorded disputed
+
+- 5801 (2019): 2.8 TOPS at 224mW (12.6 TOPS/W headline), latency under 4ms, 50-200MHz variable clock, 448x448 image input, about 28,000 nodes and 10MB memory, 6x6mm package, around $5 starting price per GTI
+
+- Accuracy: Gnet-1 (VGG-16-like, DSFP) 67.0% ImageNet top-1 at 5.5MB vs VGG-16 71.5% at 58.9MB in the paper's table; CASIA-HWDB handwriting 94.95%; LFW face verification 95.57% at 512 channels falling to 94.25% at 1 channel
+
+- Software and deployment: Caffe, TensorFlow and PyTorch support; ResNet, MobileNet, ShiftNet and VGG named; Plai Plug USB development kits; LG Q70 design win claimed for the 5801; IP licensing of MPE/APiM offered for customer SoCs
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: processing-in-memory taken to its logical end — the whole model resident in distributed on-chip memory, external DRAM eliminated from inference; a clock-skew ring of identical 3x3-convolution engines with cyclically arranged data; a bespoke 9/15-bit domain-specific floating-point format; compiler surgery that rewrites ResNet/MobileNet-class networks into VGG-type 3x3 form; and embedded STT-MRAM for non-volatile multi-model residency, among the first in a production AI accelerator. Limits and tradeoffs: hard model-size ceilings (9MB, 10MB, 40MB) and CNN-only, 3x3-only hardware, with zero-filled filter emulation taxing other layer types; measured accuracy below the FP32 reference (67.0% vs 71.5% ImageNet top-1 in the paper's own table); headline TOPS/W figures derived from estimates or announced without methodology, never independently replicated in the sources read; and a product line that, after the 5801 in 2019 and IP-licensing offers, leaves little public trace. Lineage: GTI was founded in 2017 by veterans of AMD, Spansion, TDK and others, with chief scientist Lin Yang's cellular-neural-network work behind the matrix concept; Lightspeeur competed with Intel's Movidius Neural Compute Stick at the edge and with GPU inference in the data centre, and its residency-first, DRAM-less stance anticipates later weight-stationary and in-memory designs in this zoo. One-line summary: a CNN-only accelerator that preloads the entire model into memory inside its compute engines — SRAM first, then MRAM — and trades generality and model size for some of the era's most aggressive efficiency claims.
+
+**Honesty / disputes**
+
+Honesty notes: APiM is distributed near-memory computing — digital MACs beside per-engine SRAM/MRAM buffers — not arithmetic inside memory cells, and the entry describes it that way. The 9.3 TOPS/W headline is derived in the paper by dividing 66MHz peak throughput by an estimated 0.4W worst-case power, while the bench measurement in the same paper is 0.1356W at 142.86 fps; both numbers are given and the headline recorded disputed. The 2802M's 9.9 TOPS/W is a formula applied to the 9.3 figure, not a measurement. The 2803S 24 TOPS/W, 5801 12.6 TOPS/W and GAINBOARD 1,084 TOPS at 110W are vendor announcements; the GAINBOARD figure is internally inconsistent (64 x 16.8 = 1,075 TOPS, and 110W must cover hosts and FPGAs as well as 64 chips at 0.7W). Die versus package size is conflated in coverage (the paper says 7x7mm die, eeNews says 7x7x2.8mm package), the 2801's introduction is dated 2017 in some GTI material and CES January 2018 elsewhere, and claims of 77% ALU efficiency, 64MB on-chip memory, 2803 training support and named-customer shipments appear only in secondary or company sources and are recorded unverifiable or disputed, not adopted. Process node for the 5801 and MAC count for the 2803S are unpublished in the sources read.
+
+**Fact records**
+
+45 fact records appended to fact-records.json in the same run ({'disputed': 16, 'verified': 24, 'unverifiable': 5}); efficiency headlines recorded disputed with derivations examined; APiM described as near-memory, not in-cell compute
+
+### VeriSilicon — IP as a Chiplet: Vivante GPU, VIP9000 NPU and Hantro VPU Cores on a SiPaaS Platform (founded 2001; VIP9000 2019; chiplet platform 2022)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+VeriSilicon Microelectronics (Shanghai), founded in 2001 and listed on Shanghai's STAR Market as 688521.SH, is not a chip vendor but the thing behind chip vendors: a licensor of processor IP and a turnkey custom-silicon house, a model it calls Silicon Platform as a Service (SiPaaS). Its portfolio is six in-house processing-IP families — GPU, NPU, VPU, DSP, ISP and display — plus more than 1,700 analog, mixed-signal, RF and interface IPs in the current company description, up from more than 1,400 in its 2022-2023 releases and more than 1,600 in June 2025. The GPU line is Vivante (acquired in a deal announced October 2015 and closed January 2016), the video line is Hantro, the DSP line is ZSP (acquired from LSI Logic), and the NPU line, VIP, grew out of the Vivante vision/GPU machinery. By the company's own dated claims its GPU IP had shipped in nearly two billion chips by April 2024 and over two billion in its current history page, and its NPU IP in over 100 million AI-enabled chips across 128 AI SoCs from 72 licensees by February 2024, nearly 200 million in the current history. The architectural bet now being layered on top is stated as a slogan with real content: IP as a Chiplet, Chiplet as a Platform, Platform as an Ecosystem — sell the same cores first as licensable RTL, then as physical chiplets joined by interface IP such as UCIe in an advanced package.
+
+Why it matters: VeriSilicon is the clearest large-scale example of the IP-platform model that sits between Arm-style licensing and a traditional ASIC house. A customer can license one core, license a camera-in-to-display-out pixel pipeline whose blocks already speak FLEXA to each other, hand the whole SoC to VeriSilicon to design and manufacture, or — the new step — buy the function as a chiplet. That breadth is why its cores turn up inside other companies' flagship parts, from NXP i.MX 8 vision GPUs to datacenter video transcoding at major cloud providers, while the VeriSilicon name stays off the box. It is also a test of whether an IP vendor can climb the value chain into physical silicon modules without becoming a chip competitor to its own licensees.
+
+**Building blocks**
+
+- Vivante GPU family (GCNano to Vitality): Licensable 2.5D and 3D graphics/compute cores. GCNanoOptimaV targets wearables with hardware stroke and ellipse engines and DECNano 3.0 framebuffer compression at a fixed 2:1 ratio; GC8000Nano and Prime cover MCU to embedded UI (8-32 shader units); Arcturus GC8x00 adds ScalarMorphic multi-compute-unit organisation, hardware tessellation and a compression engine at 128-2,048 shader units; Vitality GC9x00-TC integrates a configurable Tensor Engine and up to 32 MB of L3 at 256-2,048 shader units and 1,024-8,192 FP32/16 operations per cycle.
+
+- VIP NPU family (VIP9000 / VIP9400): Programmable neural-network inference IP built on a patented NN engine and Tensor Processing Fabric. VIP9000 (VIP V8) scales from 0.5 TOPS to hundreds of TOPS with a flexible data distributor and processing-core configurator aimed at keeping MAC utilisation high across 1x1, Nx1, 1xN and depthwise filters, INT8/INT16/FP16/BF16 data formats and native hybrid quantization; VIP9400 reaches up to 200 TOPS under OpenCL 3.0 and OpenVX 1.2. Task-specific engines for face/object/voice run in parallel with user programs under native multi-task, multi-context support.
+
+- Hantro VPU family (VC9000 / VC9000D): Multi-format hardware video encode/decode. VC9000 decodes and encodes to 8K at 120 fps including AV1 and HEVC, carries an embedded RISC-V core and scales multi-core to 256 streams for datacenter transcoding; VC9000D is the decoder variant whose unified architecture adds VVC/H.266 alongside HEVC, H.264, AV1, VP9 and AVS2, reaching 8K30 on 12 nm and 8K60/8K120 on more advanced nodes or in multi-core mode, with legacy VP8, MPEG-4, VC-1, AVS/AVS+ and MPEG-2 also supported.
+
+- ISP and AI-ISP: Image-signal-processing IP for camera pipelines, one of the six processor families, with functional-safety certified variants for automotive and industrial use in the company history, and AI-ISP/AIVP-style enhancement (noise reduction, detail reconstruction, dynamic-range expansion) layered on the pixel pipeline. It is the camera-in end of the FLEXA pipeline: frames can flow ISP to NPU to codec without a DDR round trip.
+
+- ZSP DSP family: Licensable DSP cores acquired with the ZSP business unit from LSI Logic, applied to HD audio and voice and to BLE, Wi-Fi and NB-IoT wireless. It is the always-on, low-power signal-processing tier beneath the GPU/NPU, and historically the first processor-IP family VeriSilicon owned outright.
+
+- Display processing IP: Display controller and composition IP, the sixth processor family (the 2021-era releases list five types; later releases list six with display added). It is the display-out end of the camera-in-to-display-out pixel pipeline and carries its own functional-safety certification in the company history.
+
+- FLEXA interconnect and Acuity software: FLEXA is a hardware and software protocol for efficient data communication between pixel-processing IP blocks — ISP, video codec, NPU or compliant third-party IP — so multi-block AI applications run with reduced DDR traffic and low pixel-processing latency. Acuity is the SDK that converts TensorFlow, PyTorch, ONNX and other frameworks offline onto VIP cores, complemented by OpenCL/OpenVX and Android NN runtimes; quantization, pruning and model compression are supported natively in the architecture.
+
+- Chiplet platform and SiPaaS turnkey layer: The delivery architecture: IP licensing, one-stop custom silicon from definition to test and package, and chiplet industrialisation under IP as a Chiplet, Chiplet as a Platform, Platform as an Ecosystem, starting from interface IP, chiplet architecture and advanced packaging. VeriSilicon joined the UCIe consortium on 2 April 2022; its high-end application-processor platform's 12 nm SoC version had taped out and been verified by then with the chiplet version in progress. The GPGPU-AI IP line extends the same idea upward: GPGPU plus dedicated AI accelerator, HBM/LPDDR5X/3D-stacked memory, PCIe Gen5/Gen6, CXL and multi-chip scale-out.
+
+**The piece that makes it special**
+
+The piece that makes VeriSilicon special is not any single core — it is that the whole pixel pipeline and the whole delivery stack come from one vendor. ISP, NPU, codec, GPU and display blocks are designed to stream pixels to each other over FLEXA instead of through DDR, so the bandwidth and latency budget of a camera-to-screen AI application is an architectural property of the platform rather than an integration accident. And the same function can be bought three ways: as licensable IP, as a turnkey chip VeriSilicon designs and manufactures for the customer, or, increasingly, as a physical chiplet. That is the SiPaaS idea, and IP as a Chiplet is its logical next step as SoCs evolve toward system-in-package: the IP stops being only a design file and becomes a purchasable piece of silicon, while VeriSilicon stays neutral because it sells no branded chip of its own to compete with licensees.
+
+**The architecture**
+
+The architecture is a pixel pipeline wrapped in a service. Camera data enters through the ISP, is analysed by the VIP NPU, encoded or decoded by the Hantro VPU, rendered by the Vivante GPU and composed by the display processor; FLEXA lets those blocks pass pixels block-to-block instead of round-tripping through DDR, which is the platform's central bandwidth and latency idea. Each processor family is configurable across orders of magnitude: GPU shader units run from 8 in GCPrimeUL to 2,048 in GC8800-MP4 and GC9400L-TC, NPU compute from 0.5 TOPS to hundreds of TOPS, video from low-power AIoT decode to 8K120 multi-core transcoding. Above the cores sits software that makes them usable — Acuity offline conversion and OpenCL/OpenVX runtimes for the NPU, Vulkan/OpenGL ES/OpenCL drivers for the GPU, VGLite/LVGL/SVG for 2.5D wearable graphics. Above that sits the delivery model: IP licensing, one-stop custom silicon on platforms for AI PCs, phones, cars, glasses and datacenters, and now chiplet industrialisation starting from interface IP, chiplet architecture and advanced packaging. A high-end application-processor platform was the first chiplet vehicle: its 12 nm SoC version had taped out and been verified by April 2022, with the chiplet version then in progress; VeriSilicon does not publish a shipping UCIe chiplet part number, die size or link rate, and this entry does not invent one.
+
+**How work flows through it**
+
+- License or commission: A customer either licenses individual cores (GPU, NPU, VPU, ISP, DSP, display, analog/interface) for its own SoC, or commissions a platform-based custom chip that VeriSilicon takes from definition and architecture design through mass production.
+
+- Compile the workload: Neural networks are converted offline by the Acuity SDK or interpreted at run time through Android NN / ARM NN; graphics arrive through Vulkan, OpenGL ES, OpenCL or, on wearables, VGLite with LVGL/SVG/PNG; video is described to the Hantro codec as standard bitstreams.
+
+- Stream the pixels: Camera frames enter the ISP, pass to the VIP NPU for detection/recognition and to the VC9000 codec for encode, or decoded frames pass to GPU and display — over FLEXA block-to-block where the design uses it, cutting DDR traffic and pixel latency compared with memory round trips.
+
+- Scale the configuration: The same families are configured across orders of magnitude: 8 to 2,048 GPU shader units, 0.5 TOPS to hundreds of TOPS of NPU, single-stream wearable decode to 256-stream datacenter transcoding, so one software stack spans watch, phone, car and server.
+
+- Package as SoC or SiP: The design is taped out as a monolithic SoC (the 12 nm application-processor platform is the published example) or, under the chiplet programme, partitioned into chiplets joined by interface IP such as UCIe in an advanced package, with multi-chip and multi-card scale-out at the GPGPU-AI tier.
+
+- Ship under the customer's name: Finished silicon ships in the customer's product — the mechanism behind the vendor's shipment claims of over two billion GPU-IP chips and nearly 200 million NPU-IP chips, with VeriSilicon invisible to the end user.
+
+**Inside the signature blocks (Level-2)**
+
+#### VIP9000 Tensor Processing Fabric and the FLEXA pixel pipeline
+
+**Internal organisation:** VIP9000 adopts the VIP V8 NPU architecture: a patented NN engine and Tensor Processing Fabric whose published internal organisation is a flexible data distributor feeding a configurable processing core, plus task-specific engines (face detection/recognition, facial landmarks, object detection, AI voice) that run in parallel with user-defined programs under native multi-task, multi-context support. The data distributor and core configurator exist to keep MAC utilisation high across the filter shapes modern networks use — 1x1, Nx1, 1xN and depthwise — rather than only dense square convolutions. Data formats are a design choice among INT8, INT16, Float16 and Bfloat16, with hybrid quantization mixing formats between operations natively, and quantization, pruning and model compression supported in the architecture. Around the core, FLEXA connects ISP, codec, NPU and compliant third-party blocks as a streaming pixel fabric, and Acuity plus OpenCL/OpenVX/Android NN provide the software path. VeriSilicon does not publish MAC counts per configuration, on-chip SRAM sizes, queue depths, clock rates or TOPS/W figures for VIP9000 configurations in these sources, so none are stated here; the 0.5-to-hundreds-of-TOPS range is a family scalability claim, not a single core's specification.
+
+**Trace:** A frame leaves the ISP and, in a FLEXA design, streams directly into the VIP9000 instead of being written to DDR and read back, which is where the latency and bandwidth saving is earned. Distribute: The data distributor reshapes the incoming feature map and weights for the layer's filter geometry — a depthwise 3x3 layer and a 1x1 pointwise layer take different distribution patterns — so the processing core's MACs stay fed instead of idling on shape mismatch. Compute: The Tensor Processing Fabric executes the layer in the chosen precision, possibly switching precision at the next operation under hybrid quantization, while a task-specific engine runs face detection in parallel in its own context. Hand off: Results stream onward over FLEXA to the codec for scene-based encoding or back toward the GPU/display path, again without a DDR round trip; only weights, descriptors and final outputs need system memory.
+
+**Bottleneck relieved / created:** Bottleneck relieved: DDR bandwidth and latency in multi-block pixel pipelines, and MAC under-utilisation on irregular filter shapes. Bottleneck created: the streaming fabric couples the blocks' rates — a slow consumer back-pressures the ISP — and configurability moves the hard problem into the compiler, since Acuity must map each network onto distributor patterns and mixed precisions well or the fabric's utilisation claim evaporates. Scalability to hundreds of TOPS also moves the bottleneck off-chip, to weight bandwidth, which is why the datacenter pairing is VC9000 plus VIP9400 rather than NPU alone.
+
+**Governing numbers:** VIP9000: 0.5 TOPS to hundreds of TOPS family range (2019); INT8/INT16/FP16/BF16. VIP9400: up to 200 TOPS, OpenCL 3.0, OpenVX 1.2. Adoption at VIP9000 launch: more than 25 licensees, Vivante NPUs in more than 50 SoC designs (2019); by Feb 2024 NPU IP in 128 AI SoCs from 72 licensees and over 100 million shipped AI-enabled chips. MAC counts, SRAM sizes, clocks and efficiency figures per configuration are not published in these sources.
+
+**Sources:** VeriSilicon VIP9000 launch release, 7 Aug 2019; VC9000/VIP9400 AI video processor release, 1 Mar (datacenter); Business Wire NPU shipment release, 29 Feb 2024. All read live 2026-12-29.
+
+#### IP as a Chiplet: interface IP, UCIe and the SiPaaS platform stack
+
+**Internal organisation:** The chiplet block is an architecture of delivery rather than a single die. Its published components are interface IP (part of the more-than-1,700 analog/mixed-signal/RF/interface library), chiplet architecture, and advanced packaging technology, industrialised under the principles IP as a Chiplet, Chiplet as a Platform and Platform as an Ecosystem for AIGC and autonomous-driving solutions. VeriSilicon joined the UCIe consortium on 2 April 2022, one of the first mainland-China enterprises to do so, to work on the UCIe 1.0 specification and its successors; UCIe defines the die-to-die interconnect within a package. The first vehicle was a high-end application-processor platform based on chiplet architecture whose 12 nm SoC version had taped out and been verified by April 2022, with the upgraded chiplet-based version then in progress. At the top end, the GPGPU-AI IP (June 2025) shows the same partitioning instinct inside one product: programmable GPGPU tightly integrated with a dedicated, sparsity-aware AI accelerator, mixed precision from INT4/FP4 to FP64/TF32, interfaces for 3D-stacked memory, LPDDR5X and HBM plus PCIe Gen5/Gen6 and CXL, and multi-chip/multi-card scale-out. VeriSilicon publishes no UCIe link rate, chiplet die size, bump pitch, package type or shipping chiplet part number in these sources, and this entry states none.
+
+**Trace:** A customer SoC that no longer fits one economical die — application processor plus GPU/NPU plus IO — is split so each function becomes a chiplet built from the same IP families that were previously licensed as RTL. Connect: Chiplets are joined in-package by interface IP; UCIe membership is the standardisation bet that a VeriSilicon chiplet can talk to a customer's or third party's die, not only to its own. Package: Advanced packaging assembles the chiplets into a system-in-package, which is where yield, known-good-die test and thermal design replace monolithic die yield as the governing constraints. Scale out: At the GPGPU-AI tier the same idea continues off-package: multiple chips and cards scale out over PCIe/CXL-class links for LLM inference and multimodal perception, with HBM or 3D-stacked memory feeding the compute.
+
+**Bottleneck relieved / created:** Bottleneck relieved: monolithic die cost and reticle/yield limits, and the integration risk of licensing six processor families separately — the platform sells them pre-integrated, eventually pre-packaged. Bottleneck created: die-to-die bandwidth and energy per bit, package cost, and known-good-die test; a chiplet platform also makes VeriSilicon responsible for physical silicon quality in a way pure IP licensing never did, while it must remain neutral enough not to compete with the licensees whose chips it now partly manufactures.
+
+**Governing numbers:** UCIe consortium joined 2 Apr 2022; 12 nm SoC version of the application-processor platform taped out and verified by then. Analog/mixed-signal/RF/interface library: more than 1,400 (2022-2023), more than 1,600 (Jun 2025), more than 1,700 (current). GPGPU-AI: INT4/8, FP4/8, BF16, FP16/32/64, TF32; PCIe Gen5/Gen6, CXL, HBM, LPDDR5X, 3D-stacked memory. No UCIe rate, chiplet size or package specification published in these sources.
+
+**Sources:** VeriSilicon UCIe consortium release, 2 Apr 2022; GPGPU-AI release, 9 Jun 2025; About VeriSilicon company page. All read live 2026-12-29.
+
+**Down to the primitives (Level-3)**
+
+#### VIP9000 Tensor Processing Fabric, down to primitives
+
+Published parameters are the family TOPS range, data formats and API support; MAC-array dimensions, buffer depths and port counts are not published, so primitives are named by role only.
+
+- MAC / tensor array: The NN engine's multiply-accumulate fabric executing convolution and matrix layers; its size is what the 0.5-to-hundreds-of-TOPS family range scales, but per-configuration MAC counts are unpublished.
+
+- Data distributor (crossbar / mux network): Reshapes feature maps and weights for 1x1, Nx1, 1xN and depthwise filters so MACs stay utilised; a configurable routing network between buffers and compute.
+
+- Processing-core configurator (FSM / control): Selects core organisation per layer shape and precision, including hybrid-quantization switches between operations.
+
+- Activation and weight SRAM banks: On-chip buffering for tiles of activations and coefficients; capacities are not published in these sources.
+
+- FLEXA streaming interface (FIFOs + credit flow control): Block-to-block pixel streaming between ISP, NPU, codec and third-party IP with back-pressure, replacing DDR round trips.
+
+- Task-engine accelerators: Fixed-function face/object/voice engines running in parallel contexts beside the programmable fabric.
+
+- Multi-context scheduler (queue + arbiter): Native multi-task, multi-context support arbitrating task engines and user programs onto the fabric.
+
+- DMA / memory controller interface: Weight, descriptor and output traffic to system memory; bandwidth figures per configuration are unpublished.
+
+Primitive parameters beyond the published TOPS range and data formats are not published by VeriSilicon in these sources and are not invented here.
+
+#### Chiplet platform and GPGPU-AI, down to primitives
+
+Published parameters are interface standards and data formats; die-to-die link rates, FIFO depths and package parameters are not published.
+
+- Die-to-die PHY (UCIe-class interface IP): Serialised chiplet-to-chiplet links within the package; the analogue front end is the L4 exception below and no rate is published.
+
+- Link-layer FIFOs and credit counters: Flow control across the die boundary so a slow chiplet back-pressures its sender instead of dropping data.
+
+- GPGPU shader array: Programmable parallel compute tightly integrated with the dedicated AI accelerator at fine granularity.
+
+- Sparsity-aware tensor engine: Matrix acceleration that skips zero operands for transformer and MoE models, INT4/FP4 through FP64/TF32.
+
+- Memory controllers (HBM / LPDDR5X / 3D-stacked): High-bandwidth interfaces feeding compute; controller widths and rates per product are unpublished.
+
+- PCIe Gen5/Gen6 and CXL controllers: Multi-chip and multi-card scale-out and host attachment at the GPGPU-AI tier.
+
+- Interposer / package routing: Advanced-packaging wiring between chiplets; package type and bump pitch are unpublished.
+
+- Test and known-good-die structures: The DFT that chiplet delivery requires before assembly; specific structures are unpublished.
+
+No UCIe link rate, chiplet dimension or package specification is published in these sources; primitives are named by role.
+
+**Down to the gates (Level-4)**
+
+#### VIP9000 Tensor Processing Fabric, down to the gates
+
+Gate-level construction of the Level-3 primitives. Everything here is textbook-standard construction, labelled as such, not a claim about VeriSilicon's unpublished netlists.
+
+- MAC array: Textbook-standard: multiplier arrays (Booth-encoded partial products into Wallace/Dadda adder trees of full adders, each two half adders of XOR/AND/OR gates) feeding accumulator registers; INT8/INT16/FP16/BF16 modes share datapath muxes.
+
+- Data distributor: Textbook-standard: mux/demux trees and crossbar switch points built from transmission gates or NAND/NOR trees, steered by configuration registers.
+
+- Configurator and scheduler: Textbook-standard: FSM controllers and priority-encoder arbiters over request queues, built from NAND/NOR gates and D flip-flops (two cross-coupled latch stages each).
+
+- SRAM banks: Textbook-standard: 6T SRAM cells with row decoders, column muxes and sense amplifiers; bank count and depth are unpublished for VIP9000.
+
+- FLEXA FIFOs and credit counters: Textbook-standard: register/SRAM-array FIFOs with pointer counters and full/empty comparators; credit counters are up/down counters gating the sender.
+
+- Task engines: Textbook-standard: fixed-function datapaths of adder trees, comparators and pipeline registers; their internal structure is unpublished.
+
+- Pipeline registers: Textbook-standard: D flip-flop banks between distributor, compute and output stages.
+
+- Clock and power gating: Textbook-standard: AND/OR clock-gating cells and power switches per block; the always-on to datacenter span of the family implies aggressive gating, but no scheme is published.
+
+Textbook-standard only. VeriSilicon publishes no gate-level or transistor-level structure for VIP9000; nothing here is a chip fact.
+
+#### Chiplet platform and GPGPU-AI, down to the gates
+
+Gate-level construction of the Level-3 primitives, textbook-standard and labelled as such, with analogue exceptions stated plainly.
+
+- Die-to-die PHY: L4 exception: the analogue/mixed-signal front end (drivers, receivers, equalisation, PLLs) does not decompose into logic gates; only its digital link layer does, as FIFOs, counters and FSMs. No VeriSilicon PHY structure is published.
+
+- Link FIFOs and credit counters: Textbook-standard: SRAM/register FIFO arrays with pointer counters, full/empty comparators and credit up/down counters.
+
+- Shader array: Textbook-standard: FP/INT ALU lanes of adder trees and multiplier arrays, register files of multi-ported SRAM/latch cells, warp schedulers as priority encoders over ready queues.
+
+- Sparsity-aware tensor engine: Textbook-standard: zero-detect comparators gating operand muxes into MAC arrays, so skipped products never toggle the multipliers.
+
+- Memory and PCIe/CXL controllers: Textbook-standard digital controllers (FSMs, queue arbiters, CRC LFSRs) over analogue PHYs, which are the same L4 exception as the die-to-die PHY.
+
+- L3 cache (Vitality GPU, up to 32 MB): Textbook-standard: SRAM banks of 6T cells with tag CAM arrays (SRAM cell plus XOR match logic per bit) and way-select muxes; organisation beyond capacity is unpublished.
+
+- Framebuffer compression (DECNano 3.0, fixed 2:1): Textbook-standard: predictor subtractors, quantiser shifters and entropy coding FSMs in the memory path; the algorithm is unpublished.
+
+- Package routing: Not gates at all: interposer/package wiring is passive interconnect, stated plainly as the floor of this decomposition.
+
+Textbook-standard only, with analogue PHY and package exceptions. No gate-level structure is published by VeriSilicon for these products.
+
+**Key numbers**
+
+- Founded 2001, headquartered Shanghai, STAR Market 688521.SH; more than 2,000 employees and 9 design/R&D centres in the current company description (8 centres, more than 2,000 employees in June 2025)
+
+- Six processor-IP families (GPU, NPU, VPU, DSP, ISP, display) plus analog/mixed-signal/RF/interface IP: more than 1,400 (2022-2023 releases), more than 1,600 (June 2025), more than 1,700 (current description) — a growing count, date-stamped, not a contradiction
+
+- GPU: GCPrime 8/16/32 shader units; Arcturus GC8200/GC8400/GC8800/GC8800-MP4 128/256/512/2,048 shader units; Vitality GC9100UL-TC to GC9400L-TC 256-2,048 shader units, 1,024-8,192 FP32/16 operations per cycle, up to 32 MB L3, up to 128 cloud-gaming channels per core
+
+- GCNanoOptimaV (5 Nov 2026): 2.5D wearable GPU with hardware stroke and ellipse engines, mesh rendering to reduce on-chip SRAM, DECNano 3.0 at a fixed 2:1 compression ratio; no performance, power, area or node figures published
+
+- NPU: VIP9000 (7 Aug 2019, VIP V8) 0.5 TOPS to hundreds of TOPS, INT8/INT16/FP16/BF16 with native hybrid quantization; VIP9400 up to 200 TOPS, OpenCL 3.0 and OpenVX 1.2
+
+- VPU: VC9000 encode/decode to 8K at 120 fps including AV1 and HEVC, embedded RISC-V, multi-core scaling to 256 streams; VC9000D (15 Mar 2023) VVC/H.266 to 8K30 on 12 nm, 8K60/8K120 on more advanced nodes or multi-core
+
+- Shipments (vendor claims, date-stamped): GPU IP in nearly two billion chips (Apr 2024), over two billion (current history); NPU IP in over 100 million AI-enabled chips, 128 AI SoCs, 72 licensees (Feb 2024), nearly 200 million (current history)
+
+- Chiplet: joined UCIe consortium 2 Apr 2022, one of the first mainland-China enterprises to join; 12 nm SoC version of its high-end application-processor platform taped out and verified by then, chiplet version in progress; no UCIe link rate or chiplet part published
+
+- GPGPU-AI IP (9 Jun 2025): GPGPU plus integrated dedicated AI accelerator, INT4/8, FP4/8, BF16, FP16/32/64 and TF32, 3D-stacked memory, LPDDR5X and HBM interfaces, PCIe Gen5/Gen6 and CXL, multi-chip and multi-card scale-out; no TOPS, clock or node published
+
+- IPnest (Sep 2021 data, cited Apr 2022): 1st in mainland China and 7th worldwide among semiconductor IP suppliers
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: a camera-in-to-display-out pixel pipeline from one vendor, streamed block-to-block over FLEXA to cut DDR traffic; a configurable NPU fabric whose data distributor chases MAC utilisation across irregular filter shapes and mixed precisions; GPU cores spanning wearable 2.5D to 2,048-shader Vitality parts with tensor engines; and a delivery model, SiPaaS, that sells the same IP as licence, turnkey chip or chiplet. Limits and tradeoffs: as licensable IP, headline numbers are family ranges and vendor claims — TOPS without node, clock or efficiency, shipment counts without independent audit — and per-configuration internals (MAC counts, SRAM, link rates) are unpublished, so PPA comparisons against Arm, Imagination or in-house cores cannot be closed from public sources. Neutrality is also a constraint: VeriSilicon cannot sell a branded chip against its licensees, so its growth depends on customers' volumes and on chiplet industrialisation that was still in progress in its 2022 disclosure. Lineage: founded 2001 in Shanghai; ZSP DSP acquired from LSI Logic, Vivante GPU/vision acquired in the deal announced October 2015 and closed January 2016, Hantro video and ArcSoft imaging software folded in, ISP added, then NPU, display and FLEXA, STAR Market listing, UCIe membership in 2022, and the GPGPU-AI and Vitality lines aimed at AI PCs, cars and edge servers. Neighbours in the zoo are the Imagination PowerVR and Arm Mali GPU-IP entries, the Chips&Media WAVE codec-IP entry, and the CEVA NeuPro-M NPU-IP entry — the same licensable-core model in single families, where VeriSilicon's distinction is owning all of them plus the chiplet and turnkey layers. One-line summary: VeriSilicon is the IP-platform vendor that sells the whole pixel pipeline — GPU, NPU, VPU, ISP, DSP and display — as licences, turnkey chips and now chiplets.
+
+**Honesty / disputes**
+
+Honesty notes: this is an IP and platform entry, not a single chip; there is no VeriSilicon-branded die to specify, and family ranges (0.5 to hundreds of TOPS, 8 to 2,048 shader units) must not be read as one product's specification. Vendor shipment and ranking claims are date-stamped and unaudited. The analog-IP count grows across releases (1,400 to 1,600 to 1,700) and the processor-family count grows from five to six with display added; both are recorded as growth with dates, not contradictions. VC9000 8K120 and VC9000D 8K30-on-12 nm are reconciled by node and multi-core mode in the sources themselves. The Arcturus table on the GPU page repeats an NN Acceleration row whose values equal the shader-unit counts; that row is treated as a table error and no NN figure is taken from it. No UCIe link rate, chiplet part, MAC count, SRAM size or efficiency figure is published in these sources, so none is stated. Level-4 content is textbook-standard construction with analogue PHY and package exceptions, never chip facts.
+
+**Fact records**
+
+46 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 41, 'unverifiable': 2}); facts 65513 -> 65559
+
+### Arteris — The Commercial NoC: FlexNoC 5, Ncore Coherency and FlexGen Automation (founded 2004; Ncore 2016; FlexNoC 5 2023; FlexGen 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Arteris, founded in 2004 by the company's own account and listed on Nasdaq as AIP since 2021, sells the wiring plan of other companies' chips: licensable network-on-chip (NoC) interconnect IP plus the SoC integration-automation software that assembles a chip around it. The non-coherent family is FlexWay for entry designs, FlexNoC 5 (2023) as the physically aware mainstream fabric, and FlexGen (2025), which automates topology generation on top of the FlexNoC 5 component library; the coherent family is Ncore (2016), a distributed cache-coherency engine for Arm CHI/ACE and RISC-V agents; CodaCache adds a standalone last-level cache, and Magillem (acquired 2020) supplies IP-XACT packaging, connectivity assembly and register/HSI generation. Arteris says FlexNoC has shipped in more than 3 billion devices and its technology overall in more than 4 billion chips and chiplets (2026 overview), with 5 to 20 NoC IPs in an average SoC or die. The newest step extends the same fabric across die boundaries: FlexGen Multi-Die and Ncore Multi-Die carry NoC semantics, QoS and coherency over UCIe die-to-die links instead of collapsing the chiplet boundary into a plain bus.
+
+Why it matters: interconnect is where modern SoCs quietly spend their budget. Arteris puts NoC infrastructure at 10-13% of total silicon area and 5-20 NoCs per SoC or die, so topology, wire length, QoS and timing closure of the fabric decide whether the processors it connects ever see their theoretical bandwidth. Arteris is the reference case for commercializing that problem: instead of each team hand-building crossbars and bus bridges, the fabric is generated from endpoint requirements, physically aware of the floorplan, and increasingly generated automatically by FlexGen. The same entry also shows the boundary of the model: a generated fabric is only as good as its traffic assumptions, and coherency, safety and chiplet links each reintroduce complexity the packet fabric was meant to hide.
+
+**Building blocks**
+
+- FlexNoC 5 / FlexWay non-coherent fabric: The generated packet network for non-coherent traffic. NIUs adapt AXI, AHB, APB, OCP, PIF, ACE-Lite and AMBA 5 DVM v8.1 endpoints to a topology of switches, FIFOs, width/clock converters, asynchronous bridges, virtual-channel links and broadcast/multicast stations, in tree, ring, mesh (XL/2XL options) or custom shapes. QoS bandwidth regulation and latency control, native and user-defined firewalls, multi-domain clock/power/voltage support and unit-level clock gating are fabric services, not endpoint afterthoughts. FlexWay is the cost-optimized subset for MCU/IoT-scale designs (up to 50 NIUs class); FlexNoC scales to 1000 NIUs with the XL option, 1024-bit data buses and 512 pending transactions.
+
+- FlexGen topology automation (and FlexGen Multi-Die): The compiler layer over the FlexNoC 5 component library: given endpoints, traffic requirements and physical constraints, FlexGen generates and refines an optimized topology minimizing wire length, automating pipeline insertion and timing-closure assistance that manual flows iterate by hand. Arteris claims up to 10x productivity, up to 30% wire-length and up to 10% latency reduction versus expert manual implementations, with manual adjustments reduced by over 90%. FlexGen adds the 2XL tier (2000 NIUs, 2048-bit buses, 1024 pending transactions) and, as FlexGen Multi-Die (2026), a die-to-die controller that carries NoC transactions bidirectionally over a single UCIe PHY with virtual channels and QoS preserved across the boundary.
+
+- Ncore coherent interconnect: The cache-coherency engine, launched in 2016 and now in its Ncore 3 generation. Distributed home nodes and configurable snoop filters (up to 16) track line ownership so snoops go only to agents that hold a copy; proxy caches (up to 8 MB per I/O initiator port) let non-coherent I/O agents participate; an optional integrated last-level cache cuts DRAM traffic. It speaks Arm CHI-E/CHI-B, ACE and ACE-Lite for coherent agents and AXI for non-coherent ones, so Arm, RISC-V and custom processors share one coherent domain, and it pairs with FlexNoC/FlexGen for rest-of-SoC traffic. Published envelope: up to 16 coherent agents and 26 total request agents per instance, 128/256-bit links, mesh topology with automated generation and tiling, and multi-die coherency across up to four chiplets over UCIe 1.1 at up to 256 GB/s aggregate.
+
+- CodaCache standalone last-level cache: A configurable, non-coherent LLC that drops onto any AXI port without requiring Arteris interconnect: up to 8 MB per AXI port, 2-16 way associativity, 128/256/512/1024-bit data widths, 64-512-byte lines, ECC and parity, and a partition option that turns some or all of the RAM into scratchpad for deterministic data. Architecturally it is the locality lever for the fabric: capturing high-reuse data on chip reduces both DRAM bandwidth demand and the latency the NoC must hide, which is why Arteris integrates it with FlexNoC/FlexGen tiling for accelerator arrays.
+
+- Magillem Connectivity and Packaging: The IP-XACT (IEEE 1685) assembly layer acquired with Magillem in 2020. Packaging captures legacy and new IP into machine-readable IP-XACT descriptions (2009/2014/2022 versions, with a checker suite for syntax, structure and semantics); Connectivity automates SoC assembly and interconnect generation from those descriptions, including rule-based connection, memory-map consistency and generation of the views and scripts downstream EDA tools consume. This is what lets a generated NoC and a hundred third-party blocks be integrated by construction rather than by spreadsheet.
+
+- Magillem Registers / CSRCompiler: The hardware/software-interface generator, strengthened by the Semifore acquisition: a single-source register specification compiles to synthesizable RTL register banks, documentation, firmware headers and verification views, with over 1,000 semantic and syntactic checks, IEEE 1685-2022 IP-XACT and SystemRDL 2.0 support, and capacity for millions of registers in multi-die designs. Arteris claims a 35% HSI development-time reduction versus in-house/manual flows and up to 3x faster compilation than Magillem 5. Registers are the control-plane counterpart of the NoC data plane: the fabric moves data, the register map is how software configures everything the fabric connects.
+
+- Resilience, firewall, debug and security assurance: The trust layer options across the portfolio: ISO 26262 functional-safety packages up to ASIL D (hardware data-protection mechanisms, FMEDA documentation, safety manuals) for FlexNoC/FlexGen/FlexWay, Ncore and CodaCache; a reliability option for enterprise/industrial data protection; native and user-defined transaction firewalls enforcing address/data protection in the fabric; in-silicon debug via a 128-bit ATB trace interface with timestamps on FlexNoC 5 and transaction tracing/performance monitoring on Ncore; and, since the 2026 Cycuity acquisition, Radix hardware-security assurance (static analysis, simulation and emulation) that checks the assembled design for vulnerabilities before tapeout.
+
+- Multi-die extension over UCIe: The chiplet-boundary block: FlexGen Multi-Die for non-coherent AI/HPC fabrics and Ncore Multi-Die for coherent compute extend NoC connectivity transparently across die-to-die links so multiple dies operate as one architecture. The mechanisms that matter are semantic preservation (QoS controls, interrupts, wake-up flags and observability survive the crossing instead of being flattened into a bus protocol), virtual-channel links that multiplex limited chiplet I/O, and bidirectional transactions over a single UCIe PHY for up to 50% PHY area, power and I/O savings by Arteris's claim. Magillem integration automation and Cycuity assurance complete the multi-die portfolio.
+
+**The piece that makes it special**
+
+The piece that makes Arteris special is that the interconnect is generated, not drawn — and generated with the floorplan in the loop. A conventional bus or crossbar is a fixed structure the SoC must fit around; a FlexNoC instance is synthesized from endpoint protocols, bandwidth and latency targets, power domains and physical placement, and FlexGen automates that synthesis so topology, pipeline insertion and wire-length optimization happen before place-and-route rather than as repair iterations after it. Ncore applies the same generated-fabric idea to coherency, with snoop-filter and home-node placement as configuration choices instead of a fixed central directory. Everything else in the portfolio — CodaCache locality, Magillem assembly, safety options, UCIe extension — exists to protect that central bet: that data movement, at 10-13% of silicon and 5-20 fabrics per chip, is a compilation problem, and the winner is whoever compiles it best.
+
+**The architecture**
+
+The architecture is a generated packet network with two coherency regimes. Non-coherent traffic enters through NIUs that translate bus protocols (AXI, AHB, APB, OCP, PIF, ACE-Lite, AMBA 5 DVM) into addressed packets routed over tree, ring, mesh or custom topologies built from switches, FIFOs, width and clock converters, asynchronous bridges, virtual-channel links and broadcast/multicast stations; QoS arbiters regulate bandwidth and latency per initiator, firewalls check transactions in flight, and unit-level clock gating plus multi-domain clock/power/voltage support let the fabric span power islands. Coherent traffic runs on Ncore, where home nodes and configurable snoop filters track which agents hold each line, proxy caches give I/O initiators a local coherent foothold, and an optional last-level cache (or standalone CodaCache on the non-coherent side) cuts DRAM traffic. FlexGen closes the loop at design time: given endpoints, bandwidth/latency targets and a floorplan, it generates a topology minimizing wire length, inserts pipelines for timing, and emits the RTL plus Magillem IP-XACT views so the rest of the SoC assembles around it. Multi-die variants serialize the same packet semantics over UCIe, preserving QoS and observability across the die boundary.
+
+**How work flows through it**
+
+- Specify the endpoints: The SoC team declares initiators and targets with their protocols (AXI/ACE-Lite/CHI and friends), bandwidth and latency requirements, QoS classes, clock/power/voltage domains and floorplan positions; Magillem Packaging captures each block as IP-XACT so the specification is machine-checkable.
+
+- Generate the topology: FlexGen (or a designer driving FlexNoC directly) chooses tree/ring/mesh/custom structure, NIU and switch placement, link widths, virtual channels and pipeline stages to minimize wire length while meeting bandwidth and latency targets, with tiling for repeated accelerator arrays.
+
+- Converge physically: Physical awareness visualizes the topology on the 2D floorplan and assists timing closure automatically, separating fabric modules to cut routing congestion; the output is RTL plus constraints ready for synthesis and place-and-route, which Arteris claims converges up to 5x faster than manual iteration.
+
+- Assemble and verify the SoC: Magillem Connectivity wires the fabric to every IP block by rule, Magillem Registers generates the register banks and software views from one source, and simulation/UVM verification, safety FMEDA and Cycuity security checks run against the assembled design.
+
+- Move data in silicon: In operation, NIUs packetize transactions, QoS arbiters regulate bandwidth and latency under load, firewalls police address ranges, Ncore home nodes and snoop filters keep caches coherent, and CodaCache absorbs reuse before traffic reaches DRAM.
+
+- Extend across dies: When the design outgrows one die, FlexGen Multi-Die / Ncore Multi-Die serialize the same packet and coherency semantics over UCIe links, preserving QoS and observability so the chiplet boundary does not become a second, dumber interconnect.
+
+**Inside the signature blocks (Level-2)**
+
+#### FlexNoC 5 / FlexGen fabric — NIUs, switches, QoS and physical awareness
+
+**Internal organisation:** Internal organisation, as published: network interface units terminate each endpoint protocol and packetize transactions; a generated network of switches routes packets over links that may be widened/narrowed by converters, crossed between clock domains by asynchronous bridges, and multiplexed by virtual-channel links so one physical link carries several logical traffic classes without head-of-line blocking. Broadcast/multicast stations and write-broadcast stations handle fan-out traffic; a memory reorder buffer option prevents ordering rules from serializing concurrent memory-channel reads. QoS is implemented as bandwidth regulation and latency control at arbiters along the path, firewalls check address/data protection per transaction, and unit-level clock gating plus multi-domain support let idle fabric segments stop clocking. Above the RTL sits the generator: FlexGen's automation chooses topology and pipeline placement against the floorplan, which is the part Arteris actually differentiates. Arteris does not publish switch radix, FIFO depths, packet format or arbitration policy internals; those are configuration- and license-specific, and this entry does not invent them.
+
+**Trace:**  1. Packetize:: the tile's NIU accepts the AXI burst, checks it against firewall rules, tags it with its QoS class and chops it into fabric packets sized to the link width. 2. Arbitrate and route:: at each switch the packet contends with display, CPU and I/O traffic; QoS regulation guarantees the NPU its bandwidth share while latency control protects interactive initiators, and virtual channels keep a stalled class from blocking the others. 3. Cross domains:: if the path crosses a clock or power boundary, an asynchronous bridge or converter re-times and possibly re-widths the packet; pipeline registers inserted for timing add fixed latency the generator already accounted for. 4. Reorder and deliver:: at the memory side, the reorder buffer lets concurrent channel reads complete out of order without violating AXI ordering rules, and the target NIU reassembles the burst for the memory controller; the response retraces the fabric under the same QoS class.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the shared-bus/crossbar wall — wire count, arbitration contention and timing closure on a fixed structure that cannot match a heterogeneous floorplan. Bottleneck created: the fabric itself becomes a designed system whose quality depends on traffic assumptions; mis-specified bandwidth or QoS classes bake congestion into silicon, packetization adds latency versus a direct crossbar for small transfers, and at 10-13% of die area the NoC competes with the compute it feeds. Physical awareness moves the fight earlier but does not remove it: a generated topology is only as physical as the floorplan it was generated against.
+
+**Governing numbers:** Governing numbers (published): up to 50 / 200 / 1000 (XL) / 2000 (2XL, FlexGen tiers) NIUs per die or chiplet; data bus up to 1024 bits (XL) and 2048 bits (2XL); 512 / 1024 pending transactions; tiling up to 1024 tiles; protocols ACE-Lite, AXI, AHB, APB, OCP, PIF, AMBA 5 DVM v8.1; ATB 128-bit debug trace with timestamps. Vendor outcome claims: FlexNoC 5 up to 5x faster physical convergence; FlexGen up to 10x productivity, up to 30% wire-length reduction, up to 10% latency reduction. Switch radix, FIFO depths, per-hop latency and packet format are not published.
+
+**Sources:** Sources: Arteris FlexNoC 5 datasheet (Rev 09/26); Non-Coherent NoC IP product family page; FlexNoC 5 launch release, 22 Feb 2023; FlexGen launch release, 18 Feb 2025.
+
+#### Ncore — home nodes, snoop filters, proxy caches and coherent mesh
+
+**Internal organisation:** Internal organisation, as published: coherent agent ports (CHI-E/CHI-B, ACE) and I/O-coherent ports (ACE-Lite, AXI) attach to a distributed coherency engine rather than a single central directory. Home nodes own address ranges and serialize conflicting requests; configurable snoop filters (up to 16) record which agents may hold each line so coherence traffic is directed instead of broadcast; proxy caches (up to 8 MB per I/O initiator port) give non-coherent initiators a local cache that participates in coherency on their behalf; an optional integrated last-level cache and QoS-aware arbitration complete the datapath. The fabric under the coherency logic is a generated mesh with repeatable tiling, 128/256-bit links and multiple clock domains, and link-proxy structures extend the coherent domain across UCIe to other dies. Exact directory organization, snoop-filter associativity, home-node count per configuration and coherency-state encoding are not published; the CHI/ACE protocol state machines themselves are Arm-defined, not Arteris inventions.
+
+**Trace:**  1. Request:: the core issues a CHI read; the request routes over the mesh to the home node owning that address range. 2. Filter and snoop:: the home node consults the snoop filter, which names only the agents that may hold the line — say one Arm cluster — and sends a directed snoop there instead of broadcasting to all 16 agents. 3. Data return:: the holder returns the line (downgrading its state as the protocol requires) or the home node fetches from the last-level cache / memory if no agent holds it; QoS arbitration keeps the snoop response from queueing behind bulk DMA. 4. Record:: the snoop filter and directory state are updated to record the new sharer, so the next access to that line snoops exactly the right set; an I/O device touching the same buffer would go through its proxy cache and join the same protocol.
+
+**Bottleneck relieved / created:** Bottleneck relieved: broadcast snooping and centralized-directory serialization, which make coherency traffic grow with agent count and punish heterogeneous designs where accelerators sit outside the coherent domain. Bottleneck created: directory and snoop-filter state becomes critical-path storage whose capacity and placement bound scalability (16 coherent / 26 request agents per instance is the published envelope), proxy caches add a second coherence participant to verify, and multi-die coherency puts UCIe link latency inside the cache-miss path. Safety certification (ISO 26262 ASIL B/D) further constrains how freely the coherency logic can be reconfigured per design.
+
+**Governing numbers:** Governing numbers (published): up to 16 coherent agents and 26 total request agents per instance; up to 16 configurable snoop filters; proxy caches up to 8 MB per I/O initiator port; data-path link widths 128 and 256 bits; multi-die coherency across up to four chiplets over UCIe 1.1 with up to 256 GB/s through multiple 64 GB/s links; protocols CHI-E, CHI-B, ACE, ACE-Lite, AXI. Directory size, filter associativity, miss latency and snoop bandwidth are not published.
+
+**Sources:** Sources: Arteris Ncore datasheet (Rev 06/26); Ncore guide (Rev 01/26); Ncore expansion release, 13 Mar 2024; Ncore 1.5 launch release, 24 May 2016.
+
+**Down to the primitives (Level-3)**
+
+#### FlexNoC 5 / FlexGen fabric, down to primitives
+
+The generated fabric decomposes into the standard packet-network primitives; Arteris publishes the component list (switches, FIFOs, converters, VC-links, async bridges, broadcast/multicast) and the envelope numbers, but not per-instance depths or radices, so parameters below are the published envelope or explicitly unpublished.
+
+- NIU packetizer / depacketizer FSMs: Per-endpoint controllers that translate AXI/AHB/APB/ACE-Lite channel handshakes into fabric packets and back, enforcing ordering and firewall checks at ingress. Count scales with NIUs (up to 2000 in 2XL tiers); packet format and queue depths are not published.
+
+- Switch crossbars with arbiters: The routing core of each switch: input queues contend for output ports under QoS-aware arbitration (bandwidth regulation plus latency control). Radix is topology-dependent and not published; the arbiter policy internals are not published.
+
+- FIFOs / packet queues: Buffering at NIUs, switch inputs and virtual-channel links absorbs burstiness and decouples arbitration from link timing. Named in the datasheet component list; depths are configuration-specific and not published.
+
+- Virtual-channel muxes/demuxes: VC-links multiplex several logical channels over one physical link so a blocked traffic class does not stall others, and demultiplex at the far end. Channel count per link is not published.
+
+- Width and clock converters: Gearbox mux/demux structures that adapt between endpoint widths and fabric link widths (up to 1024/2048-bit buses in XL/2XL tiers) and between clock domains, with FIFO-based rate matching.
+
+- Asynchronous bridges / synchronizers: Source-synchronous async bridges cross clock and power domains using synchronizer flops and pointer synchronization for their FIFOs, letting fabric segments live in different voltage/frequency islands.
+
+- Credit counters and QoS regulators: Flow-control credits bound in-flight packets per link (the 512/1024 pending-transaction envelope is the system-level view); QoS counters/token regulators meter each initiator's bandwidth and latency class at arbiters. Counter widths are not published.
+
+- Address comparators (firewall / decode): Range comparators check each transaction against native and user-defined firewall rules and decode target addresses for routing. Rule count and decode structure (CAM versus comparator tree) are not published, so no CAM is claimed.
+
+FlexGen and Magillem are design-time software: they generate these primitives but contain none themselves, and no gate-level decomposition applies to them. That distinction — generated RTL versus the generator — is the honest Level-3 boundary for this entry.
+
+#### Ncore coherency engine, down to primitives
+
+Ncore's primitives are directory storage, tag comparison and transaction control wrapped around a packet fabric; published parameters are the agent/filter/proxy-cache envelope, while directory geometry is not disclosed.
+
+- Directory / snoop-filter SRAM banks: Tag-and-state arrays recording which agents may hold each line, organized as up to 16 configurable snoop filters. Capacity, associativity and banking are not published.
+
+- Tag comparators: Parallel comparators match incoming addresses against directory/filter entries to decide directed snoops versus memory fetch. Comparator count follows filter geometry, which is not published.
+
+- Proxy-cache SRAM banks: Data and tag arrays for the per-I/O-port proxy caches, up to 8 MB per I/O initiator port, with ECC/parity protection in the safety configurations. Line size and associativity for proxy caches are not published (CodaCache's published geometry is a different product).
+
+- Coherency FSM controllers (home nodes): Per-address-range state machines that serialize conflicting requests, issue snoops, collect responses and update directory state, implementing Arm CHI/ACE protocol flows. State encoding is protocol-defined; Arteris-specific microarchitecture is not published.
+
+- Transaction queues (FIFOs): Request, snoop and response queues at home nodes and agent ports decouple mesh transport from coherency processing and absorb snoop bursts. Depths are not published.
+
+- QoS arbiters / priority encoders: Arbitration that prioritizes snoop responses and latency-critical coherent traffic over bulk transfers, with bandwidth allocation per agent class. Policy parameters are not published.
+
+- Credit counters (mesh and UCIe links): Link-level flow control on 128/256-bit mesh links and on the UCIe die-to-die links (up to 256 GB/s aggregate in the multi-die guide figures). Credit counts are not published.
+
+- Data-path muxes (128/256-bit): Wide mux/demux structures steering cache-line data between agent ports, home nodes, proxy caches, last-level cache and memory ports at the published 128/256-bit link widths.
+
+The UCIe PHY at the die boundary is analogue/mixed-signal and outside gate decomposition; Ncore's digital link-proxy logic above it decomposes as queues, credits and muxes as listed. Directory and filter geometries remain unpublished and are not estimated here.
+
+**Down to the gates (Level-4)**
+
+#### FlexNoC 5 / FlexGen fabric, down to the gates
+
+Textbook-standard gate construction for the fabric primitives; Arteris publishes no netlist, cell library or transistor counts for any FlexNoC/FlexGen instance, and every generated instance differs, so nothing below is a fact about a specific chip.
+
+- FIFO / packet queue: Textbook-standard: a register array or SRAM bank plus write/read pointer counters (binary or Gray-coded) and full/empty comparators (XOR/AND equality trees); each storage bit is a D flip-flop (two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) or a 6T SRAM cell.
+
+- Crossbar switch: Textbook-standard: per-output mux trees (transmission-gate muxes at 2 transistors per input leg, or NAND/NOR selector trees) driven by arbiter grant lines; a W-bit, R-input crossbar is R mux trees of W one-bit muxes.
+
+- Arbiter / priority encoder: Textbook-standard: request-mask registers (flip-flops), a priority-encoder tree of AND/OR/NOT gates producing one-hot grants, and QoS counter comparators (subtractor/XOR equality) gating eligibility.
+
+- Width converter (gearbox): Textbook-standard: shift-register stages of flip-flops with mux-selected taps, or a small FIFO with asymmetric write/read widths; control is a modulo counter (adder plus comparator) tracking phase.
+
+- Asynchronous bridge synchronizer: Textbook-standard: two-flop synchronizer chains per control signal (each flop two latch stages) and Gray-code pointer counters whose bits change one at a time, with XOR-tree full/empty comparison in each clock domain.
+
+- Credit counter: Textbook-standard: an up/down counter (full-adder chain: XOR/AND/OR per bit) with zero/max comparators; decrement on packet launch, increment on credit return, stall logic as AND of comparator outputs.
+
+- Firewall address comparator: Textbook-standard: per-rule range checks as subtractor/comparator trees over address bits (full adders of XOR/AND/OR gates), AND-reduced across rules into allow/deny.
+
+- Pipeline register / clock-gating cell: Textbook-standard: banks of D flip-flops on long links, with integrated clock-gating cells (latch plus AND gate) per unit for the published unit-level clock gating; clock tree buffers and level shifters between voltage domains are library cells, not logic.
+
+Level-4 exception stated plainly: FlexGen topology generation and Magillem assembly are software and have no gates; the fabric RTL they emit decomposes as above, but the actual gate count of any customer instance is unpublished and instance-specific.
+
+#### Ncore coherency engine, down to the gates
+
+Textbook-standard construction for directory, cache and controller primitives; Ncore's actual cell-level implementation is unpublished, and the CHI/ACE protocol logic is defined by Arm specifications rather than by Arteris gate choices.
+
+- Directory / snoop-filter SRAM bank: Textbook-standard: 6T SRAM cells (cross-coupled inverters plus two access transistors) with row decoder (AND/NAND decode tree), column muxes (transmission gates) and sense amplifiers (cross-coupled inverter pairs with precharge).
+
+- Tag comparator array: Textbook-standard: per-entry XOR gates per tag bit feeding a NOR/AND reduction tree for match, replicated across ways; valid/state bits are flip-flops or SRAM cells gated into the match.
+
+- Proxy-cache data array with ECC: Textbook-standard: SRAM banks as above plus ECC encode/decode as XOR parity trees (generator matrix) and syndrome comparators; correction muxes select flipped bits on single-bit errors.
+
+- Coherency FSM controller: Textbook-standard: state register (flip-flops, one-hot or binary encoded), next-state logic as NAND/NOR/AND-OR gate networks from protocol transition tables, and output decode gates driving snoop/response issue.
+
+- Transaction FIFO: Textbook-standard: register/SRAM array with pointer counters and full/empty comparators, as in the fabric queues; head-of-queue fields feed the FSM combinationally through muxes.
+
+- Priority arbiter: Textbook-standard: mask flip-flops plus priority-encoder AND/OR tree producing one-hot grants, with age/QoS counters (adder chains) breaking ties toward latency-critical traffic.
+
+- Credit counter (mesh/UCIe): Textbook-standard: up/down adder-chain counter with zero comparator gating packet launch; the UCIe PHY below the digital link logic is analogue and does not decompose into gates.
+
+- 128/256-bit data mux: Textbook-standard: per-bit transmission-gate or NAND/NOR mux trees replicated across the bus width; a 256-bit 4:1 mux is 256 one-bit 4:1 muxes sharing select decode.
+
+No transistor counts are claimed for Ncore itself: directory capacity and filter geometry are unpublished, so even textbook cell counts cannot be multiplied into a chip total. The decomposition stops at the transistor, per the Level-4 standard; below that is device physics.
+
+**Key numbers**
+
+- Founded 2004 (company account; some secondary sources say 2003); Nasdaq AIP since 2021; HQ Campbell, California
+
+- FlexNoC shipped in more than 3 billion devices (FlexNoC 5 datasheet, Rev 09/26); Arteris technology in more than 4 billion chips and chiplets (2026 overview) — vendor claims, date-stamped
+
+- 5-20 NoC IPs per average SoC or die; NoC infrastructure 10-13% of silicon area (Arteris figures)
+
+- Non-coherent scale: up to 50 NIUs (FlexWay class), 200, 1000 (XL option), 2000 NIUs (FlexGen/FlexGen Multi-Die 2XL option) per die or chiplet
+
+- Data bus up to 1024 bits (XL) and 2048 bits (2XL); 512 / 1024 pending transactions; NoC tiling up to 1024 tiles
+
+- FlexNoC 5 (22 Feb 2023): physical awareness, up to 5x faster physical convergence claim; AMBA 5 and IEEE 1685 IP-XACT support
+
+- FlexGen (18 Feb 2025): up to 10x productivity, up to 30% wire-length reduction, up to 10% latency reduction claims; manual adjustments reduced by over 90%
+
+- Ncore: up to 16 coherent agents and 26 total request agents per instance; up to 16 snoop filters; proxy caches up to 8 MB per I/O initiator port; 128/256-bit data-path links
+
+- Ncore multi-die: coherent scaling across up to four chiplets over UCIe 1.1, up to 256 GB/s via multiple 64 GB/s links (vendor guide)
+
+- CodaCache: up to 8 MB per AXI port, 2-16 ways, 128/256/512/1024-bit data widths, 64/128/256/512-byte lines, scratchpad partition option
+
+- FlexGen Multi-Die (15 Sept 2026): bidirectional transactions over a single UCIe PHY, up to 50% PHY area/power/I/O reduction claim
+
+- Safety: ISO 26262 up to ASIL D options across FlexNoC/FlexGen/FlexWay, Ncore and CodaCache; ATB 128-bit in-silicon debug with timestamps on FlexNoC 5
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) interconnect as a generated, physically aware fabric rather than a fixed bus — topology, pipelining and wire length optimized per floorplan; (2) automation of that generation (FlexGen) so NoC expertise becomes a tool property, with Magillem IP-XACT assembly closing the integration loop; (3) distributed, configurable coherency (Ncore home nodes, snoop filters, proxy caches) that admits accelerators and I/O into the coherent domain instead of a CPU-only club; (4) semantic preservation across chiplets, carrying QoS/coherency over UCIe instead of flattening the die boundary. Limits and tradeoffs: a generated fabric bakes in traffic assumptions and costs packetization latency and 10-13% of die area; vendor outcome claims (10x productivity, 30% wire length, 5x convergence) are best-case figures against manual baselines Arteris chooses; coherency scale per instance (16 coherent agents) is modest next to Arm CMN-class meshes, so large coherent systems compose instances or look elsewhere; and licensing a critical fabric concentrates schedule risk in one vendor's roadmap and support. Lineage: founded 2004 as a commercial NoC pioneer when buses still ruled, FlexNoC through the mobile SoC era, Ncore coherency in 2016, CodaCache locality in 2018, Magillem assembly in 2020, Nasdaq listing in 2021, FlexNoC 5 physical awareness in 2023, FlexGen automation in 2025, multi-die extension and Cycuity security assurance in 2026. One-line summary: Arteris turned the SoC's wiring into a compiled, physically aware packet fabric — and now compiles it automatically and stretches it across chiplets.
+
+**Honesty / disputes**
+
+Honesty / disputes: founding year is 2004 in Arteris's own materials but 2003 in some secondary and filing-derived sources; this entry uses the company's 2004 and records the disagreement. Semifore acquisition is dated 2022 in the 2026 overview and 2023 on the About timeline; both are recorded, neither is silently preferred in the text beyond naming the acquisition. Shipment and scale figures are vendor claims with dates attached: FlexNoC in more than 3 billion devices (datasheet Rev 09/26), Arteris technology in more than 4 billion chips and chiplets and 975+ design starts (2026 overview), versus surpassing 1,000 customer design starts in the 2026 About timeline — consistent as dated growth, not as a single number. Productivity/wire-length/latency/convergence percentages are Arteris claims against manual baselines, recorded as claims. No switch radix, FIFO depth, directory geometry, packet format or per-hop latency is published, and none is stated; Level-3/4 decompositions are labelled textbook-standard where they go beyond the published component list. The claim to have pioneered commercial NoC IP is the company's own framing and is attributed as such.
+
+**Fact records**
+
+46 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 41, 'unverifiable': 2}); facts 65559->65605
