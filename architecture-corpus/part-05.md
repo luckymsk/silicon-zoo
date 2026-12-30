@@ -45154,3 +45154,4914 @@ Honesty / disputes: founding year is 2004 in Arteris's own materials but 2003 in
 **Fact records**
 
 46 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 41, 'unverifiable': 2}); facts 65559->65605
+
+### Alphawave Semi — DSP-Based SerDes and Chiplet Connectivity IP: ZeusCORE, AresCORE UCIe and AlphaCHIP (founded 2017; OpenFive and Banias 2022; Qualcomm acquisition 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Alphawave Semi (founded in Toronto in 2017 as Alphawave IP; listed in London as AWE from 2021; acquired by Qualcomm, completed 18 December 2025) built its architecture around one bet: that the hard part of a modern chip is no longer computing but moving data, and that the circuits which move it — serializer/deserializers (SerDes), die-to-die links, memory interfaces — are best built as DSP-heavy mixed-signal IP that can be licensed, bundled into subsystems, hardened into chiplets, or delivered as whole custom silicon. Its multi-standard SerDes PHY IP spans 1 to 224 Gbps across more than 30 protocols (Siemens OEM description, 2025); ZeusCORE XLR is the 1-112 Gbps NRZ/PAM4 flagship brought up on TSMC 3 nm in 2023; AresCORE is the UCIe die-to-die PHY (24 Gbps per lane and under 0.3 pJ/bit in the 2023 3 nm tapeout, 64G third-generation UCIe in the 2025 AI platform); AlphaCHIP packages the same blocks as I/O, memory and compute chiplets; and the Cu-Wave / O-Wave / Co-Wave DSP products (2025) sell the SerDes core as standalone silicon for active copper cables and optical transceivers. Two 2022 acquisitions supplied the vertical integration: OpenFive (custom-silicon design team and SoC IP, US$210m) and Banias Labs (coherent optical DSP, about US$240m).
+
+Why it matters: Alphawave is the clearest case study of connectivity becoming the product. As AI clusters scale, bandwidth per watt and beachfront density at the package edge decide system cost, and Alphawave's numbers are quoted in exactly those units: terabits per second per millimetre of beachfront, picojoules per bit on the die-to-die link, gigabits per lane. Its trajectory — pure IP licensing, then subsystems, then chiplets and custom silicon, then standard DSP products, then acquisition by Qualcomm to pair with Oryon CPUs and Hexagon NPUs — maps the industry's shift from selling cores to selling data movement. It also shows the risk: a connectivity specialist must re-win its socket at every process node and every standard revision, against Synopsys, Cadence and in-house hyperscaler teams.
+
+**Building blocks**
+
+- Multi-standard DSP-based SerDes PHY (ZeusCORE family): The foundation block: a configurable serializer/deserializer lane whose receiver leans on digital signal processing — Alphawave's recurring phrase is DSP-based SerDes — to recover NRZ and PAM4 symbols across many standards from one design. ZeusCORE XLR (Extra-Long-Reach) is the documented flagship: 1-112 Gbps NRZ/PAM4, described in April 2023 as the highest-performance SerDes in the portfolio, brought up as the first connectivity silicon platform on TSMC 3 nm with a live 112G Ethernet and PCIe 6.0 demonstration. The wider PHY portfolio reaches 224 Gbps and more than 30 protocols (Siemens, 2025). One lane, many standards is the economic point: a customer licenses a beachfront and configures protocols, instead of integrating a different PHY per interface.
+
+- AresCORE UCIe die-to-die PHY and adapter: The chiplet link: an electrical PHY for Universal Chiplet Interconnect Express connecting dies in the same package, plus a die-to-die adapter for management control and parameter negotiation between vendors' chiplets. The July 2023 TSMC 3 nm tapeout ran 24 Gbps per lane — Alphawave said it was first to announce that rate — for 7.9 Tbps per millimetre of beachfront at under 0.3 pJ/bit, supporting both UCIe-Advanced and UCIe-Standard packages (CoWoS, InFO, organic substrates). By April 2025 the AI platform quotes 64G third-generation UCIe below 1 pJ/bit. Above the PHY, GammaCORE (streaming), PiCORE (PCIe) and KappaCORE (CXL) controllers complete the UCIe protocol stack.
+
+- HBM memory subsystem (PHY plus controller): The memory-facing block: HBM3 PHY IP targeting up to 8.6 Gbps across 16 channels, sold as complete subsystem solutions integrating the PHY with a versatile, JEDEC-compliant, highly configurable HBM controller that can be tuned for application-specific AI and HPC workloads. The HBM3 and UCIe PHYs taped out together on TSMC 3 nm in July 2023 — deliberately, since an AI accelerator chiplet needs both its memory wall and its die-to-die wall solved by the same vendor. The Siemens-offered controller portfolio extends this to HBM3E memory controllers.
+
+- Controller and subsystem layer: The protocol brains above the PHYs: MultiChannel/MultiRate Ethernet, PCIe, PCIe/CXL combo, D2D streaming and HBM3E controllers, offered individually or pre-integrated with PHY IP as subsystem platforms. This layer is what turns a lane into an interface: PCS/FEC and MAC termination for Ethernet, data-link and transaction layers for PCIe/CXL, scheduling and refresh for HBM. Alphawave's 2025 AI platform pushes the same layer into new fabrics — 800G/1.6T UALink and Ultra Ethernet (UEC) controllers — so the subsystem, not the raw lane, is the unit hyperscalers integrate.
+
+- AlphaCHIP chiplets (I/O, memory, compute): The IP hardened into known-good die. The AlphaCHIP-IO brief describes a 1.6 Tbps multi-standard, multi-protocol I/O chiplet: Ethernet, PCIe Gen 6 and CXL off-package at up to 106.25 Gbps per I/O, Ethernet PCS/FEC and MAC termination, PCIe/CXL data-link and transaction termination, and two independent 1 Tbps UCIe links (x32 standard-package modules, advanced package available) facing the compute tile, connected by Alphawave's streaming protocol. The 2023 platform description adds memory and compute chiplets alongside I/O, so a customer can disaggregate I/O from its compute die, shrink the expensive leading-edge die, and adjust I/O lane count per product without taping out multiple SoCs.
+
+- Optical and electrical DSP products (Cu-Wave, O-Wave, Co-Wave): The SerDes core sold as standard silicon, revealed 25 March 2025 and sampling at announcement: Cu-Wave PAM4 DSP for active electrical cables, O-Wave PAM4 DSP for optical retimer and gearbox transceivers, and Co-Wave Coherent-lite DSP for optical transceivers, covering 800G and 1.6T links over metres of copper and up to 20 km of fibre. All three leverage the WidEye DSP architecture and EyeQ advanced diagnostics. This block came from the Banias Labs coherent-DSP acquisition (2022) fused with Alphawave's PAM4 SerDes, and it marks the pivot from licensing circuits to shipping connectivity products into hyperscaler campuses.
+
+- OpenFive custom-silicon engine: The delivery machine acquired 1 September 2022 for US$210m cash: OpenFive's high-speed connectivity SoC IP portfolio and a team in India, Silicon Valley and elsewhere that had delivered custom silicon for over 15 years. The deal nearly doubled Alphawave's connectivity IP count from 80 to over 155 and let it monetize the same IP through advanced custom-silicon design and delivery, not only licensing — leading-edge data-centre and networking SoCs, chiplet design, subsystem hardening and 2.5D/3D packaging integration on 5 nm, 4 nm, 3 nm and beyond. Architecturally this is the block that converts a PHY portfolio into tapeouts.
+
+- Scale-up / scale-out AI platform layer: The system-level assembly announced 23 April 2025: ready-to-integrate subsystem IP for 64G UCIe, 224G SerDes, 800G/1.6T UALink and UEC, plus reference chiplet architecture designs, deliverable as IP subsystems or tailored silicon-proven chiplets on advanced nodes and package types, including TSMC 2.5D/3D packaging and 2 nm process nodes. The framing is explicit: hyper-optimized scale-up networks linking up to 1,000 GPUs to act like a single giant GPU, with scale-out networks orchestrated over a dedicated channel for low latency, low power and low collisions. This is the block Qualcomm bought into: connectivity as the fabric of an AI data-centre platform, complementing Oryon CPUs and Hexagon NPUs.
+
+**The piece that makes it special**
+
+The special piece is the DSP-based multi-standard SerDes lane and the discipline of reusing it at every integration level. The same circuit idea appears as licensed PHY IP (1-224 Gbps, 30+ protocols), inside subsystems with controllers, hardened into AlphaCHIP I/O chiplets, retiming copper cables and optical modules as Cu-Wave/O-Wave/Co-Wave DSP products, and embedded in OpenFive-delivered custom silicon. DSP-heavy reception is what makes one lane configurable across NRZ and PAM4 standards and across electrical and optical channels: equalization moves from analog tuning into programmable digital filtering, so protocol, reach and node changes become configuration and firmware problems rather than redesigns. AresCORE applies the same philosophy inside the package — a wide, slow-per-wire, energy-frugal UCIe link (24 Gbps per lane, under 0.3 pJ/bit, 7.9 Tbps/mm in 2023) instead of a few fast serial lanes — because across a few millimetres of interposer, parallelism beats serialization. Alphawave's architecture is therefore best read as one data-movement core with two physical personalities: serialize for distance, parallelize for density.
+
+**The architecture**
+
+The architecture is a stack with the SerDes lane at the bottom. At the physical layer, a DSP-based multi-standard PHY equalizes and recovers NRZ or PAM4 symbols at up to 112 Gbps per lane (ZeusCORE XLR) and 224G in the newest IP, configured per protocol rather than redesigned per standard. Above the PHY sit controllers — Ethernet MAC/PCS, PCIe/CXL, HBM3/HBM3E, D2D streaming — sold alone or pre-integrated with the PHY as subsystems. For chiplet systems the same idea rotates ninety degrees: AresCORE UCIe links dies inside one package at 24 Gbps per lane (2023) rising to 64G third-generation UCIe (2025), with the adapter handling parameter negotiation for multi-vendor interoperability, and AlphaCHIP tiles expose Ethernet/PCIe/CXL off-package while speaking UCIe on-package. For reach beyond the package, WidEye DSP products retime PAM4 over active copper (Cu-Wave), gearbox optical transceivers (O-Wave) or run Coherent-lite modulation for campus-scale optical links up to 20 km (Co-Wave). OpenFive's design team wraps any of these into customer silicon on advanced nodes and 2.5D/3D packages, which is how the IP portfolio monetizes beyond licence fees.
+
+**How work flows through it**
+
+- License or disaggregate: A customer either licenses PHY/controller/subsystem IP into its own SoC, or disaggregates: keep compute on a leading-edge die and buy AlphaCHIP I/O or memory chiplets, speaking UCIe across the package and Ethernet/PCIe/CXL off it.
+
+- Configure the lane: The multi-standard SerDes is configured for the target protocol and rate — NRZ or PAM4, Ethernet, PCIe Gen 6, CXL — with DSP equalization adapted to the channel, whether that channel is a board trace, a copper cable or an optical module.
+
+- Cross the package: Inside the system-in-package, AresCORE UCIe links move data between compute, I/O and memory chiplets at tens of Gbps per wire and sub-picojoule-per-bit energy, with the adapter negotiating parameters so chiplets from different vendors interoperate.
+
+- Feed the compute: HBM3/HBM3E subsystems and CXL/PCIe controllers deliver memory and host bandwidth to the accelerator; the controller layer handles protocol termination so the compute die sees transactions, not waveforms.
+
+- Scale up and out: 224G SerDes with UALink controllers builds the scale-up fabric between XPUs; 800G/1.6T UEC and Ethernet build scale-out; Cu-Wave/O-Wave/Co-Wave DSPs extend reach over active copper and fibre up to campus distances.
+
+- Deliver as silicon: Where the customer wants a chip rather than IP, the OpenFive-derived custom-silicon team integrates the blocks, hardens subsystems, designs the 2.5D/3D package and delivers production silicon — the path Qualcomm now owns for its data-centre platforms.
+
+**Inside the signature blocks (Level-2)**
+
+#### Inside the DSP-based SerDes lane (ZeusCORE XLR class)
+
+**Internal organisation:** Alphawave publishes the lane's envelope and standards, not its circuit schematic, so the internal organization is stated at the level sources support. Documented: a highly configurable multi-standard design supporting leading-edge NRZ and PAM4 data-centre standards from 1 to 112 Gbps, protocols from PCIe Gen1 to Gen6 and 1G/10G/25G/50G/100G Ethernet, described by the company as DSP-based SerDes and, in the optical products, as the WidEye DSP architecture with EyeQ advanced diagnostics. The textbook organization of such a lane — labelled generic, not an Alphawave disclosure — is: a transmit path with serializer, feed-forward equalization and PAM4/NRZ driver; a receive analog front-end (termination, variable-gain amplifier, continuous-time linear equalizer); an ADC sampling the channel; and a digital DSP backend performing feed-forward and decision-feedback equalization, clock/data recovery, PAM4 slicing and adaptation, with firmware closing the loop. DSP-based reception is the architectural choice: it trades digital power and latency for programmability across channels and standards, which is exactly what a multi-standard IP business needs. EyeQ diagnostics expose eye/margin telemetry so hyperscalers can monitor link health in deployment.
+
+**Trace:** A 112 Gbps Ethernet lane carries PAM4 at 56 Gbaud: each symbol encodes two bits in one of four amplitude levels, so the receiver must resolve three stacked eyes with a quarter of the NRZ voltage margin. Transmit: The controller's PCS/FEC output is serialized, pre-emphasized by the transmit equalizer to pre-compensate channel loss, and driven onto the channel as a four-level waveform. Channel: Board, connector and cable loss smear the symbol into its neighbours (inter-symbol interference); at 56 Gbaud the channel is a low-pass filter that must be inverted by equalization. Receive and digitize: The analog front-end boosts high frequencies, the ADC samples the waveform, and the DSP backend applies feed-forward and decision-feedback equalization, recovers timing, and slices each sample to the nearest PAM4 level. Adapt and monitor: Adaptation loops continuously retune equalizer coefficients against temperature and channel drift, while EyeQ-style diagnostics report margin — the link is a control system, not a fixed circuit.
+
+**Bottleneck relieved / created:** The DSP lane relieves the standardization bottleneck: one silicon-proven lane serves Ethernet, PCIe and CXL across nodes, so customers stop re-qualifying a PHY per protocol and Alphawave amortizes one design across 30+ standards. The bottleneck it creates is power and latency in the digital backend — ADC plus DSP at 56+ Gbaud burns energy a purely analog receiver would not, and the equalization pipeline adds nanoseconds that latency-sensitive fabrics must budget. It also creates a firmware and diagnostics burden: the lane only performs if adaptation converges on the customer's actual channel, which is why EyeQ telemetry is a product feature, not a debug afterthought.
+
+**Governing numbers:** Published governing numbers: 1-112 Gbps NRZ/PAM4 for ZeusCORE XLR; 1-224 Gbps and more than 30 protocols for the wider PHY portfolio; TSMC 3 nm bring-up April 2023; 800G/1.6T aggregate for the DSP products with up to 20 km optical reach. Not published in sources read: ADC resolution or sample rate, equalizer tap counts, lane power in mW or pJ/bit for the SerDes, receiver sensitivity, or latency — none are stated in this entry.
+
+**Sources:** Alphawave Semi 3 nm connectivity showcase release, 25 April 2023; Siemens-Alphawave OEM announcement (PHY/controller/subsystem taxonomy, 1-224 Gbps, 30+ protocols); Alphawave optoelectronics portfolio release, 25 March 2025 (WidEye, EyeQ, Cu-Wave/O-Wave/Co-Wave).
+
+#### Inside AresCORE UCIe and the AlphaCHIP I/O chiplet
+
+**Internal organisation:** AresCORE is the electrical UCIe PHY plus a die-to-die adapter handling management control and parameter negotiation for multi-vendor interoperability; GammaCORE, PiCORE and KappaCORE controllers above it terminate streaming, PCIe and CXL protocols respectively. The AlphaCHIP-IO brief shows how the pieces compose into a chiplet: up to 16 channels of ZeusCORE100 multi-standard PHY facing off-package (Ethernet up to 106.25 Gbps, PCIe Gen 6, CXL), Ethernet PCS/FEC and MAC termination, PCIe/CXL data-link and transaction-layer termination, and two independent 1 Tbps UCIe links built from x32 standard-package modules (advanced package also available) facing the compute tile, joined by Alphawave's streaming protocol, with CMOS I/O for GPIO sideband and JTAG. The design philosophy inverts the SerDes: inside a package, wires are short and plentiful, so the link runs many parallel wires at moderate per-wire rates (24 Gbps in 2023) to maximize bandwidth per millimetre of beachfront at minimum energy per bit, rather than serializing onto a few fast lanes.
+
+**Trace:** An accelerator die needs to send an Ethernet frame off-package; the frame crosses the UCIe link to the AlphaCHIP-IO tile instead of the compute die carrying its own SerDes beachfront. Adapter and negotiation: At link bring-up the die-to-die adapter negotiates parameters with the partner chiplet; in operation it manages the link so the two dies behave as one system-in-package. Parallel crossing: Data spreads across the x32 UCIe module wires at up to 24 Gbps per wire (2023 generation), consuming under 0.3 pJ/bit — roughly two orders of magnitude cheaper per bit than leaving the package. Protocol termination: Inside the I/O chiplet, Ethernet PCS/FEC and MAC or PCIe/CXL data-link and transaction layers terminate the protocol, converting die-to-die traffic into standard off-package transactions. Off-package: ZeusCORE SerDes lanes serialize the traffic onto board or cable at up to 106.25 Gbps per I/O, and the compute die never sees the analog problem.
+
+**Bottleneck relieved / created:** The UCIe-plus-I/O-chiplet split relieves the beachfront and yield bottlenecks: the expensive leading-edge compute die shrinks, I/O lane count becomes a packaging choice (adjust lanes per product without taping out multiple SoCs, per the brief), and each die uses the node it needs. The bottleneck it creates is package complexity and interoperability risk — interposer routing, known-good-die test, thermal coupling and multi-vendor UCIe compliance all become first-order design problems, and the streaming protocol between tiles is Alphawave's own, so the disaggregation boundary is standard at the electrical layer but proprietary above it unless PCIe/CXL controllers are used.
+
+**Governing numbers:** Published governing numbers: 24 Gbps per lane/wire, 7.9 Tbps per millimetre of beachfront and under 0.3 pJ/bit for the 2023 3 nm UCIe PHY; 64G third-generation UCIe below 1 pJ/bit in the 2025 platform; AlphaCHIP-IO 1.6 Tbps aggregate, up to 106.25 Gbps I/O, two 1 Tbps UCIe links of x32 modules. Not published in sources read: UCIe lane/module counts per configuration beyond the brief, link latency, retimer or repeater structure, or per-lane power for ZeusCORE100 — none are stated.
+
+**Sources:** Alphawave HBM3/UCIe 3 nm tapeout release, 10 July 2023; UCIe Consortium member profile of Alphawave Semi, 14 July 2023 (AresCORE, adapter, GammaCORE/PiCORE/KappaCORE); AlphaCHIP-IO product brief; Alphawave AI platform release, 23 April 2025 (64G UCIe).
+
+**Down to the primitives (Level-3)**
+
+#### DSP-based SerDes lane down to the primitives
+
+The lane decomposes into an analog front-end that does not reduce to logic primitives and a digital DSP backend that does. Parameters are stated only where Alphawave publishes them; ADC resolution, tap counts and FIFO depths are not published and are not invented here.
+
+- Serializer / deserializer shift registers: Parallel-to-serial conversion on transmit and the reverse on receive, bridging the wide, slow controller interface and the single fast lane; the defining primitive of any SerDes.
+
+- PAM4 slicers / comparators: Three threshold comparators resolve the four PAM4 amplitude levels into two bits per symbol; in a DSP receiver the slicing is digital, after equalization, which is what makes thresholds programmable.
+
+- Feed-forward equalizer (FIR) adder tree: A tapped delay line with coefficient multipliers and an adder tree inverts channel loss; on transmit it pre-emphasizes, on receive it cancels pre-cursor inter-symbol interference.
+
+- Decision-feedback equalizer: Past symbol decisions are weighted and subtracted from the current sample, cancelling post-cursor interference without amplifying noise; its feedback loop is the latency-critical path of the receiver.
+
+- ADC (analog-to-digital converter): Digitizes the received waveform so equalization can be digital and programmable — the architectural signature of DSP-based SerDes. Resolution and architecture are not published by Alphawave.
+
+- Clock/data recovery loop (phase interpolator, loop filter): Recovers symbol timing from the data stream itself and tracks jitter; in DSP receivers much of this loop is digital, driven by early/late error from the slicers.
+
+- Elastic FIFO / gearbox: Absorbs clock-domain and width differences between lane rate and controller rate, and handles rate adaptation across the 1-112 Gbps configuration range.
+
+- Adaptation FSM and coefficient registers: Finite-state control and register files hold equalizer coefficients and run the background adaptation that keeps the eye open over temperature and voltage drift; EyeQ diagnostics read margin state from here.
+
+Generic DSP-SerDes organization is textbook-standard; Alphawave-specific published facts are the rates, standards and WidEye/EyeQ naming. No tap counts, ADC parameters or power figures are published in the sources read.
+
+#### AresCORE UCIe link and AlphaCHIP down to the primitives
+
+The die-to-die link is a wide parallel interface, so its primitives are width, deskew and negotiation machinery rather than equalization. Module geometry (x32) is published in the AlphaCHIP-IO brief; FIFO depths and latency are not.
+
+- Parallel lane drivers/receivers (x32 module): Thirty-two moderate-rate wires per UCIe standard-package module carry data in parallel; two modules make each 1 Tbps link in the AlphaCHIP-IO brief, and two links face the compute tile.
+
+- Clock forwarding and deskew registers: A forwarded clock accompanies the data wires; per-lane deskew registers align arrivals skewed by interposer routing so the wide word reassembles coherently.
+
+- Lane repair / remapping muxes: Muxes steer traffic around defective lanes or bumps — essential when hundreds of package connections must yield; the specific repair scheme is not published.
+
+- Elastic FIFOs per module: Queue between the UCIe clock domain and the chiplet's internal clock, absorbing phase differences between dies that share a package but not a clock tree.
+
+- Adapter FSM (link training and negotiation): The die-to-die adapter's state machine negotiates parameters with the partner chiplet at bring-up and manages the link in operation — the interoperability primitive of UCIe.
+
+- Streaming-protocol packetizer / credit counters: Alphawave's streaming protocol frames traffic between compute tile and I/O chiplet; credit counters provide flow control so a fast die cannot overrun a slower partner.
+
+- PCS/FEC and MAC pipeline registers: Ethernet termination inside AlphaCHIP-IO: alignment, FEC decode and MAC functions pipelined between the SerDes lanes and the UCIe boundary.
+
+- Sideband GPIO and JTAG TAP: CMOS I/O for GPIO sideband and JTAG in the brief: the slow control path for configuration, test and debug of the chiplet in the assembled package.
+
+Published: x32 modules, two 1 Tbps links, 24 Gbps per wire and under 0.3 pJ/bit (2023), 64G UCIe (2025). Deskew depth, FIFO sizing, repair scheme and latency are not published and are described by role only.
+
+**Down to the gates (Level-4)**
+
+#### SerDes lane down to the gates
+
+Below the primitives, the digital backend reduces to standard cells; the analog front-end (driver, VGA, CTLE, ADC sampling network) is transistor-level analog design that does not decompose into gates, and Alphawave publishes no schematic. Generic constructions below are textbook-standard, not Alphawave disclosures.
+
+- Shift-register serializer: A chain of D flip-flops (each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) with muxes selecting the output phase; the final stage drives the PAM4 DAC/driver.
+
+- FIR equalizer multipliers and adder tree: Coefficient multipliers are arrays of AND gates feeding full-adder trees (each full adder two half adders: XOR/AND/OR gates); the adder tree sums tap products into the equalized sample.
+
+- DFE feedback path: Decision registers feed coefficient multipliers whose outputs subtract through adder stages; the loop must settle within one symbol period, so it is built from the fastest gates in the lane.
+
+- Digital slicers: Comparators in the digital domain are subtract-and-sign circuits: adder/comparator gates against programmable threshold registers, replacing analog comparators after the ADC.
+
+- Elastic FIFO: A register or SRAM array (6T cells with row decoder, column muxes and sense amplifiers) plus write/read pointer counters and full/empty comparators, with synchronizers on the pointer crossing.
+
+- Adaptation FSM: State registers with next-state combinational logic (NAND/NOR trees) sequencing coefficient updates; coefficient storage is a small register file of flip-flops with write muxes.
+
+- Clock recovery phase interpolator: Analog/mixed-signal: current-steering DACs blend clock phases under digital control codes from the loop filter; the control path is counters and adders, the interpolator itself is transistors, not gates.
+
+- Analog front-end and ADC: Termination, variable-gain amplifier, CTLE and the ADC sampling/comparator network are transistor-level circuits (differential pairs, current mirrors, sampling switches); they stop at the transistor, below which is device physics, not architecture.
+
+Textbook-standard constructions throughout; Alphawave publishes no gate counts, cell libraries or schematics for ZeusCORE, and none are claimed. The analog/digital boundary is the honest floor of this decomposition.
+
+#### UCIe link and AlphaCHIP down to the gates
+
+The parallel link is mostly digital logic plus simple I/O drivers, so it decomposes cleanly to gates; the off-package SerDes lanes inside AlphaCHIP-IO inherit the previous section's analog exceptions.
+
+- Lane drivers and receivers: CMOS output drivers are tapered inverter chains (PMOS/NMOS pairs scaled for drive strength) with termination resistors; receivers are inverter or differential-pair input stages feeding flip-flop samplers.
+
+- Deskew registers: Per-lane flip-flop chains with mux-selected tap points, delaying early lanes by whole cycles until the wide word aligns; control codes sit in configuration registers.
+
+- Repair muxes: Transmission-gate or NAND/NOR-tree multiplexers (a 2:1 mux is two transmission gates, 2 transistors per leg, plus an inverter) reroute lanes around defects under fuse or register control.
+
+- Elastic FIFO: SRAM or register array with pointer counters, Gray-code synchronizers (two-flop chains) for clock crossing, and full/empty comparators built from XOR/AND gate trees.
+
+- Adapter FSM: State flip-flops plus next-state logic implementing link training and parameter negotiation; message exchange with the partner die runs over the sideband path.
+
+- Credit counters: Up/down counters (full-adder chains with register feedback) track buffer credits for the streaming protocol; comparators gate transmission when credits reach zero.
+
+- FEC decoder pipeline: Syndrome computation is XOR trees over the received block; correction logic is comparator and mux networks between pipeline registers — pure standard-cell logic.
+
+- JTAG TAP and GPIO: The test access port is a 16-state FSM of flip-flops and gates shifting instruction/data registers; GPIO pads are tri-state inverter drivers with input synchronizers.
+
+Textbook-standard gate constructions; no Alphawave netlists or transistor counts are published. Published chip-specific facts remain the module geometry, rates and energy per bit from the Level-2 section.
+
+**Key numbers**
+
+- Founded in Toronto, Canada in 2017; London-listed (LSE: AWE) from 2021; Qualcomm acquisition completed 18 December 2025, about one quarter ahead of schedule; CEO/co-founder Tony Pialis to lead Qualcomm data center business
+
+- SerDes PHY IP: 1-224 Gbps across more than 30 industry protocols/standards (Siemens OEM description, 2025); designs in 7 nm, 6 nm, 5 nm and beyond, multiple nodes and fabs
+
+- ZeusCORE XLR: 1-112 Gbps NRZ/PAM4 multi-standard SerDes; first connectivity silicon platform brought up on TSMC 3 nm (25 April 2023) with 112G Ethernet and PCIe 6.0 demo
+
+- AresCORE UCIe PHY (2023 3 nm tapeout): 24 Gbps per lane/wire, 7.9 Tbps per millimetre of beachfront, under 0.3 pJ/bit; UCIe-Advanced and UCIe-Standard support; CoWoS, InFO and organic substrate configurations
+
+- AI platform (23 April 2025): 64G third-generation UCIe, 224G SerDes, 800G/1.6T UALink and 800G/1.6T UEC controllers; UCIe die-to-die below 1 pJ/bit; scale-up networks linking up to 1,000 GPUs (company framing)
+
+- HBM3 PHY IP (2023): up to 8.6 Gbps, 16 channels, with JEDEC-compliant configurable HBM controller in complete subsystem solutions; HBM3E controller in the Siemens-offered portfolio
+
+- OpenFive acquisition completed 1 September 2022 for US$210m cash; connectivity IP count from 80 to over 155; custom-silicon team delivering for over 15 years
+
+- Banias Labs acquisition announced 13 October 2022 for approximately US$240m; coherent optical DSP; non-binding hyperscaler framework with potential sales over US$300m (company statement)
+
+- Cu-Wave / O-Wave / Co-Wave (25 March 2025, sampling): 800G and 1.6T PAM4 and Coherent-lite DSPs, WidEye DSP architecture and EyeQ diagnostics, metres of electrical reach and up to 20 km optical
+
+- AlphaCHIP-IO product brief: 1.6 Tbps I/O chiplet, Ethernet/PCIe Gen 6/CXL, up to 106.25 Gbps I/O, two independent 1 Tbps UCIe links (x32 standard modules; advanced package also available)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) DSP-based multi-standard SerDes as a reusable lane across 30+ protocols and every integration level from IP to cable DSP; (2) the parallel, energy-frugal UCIe link (24 Gbps/wire, under 0.3 pJ/bit, 7.9 Tbps/mm) treating package beachfront as the scarce resource; (3) vertical integration by acquisition — OpenFive for custom silicon, Banias for coherent optics — turning an IP licensor into a silicon supplier; (4) disaggregation products (AlphaCHIP) that let customers buy I/O as known-good die. Limits and tradeoffs: the business must re-win sockets at each node and standard against Synopsys, Cadence, Marvell and hyperscaler in-house teams; DSP reception costs power and latency versus analog receivers; many headline figures are company claims from releases (first-to-announce, 1,000-GPU scale-up, sub-pJ/bit) without independent measurement in the sources read; and as a standalone company it never reached the scale its valuation implied, ending in the Qualcomm acquisition. Lineage: founded 2017 by a team with prior connectivity-IP track record, London IPO 2021, OpenFive and Banias acquisitions 2022, Alphawave Semi rebrand, 3 nm chiplet platform 2023, optical DSP products and AI platform 2025, Qualcomm acquisition completed December 2025 to complement Oryon and Hexagon in data-centre platforms. One-line summary: Alphawave sold the wires of the AI era — one DSP-based SerDes core reused as IP, subsystem, chiplet, cable DSP and custom silicon — until Qualcomm bought the wires outright.
+
+**Honesty / disputes**
+
+Honesty and disputes: most technical figures here are Alphawave's own release claims, date-stamped as such; tapeout and bring-up announcements prove silicon exists, not volume production or customer deployment, and no named production customer is identified in the sources read. Two source defects are recorded rather than silently fixed: the April 2023 release renders the ZeusCORE range as 'from 1112 Gbps' where context (1-112 Gbps in the same release) shows a dropped hyphen, and the OpenFive release's customer-base line is garbled by a footnote marker ('from 281 currently to over 80'), so no customer count is stated. The AlphaCHIP-IO brief (16 ZeusCORE100 channels, 1.6 Tbps) and later secondary descriptions of AlphaCHIP1600-IO differ in lane count and CXL version; this entry follows the product brief and does not merge the two. The 64G UCIe and below-1 pJ/bit figures (2025) and the 24 Gbps, under-0.3 pJ/bit figures (2023) describe different generations and are not directly comparable. Qualcomm's acquisition price is not stated in Qualcomm's completion release read here, so no price is claimed. Gate-level text is textbook-standard construction; Alphawave publishes no schematics, ADC parameters, equalizer tap counts, lane power or latency, and none are invented.
+
+**Fact records**
+
+36 fact records appended to fact-records.json in the same run ({'verified': 32, 'unverifiable': 3, 'corrected': 1}); primary sources read live: Alphawave AI platform, HBM3/UCIe tapeout, ZeusCORE 3nm showcase and optoelectronics releases; Siemens OEM announcement; UCIe Consortium profile; OpenFive and Banias acquisition releases; AlphaCHIP-IO product brief; Qualcomm acquisition completion release.
+
+### Codasip — Custom RISC-V from One Description: CodAL, Codasip Studio, Bounded Customization and the CHERI X730 (founded 2014; first commercial RISC-V IP 2015; CHERI pivot and onsemi divestiture 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Codasip (founded 2014 after ten years of research at Brno University of Technology; co-founder of RISC-V International and, by its own account, the first company to offer commercial RISC-V processor IP, in 2015) is built around a single architectural idea: describe a processor once, in a high-level architecture description language called CodAL, and generate everything else from that description — synthesizable SystemVerilog RTL, an LLVM compiler and SDK, instruction-set and cycle-accurate simulators, and a UVM verification environment. The tool that does the generating is Codasip Studio (Studio Fusion in its current form), and the cores it produces span tiny embedded RISC-V processors (L110, L150, the 3-stage L31), a safety-oriented 700 family (dual-issue 9-stage L730, ASIL-B L735, ASIL-D dual-core-lockstep L739), the 64-bit Linux-capable A730 application core, and the X730, the first commercially licensable CHERI-RISC-V processor, whose 129-bit capability register file and CHERI Calculation Unit (CCU) enforce memory bounds in hardware. In April 2026 Codasip announced a strategic pivot to cyber-resilient CHERI architectures and divested its low-end RISC-V processor design business to a public US semiconductor company; onsemi's SEC filing records completion on 4 May 2026 for up to US$14.5 million, including a broad Studio licence.
+
+Why it matters: Codasip is the commercial proof that RISC-V's real disruption was not a cheaper core but a customizable one. Arm sells a fixed core, Cadence Tensilica sells a configurable DSP, and open-source cores give freedom without support; Codasip's bet was that an architecture description language plus generation automation could make application-specific instruction-set processors (ASIPs) cheap enough for ordinary SoC teams, with verification — normally up to most of the customization effort — contained by construction. Its second act matters as much: the same machinery let it implement CHERI, a Cambridge research ISA extension needing a wider register file, new CSRs, capability checks on every instruction and tag-carrying caches, as a variant of its A730 from a shared code base at under 5% area overhead by its own measurement. The 2026 split — low-end cores sold to onsemi for up to US$14.5 million while Codasip keeps CHERI and Studio ownership — is a market verdict worth recording: commodity RISC-V IP is worth little, while differentiated, security-bearing architecture is where the company now places its value.
+
+**Building blocks**
+
+- CodAL architecture description language: The foundation block: a structured, hierarchical, C-like language in which a processor's instruction semantics, resources and microarchitecture are described once. Codasip stresses that CodAL can describe RISC, CISC, VLIW and DSP styles and native multiprocessor subsystems with interconnect and memory structures, so the language is an ASIP design medium, not a RISC-V-only notation. Every Codasip core is written in CodAL, and architecture-licence customers receive the CodAL source as their starting point.
+
+- Codasip Studio design automation: The generator stack: from one CodAL description Studio automatically produces the HDK (SystemVerilog RTL, verification framework, SystemC co-simulation model, EDA scripts) and the SDK (LLVM compiler, libraries, assembler, disassembler, linker, simulators, debugger, profiler, random instruction generator). Human-readable generated RTL traces back to CodAL source for debugging. Studio Fusion is the current generation, adding the customization segmentation layer.
+
+- Three-tier customization ladder: Configurator chooses among pre-verified options from a form, needing no CodAL knowledge and no further verification. Bounded Customization adds Custom Bounded Instructions (CBI) inside tool-checked rules so baseline functionality is guaranteed and only the new instructions need verification. Designer removes the bounds: any part of the design, including pipeline length, can change, or a new core can be written from scratch, at full processor-design and verification cost.
+
+- Embedded cores L110, L150, L31, L31AS: The small end: L110 for low-power control, motor control, DSP, edge AI and state-machine replacement over AHB buses; L150 with a tiny Zfinx floating-point unit reusing the integer register file; L31 as the flexible 3-stage mid-range core with standard multiplier/divider, optional FPU and caches, quoted up to 770 MHz on TSMC 28 nm HPC; L31AS as the ASIL-B dual-core-lockstep safety variant with delayed-core output comparison.
+
+- 700 embedded family L730, L735, L739: The high-performance embedded tier: dual-issue 9-stage RV32IMAFDCZcb cores with configurable BTB/BHT/RAS branch prediction, optional TCMs and L1 caches, CLIC interrupts (16-512 sources, 0-255 priority levels), ECC and parity safety mechanisms, scalar crypto and optional CHERI. L735 is TÜV SÜD-certified to ASIL-B, L739 adds dual-core lockstep for ASIL-D, both announced 1 October 2025.
+
+- A730 application core: The Linux-capable tier: in-order 7-stage dual-issue RV64IMAFDC, RVA22 profile, Sv39 MMU, private 16/32/64 KB L1 caches, shared 512 KB-2 MB L2 in coherent clusters of one to four cores, 128-bit AXI5 interface, PLIC interrupts and standard RISC-V debug with four triggers. It is the baseline from which the CHERI X730 is derived.
+
+- X730 CHERI core and Codasip Prime: The security tier: a dual-issue 64-bit application core extended for CHERI capabilities — 129-bit register file and selected CSRs, a CHERI Calculation Unit (CCU) issuing alongside normal execution units to perform capability checks, PCC replacing the program counter, and a memory system carrying capability tags atomically through standard interfaces. Codasip Prime is the FPGA exploration platform packaging X730 with peripherals, tag-management hardware and a CHERI Linux SDK.
+
+- Certified development and verification process: The process block sold with the IP: requirements-driven traceability from product definition to block level, multi-layer 'Swiss cheese' verification mixing in-house and third-party tools, and TÜV SÜD certification of the IP development process to ISO 26262 and ISO/SAE 21434. Safety manuals, safety use-case reports and certification evidence are deliverables, which is why customization bounds that preserve baseline verification have commercial value.
+
+**The piece that makes it special**
+
+The special piece is the CodAL single source of truth and the generation discipline around it. In conventional processor design, adding one custom instruction means hand-editing RTL, compiler, simulator and verification environment in parallel, and the verification burden — Codasip's 2025 summit material puts verification at up to 70% of customization effort — usually kills the idea. In Codasip's flow the instruction is declared once, with its assembly syntax, encoding and semantics, and every view is regenerated consistently; Bounded Customization then restricts where the new logic may touch the pipeline so formal methods can guarantee the verified baseline is unharmed. That combination — one description, generated everything, checked bounds — is the mechanism the whole company is built around, and it is also what made CHERI implementable as a code-base variant rather than a new core.
+
+**The architecture**
+
+The architecture is two stacks sharing one source. The design-time stack starts with a CodAL description: instruction semantics (assembly syntax, binary encoding, register-transfer behaviour), resources such as register files and interfaces, and optionally a cycle-accurate microarchitecture with pipeline stages. Studio's generators fan that description out into SystemVerilog RTL for synthesis, an LLVM-based compiler with assembler, linker and libraries that know any custom instructions, instruction-accurate and cycle-accurate simulators, a debugger and profiler, and a UVM verification framework with random instruction generation that checks RTL against the reference semantics. The profiler closes the loop: run the workload, find hotspots, add a custom instruction in CodAL, regenerate, re-profile. The run-time stack is the generated core itself, and Codasip's cores are deliberately conventional in-order RISC-V machines — 3-stage single-issue at the L31 end, dual-issue 9-stage in the 700 family, dual-issue with MMU and caches in the A730 — because the differentiation is meant to come from the customer's custom instructions, not from exotic microarchitecture. Bounded Customization is the hinge between the stacks: custom logic lives in a bounded module behind a fixed pipeline-facing interface, may read and write the general register file or new registers, may take one or many cycles, and is checked by tooling and formal methods so that baseline behaviour is preserved when the custom instruction is not executing. CHERI on the X730 shows the unbounded end of the same machinery: the register file widens to 129 bits, every instruction issues to the CCU alongside its normal execution unit for capability checks, and the memory system carries capability tags atomically through caches that still present standard interfaces.
+
+**How work flows through it**
+
+- Profile the workload: Start from an existing Codasip core described in CodAL with an immediately available SDK; run the application on the simulator and use the Studio profiler to identify hotspots where custom instructions would pay.
+
+- Describe the change once: Add the custom instruction, extension or microarchitectural change in CodAL — or, under Bounded Customization, define a Custom Bounded Instruction within the checked rules without learning the full language.
+
+- Generate every view: Studio regenerates SystemVerilog RTL, the LLVM toolchain that understands the new instruction, instruction-accurate and cycle-accurate models, debugger and profiler, and the UVM verification framework adapted to the custom instruction.
+
+- Verify only the delta: For Configurator choices no further verification is required; for bounded instructions the generated framework checks the new logic against its reference semantics while formal bounds guarantee baseline behaviour; Designer changes take the full verification path.
+
+- Iterate on PPA: Re-profile with the new instruction set, measure performance, power and area impact, and repeat — Codasip's published examples range from SHA-512 (about 2x performance, half energy, 2.2% area) to FFT (about 14x for 71% area).
+
+- Deploy or license: Ship the generated RTL as a standard core, license the CodAL source for further customization, or take a CHERI variant such as X730 with its Prime FPGA platform for pre-silicon software development.
+
+**Inside the signature blocks (Level-2)**
+
+#### Inside CodAL and Studio: one description, generated everything, bounded change
+
+**Internal organisation:** Codasip publishes the flow and its outputs rather than Studio's internal compiler architecture, so the organization is stated at the level sources support. Documented structure: a CodAL description captures instruction semantics and resources first (the instruction-accurate view used for SDK generation and profiling), then optionally a cycle-accurate microarchitecture description from which Studio generates the cycle-accurate simulator, RTL, testbench and verification framework. The SDK side is an LLVM C/C++ compiler with assembler, disassembler, linker and libraries, plus high-performance ISS, debugger and profiler; the HDK side is human-readable SystemVerilog RTL traceable to CodAL source, a UVM verification framework with random instruction generation, a SystemC co-simulation model and EDA scripts. Bounded Customization adds a segmentation layer: custom logic sits in a bounded module behind a fixed pipeline-facing interface, sources and destinations are the general register file, new registers or immediates, CSRs cannot be changed by custom instructions, only one exception type may be raised, the processor interface cannot change, and instructions may take a single cycle or multiple cycles up to 64 (2025 RISC-V Summit material). Tooling checks that only allowed files and resources are touched, and formal methods guarantee the baseline core is unharmed.
+
+**Trace:** a SHA-512 round operation added as a Custom Bounded Instruction to an embedded core. Profile: the Studio profiler shows the SHA-512 compression loop dominating cycles on the baseline core. Describe: the designer declares the instruction's mnemonic, encoding and semantics in the bounded-customization flow; operands come from the general register file and the result returns there, inside the rules. Generate: Studio emits RTL containing the new datapath logic behind the fixed execution interface, an LLVM compiler that can emit the instruction, updated simulators, and a verification framework extended for the new instruction. Check the bounds: tooling verifies only allowed resources are accessed; formal guarantees cover no-harm when the instruction is not executed and only specified architectural effects when it is. Measure: re-profiling shows the published class of result for SHA-512: performance almost doubled, energy almost halved, area up 2.2% (company figure).
+
+**Bottleneck relieved / created:** Bottleneck relieved: the parallel hand-editing of RTL, toolchain, simulator and verification that makes custom instructions prohibitively risky, and specifically the verification burden that dominates customization effort. Bottleneck created: the bounds themselves — instructions needing CSR writes, new interfaces, multiple exception types or deep pipeline interaction fall outside Bounded Customization and force the Designer tier with full re-verification; and the whole flow depends on CodAL and Studio as proprietary tools, so the customer's design asset is expressed in a single vendor's language.
+
+**Governing numbers:** Governing numbers published: custom instructions single-cycle or multi-cycle up to 64 cycles under the bounded rules; verification up to 70% of customization effort (2025 summit material, company framing); SHA-512 about 2x performance and half energy for 2.2% area, FFT about 14x for 71% area (2025 brochure examples). Studio's internal pass structure, generation times and formal-tool details are not published in the sources read and are not invented here.
+
+**Sources:** Codasip Product Brochure 2025 (CodAL, Studio, customization tiers, examples); Efficient RISC-V Processor Customization, RISC-V Summit North America, 22 October 2025 (bounded rules, 64-cycle limit, verification share); Codasip customization and architecture-licence articles, 2021-2023 (licensing models, generated toolchain).
+
+#### Inside the X730: capability datapath and the CCU
+
+**Internal organisation:** The X730 extends the A730-class dual-issue 64-bit baseline (9-stage pipeline in the 2025 brochure) for CHERI. The register file and some CSRs widen to 129 bits — a 128-bit capability (address, compressed bounds, permissions, object type) plus its tag bit — and the program counter becomes the program-counter capability (PCC) constraining instruction fetch to a permitted region. Most CHERI operations, including all safety checks, execute in the CHERI Calculation Unit (CCU): every instruction is issued to the CCU along with another execution unit, such as the load/store unit for a store, and their outputs are combined when the instruction commits, so a failed bounds or permission check can suppress the architectural effect. The brochure block diagram shows four ALU-with-CHERI units, dual-issue CHERI check at issue, a metadata register file beside the main register file, CHERI CSRs, and I/D caches and L2 carrying CHERI tags; the memory system handles capability tags atomically while still using standard interfaces. X730 shares a single code base with A730, the 730 family having been designed to accommodate CHERI from the start, and ships with CHERI-compliant SDKs for bare metal and Linux; Codasip Prime packages it on FPGA with peripherals and tag-management hardware.
+
+**Trace:** a C store through a capability pointer in CHERI Linux on X730. Fetch under PCC: instruction fetch is constrained by the program-counter capability's bounds and execute permission. Decode and issue: the store issues dual-wide; the load/store unit receives the address computation while the CCU receives the capability operand in parallel. Check in the CCU: the CCU validates the capability tag, store permission and that the effective address and access size lie within the capability's bounds. Access tagged memory: the data cache performs the store while preserving capability tags in the memory system atomically, so a partial overwrite of a capability in memory clears its tag rather than forging one. Commit or trap: CCU and load/store outputs combine at commit; on a bounds or permission violation the store is suppressed and a CHERI exception is raised instead of corrupting memory.
+
+**Bottleneck relieved / created:** Bottleneck relieved: memory-safety enforcement without software bounds checks on every access — the check rides in parallel with execution in the CCU rather than serializing through extra instructions, which is how Codasip claims no speed penalty and under 5% area overhead over the baseline 730. Bottleneck created: everything the capability touches widens — register file, CSRs, ALUs, load/store unit, caches and memory tags — and the software stack must be capability-aware (CHERI LLVM, Linux, ABI), so adoption cost moves from hardware area to ecosystem and recompilation; temporal safety still needs revocation machinery beyond spatial bounds.
+
+**Governing numbers:** Governing numbers published: 64-bit dual-issue, 9-stage pipeline (2025 brochure); register file and some CSRs extended to 129 bits; area overhead less than 5% over baseline 730 with no speed penalty (company measurement); capability carries address, bounds, permissions and tag. CCU latency, tag-cache organization, bounds-compression parameters for this implementation and clock frequency are not published in the sources read and are not stated.
+
+**Sources:** Codasip X730 product page (CCU issue model, 129-bit register file, PCC, Prime platform); Codasip Product Brochure 2025, X730 section and block diagram (9-stage, four ALU-with-CHERI, metadata register file, area overhead); Codasip Prime launch, 29 April 2025 (platform contents, immediate availability).
+
+**Down to the primitives (Level-3)**
+
+#### CodAL/Studio generation and bounded-custom-instruction datapath down to the primitives
+
+Studio itself is software, so its primitives are compiler and generator structures; the hardware it emits for a bounded custom instruction decomposes into classic datapath primitives. Parameters are stated only where Codasip publishes them; the 64-cycle multi-cycle bound is published, queue depths and interface widths are not.
+
+- Instruction semantics table / decoder generation: Each CodAL instruction declaration (assembly, encoding, semantics) becomes decoder logic and compiler pattern descriptions; the same table drives RTL decode, assembler, disassembler and ISS dispatch, which is why the views cannot drift.
+
+- Register-file read/write ports: Bounded instructions take sources from the general register file, new registers or immediates and return results to the register file or new registers; the fixed interface presents operands and accepts writeback without exposing pipeline internals.
+
+- Custom datapath operators (adder trees, multiplier arrays): The customer's operation — CRC, DSP multiply-accumulate, crypto round, trigonometry — is synthesized as combinational or pipelined operator logic behind the bounded interface; Codasip's examples span SHA-512, FFT, CRC and error correction.
+
+- Multi-cycle sequencer FSM and cycle counter: Instructions may take one cycle or many, up to the published 64-cycle bound; a finite-state controller sequences iterative datapaths and signals completion to the pipeline, with timeout/liveness properties part of the safety story.
+
+- Hazard and scoreboard interlock: The baseline pipeline must stall or forward correctly when a following instruction reads a register a multi-cycle custom instruction will write; keeping this inside the verified baseline is the point of the bounds.
+
+- Exception mux: Bounded instructions may raise only one exception type; a mux merges that single trap source into the core's exception path without redesigning trap handling.
+
+- Boundary checkers (protocol and formal): Tooling checks allowed files and resources; formal no-harm and no-side-effect properties, interface protocol checkers and X-propagation control guard the boundary in verification, per the 2026 automotive custom-instruction work on L110.
+
+- Random instruction generator and reference model: The generated UVM framework compares RTL against the CodAL reference semantics using random programs, so the new instruction is verified against the same description that generated the compiler.
+
+Published: operand/result rules, single exception type, unchanged interface, up-to-64-cycle bound, generated SDK/HDK contents. Interface signal widths, scoreboard organization and Studio's internal compiler passes are not published and are described by role only.
+
+#### X730 capability datapath down to the primitives
+
+The CHERI extension decomposes into widened storage, parallel check logic and tag transport. The 129-bit width is published; cache tag organization and CCU internal pipelining are not.
+
+- 129-bit register file with tag bits: Each architectural register holds a 128-bit capability plus a tag bit that software cannot forge; reads and writes carry the tag alongside the value through the pipeline.
+
+- Metadata register file: Shown separately in the brochure diagram, holding capability metadata beside the integer datapath so bounds and permissions travel with the address.
+
+- Bounds decompression and comparators: Compressed bounds are expanded and compared against the effective address and access end; comparators produce the in-bounds verdict the CCU combines at commit.
+
+- Permission decode and AND-gate checks: Load, store, execute and capability-manipulation permissions are decoded from the capability and ANDed with the operation type; any mismatch raises the CHERI exception path.
+
+- CCU issue and commit-combine muxes: Every instruction issues to the CCU alongside its normal execution unit; commit muxes select between normal completion and trap based on the CCU verdict, suppressing stores that fail checks.
+
+- Capability ALU operations: Four ALU-with-CHERI units in the diagram perform capability arithmetic such as bounds setting and address increment while preserving monotonicity — derived capabilities can only narrow authority.
+
+- Tag-carrying caches and memory: I/D caches and L2 store capability tags with data and handle them atomically over standard interfaces; partial overwrites clear tags, preventing forged capabilities in memory.
+
+- PCC fetch constraint logic: The program-counter capability bounds instruction fetch; branch targets are checked against PCC or a sentry capability, giving control-flow integrity at the fetch primitive.
+
+Published: 129-bit register file/CSRs, CCU parallel issue and commit combine, four ALU-with-CHERI units and metadata register file in the diagram, atomic tag handling, under-5% area overhead. Bounds-compression format parameters, tag-cache geometry and CCU latency are not published in the sources read.
+
+**Down to the gates (Level-4)**
+
+#### Generated core and bounded datapath down to the gates
+
+Below the primitives, a generated Codasip core is ordinary standard-cell logic; Codasip publishes no netlists, cell libraries or transistor counts, so constructions below are textbook-standard, not Codasip disclosures. Studio's generators are software and do not decompose into gates at all.
+
+- Decoder PLA / NAND-NOR trees: Instruction decode reduces to AND-OR or NAND/NOR gate trees matching opcode fields; custom instructions add rows to the same decode structure generated from CodAL.
+
+- Register file cells and muxes: A small register file is flip-flop based (each D flip-flop two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) with transmission-gate or NAND/NOR-tree read muxes and write-enable gating; larger files use SRAM banks of 6T cells with row decoder, column muxes and sense amplifiers.
+
+- Adder trees and multiplier arrays: Custom datapath operators bottom out in full adders (two half adders: XOR/AND/OR gates) arranged in carry-save trees, and multiplier arrays of AND gates feeding adder trees.
+
+- Sequencer FSM: State flip-flops plus next-state combinational logic sequence multi-cycle custom instructions; the cycle counter is an adder chain with register feedback and a comparator against the bound.
+
+- Scoreboard / hazard comparators: Register-number comparators (XOR trees feeding NOR reduction) detect read-after-write hazards against in-flight custom instructions and gate issue through stall muxes.
+
+- Pipeline registers: Stage boundaries in the 3-stage L31 or 9-stage 700-family pipelines are banks of D flip-flops with enable and flush muxes; clock gating inserts AND/OR gating cells on clock branches for the published block-level clock-gating.
+
+- ECC SEC-DED logic: Cache and TCM protection in the 700 family uses Hamming-style parity XOR trees on write and syndrome decode plus correction muxes on read — pure XOR/AND/OR standard-cell logic beside the SRAM arrays.
+
+- Dual-core lockstep comparator: L31AS and L739 compare delayed-core outputs with XOR trees and reduction OR gates; any mismatch raises the safety flag, and the delay is a shift-register chain of flip-flops.
+
+Textbook-standard gate constructions throughout; no Codasip netlist or transistor count is published. Chip-specific published facts remain the pipeline depths, widths and safety mechanisms from the Level-2 sections.
+
+#### X730 capability checks down to the gates
+
+Capability checking is comparator and permission logic widened to 129 bits; the constructions are textbook-standard and no X730 netlist is published.
+
+- Bounds comparators: Address-versus-base and address-plus-size-versus-top comparisons are subtractor/comparator gate trees over the decompressed bounds; the access-end adder is a full-adder chain whose carry-out feeds the verdict.
+
+- Permission AND gates and tag check: Permission bits AND with operation decode; the tag bit gates every capability use, and any operation that would forge a capability clears the tag flip-flop instead.
+
+- 129-bit register file: Widened flip-flop or SRAM storage with the tag stored as an extra bit per entry; read muxes widen correspondingly, which is part of why the area overhead stays in single digits rather than doubling the core.
+
+- Commit-combine muxes: Transmission-gate or NAND/NOR muxes at commit select architectural writeback or trap entry based on the CCU verdict, and gate store enables so a failing store never reaches the cache arrays.
+
+- Tag SRAM arrays: Capability tags in caches and memory are extra SRAM bit columns (6T cells with their own decoders and sense amplifiers) read and written atomically with data; partial writes drive tag-clear logic.
+
+- Capability monotonicity logic: Bounds-setting instructions compare requested bounds against the source capability with comparator trees and only permit narrowing; sealing logic compares object types before granting invocation rights.
+
+- PCC fetch checker: Fetch address comparators against PCC bounds run beside the instruction cache access; a violation redirects fetch to the trap vector through the PC mux.
+
+- CHERI CSR registers: Capability CSRs are 129-bit flip-flop registers with write muxes and privilege gating, extending the standard CSR file rather than replacing it.
+
+Textbook-standard constructions; Codasip publishes the 129-bit width, CCU organization and under-5% area claim, not gate counts. The transistor is the floor: below these cells is device physics, not architecture.
+
+**Key numbers**
+
+- Founded 2014 following 10-year research at Brno University of Technology; seed round US$4.5M with Credo Ventures; co-founded RISC-V International and offered first commercial RISC-V processor IP in 2015 (company history); first 64-bit core 2017; series A US$10M
+
+- CodAL: structured, hierarchical, C-like architecture description language; can describe RISC, CISC, VLIW and DSP styles and multiprocessor subsystems; single description generates RTL, SDK, models and verification
+
+- Studio outputs (2025 brochure): SystemVerilog RTL, LLVM C/C++ compiler, assembler/disassembler/linker, instruction-set and cycle-accurate simulators, debugger and profiler, UVM verification framework with random instruction generator, SystemC co-simulation model
+
+- Customization tiers: Configurator (pre-verified options, no further verification), Bounded Customization (custom instructions within defined bounds, baseline functionality guaranteed via bounds and formal methods), Designer (unbounded, including pipeline-length changes and new cores from scratch)
+
+- L110: 32-bit highly configurable embedded core, AHB instruction/data buses, optional multiplier/divider and C/Zc code-density extensions; L150 adds tiny Zfinx FPU using the integer register file; L31: 3-stage, hardware multiplier/divider standard, optional FPU and caches, up to 770 MHz on TSMC 28 nm HPC (2025 brochure)
+
+- L31AS: ASIL-B certified dual-core-lockstep L31 configuration, one core delayed by a set number of cycles, outputs compared; 3-stage pipeline, branch predictor, single-stage multiplier, divider, physical memory protection
+
+- L730/L739: 32-bit in-order dual-issue 9-stage RV32IMAFDCZcb, 64-bit AXI5-Lite interfaces, optional TCMs and L1 caches, BTB/BHT/RAS branch prediction, CLIC with 16-512 interrupts and 0-255 priority levels, PMA up to 32 regions, ECC SEC-DED on cache/TCM RAMs, parity on predictor RAMs and AXI, optional dual-core lockstep
+
+- L735 certified up to ASIL-B and L739 up to ASIL-D by TÜV SÜD (announced 1 October 2025), both ISO/SAE 21434 compliant, CHERI variants available on both
+
+- A730: in-order 7-stage dual-issue RV64IMAFDC, RVA22, 1-4 cores per cluster, private L1 I/D caches 16/32/64 KB 4-way, shared L2 512 KB-2 MB, Sv39 MMU, 16/32/64-entry micro-TLBs, PMA 8/16/32 regions, 128-bit AXI5, PLIC, 4 debug triggers (2023 product brief)
+
+- X730: in-order dual-issue 64-bit CHERI-RISC-V application core, 9-stage pipeline (2025 brochure), register file and some CSRs extended to 129 bits, CCU performs most CHERI operations including all safety checks, memory system handles capability tags atomically; area overhead under 5% over baseline 730 and no speed penalty (company measurement)
+
+- Bounded Customization examples (2025 brochure): SHA-512 performance almost doubled and energy almost halved for 2.2% area increase; FFT about 14x performance and energy improvement for 71% area increase (company figures)
+
+- 8 April 2026: strategic pivot to cyber-resilient CHERI architectures, SoCs and FPGAs; divestiture of low-end RISC-V processor design business plus broad Studio licence; onsemi SEC filing: completed 4 May 2026, up to US$14.5M cash including US$1.45M withheld pending IP acceptance and defect-remediation period
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) one CodAL description generating RTL, toolchain, models and verification, making the custom instruction a single-point change; (2) Bounded Customization — formally checked bounds that let customers add instructions without invalidating baseline verification or safety certification; (3) a conventional in-order core family spanning 3-stage embedded to dual-issue Linux application cores, differentiated by customer instructions rather than microarchitectural exoticism; (4) CHERI implemented as a shared-code-base variant (X730) with parallel CCU checks, 129-bit capability registers and tag-carrying memory at under 5% claimed area overhead. Limits and tradeoffs: the design asset lives in proprietary CodAL and Studio, so customers trade vendor independence — the very promise of RISC-V — for automation; bounded instructions exclude CSR changes, interface changes and multi-exception operations, pushing ambitious customization back to full Designer cost; in-order cores concede single-thread performance to out-of-order rivals; CHERI needs a capability-aware software stack and recompilation for full benefit, and spatial bounds alone do not solve temporal safety; and the 2026 divestiture price for the low-end business shows how thin commodity RISC-V IP margins had become. Lineage: descended from Brno University hardware/software co-design research and the ASIP tradition (Tensilica being the configurable-DSP ancestor), co-founded RISC-V International in 2015, added safety-certified automotive cores and Cambridge CHERI collaboration in the 2020s, and in 2026 split into onsemi's acquired low-end RISC-V business and an independent CHERI-focused Codasip retaining Studio ownership with a broad licence to the buyer.
+
+**Honesty / disputes**
+
+Honesty and disputes: Codasip's superlatives — first commercial RISC-V IP in 2015, first commercially licensable CHERI-RISC-V processor, billions of chips using its technology — are company claims recorded as claims, not independently audited here. Performance figures (L31 770 MHz on TSMC 28 nm HPC, SHA-512 and FFT customization gains, X730 under-5% area overhead with no speed penalty) are vendor-published numbers without independent replication in the sources read. The A730 brief (2023) specifies a 7-stage pipeline while the X730 brochure (2025) specifies 9 stages for the CHERI derivative; these are different cores and are not conflated. The L739 brief renders one standard as ISO/SAE 2134, treated as a typographical error for 21434 against the certification announcement. Secondary reporting dates onsemi's completion to October/November 2026, but onsemi's SEC filing records completion on 4 May 2026; the entry follows the filing and records the discrepancy. What the divestiture leaves where — which cores, customers and support obligations moved — is not fully specified in the public sources read, and product availability after the split should be confirmed before procurement.
+
+**Fact records**
+
+40 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 36, 'unverifiable': 2, 'corrected': 1}); facts 65641 -> 65681.
+
+### Menta — Embedded FPGA from Standard Cells: eLB Logic Blocks, D-Flip-Flop Configuration and the Origami Toolchain (founded 2007; fifth-generation architecture 2019; Renesas ForgeFPGA licence 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Menta SAS (Sophia-Antipolis, France; founded 2007 from Lionel Torres's 2005 eFPGA research at LIRRM in Montpellier) licenses embedded FPGA IP: a right-sized programmable fabric placed inside an ASIC or SoC instead of a standalone FPGA chip beside it, so selected hardware functions can be changed after manufacturing. Its defining choice is that the fabric is built entirely from the customer's own third-party standard cells — including the configuration memory, which is made of D flip-flops rather than SRAM bitcells — so the same architecture can be retargeted to any foundry process and delivered as soft RTL IP in weeks or as a hardened macro. The fabric itself is an array of embedded Logic Blocks (eLBs) based on a 6-input LUT architecture, joined by programmable routing and a hardwired carry chain, with optional adaptive DSP blocks (pre-adder, multiplier-accumulator, patented FIR/IIR pre-processing, cascade), embedded Memory Blocks (eMBs) using foundry or third-party RAM, and embedded Custom Blocks (eCBs) that drop a customer's own hard function into the matrix. Two tools complete the product: Origami Designer sizes and shapes the fabric (numbers of eLBs, DSPs, eMBs and eCBs, clocks, I/Os, aspect ratio), and Origami Programmer turns user RTL into a configuration bitstream through synthesis, place and route and static timing analysis. The architecture reached its fifth generation in 2019, a soft-IP offering followed in 2021, and in July 2025 Renesas licensed the fifth-generation soft IP and Origami Programmer for its low-density ForgeFPGA line, integrating the tools into its GoConfigure hub.
+
+Why it matters: every ASIC team faces the same fear — a standard changes, a bug escapes, a customer variant appears, and the only fixes are a respin or a board-level FPGA. Embedded FPGA answers by reserving a programmable island inside the chip, but the island only pays if it does not drag in a foreign process technology, a custom SRAM bitcell, or a second test methodology. Menta's bet, pursued since 2007 through five architecture generations, is that programmable logic should be made of exactly the same stuff as the rest of the SoC: third-party standard cells, ordinary scan chains, ordinary EDA flows. That choice trades raw density — flip-flops are bigger than SRAM configuration cells, and Menta answers with patented architecture tricks it says erase the area penalty — for portability across foundries and nodes, radiation tolerance claims that follow from flip-flop configuration, and a soft-IP business model in which Renesas can take RTL in days and fold bitstream generation into its own software hub. The same fabric now appears at three scales: as glue-logic insurance of a few hundred LUTs, as an accelerator tile occupying 1% of the European Processor Initiative SoC, and as the programmable element of the MOSAICS-LP chiplet platform, where the fabric moves off the SoC die and into a chiplet catalog. Whether eFPGA becomes a standard SoC ingredient or stays a niche insurance policy, Menta is the clearest test of the standard-cell route to it.
+
+**Building blocks**
+
+- eLB array (embedded Logic Blocks): The main building block of the architecture: configurable logic blocks interconnected as an array using programmable routing resources. Each eLB is built around a 6-input lookup table — Menta calls its patented cell an MLUT in trade reporting — whose truth table is held in configuration flip-flops, with a registered output for synchronous designs. The array scales from roughly a hundred logic cells for glue-logic replacement to a reported 200K logic cells, and its shape and aspect ratio are chosen per customer so the fabric fits the SoC floorplan rather than forcing the floorplan around a fixed macro.
+
+- Programmable interconnect and carry chain: Switch boxes — cross-point switches programmed by configuration bits — connect eLB inputs and outputs to metal routing lines and to the DSP, memory and custom blocks, custom-crafted per architecture for speed, power and routability. A hardwired carry chain connects eLBs so adders and counters do not pay full routing delay per bit. The fourth-generation redesign reportedly reduced interconnect degrees of freedom toward the most common connection patterns to raise logic density, the central PPA problem of embedded FPGA.
+
+- Adaptive DSP blocks: Hard arithmetic islands inside the fabric: a synchronous multiplier-accumulator with a sign-selectable pre-adder on one input, giving P = ((+/-A +/- Cin) * B) +/- LAST_VAL, plus a patented FIR/IIR filtering pre-process with its own coefficient handling that can be bypassed when not needed. Cascade ports daisy-chain blocks into wider DSP elements at the cost of a pipeline stage. Operand widths are chosen at fabric-generation time — 18-bit MACs in the 2016 brief, 16-bit inputs and 32-bit accumulators in the EPI tile — so filtering, convolution and FFT work maps to silicon instead of LUTs.
+
+- eMBs (embedded Memory Blocks): Memory instantiated from the silicon foundry or a third party and integrated into the eFPGA definition, distributed through the matrix so buffers sit near the logic and DSPs that consume them. In the EPI tile, 80 memories of 2Kx16 were evenly distributed with DSP columns placed close to memory columns. Because the RAM is the customer's own qualified macro, the fabric inherits its compiler, redundancy and test story instead of imposing a proprietary bitcell.
+
+- eCBs (embedded Custom Blocks): Customer-specific hard functions integrated into the matrix: a proprietary AI or convolution block, a crypto engine, or a mixed-signal block with a digital interface. The eCB is the escape hatch that keeps the fabric honest — functions too large, too analog or too efficiency-critical for LUTs stay as fixed silicon, while programmable logic around them provides control, glue and future change. Numbers and types of eCBs are Origami Designer parameters.
+
+- D-flip-flop configuration store: Every configuration bit — LUT truth tables, routing switch settings, DSP modes, flip-flop set/reset and clock-edge choices — is held in a standard-cell D flip-flop rather than an SRAM bitcell, loaded from the bitstream through configuration I/O over serial or parallel buses. Menta claims patented architecture makes this area-neutral versus SRAM-based eFPGA, and that flip-flop storage is inherently more radiation tolerant and library-qualified. The cost is volatility: the host must store and reload bitstreams, which also enables swapping hardware functions by loading a different bitstream.
+
+- I/O shell and scan DFT: Fabric I/Os can be registered with D flip-flops so timing closes at the interface boundary and the array presents as a synchronous block to the SoC. Manufacturing test uses conventional scan chains through the standard-cell fabric — quoted test coverage up to and in excess of 99.8%, fault coverage in excess of 99.5% on the automotive page — with a patented multiplexed-scan, boundary-scan isolation approach reported in trade coverage. No separate FPGA-style configuration test methodology is needed.
+
+- Origami Designer, Origami Programmer and delivery: Designer captures the fabric specification — eLB, DSP, eMB and eCB mix, clocks, I/Os, aspect ratio — and estimates area, timing and power against candidate RTL and process. Programmer implements applications: IEEE Verilog, SystemVerilog and VHDL front end, synthesis, timing-driven place and route using timing extracted from sign-off tools, STA with SDF back-annotation for simulation, and bitstream generation, from a GUI or TCL scripts. Delivery is soft RTL in as little as two weeks or a Menta-hardened macro; the Renesas licence folds Programmer into the GoConfigure hub.
+
+**The piece that makes it special**
+
+The special piece is the refusal to use any custom silicon at all: 100% third-party standard cells, configuration memory included. Conventional FPGA and most eFPGA fabrics store configuration in SRAM bitcells, which ties the IP to a foundry's memory compiler or a full-custom cell, complicates scan test, and forces a hard macro pre-qualified per process. By building LUTs, routing switches and configuration storage from the same flip-flops and gates as the surrounding ASIC, Menta makes the fabric a piece of ordinary digital logic that happens to be programmable — portable to any standard-cell process, testable with the SoC's own DFT, deliverable as RTL, and, by the company's account, radiation tolerant without special cells. Everything else in the entry — soft-IP delivery in weeks, the Renesas toolchain integration, the chiplet platform — is downstream of that one decision.
+
+**The architecture**
+
+The architecture is a compiler-shaped fabric: what is fixed at tape-out is the resource mix, and what stays programmable is everything the bitstream touches. At design time, Origami Designer explores the mix — how many eLBs, DSPs, eMBs and eCBs, how many clocks and I/Os, what aspect ratio — against the customer's RTL and target process, estimating area, timing and power; the chosen fabric is then generated as synthesizable RTL (soft IP, developed from 2021) or hardened by Menta into a macro for a specific foundry node, with timing files extracted from sign-off tools so Origami Programmer can do timing-driven place and route. At run time the fabric is a classic island-style FPGA: LUTs implement combinational functions, flip-flops register them, switch boxes route signals between logic, DSP, memory and custom blocks, the carry chain accelerates adders, and DSP blocks absorb multiply-accumulate and filtering work that would waste LUTs. Configuration is the unusual part: the bitstream loads standard-cell D flip-flops that hold LUT contents, routing choices and DSP modes, so the fabric is volatile and must be configured after power-up from host storage, but in exchange it inherits the standard-cell library's reliability, testability and process portability, and multiple bitstreams can be stored by the host and swapped to change the hardware function. Test follows the same philosophy: scan chains run through the fabric like any ASIC block, with quoted coverage above 99.8%, instead of FPGA-style configuration-memory test. Around the core IP, Menta has built outward: a radiation-hardened variant claim based on suitable cell libraries, secure bitstream handling through a Secure-IC partnership, and since 2023 the France 2030-backed MOSAICS-LP heterogeneous chiplet platform with CEA-List — a universal chassis plus a catalog of third-party chiplets, using Arteris NoC IP — and the MFC Menta FPGA Chiplet program, moving the programmable island from inside the SoC to beside it in the package.
+
+**How work flows through it**
+
+- Size the island: Origami Designer explores the fabric specification against the customer's RTL and target process: eLB, DSP, eMB and eCB counts, clocks, I/Os and aspect ratio, with area, timing and power estimates, so the programmable island is right-sized instead of a fixed FPGA die shrunk into the SoC.
+
+- Generate the fabric: The chosen architecture is generated as synthesizable RTL for soft-IP delivery, or hardened by Menta for a specific foundry node with timing files extracted from sign-off EDA tools; the customer integrates it with the rest of the SoC in a standard ASIC flow, scan DFT included.
+
+- Implement the application: Origami Programmer reads IEEE Verilog, SystemVerilog or VHDL, synthesizes to the fabric's LUTs and DSPs, places and routes with timing drive, runs STA, emits an SDF-annotated model for simulation and formal checks, and produces the configuration bitstream.
+
+- Configure after manufacturing: The host loads the bitstream through serial or parallel configuration interfaces into the fabric's configuration flip-flops, setting LUT truth tables, routing and DSP modes; logic can now be changed after manufacturing, per product variant or per field update.
+
+- Run as hardware: The configured fabric executes as synchronous hardware at internal SoC speeds with wide on-die interfaces: LUTs and carry chains for control and arithmetic, DSP blocks for filtering and convolution, eMBs for local buffering, eCBs for fixed functions, registered I/Os at the boundary.
+
+- Swap or update: Because configuration is volatile flip-flop state, the host can store multiple bitstreams and reload a different one to change the hardware function, fix a bug, track a standard or add post-quantum crypto agility without a respin — the lifetime re-programmability the IP is sold on.
+
+**Inside the signature blocks (Level-2)**
+
+#### Inside the eLB and its D-flip-flop configuration
+
+**Internal organisation:** Menta publishes the fabric organization and tool flow rather than eLB schematics, so the internals are stated at the level sources support. Documented structure: the eLB is the main building block, interconnected as an array using programmable routing resources, with a hardwired carry chain connecting eLBs for arithmetic. The logic cell is based on a 6-input LUT (the patented MLUT in trade reporting, with logic-cell counts quoted in 4-input-LUT equivalents, so 100 logic cells correspond to about 72 LUT6s). A LUT is a multiplexer tree whose data inputs are configuration bits and whose select inputs are the logic signals; the eLB adds a D flip-flop at the LUT output for registered designs, with set, reset and clock-edge choices themselves configuration bits. Switch boxes are cross-point switches wired to routing lines and block I/Os. The defining internal choice is that all configuration bits live in standard-cell D flip-flops: no SRAM bitcells anywhere in the fabric.
+
+**Trace:** The host streams the Origami Programmer bitstream through the configuration I/O; configuration flip-flops capture LUT truth-table bits, routing switch settings and register options across the array. Present inputs: SoC signals enter through optionally registered fabric I/Os and routing switch boxes to reach eLB LUT select inputs, DSP operands, memory ports or custom-block interfaces. Evaluate: Each LUT's multiplexer tree selects the configuration bit addressed by its six inputs, implementing any 6-input combinational function; wider functions compose across LUTs, and adders use the hardwired carry chain between eLBs. Register: The eLB flip-flop captures the LUT output on the configured clock edge when the design is synchronous, or the output passes combinationally where the application allows. Route onward: Switch boxes carry results to the next eLB, DSP, eMB or eCB, or back to the SoC through the I/O shell; clock speed is bounded by LUT-plus-routing delay, below raw standard-cell ASIC logic. Reconfigure: Loading a new bitstream rewrites the configuration flip-flops and the same silicon becomes a different circuit; nothing in the fabric remembers the previous function once power or configuration is removed.
+
+**Bottleneck relieved / created:** The eLB relieves the ASIC respin bottleneck: functions that might change — protocols, crypto, glue, customer variants — move into programmable logic changeable after manufacturing. The bottleneck it creates is density and speed: programmable logic costs several times the area of fixed standard cells for the same function (an early Menta quote put the overhead at 7 to 20x), LUT-plus-routing delay caps clock frequency below ASIC logic, and flip-flop configuration must be defended against the area advantage of SRAM bitcells, which Menta says its patented architecture neutralizes. Sizing the island wrong — too small for future functions, too large for the die budget — is the design-time risk Origami Designer exists to manage.
+
+**Governing numbers:** 6-input LUT architecture; reported families 100-2K, 2K-6K, 6K-60K and 60K-200K logic cells (4-input-LUT equivalents); 2016 pre-defined IPMs 7k-60k equivalent gates; sample 15k-gate IP with DSPs at about 20k equivalent gates per mm2 (TSMC 28HPM) and 30k (GlobalFoundries 14LPP), single-stage maximum logic frequency 740 MHz and 1,770 MHz, leakage 0.5-0.6 mW at 25C, 0.9V; scan test coverage quoted above 99.8%. LUTs per eLB, routing track counts, switch-box topology and configuration bitstream size are not published in the sources read.
+
+**Sources:** Menta eFPGA Core product brief, May 2016 Rev. 6 (eLB array, carry chain, IPM range, sample performance, DFT); Electronic Design, Maximize Flexibility in SoC Design with eFPGAs, 16 January 2025, by Menta's AI product manager (LUT structure, switch boxes, D-FF configuration, soft IP); EE Journal fifth-generation and mainstream eFPGA coverage (MLUT, logic-cell families, scan patent).
+
+#### Inside the adaptive DSP block: pre-adder, MAC and FIR/IIR engine
+
+**Internal organisation:** The DSP block is a synchronous multiply-accumulate architecture wholly based on logic, hardened so arithmetic does not consume LUTs. Documented internals: inputs A and B with a supplemental carry input Cin; a pre-adder stage before the multiplier with unary sign inversion on A or Cin and shiftable carry significance, giving P = ((+/-A +/- Cin) * B) +/- LAST_VAL; a math/accumulator stage that adds or subtracts the previous result; and a patented FIR/IIR engine as a pre-process — in trade reporting, a finite state machine plus coefficient storage inside the block, so a 32-tap filter cycles one DSP block with its coefficients rather than instantiating 32 blocks — which can be bypassed. Cascade ports daisy-chain blocks into larger elements. Origami can map logic onto DSP elements where it sees fit, under user-chosen optimization.
+
+**Trace:** Samples and coefficients arrive from eLB logic or eMB buffers at the DSP inputs; for filtering, the FIR/IIR engine sequences taps and coefficients internally under its state machine. Pre-add: The pre-adder optionally negates A or Cin and combines them with chosen significance, folding symmetric-filter pre-addition or complex-arithmetic terms into the multiplier input. Multiply: The multiplier forms the product of the pre-added operand and B — 18-bit MAC in the 2016 brief, 16-bit inputs in the EPI tile configuration. Accumulate: The math stage adds or subtracts the previous accumulated value, 32-bit in the EPI tile, producing the running sum for convolution, filtering or matrix work. Cascade: For wider arithmetic, the result cascades to the next DSP block, trading an extra pipeline stage for width; blocks can also be arrayed in parallel for systolic convolution. Return: Results route back through switch boxes to eLB control logic or eMB buffers; in the EPI CNN mapping, 48 of 52 DSPs were used by 16 microkernels at 159 MHz.
+
+**Bottleneck relieved / created:** The DSP block relieves the LUT-arithmetic bottleneck: multipliers and accumulators built from lookup tables are area-hungry and slow, so hardening MAC, pre-adder and filter sequencing makes signal-processing and neural-network workloads viable in a small fabric — Menta's edge-AI study found the DSP-equipped fabric smaller and faster than a LUT-only one for systolic convolution. The bottleneck it creates is rigidity at generation time: operand widths, DSP count and column placement are fixed when the fabric is generated, so an application whose arithmetic does not match the chosen widths wastes silicon or falls back to LUTs, and cascading for width costs pipeline latency.
+
+**Governing numbers:** 18-bit DSP MAC (2016 brief); EPI tile: 52 DSPs with 16-bit inputs and 32-bit accumulators in four columns, 92% DSP utilization for the CNN accelerator and 0% for the Picos control workload, CNN operating frequency 159 MHz; pre-adder equation P = ((+/-A +/- Cin) * B) +/- LAST_VAL. FIR/IIR tap range, coefficient word width, DSP pipeline depth and per-block area/power are not published in the primary sources read; a secondary source claims 4 to 512 taps, recorded as unverifiable.
+
+**Sources:** Electronic Design, 16 January 2025 (DSP internals, pre-adder equation, FIR/IIR engine, cascade); Menta product brief May 2016 (18-bit DSP MAC); Hotfilter et al., DATE 2022 EPI eFPGA tile paper (52 DSPs, widths, utilization, frequency); Electronic Design edge-AI eFPGA article, 12 June 2024 (DSP versus LUT-only convolution comparison).
+
+**Down to the primitives (Level-3)**
+
+#### eLB, routing and configuration down to the primitives
+
+The fabric decomposes into the classic FPGA primitives, with Menta's twist that every configuration element is a flip-flop. Parameters are stated only where sources publish them; routing track counts and switch-box sizes are not published.
+
+- LUT6 multiplexer tree: The eLB's combinational core: a 64-to-1 mux structure whose data inputs are configuration bits and whose selects are the six logic inputs, implementing any 6-input function; fracturing or combining behavior beyond the 6-input claim is not published.
+
+- Configuration D flip-flops: Standard-cell flip-flops holding LUT truth tables, routing choices and register options — the primitive that replaces SRAM configuration cells and makes the fabric scan-testable and library-portable.
+
+- Output register flip-flop: The eLB's synchronous element with configurable set, reset and clock edge, turning LUT outputs into registered state for pipelined designs.
+
+- Switch-box crossbar: Programmable cross-point switches connecting routing lines to block I/Os; each connection is a mux selected by configuration flip-flops, custom-crafted per architecture for routability.
+
+- Carry chain: Hardwired carry propagation between eLBs, bypassing general routing so adders and counters run at arithmetic speed instead of LUT-plus-routing speed per bit.
+
+- Configuration shift/load path: Serial or parallel configuration interfaces stream the bitstream into the configuration flip-flops; addressing or chaining details of the load path are not published.
+
+- Scan chains and isolation wrapper: Standard scan flip-flops and multiplexed-scan isolation let manufacturing test treat the fabric as ordinary ASIC logic, quoted above 99.8% test coverage.
+
+- Registered I/O boundary: Optional flip-flops at fabric inputs and outputs close timing at the SoC interface and present the array as a synchronous block.
+
+Primitive parameters published: 6-input LUT, logic-cell family ranges, scan coverage. Not published: LUTs per eLB, routing tracks, switch-box fan-in, configuration chain organization.
+
+#### Adaptive DSP, memory and custom blocks down to the primitives
+
+The hardened islands decompose into arithmetic and memory primitives whose widths are chosen at fabric-generation time; the FIR/IIR sequencer is the patented piece.
+
+- Pre-adder with sign inversion: An adder/subtractor with unary negation on A or Cin and shiftable carry significance, folding filter symmetry and complex-arithmetic terms into the multiplier input.
+
+- Multiplier array: The MAC core: 18-bit in the 2016 brief, 16-bit inputs in the EPI tile; partial-product structure is not published.
+
+- Accumulator adder/subtractor: Adds or subtracts the previous result each cycle, 32-bit in the EPI configuration, forming convolution and dot-product sums.
+
+- FIR/IIR coefficient store and FSM: Patented in-block filtering: coefficient storage plus a finite state machine sequences taps through one DSP block instead of replicating blocks per tap; tap range not published in primary sources.
+
+- Cascade pipeline registers: Registered cascade ports daisy-chain DSP blocks into wider elements, each hop costing a pipeline stage.
+
+- eMB SRAM banks: Foundry or third-party RAM macros distributed through the matrix, 80 blocks of 2Kx16 in the EPI tile, with their own decoders, sense amplifiers and redundancy.
+
+- eCB hard macro interface: A customer function — convolution engine, crypto, mixed-signal with digital interface — wrapped into the matrix so routing and configuration treat it as a fabric citizen.
+
+- Clock and reset distribution: Fabric clocks are Origami Designer parameters; clock-tree structure inside the generated fabric follows the customer's standard-cell flow and is not separately published.
+
+Widths are generation-time choices, not run-time modes, in the sources read. DSP pipeline depth, coefficient width and eCB interface protocol are not published.
+
+**Down to the gates (Level-4)**
+
+#### eLB and configuration flip-flops down to the gates
+
+Below the primitives, a Menta fabric is ordinary standard-cell logic by design; Menta publishes no netlists or transistor counts, so constructions below are textbook-standard, not Menta disclosures. The point of the architecture is precisely that this layer is unremarkable.
+
+- LUT mux tree gates: A 6-input LUT is a tree of 2:1 multiplexers — transmission gates (2 transistors per leg) or NAND/NOR logic — selecting among 64 configuration bits; delay grows with tree depth, which is why LUT size trades density against speed.
+
+- Configuration D flip-flop: Two cross-coupled latch stages (master and slave), each latch an inverter pair with transmission-gate access, roughly 20-28 transistors in a standard-cell library; this replaces the 6-transistor SRAM configuration cell at higher area per bit.
+
+- Output register and scan mux: The eLB register is the same latch-pair flip-flop with set/reset gates; scan versions add a mux at the data input selecting the scan chain, the standard ASIC test primitive.
+
+- Switch-box pass gates: Routing connections are transmission-gate or tri-state mux legs gated by configuration flip-flop outputs; unselected legs are off, selected legs pass the signal with mux delay.
+
+- Carry chain gates: Full adders — two half adders of XOR/AND/OR gates — with carry propagate logic hardwired between eLBs, avoiding routing muxes in the carry path.
+
+- Configuration load logic: Shift registers of flip-flops with muxed inputs move bitstream bits into place; serial loading trades configuration time for pin count, parallel loading the reverse.
+
+- Isolation and boundary cells: Muxes and flip-flops at the fabric boundary isolate the array during scan test and register I/Os, built from the same standard cells as the SoC's own test wrapper.
+
+- Clock buffers and gating: Inverter buffer trees distribute fabric clocks; any clock gating follows the customer's library and flow, noting that gated-clock ASIC RTL is a known poor fit for FPGA mapping.
+
+Textbook-standard gate constructions; the chip-specific facts are the 6-input LUT, flip-flop configuration and scan coverage from the Level-2 section. No Menta gate counts are published.
+
+#### DSP, memory and custom blocks down to the gates
+
+The hardened islands bottom out in the same standard cells, plus foundry SRAM macros whose internal structure belongs to the memory compiler, not to Menta.
+
+- Multiplier partial-product gates: AND gates generate partial products, full-adder trees (XOR/AND/OR) compress them, and a final adder chain resolves the product; architecture choice inside the DSP block is not published.
+
+- Pre-adder and accumulator adders: Carry-propagate adder chains of full adders with XOR sign-inversion gates on operands, implementing the pre-adder equation and the accumulate add/subtract.
+
+- Coefficient registers: Flip-flop registers or small SRAM holding FIR/IIR coefficients, sequenced by the block's state machine; storage form is not published.
+
+- FSM controller: State flip-flops plus next-state gate logic sequencing filter taps, cascade timing and bypass modes inside the DSP block.
+
+- eMB SRAM cells: 6-transistor SRAM cells with row decoders, column muxes and sense amplifiers from the foundry or third-party compiler, including its redundancy and repair logic.
+
+- eCB macro logic: Whatever gates the customer's hard function uses; Menta's contribution is the wrapper — configuration, routing and test access — not the function itself.
+
+- Pipeline registers: Latch-pair flip-flops between DSP stages and cascade hops, trading latency for clock frequency in the usual way.
+
+- Power and isolation cells: Standard-cell power gating, isolation and level-shifting cells from the customer library where the fabric sits in its own power domain; options are integration choices, not published Menta structures.
+
+Textbook-standard constructions throughout; published chip-specific numbers remain the DSP widths, EPI tile geometry and frequencies from Level-2.
+
+**Key numbers**
+
+- Founded 2007 (roots 2005, LIRRM Montpellier, Lionel Torres); V1 architecture 2009, V2 2013, V3 and first commercial success 2015, V4 qualified with GlobalFoundries 2017 (32SOI, 22FDX, 14LPP), joined European Processor Initiative 2018, V5 marketed globally 2019, soft-IP offering developed 2021 (company history)
+
+- Fabric: eLB array on a 6-input LUT architecture with programmable routing and hardwired carry chain; optional adaptive DSP blocks, eMB foundry/third-party RAM blocks and eCB customer hard blocks in the matrix; configuration held in standard-cell D flip-flops, loaded over serial or parallel buses
+
+- Reported logic-cell families (trade reporting of Menta materials): Small 100-2K, Medium 2K-6K, Large 6K-60K, Extra-large 60K-200K logic cells, one logic cell approximating a 4-input LUT plus flip-flop; 2016 pre-defined IPMs ranged 7k-60k equivalent logic gates
+
+- 2016 product brief sample (15k equivalent-gate IP with DSPs): about 20k equivalent gates per mm2 on TSMC 28HPM and 30k on GlobalFoundries 14LPP, single-stage maximum logic frequency 740 MHz and 1,770 MHz respectively, leakage 0.5-0.6 mW at 25C and 0.9V typical
+
+- Adaptive DSP: sign-selectable pre-adder giving P = ((+/-A +/- Cin) * B) +/- LAST_VAL, patented FIR/IIR pre-processing that can be bypassed, cascade to wider elements; 18-bit DSP MAC in the 2016 brief; EPI tile used 16-bit inputs with 32-bit accumulators
+
+- EPI eFPGA tile (DATE 2022 paper, 7 nm): 38x40 matrix, 9,632 LUT6, 12,086 flip-flops, 52 DSPs, 80 memories of 2Kx16, 1% of total SoC area, static power 1.7393 mW; CNN accelerator mapped at 159 MHz, Picos task manager at 100 MHz
+
+- Test: standard scan-chain DFT, test coverage quoted up to / in excess of 99.8% (2016 brief; automotive page adds fault coverage in excess of 99.5%); ISO 26262 certification described as work in progress on the automotive page
+
+- Origami Designer customizes eLB/eCB/eMB counts and types, clocks, I/Os and aspect ratio with area/timing/power estimation; Origami Programmer does synthesis from IEEE Verilog, SystemVerilog and VHDL, place and route, STA with SDF back-annotation, and bitstream generation, GUI or TCL
+
+- Delivery: soft IP as RTL in as little as 2 weeks (Renesas release; same release says days), hard IP on request; 100% standard-cell libraries, physically implementable on any available foundry process (company claim)
+
+- 2022: EIB 7.5 million euro raise; Beijing Chongxin contract for 20-40 million units per year, described by Menta as making it the first eFPGA supplier embedded in a public product at such volume (company claim); more than 10 successful chips with its eFPGA IP by 2024
+
+- 7 July 2025: Renesas licenses fifth-generation soft eFPGA IP plus Origami Programmer for the low-density ForgeFPGA line, tools integrated into Renesas GoConfigure hub; hard macros such as third-party block RAM or Menta patented DSPs can be incorporated; radiation-hardened and silicon-proven on multiple foundry processes (release claims)
+
+- MOSAICS-LP chiplet platform (France 2030 support 2023, with CEA-List): universal chassis and catalog of third-party chiplets for heterogeneous chips, Arteris NoC IP deployed December 2024 for edge AI; MFC Menta FPGA Chiplet program alongside; Presto Engineering design-partner collaboration announced 8 June 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) 100% standard-cell programmable logic, configuration flip-flops included, making eFPGA a portable, scan-testable ASIC block rather than a foreign macro; (2) right-sized fabric generation — Origami Designer shapes the eLB/DSP/eMB/eCB mix and aspect ratio to the application and floorplan instead of selling fixed FPGA sizes; (3) the adaptive DSP with pre-adder and in-block FIR/IIR sequencing, hardening the arithmetic that LUTs do worst; (4) soft-IP delivery plus an RTL-to-bitstream toolchain that can be embedded in a customer's own software hub, as Renesas is doing with GoConfigure. Limits and tradeoffs: programmable logic inherently costs several times the area and runs slower than fixed standard cells, so the island must stay small and well-chosen; flip-flop configuration is volatile and larger per bit than SRAM, defended by patented architecture rather than published schematics; fabric resource mix is frozen at generation time, so future functions must fit yesterday's DSP widths and memory shapes; most performance and superlative claims are company statements without independent measurement in the sources read, and ISO 26262 certification is described as in progress, not complete. Lineage: 2005 LIRRM research under Lionel Torres, Menta founded 2007, architecture generations V1 (2009) through V5 (2019), GlobalFoundries qualification 2017, European Processor Initiative tile 2018-2022, soft-IP pivot 2021, high-volume Beijing Chongxin contract 2022, MOSAICS-LP and MFC chiplet programs 2023, Renesas ForgeFPGA licence 2025, Presto design partnership 2026. One-line summary: Menta sells insurance against silicon change — a programmable island built from the customer's own standard cells, configuration flip-flops and all, so flexibility survives tape-out without importing a foreign technology.
+
+**Honesty / disputes**
+
+Honesty and disputes: Menta's superlatives — leader in eFPGA IPs, first eFPGA supplier embedded in a public product at 20-40 million units per year, no area penalty for flip-flop configuration, radiation tolerance — are company claims recorded as claims, not independently audited here. Logic-cell family ranges and the MLUT name come from trade reporting of Menta materials, not a current Menta datasheet, and the 2016 brief's performance table is read with TSMC 28HPM as the first column and GlobalFoundries 14LPP as the second, as its header ordering indicates. The EPI paper's table gives a 38x40 matrix while its conclusion says 38 rows and 40 columns; the entry states 38x40 without assigning orientation. The Renesas release says soft IP can be delivered via RTL in a matter of days and also in as little as 2 weeks; both are recorded. Test coverage is quoted as up to 99.8% in 2016 and in excess of 99.8% on the automotive page, with fault coverage in excess of 99.5% and ISO 26262 in progress there. Specific silicon-proven node lists beyond the GlobalFoundries qualification and the 2016 brief nodes appear only in secondary sources in this run and are not stated as fact. Gate-level text is textbook-standard construction; Menta publishes no eLB schematics, routing topology, bitstream format or transistor counts, and none are invented.
+
+**Fact records**
+
+46 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 42, 'unverifiable': 2}); primary sources read live: Menta company history and automotive pages, eFPGA Core product brief (May 2016), Electronic Design eFPGA anatomy article by Menta's AI product manager (Jan 2025), Renesas ForgeFPGA licence release (Jul 2025), DATE 2022 EPI eFPGA tile paper, Arteris MOSAICS-LP release (Dec 2024).
+
+### Global Unichip (GUC) — TSMC-Affiliated ASIC Design Service: HBM and GLink/UCIe Chiplet IP on CoWoS/SoIC (founded 1998; HBM4 tape-out and next-generation 2.5D/3D APT platform 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Global Unichip Corp. (GUC, Hsinchu Science Park, Taiwan; founded 22 January 1998, listed on the Taiwan Stock Exchange in 2006 under code 3443) is an ASIC design-service company: it does not sell its own branded chips, it turns other companies' custom-chip ideas into manufactured silicon. TSMC holds 34.84% of its shares, is its largest shareholder and its sole wafer foundry, which makes GUC the design arm most tightly coupled to TSMC's leading process nodes and 3DFabric advanced-packaging family. The architecture in this entry is therefore not one chip but a reusable platform: spec-in and SoC integration, physical implementation on 5/3/2nm-class processes, silicon-proven HBM controller/PHY and GLink/UCIe die-to-die and die-on-die interface IP, interposer and package design for CoWoS, InFO, SoIC and System-on-Wafer, DFT and production test, and turnkey manufacturing management. Its headline milestones are interface IP: a 12 Gbps HBM4 controller and PHY taped out on TSMC N3P in April 2025 (GUC calls it the world's first; that superlative is a company claim) and a next-generation 2.5D/3D Advanced Package Technology (APT) platform launched in September 2025.
+
+Why it matters: the hard part of a modern AI/HPC ASIC is rarely the compute array alone. Reticle limits force multi-die partitioning; HBM stacks must sit millimetres from logic on an interposer; die-to-die links must move terabits per second per millimetre of die edge at a fraction of a picojoule per bit; and power delivery, thermals and known-good-die test decide whether the package yields. A hyperscaler or startup with a strong architecture team often lacks exactly this physical, packaging and interface-IP depth, and building it takes years. GUC's model productises that depth: the customer brings the differentiating logic, GUC brings the HBM and chiplet interfaces, the interposer, the physical-design flow and the TSMC manufacturing relationship. The VSORA Jotunn8 tape-out (November 2025) is a named example: GUC managed netlist-in through manufacturing, integrating 17.2 Gbps GLink-2.5D and 8.4 Gbps HBM3E PHY/controller IP in a 3x-reticle 2.5D package on 5nm. The trade is dependence: one foundry, one packaging ecosystem, and interface IP whose internals are not published, so the customer buys measured silicon results and a flow rather than inspectable schematics.
+
+**Building blocks**
+
+- Spec-in and SoC integration: The front door of the platform: architecture definition with the customer, ARM/CPU subsystem integration, domain-IP integration and IP customisation, so a customer's differentiating logic is composed with proven subsystems instead of being designed around empty space. TSMC's profile lists SoC architecture design and implementation as a named service; GUC's own report describes customers entering at any stage from product concept and specification formulation onward.
+
+- Physical implementation methodology: High gate-count, large-power, extra-large-scale chip implementation with PPA optimisation, DFT and DFM, targeted at TSMC 5/3/2nm and sub-nanometer processes. This is the block that closes timing, power and IR drop on dies that may exceed reticle size once packaged, and it is where chiplet partitioning decisions become floorplans.
+
+- HBM controller and PHY IP: The memory-interface signature block: controller scheduling plus a wide parallel PHY driving thousands of interposer wires to HBM stacks. Generations run HBM2/2E/3/3E/4 with HBM4E following; published points include 9.2 Gbps HBM3E validated on CoWoS-S/R and 12 Gbps HBM4 taped out on N3P. GUC designs the interposer routing and decoupling (eDTC/IPD) as part of the same block, because at these rates the channel is the circuit.
+
+- GLink-2.5D / UCIe die-to-die IP: Parallel chiplet links across silicon interposer or organic RDL: GLink 2.3LL at 2.5 Tbps/mm full-duplex, 5 ns latency, 0.27 pJ/bit, and UCIe PHYs at 32 Gbps per lane (40 Gbps taped out, 64 Gbps in development at the time of the 2025 releases). AXI/CXS/CHI bus bridges and CDC FIFOs present the link to the SoC as an extension of its on-chip network.
+
+- GLink-3D / UCIe-3D die-on-die IP: Vertical stacking interfaces for TSMC SoIC: DDR adaptive-timing links validated at 9 Tbps/mm2 on an N5-logic-over-N6-SRAM test chip, moving the interface from the scarce die edge to anywhere over the stacked die. This enables the cost-optimal split GUC advocates: advanced-node logic over an SRAM-dominant die on a cheaper, SRAM-friendly node.
+
+- Advanced Packaging Technology (APT) design: Interposer design and production service for CoWoS, InFO, SoW-X and SoIC, substrate and package design, and SI/PI/thermal/mechanical co-simulation. The September 2025 next-generation APT platform packages this with the IP portfolio and TSMC-certified flows; the interposer layout itself (patented angle routing, Y-offset) is part of the product.
+
+- DFT, production test and in-silicon monitoring: Design-for-test, package and product engineering, system-level test, and proteanTecs interconnect monitors embedded in HBM, GLink and UCIe PHYs. Per-lane signal-quality monitoring in mission mode plus redundant lanes turn test from a one-time screen into lifecycle repair: marginal lanes are replaced before they fail the system.
+
+- Turnkey manufacturing and CPO extension: Supply-chain management from wafer through package and test to delivered parts, which is why wafer products were about two-thirds of 2024 revenue. The newest extension is co-packaged optics: EIC implementation, PIC integration and SI/PI/thermal design for optical engines, with Ayar Labs and Lightmatter partnerships announced in 2025-2026, reusing UCIe as the electrical hop to the optics.
+
+**The piece that makes it special**
+
+The piece that makes GUC special is co-design across the boundary most companies treat as a handoff: the HBM/GLink/UCIe PHY, the interposer routing and decoupling, the package, the test strategy and the foundry process are engineered as one system by one team with an equity link to the foundry. A customer is not buying a PHY datasheet; it is buying measured eye margins on a specific CoWoS variant, a link-training state machine that needs no software, redundant lanes with in-mission monitoring, and a manufacturing path. That is also the honest limit of the entry: the internals that would let an outsider reproduce the result — scheduler policy, queue depths, PHY circuit topology — are not published, and every superlative (world's first HBM4 IP, industry-leading, most efficient) is recorded as a GUC claim, not an audited fact.
+
+**The architecture**
+
+The architecture is a layered platform wrapped around the customer's die. At the centre is the customer logic (CPU, GPU, xPU, networking or AI accelerator), integrated by GUC with subsystem and domain IP. Around its edges sit the interface blocks: HBM PHYs facing the memory stacks, GLink/UCIe PHYs facing sibling chiplets across the interposer, and, in 3D variants, GLink-3D interfaces facing a stacked SRAM or logic die through SoIC hybrid bonding. The interposer itself is a designed component, not a passive carrier: GUC's patented angle routing with a Y-dimension offset, embedded deep-trench capacitors (eDTC) for CoWoS-S and integrated passive devices (IPD) for CoWoS-R are all aimed at signal and power integrity at multi-gigabit-per-pin rates over thousands of parallel wires. Control is deliberately hardware-autonomous: GLink link training and voltage-temperature tracking run in a hardware state machine on the receive side with no software involvement, CDC FIFOs let the two dies run independent clocks that can change on the fly, and per-lane monitors watch signal quality in mission mode so marginal lanes can be swapped for redundant ones. Above the silicon, the same platform extends to package, test and supply chain, and most recently to co-packaged optics, where UCIe links connect logic to optical engines. What GUC does not publish is equally defining: no PHY schematics, queue depths, scheduler policies or gate-level structure, so this entry separates published interface numbers from textbook construction throughout.
+
+**How work flows through it**
+
+- Spec-in: Customer architecture and GUC subsystem/IP composition are fixed together: process node, chiplet partitioning, HBM stack count, die-to-die topology and package type (CoWoS-S/R/L, InFO, SoIC, SoW) are chosen as one decision, because each constrains the others.
+
+- Integrate: Customer logic is integrated with GUC interface IP: HBM controller/PHY at the memory-facing edges, GLink/UCIe bridges presenting AXI/CXS/CHI to the on-chip network, CDC FIFOs decoupling die clocks.
+
+- Implement: Physical design closes PPA, IR drop and timing across dies and interposer together; SI/PI/thermal/mechanical simulation iterates with floorplan and package design rather than after it.
+
+- Tape out and bring up: Silicon returns through GUC-managed manufacturing; link training runs autonomously in hardware, per-lane monitors report signal quality, and redundant lanes absorb marginal bumps or traces.
+
+- Validate: Test chips and customer silicon are characterised across process-voltage-temperature corners; GUC publishes selected results (eye margin, bus utilisation, BER) that become the evidence base for the next customer.
+
+- Produce: Turnkey production: wafer, interposer/package, production and system-level test, quality and supply chain, with in-mission monitoring continuing into the field for reliability and lane repair.
+
+**Inside the signature blocks (Level-2)**
+
+#### Inside the HBM controller and PHY IP
+
+**Internal organisation:** GUC publishes interface-level organisation, not schematics. What is documented: a controller paired with a wide parallel PHY per HBM stack; patented interposer angle routing with a Y-dimension offset to keep signal and power integrity at speed; embedded deep-trench capacitors (eDTC) designed for CoWoS-S and integrated passive devices (IPD) for CoWoS-R to hold power integrity; proteanTecs chiplet interconnect monitors integrated into the PHY for per-lane observability; and validation across HBM vendors (Micron named for HBM3E) and CoWoS variants. HBM4 doubles the interface to 2,048 I/O pins, so the PHY is fundamentally a beachfront-density and channel-integrity design: thousands of short parallel wires whose routing, decoupling and timing margins are the product. Scheduler policy, queue depths, refresh handling detail and PHY circuit topology are not published and are not invented here.
+
+**Trace:** One read burst through a GUC HBM interface, at the level GUC documents. Request: A customer logic die issues reads toward an HBM stack; the controller's job, reflected in GUC's headline metric, is keeping the wide bus busy: about 90% bus utilisation at random read/write access for the HBM4 IP, and better effective bus utilisation claimed from Micron timing-parameter integration for HBM3E. Drive: The PHY drives the burst across the CoWoS interposer at the signed-off per-pin rate — 9.2 Gbps for the validated HBM3E configuration, up to 12 Gbps for HBM4 on N3P — over angle-routed traces with eDTC/IPD decoupling holding the supply stiff under simultaneous switching. Observe: ProteanTecs monitors embedded in the PHY watch per-lane I/O and clock health in mission mode, so degradation is visible during operation rather than only at test. Return: Data returns over the same wide interface; the system-level effect GUC sells is bandwidth per stack without the customer having designed the channel. Queue depths and cycle-by-cycle scheduling are not published, so no cycle trace is claimed.
+
+**Bottleneck relieved / created:** The HBM block relieves the memory-wall bottleneck at the package level: it gives a customer ASIC proven access to HBM bandwidth without years of PHY and interposer development, and its bus-utilisation focus attacks the gap between pin rate and delivered bandwidth under random access. The new bottleneck it creates is dependence and opacity: the interface is tied to TSMC CoWoS variants and GUC's unpublished internals, beachfront consumed by 2,048-pin HBM4 interfaces competes with die-to-die links for die edge, and power/thermal density in the package becomes the limiter the APT co-simulation must manage.
+
+**Governing numbers:** HBM3E 9.2 Gbps (Sep 2024, CoWoS-S and CoWoS-R, Micron-validated); HBM4 up to 12 Gbps under all operating conditions, taped out on N3P/CoWoS-R (Apr 2025), about 90% random-access bus utilisation; HBM4 I/O 2,048 pins; HBM3E ready on N7/N6, N5/N4P, N3E/N3P; VSORA Jotunn8 used 8.4 Gbps HBM3E PHY/controller in production-intent silicon. Claimed versus HBM3: 2.5x bandwidth, 1.5x power efficiency, 2x area efficiency (company comparison, normalisation unpublished).
+
+**Sources:** GUC HBM3E adoption release (Sep 2024, via DIGITIMES), GUC HBM4 tape-out release (Apr 2025, via EE Times), GUC next-generation APT platform release (24 Sep 2025), GUC/VSORA Jotunn8 release (24 Nov 2025).
+
+#### Inside GLink/UCIe chiplet interconnect and the APT platform
+
+**Internal organisation:** The documented internals are unusually concrete for interface IP. GLink 2.3LL includes full AXI, CXS or CHI bus bridges with configurable parameters, integrated TX and RX clock-domain-crossing FIFOs allowing independent die clock frequencies changed on the fly without traffic interruption, a link-training hardware state machine with automatic voltage-temperature tracking done entirely on the RX side with no die-to-die interaction and no software involvement, high cross-talk-tolerant I/Os permitting unshielded interposer/RDL routing (effectively doubling signal traces), redundant lanes that replace faulty ones in production test or the field, and integrated proteanTecs monitoring of every physical lane. The parallel bus does not randomise data; power follows actual toggle rate, further reduced by DBI (data bus inversion). UCIe variants add streaming-protocol bridges, DVFS support per die, preventive monitoring and repair algorithms. GLink-3D uses DDR with adaptive timing to avoid cross-die/corner timing closure. Lane counts, FIFO depths and bridge queue sizes are not published.
+
+**Trace:** One AXI transaction crossing a GLink 2.3LL link between two chiplets. Bridge: The transaction enters the configurable AXI/CXS/CHI bridge on the source die, which packetises it for the physical interface while presenting a NoC-like face to the SoC. Cross clocks: It passes through the TX CDC FIFO into the link clock domain; the two dies may run independent frequencies, changeable on the fly, because the FIFOs absorb the crossing. Traverse: Parallel lanes carry it across the CoWoS/InFO interposer — unshielded routing thanks to cross-talk-tolerant I/Os — at an aggregate 2.5 Tbps full-duplex per mm of die edge, 5 ns end-to-end, 0.27 pJ/bit measured for 2.3LL. Train and track: Meanwhile the RX-side hardware state machine has already trained the link and keeps tracking voltage-temperature drift autonomously; software never touches interface control, which GUC notes meets automotive functional-safety requirements. Repair: Per-lane monitors watch signal quality in mission mode; if a lane degrades, a redundant lane replaces it, in production test or in the field, without system failure.
+
+**Bottleneck relieved / created:** GLink/UCIe relieves the reticle and beachfront bottlenecks: die edge is, in GUC's phrase, the scarcest resource, and a parallel low-energy link moves terabits per millimetre at roughly an order of magnitude less power than SerDes through package substrate (6-10x lower claimed for the first generation). The new bottlenecks are package physics and ecosystem lock-in: unshielded dense routing, power delivery and thermals in multi-chiplet packages above 1,000W (GUC's stated design target), known-good-die test, and dependence on TSMC 3DFabric variants; GLink itself is proprietary where UCIe is the standardised path, so customers choose between GUC-optimised and interoperable interfaces.
+
+**Governing numbers:** GLink gen1 (7nm InFO_oS, 2020): 0.7 Tbps/mm full-duplex, 0.25 pJ/bit, solutions up to 2,500 mm2. GLink 2.3LL (N5, 2022): 2.5 Tbps/mm full-duplex, 5 ns, 0.27 pJ/bit. UCIe 32G silicon (N3P/CoWoS): 32 Gbps/lane, 10 Tbps/mm (5 full-duplex); 40 Gbps taped out late 2024; UCIe-A 32G/36G in N3/N5. GLink-3D (SoIC-X, 2024): 9 Tbps/mm2, BER below 1E-30. UCIe/GLink-3D 2.0 (2025): 50 Tbps/mm2 stated, 40 Tbps/mm2 quoted for a lead customer — both company-reported. Jotunn8: 17.2 Gbps GLink-2.5D in a 3x-reticle package.
+
+**Sources:** GUC GLink silicon-proven release (17 Nov 2020), GUC GLink 2.3LL validation release (26 Oct 2022), GUC UCIe 32G silicon launch release (2025), GUC 3DIC total service release (19 Apr 2024), GUC APT platform release (24 Sep 2025).
+
+**Down to the primitives (Level-3)**
+
+#### HBM controller/PHY down to the primitives
+
+Decomposed into the standard primitives of a wide parallel memory interface. GUC publishes rates, utilisation and monitoring features; depths, widths beyond the HBM4 pin count, and scheduler parameters are not published, so primitives are named with their role in this block and parameters marked unpublished where GUC is silent.
+
+- Request queues (FIFOs): Buffer read/write requests between the SoC network and the memory scheduler so bursts can be reordered for bank efficiency; depth and policy unpublished. The published consequence is about 90% random-access bus utilisation for HBM4.
+
+- Scheduler FSM / bank-state tracking: The controller state machine that issues activate/read/write/precharge sequences respecting DRAM timing; GUC cites integration with Micron timing parameters improving effective utilisation, but publishes no state table.
+
+- Data-path FIFOs and width conversion: Align controller-width data with the PHY's wide parallel interface across clock domains; widths follow the HBM generation (HBM4: 2,048 I/O pins), internal FIFO depths unpublished.
+
+- PHY drivers and receivers: Thousands of parallel single-ended I/O cells driving short interposer wires at 8.4-12 Gbps per pin in published configurations; drive strength and termination details unpublished.
+
+- Clock forwarding and deskew delay lines: Source-synchronous clock distribution with per-lane or per-group delay adjustment to centre the data eye across the interposer; GUC publishes eye-margin results, not delay-line resolution.
+
+- Training FSM: Hardware state machine that calibrates timing at bring-up and tracks drift; documented explicitly for GLink and implied by HBM sign-off across corners, with HBM-specific training detail unpublished.
+
+- Decoupling primitives (eDTC / IPD): Embedded deep-trench capacitors for CoWoS-S and integrated passive devices for CoWoS-R placed to stiffen power integrity under simultaneous switching of thousands of drivers; capacitance values unpublished.
+
+- Per-lane monitor sensors (proteanTecs): Embedded I/O and clock health monitors in the PHY providing in-mission signal-quality telemetry; sensor circuit detail is proteanTecs', integration is GUC's documented feature.
+
+Published parameters: per-pin rates (8.4/9.2/12 Gbps in named configurations), HBM4 2,048 I/O pins, about 90% random-access bus utilisation, CoWoS-S/R/L and SoW support. Not published: queue depths, scheduler policy, FIFO sizes, driver/termination design, training algorithm. None are invented here.
+
+#### GLink/UCIe interconnect down to the primitives
+
+Here several primitives are documented by name in GUC releases — CDC FIFOs, link-training FSM, redundant-lane repair, DBI — which makes this the most primitive-visible block in the platform. Depths and lane counts remain unpublished.
+
+- TX/RX clock-domain-crossing FIFOs: Documented primitive: integrated CDC FIFOs let interconnecting dies run independent clock frequencies, changed on the fly without traffic interruption; depth unpublished.
+
+- Bus-bridge packetisers (AXI/CXS/CHI): Configurable bridges convert NoC transactions to link traffic and back, with flow control; UCIe variants use the streaming protocol and support per-die DVFS. Buffer sizes unpublished.
+
+- Link-training FSM: Documented hardware state machine performing training and automatic voltage-temperature tracking entirely on the RX side, no software and no die-to-die interaction during tracking.
+
+- Redundant-lane muxes and repair control: Spare lanes plus selection muxes replace faulty or marginal lanes during production test or in the field, triggered by monitor telemetry; spare count unpublished.
+
+- DBI encoder/decoder: Data-bus-inversion logic reduces toggle rate on the parallel bus; combined with no data randomisation, power tracks actual traffic instead of worst-case SerDes behaviour.
+
+- Parallel I/O drivers/receivers: Cross-talk-tolerant I/O cells enabling unshielded interposer/RDL routing, effectively doubling trace count; per-lane rates 17.2 Gbps (Jotunn8 GLink) to 32/40 Gbps (UCIe) in published silicon.
+
+- Adaptive timing (GLink-3D DDR): Double-data-rate interface with adaptive timing architecture avoiding cross-die/corner timing closure in SoIC stacking; 9 Tbps/mm2 validated, delay-element detail unpublished.
+
+- Per-lane signal-quality monitors: ProteanTecs monitors integrated in the PHY observe every lane in mission mode, feeding repair decisions and lifecycle reliability data.
+
+Published parameters: bandwidth density, latency and energy per bit per generation (see Level-2 numbers), per-lane UCIe rates, BER below 1E-30 for GLink-3D. Not published: FIFO depths, lane/spare counts, bridge queue sizes, I/O circuit design.
+
+**Down to the gates (Level-4)**
+
+#### HBM interface primitives down to the gates
+
+GUC publishes no gate-level or transistor-level structure for its HBM IP. Everything below is textbook-standard construction of the named primitives, labelled as such, and is not a claim about GUC's actual cell choices, which sit inside TSMC standard-cell and custom I/O libraries.
+
+- FIFO pointers and full/empty comparators: Textbook-standard: binary or Gray-code pointer counters (incrementers built from half/full adders), synchroniser flip-flop pairs for cross-domain pointer transfer, and XOR/comparator trees generating full/empty flags.
+
+- Scheduler FSM gates: Textbook-standard: state register of D flip-flops (each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) plus combinational next-state logic reduced to NAND/NOR networks.
+
+- SRAM/register-file queue storage: Textbook-standard: 6-transistor SRAM cells (cross-coupled inverters plus two access transistors) with row decoder, column muxes and sense amplifiers, or flip-flop arrays for shallow queues.
+
+- PHY output driver transistors: Textbook-standard: stacked PMOS/NMOS driver legs with programmable strength slices (parallel transistor fingers selected by muxed control bits) and ESD clamp devices; GUC's actual driver topology is unpublished.
+
+- Deskew delay-line inverters: Textbook-standard: chains of current-starved inverters or mux-selected inverter taps, each inverter a PMOS/NMOS pair, giving programmable delay for eye centring.
+
+- Comparator and eye-monitor circuits: Textbook-standard: differential pairs with current-mirror loads sampling the received signal against references; proteanTecs monitor implementation is proprietary and not described here.
+
+- Clock distribution buffers: Textbook-standard: tapered inverter buffer trees balancing skew across thousands of I/O cells, with clock-gating cells (latch plus AND gate) for power control.
+
+- Decoupling capacitor structures: Textbook-standard: MOS or deep-trench capacitors are passive devices, not gate logic; eDTC/IPD values and geometry in GUC designs are unpublished.
+
+Textbook-standard gate constructions only. Chip-specific facts stop at the published interface numbers; GUC publishes no schematics, cell counts or transistor counts, and none are invented.
+
+#### GLink/UCIe primitives down to the gates
+
+As with HBM, GUC publishes no gate-level structure for GLink/UCIe. The constructions below are textbook-standard for the documented primitives (CDC FIFO, training FSM, repair mux, DBI) and are not claims about GUC's implementation.
+
+- CDC FIFO synchronisers: Textbook-standard: Gray-code pointers crossing domains through two-flip-flop synchronisers (metastability-hardened latch pairs), full/empty comparators in each domain.
+
+- Training FSM next-state logic: Textbook-standard: D flip-flop state register plus NAND/NOR next-state and output decode; the documented behaviour (RX-side autonomous training/tracking) is GUC's, the gate structure is generic.
+
+- Repair mux transmission gates: Textbook-standard: 2:1 muxes as transmission gates (one NMOS plus one PMOS per leg) or NAND-tree muxes steering traffic from a marginal lane to a redundant lane under control-register bits.
+
+- DBI majority/popcount logic: Textbook-standard: adder-tree popcount of the data word feeding a comparator against half-width, XOR gates conditionally inverting the bus plus an inversion flag lane.
+
+- Bridge queue SRAM and arbiters: Textbook-standard: 6T SRAM cell arrays for packet buffering, priority encoders and round-robin arbiter FSMs for channel arbitration; GUC bridge internals unpublished.
+
+- I/O driver/receiver transistors: Textbook-standard: push-pull driver stacks and differential or single-ended receiver front ends with ESD protection; cross-talk tolerance in GUC I/Os is a published property, its circuit means are not.
+
+- Adaptive-timing delay elements: Textbook-standard: programmable inverter-chain or phase-interpolator delay cells (muxed inverter taps) closing timing across stacked dies in GLink-3D.
+
+- Monitor sensor front ends: Textbook-standard: sampler flip-flops and comparator banks measuring eye opening; proteanTecs' actual sensor circuits are proprietary.
+
+Textbook-standard constructions only; no GUC gate counts, cell libraries or transistor counts are published or claimed.
+
+**Key numbers**
+
+- Founded 22 January 1998, operational headquarters in Hsinchu Science Park, Taiwan; listed on the Taiwan Stock Exchange in 2006, stock code 3443; 907 employees and 12 global operating sites in 2024 (GUC 2024 Sustainability Report)
+
+- TSMC holds 34.84% of GUC shares, is its largest shareholder and sole wafer foundry (2024 Sustainability Report); partner releases round the stake to 35%
+
+- 2024 consolidated net revenue NT$25,044 million, EPS NT$25.75; revenue mix wafer products 64.53%, NRE design services 33.68%, others 1.79% (2024 Sustainability Report)
+
+- Services: spec-in and SoC integration, physical implementation, advanced packaging, turnkey manufacturing, HBM/UCIe/GLink-3D IP; implementation on 5/3/2nm and sub-nanometer technologies (TSMC Value Chain Alliance profile)
+
+- HBM3E: 3nm controller/PHY adopted by an unnamed leading cloud service provider and several HPC providers, 9.2 Gbps, ready on TSMC N7/N6, N5/N4P, N3E/N3P, silicon-validated on CoWoS-S and CoWoS-R and with Micron HBM3E (GUC release, Sep 2024)
+
+- HBM4: controller and PHY taped out on TSMC N3P with CoWoS-R, up to 12 Gbps under all operating conditions, about 90% bus utilisation at random read/write access; GUC claims 2.5x bandwidth, 1.5x power efficiency and 2x area efficiency versus HBM3 (GUC release, Apr 2025; superlatives are company claims)
+
+- HBM4 interface doubles I/O to 2,048 pins versus prior HBM generations (GUC APT platform release, Sep 2025)
+
+- GLink 2.3LL (N5, silicon-validated Oct 2022): 2.5 Tbps full-duplex user traffic per mm of die edge, 5 ns end-to-end latency, 0.27 pJ/bit measured; AXI/CXS/CHI bridges, CDC FIFOs, hardware link training, redundant lanes, proteanTecs monitoring
+
+- GLink first generation (7nm InFO_oS, Nov 2020): 0.7 Tbps full-duplex per mm of beachfront at 0.25 pJ/bit demonstrated error-free; multi-die solutions up to 2,500 mm2; DBI toggle-rate reduction instead of SerDes-style data randomisation
+
+- UCIe: 32 Gbps per lane PHY silicon on TSMC N3P/CoWoS supporting UCIe 2.0, 10 Tbps per mm of die edge (5 Tbps/mm full-duplex); 40 Gbps second generation taped out late 2024; UCIe-A 32G/36G offered in N3 and N5 (GUC releases, 2025)
+
+- GLink-3D for TSMC SoIC-X (Apr 2024): DDR adaptive-timing interface, 9 Tbps/mm2 bandwidth density, validated on TSMC's SoIC-X test chip with N5 CPU logic over N6 SRAM, BER below 1E-30 across PVT corners (GUC-reported)
+
+- UCIe/GLink-3D 2.0 (Sep 2025): GUC states 50 Tbps/mm2 bandwidth density with architecture proven via TSMC N2P, and in the same release quotes 40 Tbps/mm2 achieved through a lead customer's customised N3-over-N5 ASIC; both figures are company-reported and recorded as disputed in scope
+
+- Next-generation 2.5D/3D APT platform launched 24 Sep 2025, building on the first-generation platform of 2022; UCIe face-up IP taped out in N5 with TSVs for SoIC-X bottom-die stacking (GUC release)
+
+- VSORA Jotunn8 (Nov 2025): GUC turnkey from netlist-in to manufacturing; 17.2 Gbps GLink-2.5D, 8.4 Gbps HBM3E PHY/controller, 3x-reticle 2.5D package, 5nm process (GUC release)
+
+- Co-packaged optics: CPO design/production service with EIC implementation and PIC integration (TSMC profile); partnerships with Ayar Labs (Nov 2025) and Lightmatter Passage (Jan 2026) announced
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) interface IP co-designed with interposer, package and foundry process as one product — angle routing, eDTC/IPD decoupling and CoWoS-variant validation are part of the PHY, not packaging afterthoughts; (2) hardware-autonomous links — RX-side training/tracking FSM, CDC FIFOs, no software in interface control; (3) observability as architecture — per-lane in-mission monitoring plus redundant-lane repair across HBM, GLink and UCIe; (4) the turnkey wrapper — spec-in to shipped package under one contract, leveraging TSMC equity and sole-foundry coupling. Limits and tradeoffs: single-foundry dependence is structural (TSMC is largest shareholder and sole wafer supplier), so customers accept TSMC process/packaging roadmap risk; proprietary GLink competes with standard UCIe, and GUC must run both; unpublished internals mean customers qualify on measured results and reputation rather than inspectable design; revenue concentration in a few large turnkey programmes makes the business lumpy (wafer products about 65% of 2024 revenue). Lineage: founded 1998 as a design-service house, listed 2006, built HBM PHY generations through the CoWoS era (five generations cited by 2020), added GLink in 2020, GLink-3D/SoIC in 2021-2024, UCIe from 2024, HBM4 in 2025, and CPO partnerships in 2025-2026 — a trajectory from backend design service to advanced-packaging platform. Competitors in the same model include Alchip and Socionext-style design houses and the custom-ASIC arms of Broadcom/Marvell, differentiated by foundry coupling and interface-IP depth.
+
+**Honesty / disputes**
+
+Honesty and disputes: superlatives — Advanced ASIC Leader, market leader, world's first HBM4 controller/PHY tape-out, industry's first UCIe 32G silicon, most efficient chiplet interface — are GUC or partner-release claims recorded as claims, not independently audited. Two figures need scope care: UCIe/GLink-3D 2.0 is stated at 50 Tbps/mm2 in the September 2025 release headline and quoted at 40 Tbps/mm2 through a lead customer in the same release; both are recorded, neither is treated as a measured production benchmark. TSMC's stake is 34.84% in GUC's 2024 Sustainability Report and rounded to 35% in partner releases. The UCIe 32G silicon-launch release sits under a March 2024 URL but its content (40 Gbps taped out in late 2024, 64 Gbps slated for the second half of this year) dates it to 2025; the entry treats it as a 2025 launch and records the correction. Customer names are mostly undisclosed (unnamed CSP for HBM3E; VSORA Jotunn8 is a named exception), tape-outs are not production qualifications, and per-pin Gbps figures are interface rates, not delivered system bandwidth. Gate-level text is textbook-standard; GUC publishes no schematics, queue depths, scheduler policies or transistor counts, and none are invented.
+
+**Fact records**
+
+52 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 45, 'unverifiable': 4, 'corrected': 1}); primary sources read live: GUC 2024 Sustainability Report, TSMC Value Chain Alliance GUC profile, GUC releases on GLink (2020), GLink 2.3LL (2022), 3DIC/GLink-3D (2024), HBM3E adoption (2024), HBM4 tape-out (2025), UCIe 32G silicon (2025), next-generation APT platform (2025) and VSORA Jotunn8 (2025), plus Ayar Labs and Lightmatter CPO partner releases.
+
+### Alchip Technologies — Independent HPC/AI ASIC Design Service: 2nm Design Platform, APLink-3D and CoWoS/SoIC Chiplet Integration (founded 2003; 3nm AI accelerator in volume production 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Alchip Technologies Ltd. (Taipei, Taiwan; founded in 2003, listed on the Taiwan Stock Exchange under code 3661, with Global Depositary Receipts on the Luxembourg Stock Exchange) is an independent fabless ASIC design-service company: it does not sell branded chips, it turns other companies' custom-chip ideas into manufactured silicon, and unlike Global Unichip it is not a TSMC capital-group company. The architecture in this entry is therefore a reusable platform, not one chip: front-end and physical back-end SoC design at leading-edge nodes, an HPC interface-IP portfolio spanning HBM, UCIe, PCIe and SerDes plus its own APLink die-to-die family, 2.5D/3D advanced-package co-design for TSMC CoWoS-S/R/L, InFO and SoIC-X, design-for-test, and turnkey manufacturing management through external foundry, packaging and test partners. Its current headline state is a 2nm Design Platform whose test chip achieved first-pass silicon in 2025, a 3nm-plus-5nm SoIC-X 3DIC test chip with APLink-3D Lite IO, and a 3nm AI accelerator ASIC in volume shipment through 2026 (the customer is not named by Alchip; press identification of that customer is recorded as unverifiable in this entry).
+
+Why it matters: a modern AI/HPC ASIC is bounded less by logic than by reticle limits, HBM proximity, die-to-die bandwidth, kilowatt-class power delivery and package yield. Alchip's model productises exactly that physical layer for hyperscalers and system companies that own an architecture but not a leading-edge implementation team: the customer brings differentiating logic, Alchip brings node-specific physical design, interface IP, the interposer/package design and the manufacturing path. The scale is visible in its own numbers: full-reticle designs over 800 mm2, CoWoS packages larger than 70x80 mm2 in production, power levels exceeding 1000W, AI/HPC at 83% of 2025 revenue and 87% of 2025 revenue from 7nm-and-smaller designs, then record Q3 2026 revenue of $819.3 million driven by shipments of one advanced-node AI accelerator ASIC. The same concentration is the trade: revenue fell 40% in 2025 when production shipments were limited, North America was 84% of Q3 2026 revenue, customers are unnamed, and the interface IP internals are not published, so buyers purchase measured silicon and a flow rather than inspectable schematics.
+
+**Building blocks**
+
+- SoC front-end and subsystem integration: Specification and RTL/netlist intake, architecture and subsystem integration, third-party IP selection and verification; Arm Neoverse CSS integration via Arm Total Design (Oct 2025) is the named CPU-subsystem path for hyperscaler and start-up SoCs.
+
+- Physical implementation: Hierarchical physical design with timing budgeting, floorplanning, place-and-route, timing/electrical optimisation and power-distribution methods, plus low-power/low-voltage custom cells; the annual report lists these as internally developed technologies, applied from 7nm down to 2nm.
+
+- HPC interface-IP portfolio: HBM, UCIe, PCIe and SerDes IP forming the memory and scale-out edges of AI/HPC dies (2025 Annual Report). Generations, per-pin rates and internal structure are not published in the sources read and are not invented here.
+
+- APLink die-to-die IP: Alchip's own chiplet interconnect family, reaching APLink-3D Lite IO in the 3DIC test chip: cross-die synchronous links with die-to-die latency limited to 40 picoseconds, enabling timing paths that span stacked dies.
+
+- Advanced-package co-design: CoWoS-S/R/L, InFO, SoIC-X, 3.5D and System-on-Wafer flows: interposer/substrate design, escape routing and package breakout, SI/PI and thermal/mechanical co-simulation, for packages over 70x80 mm2 and power above 1000W in production.
+
+- 3D clock and power-delivery structure: Proprietary 3D clock-tree architecture synchronising top and bottom dies; power-integrity, TSV-aware power-grid design and sign-off; 3D non-uniform power mapping and thermal-crosstalk mitigation in the 3DIC flow.
+
+- DFT, test and product engineering: Design-for-test maximising coverage and minimising test time/cost, redundancy/repair/process monitoring in 3DIC, prototype and production test, reliability/qualification analysis and yield (defect-free rate) improvement in production.
+
+- Turnkey manufacturing management: Mask, wafer, packaging and test orchestration through external foundry/OSAT partners; ASIC and chip production was 98.45% of 2025 revenue, so this block, not NRE design fees, is the business. Customers and foundry capacity terms are largely undisclosed.
+
+**The piece that makes it special**
+
+What makes Alchip special is not a single circuit but the pre-integrated coupling of leading-edge physical design, its own APLink die-to-die IP and package co-design, proven on its own test chips before customers commit: a 2nm test chip with first-pass silicon and AP-Link-3D I/O, and a 3nm-over-5nm SoIC-X stack where CPU/NPU logic, NoC, L3 cache, custom UCIe/PCIe PHYs and Lite IO were validated as one 3DIC system. That lets a customer partition heterogeneously (2nm compute, 3nm/5nm IO, stacked base die) inside one accountable flow. The honest limit: the customer designs, HBM rates and IP internals stay undisclosed, so the evidence is test-chip results, package/power figures and shipment revenue, not inspectable schematics.
+
+**The architecture**
+
+The architecture is a layered platform wrapped around the customer's die or dies. At the centre is customer logic (AI accelerator, HPC, networking, automotive or consumer SoC), integrated with subsystem IP such as Neoverse CSS and with Alchip or third-party interface IP. Around the edges sit HBM, UCIe, PCIe and SerDes interfaces facing memory stacks, sibling chiplets and the rack; in stacked variants the interface leaves the die edge entirely and APLink-3D Lite IO connects a 3nm top die carrying CPU/NPU and high-power logic to a 5nm base die carrying the network-on-chip, L3 cache and interface IP, assembled with TSMC SoIC-X. The package is a designed component, not a carrier: interposer and substrate routing, TSV distribution in the power grid, 3D non-uniform power mapping, thermal-crosstalk modelling and mechanical sign-off are part of the same flow as floorplanning and clock/power planning, with side effects addressed before floorplanning to cut implementation and verification turnaround. Heterogeneous partitioning is the organising idea of the 2nm platform: because 2nm IO chiplets were not yet available, 2nm compute dies pair with 3nm or 5nm IO chiplets over CoWoS-S/R/L or SoIC-X, putting expensive leading-edge area only where compute density pays. Above the silicon the platform extends to test, qualification and supply-chain management, and sideways into ecosystems: NVIDIA NVLink Fusion design support from May 2025, Arm Total Design from October 2025, a d-Matrix 3D DRAM inference collaboration from November 2025, and Synopsys 224G PHY co-design work presented in 2026. What Alchip does not publish is equally defining: no PHY schematics, queue depths, scheduler policies, HBM rates or gate-level structure, so this entry separates published interface numbers from textbook construction throughout.
+
+**How work flows through it**
+
+- Specify and partition: Customer architecture is partitioned across dies and nodes: compute at the leading node, IO chiplets at 3nm/5nm, memory and scale-out interfaces at the package edge or in a stacked base die.
+
+- Integrate: Subsystem IP (for example Neoverse CSS), Alchip HPC interface IP and third-party hard macros are integrated; four IP vendors participated in the 3DIC test chip, two with proven hard macros.
+
+- Implement: Hierarchical physical design with timing budgets; side effects are addressed before floorplanning and clock/power planning to reduce implementation and verification turnaround.
+
+- Co-design the package: Interposer/substrate, TSV power grid, die-to-die electrical interconnect (clock skew, process-variation and noise immunity, cross-power-domain data, setup/hold margin) and thermal characterisation are signed off with the dies.
+
+- Tape out and test: DFT with redundancy, repair and process monitoring; prototype silicon, qualification and production test through external partners.
+
+- Manufacture and ramp: Turnkey wafer/package/test management into volume; the 3nm AI accelerator ramp drove record Q3 2026 revenue, with a next-generation 2nm accelerator approaching tape-out.
+
+**Inside the signature blocks (Level-2)**
+
+#### Inside the 2nm Design Platform and heterogeneous IO-chiplet partitioning
+
+**Internal organisation:** Alchip publishes platform organisation, not schematics. Documented elements: a complete physical design methodology supporting technology up to 2nm; advanced packaging including CoWoS-S/R/L 2.5D/3D, TSMC SoIC-X, die-to-die IP and IO chiplet design, with System-on-Wafer support described as on track; explicit support for 5nm or 3nm IO chiplets working with 2nm compute dies because 2nm IO chiplets were not yet available; a methodology that addresses side effects before floorplanning and clock/power planning; and a 2nm test chip integrating AP-Link-3D I/O IP that achieved first-pass silicon success, laying a foundation for migration to TSMC A16. The 2nm node itself is described as having a complex layout structure and a significantly greater variety of standard cells, making placement and signal/power routing harder, with higher power density and thermal dissipation per mm2. Cell libraries, routing rules, queue depths and IP internals are not published.
+
+**Trace:** One customer AI accelerator through the 2nm platform, at the level Alchip documents. Partition: Compute logic goes to a 2nm die; IO functions that do not scale go to a 3nm or 5nm IO chiplet, connected by die-to-die IP over CoWoS-S/R/L or SoIC-X. Implement: Physical design runs with side effects (timing, power, thermal) addressed before floorplanning and clock/power planning, targeting the larger standard-cell variety and routing complexity of 2nm. Package: Interposer/substrate, power delivery and thermal dissipation per mm2 are co-designed; the same flow family supports packages over 70x80 mm2 and power above 1000W in earlier production. Validate: The platform was de-risked on Alchip's own 2nm test chip: first wafers received July 2025, first-pass silicon success, AP-Link-3D I/O demonstrated for SoIC-X chiplet applications. Ramp: By Q3 2026 a next-generation 2nm AI accelerator ASIC was approaching tape-out while the 3nm predecessor ramped in volume; customer unnamed.
+
+**Bottleneck relieved / created:** Relieves the cost/area bottleneck of putting IO on the most expensive node and the schedule bottleneck of re-deriving package, clocking and thermal rules per project. Creates a new bottleneck: die-to-die bandwidth, latency and power between compute and IO dies, plus dependence on CoWoS/SoIC capacity and on Alchip's unpublished IP internals.
+
+**Governing numbers:** 2nm compute with 5nm/3nm IO chiplets; CoWoS-S/R/L and SoIC-X supported, SoW on track (July 2025); first 2nm platform wafers July 2025; record number of 3nm tape-outs claimed May 2025 (count unpublished); 3nm/2nm designs 80% of Q3 2026 revenue. No die-to-die bandwidth, latency or energy-per-bit figures for the 2nm platform are published in sources read.
+
+**Sources:** Alchip 2nm Design Platform release (GlobeNewswire, 22 Jul 2025); Alchip NVLink Fusion release (19 May 2025); Alchip Q3 2026 results release (8 Dec 2026); Alchip 2025 Annual Report.
+
+#### Inside APLink-3D Lite IO and the 3nm-over-5nm SoIC-X test chip
+
+**Internal organisation:** The documented stack: a 3nm top die with CPU, NPU core and high-power logic over a 5nm base die integrating a network-on-chip, L3 cache and interface IP, assembled with TSMC SoIC-X and connected by APLink-3D Lite IO. Validated capabilities listed by Alchip: cross-die synchronous die-to-die IP; DFT with redundancy, repair and process monitoring; signal and power integrity analysis for 3D stacking; thermal and mechanical simulation; 3D physical design implementation and verification with electrical, timing and mechanical sign-off across the assembly. Custom PHY implementations for UCIe and PCIe were required, especially on the bottom die. A fully integrated 3D clocking structure ensured coherent operation across layers with minimal skew, and the annual report describes a proprietary 3D clock-tree architecture ensuring full synchronisation between top and bottom dies. Four IP vendors participated (two proven hard macros, two evaluating new IP) plus an EDA flow vendor. Lane counts, widths, queue depths and circuit topology are not published.
+
+**Trace:** One cross-die transaction in the 3DIC test chip, at the level Alchip documents. Issue: CPU/NPU logic on the 3nm top die issues a request that must reach the NoC, L3 cache or interface IP on the 5nm base die. Cross: The request crosses APLink-3D Lite IO with die-to-die latency limited to 40 picoseconds, so the timing path can span dies without degrading performance; the 3D clock structure keeps both layers coherent with minimal skew. Serve: The base die serves the request from L3 or forwards it through custom UCIe/PCIe PHYs architected for 3DIC, where the bottom die needs custom PHY implementations. Monitor: DFT redundancy, repair and process monitoring, plus SI/PI analysis, watch the stack; thermal and mechanical simulation bounds the power-density and dissipation stress the chip was designed to probe.
+
+**Bottleneck relieved / created:** Relieves the beachfront bottleneck: vertical Lite IO frees the die edge and lets cache/NoC/IO sit in a cheaper base die under hot logic. Creates the classic 3D bottlenecks: power density and thermal dissipation through the stack, cross-die timing closure, and known-good-die/test complexity, which is why DFT redundancy/repair and process monitoring are part of the validated list.
+
+**Governing numbers:** 3nm top die over 5nm base die on SoIC-X; die-to-die latency limited to 40 picoseconds (Alchip-reported); CPU+NPU top, NoC+L3+interface IP base; four IP vendors plus one EDA vendor in the programme. Bandwidth density, lane count, energy per bit and thermal figures are not published in sources read.
+
+**Sources:** Alchip 3DIC test chip release via Semiconductor Digest (4 Sep 2025); Alchip 2025 Annual Report (3nm+5nm 3DIC, custom UCIe/PCIe PHY, 3D LiteIO, 3D clock tree).
+
+**Down to the primitives (Level-3)**
+
+#### 2nm platform and heterogeneous partitioning down to the primitives
+
+Decomposed into the standard primitives of a multi-die leading-edge ASIC platform. Alchip publishes nodes, package types and test-chip outcomes; depths, widths and scheduler parameters are unpublished, so primitives are named with their role here and parameters marked unpublished where Alchip is silent.
+
+- Die-to-die link FIFOs / CDC queues: Buffer traffic between 2nm compute and 3nm/5nm IO dies across clock and power domains; the NVLink Fusion flow explicitly addresses data transmission across different power domains and inter-die setup/hold margin. Depths unpublished.
+
+- Crossbar / NoC routers: Route on-die and inter-die traffic between compute, cache and IO; the 3DIC base die integrates a network-on-chip. Topology, port counts and arbitration unpublished.
+
+- HBM controller queues and scheduler: Order memory requests for the HBM stacks at the package edge; HBM is in the published IP portfolio but generation, rates and scheduler policy are unpublished.
+
+- SerDes PHY lanes (PCIe / scale-out): Serialise off-package traffic; Synopsys 224G PHY co-design work in 2026 addressed escape routing, die-edge utilisation and package breakout toward 1.6 Tbps networking bandwidth. Lane counts per design unpublished.
+
+- Clock-tree buffers and synchronisers: Distribute and align clocks across dies and power domains; low clock skew across dies is an explicit flow goal. Skew budgets unpublished.
+
+- Power-grid / TSV distribution network: Deliver kilowatt-class power through interposer and TSVs with power-integrity sign-off; production power levels exceeding 1000W are published, grid parameters are not.
+
+- Thermal sensors and monitors: Feed 3D non-uniform power mapping and thermal-crosstalk mitigation; sensor count/placement unpublished.
+
+- DFT scan, BIST and repair controllers: Test and repair logic across dies and package; redundancy, repair and process monitoring validated in 3DIC. Coverage figures unpublished.
+
+Parameters above are unpublished unless a number is quoted from an Alchip release or the annual report; no queue depths or port counts are invented.
+
+#### APLink-3D Lite IO down to the primitives
+
+Decomposed into the standard primitives of a synchronous vertical die-to-die interface. Alchip publishes the 40-picosecond latency limit and the synchronous, low-skew design intent; lane organisation and circuit detail are unpublished.
+
+- Parallel Lite IO lanes: Wide, short vertical wires between stacked dies replace serialised edge links; lane count and per-lane rate unpublished.
+
+- Launch/capture registers: Pipeline registers at the die boundary make the crossing a timed path; the 40 ps latency limit is what lets timing paths span dies.
+
+- 3D clock-tree buffers: Proprietary clock-tree architecture synchronising top and bottom dies with minimal skew; buffer stages and skew numbers unpublished.
+
+- Deskew / delay-line elements: Absorb process variation between dies so synchronous capture holds; Alchip lists process-variation immunity as a flow goal. Delay ranges unpublished.
+
+- Level shifters / power-domain crossings: Cross between dies that may run different supplies; cross-power-domain data transmission is an explicit design-flow item.
+
+- Redundancy muxes and repair logic: Swap or repair faulty vertical links under DFT control; redundancy and repair were validated capabilities, spare counts unpublished.
+
+- Process/thermal monitors: On-die monitors for process variation and thermal state feeding sign-off and mission-mode health; types and counts unpublished.
+
+- Custom UCIe/PCIe PHY blocks: Protocol PHYs re-implemented for the bottom die of a stack, where standard edge PHY assumptions break; rates unpublished.
+
+Only the 40 ps latency figure and the synchronous design intent are Alchip-published; everything else is primitive role, not claimed parameters.
+
+**Down to the gates (Level-4)**
+
+#### 2nm platform primitives down to the gates (textbook-standard)
+
+Gate-level construction below is textbook-standard for these primitives, labelled as such; it is not a claim about Alchip's unpublished schematics. The one design-specific fact is the transistor type at the leaf: the 2nm test chip targets a gate-all-around transistor structure, per Alchip's release caption.
+
+- FIFO (textbook-standard): Register/SRAM array plus write/read pointer counters (binary or Gray-code) and full/empty comparators (XOR/AND trees); each storage bit is a D flip-flop (two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) or a 6T SRAM cell.
+
+- Crossbar switch (textbook-standard): Per-output mux trees (transmission-gate or NAND/NOR muxes, 2 transistors per transmission-gate leg) driven by arbiter FSMs built from priority encoders and grant registers.
+
+- HBM scheduler (textbook-standard): Bank-state registers, timing counters (comparators against programmed delays) and a priority-encoder arbiter choosing among ready requests; controller logic reduces to NAND/NOR gates and flip-flops.
+
+- SerDes lane (textbook-standard): Serializer mux tree, PLL/DLL phase interpolators, differential driver pairs and receiver sense amplifiers; digital control is FSMs and counters, analogue leaf cells are transistor pairs and current mirrors.
+
+- Clock buffers / synchronisers (textbook-standard): Inverter/buffer chains sized for slew and skew; two-flop synchronisers are cascaded D flip-flops whose first stage may go metastable and resolve in the second.
+
+- Power grid (textbook-standard): Metal mesh plus decoupling capacitors (MOS/MIM) and header/footer power switches (wide PMOS/NMOS transistors); IR-drop is set by grid resistance, not gates.
+
+- Thermal sensor (textbook-standard): Diode-connected transistor or ring oscillator whose frequency/count is digitised by a counter and comparator against thresholds.
+
+- DFT scan/BIST (textbook-standard): Scan flip-flops add a mux before each D input; BIST uses LFSR pattern generators (XOR feedback) and MISR compactors; repair uses fuse/efuse bits and spare-row muxes in SRAM arrays.
+
+Textbook-standard constructions only. Alchip-specific published facts stop at node, package, latency and power figures; no gate counts or cell choices are claimed for Alchip designs.
+
+#### APLink-3D Lite IO primitives down to the gates (textbook-standard)
+
+Gate-level construction below is textbook-standard for a synchronous parallel die-to-die interface, labelled as such; Alchip publishes no circuit topology for APLink-3D.
+
+- Lite IO lane driver/receiver (textbook-standard): CMOS inverter driver (PMOS pull-up, NMOS pull-down) sized for the short vertical wire; receiver is an inverter or sense stage; ESD structures are diode-connected transistors.
+
+- Boundary registers (textbook-standard): D flip-flops: master and slave latches, each cross-coupled NAND/NOR or transmission-gate latches with clock inverters; roughly 20-28 transistors per standard-cell DFF.
+
+- Clock-tree buffers (textbook-standard): Buffer/inverter chains with balanced wire lengths; skew is controlled by sizing and topology, leaves are transistor pairs.
+
+- Delay line (textbook-standard): Chain of buffers or current-starved inverters with mux-selected taps; mux legs are transmission gates (2 transistors each) selected by control registers.
+
+- Level shifter (textbook-standard): Cross-coupled PMOS pair with NMOS pull-downs translating between supply domains; a handful of transistors per bit.
+
+- Redundancy mux (textbook-standard): Transmission-gate or NAND/NOR mux trees steering lanes to spares, controlled by repair registers/fuses.
+
+- Process monitor (textbook-standard): Ring oscillator (odd inverter loop) plus counter; count compared against thresholds by comparator logic.
+
+- PHY digital control (textbook-standard): Link-training and calibration FSMs: state registers, next-state NAND/NOR logic, counters and comparators; analogue front-ends are differential pairs and sense amplifiers.
+
+Textbook-standard only; the design-specific published number remains the 40 ps die-to-die latency limit, not any gate structure.
+
+**Key numbers**
+
+- Founded 2003, headquartered in Taipei, Taiwan (9F, No.12 Wenhu St., Neihu Dist.); listed on the Taiwan Stock Exchange, code 3661, GDRs on the Luxembourg Stock Exchange (Alchip releases; 2025 Annual Report)
+
+- Chairman, President and CEO Johnny Shyang-Lin Shen; 645 employees at end-2025 (2025 Annual Report employee table, as read)
+
+- 2025 revenue NT$30,926 million ($992 million), down 40% YoY from NT$51,969 million in 2024; net profit NT$5,598 million; gross margin 26%, operating margin 16% (2025 Annual Report)
+
+- 2025 revenue mix: ASIC and chip production 98.45%, NRE 1.44%, others 0.11%; AI/HPC 83% of revenue; 87% from 7nm-and-smaller designs (2025 Annual Report)
+
+- Q3 2026 record revenue $819.3 million, up 267% YoY; net income $102 million; EPS NT$37.7; 3nm/2nm designs 80% of quarterly revenue, HPC 87%, North America 84% (Alchip release, 8 Dec 2026)
+
+- Full-reticle designs over 800 mm2 on FinFET; CoWoS production with power levels exceeding 1000W, interposers more than 3.3x reticle, packages larger than 70x80 mm2 (Alchip release, May 2024)
+
+- 2nm Design Platform: first wafers received July 2025; supports CoWoS-S/R/L, SoIC-X, die-to-die IP and IO chiplet design; 2nm compute dies paired with 5nm/3nm IO chiplets; test chip first-pass silicon success integrating AP-Link-3D I/O IP (Alchip release, 22 Jul 2025)
+
+- 3DIC test chip (2025): 3nm top die (CPU, NPU, high-power logic) over 5nm base die (NoC, L3 cache, interface IP) on TSMC SoIC-X, connected by APLink-3D Lite IO; die-to-die latency limited to 40 picoseconds; custom UCIe/PCIe PHYs; DFT with redundancy, repair and process monitoring
+
+- HPC IP portfolio includes HBM, UCIe, PCIe and SerDes; chiplet technology platform and 3.5D heterogeneous packaging (2025 Annual Report); HBM generation/rates not published in sources read
+
+- NVLink Fusion: among the first adopters, May 2025; 2nm/3nm design platforms, 3DIC portfolio, power-delivery/thermal/die-to-die design flow (Alchip release, 19 May 2025)
+
+- Arm Total Design partner from 14 Oct 2025: Neoverse CSS integration, pre-validated subsystems, UCIe chiplet development at 3nm/2nm (Alchip release)
+
+- d-Matrix collaboration, 18 Nov 2025: 3D DRAM (3DIMC) inference accelerator, Pavehawk test silicon validated, Raptor commercial debut planned; up to 10x faster inference than HBM4-based solutions is a company claim
+
+- Automotive ASIC platform (Nov 2023): six modules covering AD/ADAS design, safety, test, reliability, sign-off and manufacturing service; 5nm automotive Ethernet transceiver taped out H2 2024 (2025 Annual Report)
+
+- R&D spend NT$1,831 million in 2025 (NT$2,142 million in 2024); IP portfolio Oct 2025: 22 patent applications (20 granted), 166 IC layout design applications, 40 trademark applications (2025 Annual Report)
+
+- Milestone tape-outs per 2025 Annual Report: 3nm test chip Jan 2023, 5nm networking H2 2023, 2nm test chip H2 2024, 3nm+5nm 3DIC 2025, multiple 2nm AI designs 2025; North American customer advanced-package AI devices at 7nm (2023), 5nm (2024), 3nm (2025), customers unnamed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: heterogeneous node partitioning as a product (2nm compute with 3nm/5nm IO chiplets); test-chip-first de-risking of each node/package combination before customer tape-outs; APLink die-to-die IP carried from 2.5D into synchronous 3D Lite IO with a 40 ps crossing; and turnkey manufacturing management that books production revenue, not just design fees. Limits and tradeoffs: extreme customer and geography concentration (North America 84% of Q3 2026 revenue; 2025 revenue down 40% when shipments were limited); dependence on external foundry and CoWoS/SoIC capacity it does not own; unnamed customers and unpublished IP internals, so capability claims rest on test chips and shipments; and competition from TSMC-affiliated GUC, Faraday, and the custom-ASIC arms of Broadcom/Marvell plus EDA-vendor design services. Lineage: founded 2003 by Silicon Valley/Japan semiconductor veterans (annual-report history, partly garbled in extraction and recorded cautiously), through 0.13um-to-65nm ASICs in its first years, 16nm HPC/AI designs, 7nm CoWoS/InFO mass production by 2023, 5nm/4nm/3nm AI designs, to the 2nm platform and 3DIC stack of 2025 and the 3nm production ramp of 2026. One-line summary: Alchip is the independent leading-edge implementation layer between a customer's architecture and TSMC silicon, selling node, interconnect and package co-design as one turnkey flow.
+
+**Honesty / disputes**
+
+Honesty and disputes: superlatives (leading, record-setting, first, world's first 3D DRAM) are company claims, recorded as such. The identity of the 3nm AI accelerator customer is not disclosed by Alchip, which says only North American customer; Taiwanese press and analyst identification of AWS/Trainium is recorded as unverifiable, and the scope of any Trainium design shift from Marvell is disputed in secondary sources, so neither is asserted. Founding details conflict in secondary sources (2002 in a 2008 ARM release boilerplate versus 2003, and 27 February 2003 Cayman incorporation, in annual reports) and are recorded as disputed. HBM generation and rates, APLink bandwidth/energy, queue depths and all gate-level structure are unpublished; Level-3/4 decompositions name primitives and textbook construction without inventing parameters. Revenue and margin figures are as reported by Alchip; forward statements (2nm tape-out timing, 2027 contribution) are company expectations, not results.
+
+**Fact records**
+
+54 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 47, 'unverifiable': 6}); fact-records.json held 65779 records before this run (verified first-hand); parent appends these records at landing.
+
+### Faraday Technology — UMC-Rooted ASIC Design Service and Silicon IP: Combo PHYs, eNVM Platforms and Coordinated 2.5D/3D Packaging (founded 1993; silicon-proven MIPI C/D combo PHY on UMC 14nm, 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Faraday Technology Corporation (Hsinchu Science Park, Taiwan; established in 1993, listed on the Taiwan Stock Exchange under ticker 3035) is a fabless ASIC design-service and silicon-IP provider rooted in UMC: it does not sell branded merchant chips, it turns other companies' custom-chip ideas into manufactured silicon, and unlike Global Unichip and Alchip it grew up around mature and mid-range nodes as much as leading-edge ones. The architecture in this entry is therefore a reusable platform, not one chip: platform-based SoC design from specification to mass production, a self-developed silicon-proven IP portfolio (I/O, cell libraries, memory compilers, DDR/LPDDR, MIPI, USB, Ethernet, SATA, PCIe and SerDes) with IP customization, eNVM-centred development platforms (FlashKit, SoCreative), FPGA-Go-ASIC conversion, Neoverse CSS integration and hardening through Arm Total Design, and a coordinated advanced-packaging service that integrates multi-source chiplets, HBM and interposers across UMC, Samsung, Intel and OSAT partners. Its current headline state is silicon-proven combo-PHY IP on UMC 14nm FinFET (DDR/LPDDR up to 6.4 Gbps and a MIPI C/D combo PHY announced in October 2026), endpoint-AI IP on UMC 28nm SST-ESF4 eFlash, and a 64-core Arm Neoverse CSS SoC developed with Arm and Intel on Intel 18A as an evaluation platform.
+
+Why it matters: most custom silicon is not a hyperscaler AI accelerator; it is an industrial controller, a printer SoC, a camera sensor hub or an MCU that must live for a decade on a stable node with on-chip flash and the right mix of legacy and high-speed interfaces. Faraday productises exactly that layer: mature-node IP depth (40nm SONOS, 28nm SST eFlash, 22ULP RRAM) beside FinFET interface IP (UMC 14nm combo PHYs), so a customer can stay on an economical node without giving up modern memory and camera interfaces, or step up to Neoverse CSS and 2.5D/3D packaging when the design outgrows one die. The scale is visible in its own numbers: thousands of successful designs, hundreds of millions of ASIC chips shipped annually, and parent-company operating revenue of NT$15.63 billion in 2025, of which sale of goods was 78.04%, services 13.52% and silicon-IP licensing 8.44%. The trade is concentration and opacity: the platform leans heavily on UMC process access, customer designs and IP internals are not published, headline claims such as first Asian ASIC vendor and combo-PHY area savings are company assertions, and the Intel 18A Neoverse platform was announced for 1H2025 availability without a Faraday-published production confirmation in the sources read.
+
+**Building blocks**
+
+- Platform-based SoC design service: Architecture exploration, IP integration, verification and hardware/software co-design from specification to mass production, with a virtual platform available once the specification is confirmed; networking projects at hundreds of millions of gates are the cited scale.
+
+- Self-developed silicon-IP portfolio and customization: Thousands of silicon-proven IPs (I/O, cell library, memory compiler, CPUs, DDR/LPDDR, MIPI, V-by-One, USB, Ethernet, SATA, PCIe, SerDes) plus a customization service retuning power, size and performance per customer.
+
+- Combo-PHY engineering: One PHY serving several memory generations (DDR/LPDDR combo, 3rd to 5th generation) or two protocols (MIPI C/D combo sharing pins, logic, buffers, PLLs and calibration), amortising analog design across standards.
+
+- eNVM platforms (SST eFlash, SONOS, RRAM): Embedded non-volatile memory with controllers and BIST on 55nm/28nm SST, 40nm SONOS and 22ULP RRAM, packaged as FlashKit development platforms with CPU options and eFPGA for post-silicon change.
+
+- Evaluation, prototyping and FPGA-Go-ASIC: SoCreative/OSKit evaluation SoCs and FPGA prototyping boards for system verification before tape-out, and a conversion service that re-implements FPGA designs as ASICs at 55nm to 22nm, sometimes pin-to-pin compatible.
+
+- CPU-subsystem integration and hardening: Arm Cortex-A/R/M, A720AE and Neoverse CSS integration as an Arm Total Design partner; the 64-core Neoverse CSS SoC on Intel 18A is the flagship evaluation vehicle.
+
+- Coordinated advanced packaging: Design, packaging and production coordination for multi-source chiplets: chiplet, HBM, interposer and 2.5D/3D vendors integrated under one platform, with I/O-die, compute-die and interposer design in-house.
+
+- Turnkey production management: Foundry, package and test partnerships carrying designs into mass production; sale of goods was 78.04% of 2025 parent-company revenue, so most money is booked shipping chips, not selling engineering hours.
+
+**The piece that makes it special**
+
+The piece that makes Faraday special is the coupling of a broad in-house IP library with the design service that integrates it. A pure IP vendor licenses a PHY and leaves timing closure, power integrity, test and yield to the customer; a pure design house integrates other people's IP and inherits their errata. Faraday does both on the same processes, so its combo PHYs, memory compilers, cell libraries and eNVM controllers are silicon-proven in the exact flows its own engineers run for customers, and customization can reach inside a block (retuning power, size or performance) rather than stopping at a datasheet. The second special piece is node span as a feature: 40nm SONOS and 28nm eFlash for decade-lifecycle MCUs, 22ULP RRAM and 14nm FinFET combo PHYs for edge AI, and Neoverse CSS plus coordinated 2.5D/3D packaging at the leading edge, all under one turnkey roof rooted in UMC but extended to Samsung, Intel and OSAT partners.
+
+**The architecture**
+
+The architecture is a layered platform wrapped around the customer's die. At the centre is customer logic, integrated with Faraday or third-party IP: a CPU subsystem (Cortex-M for MCU-class parts, Cortex-A or Neoverse CSS for infrastructure parts), on-chip SRAM from memory compilers, and eNVM where the product must boot and store code without external flash. Around the edges sit the interface PHYs that face the board: DDR/LPDDR combo PHYs to external DRAM, MIPI C/D combo PHYs to cameras and displays, USB, Ethernet, SATA, PCIe and SerDes to the rest of the system, each silicon-proven on a named foundry process so integration risk is bounded before tape-out. Above the die sits the development scaffolding: virtual platforms for concurrent software development, SoCreative evaluation SoCs, FPGA prototyping boards connected over PCIe, and FPGA-Go-ASIC conversion for designs proven on FPGA first. Beyond the die sits the package as a designed component: interposer and substrate routing, HBM placement, power and signal integrity analysis and thermal dissipation optimisation, coordinated across chiplet, HBM, interposer and packaging vendors rather than left to the customer to assemble. The flow is deliberately entry-flexible: a customer can start at specification, at RTL, or at GDS-in, take only IP, only design implementation, or the full turnkey path through foundry, packaging and test, and the same IP portfolio recurs at every entry point, which is what makes the platform one architecture rather than a menu of unrelated services.
+
+**How work flows through it**
+
+- Specify and explore: Customer specification is turned into an architecture with IP selection from the in-house portfolio; a virtual platform is provided immediately after the specification is confirmed so software development runs concurrently with hardware design.
+
+- Prototype before silicon: System logic is verified against a SoCreative evaluation SoC or an FPGA prototyping board connected over PCIe, or an existing FPGA design enters the FPGA-Go-ASIC conversion path.
+
+- Integrate and implement: CPU subsystem, memory compilers, eNVM and interface PHYs are integrated and hardened; design implementation covers synthesis, place-and-route, timing, power and signal integrity, DFT and physical verification (flow detail at the level Faraday publishes).
+
+- Package as a system: For multi-die designs, chiplet, HBM, interposer and 2.5D/3D packaging vendors are coordinated under the advanced-packaging platform, with power/signal integrity analysis and thermal optimisation.
+
+- Fabricate and test: Wafers run at the partner foundry (UMC, Samsung or Intel depending on node), then assembly and test through OSAT partners; BIST in eNVM and PHY IP supports production test.
+
+- Ship and sustain: Turnkey production ships finished chips, hundreds of millions annually across the customer base, with long-lifecycle support for mature-node parts such as SONOS eNVM MCUs.
+
+**Inside the signature blocks (Level-2)**
+
+#### Combo-PHY IP portfolio: one analog front end, several standards
+
+**Internal organisation:** Two documented instances show the pattern. The DDR/LPDDR combo PHY spans 3rd-to-5th-generation memory on UMC 22ULP (planar, 0.8V operation) and UMC 14nm FinFET (up to 6400 Mbps for DDR5/LPDDR5), with self-training mechanisms, impedance calibration and decision-feedback equalisation (DFE) on the 14nm version, delivered as controller plus PHY plus subsystem integration rather than a bare PHY. The MIPI C/D combo PHY on UMC 14nm FinFET supports C-PHY v2.0 up to 3.0 Gsps per trio and D-PHY v2.5 up to 4.5 Gbps per lane by sharing pins, digital logic, I/O buffers, PLLs and calibration circuits between the two protocols, with high-speed de-skew calibration in the D-PHY receiver, BIST for both protocols and an Alternate Low Power mode. Around these sit the wider portfolio (USB 2.0/3.2 Gen1, LVDS, V-by-One, Ethernet, SATA, PCIe Gen4/3, 28G programmable SerDes, cell libraries and memory compilers), each silicon-proven on a named process. Faraday publishes rates, process nodes and feature lists; it does not publish PHY internal architecture beyond the named features, lane counts per configuration, jitter or power numbers, so sub-block structure below the named features is not asserted here.
+
+**Trace:** One camera frame entering a vision-AI SoC through the MIPI C/D combo PHY, at the level Faraday documents. Configure: The SoC is configured for C-PHY or D-PHY at integration time; the same pins, I/O buffers, PLLs and calibration circuits serve either protocol, so board layout and pad ring do not change between sensor choices. Receive: Sensor data arrives at up to 3.0 Gsps per C-PHY trio or 4.5 Gbps per D-PHY lane; in D-PHY mode the receiver's high-speed de-skew calibration aligns lanes before data is handed to the digital logic. Share: Digital logic shared between protocols processes the stream toward the image pipeline; C-PHY carries high-performance video while D-PHY serves low-power or standby operation, with Alternate Low Power mode for low-activity states. Test: Built-in self-test covering both protocols exercises the PHY in mass production, simplifying test and reducing test cost without external high-speed stimulus for every lane.
+
+**Bottleneck relieved / created:** Bottleneck relieved: interface-IP proliferation. Without combo PHYs, each memory generation or camera protocol needs its own analog front end, pad ring and qualification, multiplying die area and design risk on cost-sensitive SoCs; sharing pins, buffers, PLLs and calibration cuts IP die area by more than 30% in the MIPI case (company claim, baseline unspecified) and lets one DDR/LPDDR PHY cover five memory generations. New bottleneck created: the shared front end must meet the worst-case electrical requirements of every protocol it serves, calibration and training firmware become load-bearing (self-training, impedance calibration, DFE, de-skew), and the customer is tied to the processes Faraday has proven the IP on, so a node change reopens PHY qualification.
+
+**Governing numbers:** DDR3/4 combo PHY up to 4.2 Gbps and LPDDR4/4X/5 PHY up to 6.4 Gbps on UMC 14nm (Mar 2026); DDR/LPDDR combo up to 6400 Mbps DDR5/LPDDR5 on 14nm, 0.8V operation on 22ULP (Jul 2025); MIPI C-PHY v2.0 up to 3.0 Gsps/trio, D-PHY v2.5 up to 4.5 Gbps/lane, more than 30% IP area reduction claimed (Oct 2026); PCIe Gen4/3 and 28G programmable SerDes in portfolio boilerplate (2024). Lane counts, power and jitter are not published in the sources read.
+
+**Sources:** Faraday via Business Wire, 3 Mar 2026 (14nm IP expansion) and 22 Jul 2025 (DDR/LPDDR combo PHY); Faraday via GlobeNewswire, 13 Oct 2026 (MIPI C/D combo PHY); Faraday About page (portfolio and customization).
+
+#### Coordinated advanced packaging and Neoverse CSS integration
+
+**Internal organisation:** The advanced-packaging coordinated platform provides three core services (design, packaging and production) for what Faraday calls the vertical disintegration of chiplets: it coordinates the vendors of chiplet, HBM, interposer and 2.5D/3D packaging, and offers chiplet design, testing analysis, production planning, outsourcing procurement and inventory management. Faraday designs and implements major chiplets itself, including I/O dies, SoC/compute dies and interposers, and with UMC, Samsung, Intel and OSAT partners delivers system-level design, power and signal integrity analysis and thermal dissipation optimisation supporting Intel EMIB, Samsung I-Cube and OSAT 2.5D packaging. The compute-die side is exercised by Neoverse CSS subsystem integration and hardening as an Arm Total Design partner (first design-service partner in Taiwan, per Faraday), culminating in the 64-core Neoverse CSS SoC on Intel 18A announced in February 2024 as an evaluation platform with interface IPs from the Arm Total Design ecosystem, expected available in 1H2025. Faraday does not publish die-to-die interface choice, interposer dimensions, HBM generation or bandwidth for customer packaging projects in the sources read, and no production confirmation for the 18A platform was found there, so none is asserted.
+
+**Trace:** One multi-source chiplet project through the coordinated platform, at the level Faraday documents. Partition: The system is partitioned into compute dies, I/O dies, HBM stacks and an interposer; Faraday designs or implements the major chiplets, including the interposer itself. Coordinate: Chiplet, HBM, interposer and 2.5D/3D packaging vendors are integrated under one platform instead of the customer contracting each vertically disintegrated supplier separately. Analyse: System-level design with power and signal integrity analysis and thermal dissipation optimisation checks the assembled stack before commitment, targeting EMIB, I-Cube or OSAT 2.5D flows. Produce: Testing analysis, production planning, outsourcing procurement and inventory management carry the assembly into production with consistent supply of interposers and HBM.
+
+**Bottleneck relieved / created:** Bottleneck relieved: supply-chain and integration fragmentation. In the chiplet era advanced-packaging capacity is limited and no single vendor owns compute die, HBM, interposer and assembly; a neutral coordinator with in-house chiplet and interposer design removes the customer's need to synchronise those vendors and absorbs procurement and inventory risk. New bottleneck created: coordination itself becomes the critical path (multi-vendor schedules, HBM and interposer allocation), the customer depends on Faraday's partner network and neutrality, and leading-edge vehicles such as the Intel 18A Neoverse platform carry schedule risk that announcement dates do not retire.
+
+**Governing numbers:** 64-core Neoverse CSS SoC on Intel 18A, expected available 1H2025 (Feb 2024 announcement); Arm partnership dating back to 2002; first Arm Total Design design-service partner in Taiwan (company claim, Jan 2024). Interposer size, HBM generation/bandwidth, die-to-die rates and packaging project counts are not published in the sources read.
+
+**Sources:** Faraday via Business Wire, 10 Sep 2024 (advanced packaging coordinated platform) and 4 Jan 2024 (Arm Total Design); Faraday release via HPCwire, 6 Feb 2024 (64-core Intel 18A Neoverse CSS SoC).
+
+**Down to the primitives (Level-3)**
+
+#### Combo-PHY IP portfolio: one analog front end, several standards
+
+Decomposed into primitives, a combo PHY is a shared analog front end wrapped in digital calibration and test logic. Faraday names the shared resources (pins, digital logic, I/O buffers, PLLs, calibration circuits) and the headline features (self-training, impedance calibration, DFE, de-skew, BIST); the primitive roles below follow from those named features, and parameters are stated only where Faraday publishes them.
+
+- Shared I/O buffers and pad muxing: One set of pins and I/O buffers serves C-PHY trios or D-PHY lanes in the MIPI combo, and several memory generations in the DDR/LPDDR combo; mode selection is a configuration mux problem at the pad ring. Buffer drive strengths and termination values are not published.
+
+- PLL and clock generation: Shared PLLs generate the high-speed clocks for both MIPI protocols and for DDR/LPDDR data rates up to 6.4 Gbps; sharing one PLL across protocols is a named source of the area saving. PLL architecture and jitter are not published.
+
+- Calibration FSMs and counters: Impedance calibration, D-PHY de-skew calibration and DDR self-training are sequenced by finite-state controllers stepping delay and impedance codes until the eye centres; code widths and step sizes are not published.
+
+- DFE adder/comparator datapath: Decision-feedback equalisation on the 14nm DDR/LPDDR PHY subtracts weighted past decisions from the received signal through an adder tree feeding comparators (slicers); tap count and weights are not published.
+
+- Elastic FIFOs / rate-matching queues: Received lanes are deskewed and rate-matched into the SoC clock domain through small queues; depths are not published and are not asserted.
+
+- Mode/configuration registers: Protocol generation, lane configuration and low-power modes (including MIPI Alternate Low Power) are selected through configuration registers programmed at integration or boot; register maps are not published.
+
+- BIST pattern generators and checkers: Built-in self-test covering both MIPI protocols generates and checks patterns in production test, replacing external high-speed stimulus; pattern types and coverage are not published.
+
+- Memory-compiler SRAM and cell-library logic: Controller queues, training state and digital PHY logic are built from Faraday's own memory compilers and standard-cell libraries, the same portfolio licensed to customers; instance sizes are design-specific and not published.
+
+Primitive parameters beyond published rates (6.4 Gbps LPDDR5, 4.5 Gbps/lane D-PHY, 3.0 Gsps/trio C-PHY, 0.8V 22ULP operation) are not published by Faraday in the sources read; roles are named, depths and counts are not invented.
+
+#### Coordinated advanced packaging and Neoverse CSS integration
+
+At primitive level this signature block is mostly other people's dies plus the structures that join them: interposer routing, through-silicon vias, die-to-die links and the test and power structures that make a multi-vendor stack manufacturable. Faraday publishes the service structure and partner flows (EMIB, I-Cube, OSAT 2.5D); electrical parameters of customer stacks are not published.
+
+- Interposer routing fabric: Passive or active interposer wiring carries die-to-die and HBM signals between chiplets; Faraday designs interposers as a chiplet class. Layer counts, line/space and dimensions are project-specific and not published.
+
+- Through-silicon vias (TSVs): Vertical connections through interposer or stacked dies carry power and signals between layers in 2.5D/3D assemblies; TSV pitch and count are not published.
+
+- Die-to-die link FIFOs and credit counters: Chiplet-to-chiplet traffic is buffered and flow-controlled at die boundaries; the interface standard per project is not named in the sources read, so no protocol is asserted.
+
+- HBM interface PHY and controller queues: HBM stacks are procured and integrated as part of the coordinated platform; generation, stack count and bandwidth are not published for Faraday projects in the sources read.
+
+- Power-delivery network and decoupling: System-level power integrity analysis sizes the package power grid for compute-die transients; grid resistance and decoupling capacitance are not published.
+
+- Thermal sensing and management: Thermal dissipation optimisation is a named service; sensor placement and control loops are project-specific and not published.
+
+- Known-good-die test structures and BIST: Testing analysis for multi-source chiplets screens dies before assembly so one bad die does not scrap a stack; test coverage figures are not published.
+
+- Neoverse CSS subsystem fabric: The 64-core evaluation SoC integrates Arm Neoverse CSS with Arm Total Design ecosystem interface IPs on Intel 18A; core type, cache sizes and fabric parameters are not published in the sources read.
+
+Faraday publishes no gate-level or package-electrical parameters for customer stacks in the sources read; primitives are named by role only, with the 64-core count and Intel 18A process as the published numbers.
+
+**Down to the gates (Level-4)**
+
+#### Combo-PHY IP portfolio: one analog front end, several standards
+
+Faraday publishes no gate-level structure for its PHY IP, so the constructions below are the textbook-standard forms of the Level-3 primitives, labelled as such and not presented as facts about Faraday's implementations.
+
+- I/O buffer and pad mux (textbook-standard): A CMOS output buffer is a tapered inverter chain (PMOS pull-up and NMOS pull-down stacks) sized for the load; protocol sharing adds transmission-gate muxes (2 transistors per input leg) selecting which protocol drives the shared pad.
+
+- PLL (textbook-standard): A charge-pump PLL is a phase-frequency detector (two D flip-flops and a NAND reset), charge pump current sources, loop-filter capacitors and a ring or LC oscillator of inverter/delay stages; divider chains are toggle flip-flops.
+
+- Calibration FSM and counter (textbook-standard): A sequencer is D flip-flops (two cross-coupled latch stages each, roughly 20-28 transistors in a standard-cell library) plus next-state NAND/NOR logic; code counters are cascaded full adders (two half adders: XOR/AND/OR gates).
+
+- DFE slicer and adder tree (textbook-standard): Comparators are differential pairs with cross-coupled latch regeneration; feedback weighting uses current-steering DAC cells summed at the slicer input, the analog form of an adder tree.
+
+- Elastic FIFO (textbook-standard): A register or SRAM array plus write/read pointer counters (binary or Gray-code) and full/empty comparators (XOR/AND trees); each storage bit is a D flip-flop or a 6T SRAM cell (cross-coupled inverters plus two access transistors).
+
+- Configuration register (textbook-standard): One D flip-flop per bit with a write-enable mux (transmission gates or NAND/NOR tree) on the data input; reset is an extra transistor pair in the latch stages.
+
+- BIST LFSR and MISR (textbook-standard): Pattern generation is a linear-feedback shift register: D flip-flops with XOR gates in the feedback path; response compaction mirrors it as a multiple-input signature register.
+
+- Standard cell and SRAM compiler output (textbook-standard): Library cells bottom out at NAND2 (4 transistors), NOR2 (4 transistors) and inverters (2 transistors); compiled SRAM banks are 6T cells with row decoders (NAND/NOR trees), column muxes and sense amplifiers (cross-coupled latch pairs).
+
+All gate and transistor constructions in this section are textbook-standard; Faraday's actual cell designs, PHY schematics and transistor counts are not published and are not claimed here.
+
+#### Coordinated advanced packaging and Neoverse CSS integration
+
+Package structures bottom out in conductors, vias and bumps rather than gates, and the Neoverse CSS die internals are Arm's, not Faraday's published design; constructions below are textbook-standard forms of the Level-3 primitives.
+
+- Interposer routing (textbook-standard): Redistribution wiring is patterned copper lines over dielectric; electrically each line is a resistor-capacitor network, and repeaters, where present, are inverter chains (2 transistors per stage).
+
+- TSV (textbook-standard): A through-silicon via is a copper-filled hole with barrier and liner layers; it is a passive conductor whose resistance and capacitance, not transistors, set its behaviour.
+
+- Micro-bump / hybrid bond (textbook-standard): Die-to-interposer joints are solder micro-bumps or direct copper-to-copper hybrid bonds; contact resistance and pitch, not gate structure, are the governing parameters.
+
+- Die-to-die FIFO and credit counter (textbook-standard): Boundary queues are SRAM/register arrays with pointer counters and comparators as in any FIFO; credit counters are up/down counters built from full adders and D flip-flops.
+
+- Power grid and decoupling capacitor (textbook-standard): The package power network is a metal mesh (resistive grid); on-die decoupling uses MOS capacitors (transistor gate oxide as dielectric) or MIM capacitors in the back end of line.
+
+- Thermal diode sensor (textbook-standard): On-die temperature sensing typically uses a diode-connected transistor pair whose voltage difference is proportional to absolute temperature, read by an ADC of comparators and a counter.
+
+- BIST and scan structures (textbook-standard): Known-good-die screening relies on scan chains (muxed D flip-flops, a transmission-gate mux per flop) and memory BIST controllers (FSM plus address counters and comparators).
+
+- CPU core logic (textbook-standard): Neoverse cores are standard-cell logic bottoming out at NAND/NOR/inverter cells with SRAM caches of 6T cells; the specific core configuration of Faraday's 64-core vehicle is not published.
+
+Package primitives are passive structures and the CSS internals are Arm IP; nothing here is a published fact about a specific Faraday customer stack, and no transistor counts for Faraday designs are claimed.
+
+**Key numbers**
+
+- Established 1993, headquartered in Hsinchu Science Park, Taiwan; listed on the Taiwan Stock Exchange, ticker 3035; support offices in the US, Japan, China, India and Vietnam (Faraday About page, read 2026-12-29)
+
+- Thousands of successful designs delivered and hundreds of millions of ASIC chips shipped annually; thousands of silicon-proven IPs in a self-developed portfolio (Faraday About page; exact IP count not published there)
+
+- Parent-company operating revenue NT$15,631,213 thousand in 2025: sale of goods NT$12,198,684 thousand (78.04%), services NT$2,113,264 thousand (13.52%), silicon-IP licensing NT$1,319,265 thousand (8.44%); basic EPS NT$2.81 (audited parent-only financial statements, years ended Dec 31, 2025 and 2024)
+
+- IP portfolio: I/O, cell library, memory compiler, ARM-compliant CPUs, LPDDR4/4X, DDR4/3, MIPI D-PHY, V-by-One, USB 3.1/2.0, 10/100 and Giga Ethernet, SATA3/2, PCIe Gen4/3 and 28G programmable SerDes (Faraday release boilerplate, Sep 2024; later boilerplate adds Cortex-A/R/M, A720AE and Neoverse CSS)
+
+- UMC 14nm FinFET IP expansion (Mar 2026): USB 2.0/USB 3.2 Gen1 PHY, LVDS TX/RX I/O, DDR3/4 combo PHY up to 4.2 Gbps, LPDDR4/4X/5 PHY up to 6.4 Gbps, all silicon-proven (Faraday via Business Wire, 3 Mar 2026)
+
+- DDR/LPDDR combo PHY on UMC 22ULP and 14nm supports 3rd-to-5th-generation memory; 22ULP PHY operates at 0.8V; 14nm PHY up to 6400 Mbps for DDR5/LPDDR5 with self-training, impedance calibration and DFE (Faraday via Business Wire, 22 Jul 2025)
+
+- MIPI C/D combo PHY on UMC 14nm FinFET (Oct 2026): C-PHY v2.0 up to 3.0 Gsps per trio, D-PHY v2.5 up to 4.5 Gbps per lane, shared pins/logic/buffers/PLLs/calibration reducing IP die area by more than 30% (company claim), D-PHY receiver de-skew calibration, BIST for both protocols, Alternate Low Power mode (Faraday via GlobeNewswire, 13 Oct 2026)
+
+- Endpoint-AI IP on UMC 28nm SST-ESF4 eNVM (Apr 2026): SST eFlash controller and BIST plus silicon-proven analog and high-speed PHY IPs, SRAM, USB, PLL, ADC/DAC, RTC, temperature sensor, oscillator and generic IO; extends 55nm SST success to 28nm (Faraday via Business Wire, 14 Apr 2026)
+
+- FlashKit-22RRAM (Jun 2025): UMC 22ULP, embedded RRAM subsystem with DWORD access, Cortex-M7 or VeeR EH1 RISC-V CPU options, USB 3.0 Type-C, GMAC, PLL, RRAM controller with BIST, embedded FPGA for post-silicon logic change/ECO/GPIO re-assignment; silicon proven (Faraday via Business Wire, 10 Jun 2025)
+
+- Arm Total Design design-service partner from Jan 2024, first in Taiwan per Faraday; Neoverse CSS subsystem integration and hardening; Arm partnership dating back to 2002 (Faraday via Business Wire, 4 Jan 2024)
+
+- 64-core SoC with Arm Neoverse CSS on Intel 18A, developed with Arm and Intel as an SoC evaluation platform for data-center, HPC and custom SoCs; solution expected available in 1H2025 (Faraday release, Feb 2024; production status not confirmed in sources read)
+
+- Advanced packaging coordinated platform (Sep 2024): design, packaging and production services for multi-source chiplets; coordinates chiplet, HBM, interposer and 2.5D/3D vendors; designs I/O dies, SoC/compute dies and interposers; partners UMC, Samsung, Intel and OSATs; supports Intel EMIB, Samsung I-Cube and OSAT 2.5D (Faraday via Business Wire, 10 Sep 2024)
+
+- FPGA-Go-ASIC conversions delivered across industrial, medical, smart-grid, music-instrument and 5G wireless applications at 55nm to 22nm, some pin-to-pin compatible with the original FPGA (Faraday via Business Wire, 22 Nov 2022)
+
+- SoCreative!VI A600 platform: Samsung Foundry 14LPP FinFET, Arm Cortex-A53 quad-core up to 1.5 GHz, in-house LPDDR4/4X controller and PHY subsystem, PCIe Gen4 and USB (Faraday via Business Wire, 31 Mar 2022)
+
+- Certified to ISO 9001 and ISO 26262 per Faraday release boilerplate (2024); current certificate scope not independently verified in sources read
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: silicon IP and design service under one roof, so the team integrating a PHY can also customize inside it; combo PHYs that share one analog front end across memory generations and camera protocols; eNVM platforms (SST, SONOS, RRAM) that keep MCU-class products on economical mature nodes with on-chip code storage; and neutral coordination of multi-source chiplets, HBM and interposers across foundry and OSAT partners. Limits and tradeoffs: heavy dependence on UMC process access for the IP portfolio's home nodes, with leading-edge reach borrowed through Samsung, Intel and Arm partnerships; customer designs, IP internals and packaging parameters unpublished, so buyers purchase silicon-proven claims rather than inspectable schematics; revenue concentrated in shipping goods (78.04% of 2025 parent revenue) rather than recurring IP royalties (8.44%), exposing results to customer production cycles; and headline vehicles such as the 64-core Intel 18A Neoverse platform carry announcement-to-production risk. Lineage: established in 1993 in Hsinchu Science Park as a UMC-rooted ASIC vendor, through standard-cell and IP-library depth on mature nodes, Arm partnership from 2002, SoCreative evaluation platforms, FPGA-Go-ASIC conversion, eNVM FlashKit platforms, Arm Total Design and Neoverse CSS hardening from 2024, coordinated advanced packaging, to UMC 14nm combo-PHY IP in 2025-2026. One-line summary: Faraday is the mature-node-rooted implementation layer between a customer's specification and shipped silicon, selling its own silicon-proven IP, the design service that integrates it, and coordinated packaging as one turnkey flow.
+
+**Honesty / disputes**
+
+Honesty and disputes: first Asian ASIC vendor is Faraday's own claim, recorded as such, not independently verified. The UMC 14nm platform is named 14FFC in the July 2025 DDR/LPDDR release and 14FCC in the March 2026 IP-expansion release; both spellings are recorded and neither is silently corrected. Parent-company 2025 revenue of NT$15.63 billion (audited parent-only statements) and consolidated figures near NT$18.0 billion in secondary reporting are different scopes, not a contradiction, and are not merged. Exact IP count (thousands per Faraday; more than 4,000 in secondary sources), UMC shareholding, Intel 18A platform production status after its announced 1H2025 availability, HBM generation in packaging projects, and combo-PHY area-saving baseline are unpublished or secondary-only and are recorded as unverifiable rather than asserted. Superlatives in releases are company claims.
+
+**Fact records**
+
+51 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 41, 'unverifiable': 8}); facts 65833->65884
+
+### Socionext — Fujitsu/Panasonic-Rooted Solution SoC House: RTL-Configurable Flexlets Chiplets, 2nm-to-A14 Compute Chiplets and Imaging/Automotive ASSPs (business start 2015; Flexlets and multi-foundry roadmap, 2025-2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Socionext Inc. (Yokohama, Japan; business start 1 March 2015, Tokyo Stock Exchange Prime code 6526 since 12 October 2022) is the fabless custom-SoC company formed by consolidating the system LSI businesses of Fujitsu and Panasonic, with investment from the Development Bank of Japan. It does not mainly sell branded merchant processors: under its Solution SoC model it co-designs a customer's chip from specification and logic design onward, integrating Arm processor subsystems, third-party and in-house IP, advanced process technology and packaging, then supplies the finished SoC. The architecture in this entry is therefore a reusable design platform, not one chip: Entire Design co-development, the Flexlets RTL-configurable chiplet library (memory-expansion, Ethernet, PCIe and hybrid I/O chiplets bridged to UCIe 2.0), compute-chiplet platforms spanning a 32-core Arm Neoverse CSS proof of concept on TSMC 2nm, a TSMC A14 multi-core device planned for September 2026 tape-out and a first Intel 18A-P compute chiplet, 2.5D/3D advanced packaging, and the ASSP heritage that still shows in Milbeaut image processors, SEERIS automotive display controllers and 60 GHz radar sensors. Its current headline state is the shift from monolithic custom SoCs to composable multi-die systems across TSMC and Intel Foundry process options.
+
+Why it matters: Socionext is the clearest Japanese example of the custom-silicon house evolving into a chiplet platform company. The old ASIC model sold implementation capacity; the Solution SoC model sells upstream architecture co-design, and Flexlets push that one step further by making the reusable unit a configurable RTL chiplet rather than a fixed-function ASSP die. That matters because monolithic SoCs are hitting reticle, yield and thermal limits just as AI data-center customers want to mix compute dies on leading-edge nodes with I/O and memory dies on cheaper nodes. Socionext's answer - compose XPUs with memory and I/O expansion Flexlets, mix-and-match process nodes, and keep foundry choice open across TSMC 2nm/A14 and Intel 18A-P - is a direct competitor to the Alchip/Global Unichip/Faraday design-service model, differentiated by its Fujitsu/Panasonic imaging, automotive-display and networking heritage and by an explicit anti-lock-in pitch: customer logic and any vendor's IP inside the chiplet, not only Socionext's ecosystem.
+
+**Building blocks**
+
+- Solution SoC Entire Design: Joint specification, architecture and logic design with the customer, then implementation, packaging, production and lifecycle support - upstream co-design, not physical design alone.
+
+- Flexlets RTL-configurable chiplet library: Memory-expansion, Ethernet, PCIe and hybrid I/O chiplets customized at RTL level with customer logic and any vendor's IP; each integrates security and debug IP.
+
+- Compute-chiplet platforms: Arm Neoverse CSS / AGI CPU based CPU and XPU chiplets: 32-core TSMC 2nm proof of concept, TSMC A14 platform device, Intel 18A-P compute chiplet.
+
+- Advanced packaging and die-to-die links: CoWoS, SoW-X, EMIB and 3D stacking with UCIe, UALink, PCIe Gen7 and Ultra Ethernet interfaces; known-good-die samples before assembly.
+
+- Automotive display controllers (SEERIS/APIX3): SC1721/SC1722/SC1723 ISO 26262 smart graphic display controllers: SEERIS 2D graphics, APIX3 SerDes repeater daisy chains, local dimming, warping.
+
+- Milbeaut imaging processors: Image signal processors such as SC2002 (M11S): sensor interfaces, 3D/2D noise reduction, WDR synthesis, HEVC/H.264 encoding at low power.
+
+- Radar and sensing ASSPs: 24/60 GHz RF CMOS radar sensors with embedded sensing engine and built-in antenna for seat occupancy, child presence and theft prevention.
+
+- Fabless production and quality management: Foundry/OSAT coordination, quality assurance and supply-chain management across automotive, data center, networking, smart-device and industrial programs.
+
+**The piece that makes it special**
+
+The piece that makes Socionext special is RTL-level configurability of the chiplet itself. Conventional chiplet offerings reuse fixed-function ASSP dies; Flexlets reuse a proven RTL subsystem - SerDes, die-to-die bridge, security and debug already integrated - while leaving the differentiating logic open to the customer and to third-party IP. Combined with the Solution SoC habit of co-designing from specification, that turns the design house from an implementation contractor into the keeper of a composable silicon library: like software subroutines, in Socionext's own March 2026 phrasing, proven hardware building blocks drawn from a library of composable RTL subsystems. The multi-foundry roadmap (TSMC 2nm and A14 beside Intel 18A-P) is the same anti-lock-in idea applied to manufacturing.
+
+**The architecture**
+
+The architecture is a composition hierarchy. At the bottom are IP blocks: Arm CPU subsystems, customer accelerators, DDR/LPDDR controllers, 224G Ethernet and PCIe Gen7 PHYs, security and debug IP, and heritage blocks such as SEERIS graphics and Milbeaut imaging pipelines. Flexlets package those blocks into RTL-configurable chiplets with standardized die-to-die interfaces (UCIe 2.0, UCIe-S, UALink), so a memory-expansion Flexlet bridges DDR/LPDDR to UCIe-S or UALink, an Ethernet Flexlet bridges 224G Ultra Ethernet to UCIe 2.0, and a PCIe Flexlet bridges a PCIe Gen7 128G PHY to UCIe 2.0 with configurable lanes. Compute chiplets - Neoverse CSS based in the 2nm proof of concept, A14 and 18A-P successors in development - sit beside those I/O and memory chiplets in 2.5D/3D packages (CoWoS, SoW-X, EMIB, 3D stacking), instantiated once or several times per package and scaled out across rack units with local scale-up and remote scale-out interconnect. Around the silicon sits the service architecture: Entire Design co-development from specification, platform reuse to shorten cycles, known-good-die test before assembly, and production/quality management through foundry and OSAT partners. The clever idea is configurability at the RTL level of the chiplet itself: reuse without freezing the function, so differentiation stays in the customer's logic while the expensive, risky parts - SerDes, packaging, die-to-die links - are pre-integrated.
+
+**How work flows through it**
+
+- Specify together: Customer and Socionext define the target SoC from the application specification, choosing compute, memory and I/O partitioning before logic design starts.
+
+- Compose Flexlets: Memory, Ethernet, PCIe or hybrid Flexlets are configured at RTL level with customer logic and selected third-party IP; security and debug IP come pre-integrated.
+
+- Place compute: One or more CPU/XPU compute chiplets (Neoverse CSS lineage, A14 or 18A-P successors) are instantiated beside the I/O and memory chiplets, mixing process nodes per function.
+
+- Package and test known-good die: Chiplets are verified as known-good die, then assembled in CoWoS, SoW-X, EMIB or 3D-stacked packages over UCIe/UALink die-to-die links.
+
+- Scale up and out: Multiple chiplet instances integrate into a rack unit with local interconnect for scale-up and remote/data-center interconnect for scale-out.
+
+- Produce and support: Foundry and OSAT partners manufacture; Socionext manages quality, supply chain and product lifecycle for the custom SoC.
+
+**Inside the signature blocks (Level-2)**
+
+#### Flexlets: RTL-configurable I/O and memory chiplets
+
+**Internal organisation:** Each Flexlet is an RTL subsystem, not a frozen die: a protocol front end (224G Ultra Ethernet SerDes, PCIe Gen7 128G PHY with configurable lanes, or DDR/LPDDR controllers), a bridge to the die-to-die side (UCIe 2.0 for Ethernet/PCIe/hybrid, UCIe-S or UALink for memory expansion), security IP, debug IP, and room for customer logic and third-party IP inserted at RTL level. The initial portfolio has four members - memory expansion, Ethernet controller, PCIe controller and hybrid PCIe-plus-Ethernet - all supporting 2.5D/3D packaging (CoWoS, SoW-X, EMIB, 3D stacking) and 5/3/2nm nodes. Socionext claims packaging proof from 2nm and 3DIC test-vehicle tapeouts including 64 to 128 instances of 224G SerDes in a Flexlet; queue depths, buffer sizes and bridge latencies are not published, so none are asserted here.
+
+**Trace:** A 224G Ultra Ethernet frame lands on the Ethernet Flexlet's SerDes front end in a data-center SoC. Bridge to die-to-die: The Flexlet's bridge logic moves the traffic onto UCIe 2.0 toward the compute chiplet, the standardized boundary that lets the I/O die sit on a different node from the XPU. Customer logic interposes: Because configuration is at RTL level, customer-specific classification or filtering logic can sit in that path instead of being bolted on in a separate chip. Security and debug observe: Pre-integrated security and debug IP authenticate and trace the flow without a bespoke sideband design. Scale by instantiation: More bandwidth comes from instantiating more Flexlets or more SerDes instances in the package rather than redesigning a monolithic die.
+
+**Bottleneck relieved / created:** Relieves the monolithic reticle/yield/thermal bottleneck and the fixed-function ASSP rigidity bottleneck: I/O and memory move off the compute die, and reuse no longer means accepting someone else's frozen function. Creates a new bottleneck at the die-to-die boundary - UCIe/UALink bandwidth, latency and package routing now govern system performance - and a verification bottleneck, since every RTL customization re-opens timing, power and known-good-die test coverage.
+
+**Governing numbers:** 224G Ultra Ethernet bridged to UCIe 2.0; PCIe Gen7 128G PHY to UCIe 2.0, configurable lanes; DDR/LPDDR to UCIe-S or UALink; nodes 5, 3 and 2nm; claimed 64 to 128 instances of 224G SerDes in a Flexlet; first customer design in 2025, broader engagements from Q2 calendar 2026; engineering samples including known-good die in development at announcement.
+
+**Sources:** Socionext Flexlets press release 28 Oct 2025 and Flexlets product page, read live 2026-12-29; Arm Total Design release 27 Mar 2026.
+
+#### Compute-chiplet platform: Neoverse CSS 2nm to A14 and Intel 18A-P
+
+**Internal organisation:** The compute side is a platform program rather than a single product: a power-optimized 32-core CPU chiplet proof of concept using Arm Neoverse CSS on TSMC 2nm (announced October 2023, designed for single or multiple instantiation per package beside I/O and application-specific chiplets), a TSMC A14 high-performance compute chiplet whose multi-core platform device was planned to tape out in September 2026 to validate CPU and xPU scalability, and an Intel 18A-P high-performance compute chiplet as the first development on that process (August 2026). Around them sit Arm Total Design collaboration across Arm CSS and Arm AGI CPU, Flexlet memory/I/O expansion chiplets, and scale-up/scale-out rack integration. Core type beyond Neoverse CSS, cache sizes, frequencies, power and die area are not published in the sources read; sample delivery for the 2nm proof of concept and tape-out outcome for A14 are unconfirmed, so neither is asserted.
+
+**Trace:** An AI data-center architect splits the system into XPU compute, memory expansion and I/O, instead of forcing all three onto one reticle-limited die. Compute chiplets instantiate: One or more compute chiplets are placed in the package; the 2nm proof of concept was explicitly designed for single or multiple instantiation. I/O and memory attach: Flexlet memory and I/O chiplets connect over UCIe-class links, letting process nodes be mixed per function. Rack scale-up: Multiple chiplet instances integrate into a single rack unit with local interconnect. Scale-out: Remote/data-center interconnect extends the system for hyperscale deployment, the pattern Socionext illustrated in March 2026.
+
+**Bottleneck relieved / created:** Relieves the leading-edge cost bottleneck: only compute pays for 2nm/A14/18A-P silicon while I/O and memory ride cheaper nodes, and platform reuse de-risks each customer program. Creates a platform-credibility bottleneck - proof-of-concept and planned tape-out announcements must convert into sampled, customer-adopted silicon - and a multi-foundry execution bottleneck, since each process option needs its own IP hardening, packaging rules and qualification.
+
+**Governing numbers:** 32 cores in the TSMC 2nm Neoverse CSS proof of concept, engineering samples targeted 1H 2025 (delivery unconfirmed); A14 multi-core tape-out planned September 2026 (outcome unconfirmed); Intel 18A-P first development a high-performance compute chiplet, announced 18 Aug 2026; focus markets hyperscale data center, 5/6G infrastructure, DPU and edge.
+
+**Sources:** Socionext releases 18 Oct 2023 (2nm chiplet), 27 Mar 2026 (Arm Total Design), 1 Jul 2026 (TSMC A14), 18 Aug 2026 (Intel 18A-P), read live/search-read 2026-12-29.
+
+**Down to the primitives (Level-3)**
+
+#### Flexlets: RTL-configurable I/O and memory chiplets
+
+Down to primitives, a Flexlet is a bridge chiplet: protocol PHYs on one side, a die-to-die link on the other, and packet buffering, arbitration and control logic between them. Parameters below are named only where Socionext publishes them; internal depths and widths are not published.
+
+- SerDes lanes and PHY: 224G Ethernet and PCIe Gen7 128G front ends; lane count configurable on the PCIe Flexlet, 64 to 128 SerDes instances claimed in packaging proof.
+
+- Die-to-die link controller (UCIe/UALink): Bridges protocol traffic to UCIe 2.0, UCIe-S or UALink; the standardized boundary between I/O/memory dies and compute dies.
+
+- Packet FIFOs and credit counters: Buffer frames between protocol and die-to-die clock/rate domains and enforce flow control; depths and credit counts are not published.
+
+- Crossbar / mux-demux steering: Steers traffic between multiple SerDes instances, customer logic and the die-to-die port; topology is not published.
+
+- Memory controller and PHY (memory Flexlet): DDR/LPDDR scheduling and physical interface behind the UCIe-S/UALink bridge; supported generations named only as latest standards.
+
+- Security engine: Pre-integrated security IP in every Flexlet; algorithms and key storage details are not published.
+
+- Debug and trace fabric: Pre-integrated debug IP for bring-up across dies; trace bandwidth and buffer sizes are not published.
+
+- Clock/reset and power-domain controllers: FSMs sequencing link training, reset and power states across the package; state details are not published.
+
+Primitive roles are specific to the Flexlet bridge function; where Socionext publishes no parameter, this entry says so rather than inventing depths or widths.
+
+#### Compute-chiplet platform: Neoverse CSS 2nm to A14 and Intel 18A-P
+
+A compute chiplet decomposes into core clusters, cache hierarchy, coherent fabric, memory and die-to-die interfaces, and power/clock management. Socionext publishes the 32-core count for the 2nm proof of concept and little else, so most parameters are explicitly unpublished.
+
+- CPU core clusters: 32 Neoverse CSS cores in the 2nm proof of concept; core type, frequency and cluster organization are not published.
+
+- Cache SRAM banks: Private and shared cache storage for the core complex; sizes, associativity and banking are not published.
+
+- Coherent interconnect / crossbar: Connects cores, caches and die-to-die ports inside the chiplet; topology and bandwidth are not published.
+
+- Die-to-die link controllers: UCIe-class links to Flexlet I/O/memory chiplets and sibling compute chiplets; lane counts are not published.
+
+- Memory-controller interface: Path to external or Flexlet-attached DDR/LPDDR/HBM-class memory; controller placement per program is not published.
+
+- Interrupt and mailbox controllers: Cross-die signaling between compute, I/O and management functions; implementation is not published.
+
+- Power/clock management FSMs: DVFS and power-gating control for a power-optimized chiplet; voltage/frequency points are not published.
+
+- Test and known-good-die structures: Scan/BIST and die-level test enabling known-good-die assembly; coverage numbers are not published.
+
+Only the core count and process nodes are Socionext-published numbers here; the rest is the primitive vocabulary any such chiplet must contain, labelled as unpublished in detail.
+
+**Down to the gates (Level-4)**
+
+#### Flexlets: RTL-configurable I/O and memory chiplets
+
+Gate level below is textbook-standard construction, not Socionext's unpublished netlists: each primitive reduces to standard cells, SRAM arrays and analog PHY circuits whose transistor makeup follows the primer.
+
+- SerDes PHY: Textbook-standard: PLL/VCO, serializer mux tree, transmit driver and receiver equalizer/sampler built from differential pairs, current mirrors and transmission-gate muxes; analog, not standard-cell logic.
+
+- Link controller FSMs: Textbook-standard: state registers of D flip-flops (two cross-coupled latch stages each, roughly 20-28 transistors per standard-cell DFF) plus NAND/NOR next-state decode.
+
+- Packet FIFO: Textbook-standard: register or SRAM array with write/read pointer counters (full adders: two half adders, XOR/AND/OR gates) and full/empty comparators (XOR trees feeding AND reduction).
+
+- Crossbar steering: Textbook-standard: per-output mux trees of transmission gates (2 transistors per input leg) or NAND/NOR mux cells, with arbiter priority encoders.
+
+- Memory controller datapath: Textbook-standard: address comparators, bank-state FSMs, queue entries in SRAM banks of 6T cells with row decoders, column muxes and sense amplifiers.
+
+- Security engine: Textbook-standard: cipher datapath of XOR gates, S-box lookup tables in ROM/SRAM, and key registers; Socionext's algorithm choice is unpublished.
+
+- Debug trace buffer: Textbook-standard: circular SRAM buffer with pointer counters and timestamp counter (adder chain), drained over a narrow debug port.
+
+- Clock/reset control: Textbook-standard: clock-gating cells (latch plus AND gate), reset synchronizers (two cascaded DFFs), and divider counters.
+
+All gate/transistor descriptions are generic textbook constructions of the named primitives; Socionext publishes no gate-level structure for Flexlets.
+
+#### Compute-chiplet platform: Neoverse CSS 2nm to A14 and Intel 18A-P
+
+Gate level below is textbook-standard construction, not Socionext's or Arm's unpublished netlists; it bottoms out at the primer's universal gates, flip-flop, 6T SRAM cell and full adder.
+
+- Core pipeline registers: Textbook-standard: banks of D flip-flops (master/slave latch pairs) separating pipeline stages, with clock-gating latch-plus-AND cells.
+
+- ALU adder trees: Textbook-standard: full adders (two half adders: XOR sum, AND/OR carry) composed into carry-lookahead or prefix networks of AND/OR gates.
+
+- Multiplier arrays: Textbook-standard: AND-gate partial-product generation feeding Wallace/Dadda adder trees of full and half adders.
+
+- Cache SRAM banks: Textbook-standard: 6T SRAM cells (cross-coupled inverters plus two access transistors), row decoder priority tree, column muxes, sense amplifiers, tag comparators.
+
+- Register files: Textbook-standard: multi-ported latch/SRAM arrays with write-enable decode and read mux trees per port.
+
+- Interconnect arbiters: Textbook-standard: priority encoders and round-robin counters (DFF state plus incrementer adders) driving grant muxes.
+
+- CAM/TCAM structures: Textbook-standard: SRAM cell plus XOR match logic per bit feeding a matchline, used in TLBs and coherence directories where present.
+
+- Power switches: Textbook-standard: header/footer PMOS/NMOS transistor arrays gating supply rails under FSM control, with isolation cells (AND/OR gates) at domain boundaries.
+
+Generic textbook constructions only; no Socionext or Arm gate-level detail is claimed for the compute chiplets.
+
+**Key numbers**
+
+- Business start 1 March 2015; consolidation of Fujitsu and Panasonic system LSI businesses, Development Bank of Japan investment
+
+- Headquarters Shin-Yokohama, Yokohama; about 2,500 employees; capital 33.0 billion yen as of 31 March 2026
+
+- Tokyo Stock Exchange Prime listing 12 October 2022, code 6526
+
+- Flexlets unveiled 28 October 2025: RTL-configurable memory, Ethernet, PCIe and hybrid I/O chiplets bridged to UCIe 2.0
+
+- Flexlet interfaces: 224G Ultra Ethernet, PCIe Gen7 128G PHY, DDR/LPDDR to UCIe-S or UALink; nodes 5/3/2nm; CoWoS, SoW-X, EMIB, 3D stacking
+
+- Claimed packaging proof: successful 2nm and 3DIC test-vehicle tapeouts, 64 to 128 instances of 224G SerDes in a Flexlet (company claim)
+
+- 32-core Arm Neoverse CSS CPU chiplet proof of concept on TSMC 2nm announced 18 October 2023; engineering samples targeted 1H 2025, delivery unconfirmed in sources read
+
+- TSMC A14 high-performance compute chiplet announced 1 July 2026; multi-core device tape-out planned September 2026, outcome unconfirmed in sources read
+
+- Intel 18A-P adopted 18 August 2026; first development a high-performance compute chiplet for datacenter, edge and HPC
+
+- Arm Total Design collaboration 27 March 2026: Flexlets for custom memory and I/O expansion chiplets beside Arm CSS and AGI CPU
+
+- SC1721/SC1722/SC1723 smart display controllers: ISO 26262 ASIL-B process, APIX3 daisy chain up to four displays, SEERIS 2D graphics, up to 3840x2160 output (SC1723)
+
+- SC2002 (M11S) Milbeaut: Cortex-A9 dual 600 MHz, HEVC/H.264 3M pixels at 60 fps, 16 threads, typical 1.5 W
+
+- 60 GHz RF CMOS radar sensors with embedded sensing engine and built-in antenna for in-cabin monitoring
+
+- Focus domains: automotive, data centers, networking, smart devices and industrial equipment
+
+- Gate-level structure of Socionext designs is not published; Level-4 below is textbook-standard construction, labelled as such
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: Solution SoC upstream co-design instead of implementation-only ASIC service; Flexlets RTL-configurable chiplets as reusable subroutines; anti-lock-in composition (customer logic, any vendor IP, TSMC or Intel Foundry process); heritage ASSP blocks (Milbeaut imaging, SEERIS display, radar) feeding custom programs. Limits and tradeoffs: customer programs are largely undisclosed, so platform claims rest on company announcements; the 2nm proof-of-concept sample target and A14 tape-out plan are unconfirmed in sources read; Flexlet internal parameters, pricing and customer adoption are unpublished; a roughly 2,500-person company must fund leading-edge platform development across two foundries while competing with larger design houses. Lineage: Fujitsu and Panasonic system LSI businesses consolidated in 2015 with Development Bank of Japan investment, TSE Prime listing in 2022, then the pivot from conventional ASIC/ASSP toward Solution SoC and, from 2025, Flexlets chiplet composition. One-line summary: Socionext sells co-designed custom silicon, and its bet is that the reusable unit of that business is now a configurable RTL chiplet, not a frozen die.
+
+**Honesty / disputes**
+
+Honesty and disputes: business start is 1 March 2015 in Socionext's company outline while the start-of-operations release is dated 2 March 2015 - recorded as start versus announcement, not silently merged. Employee counts differ by date (about 2,600 at founding, about 2,500 currently) and are date-labelled. The 32-core 2nm chiplet was a proof of concept with engineering samples targeted for 1H 2025; delivery is unconfirmed in sources read and is not asserted. The A14 September 2026 tape-out was a plan announced in July 2026; its outcome is unconfirmed here. Flexlet status evolved from samples in development (October 2025) to launched in later investor material; both are date-labelled. Superlatives such as global leader are company claims, recorded as such. No queue depths, cache sizes, frequencies or gate-level details are published, and none are invented; Level-4 is textbook-standard.
+
+**Fact records**
+
+48 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 42, 'unverifiable': 5}); primary sources read live: Socionext company outline, Flexlets release and product page, Arm Total Design, TSMC A14 and Intel 18A-P releases; founding, listing, 2nm chiplet, SC172x, SC2002 and radar releases search-read. Disputed: business start 1 Mar vs operations announcement 2 Mar 2015. Unconfirmed and not asserted: 2nm sample delivery, A14 tape-out outcome, Flexlet customers/parameters.
+
+### QuickLogic — From ViaLink Antifuse to Australis eFPGA Hard IP: EOS S3 Sensor SoC, ArcticPro and Radiation-Hardened Programmable Logic (founded 1988; Intel 18A eFPGA delivery 2025, FPGA chiplet program 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+QuickLogic Corporation (San Jose, California; founded 1988, Nasdaq: QUIK) is a fabless programmable-logic company whose architecture has migrated through three configuration technologies. It began with ViaLink, a one-time-programmable metal-to-metal antifuse interconnect introduced with its first FPGAs in 1991, prized for instant-on operation, low power and resistance to reverse engineering. It then built SRAM-reprogrammable low-power devices - PolarPro 3, the ArcticLink display/sensor bridges and the EOS S3 sensor-processing SoC that pairs an Arm Cortex-M4F and a proprietary Flexible Fusion Engine with on-chip programmable logic. Since ArcticPro in 2016-2017 the centre of gravity has shifted to licensable embedded FPGA (eFPGA) Hard IP: the Australis generator produces a customer-sized array of LUT6 logic, BlockRAM and DSP columns from standard-cell libraries for a chosen foundry node, delivered as hardened layout rather than a fixed catalogue die. That flow now spans mature nodes to Intel 18A, where QuickLogic delivered eFPGA Hard IP for a customer test chip in April 2025, and feeds a U.S. Strategic Radiation Hardened FPGA program and a 2026 FPGA-chiplet/Storefront push.
+
+Why it matters: QuickLogic is the long-lived counterexample to the idea that programmable logic means a large merchant FPGA. Its history tracks the whole arc of the field - antifuse one-time programmability when SRAM configuration was a security and power liability, tiny SRAM fabrics for always-on mobile sensing, then the inversion of the FPGA business model itself: instead of selling the customer a chip, generate exactly the programmable fabric the customer's ASIC needs, on the customer's node, as hard IP. The Australis-plus-Aurora pairing, open-source tools beside a commercial synthesis option, and the move into radiation-hardened and chiplet forms make it the clearest case study of programmability as a licensable, generated building block rather than a product category.
+
+**Building blocks**
+
+- ViaLink antifuse fabric: One-time-programmable metal-to-metal links at routing intersections; non-volatile, instant-on, no bitstream, hard to reverse engineer.
+
+- Multiplexer-based logic cell: Single-register cell doing two 3-input LUTs or one 4-input LUT, up to 22 inputs, four outputs - the PolarPro 3 / EOS S3 fabric atom.
+
+- Australis eFPGA Hard IP generator: Sizes LUT6/BRAM/DSP columns, array shape, routing and transistor options; emits hardened IP from the target standard-cell library.
+
+- Aurora / Aurora Pro user tools: RTL-to-bitstream flow: synthesis (open-source Yosys or Synplify), place and route, timing, bitstream, resource estimation.
+
+- EOS S3 heterogeneous sensor SoC: Cortex-M4F + Flexible Fusion Engine + Sensor Manager + LPSD voice logic + eFPGA fabric across 31 power islands.
+
+- Discrete FPGAs and bridges: PolarPro 3 SRAM FPGA, ArcticLink III display bridges, mature Eclipse II and pASIC antifuse lines.
+
+- Radiation-hardened programmable logic: Strategic Radiation Hardened FPGA program (GF 12LP) and RHBD-library eFPGA IP for space/defense.
+
+- FPGA chiplet and Storefront: Planned GF 22FDX FPGA chiplet with UCIe-3D, co-packaged with a 12LP test chip, to be sold as a finished tested chiplet.
+
+**The piece that makes it special**
+
+The piece that makes QuickLogic special is that the FPGA itself is generated, not catalogued. Australis treats programmable fabric as a parameterized hard-IP block - LUT6, BRAM and DSP columns in customer-chosen numbers and placement, implemented in the customer's own foundry library, even a radiation-hardened-by-design library - so the ASIC designer buys exactly the post-silicon flexibility the design needs and no fixed array's wasted area. Aurora closes the loop by letting the same team estimate resources, map RTL and generate the bitstream, open-source if inspectability matters, Synplify-front-ended if quality of results matters. ViaLink is the historical root of the same instinct: put the programmability where it costs least - in the metal interconnect in 1991, in a generated standard-cell fabric today.
+
+**The architecture**
+
+The architecture is a generated fabric plus the flow that generates and programs it. Australis takes a resource specification - how many LUT6, BRAM and DSP columns, what array shape, which routing and transistor options, which foundry library - and produces a hardened eFPGA core with configuration memory options (scan, shadow latch, health monitoring and repair, fast configuration switching in Australis 2.0) and bitstream security options. The customer integrates that core into an ASIC or SoC, or takes it as a discrete/test-chip device; Aurora or Aurora Pro then maps RTL onto the generated fabric through synthesis, placement, routing, timing analysis and bitstream generation, with resource estimation feeding back into how much fabric to generate. In EOS S3 the same programmable-logic idea sits inside a fixed heterogeneous SoC: sensors are sampled autonomously by the Sensor Manager, fused at microwatt scale by the Flexible Fusion Engine, escalated to the Cortex-M4F only when needed, and custom or evolving functions are offloaded to the fabric through RAM/FIFO controllers and DMA, all under a power-management unit sequencing 31 power islands. The ViaLink lineage is the opposite pole of the same idea: configuration is physical and permanent, so there is no bitstream, no boot load and no reconfiguration - the trade the SRAM fabrics deliberately reverse.
+
+**How work flows through it**
+
+- Specify the fabric: Customer and QuickLogic size the eFPGA: LUT6 count, BRAM and DSP columns, array shape, routing channels, transistor and configuration-memory options, target foundry node.
+
+- Generate hard IP: Australis emits a hardened, characterized eFPGA core from the chosen standard-cell (or RHBD/automotive) library - days for supported nodes, within a quarter for new ones, by company claim.
+
+- Integrate: The core drops into the customer's ASIC/SoC layout, a discrete/test-chip device, or a chiplet package; bitstream security options are selected.
+
+- Map the design: Aurora or Aurora Pro synthesizes RTL, places and routes onto the generated fabric, checks timing and estimates power; resource estimation can resize the fabric before tape-out.
+
+- Configure in the field: The bitstream loads into configuration memory (scan/shadow-latch options, health monitoring and repair in Australis 2.0), enabling post-silicon fixes, crypto-agility and product variants.
+
+- Or freeze it: In the ViaLink lineage there is no field step at all: links are programmed once at manufacture/test and the device is instant-on and permanent.
+
+**Inside the signature blocks (Level-2)**
+
+#### Australis-generated eFPGA fabric (LUT6 / BRAM / DSP columns)
+
+**Internal organisation:** The generated core is a columnar fabric: LUT6 logic columns, BlockRAM columns and DSP columns in customer-specified counts and placement inside a customer-defined X/Y array, joined by programmable routing channels whose width is itself a generation parameter. Configuration is held in configuration memory with Australis 2.0 options for scan access, shadow latches, configuration health monitoring and repair, and fast configuration switching; bitstream security options protect the configuration. Implementation is not a custom FPGA process: the fabric is built from the target foundry's proven standard-cell ASIC library, or specialized RHBD/automotive libraries, which is what lets one generator span 0.35 um to Intel 18A. Australis 2.0 claims improved routing delays, CLB packing and a more intelligent routing engine for timing closure. QuickLogic does not publish LUT internal structure beyond LUT6, routing switch counts, configuration-bit counts or fabric latencies, so none are asserted here.
+
+**Trace:** A customer needs a post-silicon-changeable interface block - say a protocol bridge - inside an ASIC that is otherwise fixed logic. Size the fabric: Aurora resource estimation maps the RTL and reports LUT/BRAM/DSP demand; Australis generates a fabric with that much logic and no catalogue surplus. Generate and integrate: The hardened core is delivered as layout/library views for the chosen node and integrated beside the fixed logic; on Intel 18A this generation took six months for the first core. Map and configure: Aurora/Aurora Pro synthesizes, places, routes and emits a bitstream; at boot or on update the bitstream programs the configuration memory and the bridge exists in hardware. Change after silicon: A protocol revision is a new bitstream, not a mask respin - the crypto-agility and longevity argument QuickLogic now leads with.
+
+**Bottleneck relieved / created:** Relieves the fixed-ASIC respin bottleneck and the merchant-FPGA area/power bottleneck: flexibility is embedded at exactly the required scale, on the ASIC's own node. Creates new bottlenecks in fabric efficiency (LUT/routing overhead versus fixed logic), configuration security and verification of every bitstream the fabric may ever run, and dependence on the generator/toolchain pair for timing closure.
+
+**Governing numbers:** LUT6 logic; customer-specified BRAM/DSP column counts and X/Y array; nodes 0.35 um to Intel 18A; generation days (supported node) to within a quarter (new node) by company claim, four weeks cited for Australis delivery, six months for first Intel 18A core; fabric-internal queue/port/latency numbers unpublished.
+
+**Sources:** QuickLogic Australis eFPGA IP Generator page and eFPGA IP overview, read live 2026-12-29; Intel 18A delivery release 28 Apr 2025; FY2025 10-K.
+
+#### EOS S3: Cortex-M4F + Flexible Fusion Engine + eFPGA fabric
+
+**Internal organisation:** EOS S3 is a tiered always-on sensing hierarchy. The Sensor Manager samples external sensors autonomously over I2C/SPI with zero load on the main processor, using 1.5 KB x 18-bit memory. The third-generation Flexible Fusion Engine is a micro-DSP-like VLIW core up to 10 MHz with 50 KB control and 16 KB data memory and single-cycle MAC, running continuous fusion algorithms. Dedicated voice logic (PDM/I2S microphones, PDM-to-PCM conversion, Sensory Low Power Sound Detector) handles always-on wake-word detection in hard logic. The Arm Cortex-M4F up to 80 MHz with up to 512 KB SRAM (128 KB usable as sensor-batching memory) does higher-level processing only when woken. Packet FIFOs (8 KB ring-buffer plus 256x32 and two 128x32 FIFOs), a 16-channel DMA and a 20 MHz SPI-slave host interface move data between tiers; the on-chip programmable logic (891 physical multiplexer-based logic cells marketed as 2,400 effective, eight 9,216-bit RAM modules, eight FIFO controllers, two 32x32 multipliers, five clocks) absorbs custom functions. Thirty-one power islands under a power-management unit sequence deep sleep, retention and active states.
+
+**Trace:** An accelerometer sample is fetched by the Sensor Manager over I2C while the Cortex-M4F sleeps; the sample is timestamped in hardware. Fuse at microwatt scale: The Flexible Fusion Engine runs the pedometer/gesture fusion step from its 50 KB control memory, batching results into packet FIFOs instead of waking the host. Custom logic interposes: A customer function in the eFPGA fabric - a filter or interface variant - processes the stream through its RAM/FIFO controllers in parallel. Escalate only on meaning: A detected gesture or LPSD wake-word triggers the Cortex-M4F, which reads batched data from SRAM/FIFOs and talks to the application processor over SPI. Return to sleep: The PMU re-sequences the 31 power islands back to retention/deep-sleep; most of the die is off most of the time.
+
+**Bottleneck relieved / created:** Relieves the always-on power bottleneck: the application processor and even the Cortex-M4F stay asleep while sensing continues, and the fabric absorbs functions that would otherwise need a respin or an extra chip. Creates bottlenecks in FFE programmability (a proprietary micro-DSP toolchain), small fabric capacity (891 physical cells), and integration complexity across five clock domains and 31 power islands.
+
+**Governing numbers:** Cortex-M4F up to 80 MHz, up to 512 KB SRAM; FFE up to 10 MHz, 50 KB + 16 KB memory; fabric 891 physical / 2,400 effective logic cells, 73,728 RAM bits, 8 FIFO controllers, 2 multipliers; 16-channel DMA; 31 power islands; 42-ball WLCSP (2.66 x 2.42 mm) or 64-ball BGA (3.5 x 3.5 mm).
+
+**Sources:** EOS S3 Voice and Sensor Processing Platform Datasheet v1.0 (2019), read live 2026-12-29; EOS platform announcement 30 Jul 2015; production availability release 8 Jun 2016.
+
+**Down to the primitives (Level-3)**
+
+#### Australis-generated eFPGA fabric
+
+Down to the primitives, the generated fabric is the standard FPGA primitive set, parameterized by Australis. Parameters are customer-chosen at generation time; QuickLogic publishes the menu, not a fixed instance, so depths and counts below are roles, not asserted instance numbers.
+
+- LUT6 look-up tables: The logic atom: a 6-input truth table per cell, clustered into CLBs whose packing Australis 2.0 optimizes; count set by the customer's resource specification.
+
+- Configuration SRAM / shadow latches: Hold every LUT truth table and routing switch state; scan, shadow-latch, health-monitoring and repair options, plus fast configuration switching, are generation choices.
+
+- Routing muxes and switch boxes: Programmable interconnect between columns; channel width is a generation parameter and the routing engine targets timing closure.
+
+- BlockRAM columns: SRAM banks with configurable read/write widths (Aurora infers and adapts widths) for buffering, tables and FIFOs inside the fabric.
+
+- DSP columns: Hard multiplier-accumulate slices so arithmetic does not consume LUTs; column count specified per design.
+
+- Carry chains: Dedicated fast carry between adjacent cells for adders/counters; Aurora Pro/Synplify optimizations target the embedded carry structure.
+
+- Clock network and gating: Fabric clock distribution with clock gating for dynamic-power control, as in the Epson TSMC e12n case study.
+
+- Bitstream security / configuration controller: Loads, optionally authenticates/protects, monitors and repairs configuration; the trust boundary of the whole fabric.
+
+Primitive parameters (routing width, configuration-bit count, BRAM depth per column) are generation outputs and are not published as fixed numbers; none are invented here.
+
+#### EOS S3 sensor SoC
+
+EOS S3 decomposes into processor, memory and fabric primitives whose parameters the datasheet does publish.
+
+- Multiplexer-based logic cells: 891 physical cells, each two 3-input LUTs or one 4-input LUT plus a register, up to 22 inputs and four outputs.
+
+- RAM modules and FIFO controllers: Eight 512x18 (9,216-bit) RAM modules with eight FIFO controllers bridging fabric, FFE and host data paths.
+
+- Hard multipliers: Two multipliers, each one 32x32 or two 16x16, beside the fabric.
+
+- Packet FIFOs: 8 KB ring-buffer FIFO plus one 256x32 and two 128x32 FIFOs batching sensor data between FFE, M4-F and host.
+
+- 16-channel DMA engine: Moves data between processing elements and memories without waking cores for copies.
+
+- SRAM banks with power modes: Up to 512 KB M4-F SRAM including 128 KB sensor-batching region, deep-sleep and retention modes; FFE 50 KB control + 16 KB data SRAM.
+
+- Power-island switches and PMU FSM: 31 power islands sequenced by the power-management unit across deep sleep, retention and active states, with dual on-chip LDOs.
+
+- Sensor/voice front-end controllers: Sensor Manager I2C/SPI sampling engine, PDM-to-PCM conversion and LPSD hard logic - fixed-function primitives that keep the programmable tiers asleep.
+
+Counts and sizes above are datasheet-published for EOS S3; internal FIFO pointer widths, DMA arbitration and PMU state encoding are not published.
+
+**Down to the gates (Level-4)**
+
+#### Australis-generated eFPGA fabric
+
+Gate level: QuickLogic publishes no gate-level structure for its fabrics, so what follows is textbook-standard construction of each primitive, labelled as such - not a claim about a specific QuickLogic core. The design-specific fact is the implementation medium: standard-cell libraries (including RHBD variants), so the fabric literally is gates from the foundry library.
+
+- LUT6 (textbook-standard): A 64x1 SRAM/register truth table feeding a 64:1 multiplexer tree (transmission gates or NAND/NOR mux stages) selected by the six inputs; fracturable variants share the table between two smaller LUTs.
+
+- Configuration cell (textbook-standard): An SRAM bit (6T cell: cross-coupled inverters plus two access transistors) or shadow latch (two latch stages) whose output drives a routing pass gate or LUT select line.
+
+- Routing switch (textbook-standard): A transmission gate (one NMOS + one PMOS) or buffered mux leg between wire segments, enabled by a configuration bit; buffers restore drive on long routes.
+
+- BlockRAM bank (textbook-standard): 6T SRAM cell array with row decoder (NAND/NOR decode tree), column muxes, sense amplifiers and write drivers; FIFO mode adds pointer counters and full/empty comparators.
+
+- DSP slice (textbook-standard): Multiplier array of AND gates and full-adder trees (each full adder two half adders: XOR/AND/OR gates), accumulator register of D flip-flops (two cross-coupled latch stages each).
+
+- Carry chain (textbook-standard): Per-bit generate/propagate gates (AND/OR/XOR) with a fast carry mux, so carry ripples through dedicated gates instead of LUTs.
+
+- Clock gating cell (textbook-standard): Latch-plus-AND integrated clock-gating cell that suppresses clock edges to idle fabric regions.
+
+- ViaLink antifuse (design-specific concept, generic physics): The historical QuickLogic primitive: a normally insulating metal-to-metal via structure permanently converted to a conducting link by programming current - no transistor in the signal path, which is why its resistance/capacitance beat SRAM pass gates; exact stack/materials are proprietary and unpublished here.
+
+Transistor counts for leaf cells (6T SRAM, 2-transistor transmission gate, 4-transistor NAND2, roughly 20-28 transistor DFF) are textbook-standard; QuickLogic-specific cell designs, especially RHBD libraries, are not published.
+
+#### EOS S3 sensor SoC
+
+Gate level for EOS S3 is likewise unpublished; textbook-standard construction, labelled as such, except where the datasheet names the structure (multiplexer-based logic cell, single-cycle MAC).
+
+- Logic cell mux tree (textbook-standard): The two-3-LUT/one-4-LUT cell is a multiplexer network over configuration bits with a D flip-flop register, clock-enable/set/reset gating and output muxes selecting combinatorial or registered outputs.
+
+- RAM/FIFO module (textbook-standard): 512x18 SRAM array (6T cells, row decoder, column muxes, sense amps) with FIFO pointer counters, full/empty comparators and flag registers.
+
+- Multiplier (textbook-standard): 32x32 array of AND partial products summed by full-adder (XOR/AND/OR) compressor trees into pipeline registers; split mode partitions the array into two 16x16 halves.
+
+- FFE MAC datapath (textbook-standard): Single-cycle multiply-accumulate: multiplier array feeding an adder tree and accumulator register, sequenced by a VLIW control store (SRAM) and decode FSM.
+
+- DMA engine (textbook-standard): Per-channel address counters, transfer-count registers, an arbiter (priority encoder) and a bus-interface FSM moving words between SRAM banks and peripherals.
+
+- Power switches and retention (textbook-standard): Header/footer PMOS/NMOS switch transistors per power island, isolation cells (AND/OR clamps) on island outputs, retention latches holding state at reduced voltage.
+
+- LDO regulators (textbook-standard): Error amplifier (differential pair), pass transistor and feedback divider producing the on-chip logic and memory rails.
+
+- PDM-to-PCM and LPSD logic (textbook-standard): Decimation filter adder trees and comparators for PDM conversion; pattern-matching state machines for low-power sound detection - exact Sensory LPSD internals are proprietary.
+
+All gate/transistor descriptions above are textbook-standard; QuickLogic publishes block parameters, not transistor-level design, for EOS S3.
+
+**Key numbers**
+
+- Founded 1988 by John Birkner, Andy Chan and H. T. Chua; ViaLink introduced 1988, first FPGAs 1991, Nasdaq IPO 15 October 1999
+
+- Headquarters 2220 Lundy Avenue, San Jose, California; fabless; eFPGA IP licensing, discrete FPGAs and user tools are the primary offerings (FY2025 10-K)
+
+- ViaLink: one-time-programmable metal-to-metal antifuse interconnect; instant-on, low power, hard to clone or reverse engineer (company filings)
+
+- PolarPro 3 (2013): first reprogrammable QuickLogic logic device for mobile/industrial; 1,019 logic cells, up to 64 Kbits SRAM, 55 uA standby, 1.2 V core (datasheet)
+
+- Logic cell: two independent 3-input LUTs or one 4-input LUT, up to 22 simultaneous inputs, four outputs, single register (PolarPro 3 / EOS S3 datasheets)
+
+- EOS S3 (2015): Cortex-M4F up to 80 MHz with up to 512 KB SRAM; Flexible Fusion Engine up to 10 MHz, 50 KB control + 16 KB data memory, single-cycle MAC
+
+- EOS S3 fabric: 2,400 effective logic cells in highlights vs 891 physical logic cells in datasheet Table 7; eight 9,216-bit RAM modules (73,728 bits), 8 FIFO controllers, 2 multipliers
+
+- EOS S3 system: Sensor Manager autonomous sampling, Low Power Sound Detector, packet FIFOs, 16-channel DMA, 31 power islands, 42-ball WLCSP or 64-ball BGA
+
+- ArcticPro eFPGA introduced 2016 on GlobalFoundries 65/40 nm, delivered from 2017; ArcticPro 2 on 22FDX FD-SOI announced silicon-proven October 2018
+
+- Australis generator: LUT6/BRAM/DSP columns, X/Y array and placement, routing channels, transistor options; standard-cell, RHBD or automotive libraries; days for supported nodes, within a quarter for new nodes (company claim)
+
+- Node span claimed: 0.35/0.25 um through 180/130/90/65/40/28/22/16/12 nm, 6/7 nm and Intel 18A; foundries incl. GlobalFoundries, Intel Foundry, Samsung, SkyWater, TSMC, UMC, Honeywell, Tower
+
+- Intel 18A: eFPGA Hard IP delivered for a customer test chip 28 April 2025, established in six months with Australis; first eFPGA Hard IP for a sub-5 nm node (company claim)
+
+- Aurora tools 100% open-source (Yosys synthesis); Aurora Pro adds Synopsys Synplify; QORC open-source initiative for EOS S3 launched 2020
+
+- Strategic Radiation Hardened FPGA: prime U.S. government contract ceiling raised to about $88 million (Dec 2025) / approximately $89 million (Mar 2026 reporting), $13 million tranche, GlobalFoundries 12LP test chip taped out
+
+- FPGA chiplet program expanded 1 December 2026 to about $2.65 million (ceiling $2.7 million): planned GF 22FDX chiplet with UCIe-3D, co-packaged with 12LP test chip, Storefront sale planned
+
+- SensiML endpoint-AI subsidiary discontinued in Q1 2025 and held for disposal; resources refocused on eFPGA IP and ruggedized FPGA
+
+- Gate-level structure of QuickLogic fabrics is not published; Level-4 below is textbook-standard construction, labelled as such
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: ViaLink metal antifuse programmability with no bitstream; the high-fan-in multiplexer logic cell that does two 3-LUTs or one 4-LUT; Australis generated hard-IP fabric sized to the design and built from standard cells on any node; open-source Aurora tools beside Synplify-front-ended Aurora Pro; tiered always-on sensing (Sensor Manager, FFE, LPSD, M4-F, fabric) under fine-grained power islands. Limits and tradeoffs: fabric efficiency trails fixed logic and large merchant FPGAs trail it in density and ecosystem; customer eFPGA programs are mostly undisclosed, so adoption claims rest on company announcements and contract values; revenue is small and lumpy (FY2025 about $13.8 million) and SensiML was discontinued in 2025; the SRH and chiplet/Storefront routes are programs and plans, not yet proven product lines. Lineage: founded by programmable-logic pioneers from the PAL era; antifuse FPGAs (1991) to embedded standard products (1997-2001) to CSSP/display bridges, PolarPro SRAM fabric (2013), EOS sensor SoCs (2015), ArcticPro eFPGA licensing (2016-2017), Australis generation, QORC open-source tools (2020), Intel 18A eFPGA (2025) and radiation-hardened/chiplet forms (2025-2026). One-line summary: QuickLogic turned the FPGA from a chip you buy into fabric you generate - antifuse first, then SRAM, now Australis hard IP on nodes from 0.35 um to Intel 18A.
+
+**Honesty / disputes**
+
+Honesty and disputes: EOS S3 fabric is 2,400 effective logic cells in datasheet highlights but 891 physical logic cells in datasheet Table 7, and 64 Kbits of RAM in highlights versus 73,728 bits (eight 9,216-bit modules) in the table - effective/marketing equivalence versus physical count, recorded as disputed, not merged; the 2015 launch announcement said 2,800 effective cells. PolarPro 3 standby is 55 uA in the datasheet versus as little as 50 uA in a 2013 company blog. The SRH ceiling is $88 million in the December 2025 release and approximately $89 million in March 2026 reporting. Australis delivery is days for supported processes, four weeks in the generator page headline, and within a quarter for new technologies - different scopes, kept separate. First/only claims (sub-5 nm eFPGA, 22FDX eFPGA, open-source tools) are company claims, labelled as such. Chiplet and Storefront availability, SRH production devices and PQC collaborations are announced plans/programs as of December 2026, not verified shipping products. Gate-level structure is unpublished; Level-4 is textbook-standard.
+
+**Fact records**
+
+39 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 33, 'unverifiable': 2}); primary sources read live: QuickLogic history and Australis/Aurora pages, EOS S3 datasheet, PolarPro 3 datasheet, FY2025 10-K, Intel 18A and SRH and chiplet releases.
+
+### Gowin Semiconductor — Low-Cost FPGAs From LittleBee Flash to Arora V 22nm: CFU Fabric, Hard MIPI/PCIe/SerDes and In-Package Memory (founded 2014; GW3A hybrid LUT4/LUT6 announced 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Gowin Semiconductor Corporation (Guangzhou, China, with major R&D in China; founded 2014) is a fabless FPGA vendor that attacked the low- and mid-density end of programmable logic the large vendors were neglecting: small flash-based LittleBee devices (GW1N series) for instant-on I/O bridging, SRAM-based Arora devices (GW2A, 55nm) for mid-density co-processing, and Arora V (GW5A series, 22nm SRAM) which puts 12.5Gbps SerDes, hard PCIe, hard MIPI D-PHY and C-PHY, DDR3 and optionally a hard RISC-V subsystem beside up to 138K LUT4s of fabric. Its recurring architectural move is integration at the package and hard-block level rather than raw fabric scale: embedded flash or in-package PSRAM/SDRAM/NOR flash so the board needs no external memory, hardened Cortex-M3 or Andes A25/AE350 processors so control code consumes no LUTs, and hardened interface PHYs so a small die can bridge camera, display, PCIe and USB streams. The announced GW3A Arora III family (2026) adds a hybrid LUT4/LUT6 fabric between LittleBee and Arora V. GOWIN EDA, its own synthesis/place-and-route/bitstream toolchain, completes the platform.
+
+Why it matters: Gowin is the clearest modern example of winning FPGA sockets by system integration and cost rather than by fabric leadership. A 15K-LUT Arora V part with hard PCIe 3.0, hard MIPI C-PHY and D-PHY, USB PHYs and in-package PSRAM replaces a bridge ASIC plus memory on a camera/display board; a 4K-LUT LittleBee with embedded flash and a hard Cortex-M3 replaces a microcontroller plus glue logic and boots instantly. The 22nm jump for a low-density family, when rivals stretched legacy nodes, bought SerDes and memory density at small die sizes. Pin-compatible migration and a stated 15+ year lifecycle intent target the supply-continuity fears that keep industrial and automotive designs on old parts. The limits are equally instructive: LUT4 fabric, modest DSP counts, package-dependent interface availability, and documentation that sometimes disagrees with itself on PCIe generation and clock rates.
+
+**Building blocks**
+
+- CFU / CLS logic fabric: Configurable Function Units of four Configurable Logic Sections (2 LUT4 + 2 registers each) plus routing units; LUT, ALU, SRAM or ROM modes. GW3A: hybrid LUT4/LUT5/LUT6 chosen by the compiler.
+
+- BSRAM and shadow SRAM: 18Kbit block SRAM rows (to 36Kbit, dual/semi-dual port, byte enables, ECC) plus distributed shadow SRAM for small buffers and coefficients.
+
+- DSP slices and DSP_Lite: 26-bit pre-adder, 27x18 / 12x12 / cascaded 27x36 multipliers, 48-bit ALU-accumulator, barrel shift, pipeline/bypass registers; DSP_Lite 8x4/10x6/12x12 with 24-bit ALU on 15K parts.
+
+- Hard SerDes, PCIe and MIPI PHYs: Transceiver quads 270Mbps-12.5Gbps with PMA/PCS and 8b/10b (64b/66b on GW5ART-15), PCIe hard core, MIPI D-PHY 2.5Gbps/lane and C-PHY 5.75Gbps/trio hard cores, EasyCDR on differential GPIO.
+
+- Configuration, flash and SEU handling: Embedded flash instant-on (LittleBee), JTAG/SSPI/MSPI/CPU config, encryption, multi-boot, background upgrade, CMSER scrubbing, custom SRAM cell, SEU Handler IP, 64-bit DNA/OTP.
+
+- Hard processors: Arm Cortex-M3 (GW1NS-4C, 80-150MHz) and Andes A25 RISC-V with AE350 AXI/AHB subsystem (GW5AST-138) so control software consumes no fabric.
+
+- In-package memory (SiP): PSRAM, SDR/DDR SDRAM or NOR flash co-packaged with the die - GW1NR, GW2AR/AN/ANR and GW5ART system-in-package variants remove external memory chips.
+
+- GOWIN EDA toolchain: Proprietary synthesis, mapping, place-and-route, bitstream, programmer, GAO logic analyzer and power analysis; IP core generator; ISO 26262/IEC 61508 certified V1.9.12; FabricPilot MCP front end.
+
+**The piece that makes it special**
+
+The piece that makes Gowin special is integration density at the low end: hard blocks and co-packaged memory that bigger vendors reserve for larger dies, shrunk onto 4K-15K LUT parts. A GW5ART-15 carries PCIe 3.0, MIPI D-PHY and C-PHY, USB PHYs, JPEG+ and in-package PSRAM beside 15,120 LUT4s; a GW1NS-4C carries a Cortex-M3, user flash and MIPI I/O beside 4,608 LUT4s. The fabric itself is deliberately ordinary LUT4 CFUs - the architecture bet is that the socket is won by deleting board components (config flash, frame memory, bridge ASIC, MCU) and by supply continuity (pin-compatible migration, 15+ year lifecycle intent), not by LUT count. The 22nm Arora V move is the enabler: an advanced node spent on SerDes, PHYs and memory density in a small die rather than on a bigger array.
+
+**The architecture**
+
+The architecture is a columnar/row fabric of CFUs surrounded by I/O banks, with BSRAM rows, DSP columns, PLLs, ADC and hard interface blocks placed as fixed resources the router connects through CRUs, long wires and global clocks. LittleBee keeps its bitstream in embedded flash and configures into SRAM at power-up for instant-on operation, with user flash left over for data or a second image. Arora V is SRAM-configured from external or in-package flash over JTAG, SSPI, MSPI or CPU modes, supports background upgrade and encrypted bitstreams, and continuously scrubs configuration memory through CMSER/SEU handling. Work typically flows in as a serial stream (MIPI CSI-2 from a sensor, PCIe from a host, LVDS from a panel), is packetized or bridged in fabric and BSRAM line buffers, optionally processed by DSP slices or the hard CPU, and leaves on another hardened interface - the FPGA as programmable bridge and co-processor, not as a standalone compute array. GOWIN EDA maps RTL to CFUs, places and routes against the fixed hard blocks, and emits the bitstream; the same environment carries IP cores, the programmer and the GAO logic analyzer.
+
+**How work flows through it**
+
+- Configure: LittleBee loads its bitstream from embedded flash at power-up (instant-on, user flash remains for data or a second image); Arora V configures from external or in-package SPI flash over JTAG, SSPI, MSPI or CPU modes, with encryption, multi-boot fallback and background upgrade.
+
+- Ingest: A serial stream lands on a hard PHY: MIPI CSI-2/D-PHY or C-PHY from a sensor, PCIe from a host, LVDS/HDMI from a panel, or EasyCDR differential GPIO recovering an embedded clock.
+
+- Buffer: Packets and line data are staged in BSRAM rows (dual-port, byte enables, ECC) and shadow SRAM; in-package PSRAM or DDR3 holds frames too large for on-chip SRAM.
+
+- Process: CFU fabric does protocol bridging, scaling and control; DSP slices run filters/FFT-style multiply-accumulate; the hard Cortex-M3 or A25/AE350 runs control software without consuming LUTs.
+
+- Emit: Results leave on the opposite hard interface - DSI to a display, PCIe DMA to a host, USB, Ethernet or LVDS - with I/O serializers, PLL-derived clocks and global clock nets keeping source-synchronous timing.
+
+- Stay correct: CMSER/SEU handling scrubs configuration memory in the background, BSRAM ECC corrects single-bit errors, and multi-boot/background upgrade lets a new image replace the running one with fallback.
+
+**Inside the signature blocks (Level-2)**
+
+#### CFU fabric and CRU routing (Arora V, GW5ART-15 as the documented instance)
+
+**Internal organisation:** The array core is a grid of Configurable Function Units surrounded by I/O banks. Each CFU holds four Configurable Logic Sections and their Configurable Routing Units; each CLS holds two 4-input LUTs and two registers, so one CFU is eight LUT4s and eight registers with a carry path to the neighbouring CFU (the datasheet figure labels carry in from the left CFU and out to the right). A CLS can be configured as basic LUTs, an arithmetic logic unit, SRAM or ROM, which is how distributed memory and carry arithmetic share the same atom. BSRAM is embedded as rows through the array rather than as a separate memory die region, DSP and DSP_Lite blocks sit as fixed columns, and CRUs plus long wires and global clocks (16 global clocks, 2 PLLs, 2 high-speed I/O clocks on GW5ART-15) connect CFUs to IOBs and hard blocks. I/O blocks pair two pins as a differential pair or two single ends, with per-pin serializer/deserializer, delay control and byte alignment. GW3A keeps the same idea but widens the atom: real LUT5 and LUT6 alongside LUT4, with the compiler auto-optimising which width each function uses, plus shadow SRAM for logic mapping.
+
+**Trace:** A 4-input function is stored as a 16-bit truth table in a CLS LUT4; inputs arrive over CRU routing muxes from neighbouring CFUs, BSRAM, DSP or IOBs, and the selected truth-table bit drives the CLS register or back into routing. Arithmetic: In ALU mode the same CLSs form an adder with the CFU-to-CFU carry chain, so a wide add ripples through adjacent CFUs instead of through general routing. Memory mode: Configured as SRAM/ROM, the LUTs become small distributed memories (shadow SRAM role) for FIFOs, coefficients and line buffers too small to justify an 18Kbit BSRAM. Clocking: Registers take global or high-speed clocks from the PLL/clock network; dynamic clock on/off gating (Arora V) and dynamic clock gating (GW3A) stop idle regions.
+
+**Bottleneck relieved / created:** Relieves: the cost and power of a large LUT6 fabric for designs that are mostly glue, bridging and control - LUT4 CFUs pack small functions densely and the fixed BSRAM/DSP/hard blocks carry the heavy lifting. Creates: deeper logic levels for wide functions (a 6-input function needs two LUT4 levels where LUT6 needs one), routing pressure through CRUs when hard blocks cluster at the edges, and a hard ceiling - 138K LUT4 is the top of the range, so compute-heavy designs outgrow the family. GW3A hybrid LUT4/LUT6 is Gowin's own answer to the logic-depth bottleneck.
+
+**Governing numbers:** GW5ART-15: 15,120 LUT4 and 15,120 registers, 118.125Kbit shadow SRAM, 630Kbit BSRAM in 35 blocks, 16 global clocks, 2 PLLs, core 0.9V/1.0V (0.9V recommended). BSRAM block 18Kbit, configurable to 36Kbit, clock up to 380MHz, data width up to 72 bits, ECC in 512x64 semi-dual-port mode (64 data + 8 parity bits, 1-bit correct, 2-bit alarm). GW2A-55 for scale: 54,720 LUT4, 41,040 flip-flops, 109,440bit shadow SRAM, 2,520Kbit BSRAM in 140 blocks. Gowin does not publish CFU routing track counts, LUT delay or configuration frame layout in the datasheets read; the SEU white paper does publish frame lengths (469 bits for 25K, 918 for 60K, 1,513 for 138K).
+
+**Sources:** GW5ART datasheet DS1118-1.0.5E (2026-04-09) sections 1.1, 1.2, 2.1, 2.3, 2.5; GW2A datasheet DS102-2.4E product resources; GW3A Arora III product page; SEU white paper WP1151-1.0.1E frame lengths.
+
+#### Hard interface complex: SerDes quad, PCIe core, MIPI D-PHY/C-PHY and EasyCDR
+
+**Internal organisation:** Gigabit transceivers are grouped in quads of four lanes, each lane with independent TX and RX PMA (programmable TX equalization with 1-tap pre- and post-cursor, CTLE with auto-adaptation, CDR tolerating +/-5000ppm) and PCS (dedicated PCIe PCS plus flexible PCS, 8b/10b and on GW5ART-15 64b/66b encode/decode, channel bonding, clock-tolerance compensation, interface FIFO, parallel widths 8 to 80 bits). The quad shares two PLLs, one LC and one ring. The PCIe integrated block sits on the transceivers: on GW5ART-15 it is PCIe 3.0, x1/x2/x4, endpoint, up to six resizable BARs, 4KB max payload. Beside the SerDes, hard MIPI D-PHY supports DSI and CSI-2 at up to 2.5Gbps per lane over four data lanes plus clock (10Gbps per chip, HS sync and lane alignment built in, 1:8/1:16 RX and 8:1/16:1 TX gearing), and hard MIPI C-PHY runs three trios at up to 2.5Gsps, i.e. 5.75Gbps per trio. EasyCDR extends clock recovery to ordinary differential GPIO pairs so embedded-clock streams (Ethernet, industrial field buses, LVDS) can be received without spending a SerDes lane. JPEG+ hard IP on the 15K part compresses/decompresses up to 4K@60 with 4-5 cycle latency and no line buffers.
+
+**Trace:** A CSI-2 stream arrives on the D-PHY hard core; HS sync, word alignment and lane alignment happen in the PHY, and byte streams cross into fabric for ISP, scaling or bridging. Host link: PCIe traffic trains through the transceiver PMA/PCS into the hard controller; BARs and DMA move frames to or from BSRAM and in-package PSRAM while fabric logic stays free. Display out: Processed pixels leave over DSI D-PHY or C-PHY to a panel, or over LVDS serializers in the I/O logic, clocked from PLLs and high-speed I/O clocks. Fallback path: Lower-rate embedded-clock links land on EasyCDR GPIO pairs, cascading multiple pairs for throughput instead of consuming transceiver quads.
+
+**Bottleneck relieved / created:** Relieves: the classic low-end FPGA trap where SerDes, PCIe and MIPI PHYs force a jump to a large, expensive, power-hungry die - Gowin's stated GW5AT-15 pitch is exactly that gap. Hard PHYs also relieve fabric timing closure on multi-gigabit interfaces. Creates: package dependence (which PHYs and how many transceivers exist varies by package, and above 8Gbps only on-board interconnect is supported, not backplane), fixed protocol choices baked into silicon, and documentation drift - PCIe is 2.0/2.1 on early 138K material and 3.0 on GW5ART-15, so the exact suffix and package decide what a board actually gets.
+
+**Governing numbers:** Transceivers 270Mbps to 12.5Gbps per lane, up to four per quad (GW5ART-15 max four, package-dependent); datasheet note caps practical use at 10.3125Gbps with >8Gbps on-board only. MIPI D-PHY 2.5Gbps/lane, 4 lanes, 10Gbps/chip; C-PHY 2.5Gsps = 5.75Gbps per trio, 3 trios. PCIe 3.0 x1/x2/x4 endpoint on GW5ART-15 (Gen1 2.5, Gen2 5, Gen3 8 GT/s); GW5AT-15 launch material claims 4-lane PCIe 3.0, 3-lane C-PHY, 4-lane D-PHY, USB 3.x/2.x PHYs, 15,120 logic elements in a 4.9x5.3mm WLCSP option. DDR3/SSTL15 up to 1333Mbps. Arora V claimed 30% higher performance and 60% lower power than GW2A (vendor comparison, conditions unpublished).
+
+**Sources:** GW5ART datasheet DS1118-1.0.5E sections 1.1, 1.2, 2.8, 2.9, 2.10, 2.11, 2.12; GW5AT-15 launch release 25 June 2024; Arora V expansion release 1 Nov 2023 (EasyCDR, performance/power claim).
+
+**Down to the primitives (Level-3)**
+
+#### CFU fabric and CRU routing
+
+Down to the primitives, the CFU fabric is the standard FPGA primitive set with Gowin-published atom sizes. Parameters below are from the GW5ART-15 datasheet unless labelled family-level; routing track counts and mux widths inside the CRU are not published.
+
+- LUT4 (16x1 truth-table SRAM + 16:1 mux): The logic atom: two per CLS, eight per CFU; stores any 4-input function, doubles as distributed SRAM/ROM in memory mode. GW3A adds real LUT5/LUT6 beside it.
+
+- Register / latch (REG): Two per CLS beside the LUTs, programmable as DFF or latch with clock enable and synchronous/asynchronous set-reset in the I/O logic description; pipeline stage for fabric paths.
+
+- Carry chain: Dedicated CFU-to-CFU carry (labelled in the datasheet CFU figure) so ALU-mode adders ripple without general routing.
+
+- Routing muxes and CRU switch boxes: Configurable Routing Units connect CLS inputs/outputs to neighbours, long wires, BSRAM, DSP and IOBs; mux sizes and track counts are not published.
+
+- BSRAM bank (18Kbit, to 36Kbit): True/semi-dual-port SRAM rows with byte enables, independent port clocks/widths, register or bypass output, normal or write-through; up to 380MHz, width to 72 bits.
+
+- ECC checker/corrector: Hard Hamming-style ECC in 512x64 semi-dual-port mode: 64 data + 8 parity bits, 1-bit correction, 2-bit alarm, error injection on bits 31 and 63 for test.
+
+- Shadow SRAM (distributed memory): Small SRAM from LUT resources (118.125Kbit on GW5ART-15) for coefficients, small FIFOs and line buffers.
+
+- Configuration SRAM cells and frame scrubber: Custom SRAM cells hold the bitstream with improved soft-error rate; CMSER/SEU handler scans frames (469-1,513 bits by device) and reports/corrects upsets, scan up to 200MHz in advanced mode per the white paper.
+
+Primitive parameters Gowin publishes: CFU/CLS composition, BSRAM size/modes/ECC geometry, frame lengths. Not published: CRU topology, routing mux widths, LUT/register delays beyond AC tables, configuration cell transistor design.
+
+#### Hard interface complex (SerDes / PCIe / MIPI / DSP datapath)
+
+The hard blocks decompose into mixed-signal and protocol primitives; the DSP slice is included here because it is the compute primitive that pairs with the interface complex in bridging designs. Analog parameters beyond the datasheet feature lists are not published.
+
+- SerDes PMA lane (TX driver + CTLE + CDR): Programmable TX equalization (1 pre/post tap), voltage/current-mode driver, auto-adapting CTLE, CDR tracking +/-5000ppm; 270Mbps-12.5Gbps per lane.
+
+- PCS encoder/decoder and gearbox: 8b/10b and 64b/66b codecs, channel bonding, clock-tolerance compensation FIFO, parallel widths 8/10/16/20/32/40/64/80 bits between serial lane and fabric.
+
+- PCIe hard controller FSM and BAR decode: Link training, transaction/data-link layers in hard logic, up to six resizable BARs, 4KB payload, AER/ECRC on GW5ART-15; fabric sees a parallel interface.
+
+- MIPI D-PHY lane (HS + LP drivers/receivers): 2.5Gbps/lane high-speed mode plus 10Mbps low-power mode, HS sync, word and lane alignment, 1:8/1:16 gearing into fabric.
+
+- MIPI C-PHY trio encoder: Three-wire signalling at 2.5Gsps (5.75Gbps) per trio; symbol encoding/decoding in hard logic so fabric handles bytes, not wire states.
+
+- EasyCDR clock-recovery sampler: CDR on each differential GPIO pair recovering embedded-clock serial data, cascadable across pairs; exact oversampling ratio not published.
+
+- DSP multiplier array and pre-adder: 26-bit pre-adder feeding 27x18 and 12x12 multipliers (two slices cascade to 27x36), signed operands, pipeline/bypass registers at each stage.
+
+- 48-bit ALU-accumulator and barrel shifter: Four-input 48-bit ALU summing multiplier output, cascade input, feedback or preload; shift function for scaling; DSP_Lite shrinks this to 24 bits with 8x4/10x6/12x12 multipliers.
+
+Published: lane rates, PCS widths, BAR count, PHY lane counts/rates, DSP widths. Not published: PMA analog design, CDR loop parameters, EasyCDR oversampling, PCIe controller internal queue depths.
+
+**Down to the gates (Level-4)**
+
+#### CFU fabric and CRU routing
+
+Gate level: Gowin publishes no gate-level structure for its fabrics, so what follows is textbook-standard construction of each primitive, labelled as such - not a claim about a specific Gowin die. The design-specific facts are the atom sizes and the custom configuration SRAM cell claim; its transistor design is unpublished.
+
+- LUT4: Textbook: 16 SRAM cells holding the truth table feeding a 16:1 mux tree (transmission gates or NAND/NOR stages) selected by the four inputs; in memory mode the same cells gain write decode and become a 16x1 RAM.
+
+- Register: Textbook: master-slave D flip-flop from two cross-coupled latch stages (roughly 20-28 transistors in a standard-cell library) with clock-enable mux and set/reset gates; latch mode bypasses one stage.
+
+- Carry chain: Textbook: per-bit generate/propagate gates (AND/OR/XOR) with a fast carry mux per CLS, chained CFU to CFU; full adder = two half adders = XOR/AND/OR gates.
+
+- Routing muxes / CRU: Textbook: SRAM-cell-selected transmission-gate muxes (2 transistors per input leg) or buffered NAND/NOR trees; configuration bits drive the select lines and pass-transistor gates.
+
+- BSRAM bank: Textbook: 6T SRAM cells (cross-coupled inverters plus two access transistors) with row decoder, column muxes, sense amplifiers and write drivers; dual-port variants add a second access port per cell.
+
+- ECC logic: Textbook: XOR trees computing parity over 64 data bits on write, syndrome XOR trees plus a correction mux/XOR on read; 8 parity bits stored beside the data in the 72-bit word.
+
+- Shadow SRAM: Textbook: LUT truth-table cells reused as RAM with address decode gates; no separate cell array, which is why capacity tracks LUT count.
+
+- Configuration cells and scrubber: Textbook: SRAM latch cells whose outputs drive mux selects and LUT contents; scrubber is a counter plus frame-address decoder, readback comparator and correction FSM. Gowin's custom cell is claimed to cut soft-error rate versus foundry cells (FIT/Mb table in the white paper); its circuit is not published.
+
+Textbook-standard constructions only; no Gowin netlist, cell library or transistor count is published. The SEU white paper's FIT/Mb numbers (22nm config cell 59 neutron / 12 thermal / 7 alpha FIT/Mb versus 165/58/55 for 55nm GW2A) are the closest published device-level data.
+
+#### Hard interface complex (SerDes / PCIe / MIPI / DSP datapath)
+
+Gate level: analog PMA/PHY circuits and protocol controllers have no published gate structure; the digital primitives below are textbook-standard constructions, and the analog blocks are described only to the level Gowin publishes.
+
+- SerDes PMA lane: Mixed-signal: TX driver with FIR equalization taps, CTLE analog filter, CDR phase detector/charge pump/VCO or interpolator; transistor design unpublished, rates and tap counts are the published facts.
+
+- PCS codec and gearbox: Textbook: XOR/LFSR scramblers, 8b/10b encode tables as combinational logic or ROM, barrel-shifter gearbox between serial and parallel widths, elastic FIFO (register/SRAM array plus pointer counters and full/empty comparators) for clock tolerance.
+
+- PCIe controller: Textbook: link-training FSM, LFSR-based scrambling, CRC generators (LFSR XOR networks) for LCRC/ECRC, BAR address comparators, replay/credit counters; queue depths unpublished.
+
+- MIPI D-PHY lane: Mixed-signal: HS differential driver/receiver plus LP single-ended drivers, termination switches, deskew/alignment shift registers and pattern comparators for HS sync.
+
+- MIPI C-PHY trio: Mixed-signal three-wire drivers/receivers with symbol encode/decode logic (combinational mapping between wire states and symbols) feeding gearing shift registers.
+
+- EasyCDR sampler: Textbook: multi-phase oversampling flip-flops, majority/edge-detection logic and a phase-selection mux or DLL; Gowin publishes the feature, not the sampler structure.
+
+- DSP multiplier: Textbook: partial-product AND array with Wallace/Dadda adder tree of full adders (XOR/AND/OR gates) and a final carry-propagate adder; pre-adder is a 26-bit adder/subtractor with input muxes.
+
+- 48-bit ALU-accumulator: Textbook: 48 full-adder slices with carry lookahead/prefix network, input muxes for product/cascade/feedback/preload, barrel shifter as staged 2:1 muxes, accumulator register bank.
+
+Textbook-standard digital constructions; analog PHY/PMA design, CDR implementation and controller queue depths are not published by Gowin.
+
+**Key numbers**
+
+- Founded 2014; headquartered with major R&D in China (Guangzhou); fabless FPGA vendor - Gowin's own boilerplate, repeated 2023-2026
+
+- LittleBee GW1N: flash-based non-volatile, 1,584 to 8,640 LUT4, up to 468Kbit BSRAM, up to 608Kbit user flash, packages as small as 2.3x2.4mm; GW1NR adds in-package PSRAM/SDRAM, GW1NS-4C adds hard Arm Cortex-M3 at 80-150MHz
+
+- Arora GW2A (55nm, first Arora generation): GW2A-18 20,736 LUT4 / 828Kbit BSRAM, GW2A-55 54,720 LUT4 / 2,520Kbit BSRAM, up to 608 user I/O, 1.0V core
+
+- Arora V GW5A (22nm SRAM): 15K to 138K LUT4 class devices; GW5ART-15 datasheet: 15,120 LUT4, 630Kbit BSRAM (35 blocks), 28 DSP (27x18) + 12 DSP_Lite, 4 transceivers 270Mbps-12.5Gbps, PCIe 3.0 x1/x2/x4 hard core, MIPI D-PHY 2.5Gbps/lane x4, C-PHY 5.75Gbps per trio x3, in-package PSRAM
+
+- CFU atom (Arora V): 4 CLS per CFU, 2 LUT4 + 2 registers per CLS; BSRAM 18Kbit per block, to 36Kbit, up to 380MHz, ECC 1-bit correct / 2-bit alarm in 512x64 semi-dual-port mode; DSP 26-bit pre-adder, 27x18 and 12x12 multipliers, 48-bit ALU
+
+- GW5AST-138: hard Andes A25 RISC-V + AE350 subsystem (400MHz per Andes/Gowin release; board sources say 800MHz - disputed), 138K LUT fabric left free for user logic
+
+- Arora V vs GW2A (Gowin claim, Nov 2023): 30% higher performance, 60% lower power; EasyCDR recovers embedded-clock serial data on each differential I/O pair without SerDes
+
+- GW3A Arora III (announced 9 Mar 2026, rollout through 2026): hybrid LUT4/LUT6, about 6K to 90K LUTs announced; GW3A-20K table 23,040 LUT4, 52 DSP, LVDS 1.6Gbps RX / 2.0Gbps TX, 0.9/1.0V core; 35K/90K marked TBD on the product page
+
+- GOWIN EDA V1.9.12 ISO 26262 / IEC 61508 certified by TUV Rheinland (Dec 2025), ASIL D / SIL 3 claim; FabricPilot MCP assistant announced 2026 with 47 tools across eight functional areas
+
+- Lifecycle intent: minimum 15+ year lifecycle from first production release, pin-compatible migration paths (Gowin market page)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: integration over fabric scale (hard PHYs, hard CPUs and in-package memory on small dies); embedded-flash instant-on LittleBee for bridging and hardware management; a 22nm node spent on SerDes/PHY/memory density at low density; custom configuration SRAM cells plus CMSER scrubbing for SEU resilience; pin-compatible migration and long-lifecycle positioning against supply risk. Limits and tradeoffs: LUT4 fabric means deeper logic levels than LUT6 rivals (GW3A hybrid is the fix, still rolling out in 2026 with 35K/90K marked TBD); top density 138K LUT4 leaves high-end compute to AMD/Intel; interface availability is package-dependent and >8Gbps SerDes is on-board only; early PCIe generation and AE350 clock figures disagree across sources, so suffix-level datasheet checking is mandatory; EDA is proprietary, with open-source flows only partial. Lineage: founded 2014 by ex-Lattice managers per secondary reporting, first silicon and revenue in the late 2010s, LittleBee/Arora at 55nm, Arora V at 22nm (2022-2023), GW3A hybrid fabric announced 2026; competes with Lattice low-density, Microchip PolarFire, Efinix and the low ends of AMD/Intel, differentiated by cost, integration and China-based supply. One-line summary: Gowin wins small FPGA sockets by deleting board components - flash, memory, MCU and bridge ASIC - around an ordinary LUT4 fabric with extraordinary hard-block density.
+
+**Honesty / disputes**
+
+Honesty and disputes: PCIe generation is device-specific, not family-wide - early GW5AT-138 material says PCIe 2.0/2.1 hardcore while the GW5ART-15 datasheet and GW5AT-15 launch say PCIe 3.0; both are recorded, neither generalized. AE350 clock is 400MHz in the Andes/Gowin release but 800MHz in board-level secondary sources. SerDes headline 12.5Gbps coexists with a datasheet note limiting transceivers to 10.3125Gbps and >8Gbps to on-board interconnect, and package tables show fewer lanes than the family maximum. Two August 2018 Gowin releases disagree with each other on whether Arora was first with embedded SRAM or embedded DRAM - treated as a typo-level dispute, not asserted. Worlds-fastest-growing and first-ever superlatives are vendor claims recorded unverifiable. GW3A 35K/90K devices are marked TBD and the family rolls out through 2026, so GW3A numbers are announcement-stage. Founder names, first-silicon and first-revenue dates come from secondary reporting only and are kept out of the title. Gowin publishes no gate-level structure; Level-4 is textbook-standard construction, labelled as such.
+
+**Fact records**
+
+47 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 41, 'unverifiable': 2}); primary sources read live: LittleBee and Arora III product pages, Arora V expansion (2023), GW5AT-15 launch (2024), Andes A25/AE350 release (2023), GW3A/GW1AN 2026 announcement, EDA ISO 26262 release, GW5ART datasheet DS1118-1.0.5E, GW2A datasheet DS102, SEU white paper WP1151; disputed PCIe generation, AE350 clock, SerDes cap, embedded SRAM/DRAM wording
+
+
+### Novatek Microelectronics — Display Driver and Imaging SoC House: Source/Gate Drivers, TDDI, TCON, TV SoCs and Edge-Vision AI (founded 1997; 22nm AMOLED TDDI and 4nm chiplet ASIC in 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Novatek Microelectronics Corp. (Hsinchu Science Park, Taiwan; established May 1997; Taiwan Stock Exchange code 3034) is a fabless IC design house whose core competence is smart imaging and smart display technology. It runs two product lines: flat-panel display driver ICs (source drivers, gate drivers, power-management ICs, timing controllers and touch-and-display driver integration, TDDI) and system-on-chip products (digital TV system controllers, public-display and desktop-monitor controllers, and digital image controllers for surveillance and dashcams). Display drivers were about 60% of its NT$102.788 billion 2024 revenue and 62.87% in 2025, with SoCs most of the rest. Architecturally Novatek is the chip between the video source and the glass: it receives pixels over MIPI DSI, eDP, LVDS or HDMI, processes them (scaling, MEMC motion compensation, HDR and AI picture quality, OLED pixel-aging compensation), and converts them into thousands of precisely timed analog voltages that charge panel rows and columns, while sensing touch and, on OLED, sensing pixel aging through ADCs. By 2025 the same house was shipping a 22nm high pin-count AMOLED TDDI for foldables, UHD 165Hz OLED TV drivers, a 28nm 3700-PPI micro-OLED driver for AR glasses, edge-AI SoCs running 7B-parameter language models, and a TSMC 4nm chiplet ASIC service platform with UCIe and HBM.
+
+Novatek matters because the display driver is where digital video becomes analog light, and it is one of the highest-volume, most process-diverse corners of silicon: high-voltage 0.11um/7V and 55nm 1.2V/8V driver processes sit beside 22nm TDDI logic and 4nm chiplet ASICs in one catalogue. Its recurring architectural move is integration toward the panel: touch into the driver (TDDI), fingerprint into the driver (FTDI), scaler and compensation into the TCON, demodulator and TCON into the TV SoC, and AI into everything from touch sensing to TV picture quality. The numbers that govern it are analog as much as digital: channel counts, gamma DAC resolution, output slew rate into capacitive columns, ELVDD ripple under 20mV, receiver power per gigabit, and panel-level watts saved (about 280mW on an OLED notebook panel from one driver generation).
+
+**Building blocks**
+
+- Source-driver channel array: Per-column data latch, gamma DAC and high-voltage output buffer; 384 channels on the 2001 NT3980, 960-1,200 on the 2011 NT51007D, 1,926 on 2020 PHI COG parts; point-to-point receiver links (CHPI/CEDS/USIT/PHI/ISP) to 4.5Gbps per pair.
+
+- Gate driving and TCON: Timing controller sequences gate rows, source-driver line latches, polarity inversion and local dimming; 2025 TCONs embed scaling and Beyond Vision contrast processing; automotive embedded TCONs add OSD and VDOC safety comparison.
+
+- TDDI / LTDI touch integration: In-cell touch sensing merged with display driving (NT36xxx family in phones); FTDI adds fingerprint; LTDI cascades multiple chips for large automotive displays; 22nm AMOLED TDDI adds convolution hardware plus AI touch algorithms.
+
+- OLED compensation loop: ADC sensing of pixel aging and uniformity feeding next-generation compensation IP (aging, luminance/chromaticity, real-time); ELVDD buck-boost under 20mV ripple across the battery range for LTPS/LTPO panels.
+
+- TV and monitor SoCs: Global-standard demodulator, AV1/H.265 decode, MEMC, AI picture quality, NPU, HDMI 2.1, full TCON; 2K60 mainstream to 8K60 single-chip; DP2.1 20G AI gaming display controller (2025).
+
+- Imaging and edge-vision SoCs: ISP plus stereo-depth engine and self-developed DLA (1.5 TOPS, 2020); NT98530 with CEVA SensPro2 at 640M pixel/s; 2025 machine-vision VLM SoC and edge-AI SoC over 20 tokens/s on 7B LLMs, PCIe multi-core cascade.
+
+- Panel and memory PMICs: Gamma-reference op-amp PMICs with Dynamic Vint against water-ripple artifacts; LPDDR5 PMIC for AI notebooks; DDR5 PMIC_5120 to 9200MT/s with SPD and CKD companions, Intel AVL certified.
+
+- ASIC and IP integration service: TSMC 4nm chiplet platform integrating ARM GPU/NPU/DSP IP with DDR5, PCIe, UCIe, HBM and SerDes for HPC and edge-service applications (2025); the display house selling its integration skill itself.
+
+**The piece that makes it special**
+
+The piece that makes Novatek special is that it owns the analog last mile of every screen it touches and keeps absorbing the blocks around it. A source driver is thousands of matched DAC-plus-buffer channels that must settle capacitive panel columns to gamma-accurate voltages within one line time, on high-voltage processes (0.11um 7V, 55nm 1.2V/8V) that logic vendors abandoned; Novatek then integrates touch, fingerprint, scaling, compensation, demodulation and AI into that position, so the driver/TCON/TV-SoC boundary dissolves into one vendor's silicon. The 2025 catalogue shows the span in one year: a 22nm AMOLED TDDI, a 28nm 3700-PPI micro-OLED driver with foveated rendering, DDR5 PMICs at 9200MT/s, and a 4nm UCIe/HBM chiplet ASIC platform. Few houses run high-voltage analog driver processes and leading-edge chiplet ASICs as one business.
+
+**The architecture**
+
+Work flows as a pixel pipeline with an analog tail. A host (phone SoC, TV mainboard, GPU) streams frames over MIPI DSI/C-PHY, eDP, LVDS or HDMI into either a TDDI/DDIC (small panels, with on-chip frame memory in command mode) or a TCON/TV SoC (large panels). The TCON or SoC scales, deinterlaces, runs MEMC frame interpolation, HDR tone mapping, AI picture quality and local-dimming zone control, then re-times the stream into point-to-point links feeding a row of source-driver chips bonded to the glass (COG/COF). Each source driver latches a line of pixel data, selects gamma-corrected voltages through per-channel DACs, and drives columns with high-voltage buffers while the gate driver (or gate-in-panel circuitry) selects one row at a time; polarity inversion schemes balance the liquid crystal or OLED stress. On OLED the loop closes: during blanking, ADCs sense pixel characteristics and compensation IP corrects aging and non-uniformity in real time. Touch runs in the gaps: in-cell TDDI time-multiplexes display driving and capacitive touch scanning on shared electrodes, with frequency hopping against display noise. The imaging branch runs the pipeline backwards: sensor MIPI CSI-2 into ISP, depth and DLA/NPU inference, then H.264/H.265 encode for dashcam, surveillance and edge-AI boxes.
+
+**How work flows through it**
+
+- Receive: Host streams pixels over MIPI DSI (D-PHY or C-PHY trios; NT36672E panels run 1080x2400 at 144Hz with DSC over 3 C-PHY trios), eDP, LVDS or HDMI into TDDI, TCON or TV SoC.
+
+- Process: TCON/SoC scales, runs MEMC interpolation, HDR and AI picture quality, local-dimming zone control and Beyond Vision contrast enhancement; TV SoCs first demodulate and decode AV1/H.265 broadcast or streaming video.
+
+- Distribute: Re-timed pixel data fans out over point-to-point links (CHPI, CEDS, USIT, PHI, ISP) to source-driver chips bonded on glass or film (COG/COF), each owning a slice of columns.
+
+- Convert and drive: Each channel latches its pixel value, selects a gamma-corrected voltage via its DAC, and the high-voltage buffer charges the column capacitance while the gate driver selects the row; polarity inversion alternates drive polarity frame to frame or dot to dot.
+
+- Sense and compensate: In blanking intervals OLED drivers ADC-sense pixel aging/uniformity and compensation IP adjusts drive in real time; TDDI scans in-cell touch electrodes between display phases, hopping frequency to dodge display noise.
+
+- Image and infer: On the imaging branch, sensor data enters the ISP, depth engine and DLA/NPU (NT98530: 640M pixel/s, over 8MP/60FPS with AI per frame), then encodes H.264/H.265 for storage or streams analytics from an edge-AI box.
+
+**Inside the signature blocks (Level-2)**
+
+#### The source-driver channel and the OLED compensation loop
+
+**Internal organisation:** Inside one channel (from Novatek's own source-driver patent US2022/0044618 and the NT3980/NT51007D datasheets): a shift-register-timed sampling latch captures the incoming line data, a hold latch (384 channels x 8 bits x 2 on the NT3980) freezes it for the line period, level shifters translate logic levels to the high-voltage domain, and a DAC selects one gamma voltage from a resistor-string reference (10 gamma sections V1-V10 on NT3980, 14 on NT51007D) before the output buffer drives the column. The 2022 patent splits the channel into first and second DACs with switches so one DAC can charge or discharge a signal path with the next gamma voltage while the other path still drives the data line, hiding DAC settling inside the line time. Around the array sit the point-to-point receiver (single-pair Rx at 4.5Gbps on the 2025 UHD OLED TV driver; dual-pair 4.2Gbps on the UHD 240Hz monitor driver; New CHPI with Smart CS and Dynamic PWRC on notebook parts), gamma-reference op-amps (the PMIC's GMA OP, with Dynamic Vint adjusting the internal reference against low-luminance water-ripple), charge pumps and the ELVDD buck-boost (under 20mV ripple). On OLED, per-channel or shared ADC sensing reads pixel current during blanking and the compensation IP (aging, luminance/chromaticity uniformity, real-time) rewrites drive values; the 2025 OLED TV driver specifically hardens receiver noise immunity so ADC sensing power disturbances cannot unlock the link through UI shift.
+
+**Trace:** TCON sends one line of pixel data over the point-to-point link; the receiver recovers clock and data (4.5Gbps single-pair on the 2025 OLED TV part) and the sampling latches capture each channel's value in shift-register order. Latch and level-shift: The hold latch freezes the line; level shifters raise the digital codes into the 7-10V analog domain (NT3980 analog supply 7-10V; 2025 notebook driver on 0.11um 7V process). DAC select: Each channel's DAC picks its gamma voltage from the resistor-string taps; in the patented dual-DAC channel, the idle DAC pre-charges its signal path to the next gamma voltage while the active path keeps driving. Drive the column: Output buffers slew the column capacitance to the target voltage (Hyper Slew Rate on the 2025 monitor driver; slew-rate enhancement on the CHPI notebook part) while the selected gate row's TFTs or OLED drive transistors conduct. Sense in blanking: Between lines/frames the ADC senses OLED pixel characteristics; compensation IP updates aging and uniformity corrections, and the receiver rides through the sensing power disturbance without unlock.
+
+**Bottleneck relieved / created:** Relieves: the host-to-panel bandwidth and pin-count bottleneck (point-to-point serial links replace wide parallel buses; 1,926-channel COG parts shrink bezels) and OLED non-uniformity/aging, which no amount of host processing can fix without per-pixel sensing. Creates: an analog settling bottleneck - thousands of buffers charging capacitive columns inside a shrinking line time at 165-240Hz, where receiver power (about 30mW per IC at 2.5Gbps four-pair on the 2025 OLED notebook DDIC), gamma-reference ripple and ELVDD ripple under 20mV become picture-quality limits, and sensing itself disturbs the link it must not unlock.
+
+**Governing numbers:** Channels: 384 (NT3980, 8-bit/256 grayscales), 960-1,200 selectable (NT51007D, TTL/RSDS and mini-LVDS), 1,926 (8-bit PHI COG, 2020), 960 (CEDS COF, 4K2K 120Hz TV), 966 (USIT COF, 8K4K). Links: 4.5Gbps single-pair Rx UHD 165Hz OLED TV (2025, about 70% of previous receiver power); 4.2Gbps dual-pair UHD 240Hz monitor (2025, about 0.9W system saving on 27-inch UHD 120Hz); OLED notebook DDIC 55nm 1.2V/8V about 30mW per IC at 2.5Gbps four-pair, about 280mW panel saving. Notebook LCD driver: 0.11um 7V process, New CHPI, Smart CS, Dynamic PWRC, HDR, slew-rate enhancement. ELVDD buck-boost ripple under 20mV. Novatek publishes no per-channel DAC resolution for current parts, buffer bias currents, or compensation ADC resolution in the sources read; those parameters are not stated here.
+
+**Sources:** Novatek milestones 2025 (novatek.com.tw, read live 2026-12-29); Novatek milestones 2020; NT3980 and NT51007D datasheets (Novatek, via distributor copies); US2022/0044618A1 channel circuit of source driver (Novatek patent application).
+
+#### The TV / imaging SoC pipeline: demodulate, decode, MEMC, infer
+
+**Internal organisation:** The SoC branch integrates the whole television or camera around the same display core. TV SoCs combine a global-standard demodulator, AV1 and H.265 decoders (8K60 on the 2020 single-chip part, with 8K60 MEMC, AI PQ, advanced PQ, AI NPU and HDMI 2.1), MEMC motion interpolation, picture-quality processing and full TCON features, down to the cost- and power-optimized 2025 2K60 smart TV SoC with multi-view hardware DRM for VoD security. A standalone TCON line adds mega-zone local dimming and dual-cell backlight control (UHD 144Hz, 2020) and embedded scaling with Beyond Vision (2025). The imaging branch mirrors it: the 2020 4Kp30 video SoC pairs a self-developed stereo-depth engine with a deep-learning accelerator at 1.5 TOPS; NT98530 (2022) integrates CEVA's SensPro2 SP500 sensor-hub DSP for computer vision and AI at 640M pixel/s, over 8MP/60FPS with AI on each frame, claiming up to 6x DSP performance, 2x AI inferencing and 20% lower power versus its predecessor. By Feb 2025 the line reaches a machine-vision SoC running vision-language models at the edge (surveillance natural-language search, automotive APA/CMS/DMS/OMS, 4K action-camera EIS) and an edge-AI SoC with a self-developed NPU exceeding 20 tokens/s on 7B-parameter LLMs, deployable as an AI box for existing IPCAM/NVR/NAS and cascadable over PCIe. Novatek does not publish CPU/GPU core counts, NPU array geometry, memory bandwidth or process nodes for these SoCs in the sources read.
+
+**Trace:** Antenna or streaming input hits the global-standard demodulator (2K60 part) or network stack; the transport stream is demultiplexed and decrypted under multi-view hardware DRM. Decode: Hardware AV1/H.265 decoder reconstructs frames (8K60 on the flagship; UHD AV1 on the 2020 mainstream part) into frame buffers. MEMC and PQ: Motion estimation/compensation interpolates intermediate frames (8K60 MEMC), AI picture quality and Beyond Vision enhance contrast, and local-dimming zones are computed for the backlight. TCON out: Full TCON features re-time the processed stream onto point-to-point links to the source drivers, closing the loop with the driver branch on the same glass. Camera path: On imaging SoCs the trace runs sensor to ISP to depth/DLA inference per frame (NT98530 over 8MP/60FPS) to H.264/H.265 encode, or VLM scene understanding on the 2025 machine-vision part.
+
+**Bottleneck relieved / created:** Relieves: board-level integration cost - one chip replaces demodulator, decoder, MEMC, PQ, NPU and TCON, shrinking PCB size and power (explicit goals of the 2K60 part) and letting panel makers buy driver plus SoC as a matched set. Creates: a memory-bandwidth and thermal bottleneck inside a cost-capped consumer chip - 8K60 decode plus MEMC plus AI PQ all contend for frame-buffer bandwidth, and the edge-AI parts must run transformer inference within camera/NVR power envelopes, which is why PCIe cascading and AI-box offload appear as scaling valves.
+
+**Governing numbers:** 8K TV SoC (2020): 8K60 MEMC, AV1 and H.265 8K decoder, AI PQ, AI NPU, HDMI 2.1, single chip. Mainstream UHD smart TV SoC (2020): AV1 UHD decoder, HDMI 2.1, full TCON. 2K60 smart TV SoC (2025): global demod, multi-view HW DRM, reduced PCB size. TCON (2020): UHD 144Hz, mega-zone local dimming, dual-cell backlight. Imaging: 4Kp30 with stereo depth and 1.5-TOPS DLA (2020); NT98530 640M pixel/s, over 8MP/60FPS, SensPro2 SP500, up to 6x DSP / 2x AI / 20% lower power vs predecessor (CEVA, Dec 2022). Edge AI (2025): over 20 tokens/s on 7B LLMs, PCIe multi-core cascade. CPU/GPU/NPU internals, nodes and bandwidths unpublished in sources read.
+
+**Sources:** Novatek milestones 2020 and 2025 (novatek.com.tw, read live 2026-12-29); CEVA press release on NT98530 SensPro2 adoption, 5 Dec 2022 (edge-ai-vision.com reprint, read live).
+
+**Down to the primitives (Level-3)**
+
+#### Source-driver channel and compensation loop
+
+Down to the primitives, a Novatek source driver is a repeated analog channel wrapped in digital timing. Parameters are Novatek-published where stated; otherwise the primitive and its role are named and parameters are not published.
+
+- Shift register / sampling latch chain: Walks the incoming line data across channels in order; channel counts 384 to 1,926 per chip set its length.
+
+- Hold latch array: Freezes one line for the drive period; NT3980 publishes 384 x 8 bits x 2 (double-buffered sampling and hold).
+
+- Level shifters: Translate logic-level codes into the high-voltage domain (7-10V analog on NT3980; 7V and 8V device options on 2025 parts).
+
+- Gamma resistor string and reference op-amps: Generates the grayscale voltage ladder (10 sections NT3980, 14 sections NT51007D); PMIC GMA OP ripple and Dynamic Vint govern low-luminance artifacts.
+
+- Per-channel DAC (dual-DAC in US2022/0044618): Selects the gamma voltage per channel; the patented variant pre-charges the next voltage on an idle path while the active path drives, hiding settling time.
+
+- Output buffer array (class-AB op-amps): Slews capacitive columns to target voltage within the line time; Hyper Slew Rate / slew-rate enhancement are the marketed parameters, bias currents unpublished.
+
+- Point-to-point receiver (CDR + deserializer): Recovers clock/data from TCON links: 4.5Gbps single-pair (OLED TV), 4.2Gbps dual-pair (monitor), about 30mW per IC at 2.5Gbps four-pair (OLED notebook).
+
+- ADC sensing array and compensation SRAM/FSM: Senses OLED pixel aging/uniformity in blanking and stores per-pixel corrections; ADC resolution and correction-table size unpublished.
+
+Analog primitives (DAC, buffer, charge pump, buck-boost) dominate area and power here; digital primitives are timing and tables. Charge pumps generate panel bias rails; the ELVDD buck-boost is specified by ripple (under 20mV), not topology, in Novatek's milestone text.
+
+#### TV / imaging SoC pipeline
+
+The SoC primitives are the standard consumer-video set, integrated around Novatek's TCON core. Novatek publishes feature-level numbers, not block internals, for these parts.
+
+- Demodulator front end (ADC + FFT/equalizer DSP): Global-standard broadcast demodulation on TV SoCs (2K60 part, 2025); standards list unpublished in milestone text.
+
+- Entropy decoder and inverse transform (AV1/H.265): Hardware decode to 8K60; CABAC/CAVLC and transform array sizes unpublished.
+
+- Motion-estimation search array + interpolation filter: MEMC to 8K60; search range and block sizes unpublished.
+
+- Scaler polyphase filter banks: Embedded scaler in 2025 TCONs; tap counts unpublished.
+
+- Local-dimming zone controller: Mega-zone control and dual-cell backlight drive (UHD 144Hz TCON, 2020); zone count unpublished.
+
+- NPU/DLA MAC array with weight SRAM: 1.5 TOPS DLA (2020 imaging), AI PQ/NPU in TV SoCs, self-developed NPU over 20 tokens/s on 7B LLMs (2025); array geometry unpublished.
+
+- ISP line buffers and depth engine: NT98530 sustains 640M pixel/s with AI per frame alongside a SensPro2 SP500 DSP; line-buffer depths unpublished.
+
+- DRM/security block and PCIe cascade link: Multi-view hardware DRM for VoD (2K60 SoC); PCIe multi-core cascading on the edge-AI SoC; link width unpublished.
+
+Where Novatek is silent (CPU/GPU cores, memory system, nodes for TV/imaging SoCs), this entry says so rather than borrowing figures from competitor TV SoCs.
+
+**Down to the gates (Level-4)**
+
+#### Source-driver channel and compensation loop
+
+Gate level: Novatek publishes no gate-level structure for its drivers, so what follows is textbook-standard construction of each primitive, labelled as such, with the analog caveat that several primitives are not gate circuits at all.
+
+- Shift register / latch chain: Textbook-standard: D flip-flops (two cross-coupled latch stages, about 20-28 transistors each in standard-cell libraries) chained per channel, or dynamic latches on high-voltage processes.
+
+- Hold latch array: Textbook-standard: static latch cells (cross-coupled inverters plus pass gates) replicated channels x bits x 2; NT3980 geometry 384 x 8 x 2 is the published instance.
+
+- Level shifter: Textbook-standard: cross-coupled PMOS pair with NMOS pull-downs translating 1.2-3.3V logic to 7-10V rails; a transistor-level circuit, not a gate network.
+
+- Gamma resistor string: Textbook-standard: series resistor ladder (poly or diffusion resistors) between reference rails with tap buffers; no gates - accuracy is resistor matching and op-amp offset.
+
+- Per-channel DAC: Textbook-standard: decoder tree of transmission gates (2 transistors per leg) selecting one ladder tap, or segmented current-steering; the dual-DAC patent adds switch transistors between DACs, signal paths and buffer inputs.
+
+- Output buffer: Textbook-standard: class-AB op-amp - differential pair, current-mirror loads, push-pull output stage of large high-voltage transistors sized for column capacitance; analog, not decomposable into logic gates.
+
+- Receiver CDR/deserializer: Textbook-standard: phase detector and charge pump or digital loop filter, VCO/divider, sampler flip-flops and a demultiplexer tree of muxes (transmission-gate or NAND/NOR) widening serial bits to parallel words.
+
+- ADC sensing and compensation memory: Textbook-standard: SAR ADC (comparator plus DAC plus successive-approximation FSM) or delta-sigma modulator per sense group; correction tables in 6T SRAM cells (cross-coupled inverters plus access transistors) with row decoders and column muxes.
+
+The decomposition floor here is mixed-signal: DACs, buffers, charge pumps and the ELVDD buck-boost bottom out in transistor sizing and matching, not NAND/NOR gates. Labelling them textbook-standard avoids presenting generic analog construction as Novatek-specific fact.
+
+#### TV / imaging SoC pipeline
+
+Gate level: Novatek publishes no gate-level structure for its SoCs; textbook-standard construction only.
+
+- Demodulator FFT/equalizer: Textbook-standard: butterfly units of complex multipliers (multiplier arrays of full adders - two half adders, XOR/AND/OR gates) and adder trees, coefficient SRAM banks.
+
+- Entropy decoder: Textbook-standard: context SRAM (6T cells), arithmetic-decoder state FSM, barrel shifters for bitstream alignment, CAM-like context selection muxes.
+
+- Motion estimation: Textbook-standard: systolic array of subtractor/absolute-value/adder-tree processing elements computing block-matching costs, comparator trees for best match.
+
+- Scaler filter banks: Textbook-standard: polyphase FIR taps as multiplier-accumulator chains with coefficient register files and line-buffer SRAM banks.
+
+- Local-dimming controller: Textbook-standard: zone statistics counters and comparators, PWM counters per zone, FSM sequencing backlight updates against frame timing.
+
+- NPU/DLA MAC array: Textbook-standard: grid of multiply-accumulate units (multiplier arrays plus adder trees plus accumulator registers) fed by weight/activation SRAM banks and FIFOs (pointer counters, full/empty comparators).
+
+- ISP line buffers: Textbook-standard: SRAM banks (6T cells, row decoder, column muxes, sense amplifiers) holding image rows for demosaic/denoise windows, address counters and mux trees.
+
+- PCIe cascade and DRM: Textbook-standard: SerDes PHY (analog, not gates) plus packet FIFOs, credit counters and arbiters; DRM key storage in register files with AES rounds of XOR, S-box lookup muxes and MixColumns XOR trees.
+
+Generic constructions only; Novatek-specific gate counts, cell libraries and floorplans are unpublished.
+
+**Key numbers**
+
+- Established May 1997, Hsinchu Science Park; TWSE 3034; fabless design house
+
+- Two product lines: flat-panel display driver ICs and SoC products (TV, monitor, imaging)
+
+- 2024 revenue NT$102.788 billion, display drivers about 60%; 2025 split 62.87% drivers / 36.47% SoCs
+
+- 2025 R&D NT$16.725 billion, 16.6% of revenue
+
+- Source drivers to 1,926 channels (8-bit PHI COG, QHD gaming notebooks, 2020); UHD OLED TV driver 165Hz at 4.5Gbps single-pair Rx (2025)
+
+- 22nm high pin-count AMOLED TDDI to 2520x2300 for foldables (2025, claimed world first)
+
+- OLED notebook DDIC 55nm 1.2V/8V, about 30mW per IC at 2.5Gbps four-pair, about 280mW panel saving (2025)
+
+- TV SoCs from 2K60 mainstream to 8K60 single-chip with MEMC, AV1/H.265 decode, AI PQ, NPU, HDMI 2.1 (2020-2025)
+
+- NT98530 imaging SoC: 640M pixel/s, over 8MP/60FPS, CEVA SensPro2 SP500 DSP (2022); 2025 edge-AI SoC over 20 tokens/s on 7B LLMs
+
+- 28nm micro-OLED driver, 3700 PPI, foveated rendering for AR glasses (2025); TSMC 4nm chiplet ASIC platform with UCIe/HBM (2025)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: integration toward the panel (touch, fingerprint, scaler, compensation, demodulator absorbed into driver/TCON/TV SoC); matched driver-plus-SoC sets sold to panel makers; high-voltage analog process expertise (0.11um 7V, 55nm 1.2V/8V) kept alive beside 22nm TDDI and 4nm chiplet ASICs; compensation as a closed analog loop (ADC sensing plus real-time correction) rather than factory calibration alone. Limits and tradeoffs: Novatek publishes feature milestones, not internals - CPU/GPU/NPU geometry, DAC resolutions and compensation parameters are undisclosed, so the architecture must be read from patents, old datasheets and kernel drivers; revenue concentration in display drivers (about 60-63%) ties it to panel cycles; the ASIC service and edge-AI lines are young against established HPC ASIC houses and NPU vendors. Lineage: established May 1997 in Hsinchu (secondary sources say spun out of UMC's commercial products division; Novatek's own ESG report states establishment date and product lines), listed TWSE 3034 in 2002 per company materials, grew with LCD then OLED panel waves, added surveillance/dashcam imaging SoCs (NT985xx) and by 2025 spans micro-OLED AR drivers to UCIe/HBM chiplet ASICs. One-line summary: Novatek is the analog last mile of the display industry - source/gate drivers, TDDI, TCONs and TV/imaging SoCs that turn pixel streams into precisely driven light, now extending the same integration skill into edge AI and chiplet ASICs.
+
+**Honesty / disputes**
+
+Honesty and disputes: listing history is reported two ways in secondary sources (OTC listing 2001 under a different code, TWSE main board August 2002 code 3034) - both can be true sequentially and the entry does not silently pick one. UMC spin-out origin, Cheertek merger (2008) and Faraday surveillance-business acquisition (2017) appear only in secondary sources read for this entry and are recorded unverifiable. Superlatives in Novatek milestones (world's first 22nm high pin-count AMOLED TDDI; smallest/lowest-power wearable AMOLED TDDI in 2020) are vendor claims recorded as such. Current-generation DAC resolution, buffer bias, compensation ADC resolution, TV/imaging SoC CPU/GPU/NPU internals and process nodes are not published in the sources read and are not invented here. Revenue splits differ by year and definition (about 60% drivers in 2024 ESG text; 62.87%/36.47% in the 2025 table) and are kept year-labelled.
+
+**Fact records**
+
+50 fact records appended to fact-records.json in the same run ({'disputed': 1, 'verified': 44, 'unverifiable': 5}); primary sources Novatek milestones 2020/2025, ESG reports 2024/2025, NT3980/NT51007D datasheets, US2022/0044618, CEVA NT98530 release, Linux kernel NT36xxx/NT36672E/NT36525 patches, all read live 2026-12-29
+
+### Realtek — Networking and Audio SoC House: Ethernet MAC/PHY, Wi-Fi 7, HD Audio Codecs, Switches and PC Peripherals (founded 1987; RTL9072Dx integrated Ethernet switch in 2026)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Realtek Semiconductor Corp. (Hsinchu Science Park, Taiwan; incorporated 21 October 1987; Taiwan Stock Exchange code 2379, listed October 1998 after a 1997 over-the-counter listing) is a fabless IC design house that became the default silicon behind the PC motherboard's network and audio jacks, then followed those sockets into routers, switches, cars, robots and televisions. Its own product taxonomy spans connected media, communications network, computer peripheral, multimedia and Smart Interconnect ICs: 10/100/1000M/2.5G/5G/10G Ethernet controllers and PHYs, Ethernet switch, media-converter and gateway controllers, Wireless LAN controllers and AP/router SoCs, Bluetooth, xPON, IoT, automotive Ethernet, high-fidelity audio, card-reader and USB hub controllers, LCD monitor controllers and Smart TV SoCs. Consolidated revenue reached NT$122.71 billion in 2025, up 8.21% year on year. Architecturally Realtek is the integration-and-cost house for mixed-signal connectivity: a DSP-heavy Ethernet PHY, a MAC with protocol offloads, an RF/baseband/MAC wireless stack, or an audio codec/DSP, each shrunk to one low-power chip with the host interface (PCIe, USB, SDIO, HD Audio, I2S/TDM) and power management included. By 2026 that recipe produced the RTL9072Dx integrated Ethernet switch, the RTL8922D Wi-Fi 7 combo, a 640Gbps enterprise switch (RTL9335, 2025) and a USB4 hub controller (RTS5490). Added: 2026-12-29.
+
+Realtek matters because it commoditized the mixed-signal blocks every connected product needs and rarely wants to design: the Ethernet PHY that must equalize 100 metres of Cat 5e, the Wi-Fi radio/baseband/MAC stack, and the audio codec that must hit 120dB-class SNR next to a noisy motherboard. Its architectural move is relentless single-chip integration at a price and power point that makes the block a default: MAC plus PHY plus PCIe plus embedded memory, switch plus integrated PHYs, USB4 hub plus PD plus DisplayPort plus PCIe switch, audio DSP plus NPU. The governing numbers are therefore bandwidth per watt and per dollar: 5GbE at around 500mW in EEE mode (RTL8126-CG claim), 640Gbps switch bandwidth, 40Gbps USB4 hub bandwidth, and jumbo frames to 16384 bytes on a 2.5GbE NIC. Where Broadcom or Marvell sell the high end, Realtek repeatedly makes the next speed grade ordinary.
+
+**Building blocks**
+
+- Ethernet MAC-plus-PHY controllers: RTL8139 single-chip Fast Ethernet MAC/PHY/transceiver to RTL8125BG four-speed MAC, transceiver, PCIe controller and embedded memory; RTL8126 5GbE, RTL8127-class 10GbE; RSS, checksum/segmentation offload, PTP/AVB, EEE, RealWoW.
+
+- Standalone PHYs and media converters: Copper PHYs that add ports to SoCs/switches: RTL8221B 2.5GbE PHY in Wi-Fi 7 router reference designs, 10GbE PHY class for switches/CPE; DSP equalization, echo/crosstalk cancellation, timing recovery.
+
+- Switch controllers: Otto RTL838x (28-port 1G), RTL839x (52-port 1G), RTL930x (28-port 1G/2.5G/10G), RTL931x (56-port) per kernel docs; RTL9335 24x10G + 4x100G = 640Gbps with L2/L3, EVPN and flexible flow tables.
+
+- Wireless LAN, Bluetooth and AP/router SoCs: Wi-Fi 6 RTL8852AE, Wi-Fi 7 RTL8922AE/RTL8922D (MLO, sensing, Secure Boot, dual Bluetooth, 802.15.4), RTL8934AR Wi-Fi 7 4x5 router silicon, Bluetooth audio SoCs.
+
+- Audio codecs and audio DSPs: ALCxxx HD Audio codecs (ALC1220 120dB SNR class), USB audio, Bluetooth ANC/audio SoCs, ALC5575 automotive DSP with home-designed NPU, AI noise suppression, AEC-Q100 Grade 3.
+
+- PC peripherals and Smart Interconnect: Card-reader controllers, RTS5490 USB4 hub (40Gbps, DP 2.1, PD, PCIe switch, 32-bit processor), Type-C PD/redrivers, PC embedded controllers, fingerprint with hardware encryption.
+
+- Multimedia, monitor and Smart TV SoCs: RTD2893 8K AV1/HEVC/VP9 decoder/processor, HDMI 2.1 8K in/out, all DDR inside; LCD monitor controllers, display hub/retimers/translators, Smart TV SoCs.
+
+- Automotive, IoT and edge-AI SoCs: 100/1000BASE-T1 and RTL9021AS 2.5GBASE-T1 MACsec transceiver, RTL9072Dx switch with six T1 PHYs and ASIL D claim, Ameba RTL8722DM dual-MCU Wi-Fi/BLE, RTL8735C multimodal AI SoC.
+
+**The piece that makes it special**
+
+The piece that makes Realtek special is cost-engineered mixed-signal integration: it takes a block whose hard part is analog or RF (Ethernet PHY equalization over Cat 5e, Wi-Fi radio/baseband, 120dB-class audio conversion, single-pair automotive PHYs) and wraps it with exactly enough digital offload, host interface and power management to become a one-chip default socket. RTL8125BG is MAC, transceiver, PCIe controller and embedded memory in one part; RTS5490 is USB4 hub, USB 3.2 hub/host, DisplayPort controller, PCIe switch, Type-C/PD and a 32-bit processor; RTL9072Dx absorbs six BASE-T1 PHYs into the switch itself. The moat is not a single algorithm but shipping that integration at motherboard, router, car and robot price/power points, generation after generation, from RTL8139 to 5/10GbE and Wi-Fi 7.
+
+**The architecture**
+
+Work flows through Realtek silicon as packets, radio frames, audio samples or display pixels, always with a mixed-signal front end and a digital offload tail. On wired Ethernet, the PHY recovers symbols from twisted pair with adaptive equalization, echo/crosstalk cancellation and timing recovery; the MAC checks FCS, VLAN and priority, hashes flows with Receive-Side Scaling, offloads checksum and segmentation, and DMAs descriptors over PCIe or USB into host memory, waking the host only when needed (RealWoW, ARP/NS proxy offload in D3, EEE Low Power Idle). In a switch, ingress ports parse and classify, lookup engines match MAC/IP/flow tables, queues schedule by priority, and the fabric forwards to egress ports or uplinks (RTL9335: 24x10G down, 4x100G up). On Wi-Fi, RF and baseband turn OFDM symbols into MPDUs, the MAC aggregates A-MPDU, arbitrates Bluetooth/802.15.4 coexistence, and Wi-Fi 7 Multi-Link Operation spreads traffic across links. Audio runs the other way: ADCs capture microphones, DSP/NPU blocks suppress noise and beamform, DACs and headphone amplifiers drive jacks; ALC5575 adds OTA-updatable AI audio in cars. TV and monitor SoCs decode AV1/HEVC/VP9, process HDR and drive panels over HDMI/DisplayPort. Across all of it, embedded processors, firmware and aggressive power states (PCIe L1 substates, EEE, ACPI) keep the chip present on the network while the host sleeps.
+
+**How work flows through it**
+
+- Sense the medium: Twisted-pair symbols, Wi-Fi OFDM, microphone voltage or HDMI/DP streams enter through PHY, RF/baseband, ADC or receiver blocks with equalization, cancellation and timing recovery.
+
+- Parse and classify: MAC/switch/wireless logic checks FCS, VLAN/priority, addresses and flow tables; audio DSP frames samples for noise suppression and beamforming.
+
+- Offload and queue: Checksum, segmentation, RSS hashing, A-MPDU aggregation, switch queues and packet-flow policies move work off the host CPU and order traffic by priority.
+
+- DMA to host or fabric: Descriptors move packets over PCIe/USB/SDIO to host memory, switch egress ports, Wi-Fi links (MLO across bands) or audio DACs and amplifiers.
+
+- Stay present while asleep: EEE Low Power Idle, PCIe L1.1/L1.2, ACPI, ARP/NS proxy offload and RealWoW keep link presence and remote wake while the host is in D3 or sleep.
+
+- Manage and update: Embedded processors and firmware handle link training, coexistence arbitration, Secure Boot, OTA audio features (ALC5575) and diagnostics/self-loopback class functions.
+
+**Inside the signature blocks (Level-2)**
+
+#### The multi-gig Ethernet controller: PHY DSP, MAC offloads and sleep proxy
+
+**Internal organisation:** Inside RTL8125BG-class controllers Realtek publishes the block list, not the microarchitecture: a four-speed IEEE 802.3 MAC, four-speed Ethernet transceiver, PCI Express bus controller and embedded memory. The transceiver implements crossover detection/auto-correction, polarity correction, adaptive equalization, cross-talk cancellation, echo cancellation, timing recovery and error correction over CAT 5e UTP (CAT 3 only at 10Mbps). The MAC/host side adds PCIe 2.1 with MSI/MSI-X, ACPI and PCIe L1.1/L1.2 substates, remote wake including Magic Packet and Wake-Up Frame, RealWoW internet wake, ARP (IPv4) and NS (IPv6) protocol offload in D3, ECMA proxy-for-sleeping-hosts behaviour, IEEE 1588/802.1AS PTP hardware, 802.1Qav AVB queuing, 802.3az EEE Low Power Idle, NDIS checksum and segmentation offload, 802.1P priority, 802.1Q/ad VLAN, and Receive-Side Scaling hashing TCP connections across CPUs. RTL8126-CG extends the same recipe to 5Gbps over existing Cat 5e with built-in RealWoW remote wake-up and diagnostics. Realtek does not publish PHY ADC resolution, equalizer tap counts, descriptor ring depths, on-chip buffer sizes or MAC pipeline structure for these parts in the sources read; the Linux r8169/rtase drivers expose registers and descriptor behaviour, not gate structure.
+
+**Trace:** A 2.5G frame arrives as PAM symbols on four twisted pairs; the transceiver equalizes, cancels echo/crosstalk from its own transmitter and neighbouring pairs, recovers timing and decodes to bits. MAC checks: The MAC verifies FCS, strips preamble, applies VLAN/priority classification and multicast/unicast filtering, and timestamps for PTP/AVB if enabled. Offload and hash: Checksum is verified in hardware, RSS hashes the TCP connection to a receive queue/CPU, and large-send segmentation is handled on transmit so the host passes bigger buffers. DMA over PCIe: Descriptors in host memory are fetched and filled over PCIe 2.1; MSI/MSI-X interrupts are moderated by driver policy, with jumbo frames to 16384 bytes supported. Sleep proxy: When the host enters D3, the controller keeps link, answers ARP/NS by offload, enters EEE Low Power Idle at low utilization, and wakes the host on Magic Packet, Wake-Up Frame or RealWoW events.
+
+**Bottleneck relieved / created:** Relieves: host CPU and board-cost bottlenecks - one chip replaces MAC, PHY, PCIe endpoint and buffer memory, offloads checksum/segmentation/RSS, and lets a sleeping PC stay reachable without burning host power. Creates: a mixed-signal and firmware bottleneck - multi-gig over Cat 5e lives or dies on PHY DSP quality and power (RTL8126-CG claims around 500mW in EEE and roughly 50% lower power than similar products), and the sleep-proxy/offload state machines are exactly where driver and interoperability bugs hide, as decades of r8169 quirks attest.
+
+**Governing numbers:** Speeds: 10/100/1000/2500Mbps on RTL8125BG (802.3u/ab/bz), 5Gbps on RTL8126-CG over Cat 5e, 10G in the current controller/PHY taxonomy. Host: PCIe 2.1 (RTL8125BG), MSI/MSI-X, L1.1/L1.2. Jumbo frame maximum 16384 bytes. Power claim: RTL8126-CG around 500mW with EEE enabled, approximately 50% lower than similar market products (vendor claim, comparator unnamed). PTP: IEEE 1588, 1588-2008 and 802.1AS hardware; AVB 802.1Qav. PHY DSP parameters, buffer sizes and descriptor counts are not published in the sources read.
+
+**Sources:** Realtek RTL8125BG(S)-CG product page and RTL8126-CG 2025 Taiwan Excellence release (realtek.com, read live 2026-12-29); Realtek milestones page.
+
+#### The switch and wireless SoC: flow tables, MLO and coexistence
+
+**Internal organisation:** Realtek's switch line runs from Otto RTL838x/839x/930x/931x (28/52/28/56 ports in Linux kernel patch documentation, 1G to 10G) to RTL9335, which Realtek specifies as twenty-four 10Gbps downlink ports and four 100Gbps uplink ports for 640Gbps total bandwidth, with comprehensive Layer 2 and Layer 3 functionality including VLAN translation, link aggregation, IP-MAC binding, ECMP and VRF, flexible packet flow tables that forward based on policies, and EVPN network virtualization. The automotive/robotics branch, RTL9072Dx, integrates six 100/1000BASE-T1 PHYs, up to four 10G XFI ports and a built-in 1000BASE-T/100BASE-TX PHY in 12-port and 10-port configurations, with ASIL D functional-safety claims. On wireless, RTL8922D supports Wi-Fi 7 with Multi-Link Operation, Wi-Fi sensing and wireless positioning, Secure Boot, multi-protocol coexistence of Wi-Fi, Bluetooth and IEEE 802.15.4 (Zigbee/Thread concurrent), and dual Bluetooth for low-latency audio. RTL8735C merges wireless, imaging ISP, two-way audio and AI edge computing with Wi-Fi 6 and Bluetooth 5.3. Realtek does not publish switch fabric topology, table sizes, buffer memory, scheduler design, Wi-Fi baseband geometry or RF architecture for these parts in the sources read.
+
+**Trace:** A frame enters a 10G downlink (RTL9335) or a BASE-T1 sensor port (RTL9072Dx); the port MAC parses headers and timestamps/classifies the packet. Lookup and policy: MAC/IP/flow-table lookup selects egress, VLAN translation, ECMP next hop or EVPN tunnel; flexible flow tables apply policy-based forwarding. Queue and schedule: Packets queue by priority/class; link aggregation and ECMP spread flows across uplinks (4x100G on RTL9335) to avoid head-of-line blocking. Wireless hop: On RTL8922D, MLO distributes traffic across Wi-Fi 7 links for bandwidth/latency, while coexistence arbitration time-shares the radio with Bluetooth and 802.15.4. Egress and safety: Egress ports transmit over copper, XFI or air; on RTL9072Dx, ASIL D diagnostics monitor faults for robotics/automotive backbones.
+
+**Bottleneck relieved / created:** Relieves: port-count and integration bottlenecks - integrated PHYs remove external chips and magnetics (RTL9072Dx), 640Gbps single-chip switching removes aggregation tiers, and MLO/coexistence removes separate radios for Wi-Fi, Bluetooth and Thread. Creates: table, buffer and arbitration bottlenecks inside one cost-capped die - flow-table capacity, packet-buffer bandwidth, scheduler fairness and multi-radio coexistence latency become the limits, none of which Realtek quantifies publicly in the sources read.
+
+**Governing numbers:** RTL9335: 24x10Gbps down + 4x100Gbps up = 640Gbps total (vendor arithmetic). Otto families: RTL838x 28-port 1G, RTL839x 52-port 1G, RTL930x 28-port 1G/2.5G/10G, RTL931x 56-port 1G/2.5G/10G (kernel patch docs; one patch revision says Cypress up to 56 ports, see disputes). RTL9072Dx: 12/10 ports, six 100/1000BASE-T1 PHYs, up to four 10G XFI, one 1000BASE-T/100BASE-TX PHY. RTL8922D: Wi-Fi 7, MLO, dual Bluetooth, 802.15.4. Table sizes, buffers and latencies unpublished.
+
+**Sources:** Realtek COMPUTEX 2025 release (RTL8922D, RTL9335, RTL8735C) and COMPUTEX 2026 release (RTL9072Dx), realtek.com read live 2026-12-29; Linux kernel Otto switch patch series (lore.kernel.org).
+
+**Down to the primitives (Level-3)**
+
+#### Multi-gig Ethernet controller
+
+Down to the primitives, a Realtek NIC is a DSP PHY wrapped around descriptor DMA. Parameters are published only where stated; otherwise the primitive and its role are named and parameters are not published.
+
+- PHY ADC/DAC and analog front end: Samples twisted-pair symbols and drives the line; resolution and sample rate not published for RTL8125/8126 in sources read.
+
+- Adaptive equalizer and echo/crosstalk cancellers (FIR/MAC arrays): Remove channel ISI, own-transmitter echo and pair-to-pair crosstalk; Realtek names the functions, tap counts unpublished.
+
+- Timing-recovery PLL/CDR and synchronizers: Recovers symbol clock and crosses between line, MAC and PCIe clock domains; jitter specs unpublished here.
+
+- MAC parser, FCS CRC and VLAN/priority comparators: Validates frames, classifies 802.1P/Q/ad tags and filters addresses; multicast hash behaviour is driver-visible, table size unpublished.
+
+- Descriptor rings and packet FIFOs (embedded memory): Buffer frames between MAC and PCIe DMA; RTL8125BG states embedded memory exists, size unpublished; jumbo maximum 16384 bytes published.
+
+- RSS hash, checksum and segmentation engines (adder trees, barrel shifters): Hash TCP flows across CPUs and offload checksum/large-send; hash function and queue count unpublished in product page.
+
+- PTP timestamp counters and AVB queue schedulers: IEEE 1588/802.1AS hardware timestamping and 802.1Qav bounded-latency queuing; counter width/queue depths unpublished.
+
+- Power-state FSMs and wake comparators: ACPI, PCIe L1.1/L1.2, EEE Low Power Idle, Magic Packet/Wake-Up Frame match, ARP/NS proxy and RealWoW wake logic.
+
+The analog/DSP primitives dominate power and signal integrity; the digital primitives are queues, hashes and state machines. Realtek publishes feature-level numbers, not primitive parameters.
+
+#### Switch and wireless SoC
+
+Switch and wireless primitives are the standard packet/radio set, integrated aggressively. Realtek publishes port/bandwidth numbers, not table or baseband internals.
+
+- Ingress parser and flow-table CAM/TCAM + SRAM lookup: Matches MAC/IP/policy flows on RTL9335 flexible packet flow tables; entry counts and widths unpublished.
+
+- Packet buffer SRAM banks and free-list counters: Store frames between ingress and egress; buffer size and allocation granularity unpublished.
+
+- Crossbar/arbiter and egress queue schedulers: Arbitrate 24x10G to 4x100G (RTL9335) or T1 ports to XFI uplinks (RTL9072Dx); fabric topology unpublished.
+
+- BASE-T1 PHYs and XFI SerDes: Six integrated 100/1000BASE-T1 PHYs plus up to four 10G XFI on RTL9072Dx; analog parameters unpublished.
+
+- Wi-Fi RF front end, ADC/DAC and OFDM baseband (FFT, LDPC): RTL8922D Wi-Fi 7 radio/baseband; antenna count, channel width and decoder geometry unpublished in release.
+
+- MLO link manager and coexistence arbiter FSM: Distributes traffic across Wi-Fi 7 links and time-shares Wi-Fi, dual Bluetooth and 802.15.4; arbitration latency unpublished.
+
+- Secure Boot ROM, crypto engine and key storage: RTL8922D Secure Boot prevents unauthorized boot; algorithms/key sizes unpublished in release.
+
+- ISP line buffers and NPU MAC array (RTL8735C/ALC5575 class): Imaging and AI audio inference beside wireless/audio; TOPS and array geometry unpublished for these parts in sources read.
+
+Where Realtek is silent (fabric, tables, buffers, baseband), this entry says so rather than borrowing figures from Broadcom/Marvell-class switches or Qualcomm/MediaTek Wi-Fi.
+
+**Down to the gates (Level-4)**
+
+#### Multi-gig Ethernet controller
+
+Gate level: Realtek publishes no gate-level structure for its controllers, so what follows is textbook-standard construction of each primitive, labelled as such, with the analog caveat that PHY parts bottom out in transistor sizing and matching.
+
+- PHY ADC/DAC and line driver: Textbook-standard: comparator arrays or pipelined ADC stages, current-steering DACs and push-pull line drivers; analog, not logic gates, accuracy set by matching and calibration.
+
+- Equalizer/canceller MAC arrays: Textbook-standard: multiplier arrays of full adders (two half adders, XOR/AND/OR gates) plus adder trees and coefficient SRAM/register files, updated by LMS-style FSMs.
+
+- CDR/PLL and synchronizers: Textbook-standard: phase detector, charge pump, loop filter and VCO (analog), plus two-flop synchronizer chains (D flip-flops, about 20-28 transistors each) across clock domains.
+
+- CRC and address comparators: Textbook-standard: LFSR XOR trees for FCS, comparator trees (XNOR plus AND reduction) for unicast/multicast matching, priority encoders for queue selection.
+
+- Packet FIFOs and descriptor memory: Textbook-standard: 6T SRAM cells (cross-coupled inverters plus access transistors) with row decoders, column muxes and sense amplifiers; FIFO pointer counters and full/empty comparators.
+
+- Hash/checksum/segmentation datapath: Textbook-standard: XOR/rotate hash networks, ones-complement adder trees, barrel shifters (mux trees, transmission gates at 2 transistors per leg) for header alignment.
+
+- PTP counters and schedulers: Textbook-standard: binary/Gray counters, timestamp capture registers, credit counters and comparator-based shapers for AVB queues.
+
+- Wake match and power FSMs: Textbook-standard: pattern-match comparators for Magic Packet, FSM state registers (D flip-flops) sequencing ACPI/EEE/L1 substates, clock-gating and power-domain isolation cells.
+
+Mixed-signal floor: PHY, PLL and line driver bottom out in transistor sizing/matching, not NAND/NOR gates. Labelling generic construction textbook-standard avoids presenting it as Realtek-specific fact.
+
+#### Switch and wireless SoC
+
+Gate level: Realtek publishes no gate-level structure for switches or wireless SoCs; textbook-standard construction only, analog/RF parts bottom out in transistor sizing.
+
+- CAM/TCAM lookup: Textbook-standard: SRAM cell plus XOR match logic per bit feeding matchlines, priority encoder selecting the winning entry; TCAM adds mask cells per bit.
+
+- Packet buffer SRAM: Textbook-standard: 6T SRAM banks with row decoders (priority-encoder trees), column muxes, sense amplifiers, ECC check-bit XOR trees.
+
+- Crossbar and arbiters: Textbook-standard: mux trees per output (transmission-gate or NAND/NOR), round-robin/weighted arbiters as priority encoders plus mask registers, credit counters for flow control.
+
+- BASE-T1 PHY and XFI SerDes: Textbook-standard: analog front ends, equalizer MAC arrays, CDR PLLs and serializer mux trees; not decomposable into logic gates alone.
+
+- OFDM FFT and LDPC decoder: Textbook-standard: butterfly units of complex multipliers/adder trees for FFT; LDPC message-passing with check/variable node adder/comparator networks and message SRAM.
+
+- Coexistence/MLO arbiter: Textbook-standard: FSM controllers with grant priority encoders, timers/counters and synchronizers between radio clock domains.
+
+- Crypto/Secure Boot: Textbook-standard: AES rounds of XOR, S-box lookup muxes and MixColumns XOR trees; hash compression adder trees; key registers with tamper FSMs.
+
+- NPU MAC array and ISP buffers: Textbook-standard: multiply-accumulate grid (multiplier arrays, adder trees, accumulator registers) fed by SRAM banks and FIFOs; ISP line-buffer SRAM with address counters.
+
+Generic constructions only; Realtek-specific gate counts, cell libraries, process nodes and floorplans are unpublished in the sources read.
+
+**Key numbers**
+
+- Incorporated 21 October 1987, Hsinchu Science Park; OTC listing Sep 1997, TWSE listing Oct 1998, code 2379
+
+- 2025 consolidated revenue NT$122.71 billion, up 8.21%; 2024 revenue NTD 113.4 billion, up 19.1%
+
+- Ethernet controllers/PHYs from 10/100M to 2.5G/5G/10G; switches to 25G/100G in current taxonomy
+
+- RTL8125BG: four-speed MAC+transceiver+PCIe+embedded memory, PCIe 2.1, jumbo frame 16384 bytes, RSS, PTP/AVB, EEE
+
+- RTL8126-CG 5GbE over Cat 5e, around 500mW in EEE mode (vendor claim), RealWoW remote wake/diagnostics
+
+- RTL9335 enterprise switch (2025): 24x10Gbps downlink + 4x100Gbps uplink = 640Gbps, L2/L3, EVPN, flow tables
+
+- RTL9072Dx (2026): 12/10-port, six 100/1000BASE-T1 PHYs, up to four 10G XFI, ASIL D claim
+
+- Wi-Fi 7 RTL8922D (2025): MLO, Wi-Fi sensing/positioning, Secure Boot, Wi-Fi+Bluetooth+802.15.4 coexistence
+
+- RTS5490 USB4 hub (2025): 40Gbps, 1 upstream + 2 downstream USB4, 2x USB 3.2 Gen 2x2, DP 2.1, 240W charging
+
+- ALC5575 automotive audio DSP: home-designed NPU, AI noise suppression, AEC-Q100 Grade 3, CarPlay audio certified
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: single-chip mixed-signal integration at default-socket cost (MAC+PHY+PCIe, switch+six T1 PHYs, USB4 hub+PD+DP+PCIe switch); speed-grade commoditization (2.5GbE then 5GbE over Cat 5e, Wi-Fi 7 combo with Bluetooth/Thread, USB4 hub certification); sleep presence as a feature (EEE, L1 substates, ARP/NS proxy, RealWoW); and breadth across the whole connected box - Ethernet, Wi-Fi, Bluetooth, audio, card reader, hub, TV and automotive from one vendor. Limits and tradeoffs: Realtek publishes feature milestones, not internals - PHY DSP parameters, switch tables/buffers, Wi-Fi baseband and NPU geometry are undisclosed, so architecture must be read from product pages, kernel drivers and datasheets; the low-cost positioning historically traded driver/firmware polish and documentation openness for price, a reputation the r8169 and out-of-tree Wi-Fi driver history reflects; superlatives (world first, industry only, 50% lower power) are vendor claims with unnamed comparators. Lineage: incorporated October 1987 in Hsinchu, OTC 1997, TWSE 1998 (2379); RTL8139 single-chip Fast Ethernet in 1997, gigabit RTL8111/8169 era, HD Audio ALCxxx dominance on motherboards, then 2.5/5/10GbE, Wi-Fi 6/7, automotive BASE-T1, USB4 hubs and edge-AI SoCs; 2025 revenue NT$122.71 billion. One-line summary: Realtek is the default mixed-signal connectivity house - Ethernet, Wi-Fi, audio and peripheral chips that make each new speed grade ordinary, now extending into automotive/robotics Ethernet and edge AI.
+
+**Honesty / disputes**
+
+Honesty and disputes: listing history is sequential, not contradictory - OTC approval September 1997, Taiwan Stock Exchange listing October 1998, code 2379. ALC1220 recording SNR is reported as 108dB, 110dB and 114dB by different motherboard vendors, and playback as 24-bit/192kHz versus 32-bit/192kHz in secondary sources; the entry records the dispute and does not pick a value, since no Realtek ALC1220 datasheet was read live. Otto switch port counts differ by kernel patch revision (RTL839x Cypress as 52-port in most series, up to 56 ports in one revision); both are recorded. RTL8127 10GbE power/package figures (1.95W, 9x9mm QFN88, PCIe Gen4) appear only in secondary Computex reporting, not in a Realtek source read live, and are recorded unverifiable. Superlatives (world first USB4 hub certification, industry only RTL9072Dx integration, RTL8126-CG 50% lower power) are vendor claims. PHY DSP parameters, switch table/buffer sizes, Wi-Fi baseband geometry, audio converter architecture, NPU TOPS and process nodes are not published in the sources read and are not invented here.
+
+**Fact records**
+
+54 fact records appended to fact-records.json in the same run ({'disputed': 2, 'verified': 45, 'unverifiable': 7}); primary sources: Realtek milestones, product pages and award releases, 2024/2025 annual reports, Linux kernel switch patches and distributor datasheet copies, all read live 2026-12-29.
+
+### Unisoc (Spreadtrum/RDA) — Mobile SoC and 5G Modem House: Tiger/Tanggula Smartphone SoCs, V510/V516/V517 Baseband and RF Front-End (founded 2001 as Spreadtrum; T8300 5G SoC in 2025)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+UNISOC (Shanghai) Technologies Co., Ltd. is a Chinese fabless chip-design house headquartered in Shanghai, formed by integrating Spreadtrum Communications (founded 2001, a pioneer of TD-SCDMA baseband) and RDA Microelectronics (wireless SoC and RF) under Tsinghua Unigroup, which acquired Spreadtrum in 2013 and RDA in 2014 and integrated the two under the UNISOC brand in 2018. It is one of the few vendors still shipping a full open-market mobile platform: smartphone and tablet SoCs (Tiger/Tanggula T-series), standalone 5G baseband platforms (Makalu V510, Tanggula V516, RedCap V517), RF transceivers and front-end, connectivity, AI and imaging blocks, plus feature-phone, IoT, smart-display and automotive-adjacent chips. Its own portfolio description spans mobile communication central processors, baseband chips, AI chipsets, RF front-end chips and RF chips, field-tested in 133+ countries with 260+ operator certifications and 500+ customers. Architecturally Unisoc is the cost-optimised integration house for cellular: licensed Arm Cortex-A CPU clusters and Mali GPUs, a self-developed multi-mode 2G-to-5G modem, Vivimagic ISP, NPU/VDSP and audio DSP, all on one die with LPDDR and UFS/eMMC, aimed at entry and mid-range Android phones, tablets, CPE, modules and industrial terminals where Qualcomm and MediaTek are the only larger open-market rivals. Added: 2026-12-29.
+
+Why it matters: Unisoc is the third open-market 5G chip vendor and the volume supplier behind much of the world's sub-200-dollar Android, feature-phone, tablet, CPE and cellular-IoT market, especially outside North America. Its history is also a case study in how a standards bet creates a company: Spreadtrum won early share by shipping TD-SCDMA, China's home-grown 3G standard, when larger vendors hesitated, then survived the 4G and 5G transitions by integrating AP, modem, RF, ISP and AI at a price and support level small OEMs could absorb. Studying Unisoc shows the modem, not the CPU, as the hard part of a phone SoC: multi-mode protocol stacks, RF calibration, operator interoperability, dual-SIM arbitration and power management across 2G-to-5G and now NR NTN satellite and RedCap, all compressed into a 6nm die that must still sell into a budget handset. It also shows the limits of licensed-IP integration: Cortex-A76/A78 and Mali-G57 long after flagship rivals moved on, LPDDR4X and UFS 2.2 ceilings, and performance claims that need careful reading.
+
+**Building blocks**
+
+- Multi-mode cellular baseband (2G to 5G NR, RedCap, NTN): Self-developed modem PHY/MAC/protocol stack covering GSM/EDGE, TD-SCDMA/WCDMA/HSPA, LTE and 5G NR SA/NSA, plus R16 URLLC/5G LAN/slicing on V516, R17 RedCap on V517 and NR NTN satellite on T8300/T9300. This is the differentiating block; CPU and GPU are licensed.
+
+- Application processor clusters: Octa-core Arm Cortex-A big/little clusters: A7/A53 in SC-era, A75/A55 in T618, A76/A55 in T760/T770/T820, A78/A55 in T8300/T9300, with DVFS, power gating and shared L3 where published. Runs Android and the AP-side telephony/media stacks.
+
+- Mali GPU and display pipeline: Licensed Arm Mali (G52 MP2 on T618, G57 MC2/MC4 on 5G parts) plus display controller/compositor for FHD+ 90-144Hz panels, HDR10+/HDR Vivid and VideoPQ on recent parts. Sized for budget gaming and UI, not flagship graphics.
+
+- Vivimagic ISP and video: In-house image signal processor generations (dual ISP SC9863, tri-core T618, quad-core T820/T8300) with 3A, multi-frame/temporal noise reduction, HDR and night modes; 1.6 Gpixel/s and 108MP on T8300. Paired with hardware video encode/decode for 4K recording claims on T820.
+
+- NPU / VDSP AI acceleration: AI processing unit on SC9863, Imagination Series3NX AX3596 NNA on T770/T760, NPU+VDSP rated 8 TOPS on T820. Used for camera AI, face recognition, voice and scene features; array geometry is not published.
+
+- RF transceiver and front-end (RDA heritage): Cellular RF, Wi-Fi/Bluetooth, TV/FM and related radio technology from RDA, sold as RF and front-end chips and integrated into platforms. Handles band support, calibration, power amplification interfaces and antenna paths for multi-mode, multi-band operation.
+
+- Connectivity, audio, security and PMIC ecosystem: Wi-Fi/Bluetooth combo, GNSS, HiFi audio codec/DSP with voice wakeup and noise cancellation, iSE security unit on T820, and companion PMICs (SC27xx family in mainline Linux). Dual-SIM dual-standby and dual-VoNR are system features spanning modem, RF and software.
+
+- Platform software, certification and reference designs: Android BSP, modem firmware/protocol stack, Mocor RTOS heritage, operator interoperability testing and field-test/certification machinery. For small OEMs this turnkey layer, not raw silicon, is often the reason to buy Unisoc.
+
+**The piece that makes it special**
+
+The piece that makes Unisoc special is the self-developed multi-mode modem integrated with a complete budget smartphone platform. Many vendors can license Cortex-A and Mali and build an AP; very few can ship a 2G/3G/4G/5G NR modem that passes operator certification in 260+ networks, arbitrates dual SIMs, bonds carriers, falls back across five generations of radio standards, and now adds RedCap and NR NTN satellite modes, all at a die cost and support level that works in a sub-200-dollar phone, a tablet, a CPE or an industrial module. Spreadtrum's original TD-SCDMA bet created that modem competence; RDA added RF; the Tiger/Tanggula SoCs and V-series baseband platforms are two packagings of the same asset. Everything else (CPU clusters, Mali GPU, ISP, NPU) is competent licensed or in-house integration around the modem core.
+
+**The architecture**
+
+The architecture is a single-die smartphone SoC (or a baseband-centric platform for CPE/modules) organised around shared memory and a modem that is a computer in its own right. The AP side runs Android on Cortex-A clusters with Mali GPU, Vivimagic ISP, video codec, NPU/VDSP, audio DSP and display pipeline, all feeding LPDDR4X through a system interconnect and memory controller, with UFS or eMMC storage. The modem side runs the cellular protocol stack (RRC/NAS, PDCP/RLC/MAC, PHY) on its own processors and DSP/accelerator fabric, exchanging IP packets and control with the AP over shared-memory IPC (the sprd SIPC/SIPA family in vendor kernels), and driving an RF transceiver and front-end that handle band filtering, power amplification, duplexing and antenna switching for sub-6GHz 5G, LTE and legacy modes, plus Wi-Fi/Bluetooth combo and GNSS where fitted. Dual-SIM dual-standby arbitrates two subscriptions over shared RF and baseband resources; carrier aggregation (up to 100MHz on T8300, 130MHz TDD+FDD aggregation claimed on T820) bonds component carriers in the PHY/MAC. Power is managed as a system: modem discontinuous reception, AP cluster DVFS and power gating, ISP/NPU clock gating, and scenario-based modem power saving (over 20% in typical 5G use claimed on T8300). For industrial and IoT, the same modem core is repackaged as V510/V516/V517 baseband platforms with Ethernet/IP PDU sessions, 5G LAN, slicing, URLLC and high-precision timing, or RedCap simplifications (1T2R, 20MHz) that trade peak rate for terminal cost. The clever idea is not a novel CPU; it is full-stack cellular integration at budget cost, reusing one modem across phones, tablets, CPE, modules and RedCap terminals.
+
+**How work flows through it**
+
+- 1. Radio in: Antenna and RF front-end filter and amplify the received sub-6GHz/LTE/legacy signal; the RF transceiver down-converts to baseband I/Q for the modem PHY, with AGC, calibration and band/carrier selection under modem control.
+
+- 2. Modem PHY: Synchronisation, channel estimation, MIMO detection, demodulation and LDPC/turbo/polar decoding recover transport blocks at slot timing; carrier aggregation combines component carriers, RedCap/NTN modes apply their simplified or satellite-compensated procedures.
+
+- 3. Protocol stack: MAC/RLC/PDCP reassemble, decipher and reorder IP packets; RRC/NAS manage connection, mobility, slicing/5G LAN sessions and dual-SIM arbitration on modem processors, waking the AP only when needed.
+
+- 4. AP handoff: Packets cross shared-memory IPC to the Android AP, where Cortex-A clusters, Mali GPU and display present apps and media; uplink data returns the same path for scheduling, encoding and RF transmission.
+
+- 5. Camera and AI loop: Sensors stream through MIPI CSI into the Vivimagic ISP (3A, noise reduction, HDR), NPU/VDSP run face/scene/voice models, GPU/display composite preview, and video encoder records, all contending for LPDDR4X bandwidth.
+
+- 6. Power and idle: Between slots and frames the modem enters discontinuous reception, AP clusters gate or migrate to A55 cores, ISP/NPU/GPU clock-gate, and RF paths power down, trading wake latency against battery life across 2G-to-5G standby.
+
+**Inside the signature blocks (Level-2)**
+
+#### The 5G baseband/modem pipeline (V510/V516/V517 and integrated T-series modem)
+
+**Internal organisation:** Internal organisation, as far as primary sources publish it: RF transceiver/front-end interface, digital PHY (synchronisation, FFT/OFDM, channel estimation, MIMO, demodulation, channel coding), MAC/RLC/PDCP and RRC/NAS protocol processors, security/ciphering, carrier-aggregation and dual-SIM arbitration, and AP IPC. Unisoc publishes capabilities and standard compliance (R15 on V510, R16 Ready on V516, R17 RedCap on V517, R17 NTN/MBS on T8300) and peak rates/bandwidths, not DSP core counts, accelerator widths, queue depths or cycle latencies; those internals are not published and are not invented here. V517 shows the RedCap simplification explicitly: 20MHz FR1, 1T2R antennas, 226/120Mbps peaks, C-DRX energy saving, while retaining 5G LAN, slicing and high-precision timing from the industrial V516 line.
+
+**Trace:**  Slot: RF front-end and transceiver deliver I/Q for the scheduled PDSCH; PHY synchronises to SSB/DMRS, estimates the channel and equalises MIMO layers within the slot deadline. Decode: Demodulator soft bits feed LDPC decoding; HARQ combining retries failed code blocks, MAC demultiplexes logical channels, RLC reorders and PDCP deciphers and delivers IP upward. Control: RRC/NAS state machines handle measurement reports, handover, slicing/5G LAN session policy and, on dual-SIM parts, arbitration that may tune away to the second subscription. Handoff: Packet crosses shared-memory IPC to the AP network stack; modem schedules uplink grants for ACKs and user data, then returns to C-DRX/DRX sleep until the next paging or scheduling occasion.
+
+**Bottleneck relieved / created:** Bottleneck relieved: a phone or module no longer needs a separate modem vendor or a flagship AP to get certified multi-mode 5G; one modem core serves phones, CPE, industrial gateways and RedCap terminals. New bottleneck created: modem complexity and certification dominate cost and schedule, RF band combinations and operator testing multiply variants, and budget AP/memory ceilings (LPDDR4X, UFS 2.2 on recent parts) cap the user-visible benefit of a fast radio. Latency claims for R16 (1ms air interface, under 5ms end-to-end minimum cited in launch material) are standard targets, not measured Unisoc product guarantees.
+
+**Governing numbers:** Governing numbers published: V510 sub-6GHz 100MHz channel, R15 SA/NSA (2019); V516 R16 eMBB+URLLC+IIoT with 27 5G LAN test use cases reported complete in 2022; V517 226Mbps down, 120Mbps up, 20MHz FR1, 1T2R; T820 130MHz TDD+FDD carrier aggregation claimed; T8300 5G NR carrier aggregation to 100MHz, over 20% typical-5G power reduction claimed. DSP widths, decoder throughput per clock, queue depths and PHY latencies are not published.
+
+**Sources:** Sources: Unisoc V517 product page and T8300 news release read live 2026-12-29; Makalu/IVY510 launch release via AIThority; V516 R16 Ready release via AsiaInsiders/TopWireNews and IMT-2020 test reports; Ericsson/Unisoc V510 IoDT release. See fact records.
+
+#### The smartphone SoC integration (AP + GPU + ISP + NPU + modem on one 6nm die)
+
+**Internal organisation:** Internal organisation: Cortex-A78/A55 clusters (T8300: 2x A78 at 2.2GHz + 6x A55 at 2.0GHz) or A76/A55 (T820: 1+3+4 to 2.7GHz, 3MB L3), Mali-G57 GPU, quad-core Vivimagic ISP, NPU/VDSP, audio DSP/codec, display/video pipelines, LPDDR4X controller and UFS/eMMC, system interconnect, power/clock management, and the integrated modem with RF interface, all on a 6nm (EUV on T770/T820) die. Companion PMIC, RF front-end, Wi-Fi/Bluetooth combo and memory package complete the phone. Unisoc publishes cluster clocks, ISP pixel rate, camera megapixels, display modes and TOPS where it chooses; interconnect topology/widths, cache sizes beyond T820 L3, NPU array geometry and ISP pipeline stage counts are not published.
+
+**Trace:**  Capture: Sensor streams RAW over MIPI CSI; quad-core ISP runs 3A (focus/exposure/white balance), multi-frame and temporal noise reduction and HDR at up to 1.6 Gpixel/s aggregate. AI: NPU/VDSP segment portrait/depth and classify scene; A78 cores run Android camera app and encode pipeline control while A55 cores handle background sync. Display: Mali-G57 and display controller composite preview at FHD+ 120Hz with HDR processing; LPDDR4X bandwidth is shared among ISP writes, GPU reads, modem buffers and CPU caches. Share: JPEG/video crosses IPC to the modem, which schedules 5G uplink (carrier aggregation to 100MHz) through RF front-end; power manager gates ISP/NPU/GPU between shots.
+
+**Bottleneck relieved / created:** Bottleneck relieved: small OEMs get a complete certified smartphone platform (AP, modem, ISP, AI, audio, BSP) without integrating five vendors. New bottleneck created: licensed-IP ceilings and cost choices (A76/A78, Mali-G57 MC2, LPDDR4X, UFS 2.2) limit sustained gaming, memory bandwidth and update longevity versus flagship SoCs, and shared LPDDR bandwidth makes camera, GPU and modem contend. Benchmark and efficiency percentages in launch material are vendor-lab claims without published methodology.
+
+**Governing numbers:** Governing numbers published: T618 12nm 2x A75 2.0GHz + 6x A55, Mali-G52 MP2; T820 6nm EUV 1+3+4 A76/A55 to 2.7GHz, Mali-G57 MC4, 3MB L3, NPU 8 TOPS; T8300 6nm 2x A78 2.2GHz + 6x A55 2.0GHz, Mali-G57 dual-core, ISP 1.6 Gpixel/s, 108MP, FHD+ 120Hz, AnTuTu V10 over 510,000 claimed. Die size, TDP, interconnect and most cache parameters are not published.
+
+**Sources:** Sources: Unisoc T8300 release read live; T820 launch via PRNewswire/ZTE nubia release and Sensor360 summary of Unisoc site; Imagination Series3NX release for T770/T760 NNA; T618 launch summaries. See fact records.
+
+**Down to the primitives (Level-3)**
+
+#### 5G baseband/modem pipeline
+
+Primitives in the modem, with parameters only where Unisoc or standards material publishes them; otherwise role only, parameters not published.
+
+- FFT/IFFT engines and OFDM datapath: Transform between time-domain I/Q and subcarriers for NR/LTE PHY; size follows channel bandwidth (100MHz class on V510/T8300, 20MHz RedCap), exact FFT sizes/throughput not published.
+
+- Channel-estimation and MIMO detector accelerators: Estimate multipath channel from DMRS and separate spatial layers (4x4 MIMO downlink tested on V510 at 700MHz); matrix dimensions per product not published.
+
+- LDPC / turbo / polar codec blocks: Encode/decode NR data/control channels with HARQ soft-buffer FIFOs; code rates are standard-defined, decoder parallelism and buffer depths not published.
+
+- DSP cores and vector MAC arrays: Run PHY signal processing and protocol-adjacent workloads; core type, count and width are not published by Unisoc.
+
+- Packet FIFOs, descriptor rings and DMA: Move transport blocks and IP packets among PHY, protocol processors and AP shared memory; depths and widths not published.
+
+- Ciphering / integrity engines: PDCP ciphering and NAS/RRC security, plus iSE-backed key handling on T820-class parts; algorithm support is standard-defined, throughput not published.
+
+- Timers, counters and DRX controllers (FSMs): Slot/frame timing, HARQ round-trip, paging and C-DRX wake scheduling, dual-SIM tune-away arbitration; exact timer resolutions beyond standard targets not published.
+
+- RF interface converters and calibration DAC/ADC paths: Digital front-end, AGC, IQ imbalance and PA linearisation loops between baseband and transceiver; converter resolutions/rates not published.
+
+Note: modem primitive parameters are largely unpublished; the published governing numbers are rates, bandwidths, antenna configuration and standard releases, recorded in Level-2.
+
+#### Smartphone SoC integration
+
+Primitives in the AP/ISP/GPU/NPU complex; licensed Arm/Mali internals follow Arm documentation generally, Unisoc-specific parameters only where published.
+
+- Cortex-A cluster caches and interconnect crossbar: L1/L2 per core and shared L3 (3MB published on T820) feeding a coherent system interconnect to LPDDR4X; topology and bus widths not published.
+
+- Mali-G57 shader cores, tile buffers and texture units: MC2/MC4 configurations render UI/games in tiles; per-core execution width follows Mali-G57 generally, Unisoc clock only sometimes published (850MHz claimed on T820).
+
+- ISP line buffers, Bayer/3A and noise-reduction pipelines: Quad-core ISP streams sensor rows through demosaic, HDR merge and MFNR/TNR; 1.6 Gpixel/s aggregate on T8300, line-buffer depths not published.
+
+- NPU MAC array and VDSP: Matrix/vector acceleration for camera/voice AI, 8 TOPS claimed on T820, Series3NX AX3596 on T770/T760; array geometry and SRAM sizes not published.
+
+- LPDDR4X controller, PHY and QoS arbiters: Shared bandwidth arbitration among CPU, GPU, ISP, modem and display; memory type published, channel count/rate per part often secondary-only.
+
+- UFS/eMMC host controllers and DMA queues: Storage datapath (UFS 3.1 claimed on T820, UFS 2.2 on T8300/T9300); queue depths follow standards, Unisoc implementation details not published.
+
+- Display/video FIFOs, scalers and codec engines: FHD+ 120-144Hz scanout, HDR tone mapping, hardware encode/decode; FIFO depths and codec core identity not published.
+
+- Clock/power controllers, DVFS and retention FSMs: Per-cluster/domain voltage-frequency scaling, power gating and wake sequencing across AP, GPU, ISP, NPU and modem; domain count and transition latencies not published.
+
+Note: where a primitive is licensed IP (Cortex-A, Mali, Series3NX), its generic structure is Arm/Imagination-documented; Unisoc integration parameters remain mostly unpublished.
+
+**Down to the gates (Level-4)**
+
+#### 5G baseband/modem pipeline
+
+Gate/transistor decomposition. Unisoc publishes no gate-level structure for its modem; everything below is textbook-standard construction, labelled as such, not a fact about a specific Unisoc die. RF/analog bottoms out in transistor sizing, matching and layout, not logic gates.
+
+- FFT butterfly (textbook-standard): Complex multipliers built from Booth/Wallace multiplier arrays of full adders (XOR/AND/OR gates), add/subtract units and twiddle-factor ROM/SRAM; pipeline registers are D flip-flops (two latch stages, roughly 20-28 transistors in standard cells).
+
+- LDPC decoder check/variable nodes (textbook-standard): Min-sum comparators, sign XOR trees, adder trees and message SRAM banks (6T cells, row decoders, column muxes, sense amplifiers); routing is mux/crossbar networks arbitrated by FSM controllers.
+
+- DSP MAC array (textbook-standard): Multiplier arrays feeding adder/compressor trees and accumulator registers; barrel shifters are mux trees (transmission-gate mux legs, 2 transistors per input leg in the classic form).
+
+- Packet FIFO (textbook-standard): Register/SRAM array plus write/read pointer counters (incrementer adder chains), full/empty comparators (XOR/AND reduction trees) and credit counters.
+
+- Cipher engine (textbook-standard): S-boxes as ROM or composite-field XOR/AND gate networks, MixColumns XOR trees, key-schedule registers; Galois-field multipliers reduce to AND/XOR arrays.
+
+- Timer/DRX FSM (textbook-standard): Counter registers, magnitude comparators and next-state logic synthesised to NAND/NOR gates (NAND2 = 4 transistors, NOR2 = 4 transistors), with clock-gating cells.
+
+- MIMO detector (textbook-standard): Matrix multiply-accumulate arrays, QR/Cholesky datapaths of adders/multipliers and SRAM banks for channel matrices; division/square-root units are iterative FSM plus datapath.
+
+- RF/analog front-end (device level): LNAs, mixers, PAs, filters and data converters are transistor circuits sized for noise, linearity and matching; decomposition stops at transistor sizing/layout and passive components, not gates.
+
+Note: no Unisoc-specific gate counts, cell libraries or transistor counts are published; textbook-standard labels apply to every primitive above.
+
+#### Smartphone SoC integration
+
+Gate/transistor decomposition of AP/ISP/GPU/NPU primitives. Unisoc, Arm and Imagination publish no gate structure for these integrated blocks; generic constructions below are textbook-standard, not chip facts.
+
+- Cortex-A pipeline and caches (textbook-standard): ALUs are carry-lookahead adder trees, register files are multi-port SRAM/flip-flop arrays, caches are 6T SRAM banks with tag comparators (XOR match plus AND reduction, CAM-like) and way-select muxes.
+
+- Mali shader core (textbook-standard): FP/INT FMA units are multiplier arrays plus adder trees with rounding/normalisation shifters (mux trees); tile buffers and texture caches are SRAM banks with sense amplifiers.
+
+- ISP pipeline (textbook-standard): Line buffers are SRAM/FIFO arrays, demosaic/HDR filters are MAC adder trees, 3A statistics are counters and comparators feeding FSM control.
+
+- NPU MAC array (textbook-standard): Systolic or broadcast MAC grids of multipliers and adder trees, weight/activation SRAM banks, activation-function lookup ROMs or piecewise-linear mux/adder units.
+
+- Interconnect crossbar and arbiters (textbook-standard): Data path is wide mux trees per output; arbiters are priority encoders and round-robin FSMs built from NAND/NOR logic, with credit counters for flow control.
+
+- LPDDR PHY (mixed-signal): Digital delay lines, DLL/PLL loops and IO drivers are transistor-level circuits; calibration FSMs are standard-cell logic, but eye training bottoms out in analog sizing and layout.
+
+- Display/video FIFO and scaler (textbook-standard): SRAM line FIFOs with pointer counters, polyphase filter MAC trees, colour-conversion matrix multipliers and gamma lookup SRAM.
+
+- Power/clock control (textbook-standard): DVFS FSMs, level shifters, isolation cells and retention flip-flops (latch stages with always-on supply) are standard-cell/analog boundary circuits; transistor counts are library-specific and unpublished here.
+
+Note: generic cell transistor counts (6T SRAM, NAND2/NOR2 4T, DFF roughly 20-28T) are textbook-standard references, never Unisoc die facts.
+
+**Key numbers**
+
+- Founded 2001 as Spreadtrum Communications, Shanghai; RDA Microelectronics integrated with it under UNISOC brand in 2018
+
+- Tsinghua Unigroup acquired Spreadtrum in 2013 (about US$1.78 billion reported) and RDA in 2014 (about US$907 million reported)
+
+- Portfolio: mobile communication central processors, baseband, AI, RF front-end and RF chips; 133+ countries field test, 260+ operators, 500+ customers (vendor profile)
+
+- More than 11,000 patent applications claimed, core patents in 3G/4G/5G, multi-card multi-standby and multi-mode (vendor profile)
+
+- Tiger T618 (2019): 12nm, 2x Cortex-A75 at 2.0GHz + 6x Cortex-A55, Mali-G52 MP2, tri-core ISP, integrated 4G LTE
+
+- Makalu IVY510 (MWC 2019): TSMC 12nm, 3GPP R15, sub-6GHz 100MHz channel, SA and NSA, 2G/3G/4G/5G multi-mode
+
+- T820 (2022): 6nm EUV, 1x Cortex-A76 2.7GHz + 3x A76 2.3GHz + 4x A55 2.1GHz, Mali-G57 MC4, 3MB L3, NPU 8 TOPS, quad-core ISP
+
+- V516: 5G R16 Ready baseband, eMBB+URLLC+IIoT, 5G LAN, slicing, URLLC; R16 targets cited under 1 microsecond sync, 1ms air-interface delay
+
+- V517 RedCap: 226Mbps down / 120Mbps up peak, FR1 20MHz, 1T2R, VoNR/VoLTE, R17, 5G LAN/slicing/high-precision timing
+
+- T8300 (2025): 6nm, 2x Cortex-A78 2.2GHz + 6x Cortex-A55 2.0GHz, Mali-G57 dual-core, LPDDR4X/UFS 2.2, quad-core ISP 1.6 Gpixel/s, 108MP, 5G NR CA to 100MHz, R17 NR NTN + MBS
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) a self-developed multi-mode modem as the core asset, reused across phones, tablets, CPE, modules, industrial V516 and RedCap V517; (2) complete budget smartphone platform integration (AP+modem+ISP+NPU+audio+BSP+certification) for small OEMs; (3) standards-first entry, from TD-SCDMA through R15/R16/R17, RedCap and NR NTN, reaching new radio modes early at low cost; (4) dual-SIM/multi-mode/multi-card patent and product emphasis matched to emerging-market usage. Limits and tradeoffs: licensed CPU/GPU generations lag flagships (A76/A78, Mali-G57 MC2 in 2025 parts), LPDDR4X and UFS 2.2 ceilings, modest sustained gaming and camera performance despite headline megapixels/TOPS, vendor benchmark/efficiency claims without methodology, thin public documentation versus Qualcomm/MediaTek, and parent-company/financing overhang from Tsinghua Unigroup restructuring. Lineage: Spreadtrum (2001, TD-SCDMA) plus RDA (RF/wireless) under Unigroup (2013/2014 acquisitions, 2018 UNISOC brand), Intel minority investment era, SC-series to Tiger/Tanggula T-series and Makalu/Tanggula V-series; competitors and reference points are Qualcomm Snapdragon, MediaTek Dimensity/Helio and HiSilicon Kirin in the modem entries of this wiki. One-line summary: Unisoc is the budget cellular platform house whose modem, not its CPU, earns the socket.
+
+**Honesty / disputes**
+
+Honesty and disputes, recorded not silently resolved: T760 CPU configuration is listed as 4x Cortex-A76 + 4x Cortex-A55 in several listings and Motorola-based reporting, but as 2x A76 + 6x A55 in other databases; this entry avoids asserting one split as settled. T820 camera support is 100 megapixels in the ZTE/PRNewswire release and 108 megapixels in secondary listings; Mali-G57 clock is 850MHz in launch reporting and 780MHz in one database. Employee/R&D figures vary by profile and date (more than 5,000 employees with R&D over 85% in one profile, 90% in another, 5,500+ elsewhere). T9300 Cortex-A55 clock is reported 2.0GHz and 2.2GHz, and its AnTuTu/efficiency claims are secondary-reported vendor claims without methodology. Acquisition prices, market-share rank and Intel stake details are secondary-reported and marked accordingly in fact records. Unisoc publishes no modem DSP geometry, NPU array, ISP stage, interconnect, die-size, TDP or gate-level structure; Level-3 parameters and all Level-4 constructions are labelled unpublished or textbook-standard rather than invented. Product naming reuses numbers across generations (T760/T8100, T820/T9100, T820 versus T8200), so specs must not be transferred between similarly named parts.
+
+**Fact records**
+
+53 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 42, 'unverifiable': 8}); primary sources: Unisoc T8300 release and V517 product page read live, GlobalPlatform vendor profile, Makalu/IVY510 and V516 R16 releases, T820 PRNewswire release, Imagination Series3NX release, Ericsson V510 IoDT, Linux kernel sprd patches, all read 2026-12-29.
+
+### Analog Devices (ADI) — Precision Analog and DSP House: SHARC/SHARC+ Super Harvard DSPs, Sigma-Delta Converters, RF Transceivers and GMSL (founded 1965; ADSP-SC598 dual SHARC+ and fiscal 2025 revenue 11.0 billion dollars)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Analog Devices, Inc. (ADI) is the American high-performance analog, mixed-signal and DSP house founded in Cambridge, Massachusetts in 1965 by Ray Stata and Matthew Lorber, whose first product was the Model 101 general-purpose operational amplifier module. Sixty years on it is one of the two giants of precision analog (with Texas Instruments), enlarged by absorbing Linear Technology in 2017 and Maxim Integrated in 2021, and reporting fiscal 2025 revenue of 11.0 billion dollars. Architecturally ADI matters to this zoo for three things no purely digital vendor replicates: the SHARC family of floating-point DSPs built on a Super Harvard architecture (four independent buses, dual data address generators, multifunction instructions) that still runs automotive audio and noise cancellation at 1 GHz in the dual-core SHARC+ ADSP-SC598; precision data converters, exemplified by the AD7175 sigma-delta ADC family delivering 24 noise-free bits at low output rates from an 8 MHz MASH modulator and programmable digital filter; and complete signal chains, from MEMS accelerometers and RF transceivers (ADRV9009) to GMSL3 camera SerDes at 12 Gbps, where the analog front end, converter, DSP and link are designed as one system.
+
+Why it matters: most entries in this zoo compute on data that is already digital. ADI owns the boundary where the physical world becomes data and back, and its DSP line shows a different answer to deterministic signal processing than a general CPU or GPU: guarantee, by construction, that two operands can be fetched, multiplied, added and stored every cycle with zero-overhead looping, so an audio or control algorithm has a provable cycle count. That determinism, plus converter performance specified in noise-free bits and ppm of full-scale range rather than TOPS, is why ADI parts sit inside factory automation, medical instruments, base stations, cars and test equipment for decades-long product lives. The Linear and Maxim acquisitions made the catalogue effectively a complete analog design library, so system architects often build the whole signal chain from one vendor.
+
+**Building blocks**
+
+- Precision amplifiers, references and signal conditioning: Op amps, instrumentation amplifiers, programmable-gain stages and low-drift references that amplify microvolt sensor signals without adding offset, drift or noise; the AD7175 integrates rail-to-rail buffers and a 2.5 V reference drifting plus/minus 2 ppm per degree C so preceding gain stages can often be eliminated.
+
+- Data converters (sigma-delta, SAR, RF-sampling ADCs and DACs): The boundary blocks. Sigma-delta parts such as AD7175 oversample with a MASH modulator at 8 MHz and decimate with programmable sinc/FIR digital filters, trading output rate for noise-free bits; faster SAR/pipeline and RF converters serve control, communications and instrumentation at megahertz to gigahertz rates.
+
+- SHARC / SHARC+ floating-point DSP core: Super Harvard core: four independent buses (dual data, instruction, I/O) into crossbar-connected dual-ported SRAM, two data address generators, program sequencer with zero-overhead looping, 10-port 40-bit register file, and parallel multiplier, ALU and barrel shifter under 48-bit multifunction instructions. SHARC+ deepens this to an 11-stage pipeline with SIMD, cache and branch prediction at up to 1 GHz per core.
+
+- Blackfin media processor: Convergent core merging a 32-bit RISC instruction set with dual 16-bit MACs, two 40-bit ALUs, four 8-bit video ALUs and a 40-bit shifter in a 10-stage pipeline with MMU and caches, aimed at audio/video/communications control plus DSP on one core (ADSP-BF533 to 756 MHz, 1512 MMACs per second).
+
+- RF / microwave transceivers and synthesizers: Integrated zero-IF radios such as ADRV9009: dual direct-conversion transmit and receive chains, observation receivers for digital predistortion, fractional-N synthesizers, programmable FIR filtering and JESD204B digital interface, tuning 75 MHz to 6 GHz with 200 MHz receive and 450 MHz transmit bandwidth.
+
+- MEMS sensors and inertial measurement: Capacitive MEMS accelerometers/gyroscopes (ADXL355 class) with differential sensing, sigma-delta readout, programmable digital filtering, offset/temperature compensation and FIFO, specified by noise density, offset drift versus temperature and vibration rectification rather than digital throughput.
+
+- Power management and automotive PMICs: Switching regulators, low-EMI Silent Switcher-style converters, battery management, LED/lighting drivers and safety PMICs, substantially enlarged by the Linear Technology (2017) and Maxim (2021) acquisitions; these parts set the supply noise floor the converters and DSPs must live with.
+
+- GMSL SerDes, isolation, clocking and interface: Gigabit Multimedia Serial Link serializers/deserializers (MAX96793/MAX96792A) carrying camera/display video, bidirectional control and power over a single coax or shielded twisted pair at 12 Gbps forward (GMSL3) and 187.5 Mbps reverse, plus digital isolators, clock generators/distributors and interface parts completing the chain.
+
+**The piece that makes it special**
+
+The piece that makes ADI special is deterministic data flow guaranteed by the memory system, applied across the whole signal chain. In SHARC, dual-ported SRAM, four buses, two address generators and a 10-port register file exist so that the classic DSP inner loop (fetch two operands, multiply-accumulate, store, advance two circular pointers, loop with zero overhead) never stalls on a bus conflict; performance is a contract, not a cache-dependent average. The same philosophy appears in the converters: a sigma-delta ADC specifies exactly how many noise-free bits you get at each output rate and filter setting, with 50/60 Hz rejection engineered into the decimation filter. ADI sells provable signal integrity (noise, drift, latency, cycle count) where digital vendors sell peak throughput, and the Linear/Maxim catalogue means that guarantee can cover amplifier, reference, converter, DSP, radio, power and link from one source.
+
+**The architecture**
+
+The architecture is a signal chain, not a single chip. A sensor or antenna feeds a low-noise amplifier and anti-alias filter; a converter (sigma-delta for precision DC to kilohertz, SAR or pipeline for megahertz, RF-sampling or zero-IF transceiver for radio) oversamples and digitally filters the signal; a SHARC+ core or host processor runs deterministic filtering, FFTs, beamforming or control loops from tightly coupled SRAM with DMA feeding SPORT/I2S/TDM, Ethernet AVB or JESD204B links; DACs, drivers and power stages actuate. Inside the DSP, the Super Harvard organisation is the mechanism: program memory, two data memories and I/O each have their own bus into a crossbar-connected dual-ported SRAM, two address generators compute circular-buffer and bit-reversed addresses in parallel with arithmetic, and one 48-bit instruction can multiply, add, and move two operands at once. SHARC+ kept assembly compatibility while deepening the pipeline to 11 stages, adding cache, branch prediction, SIMD dual 32-bit operation, FIR/IIR accelerator engines and, in SC598, an Arm Cortex-A55 control core beside two 1 GHz SHARC+ cores sharing up to 2 MB of ECC L2 SRAM.
+
+**How work flows through it**
+
+- 1. Sense and condition: A sensor, microphone array, antenna or current shunt produces a small analog signal; precision amplifiers and references scale it to the converter range with controlled offset, drift and common-mode rejection.
+
+- 2. Convert: The ADC oversamples and filters: in AD7175 a MASH sigma-delta modulator runs at 8 MHz, quantization noise is shaped out of band, and the programmable digital filter decimates to 5 SPS to 250 kSPS, optionally rejecting 50 Hz and 60 Hz simultaneously at 27.27 SPS.
+
+- 3. Move without stealing cycles: DMA channels and SPORT/I2S/TDM, SPI, Ethernet AVB or JESD204B interfaces stream samples into dual-ported L1/L2 SRAM in parallel with core execution; the I/O bus is independent of the two data buses and instruction bus.
+
+- 4. Compute deterministically: The SHARC+ core executes multifunction instructions: multiplier and ALU operate in parallel while both address generators fetch the next operand pair from separate SRAM blocks and the sequencer loops with zero overhead; FIR/IIR accelerator engines offload long filters at core clock.
+
+- 5. Control and connect: An Arm Cortex-A55 (SC598) or host runs Linux, networking and safety monitoring beside the DSP cores; GMSL links carry camera video and control over one coax, and clock generators keep sample rates phase-aligned across boards.
+
+- 6. Actuate and power: DACs, class-D or linear drivers, RF transmit chains and power stages drive speakers, motors, antennas or loads, supplied by low-noise regulators whose switching spectrum is kept out of the converter passband.
+
+**Inside the signature blocks (Level-2)**
+
+#### The SHARC+ core and Super Harvard memory system (ADSP-21065L to ADSP-SC598)
+
+**Internal organisation:** Internal organisation, as published: three computation units (multiplier, ALU, barrel shifter) fed from a data register file of two sets of 16 registers, each 40 bits wide, with 10 ports so two operands can be read or written, two supplied to the ALU, two to the multiplier and two results received in one cycle. Two data address generators (DAG1/DAG2) compute linear, circular-buffer and bit-reversed addresses; a program sequencer provides zero-overhead looping and an instruction cache resolves program-memory coefficient fetch conflicts. Four independent buses (dual data, instruction, I/O) connect through a crossbar to dual-ported on-chip SRAM split into Block 0 and Block 1, configurable as 16/32/48-bit words in legacy parts and as L1 SRAM/cache plus ECC L2 in SHARC+. Legacy SHARC used a 5-stage pipeline with single-cycle arithmetic; SHARC+ (ADSP-2158x/SC58x onward) deepened to 11 stages, added SIMD dual-operation, cache enhancements and branch prediction while keeping assembly compatibility, plus FIR (1024-word coefficient memory, 1024-word delay line, four MACs) and IIR (1440-word coefficient memory, one MAC, four per core) accelerator engines and a powerful DMA system. ADSP-SC598 pairs two such cores at up to 1000 MHz with a Cortex-A55 at up to 1200 MHz, 640 kB L1 per SHARC+ core and up to 2 MB shared L2 SRAM with ECC.
+
+**Trace:**  Fetch: The sequencer fetches a 48-bit multifunction instruction (from instruction cache if a coefficient also needs the program bus) encoding a multiply, an ALU add/subtract and two data moves at once. Address: DAG1 advances a circular delay-line pointer and DAG2 advances a coefficient pointer (or bit-reversed index for an FFT) in parallel, with modulo arithmetic in hardware, no address instructions consumed. Operand delivery: Two operands arrive over the two data buses from different SRAM blocks into the 10-port register file; conflict-free placement of buffers in Block 0 versus Block 1, set by the linker description file, is what keeps this stall-free. Compute: The multiplier forms the product while the ALU adds the previous accumulator (or subtracts for the FFT butterfly twin); 40-bit extended precision or 64-bit floating point holds intermediate growth without scaling. Store and loop: The result writes back through the register file to SRAM or an output buffer as DMA drains the previous block over the I/O bus; the hardware loop counter decrements and branches with zero overhead, so the tap costs one cycle sustained.
+
+**Bottleneck relieved / created:** Bottleneck relieved: operand starvation in inner loops. A conventional Harvard or von Neumann core spends cycles on loads, address arithmetic and loop branches; SHARC guarantees two operand fetches, parallel multiply and ALU, dual address generation and zero-overhead looping every cycle, giving provable latency for audio, ANC/RNC and control. Bottleneck created: programmability and ecosystem. Multifunction assembly, buffer-placement sensitivity, an 11-stage pipeline whose stalls depend on instruction scheduling, and a proprietary ISA/toolchain (CrossCore) mean performance depends on expert code and ADI libraries; general-purpose control had to be bolted on as an Arm core in SC59x, and peak FLOPS trail GPUs by orders of magnitude.
+
+**Governing numbers:** Governing numbers published: ADSP-21065L 60 MIPS, 180 MFLOPS peak and 120 MFLOPS sustained, 544K bits SRAM, ten DMA channels, 1024-point complex FFT benchmark 301 microseconds (18,221 cycles) at 60 MHz; register file two sets of 16 by 40 bits, 10 ports; instruction word 48 bits. ADSP-21569 up to 1 GHz, 5 Mb (640 kB) L1 SRAM with parity, up to 8 Mb (1 MB) L2 with ECC, 16-bit DDR3/DDR3L L3 interface. ADSP-SC598 dual SHARC+ to 1000 MHz per core, Cortex-A55 to 1200 MHz (3360 DMIPS in datasheet, 3400 DMIPS in family page, disputed), up to 2 MB L2 SRAM with ECC, A55 32 kB L1 I/D caches and 256 kB L2 cache, eight MemDMAs. FIR accelerator 1024-word coefficient and delay memories with four MACs; IIR 1440-word coefficient memory, four accelerators per core.
+
+**Sources:** Sources: ADSP-21065L-EP datasheet and User Manual Rev 2.0 (July 2003), Mixed-Signal and DSP Design Techniques section 7, EE-375 migrating legacy SHARC to SHARC+ (June 11, 2015), ADSP-21562-21569 datasheet Rev D, ADSP-SC596/SC598 datasheet Rev B and ADI SC59x/2159x family page, all read live 2026-12-29.
+
+#### The precision sigma-delta converter chain (AD7175) and RF/GMSL front ends
+
+**Internal organisation:** Internal organisation, as published: multiplexed differential inputs feed true rail-to-rail buffers and a MASH-style sigma-delta modulator sampling at an effective 8 MHz, designed for an 80 dB per decade quantization-noise slope; a programmable digital filter (sinc and FIR options) decimates by at least 32 to the output rate and can place notches for simultaneous 50 Hz and 60 Hz rejection. Per-channel setup registers let each input use different filter, gain and reference choices, sequenced automatically in scan mode. A precision 2.5 V reference with plus/minus 2 ppm per degree C drift, split analog supplies (5 V or plus/minus 2.5 V) and a serial interface complete the part. The same chain thinking scales up: ADRV9009 replaces the precision front end with dual direct-conversion RF receivers/transmitters, observation receivers, fractional-N synthesizers and 128-tap programmable FIR filtering into JESD204B; GMSL3 serializers packetize CSI-2 video, control and power onto one 12 Gbps PAM-4 coax link with a 187.5 Mbps reverse channel.
+
+**Trace:**  Select and buffer: The multiplexer selects one of 8 fully differential (or 16 single-ended) channels; rail-to-rail buffers present high impedance to the sensor so no external driver or gain stage is needed. Modulate: The MASH modulator oversamples at 8 MHz, pushing quantization noise to high frequencies with an 80 dB per decade slope; the analog input bandwidth of interest is only DC to about 10 kHz. Decimate: The digital filter averages the bitstream down to the chosen output rate between 5 SPS and 250 kSPS; slower rates buy noise-free bits (24 at 20 SPS) and mains rejection, faster rates buy settling (20 microseconds, 50 kSPS per channel scanning). Deliver: A 24-bit word with status crosses the serial interface to the host or DSP; per-channel configurations are applied automatically as the scan sequences, so a PLC input module reads mixed sensor types with one converter. Scale the same idea: In a radio, ADRV9009 performs the analogous steps at RF (mix, filter, digitize at 245.76 MSPS receive) and GMSL3 then transports the resulting video/control stream at 12 Gbps over one cable with power.
+
+**Bottleneck relieved / created:** Bottleneck relieved: resolution without precision analog complexity. Oversampling and digital filtering replace trimmed analog stages, giving 24 noise-free bits, plus/minus 1 ppm INL and mains rejection from a largely digital design that scales with process. Bottleneck created: latency and bandwidth. The decimation filter settling time is the conversion time; fast multiplexed scanning forces higher output rates and fewer noise-free bits (17.2 at 250 kSPS), and sigma-delta parts are wrong for wideband or single-shot fast signals, where SAR/pipeline/RF converters take over. Analog still rules the edges: reference drift, buffer noise, supply and layout set the real floor.
+
+**Governing numbers:** Governing numbers published: AD7175-2/-8 24-bit, output 5 SPS to 250 kSPS, channel scan 50 kSPS per channel (20 microsecond settling), 17.2 noise-free bits at 250 kSPS, about 20 at 2.5 kSPS, 24 at 20 SPS, INL plus/minus 1 ppm of FSR, 85 dB rejection of 50 Hz and 60 Hz with 50 ms settling, modulator 8 MHz, minimum oversampling ratio 32, ADC current 8.4 mA, reference 2.5 V plus/minus 2 ppm per degree C, temperature range minus 40 to plus 105 degrees C. ADRV9009 tuning 75 MHz to 6 GHz, receive bandwidth 200 MHz at 245.76 MSPS, transmit synthesis bandwidth 450 MHz at 491.52 MSPS DAC rate, 14-bit DACs, 128-tap FIR. GMSL3 forward 12 Gbps, reverse 187.5 Mbps, insertion loss budget minus 18 dB at 3 GHz, cable to 15 m. ADXL355 ranges plus/minus 2/4/8 g, offset drift 0.15 mg per degree C maximum, noise density disputed by revision (20, 22.5 and 25 micro-g per root Hz all appear in ADI material).
+
+**Sources:** Sources: AD7175-2 datasheet Rev A, AD7175-8 datasheet Rev 0, AD717x family page, Fundamental Principles Behind the Sigma-Delta ADC Topology Part 2 (Feb 1, 2016), ADRV9009 wiki/driver and RF-SOM pages, MAX96793/MAX96792A product pages, ADXL355 product page and MEMS technical articles, all read live 2026-12-29.
+
+**Down to the primitives (Level-3)**
+
+#### SHARC+ core and Super Harvard memory system
+
+Primitives in the DSP core, with parameters where ADI manuals publish them; pipeline internals beyond the published stage counts are not disclosed.
+
+- Dual-ported SRAM blocks and crossbar: Block 0/Block 1 SRAM each serve core and DMA simultaneously; the crossbar connects program, two data and I/O buses so two operands, an instruction and a DMA transfer proceed in one cycle. Legacy part 544K bits configurable 16/32/48-bit; SHARC+ 640 kB L1 per core with parity, up to 1-2 MB L2 with ECC.
+
+- 10-port register file: Two sets of 16 registers by 40 bits (primary/alternate for fast context switch) with enough ports for two reads/writes, two ALU operands, two multiplier operands and two results per cycle; the register file is the unconstrained data-flow hub of the core.
+
+- Multiplier and MAC array: 32-bit fixed and 32/40/64-bit floating-point multiplier operating in parallel with the ALU, including multiply with add and subtract for FFT butterflies; dual 80-bit accumulators in legacy fixed-point mode hold MAC growth.
+
+- ALU and barrel shifter: Parallel arithmetic/logic and single-cycle shifting (scaling, normalization, bit manipulation) beside the multiplier, so a multifunction instruction does arithmetic, shifting and data movement together.
+
+- Data address generators (DAG1/DAG2): Two independent address arithmetic units with modulo (circular buffer) and bit-reversed addressing, advancing operand pointers every cycle without consuming instruction slots; parameters are the published buffer/index registers, depths follow SRAM size.
+
+- Program sequencer, loop counters and instruction cache: Zero-overhead looping with hardware counters, conditional execution and an instruction cache that captures an instruction when program memory must instead deliver a coefficient, removing the classic Harvard fetch conflict.
+
+- DMA controllers and SPORT/I2S/TDM FIFOs: Ten DMA channels in ADSP-21065L (two external port, eight serial port) and eight MemDMAs in SC598 move blocks between SRAM, external memory and serial ports in background at full speed while the core computes.
+
+- FIR/IIR accelerator engines: Fixed-function filter datapaths beside the core: FIR with 1024-word coefficient memory, 1024-word delay line and four MACs; IIR biquad engine with 1440-word coefficient memory and one MAC, four per core, both running at core clock.
+
+Note: ADI publishes architecture-level parameters (register file geometry, SRAM sizes, accelerator memories, bus count) but no queue depths, cache associativity details beyond family level, or gate structure; those are not invented here.
+
+#### Sigma-delta converter, RF transceiver and GMSL link
+
+Primitives in the converter/front-end chain, with parameters where datasheets publish them; analog block internals are specified by performance, not transistor counts.
+
+- Input multiplexer and rail-to-rail buffers: Analog mux selecting 2/4 or 8/16 channels into buffers that drive the modulator without loading the sensor; per-channel setup registers store filter/gain/reference choices for automatic scanning.
+
+- MASH sigma-delta modulator: Cascaded integrator stages with quantizer and feedback DAC oversampling at 8 MHz, shaping quantization noise with an 80 dB per decade slope out of the signal band; minimum oversampling ratio 32 sets the 250 kSPS maximum output rate.
+
+- Decimation digital filter (sinc/FIR): Programmable filter bank decimating the bitstream to 5 SPS-250 kSPS, trading settling time for noise-free bits and placing 50/60 Hz notches (85 dB rejection, simultaneous rejection at 27.27 SPS).
+
+- Voltage reference and regulators: On-chip 2.5 V reference at plus/minus 2 ppm per degree C and split-supply regulation set the gain accuracy floor; external references can replace it where the system demands better drift.
+
+- Direct-conversion RF mixers and fractional-N synthesizers: In ADRV9009, I/Q mixers translate between RF (75 MHz-6 GHz) and baseband under integrated fractional-N PLL synthesizers with multi-chip phase synchronization for phased arrays and massive MIMO.
+
+- Programmable FIR filters and sample-rate converters: 128-tap FIR with variable interpolation in the transmit path and decimation in receive, plus ASRCs in the audio DSPs, reshape bandwidth and rate between converter, link and processor domains.
+
+- JESD204B SerDes lanes: High-speed serial lanes (to about 9.83 Gbps in the ADRV9009 reference design) carry digitized I/Q between transceiver and FPGA/SoC with deterministic latency via SYSREF alignment.
+
+- GMSL PAM-4 SerDes with reverse channel: Serializer/deserializer pair sending 12 Gbps forward video/control and 187.5 Mbps reverse control over one coax with power-over-coax, equalization for minus 18 dB at 3 GHz channel loss and backward compatibility to GMSL2 6/3 Gbps.
+
+Note: converter and RF primitives are specified by noise, linearity, bandwidth and drift; ADI does not publish modulator integrator counts beyond MASH style, DAC element counts, or SerDes equalizer tap counts in the sources read, so none are claimed.
+
+**Down to the gates (Level-4)**
+
+#### SHARC+ core and Super Harvard memory system
+
+Gate/transistor decomposition. ADI publishes no gate-level structure for SHARC/SHARC+; everything below is textbook-standard construction, labelled as such, not a fact about a specific ADI die.
+
+- SRAM array (textbook-standard): 6T SRAM cells (two cross-coupled inverters plus two access transistors) with row decoder (predecode NAND/NOR tree), wordline drivers, column muxes (transmission gates, 2 transistors per leg) and sense amplifiers; dual-ported cells add a second access port and bitline pair, and ECC/parity adds XOR-tree check-bit logic beside the array.
+
+- Register file (textbook-standard): Multi-ported register cells or latch arrays with write-enable decode (priority/decoder tree), read mux trees per port and bypass muxes forwarding results to multiplier/ALU inputs; 40-bit width is a datapath choice, cell transistor count is library-dependent.
+
+- Multiplier array (textbook-standard): Booth recoding encoders feeding partial-product AND/NAND arrays reduced by Wallace/Dadda trees of full adders (each two half adders: XOR/AND/OR gates) and a final carry-propagate adder; floating-point adds exponent adder/comparators, normalization barrel shifter and rounding incrementer.
+
+- ALU and barrel shifter (textbook-standard): ALU as parallel adder (carry-lookahead/prefix network of AND/OR gates), logic unit (NAND/NOR/XOR per bit) and result mux; barrel shifter as log stages of 2-to-1 muxes (transmission gates) shifting by 1/2/4/8/16 positions under control bits.
+
+- Address generators and loop counters (textbook-standard): Adder/subtractor with modulo comparator (magnitude compare tree) and conditional subtract mux for circular buffers, bit-reversal as wiring permutation, and down-counters (toggle flip-flops with AND enable chain) for zero-overhead loops.
+
+- Pipeline registers and flip-flops (textbook-standard): Master-slave D flip-flops (two cross-coupled latch stages, roughly 20-28 transistors in standard-cell libraries) with clock gating (AND/OR gating cells) between the 5 legacy or 11 SHARC+ pipeline stages; branch prediction adds SRAM/tag comparators in SHARC+.
+
+- DMA and FIFO queues (textbook-standard): Pointer counters with full/empty comparators around register/SRAM FIFO arrays, credit/flow-control counters, and address incrementers; SPORT shift registers are flip-flop chains with mux-selected serial/parallel load.
+
+- Crossbar switch and arbiters (textbook-standard): Bus crossbar as per-output mux trees with priority-encoder arbiters (request AND/OR chains) granting program/data/I/O masters access to SRAM blocks; conflict detection is comparator plus stall FSM logic.
+
+Note: no ADI-specific gate counts, cell libraries, process nodes for SHARC+ parts, or transistor counts are published in the sources read; textbook-standard labels apply to every primitive above.
+
+#### Sigma-delta converter, RF transceiver and GMSL link
+
+Gate/transistor decomposition. Analog and RF blocks bottom out in transistor sizing, matching and biasing rather than logic gates; digital parts below are textbook-standard construction, labelled as such.
+
+- Op amp / buffer (analog, textbook-standard): Differential pair input stage (matched transistors with current-mirror load), gain stages and output follower, compensated by Miller capacitor; precision comes from device area, matching, trimming and chopping/auto-zero switches (transmission gates), not gate count.
+
+- Sigma-delta integrator and quantizer (analog/mixed, textbook-standard): Switched-capacitor integrators (sampling capacitors, transmission-gate switches, op amp) or continuous-time RC integrators, a comparator (preamplifier plus regenerative latch of cross-coupled inverters) as quantizer, and a feedback DAC of unit elements selected by logic.
+
+- Decimation filter (textbook-standard): Sinc stages as cascaded accumulator registers (adders of full-adder trees) at modulator rate followed by FIR multiplier-accumulator or distributed-arithmetic (LUT SRAM plus adder tree) at decimated rate, with coefficient ROM/SRAM and rounding/saturation muxes.
+
+- Voltage reference (analog, textbook-standard): Bandgap core: bipolar or MOS devices biased at different current densities summing PTAT and CTAT voltages through resistors, trimmed by fuse/register-selected resistor taps, buffered by an op amp; drift is set by matching and trim resolution.
+
+- RF mixer and PLL synthesizer (analog, textbook-standard): Gilbert-cell mixers (differential pairs steering LO current), VCO as cross-coupled LC oscillator (inductor plus varactor-tuned tank), charge pump and loop filter, and fractional-N divider chains (prescaler flip-flops, sigma-delta modulator logic) setting LO frequency and phase noise.
+
+- Data converter DAC/ADC arrays (mixed, textbook-standard): Current-steering DAC unit cells (current sources plus differential switch pairs) with decoder logic, or SAR ADC capacitive DAC (binary capacitor array plus comparator and SAR FSM); element matching and calibration DACs set linearity.
+
+- SerDes transmitter/receiver (mixed, textbook-standard): Serializer as mux tree or phase-interpolator clocking, PAM-4 driver as segmented current/voltage DAC slices, receiver CTLE (degenerated differential pair) plus DFE (tapped delay, slicer comparators, feedback DACs) and CDR phase detector/loop logic; JESD204B adds 8b/10b or 64b/66b coding FSMs and elastic FIFO buffers.
+
+- MEMS capacitive sensor (electromechanical, textbook-standard): Proof mass on springs between differential sense capacitors; displacement changes capacitance, read by charge amplifier and sigma-delta ADC, with electrostatic self-test/force-feedback electrodes and temperature sensor for compensation; the atom here is the etched silicon structure, not a gate.
+
+Note: ADI publishes performance specifications for these blocks, not transistor-level schematics; analog descriptions are generic textbook constructions and must not be read as the circuit topology of any specific ADI part.
+
+**Key numbers**
+
+- Founded 1965 in Cambridge, Massachusetts by Ray Stata and Matthew Lorber; first product Model 101 op amp module
+
+- Linear Technology acquisition completed March 10, 2017; total consideration about 15.8 billion dollars per SEC filing (14.8 billion announced value)
+
+- Maxim Integrated acquisition completed August 26, 2021; Maxim holders received 0.63 ADI shares per Maxim share
+
+- Fiscal 2025 revenue 11.0 billion dollars (11,020 million), up 17 percent versus fiscal 2024; Q4 fiscal 2025 revenue 3.08 billion dollars
+
+- ADSP-21065L SHARC: 60 MIPS, 180 MFLOPS peak, 544K bits on-chip SRAM, four independent buses, 48-bit instruction word, 10-port register file
+
+- ADSP-21569 SHARC+ single core up to 1 GHz, 5 Mb (640 kB) L1 SRAM with parity, up to 8 Mb (1 MB) L2 SRAM with ECC, FIR/IIR accelerators to 1 GHz
+
+- ADSP-SC598: dual SHARC+ up to 1000 MHz per core plus Arm Cortex-A55 up to 1200 MHz, up to 2 MB L2 SRAM with ECC, 256 kB A55 L2 cache
+
+- AD7175 sigma-delta ADC: 24-bit, 5 SPS to 250 kSPS, 17.2 noise-free bits at 250 kSPS, 24 noise-free bits at 20 SPS, INL plus/minus 1 ppm of FSR, 8 MHz modulator
+
+- ADRV9009 RF transceiver: dual transmit/receive plus observation receivers, 75 MHz to 6 GHz tuning, 200 MHz receive bandwidth, 450 MHz transmit synthesis bandwidth, JESD204B
+
+- GMSL3: 12 Gbps forward link, 187.5 Mbps reverse link, backward compatible with GMSL2 at 6/3 Gbps; ADXL355 MEMS accelerometer noise density disputed (20 vs 22.5 vs 25 micro-g per root Hz by source and revision)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) Super Harvard determinism: four buses, dual-ported SRAM, dual address generators and multifunction instructions guaranteeing one-cycle inner loops, carried from 60 MHz ADSP-21065L to dual 1 GHz SHARC+ with Arm control. (2) Resolution by oversampling: sigma-delta conversion plus programmable digital filtering delivering specified noise-free bits and mains rejection, replacing precision analog trimming with digital signal processing. (3) The complete signal chain as one catalogue: amplifier, reference, converter, DSP, radio, MEMS, power and GMSL link co-designed, massively widened by Linear Technology and Maxim. (4) Longevity as architecture: pin/software compatibility, automotive qualification and decades-long availability treated as design constraints. Limits and tradeoffs: proprietary DSP ISA and tools versus Arm/GPU ecosystems; peak digital throughput far below AI accelerators; precision analog performance depends on board layout, supplies and thermal design the chip cannot control; a huge catalogue with overlapping legacy families (ADSP-21xx, Blackfin, SHARC, TigerSHARC) can confuse selection; acquisitions brought integration and product-overlap costs. Lineage: founded 1965 on op amp modules, early laser-trimmed converters, ADSP-21xx fixed-point DSPs in the 1980s, SHARC floating-point in the 1990s, Blackfin with Intel-era media processing, Hittite RF (2014), Linear Technology (2017) and Maxim (2021) creating the modern ADI; influenced every vendor selling signal-chain completeness, while SHARC remains a reference for deterministic audio DSP beside Hexagon, Tensilica and TI C6000 entries in this zoo.
+
+**Honesty / disputes**
+
+Honesty and disputes, recorded not silently resolved: Linear Technology deal value is 14.8 billion dollars as announced value in contemporary reporting versus about 15.8 billion dollars total consideration in ADI SEC filing; this entry uses the SEC consideration and records both. ADSP-SC598 Cortex-A55 performance is 3360 DMIPS in the datasheet versus 3400 DMIPS on the ADI family page; both are recorded. ADXL355 noise density appears as 20 micro-g per root Hz in ADI technical articles, 22.5 in the current product page summary and 25 in older evaluation material; entry records the dispute rather than picking one. AD7175 noise-free bits at 2.5 kSPS appear as 20 (AD7175-2) and 20.2 (AD7175-8) in datasheets; variant-specific figures are kept separate. ADI publishes no SHARC+ process node, transistor count, cache associativity, modulator integrator count or gate-level structure in the sources read; Level-4 is textbook-standard throughout and analog blocks bottom out in transistor sizing/matching. Fiscal 2025 is the latest full year verified from ADI primary release in this run; later fiscal 2026 figures in secondary sources were not used.
+
+**Fact records**
+
+53 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 46, 'unverifiable': 3}); primary sources read live: ADI Ten Facts history, ADSP-21065L datasheet/manual, Mixed-Signal handbook, EE-375, ADSP-21569 and ADSP-SC598 datasheets, AD7175 datasheets and sigma-delta topology article, Linear/Maxim acquisition releases and SEC filing, fiscal 2025 results, ADRV9009/GMSL/ADXL355 pages. Disputed recorded: Linear deal 15.8B SEC consideration vs 14.8B announced, SC598 A55 3360 vs 3400 DMIPS, ADXL355 noise density 20 vs 22.5 vs 25, AD7175 2.5kSPS bits 20 vs 20.2. Gate/analog structure textbook-standard labelled.
+
+### Silicon Motion (SMI) — NAND Flash Controller House: SM2508 Gen5 Client, MonTitan Enterprise, UFS/eMMC and Ferri (founded 1995; fiscal 2025 net sales 885.6 million dollars)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Silicon Motion Technology Corporation (SMI, Nasdaq: SIMO) is the fabless NAND flash controller house founded in Silicon Valley in 1995 by Wallace Kou — originally a notebook graphics-chip maker, combined in 2002 with Taiwan's Feiya Technology, a flash-controller maker, and thereafter the merchant controller vendor inside a large share of the world's client SSDs, smartphone eMMC/UFS storage and removable media. Fiscal 2025 net sales were 885.6 million dollars. Architecturally SMI matters because it sells the intelligence that makes raw NAND usable without owning the NAND: the flash translation layer (FTL) firmware, the NANDXtend LDPC error-correction engine that squeezes extra life out of 3D TLC and QLC, and the channel-parallel controller ASICs around them — from the 6 nm, 8-channel PCIe Gen5 SM2508 client controller (14.5 GB/s read, quad Cortex-R8) and its 4-channel DRAM-less siblings, through the 16-channel dual-port MonTitan SM8366 enterprise platform with PerformaShape QoS shaping, to the SM2756 UFS 4.1 phone controller, Ferri automotive/industrial embedded storage, the SM2324 USB4 portable-SSD controller and the SM2708 SD Express card controller. Added: 2026-12-29.
+
+Why it matters: NAND flash is not a disk. Pages cannot be overwritten, blocks wear out, QLC cells drift and raw bit-error rates climb with age, temperature and read count — so every SSD, phone and memory card contains a small computer whose whole job is hiding that. SMI is the purest merchant expression of that computer: it owns no NAND fab and (Shannon episode aside) sells controllers and firmware to module makers, PC OEMs, phone makers and NAND vendors alike, competing with Phison and with NAND makers' in-house controllers. Its history is also a case study in the controller business model — graphics-chip origin, Feiya merger, Shannon enterprise-SSD acquisition and impairment, a terminated MaxLinear merger and arbitration — and in how value migrates from interface speed to error correction, QoS shaping and power as NAND geometries get harder to read. Cross-reference the SSD Controller Architecture entry for the generic FTL mechanism; this entry is the SMI house and its specific engines.
+
+**Building blocks**
+
+- Host interface engines (PCIe/NVMe, UFS, eMMC, USB4, SD Express): Standards front ends that terminate host queues: PCIe Gen5 x4 NVMe 2.0/2.1 (SM2508, SM8366 dual-port), UFS HS-Gear5/M-PHY 5.0 (SM2756), eMMC 5.1 HS400-class (Ferri-eMMC), USB4 Gen 3x2 with integrated PD 3.1 (SM2324), PCIe Gen3 x2 + NVMe 1.4 inside an SD card (SM2708). Queue depth and doorbell handling here set the latency floor.
+
+- Embedded CPU complex and FTL firmware: Quad Cortex-R8 (SM2508/SM2524XT), dual Cortex-R5 (SM2324), dedicated Arm M0 for peripheral control on Gen5 client parts. Runs mapping, garbage collection, wear levelling, bad-block and read-retry policy — the vendor-agnostic flash-management knowledge that is SMI's real product. Firmware is customisable/turnkey or layered on MonTitan.
+
+- NANDXtend LDPC ECC engine: 8th-generation 4K+ LDPC with three-level correction: LDPC soft decoding, firmware read-retry/voltage-shift escalation, RAID-style parity recovery. Machine-learning/on-disk-training adaptation tracks each NAND device's error pattern as it ages, shortening decode time and extending P/E life on 3D TLC/QLC.
+
+- NAND channel array: 4 channels (SM2504XT/SM2524XT/SM2324), 8 (SM2508/SM8388) or 16 (SM8366) independent channels at 1600-4800 MT/s, ONFI/Toggle, striping across dies/planes. SCA separates command and address paths on newest client parts; PI-LTT optimises NAND I/O voltage for power.
+
+- Mapping memory subsystem (DRAM / HMB / SRAM): MonTitan: single/dual 40-bit DDR4-3200/DDR5-4800 (32-bit data + 8-bit ECC per channel). Client DRAM-less parts cache mapping tables in host memory via HMB with on-chip SRAM for hot entries; DRAM ECC and SRAM ECC throughout.
+
+- Data-path protection and security: End-to-end error detection/recovery across host-to-NAND-to-host path (ASIC, firmware, SRAM/DRAM/NAND errors), AES-128/256, SHA-256/384, TCG Opal self-encrypting drive, secure boot, attestation, key wrapping and hardware root of trust on MonTitan; anti-hacker boot code on SM2756.
+
+- PerformaShape QoS shaping (enterprise): Two-stage shaping — stage 1 per QoS set/IO type, stage 2 per device/IO type — configured in firmware with true hardware isolation between QoS sets, so bandwidth, latency, read/write mix and power can be guaranteed per tenant/application on SM8366.
+
+- Power, thermal and qualification envelope: TSMC 6 nm on Gen5 client/UFS parts (about 30% lower active power than 12 nm predecessors per SMI; PS4 under 2 mW on SM2508; under 5 W total SSD power on 4-channel parts), dynamic power management, and for Ferri: AEC-Q100 Grade 3, IATF 16949, extended temperature, long-lifecycle supply.
+
+**The piece that makes it special**
+
+The piece that makes SMI special is not any single ASIC but the coupling of NANDXtend error correction with vendor-agnostic FTL firmware, characterised against every major NAND maker's devices. A drive maker can pair an SMI controller with Kioxia, Micron, SK hynix, Samsung, WD or YMTC NAND and inherit SMI's read-retry tables, LDPC tuning and aging models for that exact die — the independence SMI itself emphasises as protection against single-vendor lock-in. The second signature is PerformaShape on MonTitan: QoS as a hardware-isolated, two-stage shaping problem rather than best-effort queueing, aimed at AI/data-center tenants sharing one 128 TB device. Everything else — Cortex-R cores, channel arrays, PCIe/UFS/USB front ends — is competent, standards-shaped engineering in service of those two ideas.
+
+**The architecture**
+
+The architecture is a firmware-defined storage computer wrapped in fixed-function accelerators. Host commands land in NVMe/UFS/USB queues; Cortex-R cores run the FTL, translating logical addresses through mapping tables held in DRAM or host memory (HMB), scheduling reads and writes across 4 to 16 NAND channels, and background garbage collection that copies valid pages out of victim blocks before erase. The data path is hardware: DMA engines move pages between host, SRAM buffers and NAND channel FIFOs, the LDPC engine encodes on write and iteratively decodes on read (escalating to read-retry voltage shifts and RAID parity recovery when soft decoding fails), and AES/CRC engines protect data in flight. On MonTitan enterprise parts, PerformaShape adds a two-stage QoS shaping layer — per QoS-set/IO-type, then per device/IO-type — with hardware isolation so one tenant's burst cannot destroy another's latency, and ZNS/FDP firmware stacks let the host place data to cut write amplification toward 1. On client parts the same ideas shrink to power: 4-channel DRAM-less designs (SM2504XT, SM2524XT) reach 11.5 to 14 GB/s under 5 W total SSD power by raising per-channel NAND rates to 3600-4800 MT/s and separating command and address paths (SCA). Ferri parts integrate controller, NAND and firmware in one BGA with AEC-Q100 qualification and customisable firmware for automotive and industrial sockets.
+
+**How work flows through it**
+
+- 1. Host command: An NVMe submission-queue entry (or UFS/USB command) arrives; the host engine DMAs the command, firmware checks namespace/QoS set and translates the logical address through the mapping table in DRAM/HMB.
+
+- 2. Schedule across channels: The FTL scheduler stripes the transfer across NAND channels/dies, respecting program/erase state, garbage-collection pressure and, on MonTitan, PerformaShape token budgets per QoS set.
+
+- 3. NAND access: Channel processors issue ONFI/Toggle commands (SCA parts send command and address on separated paths); pages move through channel FIFOs into SRAM buffers at up to 4800 MT/s per channel.
+
+- 4. Correct: On read, the NANDXtend LDPC engine soft-decodes the 4K+ codeword; on failure firmware escalates through read-retry voltage shifts, then RAID parity reconstruction. On write, LDPC parity is generated and appended before programming.
+
+- 5. Protect and deliver: AES decryption/encryption and end-to-end CRC checks run in the data path; DMA writes data to host memory and the completion queue entry posts. Background tasks update wear counters, refresh weak pages and garbage-collect victim blocks.
+
+- 6. Idle and sleep: With queues empty, dynamic power management clock/power-gates channels and cores; SM2508 PS4 state consumes under 2 mW, waking on host command for the next burst.
+
+**Inside the signature blocks (Level-2)**
+
+#### NANDXtend LDPC + FTL engine (SM2508 client controller)
+
+**Internal organisation:** Internal organisation: quad Cortex-R8 cores partition FTL work (host command handling, mapping/GC, NAND scheduling, background health monitoring) with a dedicated Arm M0 owning peripheral/control tasks so standards updates are code changes, not respins. The 4K+ LDPC decoder sits in the read data path between the 8 NAND channel processors and SRAM buffers; a firmware escalation ladder (hard decode, soft decode with reliability information, read-retry with shifted reference voltages, RAID parity recovery) is driven by per-block error statistics that the machine-learning/on-disk-training algorithm updates as the device ages. Mapping tables live in DRAM on SM2508-class designs or host memory (HMB) on DRAM-less SM2504XT/SM2524XT, with SRAM caching hot entries. SMI publishes no LDPC iteration count, decoder throughput per channel, queue depths or FTL table geometry — those internals are not disclosed and are not invented here.
+
+**Trace:**  Translate: NVMe read arrives; Cortex-R8 firmware looks up the logical page in the mapping table (DRAM/HMB) and finds the physical page on channel 5, die 2, in a block with high recorded raw error rate. Fetch: Channel processor issues the NAND read at 3600 MT/s; the page plus LDPC parity streams into the channel FIFO and SRAM buffer while other channels serve parallel reads. Decode: LDPC soft decoding runs; the on-disk-trained model has pre-selected read-retry parameters for this block's age/temperature profile, so first-pass success probability is higher than a fixed table would give. Escalate if needed: If decoding fails, firmware retries with shifted sensing voltages, then reconstructs from RAID parity across dies — trading latency for correctness only on the tail. Deliver and learn: AES/CRC checks pass, DMA posts data and completion; the block's error statistics are updated, and if the trend crosses a threshold the page is scheduled for refresh/relocation in background.
+
+**Bottleneck relieved / created:** Bottleneck relieved: raw NAND unreliability — without LDPC plus adaptive retry, QLC endurance and retention would make client SSDs uneconomic; NANDXtend converts error statistics into usable P/E cycles. Bottleneck created: decode latency tail and firmware complexity — worst-case reads pay multiple retry rounds, and per-NAND-vendor tuning must be re-characterised every NAND generation, which is precisely the moat and the cost.
+
+**Governing numbers:** Governing numbers (published): SM2508 8 channels to 3600 MT/s, 14.5 GB/s read / 13.6 GB/s write, 2.5M IOPS random read and write, up to 8 TB, TSMC 6 nm, PS4 under 2 mW, about 30% lower active power than previous generations. SM2524XT: 4 channels to 4800 MT/s, 14 GB/s read and write, 2.5M IOPS, total SSD power below 5 W. LDPC frame is 4K+ (4KB LDPC on SM2524XT/SM2324); iteration counts and decoder area unpublished.
+
+**Sources:** Sources: Silicon Motion Edge SSD Controllers product page (SM2508/SM2504XT/SM2524XT, NANDXtend, SCA, PI-LTT), read live 2026-12-29; Stanley Huang (SMI), Edge AI storage controllers article via All About Circuits / SMI blog (machine-learning ECC, SM2756), read live 2026-12-29.
+
+#### MonTitan PerformaShape QoS platform (SM8366 enterprise controller)
+
+**Internal organisation:** Internal organisation: dual-port PCIe Gen5 x4 front end (or x2+x2 / x1+x1), 16 NAND channels to 2400 MT/s, single/dual 40-bit DDR4-3200/DDR5-4800 DRAM, 1024 queue pairs across 128 namespaces, turnkey or layered (user-programmable) firmware including ZNS and FDP stacks. PerformaShape is a two-stage shaping algorithm configured in firmware — stage 1 shapes per QoS set and IO type, stage 2 per device and IO type — combined with true hardware isolation between QoS sets so shaped tenants cannot steal each other's NAND bandwidth. 8th-generation NANDXtend with on-disk training and channel-processor hardware engines for NAND machine learning handle QLC error behaviour at 128 TB scale. SMI publishes no shaping token rates, isolation queue depths, CPU core count/type for SM8366, or per-hop latencies in sources read — not invented here.
+
+**Trace:**  Classify: Writes from the checkpoint job and reads from an inference service arrive on different namespaces/queue pairs, each mapped to a firmware-configured QoS set with bandwidth/latency/power targets. Stage-1 shaping: Per-QoS-set shaping meters each tenant's IO types: checkpoint writes are admitted up to their set budget, inference reads keep their reserved share regardless of write burst size. Stage-2 shaping: Per-device shaping enforces the drive-level envelope (power cap, NAND program bandwidth, GC headroom) across both sets. Isolated execution: Hardware isolation queues the shaped streams onto the 16 NAND channels so write program operations cannot head-of-line block latency-critical reads; FDP/ZNS placement keeps checkpoint data sequential, holding write amplification near 1. Complete: Completions post per queue pair; firmware telemetry feeds back into shaping parameters, and ECC/health monitoring runs per channel in background.
+
+**Bottleneck relieved / created:** Bottleneck relieved: noisy-neighbour latency collapse on shared enterprise SSDs — QoS guarantees let one 128 TB QLC device serve mixed AI tenants instead of over-provisioning separate drives. Bottleneck created: configuration and validation burden — QoS sets, FDP/ZNS placement policy and layered firmware must be tuned per workload, and shaping caps peak burst throughput by design; the platform sells predictability, not raw maxima.
+
+**Governing numbers:** Governing numbers (published): SM8366 16 channels to 2400 MT/s, over 14 GB/s sequential, up to 3.5M IOPS 4K random read (20-30% better than other off-the-shelf suppliers' advertised specs per SMI), capacities to 128 TB, 1024 queue pairs, 128 namespaces, EDSFF and U.2/U.3 reference designs, AES-256/TCG Opal, secure boot/attestation/root of trust. SM8388: 8 channels, over 14 GB/s, over 2.4M IOPS, single/dual 40-bit DDR4-3200/DDR5-4800.
+
+**Sources:** Sources: Silicon Motion Enterprise SSD Controllers product page (MonTitan, SM8366/SM8388, PerformaShape dual-stage shaping, NANDXtend on-disk training), read live 2026-12-29; MonTitan RDK product brief via search extract (SM8366 14.2 GB/s, 3.5M IOPS, form factors), read live 2026-12-29.
+
+**Down to the primitives (Level-3)**
+
+#### NANDXtend LDPC + FTL engine — primitives
+
+Primitives in the client controller, with parameters only where SMI publishes them; LDPC decoder microarchitecture (iteration count, check-node parallelism) is not published.
+
+- LDPC decoder datapath (variable/check-node SRAM, XOR and min-sum trees): Iteratively exchanges reliability messages between bit nodes and parity-check nodes for the 4K+ codeword; message SRAM banks and comparator/adder trees implement min-sum updates. Frame size published (4KB); iteration count and parallelism not published.
+
+- NAND channel FIFOs and DMA engines: Per-channel queues decouple NAND page bursts (to 4800 MT/s) from SRAM/host DMA; credit counters throttle channel processors so a slow die cannot overflow shared buffers. Depths not published.
+
+- Mapping-table SRAM cache + DRAM/HMB interface: Hot logical-to-physical entries cached on chip; full table in DRAM (SM2508 class) or host memory via HMB (DRAM-less parts), with ECC on both SRAM and DRAM paths.
+
+- Cortex-R8 core cluster with TCM/caches and interrupt controller: Four real-time cores run FTL partitions; a separate Arm M0 handles peripheral control. Core count published; clock, cache sizes and TCM geometry not published in sources read.
+
+- Crossbar / interconnect between host, SRAM, ECC and channels: Moves pages host-to-NAND without CPU copies; arbiters prioritise latency-critical reads over background GC traffic. Bus widths not published.
+
+- AES/SHA crypto engines and CRC generators: AES-128/256 and SHA-256/384 in the data path for Opal encryption and secure boot; CRC/ECC generators implement end-to-end data-path protection host-to-NAND-to-host.
+
+- Wear/health counters and comparators: Per-block P/E counters, error-rate statistics and threshold comparators trigger refresh, relocation and read-retry table updates — the sensors for the on-disk-training loop.
+
+- PCIe Gen5 PHY/SerDes and NVMe queue hardware: Four Gen5 lanes terminate NVMe submission/completion queues; doorbell registers and queue-head/tail counters pace firmware. PHY is analogue/mixed-signal (see Level-4 note).
+
+Note: SMI publishes architecture-level parameters (channels, MT/s, IOPS, process, core type/count) but no FIFO depths, LDPC iteration counts, cache geometry or gate structure; textbook-standard constructions are labelled as such at Level-4.
+
+#### MonTitan PerformaShape platform — primitives
+
+Primitives in the enterprise controller; shaping rates and isolation queue depths are not published.
+
+- Token-bucket / credit counters (two shaping stages): Stage-1 counters meter each QoS set/IO type, stage-2 counters meter the whole device; refill rates are firmware-configured. Counter widths and refill granularity not published.
+
+- Hardware-isolated queues per QoS set: Separate FIFO queues per tenant class feed the channel arbiters, so a write burst fills its own queue, not the read path. Queue count/depth not published.
+
+- 16-channel NAND arbiter array: Round-robin/weighted arbiters stripe shaped streams across 16 channels at 2400 MT/s, balancing die-level program/erase busy times.
+
+- Namespace / queue-pair CAMs: Content-addressable lookup maps 1024 queue pairs and 128 namespaces to QoS sets, security contexts and FDP placement handles at command rate.
+
+- DDR4/DDR5 memory controller with ECC: Single/dual 40-bit channels (32-bit data + 8-bit ECC) hold mapping tables and write buffers for up to 128 TB; DDR4-3200 or DDR5-4800.
+
+- RAID parity XOR trees: Generate/reconstruct parity across dies for the final NANDXtend recovery level when LDPC plus retry cannot correct a page.
+
+- Secure-boot ROM, eFuse key store and attestation engine: Hardware root of trust verifies firmware signatures, wraps media keys (AES-256/TCG Opal) and supports attestation; eFuse state is one-time programmable.
+
+- Dual-port PCIe Gen5 front end: True dual-port x4 (or x2+x2, x1+x1) for high-availability hosts; two independent queue complexes share the NAND array under shaping control.
+
+Note: MonTitan firmware is turnkey or layered/user-programmable (ZNS, FDP, host-based FTL options); the primitives above are the published feature set decomposed, not a disclosed block diagram.
+
+**Down to the gates (Level-4)**
+
+#### NANDXtend LDPC + FTL engine — gates
+
+Gate-level decomposition. SMI publishes no gate-level structure for any controller; everything below is the textbook-standard construction of that primitive, labelled as such, not a fact about SMI silicon. PCIe/UFS PHYs are analogue and do not decompose into gates.
+
+- LDPC message SRAM banks: Textbook-standard: 6T SRAM cells (cross-coupled inverter pair plus two access transistors) with row decoder (AND/NOR tree), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers; ECC bits stored alongside messages.
+
+- Min-sum check-node update: Textbook-standard: comparator trees (XOR + priority logic) find smallest magnitudes, XOR trees compute signs, adder/subtractor trees (full adders = two half adders = XOR/AND/OR) apply offset/scaling.
+
+- Channel FIFOs: Textbook-standard: register or SRAM array plus write/read pointer counters (D flip-flops, each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) and full/empty comparators; credit counters are up/down counters with saturating comparators.
+
+- Mapping-table cache: Textbook-standard: SRAM tag/data arrays with XOR comparators per way feeding a mux tree; dirty/valid bits are single DFFs per line.
+
+- Cortex-R8 pipeline registers and register file: Textbook-standard: multi-ported register file from latch/DFF arrays with muxed read ports; pipeline registers are DFF banks with clock-gating cells (AND/OR latch) for power.
+
+- AES engine: Textbook-standard: S-boxes as combinational XOR/AND networks (or ROM), MixColumns as XOR trees, round keys in DFF registers; SHA-256 is adder trees plus XOR/rotate wiring.
+
+- CRC generators: Textbook-standard: linear-feedback shift registers — DFF chains with XOR taps at polynomial positions.
+
+- Counters and threshold comparators: Textbook-standard: binary counters from T/D flip-flops with AND carry chains; magnitude comparators are XOR equality trees plus priority encoders.
+
+Boundary: transistor counts quoted are generic standard-cell textbook figures; SMI's actual cell library, LDPC decoder layout and PHY design are unpublished.
+
+#### MonTitan PerformaShape platform — gates
+
+Gate-level decomposition, textbook-standard throughout; SMI publishes no MonTitan gate structure, and PCIe PHY/SerDes is analogue.
+
+- Token-bucket counters: Textbook-standard: up/down counters (DFFs plus adder/subtractor) with refill adders and zero/saturation comparators gating command admission through AND masks.
+
+- Isolated QoS queues: Textbook-standard: SRAM FIFO arrays with pointer counters and full/empty comparators per QoS set; arbiter is a priority encoder plus rotating mask register (barrel-shifter style) for weighted fairness.
+
+- Namespace/queue-pair CAM: Textbook-standard: CAM cell = SRAM cell plus XOR match logic driving a matchline; matchlines feed priority encoders to select the winning entry.
+
+- DRAM controller queues: Textbook-standard: command FIFOs, bank-state FSMs (state registers plus next-state NAND/NOR logic) and refresh counters with comparators.
+
+- RAID XOR trees: Textbook-standard: balanced XOR gate trees (each XOR roughly 8-12 transistors in static CMOS) across page-wide datapaths, pipelined with DFF banks.
+
+- eFuse key store and secure-boot FSM: Textbook-standard: eFuse bits are one-time-programmable elements sensed by comparators into DFFs; boot FSM sequences hash/signature checks before releasing the main cores from reset.
+
+- Channel arbiters: Textbook-standard: request registers, maskable priority encoders and mux trees (transmission-gate or NAND/NOR) selecting the next channel/die operation.
+
+- Clock/power gating cells: Textbook-standard: latch-based integrated clock gates (AND gate plus latch) and header/footer sleep transistors for power domains; retention flops add a balloon latch per bit.
+
+Boundary: generic textbook constructions only; dual-port PCIe PHY, DDR PHY and NAND I/O drivers are mixed-signal and stop at the transistor/device level, not gates.
+
+**Key numbers**
+
+- Founded 1995 in Silicon Valley by Wallace Kou (Kou says May 1995; SEC filings say SMI USA incorporated November 1995 — disputed, both recorded); combined with Feiya Technology (founded 1997, Taipei) in August 2002
+
+- Fiscal 2025 net sales 885.6 million dollars (+10% Y/Y), gross margin 48.3%; Q4 2025 net sales 278.5 million dollars
+
+- SM2508: PCIe Gen5 x4 NVMe 2.0, TSMC 6 nm, 8 NAND channels to 3600 MT/s, quad Cortex-R8, 14.5 GB/s read / 13.6 GB/s write, 2.5M IOPS, up to 8 TB, PS4 under 2 mW
+
+- SM2504XT / SM2524XT: 4-channel DRAM-less Gen5, 6 nm, HMB + SCA, 11.5/11.0 GB/s and 14/14 GB/s respectively, total SSD power below 5 W; SM2524XT NAND to 4800 MT/s
+
+- MonTitan SM8366: dual-port PCIe Gen5 x4, 16 NAND channels to 2400 MT/s, over 14 GB/s sequential, up to 3.5M IOPS random read, capacities to 128 TB, 1024 queue pairs, 128 namespaces; SM8388 is the 8-channel sibling (over 2.4M IOPS)
+
+- NANDXtend 8th generation: 4K+ LDPC engine, three-level correction with RAID recovery, machine-learning / on-disk-training adaptation to aging NAND error patterns
+
+- SM2756 UFS 4.1: 2-lane HS-Gear5, M-PHY 5.0, 4.3 GB/s sequential read (4300/4000+ MB/s read/write), up to 2 TB TLC/QLC, TSMC 6 nm
+
+- Ferri-eMMC: JEDEC eMMC 5.1, 100/153-ball BGA, capacities to 256 GB, AEC-Q100 Grade 3; Ferri-UFS: UFS 3.1 HS-Gear4 x2, AEC-Q100 Grade 3, IATF 16949
+
+- SM2324 USB4 portable SSD controller: USB4 Gen 3x2 40 Gbps, 4 NAND channels to 1600 MT/s, 4000 MB/s read/write, dual Cortex-R5, integrated USB PD 3.1, capacity disputed (32 TB product brief vs 16 TB blog)
+
+- SM2708: SD Express 8.0 controller, PCIe Gen3 x2 + NVMe 1.4, theoretical read/write to 1.7 GB/s; Shannon Systems acquired July 2015 for 57.5 million dollars; MaxLinear merger terminated July/August 2023, Singapore arbitration followed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) NANDXtend — LDPC plus adaptive, per-device error learning as a product, turning NAND aging statistics into endurance; (2) vendor-agnostic merchant controllers with turnkey/layered firmware, letting module makers and OEMs mix NAND sources; (3) PerformaShape two-stage QoS shaping with hardware isolation for shared enterprise/AI SSDs; (4) power-first Gen5 client design — 4-channel DRAM-less 6 nm parts under 5 W instead of chasing peak GB/s alone. Limits and tradeoffs: SMI owns no NAND, so margins and supply ride NAND cycles and customer concentration (fiscal 2025 sales 885.6 million dollars, still below the 2022 peak implied by later recovery reporting); in-house controllers at Samsung/Apple-class customers cap the merchant market; enterprise credibility had to be rebuilt after Shannon's impairment, and MonTitan competes with Marvell/Broadcom-class enterprise silicon and hyperscaler custom designs; the terminated MaxLinear merger left Singapore arbitration and dispute expenses. Lineage: Silicon Valley graphics startup (1995) plus Feiya flash controllers (1997) merged 2002; FCI RF acquisition 2007 (later divested era); Shannon enterprise SSDs 2015; client SSD/UFS/eMMC merchant leadership through the SATA-to-NVMe and UHS-to-UFS transitions; Gen5 client (SM2508) and MonTitan enterprise as the AI-era push, with boot-drive sales to a leading GPU maker beginning Q4 2025 per SMI. One-line summary: SMI sells the firmware-and-LDPC intelligence that turns anyone's raw NAND into a reliable SSD, phone storage or memory card.
+
+**Honesty / disputes**
+
+Honesty / disputes: founding month disputed — Wallace Kou says he started Silicon Motion in May 1995 (UCSB alumni Q&A), SEC filings say SMI USA was incorporated in November 1995; entry uses 1995 and records both. SM2324 maximum capacity disputed within SMI's own material: 32 TB in the May 2025 product brief versus 16 TB in a Computex 2025 blog summary; entry records both. SM2756 is described as UFS 4 in the Edge AI article and UFS 4.1 in later SMI material; entry uses UFS 4.1 with the earlier wording recorded. Performance and power figures are SMI product-page claims (up to, compared-to-competitors) without published test conditions in sources read; treat as vendor claims, not independent measurements. SMI publishes no LDPC iteration counts, queue depths, FTL geometry, SM8366 CPU details or gate-level structure — Level-3 parameters beyond published channel/rate/count figures and all Level-4 structure are textbook-standard, labelled as such. Largest-controller-maker claims are SMI/Kou statements, recorded as claims.
+
+**Fact records**
+
+50 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 44, 'unverifiable': 3}); primary sources: SMI product pages (Edge/Enterprise/Ferri), SMI Edge AI article, UCSB Kou Q&A, GlobeNewswire FY2025 results, SEC exhibits (Shannon, MaxLinear, 20-F history), SM2324 brief, SD Express blog; disputes recorded for founding month, SM2324 capacity and SM2756 UFS version.
+
+### Phison — NAND Flash Controller House: E28/E37T Gen5 Client, Pascari Enterprise, aiDAPTIV+ and Automotive UFS/eMMC (founded 2000; 2025 revenue NT$72.664 billion)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Phison Electronics Corp. (TPEX: 8299) is the Taiwanese NAND flash controller house founded in Hsinchu in November 2000 by K.S. Pua and four co-founders, now headquartered in Zhunan, Miaoli, starting with what it calls the world's first single-chip USB flash drive controller IC and growing into, by its own account, the controller inside more than one in every five SSDs shipped worldwide and over 40% of automotive-grade controllers. 2025 consolidated revenue was NT$72.664 billion, up 23.3% year over year. Architecturally Phison matters as the merchant alternative to NAND makers' in-house controllers and to Silicon Motion: it sells controller ASICs plus turnkey/customised FTL firmware across every host interface — PCIe Gen5 client flagships (12 nm 8-channel E26, 6 nm E28 at up to 14.9 GB/s read, DRAM-less E31T and 4-channel E37T under 2.3 W active), Pascari enterprise SSDs to 245.76 TB (D206V), UFS 4.1/eMMC phone and automotive controllers (PS5022, the first SSD controller certified ISO 26262 ASIL-B compliant), USB4 and SD controllers — and, since 2024, aiDAPTIV+, which tiers NAND flash behind GPU memory so large language models fine-tune and infer on hardware that could not otherwise hold them. Added: 2026-12-29.
+
+Why it matters: raw NAND cannot be used as a disk — pages are programmed once per erase, blocks wear, QLC drift raises raw error rates — so every SSD, phone and car contains a controller computer hiding that, and Phison is one of the two great merchant suppliers of that computer (with Silicon Motion), competing against NAND makers' in-house designs. Its trajectory traces the industry's value migration: single-chip USB pen-drive controller (2000), first PCIe Gen4 SSD controller generation and E18 at 7 GB/s, first consumer PCIe Gen5 controller E26, DRAM-less Gen5 E31T over 10 GB/s, 6 nm E28, Pascari enterprise drives at 122.88-245.76 TB, automotive functional-safety certification, and aiDAPTIV+ flash-as-GPU-memory. Because Phison also sells complete modules and drives (modules were the majority of 2025 revenue per its annual report breakdown reported secondarily), it is both chip vendor and system integrator — a different business shape from a pure controller house, with NAND-cycle exposure to match. Cross-reference the SSD Controller Architecture and Silicon Motion entries; this entry is the Phison house and its specific engines.
+
+**Building blocks**
+
+- Host interface engines (PCIe/NVMe, UFS, eMMC, USB4, SD, SATA): Standards front ends for every storage socket: PCIe Gen5 x4 NVMe 2.0 client/enterprise (E26/E28/E31T/E37T, Pascari dual-port), UFS 4.1 (PS8361/PS8363), eMMC, native USB4 SoC U21 at 4 GB/s, SD and legacy SATA/PATA. Gen6 X3 (PS5303) announced at SC26 targets NVMe 2.3.
+
+- Embedded CPU complex + CoXProcessor accelerators: Arm Cortex-R5 cores run FTL firmware on flagships (E26: 2x Cortex-R5 plus 3x proprietary CoXProcessor macros that offload repetitive firmware code at wire speed); single 32-bit microcontroller on DRAM-less E21T. Core counts for E28/E37T/X3 are not published in sources read.
+
+- FTL / flash-management firmware (turnkey + IMAGIN+ customisation): Mapping, garbage collection, wear levelling, bad-block management, dynamic SLC cache, read-retry policy, tuned per NAND vendor/generation; sold turnkey or customised via the IMAGIN+ service, and as complete modules/drives. Phison's annual-report line, quoted secondarily, calls controllers plus firmware/software integration the core technology.
+
+- StrongECC / LDPC error correction + RAID recovery: Advanced LDPC generations: 4th-generation LDPC plus RAID ECC on E21T, 5th-generation LDPC reported for E26 (secondary), StrongECC branding on UFS parts. Iteration counts, codeword geometry and decoder throughput are not published in sources read.
+
+- NAND channel array: 4 channels/16 CE (E21T, to 1600 MT/s), 8 channels/32 CE (E26, to 2400 MT/s; E28 8-channel), 4-channel E37T with NAND to 4800 MT/s, 16 channels in Mixed Media pSLC+QLC enterprise architecture. ONFI/Toggle 5.x on E26.
+
+- Mapping memory subsystem (DRAM / HMB): External DDR4/LPDDR4 32-bit 3200 Mbps on E26-class flagships holds mapping tables; T-suffix DRAM-less parts (E21T/E27T/E31T/E37T) use Host Memory Buffer plus on-chip SRAM, trading table locality for cost and power.
+
+- Data-path protection, security and functional safety: End-to-end data path protection, AES-256, TCG Opal 2.0, NVMe-MI, power-loss protection and 128 namespaces on Pascari; ISO 26262 ASIL-B real-time random-failure detection and safe-state transition on automotive PS5022; AEC-Q100/IATF 16949/ASPICE process envelope.
+
+- aiDAPTIV+ flash memory tier (aiDAPTIVCache + aiDAPTIVLink): Middleware plus cache SSDs segmenting LLM training/inference data across GPU VRAM, system DRAM and NAND flash; KV-cache token reuse, MoE expert offload to flash, iGPU notebook fine-tuning claims. The SSD becomes a memory tier, not passive storage.
+
+**The piece that makes it special**
+
+The piece that makes Phison special is twofold. First, CoXProcessor-hardened, vendor-agnostic FTL: repetitive firmware paths are frozen into accelerator macros beside Cortex-R cores, and the surrounding firmware is characterised against KIOXIA, Micron, SanDisk, Samsung, SK hynix and YMTC NAND (Phison's own partner list), so drive makers inherit per-die tuning without owning it — sold as chips, turnkey solutions, customised IMAGIN+ designs or complete Pascari drives. Second, aiDAPTIV+: instead of only making storage faster, Phison tiers flash into the AI memory hierarchy itself, attacking the GPU-memory wall with capacity economics NAND wins and bandwidth economics it loses — the honest tension at the centre of the design. Everything else — channel arrays, LDPC, NVMe/UFS front ends — is standards-shaped engineering in service of those two ideas, plus an automotive safety-certification moat (ASIL-B) rivals have been slower to build.
+
+**The architecture**
+
+The architecture is firmware-defined flash management wrapped in hardened accelerators. Host commands arrive over NVMe/UFS/USB queues; Cortex-R-class cores run the FTL — mapping logical addresses through tables in DRAM or host memory (HMB), scheduling across 4-16 NAND channels, garbage-collecting victim blocks, folding dynamic SLC cache into TLC/QLC — while CoXProcessor macros offload common, repetitive firmware code at wire speed, in Phison's phrase, simplifying firmware and easing process-node transitions. The data path is hardware: DMA between host, buffers and channel FIFOs, LDPC encode on write and iterative soft decode plus read-retry on read, RAID-style parity recovery as a further rung, AES/end-to-end CRC protection in flight. Enterprise Pascari parts add dual-port PCIe, power-loss protection, 128 namespaces, NVMe-MI and OCP alignment; the Mixed Media variant puts high-endurance pSLC and high-capacity QLC behind one 16-channel controller so every drive carries its own cache tier. Automotive parts add ASIL-B safety mechanisms that detect random failures in real time and transition to a safe state. Above the drive, aiDAPTIV+ middleware tiers LLM weights, activations and KV cache across VRAM, DRAM and aiDAPTIVCache flash, so a 120B-parameter MoE model is claimed to run with 32 GB of DRAM instead of 96 GB, and evicted KV tokens are reused instead of recomputed. The announced Gen6 X3 (PS5303) targets 28 GB/s and 6.8M IOPS, and a computational-storage design previewed at SC26 pairs an in-drive NPU (36,800 DMIPS claimed) with 64 GB of 130 GB/s memory — both still in development per Phison's own disclaimer.
+
+**How work flows through it**
+
+- 1. Host command: An NVMe/UFS/USB command arrives; firmware translates the logical address through mapping tables in DRAM or host memory (HMB) and checks namespace, SLC-cache state and safety monitors.
+
+- 2. Schedule across channels: The FTL scheduler stripes the transfer across 4-16 NAND channels/dies, respecting program/erase state, garbage-collection pressure and dynamic SLC folding; CoXProcessor macros handle repetitive queue/data-path work.
+
+- 3. NAND access: Channel processors issue ONFI/Toggle commands; pages stream through channel FIFOs at up to 4800 MT/s per channel on E37T-class parts, 2400 MT/s on E26.
+
+- 4. Correct: On read, the LDPC engine soft-decodes; on failure firmware escalates read-retry voltage shifts, then RAID parity reconstruction. On write, LDPC parity is appended before programming; pSLC/Mixed Media tiers absorb sustained writes.
+
+- 5. Protect and deliver: AES and end-to-end CRC checks run in the data path; DMA posts data and completion. Background tasks update wear counters, refresh weak pages and garbage-collect victim blocks; automotive parts run ASIL-B failure detection throughout.
+
+- 6. AI tier (aiDAPTIV+): For LLM workloads, aiDAPTIVLink middleware keeps hot weights/KV in VRAM/DRAM and spills cold experts and evicted KV tokens to aiDAPTIVCache flash, recalling them instead of recomputing or failing to fit the model at all.
+
+**Inside the signature blocks (Level-2)**
+
+#### CoXProcessor + LDPC FTL engine (E26 flagship, E28 successor)
+
+**Internal organisation:** Internal organisation: E26 pairs 2x Arm Cortex-R5 with 3x proprietary CoXProcessor accelerators on TSMC 12 nm; Phison describes hardened macros offloading common, repetitive firmware code at wire speeds, accelerating data paths, simplifying firmware and easing node transitions. The 8-channel/32-CE NAND array runs ONFI/Toggle 5.x to 2400 MT/s with 1.2 V flash I/O; mapping tables live in 32-bit DDR4/LPDDR4-3200 DRAM; package is 576-ball FCCSP 16x16 mm. LDPC is 5th-generation per secondary reporting (4th-generation plus RAID ECC is documented first-hand for E21T); dual-port U.3, SR-IOV and ZNS are enterprise enables, and I/O+ technology targets sustained-workload performance. E28 moves the flagship to TSMC 6 nm, 8-channel with DRAM cache; its CPU/CoXProcessor counts are not published in sources read. Phison publishes no LDPC iteration count, queue depths, FTL table geometry or per-core clocks — not invented here.
+
+**Trace:** Translate: NVMe read arrives; Cortex-R5 firmware looks up the logical page in DRAM mapping tables while CoXProcessor macros handle repetitive command/data-path steps. Fetch:: Channel processors issue NAND reads across dies at up to 2400 MT/s; pages plus LDPC parity stream into buffers while other channels serve parallel requests. Decode:: LDPC soft decoding runs; marginal blocks escalate to read-retry with shifted sensing voltages, then RAID parity reconstruction — latency paid only on the tail. Write path:: Writes land in dynamic SLC cache for burst speed, then fold to TLC/QLC in background; garbage collection copies valid pages from victim blocks before erase. Deliver:: AES/end-to-end checks pass, DMA posts data and completion; wear and error statistics update, scheduling refresh for weakening blocks.
+
+**Bottleneck relieved / created:** Bottleneck relieved: firmware CPU throughput — at Gen5 line rate, per-command FTL work on small real-time cores is the ceiling, so hardening repetitive paths into CoXProcessor macros raises IOPS per watt and keeps firmware portable across nodes. Bottleneck created: flexibility and disclosure — hardened paths are harder to change than firmware, per-NAND tuning must still be re-characterised each generation, and sustained writes remain bounded by SLC-cache folding and QLC program speed no controller can repeal.
+
+**Governing numbers:** Governing numbers (published): E26 8 channels/32 CE, 2400 MT/s, capacity to 32 TB in spec table (4 TB in 2022 annual report — disputed scope), 1,500K/2,000K 4K random read/write IOPS, sequential 12/11 GB/s early vs 14/12 GB/s later (disputed). E28 6 nm, 14.5/14.5 GB/s (CES 2025) vs 14.9/14 GB/s (CES 2026), 8 TB. E37T 4-channel DRAM-less, 4800 MT/s NAND, 14.7/13.0 GB/s, 2,000K IOPS, under 2.3 W active.
+
+**Sources:** Sources: Phison E26 product brochure and CES 2022 spec table via phisonblog (processor, channels, DRAM, package), read live 2026-12-29; Meet the Phison E26 SSD Controller, Phison Blog, read live 2026-12-29; Phison CES 2025 and CES 2026 releases (E28/E31T/E37T), read live 2026-12-29.
+
+#### aiDAPTIV+ flash-as-GPU-memory tier (aiDAPTIVLink + aiDAPTIVCache)
+
+**Internal organisation:** Internal organisation: a tiered caching system — GPU VRAM holds hot weights/activations, system DRAM the next tier, aiDAPTIVCache NAND SSDs the capacity tier — with patented aiDAPTIVLink middleware segmenting training/inference data across tiers and a Pro Suite GUI for ingest, fine-tuning, RAG, monitoring and inference. Version 2.0 (2025) integrates the 6 nm E28 SSD; aiDAPTIVLink 3.0 claims faster Time-to-First-Token recall and longer token context. MoE experts and evicted KV-cache tokens are the spill candidates: capacity-heavy, reuse-friendly, latency-tolerant compared with dense attention state. Phison publishes no tiering policy parameters, cache hit-rate data, flash endurance budget for spill traffic, or middleware overhead numbers in sources read — claims below are Phison lab testing, labelled as such.
+
+**Trace:** Fit: a 120B-parameter MoE model that traditionally needs 96 GB DRAM is loaded with 32 GB DRAM; cold experts reside on aiDAPTIVCache flash (Phison testing claim). Infer:: Active experts and hot KV stay in VRAM/DRAM; tokens evicted from KV cache are stored on flash instead of discarded. Recall:: On a later prompt sharing prefix/context, stored KV tokens are recalled from flash rather than recomputed — claimed 10x faster inference response and better TTFT. Fine-tune:: On an iGPU notebook (Intel Core Ultra Series 3 / Arc), a 70B model is claimed fine-tunable locally; workstation Llama-70B training rose 519 to 971 tokens/s from aiDAPTIV+ 1.0 to 2.0/E28 in Phison internal benchmarks. Wear:: Spill traffic writes NAND continuously; endurance cost is real but unpublished — the tier trades P/E cycles for memory capacity.
+
+**Bottleneck relieved / created:** Bottleneck relieved: GPU/DRAM capacity — models that simply do not fit become runnable on laptops, edge boxes and on-prem servers, with data staying local. Bottleneck created: bandwidth and endurance — flash read bandwidth (Gen5 x4, about 14 GB/s) is orders below HBM/DRAM, so spill-heavy phases stall on recall, and KV/expert churn consumes NAND endurance; aiDAPTIV+ wins when reuse is high and working sets are skewed, and loses when every token truly needs DRAM speed.
+
+**Governing numbers:** Governing numbers (Phison-claimed, lab testing): 120B MoE with 32 GB DRAM vs 96 GB traditional; gpt-oss-120b on Acer laptop with 32 GB memory (partner quote); 10x inference response via KV reuse; 70B fine-tune on iGPU notebook; 519 to 971 tokens/s Llama-70B (4x RTX Ada workstation, internal); fine-tuning cost reduction up to 90% claimed; June 2026 AI20EH claims up to 102x inference, 67% less memory, 53% lower cost (internal testing, conditions unpublished).
+
+**Sources:** Sources: Phison aiDAPTIV+ CES 2026 release, read live 2026-12-29; Phison aiDAPTIV+ expansion release March 18 2025 (aiDAPTIVLink 3.0, Maingear/Jetson) via search extract; Phison E28 COMPUTEX 2025 award release (aiDAPTIV+ 2.0, token rates) via search extract; COMPUTEX 2026 release via search extract.
+
+**Down to the primitives (Level-3)**
+
+#### CoXProcessor + LDPC FTL engine — primitives
+
+Decomposed into circuit primitives; parameters only where Phison publishes them, otherwise role only.
+
+- NAND channel FIFOs and DMA engines: Per-channel queues decouple NAND page bursts (2400 MT/s E26, 4800 MT/s E37T) from host DMA; credit-style flow control keeps a slow die from overflowing shared buffers. Depths not published.
+
+- LDPC decoder datapath (check-node/variable-node update arrays): Iterative soft decoding of NAND codewords with reliability information; escalation to read-retry and RAID parity on failure. Generation published (4th E21T; 5th E26 secondary); frame size, iterations and parallelism not published.
+
+- CoXProcessor hardened macros: Fixed-function accelerators for repetitive firmware code paths beside Cortex-R5 cores (3 on E26); the primitive is a sequencer/FSM plus datapath replacing instruction fetch/decode for hot loops. Internal structure not published.
+
+- Mapping-table SRAM cache + DRAM/HMB interface: Hot logical-to-physical entries on chip; full table in DDR4/LPDDR4 (E26 32-bit 3200 Mbps) or host memory via HMB on DRAM-less parts. SRAM size not published.
+
+- Crossbar/interconnect and arbiters: Moves pages host-to-NAND without CPU copies; arbiters prioritise latency-critical reads over GC/folding traffic. Widths and arbitration policy not published.
+
+- AES/SHA/CRC engines: AES-256 and end-to-end CRC in the data path for Opal encryption and data-path protection; SHA-512 listed on E21T. Throughput not published.
+
+- Wear/error counters and threshold comparators: Per-block P/E and error statistics trigger refresh, read-retry table updates and retirement; counters are the FTL's long-term memory. Widths not published.
+
+- Safety monitors (automotive variants): ASIL-B mechanisms detect random failures in real time and force safe-state transition on PS5022 — watchdogs, ECC and redundancy comparators in primitive terms. Diagnostic coverage numbers not published in sources read.
+
+Primitive parameters Phison does not publish (FIFO depths, LDPC iterations, SRAM sizes, bus widths) are stated as unpublished rather than estimated.
+
+#### aiDAPTIV+ memory tier — primitives
+
+The tier is mostly system architecture; its silicon primitives are the cache SSD controller's, its policy primitives are middleware data structures.
+
+- Tier directory / tag store (VRAM-DRAM-flash residency): Middleware metadata tracking which experts, weights and KV blocks live in which tier; lookup on every spill/recall. Structure and size not published.
+
+- KV-token cache with prefix indexing: Evicted KV tokens stored on flash keyed for reuse across prompts; recall replaces recompute. Index geometry and hit rates not published.
+
+- MoE expert placement scheduler: Decides which experts stay resident vs spill to flash based on routing frequency; misprediction costs a flash read at Gen5 bandwidth. Policy parameters not published.
+
+- DMA/prefetch engines (SSD to GPU/DRAM): Bulk movement of recalled experts/KV over PCIe Gen5 x4 (about 14 GB/s class on E28); prefetch hides part of flash latency when access is predictable.
+
+- Write-endurance counters and wear levelling (cache SSD): Spill traffic is write-heavy; the cache SSD's FTL counters and GC determine how long the tier survives. Endurance rating for aiDAPTIVCache spill duty not published in sources read.
+
+- Compression/quantisation datapath (if any): Not documented in sources read; whether spilled tensors are compressed before flash write is unpublished and not assumed here.
+
+- Queueing between inference runtime and middleware: aiDAPTIVLink queues recall requests against compute so the GPU stalls only on true misses; depths and scheduling not published.
+
+- ECC/CRC protection on spilled state: Recalled KV/weights must be bit-exact; protection rides the SSD's LDPC plus end-to-end checks. Additional checksumming above the drive is not documented.
+
+aiDAPTIV+ is a middleware-plus-SSD system; most governing parameters are unpublished, so primitives are named by role with claims attributed to Phison lab testing.
+
+**Down to the gates (Level-4)**
+
+#### CoXProcessor + LDPC engine — down to the gates
+
+Phison publishes no gate-level structure for its controllers; the constructions below are textbook-standard for each primitive, labelled as such, not facts about Phison silicon.
+
+- Channel FIFO: Textbook-standard: register/SRAM array plus write/read pointer counters (binary or Gray-code) and full/empty comparators (XNOR/AND trees); dual-clock variants synchronise pointers through two-flop synchronisers.
+
+- LDPC check-node update: Textbook-standard: min-sum units built from comparator trees, sign XORs and adder/subtractor trees (full adders = XOR/AND/OR gates); variable-node updates are saturating adder trees over SRAM-held messages.
+
+- CoXProcessor sequencer FSM: Textbook-standard: state register (D flip-flops, each two cross-coupled latch stages, about 20-28 transistors in standard cells), next-state combinational logic (NAND/NOR trees), output decode via muxes.
+
+- SRAM mapping cache: Textbook-standard: 6T SRAM cells (cross-coupled inverters plus two access transistors), row decoder (predecode NAND/NOR trees), column muxes (transmission gates, 2 transistors per leg), sense amplifiers (cross-coupled inverter pairs).
+
+- Crossbar muxes and arbiters: Textbook-standard: per-output mux trees of transmission gates or NAND/NOR stages; round-robin/priority arbiters from priority-encoder gate trees plus grant-mask registers.
+
+- AES round datapath: Textbook-standard: S-boxes as composite-field XOR/AND gate networks or ROM, MixColumns as XOR trees, key-schedule registers; CRC as LFSR XOR feedback networks.
+
+- Counters and comparators: Textbook-standard: incrementers as half/full-adder chains, threshold comparators as subtractor-plus-sign or magnitude-comparator gate trees feeding interrupt/refresh FSMs.
+
+- Safety watchdog/monitor: Textbook-standard: free-running counter plus window comparators, duplicated logic with XOR mismatch detectors, safe-state output gating; ASIL-B diagnostic coverage is a design/verification property, not a gate count.
+
+All gate/transistor constructions above are textbook-standard; Phison-specific implementation (cell library, redundancy scheme, LDPC schedule) is unpublished.
+
+#### aiDAPTIV+ tier — down to the gates
+
+The middleware tier bottoms out in the cache SSD's controller and NAND array; constructions are textbook-standard, not Phison-published structure.
+
+- NAND flash cell (QLC/TLC storage of spilled state): Textbook-standard: charge-trap/floating-gate transistor per cell storing 3-4 bits as threshold-voltage levels, sensed by page buffers (latch arrays) and reference-voltage comparators; program/erase via charge pumps and high-voltage pass transistors.
+
+- Page buffer / sense latches: Textbook-standard: per-bitline latch pairs (cross-coupled inverters) with transfer gates, doubling as data cache between array and channel I/O muxes.
+
+- PCIe Gen5 PHY/PCS (recall path): Textbook-standard: SerDes with CDR PLL, equalisation FIR taps (adder trees), 128b/130b codec LFSRs; the 14 GB/s-class link is the tier's hard bandwidth ceiling.
+
+- DRAM tier interface: Textbook-standard: DDR/LPDDR PHY with DLL/PLL clocking, write-levelling delay lines (inverter chains with mux taps), ECC check-bit XOR trees where fitted.
+
+- Directory/tag lookup: Textbook-standard if in hardware: CAM cells (SRAM cell plus XOR match logic on a matchline) or hashed SRAM tables with comparator trees; aiDAPTIVLink directory implementation is unpublished and likely software.
+
+- DMA descriptor FIFOs: Textbook-standard: SRAM ring buffers with head/tail pointer counters and full/empty comparators, doorbell registers as flip-flop banks with edge detectors.
+
+- Wear counters in FTL: Textbook-standard: non-volatile counter storage in NAND system blocks, incremented via adder chains, compared against thresholds by magnitude comparators.
+
+- Power/clock gating for idle tiers: Textbook-standard: header/footer sleep transistors gating controller blocks, clock-gating cells (latch plus AND) — the mechanism behind sub-2.3 W active claims is process plus architecture, unpublished in detail.
+
+Gate-level content is textbook-standard construction of the named primitives; Phison publishes no transistor-level design data.
+
+**Key numbers**
+
+- Founded November 8, 2000 in Hsinchu, Taiwan (incorporation per audited financial statements); HQ No.1 Qunyi Rd., Zhunan, Miaoli; Taipei Exchange listing December 6, 2004, ticker 8299; founder/CEO K.S. Pua
+
+- 2025 consolidated revenue NT$72.664 billion (+23.3% Y/Y), net profit after tax about NT$8.7 billion, EPS NT$41.98 (2025 annual report)
+
+- E26 (PS5026-E26): PCIe Gen5 x4 NVMe 2.0, TSMC 12 nm, 8 channels/32 CE to 2400 MT/s, 2x Cortex-R5 + 3x CoXProcessor, DDR4/LPDDR4 32-bit 3200 Mbps; sequential figures disputed by revision (12/11 GB/s early spec vs 14/12 GB/s later brochure)
+
+- E28 (PS5028-E28): TSMC 6 nm flagship Gen5 x4 NVMe 2.0, 8-channel with DRAM cache, 14.5 GB/s read/write at CES 2025 vs 14.9/14 GB/s at CES 2026 (disputed/revised), 8 TB capacity in 2026
+
+- E31T (PS5031-E31T): 7 nm DRAM-less Gen5, first DRAM-less Gen5 controller over 10 GB/s per Phison (10.5 GB/s max in 2023 release; 14 GB/s claimed in 2023 annual report — disputed); Crucial P510 debut 11,000/9,500 MB/s
+
+- E37T (2026): DRAM-less 4-channel Gen5 x4 NVMe 2.0, NAND to 4800 MT/s, up to 14.7/13.0 GB/s, 2,000K 4K random IOPS, active power under 2.3 W
+
+- Gen4 line: E18 (PS5018-E18) 12 nm, 7 GB/s read/write class; E21T DRAM-less 4-channel to 1600 MT/s, 5,000/4,800 MB/s, 4th-generation LDPC + RAID ECC; E27T DRAM-less to 7400 MB/s class (part number PS5027 vs PS5025 in different annual reports — disputed)
+
+- Pascari enterprise: D205V 122.88 TB Gen5, 14,600/3,200 MB/s, 3,000K random-read IOPS, 0.3 DWPD; D206V up to 245.76 TB U.2, 14 GB/s read; X201/D201 14.5/12 GB/s, 3300K/1050K IOPS
+
+- Automotive/embedded: PS5022 PCIe Gen4x4 first SSD controller ISO 26262 ASIL-B compliant (2025, in Micron 4150AT quad-port SSD); UFS 4.1 PS8361/PS8363, UFS 3.1 PS8329 22 nm; automotive controller share over 40% claimed
+
+- aiDAPTIV+: 120B MoE with 32 GB DRAM vs 96 GB traditional (Phison testing); KV-token reuse claimed 10x faster inference response; 70B fine-tune on iGPU notebook claimed; X3 Gen6 target 28 GB/s, 6.8M IOPS (in development)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) CoXProcessor hardening of repetitive FTL firmware beside Arm cores, keeping merchant controllers at Gen5 line rate per watt; (2) vendor-agnostic turnkey/customised (IMAGIN+) controllers plus complete modules/drives, so one design serves many NAND sources and form factors; (3) DRAM-less-first cost engineering (E21T/E27T/E31T/E37T) pushing flagship-class sequential speeds into mainstream and handheld sockets; (4) aiDAPTIV+ flash-as-memory tiering and Pascari ultra-capacity enterprise drives, moving value from interface speed to memory-hierarchy placement; (5) automotive functional-safety certification (ASIL-B) as a moat. Limits and tradeoffs: Phison owns no NAND fab, so module/drive revenue rides NAND pricing cycles (2025 revenue mix is module-heavy per secondary reporting of the annual report); aiDAPTIV+ bandwidth is flash-class, not DRAM-class, and its headline multipliers are vendor lab claims without published conditions; sustained-write performance still collapses to QLC folding rates once SLC cache exhausts; enterprise credibility is younger than NAND makers' in-house lines; and governance history (founder's 2021 securities conviction and board removal reported secondarily) is a real overhang the entry records as unverifiable from primary sources read. Lineage: USB pen-drive controller (2000) to SD/eMMC/UFS, SATA, PCIe Gen3/Gen4 (E12/E16/E18), Gen5 (E26/E28/E31T/E37T), Pascari enterprise and aiDAPTIV+, with Gen6 X3 and computational storage announced; the merchant-controller rival and mirror is Silicon Motion, the in-house rivals are the NAND makers themselves.
+
+**Honesty / disputes**
+
+Honesty/disputes: Phison's own sources disagree in places and both values are kept — E26 sequential 12/11 GB/s (early spec) vs 14/12 GB/s (later brochure) and capacity 32 TB (spec) vs 4 TB (2022 annual report); E28 14.5/14.5 GB/s (CES 2025) vs 14.9/14 GB/s (CES 2026); E31T 10.5 GB/s (2023 release) vs 14 GB/s (2023 annual report); E27T part number PS5027 vs PS5025 across annual reports; employees more than 3,500 (About page) vs more than 5,000 (2026 releases), patents more than 2,000 vs nearly 2,000, SSD share nearly one in four vs more than one in five / exceeds 20%. D206V random-read figure is printed as 2,625K million IOPS in the release, read here as 2,625K IOPS. aiDAPTIV+ multipliers (10x, 102x, 90% cost) are Phison internal/lab claims with unpublished conditions. SC26 Gen6/computational-storage/Mixed Media items carry Phison's still-in-development disclaimer. Founder legal/governance details and 2025 revenue-mix percentages are secondary-only in sources read and marked unverifiable. LDPC generation for E26, CoXProcessor internals, queue depths and all gate-level structure are unpublished; L4 is textbook-standard construction, labelled as such.
+
+**Fact records**
+
+65 fact records appended to fact-records.json in the same run ({'disputed': 9, 'verified': 51, 'unverifiable': 5}); disputed items kept with both values; aiDAPTIV+ multipliers are Phison lab claims; SC26 items in development per Phison disclaimer
+
+### OmniVision — CMOS Image Sensor House: PureCel Plus-S, TheiaCel LOFIC HDR, Nyxel NIR and Automotive/Mobile Sensors (founded 1995; 2025 group revenue RMB28.855 billion)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+OmniVision is the fabless CMOS image sensor (CIS) house founded in 1995, headquartered in Santa Clara with its parent now OmniVision Integrated Circuits Group (formerly Will Semiconductor, which acquired OmniVision Technologies in 2019 and renamed itself in June 2025; A-shares 603501 in Shanghai, H-shares listed in Hong Kong in January 2026). Group revenue in 2025 was RMB28.855 billion, up 12.14% year over year, of which semiconductor design was RMB23.800 billion. Architecturally OmniVision matters as the merchant CIS alternative to Sony and Samsung: it does not win by owning the phone, it wins inside the pixel — OmniBSI backside illumination, PureCel and PureCel Plus-S stacked-die pixels with buried colour filter array and deep trench isolation, dual conversion gain (DCG) and TheiaCel lateral-overflow (LOFIC) single-exposure HDR, Nyxel near-infrared quantum efficiency, and automotive sensors that combine 140 dB HDR with LED flicker mitigation on-chip. The same pixel platforms span 0.61 micron 50MP phone sensors, 2.1 micron automotive front-view sensors and the 0.575 mm OV6948 medical sensor that held the Guinness record for smallest commercially available image sensor. Added: 2026-12-29.
+
+Why it matters: every camera system is bounded first by photons, not by logic. As pixels shrank below one micron for phone resolution, and as automotive cameras were asked to read a dark road and a bright LED sign in the same frame without flicker, the bottleneck moved into the pixel's full-well capacity, crosstalk and conversion gain. OmniVision's answer, repeated across mobile, automotive, surveillance and medical parts, is to engineer the pixel and the charge path rather than only the downstream ISP: isolate each photodiode with trenches, bury the colour filter, stack the logic underneath, give the pixel two conversion gains and an overflow capacitor, and combine HDR on the sensor die so the host receives one usable stream. That is a different trade from a host-ISP-centric design — more analogue complexity and calibration on the sensor, less multi-exposure motion artefact and host bandwidth downstream.
+
+**Building blocks**
+
+- PureCel Plus pixel (BCFA + DTI + CMG): Backside-illuminated photodiode with buried colour filter array for angular tolerance, deep trench isolation walls inside the silicon to cut pixel/colour crosstalk, and composite metal grid walls above the surface to raise sensitivity. This is where photons are won or lost.
+
+- Stacked-die split (PureCel Plus-S): Pixel array die bonded to a logic die carrying readout and ISP, separating imaging from processing so each die can be optimised and the footprint shrinks versus non-stacked sensors. Enables HALE, remosaic and HDR combination on-sensor.
+
+- DCG + TheiaCel LOFIC HDR charge path: Dual conversion gain reads one exposure at two floating-diffusion capacitances (82 dB on first exposure claimed for OX08B40); TheiaCel adds a lateral overflow integration capacitor that stores saturating charge, extending single-exposure HDR and LED flicker mitigation without staggered multi-exposure motion artefacts.
+
+- Column readout and ADC bank: Row select, correlated double/multiple sampling, programmable analogue gain and column-parallel digitisation. OmniVision publishes modes and gains (e.g. CMS, high gain) but not ADC topology, column count or conversion timing in the sources read.
+
+- On-chip ISP and HALE combination: Defect-pixel correction, automatic black-level correction, lens shading, HDR combination (automotive HALE engine merges HDR and LFM), PWL compression from 24-bit combined HDR to transport widths, and denoise/defringe where fitted.
+
+- QPD autofocus, binning and remosaic: Quad phase detection gives 2x2 PDAF across the whole array (H/V QPD on OV50H, 100% coverage claimed); 4-cell binning trades resolution for 4x sensitivity; on-chip remosaic converts QPD colour patterns back to full Bayer / 8K output.
+
+- Nyxel near-infrared front end: Thick-silicon pixel architecture plus wafer surface-texture management and extended DTI, raising QE at 850/940 nm (Nyxel2: 70%/50% claimed) so surveillance, in-cabin and machine-vision cameras need fewer IR LEDs.
+
+- Interface, safety and package: MIPI CSI-2 DPHY/CPHY output, SCCB register control, OTP calibration, PLLs, frame sync, ASIL C hardware metrics and link cybersecurity on automotive parts, AEC-Q100 qualification, a-CSP and CameraCubeChip wafer-level packages.
+
+**The piece that makes it special**
+
+The piece that makes OmniVision special is in-pixel HDR: instead of taking several exposures at different times and merging them in the host (staggered HDR, with motion artefacts), OmniVision stores the scene's dynamic range inside the pixel during one exposure — two conversion gains for the same charge, plus a lateral overflow capacitor for charge that would clip — and combines it on the stacked logic die. Paired with PureCel Plus light management (buried colour filter, trench isolation, metal grid), the sensor itself, not the host ISP, is where low-light sensitivity, colour crosstalk, chief-ray-angle tolerance and LED flicker are decided. That is why the same platform can claim 140 dB automotive HDR with flicker mitigation and 110 dB single-exposure phone HDR: the mechanism is charge storage, not exposure bracketing. The cost is analogue complexity that must be calibrated per part and whose headline numbers are vendor-measured.
+
+**The architecture**
+
+The architecture is a stacked, column-parallel imaging pipeline. Light enters through microlens, CMG grid and buried colour filter into the backside-illuminated photodiode; DTI walls keep oblique rays and diffusing carriers from leaking into neighbours, which is what buys chief-ray-angle tolerance for thin, low-F-number phone modules. During exposure, charge integrates in the photodiode; in TheiaCel parts, excess charge spills laterally into the LOFIC instead of clipping, and DCG reads the same charge at high and low conversion gain, so one exposure yields a high-gain low-light signal and a low-gain highlight signal. Rows are selected in rolling-shutter order (global-shutter variants exist for machine vision and in-cabin sensing), sampled with correlated double/multiple sampling to cancel reset noise, amplified, digitised column-parallel, then corrected and combined in the logic die: black level, defect pixels, HDR/HALE combination, PWL compression from up to 24-bit combined HDR down to 12-20 bit transport, remosaic of QPD colour patterns to Bayer, and binning. Output leaves over MIPI CSI-2 with embedded safety/cybersecurity where fitted; the host SoC still does final demosaic, tone mapping and perception. Nyxel parts change the front end rather than the pipeline: thicker silicon, managed wafer surface texture and extended DTI raise near-infrared quantum efficiency at 850/940 nm so fewer IR LEDs are needed. Limits are the mirror of the strengths: analogue pixel tricks are process-specific and calibration-heavy, vendor performance claims (best-in-class, industry-leading) are rarely independently reproduced in the sources read, and OmniVision publishes far less readout/ADC detail than its pixel marketing.
+
+**How work flows through it**
+
+- 1. Photons in: Lens focuses the scene onto microlenses; CMG grid and buried colour filter steer light into the correct backside-illuminated photodiode while DTI walls block oblique rays from neighbours.
+
+- 2. Integration with overflow: Charge integrates in the pinned photodiode during the exposure; in TheiaCel pixels, excess charge spills into the LOFIC instead of saturating, preserving highlight and LED detail in the same exposure.
+
+- 3. Dual-gain readout: Rows are read in rolling-shutter order; the floating diffusion is sampled at high and low conversion gain (DCG) with correlated double/multiple sampling to cancel reset noise, then amplified and digitised column-parallel.
+
+- 4. On-sensor combination: The logic die corrects black level and defect pixels, combines DCG/LOFIC channels (HALE in automotive parts) into a wide-dynamic-range linear image, and PWL-compresses it for transport.
+
+- 5. Autofocus and binning: QPD phase data is extracted for autofocus; 4-cell binning or remosaic selects between low-light 12.5MP, full 50MP Bayer, crop zoom and video modes without changing optics.
+
+- 6. MIPI output to host: Frames leave over MIPI CSI-2 (with ASIL/cybersecurity metadata on automotive parts) to the host SoC, which demosaics, tone-maps and runs perception or photography pipelines.
+
+**Inside the signature blocks (Level-2)**
+
+#### PureCel Plus-S stacked pixel die + logic die
+
+**Internal organisation:** Two bonded dies: the sensor die carries the BSI photodiode array with BCFA, DTI and CMG optics and in-pixel charge handling (transfer gate, floating diffusion, DCG capacitance switch, LOFIC in TheiaCel parts); the logic die carries column readout support, ADC interface, ISP/HALE combination, remosaic, OTP, PLLs and MIPI PHY. OmniVision states the split separates the imaging sensor array from the processing pipeline; it does not publish die process nodes, bond pitch, TSV/hybrid-bond details or column ADC topology in the sources read, so those internals are not asserted here.
+
+**Trace:** A 940 nm or visible photon passes microlens, CMG and buried colour filter into its photodiode; DTI walls keep it from generating signal in a neighbour. Charge integration: Photoelectrons collect in the pinned photodiode for the programmed exposure; overflow charge is diverted to the LOFIC in TheiaCel pixels rather than blooming or clipping. Transfer and dual gain: The transfer gate moves charge to the floating diffusion; the pixel is read at high conversion gain for shadows and low conversion gain for highlights from the same exposure. Column digitisation: Source-follower voltage is sampled (reset then signal, CMS where fitted), amplified and converted column-parallel; row timing is sequenced by the logic die. Combination and output: Logic-die ISP merges gains/channels, corrects defects and black level, remosaics QPD patterns if needed, PWL-compresses and streams over MIPI CSI-2.
+
+**Bottleneck relieved / created:** Relieves the classic CIS bottleneck — small pixels with tiny full-well capacity and severe crosstalk, and host-side multi-exposure HDR motion artefacts. Creates a new bottleneck in analogue calibration and stacked-die cost/yield: DCG/LOFIC channel matching, black-level stability over temperature (automotive parts specify -40 to +125 C junction) and bond/TSV yield now bound image quality and price.
+
+**Governing numbers:** Published: 1.0 micron Plus pixel claimed equal SNR to prior 1.12 micron; gen-2 +20% FWC, +12.5% sensitivity from CMG, SNR10 improved by 10 lux; OX08B40 2.1 micron, 3840x2160, 140 dB HDR, 82 dB first-exposure DCG, 743 mW at 4K36 4-capture; OV50H/K/R 1.2 micron 50MP 1/1.3 inch. Not published in sources read: FWC in electrons, read noise, ADC bits/topology, bond pitch, process nodes.
+
+**Sources:** OmniVision PureCel Plus technology page and Nov 2015 / Nov 2016 press releases; OX08B40 product page; OV50H Jan 2023 and OV50K40 Mar 2024 press releases (all read live).
+
+#### Automotive HDR/LFM readout chain (OX08B40 HALE to OX08D10 TheiaCel)
+
+**Internal organisation:** Front-view automotive chain: 2.1 micron PureCel Plus-S pixels with DCG, multi-capture sequencing (4-capture on OX08B40), on-chip HALE engine combining HDR and LED flicker mitigation, PWL compression to 20/16/14/12-bit or uncompanded 24-bit, ASIL C safety features, cybersecurity encryption and MIPI CSI-2 output. OX08D10 replaces part of the multi-capture burden with TheiaCel LOFIC + DCG, HDR4/HDR3 channel combinations and up to 4-lane MIPI at 45 fps. Exact HALE algorithm, capture timing and LFM pulse-width handling are not published in the sources read.
+
+**Trace:** A dark road, oncoming headlights and a pulsed LED sign/tail-light enter one frame; short LED pulses would alias against a short exposure and appear to flicker or vanish. Long + short capture: The sensor sequences captures so at least one integration window spans the LED pulse period while DCG preserves shadow detail; LOFIC in OX08D10 stores highlight charge in the same exposure. HALE combination: The HALE engine merges captures/channels, choosing per-pixel values that keep LED state truthful while retaining 140 dB-class dynamic range, then PWL-compresses for the link. Safety packaging: Frames are tagged with ASIL C diagnostics and cybersecurity protection consuming under 10% of sensor power (OX08B40 claim) before MIPI CSI-2 transmission. Host perception: The ADAS SoC receives one HDR LFM stream at 36-45 fps for detection to a claimed 200 m HDR range (OX08D10), instead of raw multi-exposure brackets.
+
+**Bottleneck relieved / created:** Relieves the ADAS bottleneck of reading pulsed LEDs truthfully without sacrificing dynamic range or adding motion artefacts. Creates power, bandwidth and validation bottlenecks: multi-capture 4K at 36-45 fps costs roughly 0.74-0.88 W at the sensor, 24-bit HDR streams stress the MIPI link (hence PWL), and ASIL/cybersecurity evidence must hold over -40 to +125 C.
+
+**Governing numbers:** Published: OX08B40 140 dB HDR, 82 dB DCG first exposure, 3840x2160 at 36 fps 4-capture, 634 mW typical 3-capture / 743 mW 4-capture, output 20/16/14/12-bit PWL and 24-bit uncompanded, ASIL C, AEC-Q100 Grade 2 planned; OX08D10 45 fps, 880 mW at 45 fps / 742 mW at 36 fps, LFM dynamic range 3.3x and total nearly 3x vs predecessor, HDR to 200 m claimed, 50% smaller than class claimed. Optical format for OX08B40 is disputed (see honesty section).
+
+**Sources:** OX08B40 product page and product brief; CES 2022 and NVIDIA DRIVE press releases; OX08D10 Business Wire Sep 2023 / Mar 2024 releases and product brief v1.1 (read live).
+
+**Down to the primitives (Level-3)**
+
+#### PureCel Plus-S stacked pixel — primitives
+
+Primitives in the stacked pixel/readout path; parameters only where OmniVision publishes them, otherwise unpublished.
+
+- Photodiode + transfer gate (analogue leaf): Integrates photocharge and transfers it to the floating diffusion; pixel pitches published (0.61-2.1 micron by part), photodiode geometry and FWC in electrons not published in sources read.
+
+- LOFIC overflow capacitor (analogue leaf): Stores charge that would saturate the photodiode in TheiaCel pixels, extending single-exposure HDR; capacitance and overflow threshold not published.
+
+- DCG capacitance switch (mux): Selects high/low conversion gain by switching floating-diffusion capacitance; resulting 82 dB first-exposure range claimed for OX08B40, capacitance values unpublished.
+
+- Source follower + row-select mux: Buffers floating-diffusion voltage onto the column line; row decoder selects one row at a time in rolling shutter. Transistor sizing unpublished.
+
+- Correlated sampling capacitor / CMS accumulator: Subtracts reset from signal samples (multiple sampling in OV50K40) to cancel reset noise; sample count and capacitor size unpublished.
+
+- Column ADC bank: Digitises column voltages in parallel; output widths published (12-24 bit HDR paths), ADC topology (ramp/SAR), bits per conversion and column count unpublished in sources read.
+
+- Line FIFO / SRAM line buffers: Hold rows for defect correction, HDR combination and remosaic in the logic die; depths and widths unpublished.
+
+- MIPI CSI-2 serializer + PLL: Packetises pixel streams onto DPHY/CPHY lanes (up to 4 lanes on OX08D10); lane rates not stated in sources read.
+
+Analogue primitives (photodiode, LOFIC, source follower, sampling capacitors) do not decompose into logic gates; see Level-4 honesty note. Digital depths/widths beyond published output formats are not invented.
+
+#### Automotive HDR/LFM chain — primitives
+
+Primitives in the HALE/TheiaCel combination and safety path.
+
+- Exposure sequencer FSM: Sequences multi-capture timing and LFM windows so LED pulses are sampled truthfully; state timing and pulse-width range unpublished.
+
+- Channel combiner (adder tree + comparators): Merges DCG/LOFIC/capture channels per pixel, selecting/blending by signal level; HALE weights and thresholds unpublished.
+
+- PWL compressor (LUT + mux): Piecewise-linear maps up to 24-bit combined HDR to 20/16/14/12-bit transport; breakpoints unpublished.
+
+- Defect-pixel CAM / OTP table: Stores factory defect coordinates from OTP memory and interpolates replacements; table size unpublished.
+
+- Black-level feedback counter/accumulator: Tracks optical-black pixels and servos the black level over temperature; loop parameters unpublished.
+
+- ROI window counters: Programmable region-of-interest readout for moving objects (OX08B40); window count unpublished.
+
+- Cybersecurity cipher engine: Encrypts/authenticates the camera link, claimed under 10% of sensor power on OX08B40; algorithm details beyond MIPI CSE 2.0 compliance (OX08D10) unpublished.
+
+- Frame-sync + GPIO synchronizers: Aligns exposure across cameras and host triggers; jitter/latency unpublished.
+
+HALE is named and its inputs/outputs published, but its internal algorithm is proprietary; primitives above name the necessary functions by role, not a disclosed netlist.
+
+**Down to the gates (Level-4)**
+
+#### PureCel Plus-S stacked pixel — down to the gates
+
+Gate/transistor decomposition; generic textbook construction labelled as such, never as an OmniVision-specific fact. Analogue leaves stop at device level.
+
+- Pinned photodiode (analogue leaf, stops here): A buried n-type region under a p-type pinning layer in silicon; charge storage is device physics, not gates. Textbook-standard description; OmniVision doping/geometry unpublished.
+
+- Transfer/reset/select transistors: Single MOS pass/switch transistors (textbook 4T active pixel: transfer, reset, source follower, row select); DCG adds a capacitance-switch transistor. Sizes unpublished.
+
+- Source follower: One NMOS/PMOS follower transistor with column current-source load (textbook-standard); gain/noise set by sizing and bias, unpublished for these parts.
+
+- Row decoder (priority/NAND tree): Textbook: address predecode NAND gates plus final AND drivers select one row line; a NAND2 is 4 transistors. OmniVision decoder structure unpublished.
+
+- Sampling switch + capacitor: Transmission gate (2 transistors per leg, textbook) onto a hold capacitor for correlated double sampling; charge injection cancellation is analogue design, not logic.
+
+- Column ADC comparator (analogue leaf): Differential-pair comparator with latch (textbook: input pair, current mirror load, cross-coupled latch) if ramp/SAR; OmniVision topology unpublished, so no specific claim.
+
+- Line-buffer SRAM: Textbook 6T SRAM cells (cross-coupled inverters + 2 access transistors) with row decoder, column muxes and sense amplifiers; bank organisation unpublished.
+
+- Digital ISP gates: Textbook standard cells: NAND2 4T, NOR2 4T, inverter 2T, D flip-flop roughly 20-28T from two latch stages; adders from full adders (two half adders, XOR/AND/OR). Cell library unpublished.
+
+The transistor is the floor for digital primitives; photodiode, LOFIC capacitor, source follower and comparator are analogue leaves whose behaviour is set by device sizing/bias, honestly not gate-decomposable.
+
+#### Automotive HDR/LFM chain — down to the gates
+
+Digital combination/safety logic decomposes to standard gates; exposure timing bottoms out in counters and comparators.
+
+- Exposure FSM: Textbook: D flip-flops (two cross-coupled latch stages each) plus NAND/NOR next-state logic; OmniVision state encoding unpublished.
+
+- Channel-select comparators: Digital magnitude comparators from XOR/AND/OR trees (textbook) decide DCG/LOFIC channel blending thresholds; thresholds unpublished.
+
+- Adder tree combiner: Full adders (XOR sum, AND/OR carry, textbook) chained into multi-bit adders for weighted HDR combination; widths beyond 24-bit output unpublished.
+
+- PWL LUT SRAM/ROM: Textbook 6T SRAM or mask ROM cells with decoder and output muxes (transmission-gate legs, 2T each); table contents unpublished.
+
+- OTP defect table: One-time-programmable fuse/antifuse cells (device-level leaf) read through sense amplifiers into SRAM; capacity unpublished.
+
+- Cipher engine: Textbook: XOR gates, S-box LUTs and shift registers (DFF chains) for stream/block ciphers; OmniVision algorithm instantiation unpublished beyond standard compliance claims.
+
+- MIPI serializer: Shift-register DFF chains plus differential output drivers (transistor pairs, analogue leaf at the pad); lane rate unpublished in sources read.
+
+- Clock PLL (analogue leaf): Phase detector, charge pump, loop filter and VCO are analogue/mixed-signal leaves; only digital divider counters (DFF + NAND feedback, textbook) decompose to gates.
+
+All gate counts above are textbook-standard constructions, not measured OmniVision silicon; no process node or cell library is claimed for these parts.
+
+**Key numbers**
+
+- Founded 1995; NASDAQ IPO 2000; privatised 2016; acquired by Will Semiconductor 2019; parent renamed OmniVision Integrated Circuits Group June 11, 2025; HQ Santa Clara, parent Shanghai (603501 A-shares, H-shares listed Jan 12, 2026)
+
+- 2025 group revenue RMB28.855 billion (+12.14% Y/Y); semiconductor design RMB23.800 billion (+9.98%); R&D RMB3.680 billion, 15.46% of semiconductor design revenue (2025 annual report)
+
+- PureCel launched 2013; PureCel Plus/Plus-S Nov 2015 (BCFA + DTI, stacked die separates array from processing pipeline); 1.0 micron Plus pixel claimed same SNR as prior 1.12 micron
+
+- PureCel Plus gen-2 (Nov 2016): +20% full-well capacity, CMG structure +12.5% sensitivity, improved DTI improves SNR10 by 10 lux (vendor figures)
+
+- Nyxel (2017): up to 3x QE at 850 nm and 5x at 940 nm vs legacy; Nyxel2 (2020): 50% QE at 940 nm, 70% at 850 nm on a 2.9 micron pixel (vendor figures)
+
+- OX08B40 automotive: 8.3MP 3840x2160, 2.1 micron PureCel Plus-S, 140 dB HDR, LED flicker mitigation via HALE, DCG 82 dB on first exposure, 4-capture 36 fps, ASIL C, 743 mW typical at 4K36 4 captures; optical format disputed 1/1.73 inch (product page) vs 1/2.5 inch (CES 2022 release)
+
+- OX08D10 automotive TheiaCel: 8MP, 2.1 micron, LOFIC + DCG, HDR capture to 200 m claimed, 45 fps at 3840x2160, up to 4-lane MIPI CSI-2, LFM dynamic range 3.3x and total dynamic range nearly 3x vs non-LOFIC predecessor, 880 mW at 45 fps (product brief)
+
+- OV50H mobile (2023): 50MP, 1.2 micron, 1/1.3 inch, DCG, 12.5MP at 120 fps, HDR at 60 fps, first H/V QPD, 100+ dB HDR mode claimed, 8K on-chip remosaic
+
+- OV50K40 (2024) first smartphone TheiaCel: 50MP 1.2 micron 1/1.3 inch, single-exposure HDR, CMS, 12.5MP 120 fps / 60 fps HDR; OV50R (2025): up to 110 dB single-exposure HDR, 4K three-channel HDR 60 fps, about 20% lower power than OV50K
+
+- OV6948 medical: 0.575 x 0.575 x 0.232 mm, 1/36 inch, 200x200 at 30 fps, 1000 mV/lux-sec, 4-pin analogue output to 4 m; Guinness smallest commercially available image sensor (2019); OVM6948 CameraCubeChip module 0.65 x 0.65 mm, 1.158 mm z-height
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) PureCel Plus light management — buried colour filter, trench isolation and metal grid so small pixels keep sensitivity and angular tolerance; (2) stacked-die separation of pixel array from processing, putting HDR combination, remosaic and safety on the sensor; (3) in-pixel single-exposure HDR via DCG plus TheiaCel LOFIC, attacking LED flicker and motion artefacts at charge level; (4) Nyxel thick-silicon NIR QE and extreme miniaturisation (OV6948/CameraCubeChip) at the other end of the catalogue. Limits and tradeoffs: headline dynamic-range and QE numbers are vendor-measured with undisclosed test conditions; analogue pixel complexity raises calibration, temperature-compensation and yield burden; stacked dies and automotive qualification cost more than plain sensors; readout/ADC internals are largely unpublished, so independent architectural comparison with Sony/Samsung is limited. Lineage: founded 1995, first mobile CIS 2002, OmniBSI backside illumination launched 2008 (some company material says first commercialised 2007 — disputed), PureCel 2013, PureCel Plus 2015, Nyxel 2017, privatised 2016, acquired by Will Semiconductor 2019, TheiaCel automotive 2023 and smartphone 2024, parent renamed OmniVision Group 2025. One-line summary: OmniVision wins cameras inside the pixel — isolating, stacking and storing charge so one exposure carries the scene.
+
+**Honesty / disputes**
+
+Honesty / disputes: OX08B40 optical format is stated as 1/1.73 inch on the current product page and product brief image area, but the CES 2022 press release says 1/2.5-inch; both are recorded, neither silently chosen, and the entry flags the conflict wherever the format matters. Resolution is marketed as both 8MP and 8.3MP for the same 3840x2160 array. OmniBSI timing is 2008 launch on the About timeline versus first commercialised in 2007 in other company material. Group revenue RMB28.855 billion is the whole OmniVision Integrated Circuits Group (including distribution), not CIS alone; semiconductor design revenue RMB23.800 billion is the closer design figure, and neither is OmniVision Technologies standalone. Best-in-class / industry-leading / first claims are vendor claims recorded as such. ADC topology, process nodes, FWC electrons, read noise, HALE algorithm and LOFIC capacitance are not published in the sources read and are not asserted. aNyra/event-based products were searched and no primary OmniVision product source was found, so no aNyra claim is made.
+
+**Fact records**
+
+62 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 56, 'unverifiable': 3}); primary sources: OmniVision About/PureCel Plus/OX08B40/OV6948 pages, PureCel Plus 2015/2016, Nyxel/Nyxel2, OV50H/OV50K40/OV50R, OX08D10 releases and brief, 2025 annual report and HKEX filing; disputes on OX08B40 optical format and OmniBSI year recorded.
+
+### Himax Technologies — Display Driver/TDDI and WiseEye AI Sensing House: Automotive TDDI/LTDI, Local-Dimming Tcon, LCoS and Always-On Vision (founded 2001; 2025 revenue $832.2 million)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Himax Technologies (Nasdaq: HIMX) is the fabless display-imaging house founded in 2001 and headquartered in Tainan, Taiwan, with about 2,200 employees and 2,595 granted patents at the end of 2025. Revenue in 2025 was $832.2 million, down 8.2% year over year: large-panel drivers $90.7 million (10.9%), small and medium-sized drivers $575.1 million (69.1%) and non-driver products $166.4 million (20.0%). Architecturally Himax matters because it owns the silicon between the host processor and the glass: source/gate display driver ICs (DDIC), timing controllers (Tcon) with local dimming, in-cell Touch and Display Driver Integration (TDDI) that merges the touch controller into the display driver, Large TDDI (LTDI) that cascades many such chips across pillar-to-pillar automotive panels, OLED touch ICs, and — on the sensing side — WiseEye ultralow-power AI processors paired with always-on CMOS image sensors, plus LCoS microdisplays and wafer-level optics for AR glasses. Himax claims about 40% share in automotive DDIC and well over half in automotive TDDI, with cumulative automotive TDDI shipments well over 100 million units. Added: 2026-12-29.
+
+Why it matters: modern displays are not passive glass. A car cockpit panel must show HDR video, dim its backlight in thousands of zones, sense ten fingers through gloves, reject its own display noise, fail safe, and do it across a curved 44.8-inch pillar-to-pillar surface — while the host SoC only sends pixels. Himax's answer is to integrate upward from the panel: first drivers, then timing and local dimming, then touch into the same die (TDDI), then many TDDI chips cascaded as one logical controller (LTDI), so panel makers buy a synchronised display-plus-touch subsystem rather than stitching parts together. The same integration instinct drives WiseEye on the input side: instead of waking a large SoC to look at a camera feed, a tiny always-on sensor and a milliwatt AI processor watch continuously and wake the host only on a classified event — presence, a face, a gesture, a keyword. That trade — more analogue, mixed-signal and algorithm complexity at the edge of the panel or sensor, less host power, fewer chips and thinner bezels — is the Himax signature across both halves of the company.
+
+**Building blocks**
+
+- Source/gate DDIC core: Analogue column drivers, row gate drivers, gamma references and DC-DC power that turn digital pixel values into panel voltages for LCD, OLED and ePaper, from phones to 8K TVs and notebooks.
+
+- Timing controller with local dimming: Receives host video, generates panel timing, applies overdrive, demura, HDR and edge enhancement, and computes mini-LED backlight dimming zones (HX8880 series; HX8880-F demo up to 4,800 zones).
+
+- In-cell / on-cell touch sensing: Capacitive electrodes in or on the display stack, analogue front end, ADCs and touch DSP that must extract finger, glove, wet-finger, stylus and knob events from display noise (HX8530 SNR over 45 dB claimed).
+
+- TDDI and LTDI integration: Touch and display driving merged on one die and time-multiplexed on the panel (HX83195 quad cascade to 30 inches), then cascaded across many chips as one logical controller for pillar-to-pillar panels (HX83180 LTDI, up to 28 chips, 12Kx1K).
+
+- OLED driver and touch: AMOLED DDIC/Tcon plus on-cell touch for rigid, flexible and hybrid OLED, cascading to 50 inches at 240 Hz touch report rate, entering automotive and notebook mass production in 2024-2026.
+
+- WiseEye always-on AI sensing: Always-on CMOS sensor (HM01B0/HM0360) plus ultralow-power AI processor (WE1 ARC EM9D; WE2 dual Cortex-M55 + Ethos-U55) plus CNN algorithms, watching continuously at single-digit milliwatts and waking the host on classified events.
+
+- LCoS microdisplay and wafer-level optics: Front-lit liquid-crystal-on-silicon microdisplays (720x720, up to 350,000 nits claimed, 0.09 cc), diffractive WLO, 3D sensing, waveguides for AR glasses and WLO for co-packaged optics with FOCI.
+
+- Safety, EMC and panel package: ISO 26262 development, AEC-Q100 qualification, CISPR 25 Class 5 EMC, CRC/fail detection and OSD fallback in Tcons, COF/COG bonding to the glass; the qualification envelope that lets one chip own a safety-relevant cockpit display.
+
+**The piece that makes it special**
+
+The piece that makes Himax special is integration at the glass and at the sensor. TDDI puts the touch controller inside the display driver so one die, one panel interface and one synchronised timing plan own both showing and sensing — display and touch stop interfering because the same chip schedules them — and LTDI extends that idea sideways, cascading up to 28 such chips with distributed touch microprocessors so a 44.8-inch curved cockpit panel behaves as one seamless touch surface instead of tiled displays. WiseEye is the same move on the input side: sensor, milliwatt AI processor and CNN algorithm are sold as one always-on perceptual front end, so the host SoC sleeps until a person, face, gesture or keyword is classified. In both cases Himax absorbs analogue and algorithm complexity at the edge to save host power, board area and bezel — and in both cases the headline numbers (market share, touch SNR, brightness, milliwatt inference) are vendor-measured, with almost no published circuit internals behind them.
+
+**The architecture**
+
+The architecture is a panel-edge mixed-signal pipeline. Video arrives from the host SoC into a Tcon or directly into a TDDI over a high-speed serial link; the Tcon/TDDI buffers and retimes frames, applies overdrive/demura/HDR and computes local-dimming zones for the mini-LED backlight, then streams pixel data over point-to-point links to source drivers (in LTDI, cascaded across up to 28 chips for one seamless panel) while gate drivers scan rows and source DACs settle analogue column voltages each line time. In the blanking intervals the same in-cell electrodes are driven and sensed for touch: charge-transfer/ capacitance measurement, analogue filtering, ADC conversion and DSP classification produce touch coordinates, knob/button events and user-aware driver-versus-passenger discrimination, reported to the host at up to 240 Hz on OLED touch parts. Safety logic (CRC, fail detection, OSD fallback) watches the video path so critical information survives a host failure. WiseEye mirrors this at the sensor edge: the always-on sensor streams low-resolution frames to the AI processor, whose first power layer (motion/change detection accelerators on WE1; little Cortex-M55 on WE2) watches cheaply, waking the main DSP/NPU layer only on candidate events to run a CNN, then interrupting the host with a semantic event rather than raw video. LCoS parts close the loop for AR: a silicon backplane drives liquid crystal pixel-by-pixel under front illumination, colour-sequentially, into a waveguide. Limits mirror the strengths: Himax publishes almost no driver internals (source-channel counts, DAC resolution, touch AFE topology, process nodes), market-share and SNR/brightness figures are vendor claims, and revenue remains concentrated in cyclical panel demand with automotive over half of sales.
+
+**How work flows through it**
+
+- 1. Video in: Host SoC sends frames to the Tcon/TDDI over a high-speed link (eDP in the newest automotive TDDI, P2P from Tcon to drivers); safety CRC checks the stream.
+
+- 2. Enhance and dim: Tcon applies overdrive, demura, HDR and edge sharpness, and computes local-dimming zones for the mini-LED backlight so contrast rises while backlight power falls.
+
+- 3. Drive the panel: Pixel data fans out to source drivers (cascaded across LTDI chips on large panels); gate drivers scan rows while source DACs settle analogue column voltages line by line.
+
+- 4. Sense touch in the gaps: In blanking intervals the in-cell electrodes are excited and measured; the touch AFE, ADCs and DSP reject display noise and classify fingers, gloves, stylus, knobs and driver-vs-passenger touches.
+
+- 5. Report and protect: Touch coordinates report to the host (up to 240 Hz on HX8530); CRC, fail detection and OSD keep critical information visible if the host stream fails.
+
+- 6. Watch while asleep (WiseEye): In parallel products, the always-on sensor and WiseEye processor watch at single-digit milliwatts, run CNN classification on candidate events, and wake the host only with a semantic event.
+
+**Inside the signature blocks (Level-2)**
+
+#### Automotive TDDI/LTDI chain (HX83195 TDDI, HX83180 LTDI, HX8880 local-dimming Tcon)
+
+**Internal organisation:** One logical controller spread over one to 28 dies bonded to the glass (COF first generation, COG variant with more channels). Each TDDI die integrates source/gate driving, in-cell touch AFE and a touch microprocessor; LTDI uses a proprietary distributed touch microprocessor architecture so touch processing is partitioned across the cascade rather than centralised. The companion HX8880 Tcon sits upstream: P2P interface to drivers, overdrive, demura, local-dimming computation for thousands of mini-LED zones. Himax does not publish source-channel counts, DAC resolution, touch AFE topology, cascade link protocol or process node in the sources read, so those internals are not asserted here.
+
+**Trace:** A cockpit frame arrives at the Tcon/TDDI; CRC and fail detection validate it before it can reach the glass. Enhancement and dimming: Overdrive compensates liquid-crystal response, demura corrects luminance non-uniformity on curved panels, and local-dimming zones are computed from the frame histogram. Cascade distribution: Pixel and touch data are distributed across cascaded TDDI/LTDI chips, each owning a vertical slice of the panel, synchronised so the seam is invisible. Drive and sense interleaving: Rows are driven during active video; touch electrodes are excited and sampled in blanking, with the touch DSP filtering display-coupled noise. Touch report: Classified touches, knob rotations and button presses are reported to the host; user-aware logic separates driver from passenger touches.
+
+**Bottleneck relieved / created:** Relieves the cockpit bottleneck of stitching separate driver, touch and Tcon chips across a huge curved panel — bezel, interference, synchronisation and cost. Creates new bottlenecks in cascade synchronisation, analogue settling across long glass, EMC (CISPR 25 Class 5) and functional-safety evidence (ISO 26262, AEC-Q100) for a single supplier owning the whole display surface.
+
+**Governing numbers:** Published: LTDI cascade up to 28 chips, up to 12Kx1K, 35.6/44.8-inch panels in production; HX83195 quad cascade to 30 inches, 16-inch 3.2Kx2K first design; HX8880-E up to 7Kx1K, thousands of dimming zones, HX8880-F demo 4,800 zones; HX8530 SNR over 45 dB, 240 Hz, cascade 3 ICs to 50 inches. Not published: channel counts, DAC bits, touch report rate for TDDI parts, power per chip, process nodes.
+
+**Sources:** Himax LTDI mass-production release Oct 11, 2023; HX83195/HX8530 mass-production release Nov 18, 2024; HX8880-D/E release Dec 22, 2021; Q4/FY2025 results Feb 12, 2026 (all read live).
+
+#### WiseEye always-on sensing chain (HM01B0/HM0360 sensor, WE1 HX6537, WE2 HX6538)
+
+**Internal organisation:** Three-part total solution: always-on CMOS sensor, ultralow-power AI processor and CNN algorithm. WE1 (HX6537) is a 400 MHz ARC EM9D DSP with FPU, 2 MB SRAM and hardware image accelerators (change detection, subsampler, demosaic, HOG, JPEG) organised in power layers — layer-1 accelerators watch and wake the DSP layer only on candidate events, under a hardware state machine. WE2 (HX6538) moves to dual Arm Cortex-M55 (big 400 MHz, little 150 MHz) plus Ethos-U55 microNPU, DVFS, PUF identity and RSA/ECC secure boot, running TensorFlow Lite Micro/TVM models from on-chip SRAM without external DRAM. Sensor side: HM01B0 QVGA 3.6 um pixel under 2 mW at 30 fps with motion-detection interrupt and auto exposure/gain; HM0360 VGA in WE-I Plus modules.
+
+**Trace:** The sensor streams low-resolution frames continuously at sub-milliwatt to few-milliwatt power; motion detection raises an interrupt on change. Cheap first look: Layer-1 accelerators (WE1) or the little Cortex-M55 (WE2) pre-process and decide whether the scene deserves full inference. CNN inference: The main DSP/NPU layer wakes, runs the quantised CNN (person, face, gesture, keyword) from SRAM, then powers back down. Semantic wake-up: Only a classified event interrupts the host SoC — presence for an AI PC, a face for a lock, a keyword for an LLM front end — with metadata, not raw video. Housekeeping: Between events the processor handles battery, PIR/IR LED, lens and sensor control so the host stays off.
+
+**Bottleneck relieved / created:** Relieves the endpoint bottleneck that a camera plus host SoC cannot watch continuously on battery. Creates bottlenecks in model size (SRAM-resident, no DRAM), accuracy at QVGA/VGA resolution, and false-wake rate — every false positive spends host energy, so the classifier threshold is an energy decision.
+
+**Governing numbers:** Published: WE1 person detection under 5 mW average (2020) and 2.5 mW under 35 ms (2020 EVB); WE2 50 GOPS at 1-10 mW, about 1 mm2 die (Arm case study), 32x inference speed and 50x energy efficiency vs WE1 claimed; HM01B0 under 2 mW QVGA 30 fps, under 700 uW QQVGA; WiseGuard average below 0.1 mA, standby below 0.001 mA, detection to 10 m, up to five years battery claimed. Not published: SRAM size for WE2 in Himax releases read, TOPS/W at a named model, false-wake rates, process node.
+
+**Sources:** Himax WE-I Plus releases June 30 and Dec 3, 2020; HM01B0 release Jan 19, 2016; WiseEye2/Seeed release Jan 2, 2024; Arm WE2 case study; CES 2026 release Jan 2, 2026 (read live).
+
+**Down to the primitives (Level-3)**
+
+#### Automotive TDDI/LTDI chain — primitives
+
+Primitives in the drive-and-sense path; parameters only where Himax publishes them — most analogue parameters are not published.
+
+- Source-driver DAC array: One DAC per column channel converting pixel codes to analogue grey voltages; channel count and DAC resolution not published in sources read.
+
+- Gate-driver shift register: Row-scan sequencing, in the driver or panel gate-in-panel circuitry; stage count follows panel rows, not published per part.
+
+- Gamma reference ladder / buffers: Programmable grey-level references feeding source DACs; tap count and voltage range not published.
+
+- Touch analogue front end: Capacitance excitation, charge amplification and filtering for in-cell electrodes; topology not published, SNR over 45 dB claimed for HX8530.
+
+- Touch ADC bank: Digitises touch channels for the DSP; resolution and sample rate not published, report rate up to 240 Hz on HX8530.
+
+- Touch DSP / microprocessor: Filtering, baseline tracking, multi-finger classification, knob/button and user-aware discrimination; distributed across LTDI cascade chips.
+
+- Cascade link and synchronisation: Chip-to-chip distribution of pixel/touch data and timing across up to 28 LTDI or 4 TDDI chips; protocol not published.
+
+- Local-dimming engine + LED drivers: Zone histogram/brightness computation in HX8880 Tcon (up to 4,800 zones demo) driving mini-LED backlight channels; zone count is system-dependent.
+
+Analogue primitives (DAC, AFE, gamma buffers) dominate area and power in a TDDI but Himax publishes system-level claims (resolution, cascade count, SNR, zones) rather than circuit parameters; primitive roles above are architectural, parameters are flagged unpublished where they are.
+
+#### WiseEye sensing chain — primitives
+
+Primitives in the always-on watch path, from pixel to CNN.
+
+- CMOS pixel array + readout: HM01B0 320x320-class QVGA array, 3.6 um pixel, motion-detection circuit with interrupt, auto exposure/gain loop on sensor.
+
+- Change-detection accelerator: WE1 layer-1 hardware that flags frame differences cheaply so the DSP stays power-gated until something moves.
+
+- HOG / subsampler / demosaic accelerators: WE1 fixed-function pre-processing that shrinks vision work before the programmable DSP runs the model.
+
+- DSP / CPU cores: WE1 ARC EM9D at 400 MHz with XY local memories; WE2 dual Cortex-M55 big/little at 400/150 MHz splitting inference from always-on control.
+
+- MicroNPU MAC array: WE2 Ethos-U55 accelerating CNN convolution; 50 GOPS claimed, MAC count not stated in Himax releases read.
+
+- SRAM banks: WE1 2 MB internal SRAM (320 kB ICCM, 320 kB DCCM/XCCM/YCCM, 1472 kB system in product brief); holds model and activations, no external DRAM on WE2.
+
+- Power-management FSM + DVFS: Multi-layer power state machine waking layers on vision triggers; WE2 DVFS and integrated DC-DC for microampere-level sleep claimed.
+
+- Security primitives: TRNG, secure boot/OTA, PUF device identity and RSA/ECC engines on WE2; protects model and metadata output.
+
+WiseEye publishes more digital structure than the display side (cores, SRAM, accelerators) because it sells to developers; sensor pixel design, NPU MAC count and process node remain unpublished in the sources read.
+
+**Down to the gates (Level-4)**
+
+#### Automotive TDDI/LTDI chain — down to the gates
+
+Gate/transistor decomposition; generic textbook construction labelled as such, not Himax-published circuit facts. Analogue leaves are not gate-decomposable.
+
+- Source DAC (analogue leaf): Textbook: resistor-string or segmented current DAC with output buffer amplifier per channel; the buffer is a differential pair plus current mirrors — transistor-level analogue design, not gates. Himax DAC topology unpublished.
+
+- Gate shift register: Textbook: chain of D flip-flops (each about 20-28 transistors in a standard-cell library, two cross-coupled latch stages) with level shifters to panel gate voltages; high-voltage devices are analogue leaves.
+
+- Touch AFE (analogue leaf): Textbook: switched-capacitor charge amplifier, correlated sampling switches (transmission gates, 2 transistors per leg) and anti-alias filter; performance set by capacitor matching and noise, not gate count.
+
+- Touch ADC: Textbook: SAR ADC equals comparator (differential pair plus latch) plus capacitor DAC plus SAR FSM of flip-flops and NAND/NOR logic; Himax ADC type unpublished.
+
+- Touch DSP datapath: Textbook: multiplier array of full adders (each two half adders of XOR/AND/OR gates), adder tree, barrel shifter of mux trees, register file of SRAM cells or flip-flops.
+
+- Cascade link SerDes: Textbook: PLL (ring oscillator of inverter stages plus phase detector flip-flops), serializer mux tree, differential driver pair; analogue PHY leaf plus digital FIFO of flip-flops/SRAM.
+
+- Local-dimming computation: Textbook: histogram counters (flip-flop chains with adder incrementers), comparators (XOR plus priority encoder), SRAM zone tables of 6T cells with row decoder and sense amplifiers.
+
+- Safety CRC / fail detection: Textbook: LFSR of flip-flops with XOR feedback gates computing CRC per frame; comparator tree raises fail flag; OSD fallback is a mux selecting stored pattern over host video.
+
+The transistor is the floor for digital primitives; source DACs, touch AFE, gamma buffers and SerDes PHY are analogue leaves whose behaviour is set by device sizing and matching, and Himax publishes none of their circuit detail. All gate counts are textbook-standard constructions, not chip facts.
+
+#### WiseEye sensing chain — down to the gates
+
+Digital decomposition of the watch path; pixel and sensor analogue front end are non-gate leaves.
+
+- Photodiode pixel (analogue leaf): Textbook: pinned photodiode plus transfer/reset/select transistors and source follower per pixel; charge-to-voltage conversion is device physics, not gates. Himax pixel design unpublished beyond 3.6 um pitch.
+
+- Change-detection accelerator: Textbook: frame-difference subtractors (full-adder chains), absolute-value muxes, threshold comparators and a counter accumulating changed pixels in SRAM/flip-flops.
+
+- CPU/DSP pipeline: Textbook: fetch/decode/execute pipeline registers (flip-flops), ALU adder tree, multiplier array, register file; Cortex-M55/ARC EM9D internals are licensed IP, not Himax-published.
+
+- MicroNPU MAC array: Textbook: grid of multiply-accumulate units, each a multiplier array feeding an adder tree into an accumulator register, with SRAM weight/activation buffers and a sequencer FSM.
+
+- SRAM banks: Textbook: 6T SRAM cells (cross-coupled inverters plus 2 access transistors), row decoder priority-encoder tree, column muxes and sense amplifiers; WE1 2 MB total published.
+
+- Power FSM + clock gating: Textbook: state register flip-flops, next-state NAND/NOR logic, clock-gate latch plus AND gate per domain; DVFS adds analogue regulator leaves.
+
+- PUF / TRNG: Textbook: SRAM start-up state or ring-oscillator frequency differences harvested as entropy, whitened by XOR/LFSR logic; Himax PUF type unpublished.
+
+- RSA/ECC engines: Textbook: large modular multiplier of adder trees and shift registers sequenced by an FSM; millisecond secure boot claimed for WE2.
+
+Licensed cores (Cortex-M55, Ethos-U55, ARC EM9D) decompose to the same textbook gates, but their exact microarchitecture is Arm/Synopsys IP; sensor pixels and regulators are analogue leaves. No gate-level detail is published by Himax for these chips.
+
+**Key numbers**
+
+- Founded 2001 (Himax Taiwan incorporated June 12, 2001; Cayman holding company 2005); IPO priced March 31, 2006, 52,000,000 ADS at $9.00, Nasdaq HIMX; HQ Tainan, Taiwan; about 2,200 employees; 2,595 patents granted and 364 pending at Dec 31, 2025
+
+- 2025 revenue $832.2 million (-8.2% Y/Y), gross margin 30.6%, operating income $44.1 million, net profit $43.9 million ($0.25 per diluted ADS); large drivers $90.7M (10.9%), small/medium drivers $575.1M (69.1%), non-driver $166.4M (20.0%); R&D $161.128 million
+
+- Automotive: over half of total sales; Himax claims 40% automotive DDIC share, well over half of global automotive TDDI, higher share in local-dimming Tcon; hundreds of design wins; cumulative auto TDDI shipments well over 100M (fact sheet) vs exceeding 70M in Nov 2024 release — growth, not contradiction, but dates differ
+
+- LTDI HX83180: introduced 2021, mass production Q3 2023; cascade up to 28 chips (Oct 2023 release; earlier calls said up to 30 — disputed), up to 12Kx1K, panels over 30 inches, 35.6-inch and 44.8-inch NEV panels in production, distributed touch microprocessors, AEC-Q100 and ISO 26262
+
+- HX83195 third-gen automotive TDDI: mass production Q3 2024, quad-TDDI cascade to 30 inches, dynamic refresh, touch sensor multiplexing doubles sensing area, knob/button support, ISO 26262; first in Zeekr 16-inch 3.2Kx2K in-cell touch display
+
+- HX8530 automotive OLED on-cell touch: mass production Q3 2024, cascade up to 3 ICs for 7-inch to 50-inch displays, touch SNR exceeding 45 dB claimed, 240 Hz report rate, 10-finger, glove to 4 mm (Dec 2023) vs thicker than 2 mm (Dec 2024) — disputed glove thickness, CISPR 25 Class 5
+
+- HX8880 local-dimming Tcon: HX8880-E with P2P interface, overdrive and demura, supports up to 7Kx1K and over 30 inches with TDDI, thousands of mini-LED dimming zones or millions of dual-cell partitions claimed; HX8880-F demo up to 4,800 dimming zones (CES 2025 AUO demo)
+
+- WiseEye WE1 HX6537: 400 MHz ARC EM9D DSP with FPU, 2 MB SRAM, image accelerators (change detection, HOG, JPEG), multi-layer power management; person-detection inference under 5 mW average (June 2020) and 2.5 mW at under 35 ms with VGA sensor (Dec 2020) — different test setups
+
+- WiseEye2 WE2 HX6538: dual Cortex-M55 (big 400 MHz, little 150 MHz per Arm case study), Ethos-U55 microNPU, 50 GOPS at 1-10 mW in about 1 mm2 die (Arm case study), 32x faster inference and 50x energy efficiency vs WE1 claimed, DVFS, PUF plus RSA/ECC secure boot, no external DRAM
+
+- Sensors and optics: HM01B0 QVGA always-on sensor under 2 mW at 30 fps, under 700 uW at QQVGA 30 fps, 3.6 um pixel, below 1 lux sensitivity claimed (2016); front-lit LCoS 720x720, 4.25 um pixel, up to 350,000 nits and 1 lumen at 250 mW max (2025) improving to 200 mW with FOFO contrast 450:1 and over 1000:1 with Dynamic Light Modulation (2026), 0.09 cc, 0.2 g
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) TDDI — merge touch into the display driver so one chip schedules showing and sensing on the same glass; (2) LTDI cascade — many TDDI chips with distributed touch processors as one logical controller for pillar-to-pillar panels; (3) local-dimming Tcon as the contrast engine between host and panel; (4) WiseEye total solution — sensor plus milliwatt AI processor plus CNN algorithm as an always-on perceptual front end; (5) front-lit LCoS — illumination integrated into a 0.09 cc microdisplay for AR glasses. Limits and tradeoffs: revenue is panel-cycle exposed (2025 down 8.2%, large drivers down 28%), automotive is over half of sales so car demand and tariffs dominate, market-share/SNR/brightness/milliwatt claims are vendor-measured without independent reproduction in sources read, and circuit internals are almost entirely unpublished. Lineage: founded 2001 from Taiwan TFT-LCD panel industry roots, Nasdaq IPO 2006, LCoS via Himax Display (founded 2004, Google 6.3% stake 2013 for Glass), WiseEye from HM01B0 always-on sensor (2016) through WE1 (2020) to WE2 (2024), automotive TDDI to LTDI (2021-2023) and OLED touch (2024), now extending to AR glasses and co-packaged optics. One-line summary: Himax is the panel-edge integration house — it owns the silicon that drives, touches and increasingly watches from the glass, at milliwatt sensing power and cockpit scale.
+
+**Honesty / disputes**
+
+Honesty / disputes: LTDI cascade count is up to 28 chips in the Oct 2023 mass-production release but up to 30 in Q3 2022/Q4 2022 earnings materials — both recorded, entry uses 28 as the production figure. HX8530 glove thickness is up to 4 mm in Dec 2023 material versus thicker than 2 mm in Dec 2024 coverage — disputed. WE2 efficiency is 50x vs WE1 in Himax releases, while sponsored EE Times coverage summarised 15-50x — vendor claim, test conditions unpublished. WiseEye power figures span single-digit milliwatts, 1-10 mW (Arm case study) and WiseGuard below 0.1 mA average — different products and conditions, not directly comparable. Cumulative automotive TDDI shipments exceed 70M (Nov 2024) and are well over 100M on the 4Q25 fact sheet — consistent growth over time, dates must travel with the number. Founding is 2001 for Himax Taiwan (June 12, 2001) with the Cayman listed parent formed in 2005; entry says founded 2001 following Himax boilerplate. A secondary CES-2027-style roundup attributing automotive specs to HX83112 was not used: HX83112 in primary-adjacent sources is a phone TDDI (Fairphone), and no Himax source read supports the automotive attribution — recorded as unverifiable. Market shares (40% DDIC, well over half TDDI), touch SNR, LCoS nits and battery-life figures are Himax claims without independent verification in sources read.
+
+**Fact records**
+
+79 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 72, 'unverifiable': 3}); primary Himax releases, fact sheet, Arm case study and product brief read live; disputes flagged in entry
+
+### Amlogic — Multimedia SoC House for Set-Top Boxes, Smart TVs and Smart Displays: S905/S928X STB, T9xx TV, A311Y3 Edge AI and ADLA NPU (founded 1995; 2025 revenue RMB 6.79 billion)
+
+**Added: 2026-12-29**
+
+**What it is / why it matters**
+
+Amlogic (SSE STAR: 688099, Amlogic (Shanghai) Co., Ltd.) is the fabless multimedia SoC house whose chips sit inside roughly one in three smart set-top boxes and one in five smart TVs sold worldwide in 2024, by the Frost and Sullivan figures its filings cite (31.5% of smart STB SoC sales value, global first; 16.8% of smart TV SoC, global second). The business traces to a California predecessor incorporated in 1995; the Shanghai operating company was founded in 2003 and listed in August 2019. Revenue in 2025 was RMB 6.79 billion, up 14.63%, with net profit attributable to owners of RMB 873 million, over 174 million chips sold in the year and cumulative shipments above one billion by the end of 2025. Smart multimedia and display SoCs — set-top box, TV and audio-video terminal chips — supplied about 72.9% of 2025 revenue, AIoT SoCs about 24.2%, connectivity chips about 2.9% and automotive SoCs under 0.1%. Architecturally Amlogic matters because it owns the living-room pipeline end to end: Arm CPU and Mali GPU, a multi-format hardware video codec (AV1, H.265, VP9, AVS2/AVS3 and, on the newest 6nm parts, H.266/VVC), a picture-quality and display engine with Dolby Vision and HDR10+ class processing, audio DSP for far-field voice, a self-developed ADLA neural processor now used for AI super-resolution and on-device language models, Wi-Fi/Bluetooth combo chips, and the DRM/security stack operators require. The current ladder runs from S805X3 2K and S905X5/S905X5M/S905Y5 4K OTT parts through T950D5 2K, T963D5 4K-entry and T966D5 premium TV SoCs to the 8Kp60 S928X and the 6nm A311Y3 edge-AI flagship with an 8 TOPS NPU. Added: 2026-12-29.
+
+Why it matters: Amlogic is the volume silicon of the streaming era's endpoint. Operator and retail set-top boxes, Google TV and Android TV sets, dongles, soundbars, smart displays and, increasingly, cameras and robots run on its SoCs because the company sells not a bare chip but a certified media platform — codec licences and DRM, picture-quality tuning, reference boards and OS stacks — at consumer-electronics cost. Its 2025 disclosures show the centre of gravity shifting: 6nm parts sold nearly 9 million units in 2025, edge-AI chips over 20 million, and the 2026 roadmap pushes the same multimedia die into interactive flat panels, tablets, robotics and edge computing while the STB/TV base funds it. The competitive tension is structural: integrated TVs absorb the set-top box, MediaTek, Realtek, Rockchip and Broadcom contest the same sockets, and Amlogic's answer is to make the television SoC itself the AI terminal.
+
+**Building blocks**
+
+- Arm CPU cluster: Quad Cortex-A55 volume parts, quad Armv9 Cortex-A510-class S905X5/S905D5 over 40K DMIPS, Cortex-A76 plus quad A55 in S928X, octa Cortex-A78/A55 in A311Y3, Cortex-A320 in C305X2/A123X; runs OS, apps and control while fixed-function blocks carry pixels.
+
+- Mali GPU: G31 in older 4K parts, G310 in S905X5 class, G57 in S928X, G625 with Vulkan 1.4 in A311Y3; sized for 4K HDR interface compositing and light parallel compute, not console gaming.
+
+- Hardware video codec engine: Multi-format fixed-function decode (AV1, H.265, VP9, AVS3/AVS2, H.264; H.266/VVC on S905X5 class) up to 8Kp60 on S928X and 4K120 on A311Y3, H.264/H.265 encode, secured decode path for DRM streams.
+
+- Picture-quality and display pipeline: HDR10/HDR10+/HLG/HDR Vivid and optional Dolby Vision processing, scaling and AI-SR insertion point, HDMI 2.1a output or LVDS/MIPI DSI/eDP/V-by-One panel links, dual 4K on A311Y3, TV tuner and panel timing on T9xx parts.
+
+- ADLA neural processor: Self-developed NPU: 4 TOPS class for AI super-resolution in S905X5/S905D5, 8 TOPS in A311Y3 for on-device LLM/VLM, dual ADLA2 CNN plus ADLA3 transformer engines in A123X/C305X2; over 20 shipping chips carry it.
+
+- Audio and voice DSP: HiFi-class DSP (HiFi 5 in A311Y3), A113 smart-audio line with 8-channel PDM microphone arrays and multi-channel I2S without external DSP, sound-event detection in vision parts, licensed Dolby/DTS processing.
+
+- Connectivity and memory I/O: W-series Wi-Fi 5/BT 5.0 and Wi-Fi 6/BT 5.4 combo chips, Gigabit Ethernet, USB 3.0, PCIe 3.0 on A311Y3, LPDDR4/4X/5 to LPDDR5X-6400 interfaces, camera MIPI CSI and ISP on display/vision parts.
+
+- Security, DRM and turnkey stack: TrustZone, operator DRM and HDCP, post-quantum cryptography claimed on A311Y3, Google TV Ref+ certified reference designs from 2K to premium 4K, Android/Yocto/Debian BSPs and Amlogic-NN toolkit; the certification envelope operators buy.
+
+**The piece that makes it special**
+
+The piece that makes Amlogic special is the certified media pipeline with an in-house NPU inside it. The codec, picture engine, display output, DRM path and reference software are tuned and certified as one operator-ready whole — Google TV Ref+ designs span S805X3 2K dongles to T966D5 premium TVs on one stack — so a brand or operator buys time-to-market, not just silicon. Into that pipeline Amlogic has inserted its own ADLA neural processor, first as AI super-resolution enhancing decoded frames inline (S905X5/S905D5, 4 TOPS), then as a general edge-AI engine running transformer models on the same die (A311Y3, 8 TOPS; ADLA3 in the vision parts). The television SoC stops being a decoder with a CPU attached and becomes the home's AI terminal, while the volume STB/TV base — over 174 million chips in 2025 — amortises the codec, picture and NPU IP across every adjacent endpoint.
+
+**The architecture**
+
+The architecture is a heterogeneous media SoC organised around bandwidth to DRAM. A compressed stream arrives over Ethernet or Wi-Fi, is demultiplexed and decrypted in the secured path, and is decoded by fixed-function codec hardware into frame buffers in LPDDR memory; the picture engine reads those frames, applies HDR tone mapping, scaling and AI super-resolution, composites the GPU-rendered interface, and scans out to HDMI or a panel link at the display rate. The CPU cluster runs the OS, apps and control plane and is deliberately modest — quad efficiency cores in volume parts — because the codec, picture engine, GPU and NPU carry the per-pixel work. The ADLA NPU sits beside the media pipeline rather than behind the CPU: in AI-SR parts it enhances decoded frames inline, and in A311Y3-class parts the same block runs transformer models with weights streamed from up to 16GB of LPDDR5X at 6400MT/s. TV variants (T9xx) add panel timing, tuner/demodulator interfaces and TV picture processing and drop some STB I/O; smart-display and edge variants (A311Y3, S905D5) add camera ISP inputs, multi-display outputs and larger NPUs; audio variants (A113) strip video and spend the die on microphone arrays and voice DSP; vision variants (C305X2/A123X) invert the pipeline, encoding camera input with an AI-ISP and dual NPUs. One silicon family, rebalanced per endpoint, is the design strategy: shared codec, picture, NPU and security IP across STB, TV, display, audio, camera and automotive (V901D/V938D, M602X1/M603X1) parts keeps masks, software and certifications amortised over more than 174 million chips a year.
+
+**How work flows through it**
+
+- Ingest: Stream arrives over Gigabit Ethernet or Wi-Fi 6 combo chip, or broadcast via TV tuner/demodulator interfaces on T9xx parts; CPU demultiplexes and manages buffers in LPDDR.
+
+- Decrypt and decode: Secured path decrypts DRM content; fixed-function codec hardware decodes AV1/H.265/VP9/AVS3/H.266-class bitstreams into frame buffers, up to 8Kp60 on S928X.
+
+- Enhance: Picture engine tone-maps HDR (Dolby Vision/HDR10+/HLG/HDR Vivid), scales, and the ADLA NPU applies AI super-resolution inline on S905X5-class parts.
+
+- Composite: Mali GPU renders the 4K HDR interface and apps; display controller composites video and graphics planes at panel or HDMI rate.
+
+- Present: HDMI 2.1a to a TV (eARC/VRR class on premium parts), or LVDS/MIPI DSI/eDP/V-by-One to an internal panel; dual 4K outputs on A311Y3; audio DSP feeds speakers or eARC.
+
+- Interact: Far-field voice via PDM microphone arrays, camera ISP on display/vision parts, and NPU inference (recommendation, voice, LLM/VLM on A311Y3) close the loop without cloud round-trips.
+
+**Inside the signature blocks (Level-2)**
+
+#### Video codec plus picture/display pipeline (S928X and S905X5 class)
+
+**Internal organisation:** Amlogic publishes the pipeline at feature level, not block-diagram level: a multi-format hardware decode engine (AV1, H.265, VP9, AVS3, AVS2 on S928X at 8Kp60; H.266/VVC added on S905X5), H.264/H.265 encode, an HDR picture engine (Dolby Vision optional, HDR10+, HDR10, HLG, HDR Vivid in partner materials), scaling with an AI-SR insertion point, GPU plane compositing, and HDMI 2.1a or panel-link scanout. Internal organisation of entropy decoding, motion compensation, loop filtering and the picture engine's stages is not published in the sources read; the trace below follows the published dataflow, and per-stage internals are the standard codec-class pattern, labelled as such, not Amlogic-disclosed structure.
+
+**Trace:** one 4K AV1 stream on an S905X5-class box. 1 Ingest:: Wi-Fi/Ethernet delivers the encrypted stream; the secured path decrypts into DRAM buffers under TrustZone/DRM control. 2 Decode:: fixed-function AV1 hardware reconstructs frames into LPDDR frame buffers (class pattern: entropy decode, inverse transform, motion compensation against reference frames, loop filtering — stage internals unpublished). 3 Enhance:: picture engine tone-maps HDR metadata and the ADLA NPU upscales lower-resolution frames with AI super-resolution inline. 4 Composite and scan out:: Mali GPU interface plane composites over video; HDMI outputs at up to 4K120-class rates on premium parts, audio via eARC.
+
+**Bottleneck relieved / created:** Relieves: CPU/GPU from per-pixel decode and picture work, enabling 8Kp60 and HDR at consumer power and cost. Creates: DRAM bandwidth and frame-buffer traffic become the governing constraint — decode, enhancement, compositing and scanout all stream frames through LPDDR — and codec/DRM certification, not raw throughput, gates which streams a given SKU may legally play.
+
+**Governing numbers:** S928X 8Kp60 decode (AV1/H.265/VP9/AVS3/AVS2), 4K GUI; A311Y3 4K120 decode with AV1, 4K60 encode, dual 4K display, up to 16GB LPDDR5X-6400; S905X5 6nm flagship 4K UHD STB positioning. Queue depths, reference-frame counts, line-buffer sizes and pipeline latencies are not published.
+
+**Sources:** Amlogic product pages (S928X, S905X5, T962D4/T963), A311Y3 release Jun 24 2026, Google TV Ref+ 6.0 release Jul 10 2026; partner spec sheets for TruLife/HDMI detail, flagged in facts.
+
+#### ADLA NPU and AI picture/AI-terminal chain (S905X5 to A311Y3, ADLA2/ADLA3)
+
+**Internal organisation:** Self-developed neural processor in three published configurations: 4 TOPS class in S905X5/S905D5 driving AI super-resolution and edge-AI features; 8 TOPS in A311Y3 purpose-built for on-device LLM/VLM and transformer models; and a split design in A123X/C305X2 where an ADLA2 engine handles CNN object detection/tracking and AI-ISP while an 8 TOPS ADLA3 handles transformer operations (ViT, LLM). The Amlogic-NN toolkit publishes quantization profiles per platform (W8A8 on S905X5/A311D2; W8A16/W16A16 on A311Y3/C305X2/A123X). MAC array dimensions, SRAM sizes and dataflow (weight- vs output-stationary) are not published in the sources read.
+
+**Trace:** one AI-SR frame and one on-device model run. 1 Frame in:: decoded frame in DRAM is tiled for the NPU; AI-SR network weights are resident or streamed from LPDDR. 2 Infer:: ADLA executes the super-resolution CNN at 4 TOPS class on S905X5, enhancing the frame inline before compositing. 3 Model run:: on A311Y3 the 8 TOPS NPU runs LLM/VLM transformer layers with weights streamed from LPDDR5X-6400, CPU orchestrating, GPU available for parallel work. 4 Split vision and out:: on A123X, ADLA2 runs detection/tracking CNNs and AI-ISP while ADLA3 runs ViT/LLM transformer ops concurrently; enhanced frames composite to display, or tokens/features return to CPU apps with no cloud round-trip.
+
+**Bottleneck relieved / created:** Relieves: cloud dependence and CPU/GPU inefficiency for always-on picture enhancement, voice and assistant features; keeps data on device. Creates: weight-streaming bandwidth from LPDDR and quantization accuracy become the limits — hence per-platform W8A8 to W16A16 profiles — and TOPS marketing without published MAC/SRAM detail makes cross-vendor comparison unverifiable.
+
+**Governing numbers:** 4 TOPS (S905X5/S905D5), 8 TOPS (A311Y3, ADLA3), ADLA2 4 TOPS in A123X; over 20 chips with in-house edge-AI unit; over 20 million edge-AI chips shipped 2025 (up nearly 160%). MAC counts, on-chip SRAM, clock and efficiency (TOPS/W) not published.
+
+**Sources:** A311Y3 release Jun 24 2026; C305X2/A123X release Sep 9 2026; S905D5/Skyworth release Sep 13 2026; Amlogic-NN portal release; 2025 action-plan filing Mar 30 2026.
+
+**Down to the primitives (Level-3)**
+
+#### Video codec plus picture/display pipeline — primitives
+
+Decomposed into the shared primitive vocabulary. Amlogic does not publish internal parameters for these blocks; roles below are the codec/display class pattern applied to its published feature set, and parameters are stated only where a primary source publishes them.
+
+- Entropy-decoder FSM and bitstream FIFO: Parses compressed syntax (AV1/H.265/VP9/H.266 class) from DRAM buffers; depth and width unpublished.
+
+- Reference-frame SRAM/DRAM frame store with motion-compensation fetch: Holds reconstructed frames for inter prediction; multi-frame traffic is why LPDDR bandwidth governs 8Kp60.
+
+- Transform and quantisation datapath (adder trees, multiplier arrays, barrel shifters): Inverse transform and dequantisation per block; sizes follow codec standards, implementation unpublished.
+
+- Loop-filter and picture-engine line buffers (FIFO queues): Deblocking/CDEF-class filtering and HDR tone mapping stream line-by-line; line-buffer depths unpublished.
+
+- Scaler with polyphase filter banks and muxed plane compositors: Upscales to panel/HDMI resolution and muxes video, graphics and cursor planes at scanout.
+
+- Display timing controller and HDMI/panel PHY serializers: Generates timing for HDMI 2.1a or LVDS/MIPI DSI/eDP/V-by-One; dual 4K on A311Y3.
+
+- DRM/crypto engines and secure key slots (TrustZone): Decrypts protected streams into secured buffers; HDCP and operator DRM gate output paths.
+
+- Credit-based NoC arbiters and DRAM scheduler queues: Arbitrate codec, picture, GPU, NPU and CPU frame traffic into LPDDR; arbiter policy unpublished.
+
+Parameters such as FIFO depths, reference-frame counts, NoC widths and arbiter policies are not published by Amlogic in the sources read and are not invented here.
+
+#### ADLA NPU — primitives
+
+The NPU decomposed into primitives. TOPS and quantization profiles are published; array dimensions and SRAM capacities are not, so primitive parameters are named as unpublished rather than estimated.
+
+- MAC array (multiplier-adder trees): Executes convolution and matrix-multiply tiles for AI-SR CNNs and transformer layers; MAC count unpublished, TOPS is the published proxy (4 to 8 TOPS).
+
+- Weight and activation SRAM banks: Stage tiles between LPDDR streams and the MAC array; bank count and capacity unpublished.
+
+- DMA engines with descriptor FIFOs: Stream weights/activations from LPDDR (up to LPDDR5X-6400 on A311Y3) and write results back.
+
+- Activation/quantisation units (comparators, shifters, lookup tables): Apply W8A8 to W16A16 quantization profiles published per platform by Amlogic-NN.
+
+- Vector/SIMD lanes beside the array: Elementwise, normalisation and softmax-class ops for transformer models on ADLA3/A311Y3 (class pattern; exact split unpublished).
+
+- Instruction sequencer FSM and command queues: Schedules compiled NN graph layers; Amlogic-NN toolkit compiles and quantizes models for it.
+
+- Dual-engine interconnect (ADLA2 plus ADLA3): CNN/AI-ISP engine and transformer engine run concurrently in A123X/C305X2, sharing LPDDR.
+
+- Clock/power gating controllers: Gate NPU domains between frames/inferences in always-on STB and battery vision parts; granularity unpublished.
+
+Amlogic publishes TOPS, quantization profiles and model support, not MAC counts, SRAM sizes, dataflow or TOPS/W; those parameters are recorded as unverifiable boundary facts.
+
+**Down to the gates (Level-4)**
+
+#### Video codec plus picture/display pipeline — gates
+
+Gate-level decomposition. Everything below the published feature set is textbook-standard construction of each primitive, labelled as such; it is not a claim about Amlogic's RTL. Analogue leaves (HDMI/panel PHY, PLLs, LPDDR PHY) are called out explicitly.
+
+- Bitstream FIFO (textbook-standard): Register or SRAM array plus read/write pointer counters (binary or Gray) and full/empty comparators; pointer counters are D flip-flop banks with incrementer adder logic.
+
+- Entropy-decoder FSM (textbook-standard): State register of D flip-flops, next-state combinational logic in NAND/NOR gates, and context-table SRAM banks addressed by decoder outputs.
+
+- Transform datapath (textbook-standard): Multiplier arrays of AND partial products summed by full-adder trees (each full adder two half adders: XOR/AND/OR gates), barrel shifters as mux trees of transmission gates.
+
+- Line buffers (textbook-standard): 6T SRAM cell arrays (cross-coupled inverters plus two access transistors) with row decoders, column muxes and sense amplifiers, or flip-flop shift registers for shallow lines.
+
+- Plane compositor muxes (textbook-standard): Wide 2:1 mux trees, each leg a transmission gate (one NMOS plus one PMOS) or NAND/NOR equivalent, selected by per-pixel alpha comparators.
+
+- Crypto engine (textbook-standard): AES-class rounds as XOR gates, S-box lookup SRAM/ROM and MixColumns XOR networks; key slots in flip-flop registers behind TrustZone isolation logic.
+
+- NoC arbiter (textbook-standard): Priority encoders and round-robin pointer registers feeding grant muxes; credit counters are up/down counter flip-flop banks with zero comparators.
+
+- HDMI/panel and LPDDR PHY (analogue leaf): Serializers, PLLs, DLLs and I/O drivers are analogue/mixed-signal leaves; textbook description stops at differential pairs and current-mode drivers, not gates.
+
+No gate counts, cell libraries or PHY designs are published by Amlogic; transistor-level figures, where the primer gives them (NAND2 four transistors, 6T SRAM cell, transmission-gate mux two transistors per leg), are textbook-standard, not chip facts.
+
+#### ADLA NPU — gates
+
+Gate-level decomposition of the NPU primitives, textbook-standard throughout; Amlogic publishes no RTL, MAC count or SRAM organisation for ADLA. Analogue leaves are limited to PLLs and I/O; the NPU itself is digital standard-cell logic in this class of design.
+
+- MAC unit (textbook-standard): Multiplier partial-product AND array summed by full-adder/compressor trees into an accumulator register of D flip-flops; INT8/W8A8-class operands keep the array narrow.
+
+- Adder tree (textbook-standard): Wallace/Dadda-style reduction of partial products through full adders (XOR/AND/OR) to a final carry-propagate adder.
+
+- Weight/activation SRAM banks (textbook-standard): 6T cells with row decoder (AND/NOR decode tree), column muxes and sense amplifiers; banking hides latency behind DMA FIFOs.
+
+- DMA descriptor FIFO (textbook-standard): SRAM/register array plus pointer counters and full/empty comparators, as in the codec pipeline.
+
+- Quantisation shifters and comparators (textbook-standard): Barrel shifters (mux trees) for rescaling, magnitude comparators for clamping, lookup SRAM for activation functions.
+
+- Sequencer FSM (textbook-standard): Program-counter register, instruction SRAM and decode logic in NAND/NOR gates driving array control signals.
+
+- Clock gating (textbook-standard): Latch-based integrated clock gates (latch plus AND gate) per power domain; retention flip-flops where state must survive gating.
+
+- PLL and clock distribution (analogue leaf): Phase-locked loop and clock tree buffers are analogue/mixed-signal leaves; described, not decomposed into gates.
+
+Textbook-standard constructions only. Amlogic does not publish ADLA gate counts, process-specific cell choices or SRAM compiler details; 6nm TSMC fabrication is published for A311Y3/C305X2/A123X, older-part nodes largely are not.
+
+**Key numbers**
+
+- Founded: California predecessor 1995; Shanghai company 2003; STAR Market listing August 2019 (688099)
+
+- 2025 revenue RMB 6.79 billion (+14.63%); net profit attributable RMB 873 million; gross margin 37.97%
+
+- 2025 mix: smart multimedia/display SoC about 72.9%, AIoT about 24.2%, connectivity about 2.9%, automotive under 0.1%
+
+- Chips sold 2025: over 174 million; cumulative shipments above 1 billion by end-2025; R&D RMB 1.552 billion, 1,684 R&D staff (86.58% of headcount)
+
+- 2024 share (Frost and Sullivan, by sales value): smart STB SoC 31.5% global first; smart TV SoC 16.8% global second
+
+- S928X: Cortex-A76 plus quad Cortex-A55, self-developed NPU, 8Kp60 decode of AV1, H.265, VP9, AVS3, AVS2
+
+- S905X5/S905D5 class: 6nm, quad Armv9 CPU over 40K DMIPS, 4 TOPS NPU, AI super-resolution, H.266/VVC decode on S905X5
+
+- A311Y3 (2026): TSMC 6nm, octa Cortex-A78/A55, Mali-G625 Vulkan 1.4, 8 TOPS NPU, up to 16GB LPDDR5X-6400, 4K120 decode with AV1, dual 4K display
+
+- A123X/C305X2 (2026): TSMC 6nm Cortex-A320, ADLA2 plus 8 TOPS ADLA3 transformer NPU, AI-ISP, H.264/H.265 4K60 encode
+
+- 2025 strategic volumes: edge-AI chips over 20 million, 6nm chips nearly 9 million, Wi-Fi 6 chips over 7 million, smart-vision chips over 4 million
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the certified turnkey media platform — codec, picture, DRM, reference design and OS as one operator-ready product, now Google TV Ref+ certified from 2K to premium 4K; (2) one IP family rebalanced across STB, TV, smart display, audio, vision and automotive endpoints; (3) an in-house NPU moved inside the media pipeline, from AI super-resolution to on-device LLM/VLM; (4) cost-down integration — Wi-Fi/Bluetooth combo chips and tuner interfaces pulled into the platform. Limits and tradeoffs: CPU/GPU performance is deliberately modest, so gaming and general compute lag phone-class SoCs; margins are consumer-electronics thin (37.97% gross margin in 2025) and customer concentration is high; the STB base faces structural absorption into integrated TVs, which Amlogic itself acknowledges by pushing TV and display SoCs; process leadership is recent (6nm only at scale in 2025) and older parts' nodes are unpublished; TOPS figures lack published MAC/SRAM/efficiency detail. Lineage: California multimedia-IC roots (1995 predecessor), Shanghai operating company from 2003, STAR listing 2019, Hong Kong listing pursued 2025-2026; descended from the Meson STB/TV SoC line (S905/T962 generations) into S905X5/T966D5 6nm parts and the A311Y3 edge-AI family; competes with MediaTek, Realtek, Rockchip, Broadcom and Novatek-class media SoC houses. One-line summary: Amlogic is the volume silicon of the streaming endpoint — a certified codec-plus-picture pipeline with its own NPU inside, sold into a third of the world's smart set-top boxes and a fifth of its smart TVs.
+
+**Honesty / disputes**
+
+Honesty and disputes: founding year is presented as 1995 (California predecessor) while the listed Shanghai company dates to 2003 and its joint-stock conversion to 2017 — all three dates are recorded, not merged. 2025 revenue appears as RMB 6.793 billion in company action-plan materials and RMB 6.791 billion in the draft Hong Kong accountants' report (rounding/reporting basis); the entry uses RMB 6.79 billion. Market shares (31.5% STB, 16.8% TV) are Frost and Sullivan figures cited in filings, by 2024 sales value, not independently verified here. S905X5 CPU identity (Cortex-A510), GPU variant (Mali-G310 V5), H.266 decode and 4 TOPS figures come from partner/secondary materials in the sources read; Amlogic's own product page confirms only 6nm flagship 4K UHD STB positioning, so part-level S905X5 specs are recorded as unverifiable or disputed where sources conflict (including S905X5 CPU listings that say Cortex-A55). S928X process node (12nm in secondary sources), NPU TOPS (3.2 in secondary sources) and TruLife/HDMI feature lists come from partner spec sheets, not Amlogic primary pages. Amlogic does not publish codec pipeline internals, ADLA MAC counts or SRAM sizes, queue depths, die sizes, or per-part process nodes for most of the catalogue; L2-L4 label class-pattern and textbook-standard material explicitly and invent no depths or counts.
+
+**Fact records**
+
+70 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 59, 'unverifiable': 8}); primary sources first; S905X5 part-level specs and segment/share figures flagged unverifiable where only secondary summaries were read.
+
+### Allwinner — Application-Processor SoC House for Tablets, TV Boxes and Automotive/Industrial Systems: A733/T736, H618/H313, T527 and V/MR AI Vision (founded 2007; 2025 revenue RMB 2.84 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Allwinner Technology Co., Ltd. (SZSE ChiNext: 300458), founded in Zhuhai on 19 September 2007 and listed on 15 May 2015, is a fabless designer of smart application-processor SoCs and smart analog/power-management ICs. Revenue in 2025 was RMB 2.838 billion, up 24.04%, with net profit attributable to shareholders of RMB 262 million; smart-terminal application-processor chips supplied 85.56% of revenue, smart power-management chips 9.01% and wireless products 3.10%, and R&D spending was RMB 597 million (21.03% of revenue). The catalogue spans A-series tablet SoCs (A733 flagship: dual Cortex-A76 plus hexa Cortex-A55, PowerVR BXM-4-64, 3 TOPS NPU), H/TV-series OTT and projector parts (H618 8K24 H.265 decode, H313 4K60), T-series industrial and automotive parts (T736 cockpit/industrial flagship, octa Cortex-A55 T527 with 2 TOPS NPU, AEC-Q100-certified T517), V-series AI-vision camera SoCs (V853/V861, 0.5-1 TOPS), MR-series robot SoCs (MR536, 3 TOPS with transformer-operator support), F-series RISC-V display parts, R-series wireless audio/IoT, and AXP power-management companions. Architecturally it is a heterogeneous media platform rebalanced per endpoint: Arm or RISC-V application CPU plus a small RISC-V real-time MCU, Mali or PowerVR GPU, a fixed-function Video Engine with SmartColor picture enhancement, display engine, NPU and ISP on AI parts, HiFi DSP on audio/automotive parts, and its own PMIC and Tina Linux/Android/Melis software. Added: 2026-12-30.
+
+Why it matters: Allwinner is one of the volume application-processor houses of the Android-device world outside phones — tablets and learning machines, OTT boxes and projectors, smart displays, dashcams and IP cameras, robot vacuums and lawn mowers, industrial HMI/PLC and power-grid terminals, and increasingly vehicle cockpits and clusters. Its filings describe the focus as UHD video processing, multi-core CPU/GPU integration and ultra-low power, and the 2026 catalogue shows that recipe pushed into AI: NPUs from 0.5 to 3 TOPS, AI-ISP and AI super-resolution claims, transformer-operator support on MR536, and RISC-V cores both as main CPUs in cost-down display/vision parts and as real-time companions beside Arm clusters. The AXP PMIC line is strategically part of the platform, not an accessory: power sequencing, charging and automotive-grade rails are designed with the SoC. Competition is structural — Rockchip, Amlogic, MediaTek and others contest the same sockets — and Allwinner's answer is breadth of one IP family across price tiers plus turnkey reference designs, rather than leading-edge process or flagship CPU performance.
+
+**Building blocks**
+
+- Application CPU + RISC-V MCU: Dual A76+hexa A55 (A733/T736), octa A55 (A527/T527/MR527), quad A53 (H618/H313), A7 (V/T113), XuanTie C906/C907 RISC-V main CPU (D1/F/V861); E902/E906/E907 MCU for always-on/real-time beside Arm.
+
+- GPU: Mali-G31 (H/T517), Mali-G57 MC1 (A527/T527), PowerVR GE8300 (A133/MR813), PowerVR BXM-4-64 MC1 (A733/T736); UI compositing, SLAM assist on MR813.
+
+- Video Engine + SmartColor: Fixed-function decode H.265 to 8K24/4K60, VP9/AVS2/H.264/legacy; encode H.264/H.265 to 4K30/4K25; SmartColor 3.3 (H313) to 5.0 claim (A733); HDR10/HDR10+/HLG/HDR Vivid (H618). Internals unpublished.
+
+- Display engine and outputs: HDMI 4K60, dual independent display (A733/T736), MIPI-DSI/LVDS/RGB/eDP/DP/E-ink, CVBS, hardware keystone correction on projector H727/H716/H136, 2K120-class panel drive claimed on A733/T736.
+
+- NPU + ISP/camera: 3 TOPS A733/T736/MR536, 2 TOPS T527/T536/MR527, 1 TOPS V853/V861, 0.5-0.6 TOPS V851s/V838; MIPI/parallel CSI, AI-ISP claims; NPU microarchitecture unpublished.
+
+- Audio DSP and codecs: HiFi4 (T527, D1), HiFi5 (R128), I2S/PDM mic arrays, AC108/AC107-class codec companions; Dolby/DTS processing claimed on H313.
+
+- Memory, I/O, connectivity: 32-bit LPDDR4/4X/5 to 16GB flagship, DDR3-LPDDR4x volume, SiP DDR cost-down; UFS 3.0/eMMC, PCIe 3.0/2.1, USB 3.1, GbE, CAN/CAN-FD (T), XR Wi-Fi/BT.
+
+- AXP PMIC, security, software: AXP318W 9 DCDC+29 LDO for A733, AEC-Q100 G3 AXP858/3160/8191 automotive; TrustZone/crypto/eFuse/TRNG (H313); Android, Tina Linux, Melis RTOS, AMP Linux+RTOS.
+
+**The piece that makes it special**
+
+The piece that makes Allwinner special is the rebalanced heterogeneous recipe plus its own power companion. The same CPU/MCU, GPU, Video Engine, display, NPU/ISP and I/O blocks are re-weighted from a 12nm tablet flagship (A733) to an OTT box (H618), an industrial/automotive controller (T527/T736), a SiP-DDR camera chip (V853/V861), a robot SoC (MR536) and a RISC-V display chip (F135), and each is sold with a matched AXP PMIC whose rails and sequencing are part of the reference design — the A733 hardware guide is as much about AXP318W power trees as about the SoC. The RISC-V MCU beside the Arm cluster is the quiet signature: always-on and real-time work never has to wake the application cores, which is what makes fast-boot cameras, robot motion control and AMP industrial systems practical on one die.
+
+**The architecture**
+
+The architecture is a heterogeneous, DRAM-centred media SoC. A stream or camera feed arrives over Ethernet/Wi-Fi, HDMI-in or MIPI-CSI; the Video Engine decodes or encodes it in fixed-function hardware into frame buffers in external DRAM (or SiP DDR on cost-down parts), the ISP and SmartColor/display engine enhance and composite it with the GPU-rendered interface, and it scans out to HDMI, LVDS, MIPI-DSI, eDP or E-ink, often dual-screen. The Arm cluster runs Android or Tina Linux and the control plane; the RISC-V MCU stays alive for wake-up, fast boot, motor/real-time control on robot and industrial parts, and AMP configurations split Linux from RTOS/baremetal on T536/T153. The NPU sits beside the camera/display path for detection, recognition and AI-SR rather than as a general compute engine, and the HiFi DSP handles voice/audio where fitted. Variants rebalance the same blocks: H parts maximise decode and HDMI/CVBS, A parts maximise display links, memory and PCIe/USB for tablets, T parts add CAN, wide temperature, ECC (T536 full-path ECC) and AEC-Q100 variants, V parts shrink to SiP DDR, millisecond fast start and always-on vision, MR parts add sensor/motor interfaces and independent MCU motion control, F/R parts go RISC-V-main with 2D graphics and wireless. One IP family, many endpoints, with the AXP PMIC sequencing the many power domains each variant exposes.
+
+**How work flows through it**
+
+- Ingest: Stream over GbE/Wi-Fi, HDMI-in on projector/TV parts, or camera frames over MIPI/parallel CSI into DRAM buffers.
+
+- Decode / encode: Video Engine hardware decodes H.265/VP9/AVS2/H.264 (to 8K24 or 4K60 by part) or encodes camera input H.264/H.265; stage internals unpublished.
+
+- Enhance and infer: ISP/SmartColor picture enhancement, HDR tone mapping where fitted, NPU detection/recognition or AI-SR claims on AI parts.
+
+- Composite: GPU renders UI/apps; display engine blends video and graphics planes, keystone-corrects on projector parts.
+
+- Scan out: HDMI, LVDS, MIPI-DSI, RGB, eDP/DP or E-ink, dual independent displays on A733/T736; audio via I2S/codec/HiFi DSP.
+
+- Always-on control: RISC-V MCU and AXP PMIC keep wake-up, charging, motor/real-time and power sequencing alive while Arm cores sleep.
+
+**Inside the signature blocks (Level-2)**
+
+#### Video Engine + SmartColor + display pipeline (H618/H313/A733 class)
+
+**Internal organisation:** Allwinner publishes the pipeline at feature level: multi-format hardware decode (H.265 8K24 on H618, 4K60 10-bit on H313, VP9/AVS2/H.264 and legacy MPEG/VC1/AVS+ formats), H.264/H.265 encode, SmartColor picture enhancement (3.3 on H313; 5.0 display enhancement claimed for A733), display engine with alpha-blending channels, scalers, deinterlacer and AFBC support on H313, HDR10/HLG (H313) extended to HDR10+/HDR Vivid (H618), and HDMI/CVBS or panel-link scanout. The historic CedarX name for the video engine appears in community documentation; current official materials say Video Engine, and no entropy/motion-compensation/loop-filter internals are published.
+
+**Trace:** one 4K H.265 stream on an H618 OTT box. 1 Ingest:: GbE or Wi-Fi delivers the stream; CPU demultiplexes into DRAM buffers (32-bit DDR interface on H313-class parts). 2 Decode:: fixed-function Video Engine reconstructs frames (class pattern: entropy decode, inverse transform, motion compensation, loop filtering — internals unpublished) at up to 8K24 H.265 on H618. 3 Enhance/composite:: SmartColor enhancement and HDR processing, GPU UI plane blended by the display engine. 4 Scan out:: HDMI to 4K60 (CVBS simultaneously on TV-style outputs); audio via I2S/codec path.
+
+**Bottleneck relieved / created:** Relieves the CPU/GPU of per-pixel codec work so quad A53 cores suffice for a 4K/8K24 box; creates a DRAM-bandwidth bottleneck — reference frames, decoded output, enhancement and scanout all stream through one 32-bit memory interface on volume parts, which is why flagship A733/T736 move to LPDDR5 and wider effective bandwidth.
+
+**Governing numbers:** H618 H.265 8K24 decode / H.264 4K25 encode / HDMI 4K60; H313 H.265 4K60, VP9/AVS2 4K30, DDR max 2GB, six blending channels, TFBGA284 14x12mm; A733 decode claims 8K24 (catalogue) and 4K60 H.265/VP9/AVS2 (hardware guide), encode 4K30.
+
+**Sources:** Allwinner H618 product page; H313 product brief (2019); 2026 SoC Solution Catalog H/A sections; A733 hardware design guide (docs.allwinnertech.com).
+
+#### Heterogeneous CPU/MCU/NPU/DSP complex (A733/T527/MR536 class)
+
+**Internal organisation:** Application cluster (A76+A55, octa A55 or quad A55 by tier) running Android/Tina Linux, a XuanTie E902/E906/E907 RISC-V MCU for real-time/always-on (independent motion-control system on MR527, AMP Linux+RTOS+baremetal on T536/T153), an NPU rated 2-3 TOPS INT8 on these parts (transformer models and 130+ operators claimed on MR536; AI-SR/AI-ISP/gesture claims on A733), Mali/PowerVR GPU, and HiFi4 DSP on T527. No NPU array organisation, SRAM sizes or interconnect widths are published in the sources read.
+
+**Trace:** one camera frame through an MR536/T527-class perception loop. 1 Capture:: MIPI-CSI frames land in DRAM via ISP; MCU timestamps and handles sensor/motor timing independently. 2 Infer:: NPU runs detection/recognition tiles (INT8, 2-3 TOPS class); CPU schedules and post-processes. 3 Act:: MCU issues real-time motor/CAN outputs without waking or waiting on the Linux cluster; DSP handles voice/audio where fitted. 4 Record/display:: Video Engine encodes H.264 4K25 for recording while display engine drives HMI/cluster panels.
+
+**Bottleneck relieved / created:** Relieves the Linux cluster of hard-real-time and per-frame inference work and lets the big cores sleep; creates a software-partitioning bottleneck — AMP boundaries, shared-DRAM contention between NPU, codec, ISP and display, and unpublished NPU tooling limits decide real performance more than TOPS.
+
+**Governing numbers:** A733/T736 3 TOPS, dual A76+hexa A55 to 2.0GHz, 12nm, LPDDR5 to 16GB; T527 2 TOPS INT8, octa A55 to 1.8GHz, HiFi4, CAN, -40..85C; MR536 3 TOPS, quad A55 to 1.8GHz, 130+ operators claimed.
+
+**Sources:** 2026 SoC Solution Catalog A/T/MR sections; A733 hardware design guide; T527V secondary summary flagged in facts.
+
+**Down to the primitives (Level-3)**
+
+#### Video Engine + display — primitives
+
+Decomposed into the shared primitive vocabulary. Allwinner does not publish internal parameters; roles are the codec/display class pattern applied to its published feature set.
+
+- Entropy-decoder FSM + bitstream FIFO: Parses H.265/VP9/AVS2/H.264 syntax from DRAM; depth/width unpublished.
+
+- Reference-frame store + motion-compensation fetch: DRAM frame buffers with SRAM tile caching (class pattern); reference count unpublished.
+
+- Transform/quantisation adder-multiplier arrays: Inverse transform and reconstruction arithmetic; lane count unpublished.
+
+- Loop-filter line buffers (SRAM banks): Deblocking/SAO-class filtering across macroblock rows; sizes unpublished.
+
+- Scaler + SmartColor enhancement datapath: Resize, colour/HDR processing; coefficient precision unpublished.
+
+- Display blending channels + overlay FIFOs: Six alpha channels, four overlays each on H313 (published); FIFO depths unpublished.
+
+- HDMI/LVDS/DSI serialisers + PLLs: Scanout timing and link encoding; analogue PHY, see Level-4 note.
+
+- DRAM controller queues + QoS arbiters: Arbitrates codec, display, GPU, CPU traffic on 32-bit DDR; policy unpublished.
+
+FIFO depths, reference-frame counts, NoC widths and arbiter policies are not published by Allwinner in the sources read and are not invented here.
+
+#### Heterogeneous compute complex — primitives
+
+Same discipline: published TOPS/core counts only; internal parameters unpublished.
+
+- MAC array (multiplier-adder trees): NPU convolution/matmul tiles, INT8 on T527/MR parts; MAC count unpublished, TOPS is the published proxy (0.5-3).
+
+- Activation/weight SRAM banks + DMA FIFOs: Stage NPU tiles from DRAM; capacities unpublished.
+
+- CPU cluster caches + interconnect crossbar: A76/A55/A53 clusters to DRAM/IO; cache sizes mostly unpublished in sources read.
+
+- RISC-V MCU register file + tightly-coupled SRAM: E902/E906/E907 real-time core; sizes unpublished.
+
+- DSP MAC + circular buffers: HiFi4/HiFi5 audio/voice filtering; unpublished parameters.
+
+- ISP line buffers + statistics accumulators: Demosaic/noise/WDR-class processing and AI-ISP claims; internals unpublished.
+
+- CAN/Ethernet/USB/PCIe FIFOs + DMA engines: T-series CAN/CAN-FD, GbE, USB 3.1, PCIe 3.0/2.1 packet movement; depths unpublished.
+
+- PMIC buck converters + LDOs (AXP companion): AXP318W 9 DCDC + 29 LDO published; analogue power stages, see Level-4.
+
+No NPU SRAM, MAC-count, cache or interconnect parameters are published in the sources read; TOPS and core counts are the governing published numbers.
+
+**Down to the gates (Level-4)**
+
+#### Video Engine + display — gates
+
+Gate-level decomposition. Everything below the published feature set is textbook-standard construction, labelled as such; not a claim about Allwinner RTL. Analogue leaves (HDMI/LVDS/DSI PHY, PLLs, DDR PHY, CVBS DAC) are non-decomposable here.
+
+- Bitstream FIFO (textbook-standard): SRAM/register array + read/write pointer counters (DFF banks + incrementer adders) + full/empty comparators.
+
+- Entropy FSM (textbook-standard): State register of D flip-flops, next-state NAND/NOR logic, barrel-shifter bit alignment (mux trees).
+
+- Motion-compensation fetch (textbook-standard): Address adders, SRAM tag/data arrays (6T cells, row decoders, sense amps), interpolation filter MACs.
+
+- Transform array (textbook-standard): Multiplier partial-product AND arrays + full-adder/compressor trees into accumulator DFFs.
+
+- Line-buffer SRAM (textbook-standard): 6T SRAM cells + row decoder priority trees + column muxes (transmission gates, 2T per leg) + sense amplifiers.
+
+- Blending/scaler datapath (textbook-standard): Multiplier-adder alpha blend, coefficient ROM/SRAM, pipeline registers between stages.
+
+- Display timing counters (textbook-standard): Binary counters (DFF + XOR/AND increment logic) + comparators for sync/blanking.
+
+- Serialiser/PLL/DAC leaves (analogue): HDMI/LVDS/DSI PHY, PLL VCO/charge pump and CVBS DAC are analogue/mixed-signal; not gate-decomposable, parameters unpublished.
+
+No gate counts, cell libraries or PHY designs are published; primer transistor figures (NAND2 4T, 6T SRAM, TG mux 2T/leg) are textbook-standard, not chip facts.
+
+#### Heterogeneous compute complex — gates
+
+Textbook-standard below published features; analogue leaves (DDR/USB/PCIe/Ethernet PHY, PLLs, PMIC power stages, ADC/DAC) called out.
+
+- NPU MAC unit (textbook-standard): INT8 multiplier AND partial products + adder/compressor trees + accumulator DFFs; activation via LUT SRAM or comparator mux trees.
+
+- SRAM banks (textbook-standard): 6T cells, decoders, column muxes, sense amps; ECC parts (T536 claim) add parity/XOR trees — scheme unpublished.
+
+- CPU pipeline registers + ALU (textbook-standard): DFF latch pairs (cross-coupled NAND/NOR latches), full-adder chains, barrel shifters, CAM-based TLB/BTB class structures in Arm cores.
+
+- MCU register file (textbook-standard): Multi-port SRAM/latch array with write decoders and read mux trees.
+
+- DSP MAC + circular buffer (textbook-standard): Multiplier-adder with modulo address counters (adders + comparators).
+
+- ISP datapath (textbook-standard): Line-buffer SRAM, convolution MACs, histogram counters (incrementer + SRAM read-modify-write).
+
+- Packet FIFOs/DMA (textbook-standard): FIFO arrays + credit counters + descriptor FSMs; CAN/Ethernet MAC logic over analogue PHY.
+
+- PMIC converters (analogue): AXP buck/LDO power transistors, error amplifiers and references are analogue; only counts (9 DCDC/29 LDO AXP318W) are published.
+
+Generic constructions only; Allwinner publishes no RTL, gate counts or analogue design detail in the sources read.
+
+**Key numbers**
+
+- Founded 19 Sep 2007 in Zhuhai; SZSE ChiNext listing 15 May 2015 (300458)
+
+- 2025 revenue RMB 2.838 billion (+24.04%); net profit attributable RMB 262 million (+57.20%); R&D RMB 597 million (21.03% of revenue)
+
+- 2025 mix: smart-terminal application-processor chips 85.56%, smart power-management 9.01%, wireless 3.10%; domestic 73.20%, overseas 26.80%
+
+- 9M 2026 operating revenue RMB 2.798 billion (cninfo snapshot table); full-year 2026 not yet reported at staging
+
+- A733/T736 flagship: 12nm, dual Cortex-A76 + hexa Cortex-A55 to 2.0GHz, PowerVR BXM-4-64, 3 TOPS NPU, LPDDR5 to 16GB, UFS 3.0, PCIe 3.0, dual display
+
+- H618: quad Cortex-A53, Mali-G31, H.265 8K24 decode, H.264 4K25 encode, HDMI 4K60, HDR10/HDR10+/HLG/HDR Vivid
+
+- H313: quad Cortex-A53, Mali-G31 MP2, H.265 4K60 10-bit decode, SmartColor 3.3, HDMI 2.0a 4K60, 32-bit DDR to 2GB
+
+- T527: octa Cortex-A55 to 1.8GHz, Mali-G57, HiFi4 DSP, 2 TOPS INT8 NPU, CAN, -40 to 85C; T517 AEC-Q100 certified
+
+- V853/V861 vision: Cortex-A7 or dual RISC-V C907, 1 TOPS NPU, H.264/H.265 encode 4K15/5M25 (V853) or 4K25 (V861), SiP DDR on V861
+
+- MR536 robot: quad Cortex-A55, 3 TOPS NPU with transformer models and 130+ operators claimed, H.264 4K25 encode
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) one heterogeneous media recipe rebalanced across tablet, OTT, cockpit, industrial, camera, robot and display endpoints; (2) RISC-V everywhere — main CPU in cost-down parts, real-time MCU beside every Arm cluster; (3) SoC-plus-PMIC turnkey platform (AXP companions, reference power trees, Tina/Android/Melis stacks); (4) video-first integration, from CedarX-era decode to SmartColor and AI-SR/AI-ISP claims. Limits and tradeoffs: CPU/GPU performance and process node (12nm flagship) trail phone-class and Rockchip/MediaTek rivals; no AV1 decode is claimed on the flagship A733/T736 catalogue pages (H716/TV303 claim AV1 at 1080p); NPU/ISP/Video-Engine internals and tooling are unpublished, so TOPS cannot be audited; automotive position is cockpit/cluster and AEC-Q100 parts, not ADAS compute; documentation depth for community/mainline users has historically lagged, with linux-sunxi filling gaps. Lineage: founded 2007 by engineers from Zhuhai's Actions Semiconductor (secondary accounts), rose on A10/A13/A20 tablet and H3/H6 TV-box SoCs and the sunxi ecosystem, listed 2015, and has since spread the same IP into industrial, automotive, vision and robotics while adding RISC-V and NPU blocks.
+
+**Honesty / disputes**
+
+Honesty and disputes: H728 and T733, named in the backlog prompt, do not appear in Allwinner's 2026 catalogue read live — H728 specs are secondary-only (octa A55, Mali-G57, 8K claims) and T733 was not verified at all; the verified flagships are A733/T736. T527 NPU is 2 TOPS INT8 in the official catalogue but 1.6 TOPS for the T527V automotive variant in a secondary summary — recorded as disputed/variant-dependent, entry uses catalogue 2 TOPS for T527. A733 decode is 8K24 in the catalogue and 4K60 in the hardware guide (both can hold; recorded). CedarX is the historic/community name for the video engine; current official materials say Video Engine/SmartColor, so CedarX is flagged unverifiable as a current brand. Employee counts differ by source/date (800 in 2025, 814, 919 in later secondary profiles) and are not used in the entry. 2026 Q3 profit figures are secondary; only cninfo snapshot revenue table is used. Founding-team/Actions origin and early A10-era history are secondary. No process node is claimed except A733/T736 12nm (catalogue); H618/H313 nodes are not published in sources read.
+
+**Fact records**
+
+78 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 69, 'unverifiable': 6}); primary sources: cninfo 2025 financial report and snapshot, Allwinner 2026 SoC catalogue, H618 page, H313 brief, A733 hardware guide; disputes/unverifiable flagged in research.md.
+
+### ASPEED Technology — Server-Management/BMC SoC House: AST2600/AST2700 BMC, AST1030 Bridge, AST1060 Platform Root of Trust and Cupola360/AVoIP (founded 2004; 2025 revenue NT$9.08 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+ASPEED Technology is the Hsinchu fabless-lite house that turned the baseboard management controller (BMC) — the small always-on computer that lets operators power, watch, console and reflash a server whose host CPUs may be off or crashed — into a near-monopoly silicon franchise. Founded in 2004 and listed on the Taipei Exchange under code 5274, it builds its BMC around three in-house functions its annual report names together: the management controller itself, a basic 2D VGA graphics engine, and KVM-over-IP remote presence. The volume part is the seventh-generation AST2600: dual Arm Cortex-A7 application cores at 1.2GHz plus a Cortex-M3 embedded core on a 28nm process, DDR4 memory, host-facing eSPI/LPC and Super I/O, sensor and fan control, Gigabit Ethernet MACs, a hardware video-compression path for remote console, and a secure-boot/hash-crypto complex with one-time-programmable key storage. The eighth-generation AST2700 family moves to quad 64-bit Cortex-A35 cores with two Cortex-M4 coprocessors, DDR5, PCIe Gen4, USB 3.2, UFS and a 1Gb/s LTPI link for OCP DC-SCM modular servers, with Caliptra root-of-trust variants (AST2755) following. Around the BMC, ASPEED stacks companion silicon to raise dollar content per board: AST1030/AST1040 satellite/auxiliary management controllers, AST1060/AST1080 platform root-of-trust (PRoT) chips, AST1700/AST1800 I/O expanders and the AST1840 SMC with embedded Lattice FPGA. Smart AV AV-over-IP and Cupola360 panoramic stitching (spun off end-2025) reuse the same video-over-network DNA.
+
+Why it matters: every server motherboard needs at least one BMC, and ASPEED estimates it supplied about 80% of the world's server remote-management chips in 2025 — roughly 18 million BMC units, a company estimate from its annual report, not an audited figure. That makes this small Hsinchu team (143 employees before the Cupola360 spin-off, 99 after, at December 2025 per its May 2026 investor deck) the de facto standard-setter for how the industry's servers are powered, consoled, updated and attested: OpenBMC's ASPEED layer, QEMU's Aspeed machine family and hyperscaler DC-SCM modules all target its register maps. AI rack-scale systems multiply BMCs per rack — compute trays, switches, power shelves and cooling units each need management — and ASPEED's stated strategy is to stack BMC plus auxiliary controller plus PRoT plus I/O expander on every board, lifting content value per server rather than only unit count. The economics show the moat: 2025 revenue NT$9.08 billion at a 68.0% gross margin, with server-management chips at 96.32% of revenue, and Q1 2026 revenue of NT$3.147 billion.
+
+**Building blocks**
+
+- BMC application complex: Dual Cortex-A7 1.2GHz + Cortex-M3 (AST2600); quad Cortex-A35 1.6GHz + two Cortex-M4 (AST2700); ARM1176 800MHz (AST2500), ARM926EJ-S 400MHz (AST2400). Linux/OpenBMC on A-cores, boot/real-time on M-cores.
+
+- 2D VGA + video compression / KVM-over-IP: PCIe 2D graphics adapter seen by host, framebuffer capture and hardware compression for remote console, keyboard/mouse redirection; DisplayPort 1.1a reported on AST2700.
+
+- Host interface: eSPI and LPC peripheral controllers, Super I/O, virtual UART, mailbox and MCTP controllers, USB virtual-media gadget paths; console and firmware channels independent of host OS.
+
+- Sensor and thermal control: I2C (new register interface on AST2600) and I3C controllers, ADC, PWM/fan-tach, GPIO, PECI, SMBus filter (family); poll sensors, drive fans, sequence power.
+
+- Management networking: Gigabit Ethernet MACs for out-of-band plane (quad 1GbE LAN reported at AST2600 launch); MCTP/mailbox sidebands; exact per-variant MAC counts unpublished in sources read.
+
+- Memory and storage: DDR4 (AST2600), DDR5-3200 16-bit reported (AST2700); SPI/QSPI flash (FMC/SMC), SD/MMC, eMMC boot, UFS 3.1 reported (AST2700), SRAM, X-DMA.
+
+- Security complex: HACE hash/crypto engine, Secure Boot Controller with OTP configuration/key storage, TrustZone; AST1060/1080 PRoT companions, Caliptra root of trust on AST2755 class.
+
+- Companion + Smart AV portfolio: AST1030/1040 auxiliary controllers (M4F 200/400MHz), AST1700/1800 I/O expanders, AST1840 embedded-FPGA SMC, AST1520/1530/1620/1630 AVoIP, Cupola360 AST1220/1230 stitching.
+
+**The piece that makes it special**
+
+The piece that makes ASPEED special is the three-in-one integration its annual report names — BMC, 2D VGA and KVM-over-IP developed in-house on one standby-domain die — extended into a per-board chip stack. A rival can license an Arm core and a MAC; reproducing the whole management surface (host impersonation over PCIe/eSPI/LPC, video capture/compression, sensor/fan loops, secure boot with OTP keys, OpenBMC-tuned register maps) plus the auxiliary-controller, PRoT and I/O-expander companions that hyperscalers co-design around is the moat. The AST2700/DC-SCM move shows the same idea at module scale: pull the secure control plane off the host board onto a standard card, linked by LTPI, and sell the stack on every tray, switch and power shelf in an AI rack.
+
+**The architecture**
+
+The architecture is a standby-domain computer glued to every interface a server board exposes. The BMC boots from SPI flash or eMMC under its Secure Boot Controller, which reads OTP configuration and keys before releasing the application cores; Linux (OpenBMC or vendor stack) runs IPMI/Redfish, web KVM, sensing and fan control; M-cores handle boot/real-time/security duties. Toward the host, the chip impersonates the platform's legacy and modern management surface at once: a PCIe 2D VGA adapter for display, eSPI/LPC and Super I/O for firmware and console channels, virtual UART and mailbox/MCTP for host-BMC messaging, and USB gadget functions that present virtual CD/floppy media for OS installation. I2C/I3C masters and ADCs poll sensors and rails; PWM/tachometer loops close thermal control; Gigabit MACs carry the separate out-of-band plane. The video path is the signature dataflow: host pixels land in the VGA framebuffer in BMC DDR, the compression engine encodes changed regions, and the stream leaves over the management NIC while keyboard/mouse events return over the same session The same chip sequences host power and can hold the host in reset while verifying or reflashing firmware. AST2700 widens every pipe (quad A35, dual M4, DDR5, PCIe Gen4, USB 3.2, UFS, DisplayPort, LTPI) into a module-level secure control plane.
+
+**How work flows through it**
+
+- Standby boot: Secure Boot Controller reads OTP configuration/keys, verifies and loads firmware from SPI flash or eMMC; M-class coprocessor and application cores start under SCU control.
+
+- Sense: I2C/I3C masters and ADCs poll temperatures, voltages, power and fan tachometers; PECI/SMBus paths reach host CPU and VR telemetry.
+
+- Decide: Linux/OpenBMC services (IPMI/Redfish) and real-time firmware evaluate thresholds, log events, and compute fan PWM and power/reset sequencing.
+
+- Act on host: GPIO and host-interface controllers assert power/reset, hold or release the host, present virtual media over USB, and exchange mailbox/MCTP messages.
+
+- Remote presence: Host framebuffer in the 2D VGA engine is captured, compressed and streamed over the management NIC; keyboard/mouse events return in the same KVM session.
+
+- Verify and update: HACE and secure-boot logic hash and authenticate BMC/host firmware images; PRoT companions (AST1060 class) can gate host boot on firmware integrity.
+
+**Inside the signature blocks (Level-2)**
+
+#### KVM-over-IP video path + host impersonation (AST2600 class)
+
+**Internal organisation:** ASPEED publishes this block at feature level, not RTL level: a 2D graphics adapter on PCIe that the host enumerates as its display, a video-compression engine for remote console (KVMR/KVM-over-IP), eSPI/LPC peripheral controllers with Super I/O functions, virtual UART, mailbox and MCTP controllers, USB 2.0 device paths for virtual media, and Gigabit Ethernet MACs carrying the session. QEMU's Aspeed model lists the register-visible pieces it does and does not emulate — Graphic Display Controller, eSPI Controller, Super I/O Controller, MCTP Controller, Mailbox Controller and Virtual UART are all in its missing-devices list, which itself maps the block's surface. Compression algorithm details, framebuffer organisation, queue depths and achievable frame rates at given resolutions are not published in the primary sources read; secondary claims of dual-4K output and PCIe Gen4 on AST2600 conflict with the AST2700's positioning and are flagged disputed, not used.
+
+**Trace:** one remote KVM frame plus a keystroke, host in BIOS setup, operator on another continent. 1 Render:: host firmware draws to the AST2600's PCIe 2D VGA framebuffer in BMC DDR4; the BMC, not a host GPU, owns the pixels. 2 Capture/compress:: video engine reads changed framebuffer regions and hardware-compresses them (algorithm and tiling unpublished) into stream buffers in DDR. 3 Ship:: application cores packetise the stream over a Gigabit management MAC to the operator's browser/console session; latency is network-dominated, not codec-dominated, at console frame rates. 4 Return path:: keystroke/mouse events arrive over the same session and are injected toward the host through the host-interface complex (USB HID-style and/or Super I/O paths by platform design); in parallel the chip serves virtual-media reads, virtual-UART console and power/reset control.
+
+**Bottleneck relieved / created:** Relieves the data centre of physical presence: BIOS, bootloader and crashed-OS screens become network objects, and no host GPU or OS is needed. Creates a trust and bandwidth bottleneck — the BMC's DDR, compression engine and single management NIC now carry display, media, console and telemetry for the whole machine, and whoever owns the BMC session owns the host, which is why the security complex below matters as much as the codec.
+
+**Governing numbers:** AST2600 dual Cortex-A7 1.2GHz + Cortex-M3, 28nm, DDR4, 21x21mm package; quad 1GbE LAN reported at launch (secondary). Video resolution/frame-rate ceilings, compression format and PCIe generation for AST2600 are disputed or unpublished in sources read and are not claimed. AST2700 reported: PCIe Gen4, DisplayPort 1.1a, USB 3.2, DDR5-3200 16-bit.
+
+**Sources:** QEMU Aspeed family documentation (supported/missing devices); ServeTheHome AST2600 launch report (secondary); ASPEED investor decks Nov 2025/May 2026 (portfolio); annual-report summaries for BMC+VGA+KVM integration (secondary).
+
+#### Secure boot, HACE and platform root of trust (AST2600 SBC/OTP + AST1060 PRoT + AST2755 Caliptra)
+
+**Internal organisation:** The register-visible security complex has four named pieces. The Secure Boot Controller (SBC) manages an OTP memory module — the same module on AST2600 and AST1030 — used for configuration, key storage and user-programmable data, and gates boot on it. The Hash/Crypto Engine (HACE) provides hash acceleration (QEMU models hash only, with HMAC and RSA as TODOs, which bounds what is publicly documented). TrustZone on the Cortex-A7/A35 application cores separates secure-world firmware. Beyond the BMC die, AST1060/AST1080 are dedicated platform root-of-trust processors (Cortex-M4F at 200/400MHz) that verify host platform firmware, and the AST2755 class adds an OCP Caliptra silicon root of trust; the May 2026 deck frames PRoT as protection, detection and recovery for the platform. Key sizes, OTP capacity in bits, HACE algorithm list beyond hash, and side-channel countermeasures are not published in the primary sources read.
+
+**Trace:** one cold boot of an AST2600 server with an AST1060 PRoT companion. 1 OTP read:: on standby power, the SBC reads OTP configuration and key material; boot policy (which flash, which verification) comes from fused state, not from writable flash. 2 Verify BMC firmware:: boot ROM/SBC hashes the BMC firmware image from SPI flash (HACE-accelerated) and checks it against the OTP-anchored trust root before releasing the Cortex-A7 cores. 3 Verify platform firmware:: the AST1060 PRoT independently checks host BIOS/UEFI flash contents before the host is allowed out of reset — protection first, detection and recovery if the image fails. 4 Run separated:: Linux/OpenBMC runs in the normal world; secure-world/TrustZone and M-class coprocessors hold keys away from the network-facing stack; updates are authenticated the same way before commit, with recovery-image fallback.
+
+**Bottleneck relieved / created:** Relieves the platform of trusting writable flash and a network-exposed Linux stack for its root of trust — the BMC is always on and always reachable, so it must be the most verified computer in the rack. Creates a provisioning bottleneck: OTP fusing, key enrolment, signing infrastructure and recovery policy are per-OEM manufacturing processes, and a mistake there bricks or silently unsecures fleets; the silicon only provides the anchor.
+
+**Governing numbers:** AST1030/AST1060 Cortex-M4F 200MHz; AST1040/AST1080 Cortex-M4F 400MHz (QEMU). OTP module shared AST2600/AST1030 (QEMU). HACE hash modelled, HMAC/RSA TODO in QEMU — algorithm ceilings unpublished in sources read. AST2755 Caliptra per secondary summary of decks/annual report.
+
+**Sources:** QEMU Aspeed documentation (SBC, OTP, HACE, AST10x0 family); ASPEED May 2026 investor deck (PRoT positioning, AST1840/AST1060/1080 portfolio); secondary annual-report summaries for Caliptra AST2755.
+
+**Down to the primitives (Level-3)**
+
+#### KVM video + host interface — primitives
+
+Decomposed into the shared primitive vocabulary; parameters are claimed only where sources publish them, and ASPEED publishes almost none below feature level, so depths/widths below are explicitly unpublished unless stated.
+
+- Framebuffer SRAM/DRAM banks: host pixels stored in BMC DDR4 (AST2600) behind the 2D VGA engine; bank/tiling organisation unpublished.
+
+- DMA engines / X-DMA: move framebuffer regions, virtual-media blocks and network buffers between DDR and engines; descriptor format and queue depths unpublished.
+
+- Compression datapath (adder trees, comparators): changed-region detection and entropy coding for the KVM stream are comparator/adder-tree work by construction; algorithm and block size unpublished.
+
+- FIFOs/queues: stream, USB gadget, UART and mailbox paths are FIFO-buffered between host, engines and network; depths unpublished.
+
+- Muxes/demuxes + pinmux: shared pins multiplexed among eSPI/LPC, GPIO, I2C/I3C, UART and fan functions under SCU control; exact mux map is board-configured.
+
+- Crossbar / interconnect arbiters: application cores, M-core, video, MACs and DMA arbitrate for DDR; topology, widths and QoS unpublished.
+
+- MAC descriptor rings (SRAM + credit counters): Gigabit MACs use descriptor-ring queues in DDR with producer/consumer pointers; ring sizes are driver-chosen, hardware FIFO depths unpublished.
+
+- FSM controllers: eSPI/LPC protocol engines, Super I/O decode, USB device state machines and power/reset sequencing are finite-state controllers; state encodings unpublished.
+
+Primitive roles are architectural inference from the named blocks; no FIFO depth, crossbar width or SRAM size beyond the DDR4/DDR5 interface claims is published in the sources read.
+
+#### Secure boot / HACE / PRoT — primitives
+
+The security complex reduces to storage, hashing and comparison primitives; key sizes and OTP capacity are unpublished in the sources read.
+
+- OTP memory array: fused configuration and key storage managed by the SBC, shared module AST2600/AST1030; capacity and cell type unpublished.
+
+- Hash datapath (adder trees, barrel shifters, XOR networks): HACE hash acceleration is rounds of add/XOR/shift over message blocks; supported digests beyond 'hash' unpublished in primary sources read.
+
+- Comparators: signature/digest equality checks gate boot release; constant-time behaviour unpublished.
+
+- FSM boot sequencer: SBC state machine orders OTP read, image fetch, verification and core release; states unpublished.
+
+- SPI/QSPI flash controller FIFOs: firmware images stream from flash through controller FIFOs into DDR/SRAM for hashing; depths unpublished.
+
+- SRAM banks: boot ROM working memory, key staging and PRoT firmware residence on AST1060 class; sizes unpublished in sources read.
+
+- Watchdog counters / timers: watchdog and timer controllers bound boot and firmware hangs; QEMU models both.
+
+- I2C/I3C + SMBus filter primitives: PRoT and BMC reach VRs/sensors over I2C/I3C; SMBus filter controller (family) is address-match comparators plus FIFOs by construction.
+
+Caliptra (AST2755 class) is an OCP-defined root-of-trust IP; its internal primitives are defined by that project, not by ASPEED publications read here, and are not claimed as ASPEED-specific.
+
+**Down to the gates (Level-4)**
+
+#### KVM video + host interface — gates
+
+Gate-level decomposition is textbook-standard construction of each primitive, labelled as such; ASPEED publishes no gate structure, cell library or transistor counts for these blocks.
+
+- FIFO (textbook-standard): register/SRAM array plus write/read pointer counters and full/empty comparators; pointers are binary/Gray counters of D flip-flops (two cross-coupled latch stages each).
+
+- Mux/demux (textbook-standard): transmission-gate legs (2 transistors per input leg) or NAND/NOR trees; pinmux select bits are configuration flip-flops.
+
+- Crossbar arbiter (textbook-standard): request/grant priority encoders and round-robin counters feeding mux select lines; grant logic is AND/OR/NOT gate networks.
+
+- SRAM bank (textbook-standard): 6T cells (cross-coupled inverters plus access transistors), row decoder (NAND/NOR tree), column muxes and sense amplifiers (cross-coupled latch pairs).
+
+- Comparator (textbook-standard): XOR gates per bit feeding an AND/NOR reduction tree for equality; magnitude compare is a subtractor carry chain.
+
+- Adder tree (textbook-standard): full adders (two half adders: XOR/AND/OR gates) composed into carry-save and carry-propagate trees for compression arithmetic.
+
+- FSM controller (textbook-standard): state register of D flip-flops plus next-state/output combinational logic synthesised to NAND/NOR/AND/OR gates.
+
+- MAC/PHY boundary (non-decomposable leaf): RGMII-style digital MAC logic is gates and FIFOs, but the Ethernet PHY, PLLs and DDR PHY are analogue/mixed-signal leaves that do not decompose into logic gates.
+
+All gate constructions above are generic textbook forms of the named primitives, not measured facts about AST2600/AST2700 silicon.
+
+#### Secure boot / HACE / PRoT — gates
+
+Textbook-standard gate construction, labelled as such; no ASPEED gate-level disclosure exists in the sources read, and OTP/analogue leaves are called out.
+
+- OTP cell (non-decomposable leaf): one-time-programmable storage is a device-physics element (fuse/antifuse class) plus sense circuitry; the programming mechanism is unpublished and not gate-decomposable.
+
+- Hash round logic (textbook-standard): 32/64-bit adders (full-adder carry chains), XOR gate arrays and barrel shifters (mux trees) iterated by a round counter FSM.
+
+- Equality comparator (textbook-standard): per-bit XOR plus NOR reduction; a constant-time variant would avoid early-exit priority logic, but ASPEED does not publish which form is used.
+
+- Boot FSM (textbook-standard): D-flip-flop state register with combinational next-state gates; reset and clock-gating cells are standard-cell library elements.
+
+- SPI controller shift register (textbook-standard): D flip-flop chain with mux-selected parallel load, clocked by a divider counter; FIFOs at its edges as above.
+
+- SRAM bank (textbook-standard): 6T cells, row decoder, column muxes, sense amplifiers; ECC, if fitted, would be XOR parity trees — fitment unpublished.
+
+- Watchdog counter (textbook-standard): binary counter of toggle flip-flops with a terminal-count comparator and reset gate network.
+
+- I2C/I3C open-drain pads (mixed-signal leaf): address-match comparators and shift registers are digital gates; the open-drain drivers, pull-up behaviour and input filters are pad/analogue leaves.
+
+Transistor counts for leaf cells (NAND2 = 4 transistors, transmission-gate mux leg = 2, DFF roughly 20-28 in a standard-cell library, 6T SRAM cell) are textbook-standard values from the primer, not ASPEED-published numbers.
+
+**Key numbers**
+
+- Founded 2004 (15 Nov 2004 per secondary summary of filings); Taipei Exchange listing 30 Apr 2013, code 5274; HQ Hsinchu, Taiwan
+
+- 2025 revenue NT$9.08 billion (+40.6%), gross margin 68.0%, net income NT$3.93 billion (annual-report figures via secondary summaries; deck chart shows NT$9,085 million)
+
+- Q1 2026 revenue NT$3,146.76 million (+52.38% YoY), gross margin 69.18% (ASPEED May 2026 investor deck)
+
+- Server-management chips 96.32% of 2025 revenue; AV-over-IP 2.85%; other incl. Cupola360 0.83% (2025 annual report p.75 via secondary)
+
+- Company estimate: about 80% of global server remote-management chip market in 2025, about 18 million BMC units shipped (annual report estimate, not audited)
+
+- AST2600: 7th-generation BMC, 28nm, dual Cortex-A7 at 1.2GHz + Cortex-M3, DDR4, eSPI/LPC, KVM-over-IP, 21x21mm package (624-pin TFBGA per secondary comparison)
+
+- AST2500 predecessor: single ARM1176 at 800MHz; AST2400: ARM926EJ-S at 400MHz (QEMU Aspeed documentation)
+
+- AST2700: 8th generation, quad Cortex-A35 at 1.6GHz + two Cortex-M4 coprocessors; DDR5-3200 16-bit, PCIe Gen4, USB 3.2, UFS 3.1, 1Gb/s LTPI reported from ASPEED product information via secondary
+
+- Companions: AST1030/AST1060 Cortex-M4F at 200MHz, AST1040/AST1080 at 400MHz (QEMU); AST1700 I/O expander, AST1840 SMC with embedded Lattice FPGA (investor deck)
+
+- Employees 143 before / 99 after Cupola360 spin-off (Dec 2025, investor deck); Cupola360 spun off 31 Dec 2025 per secondary summary of filings
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) BMC + 2D VGA + KVM-over-IP integrated in-house on one standby die; (2) the per-board stack — BMC, auxiliary/satellite controller, PRoT, I/O expander, embedded-FPGA glue — raising content value per server; (3) DC-SCM/LTPI modularisation of the secure control plane on AST2700; (4) fabless-lite execution, RTL and verification in-house with layout, wafer and packaging through turnkey partners, sustaining 68% gross margins on a tiny headcount. Limits and tradeoffs: one product family is 96.32% of revenue, so server cycles hit directly (revenue fell about 40% in 2023 per secondary summary); customer concentration is high (top three invoiced customers about 49.3% of 2025 revenue) and purchase concentration near-total (Supplier A 98.18% of 2025 purchases); the BMC's always-on network presence makes its firmware the highest-value target in the rack, and every generation must re-earn trust (secure boot, PRoT, Caliptra) rather than inherit it. Lineage: AST2000-series BMCs through AST2400 (ARM926), AST2500 (ARM1176), AST2600 (dual A7 + M3, 28nm) to AST2700/2750/2755 (quad A35 + dual M4, DDR5, PCIe Gen4, Caliptra); Intel Capital invested in 2011 before the 2013 Taipei Exchange listing (secondary). Competitors named in secondary coverage include Nuvoton and Chinese BMC makers, plus newer entrants such as Axiado; no controlled benchmark comparison was found in sources read.
+
+**Honesty / disputes**
+
+Honesty notes: the about-80% market share and about-18-million-unit figures are ASPEED's own annual-report estimates, not audited. AST2600 PCIe generation and display ceiling are disputed in secondary sources (one vendor page claims PCIe Gen4 and dual 4K; the AST2700's positioning implies an older-generation interface on AST2600) and are not claimed in the entry. I2C bus count, ADC/PWM channel counts, MAC count per variant, DDR4 speed/width, OTP capacity, HACE algorithm list and all queue/FIFO/NoC parameters are unpublished in the primary sources read and are omitted rather than guessed. Employee counts differ by scope and date (142 Nov 2025; 143 before / 99 after Cupola360 spin-off Dec 2025; 151 including subsidiaries Mar 2026) — recorded as a scope dispute, not resolved. Listing date is 30 Apr 2013 (Taipei Exchange) in filing-based summaries; one profile site says IPO 11 May 2012, treated as the earlier OTC step or an error and flagged disputed. Founding spin-out origin from ASUSTeK was not confirmed in sources read and is not claimed. L3/L4 primitive and gate decompositions are textbook-standard constructions labelled as such; analogue PHY/PLL/OTP leaves are non-decomposable.
+
+**Fact records**
+
+80 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 42, 'unverifiable': 34}); primary quotes from ASPEED investor decks and QEMU Aspeed documentation; secondary-only specs flagged unverifiable, AST2600 PCIe/display claims disputed.
+
+### Silicon Labs — Wireless SoC House: EFR32 Multiprotocol, Series 3, Secure Vault and Low-Energy MCU (founded 1996; 2025 revenue $785 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Silicon Labs (Silicon Laboratories Inc., NASDAQ: SLAB) is the Austin wireless-SoC house that bet the whole company on one idea: a battery-powered thing should carry its radio, its application processor, its security enclave and its protocol stacks on one low-leakage die, and sleep at microamp currents between packets. Founded in 1996 (secondary history; see honesty notes) and headquartered in Austin, Texas, it built early franchises in modems, broadcast, timing and digital isolation, then sold the Infrastructure and Automotive business — power/isolation, timing and broadcast — to Skyworks for $2.75 billion in July 2021 to become a pure-play IoT connectivity vendor. The catalogue that remains is the EFR32/EFM32 family tree: Series 2 parts such as BG24/MG24/MG26/MG29 (Cortex-M33 application core plus dedicated radio and security cores), Z-Wave 800 sub-GHz ZG23, Wi-Fi parts, and the 22 nm Series 3 platform (SiMG301/SiBG301 generally available in 2025 per secondary reporting, SiXG302 planned for 2026 sampling) with a 150 MHz Cortex-M33, up to 4 MB secure XIP QSPI flash, 512 kB RAM and Secure Vault claimed as the first PSA Level 4 security technology. Fiscal 2025 revenue was $785 million, up 34% year over year, at 58.2% GAAP gross margin, still GAAP-loss-making; in February 2026 Texas Instruments agreed to acquire the company for $231 per share, about $7.5 billion enterprise value, expected to close in the first half of 2027. Timing and isolation are therefore heritage in this entry, not current product lines.
+
+Why it matters: Silicon Labs is the clearest pure-play test of whether multiprotocol integration plus hardware security plus extreme sleep current can be a standalone silicon franchise. One die that can commission over Bluetooth, join a Thread mesh for Matter, fall back to Zigbee, and still sleep at about 1.3-1.5 uA in EM2 (BG24/MG29 figures, conditions in key numbers) removes a second radio chip, a second crystal and a separate secure element from locks, meters, lights, sensors and medical wearables. The 2021 Skyworks sale ($2.75 billion for timing/isolation/broadcast) funded the focus; the February 2026 TI agreement ($231/share, about $7.5 billion) is the market verdict that the portfolio — about 1,200 products by TI's count — is worth more inside a manufacturing giant that can reshore production from external foundries. For the zoo, it is the reference design for the tri-core IoT SoC pattern (application + radio + security) that Nordic, NXP, TI and Espressif variants are measured against.
+
+**Building blocks**
+
+- Application core (Cortex-M33): 78 MHz Series 2 (76.8 MHz MG29), 150 MHz Series 3 SiMG301, DSP+FPU, TrustZone; runs application and upper stacks.
+
+- Radio core + RAC/Frame Controller: Dedicated M0+-class radio controller and RAC state machine own MAC timing, calibration, CSMA-CA/LBT and frame timing so the M33 can sleep.
+
+- Multiprotocol radio front end: Fractional-N synthesizer, low-IF I/Q receiver with IFADC and digital demodulator, direct-conversion TX, integrated PAs +8 to +20 dBm by family, RFSENSE wake-on-RF.
+
+- Secure Vault secure engine: Own CPU plus crypto accelerator, TRNG, PUF key wrapping, RTSL secure boot, secure debug, DPA countermeasures, anti-tamper, attestation; PSA L3 Series 2, claimed PSA L4 Series 3.
+
+- Matrix Vector Processor (MVP): AI/ML accelerator on selected BG24/MG24/MG26/BG26 and planned gen-2 on selected Series 3; vendor claims up to 8x faster / 1/6 power on Series 2 benchmarks (secondary).
+
+- Low-energy system (EM0-EM4, PRS, DC-DC): Energy modes down to EM4 shutoff, buck/boost DC-DC, precision LFRCO, LETIMER/RTCC/BURTC, 12-16 channel PRS reflex network, LESENSE-class analog wake on some parts.
+
+- Memory, bus and DMA: Flash 1024-3200 kB Series 2 examples, up to 4 MB QSPI XIP Series 3; RAM 256-512 kB; instruction cache, bus matrix, 8-channel linked DMA, radio buffers in RAM.
+
+- Protocol stacks and SDK (RAIL, CPC): Bluetooth LE/mesh, Zigbee, Thread/OpenThread, Matter, Z-Wave, Wi-SUN and proprietary stacks; dynamic/concurrent multiprotocol; RCP/NCP over CPC to a Linux host; Simplicity SDK.
+
+**The piece that makes it special**
+
+The piece that makes Silicon Labs special is the tri-core trust-and-timing split on a coin-cell budget: application Cortex-M33, dedicated radio core/controller, and Secure Vault engine with its own CPU and PUF-wrapped keys, all collapsing into EM2 sleep around 1.3-1.5 uA with PRS reflexes and RFSENSE still watching. Rivals can license the same Arm core and a 2.4 GHz radio; reproducing the certified security boundary (PSA Level 3 on Series 2, claimed first PSA Level 4 on Series 3), the multiprotocol scheduler that lets Bluetooth commissioning, Thread/Matter and Zigbee share one antenna, and the stack/SDK maturity across roughly 1,200 products is the moat TI agreed to pay about $7.5 billion for.
+
+**The architecture**
+
+The architecture is three computers sharing one power budget. The Cortex-M33 runs the application and upper protocol layers from flash/RAM behind an instruction cache and bus matrix, with TrustZone separating secure and non-secure worlds. The radio subsystem — fractional-N synthesizer as both receive LO and transmit modulator, low-IF I/Q receiver with digital demodulation, direct-conversion transmitter with configurable shaping filter, frame controller, radio buffer controller (up to four buffers of 64-4096 bytes in RAM for zero-copy on MG29) and RAC state machine — is driven through RAIL and the dedicated radio core so MAC timing (CSMA-CA/LBT, ACK turnaround, BLE connection events, 802.15.4 slots) never waits on application interrupts. Concurrent multiprotocol time-slices or, with Concurrent Listening on xG21/xG24/xG26, switches channels about every 48 us using antenna-diversity hardware so Zigbee and Thread can live on different channels at reduced sensitivity (about -98 dBm). The Secure Vault engine is a third trust domain: ROM-rooted RTSL authenticates firmware, PUF-generated wrapping keys never leave the engine, and crypto runs on the accelerator with DPA countermeasures. Between packets everything collapses: EM2 retains as little as 16 kB RAM with RTC running at about 1.3-1.5 uA, PRS reflexes and LETIMER/RFSENSE wake the part only for real work, and the DC-DC converter stretches coin-cell life. Series 3 keeps the pattern, moves to 22 nm, raises the application core to 150 MHz, moves code to authenticated/encrypted QSPI XIP flash, and claims PSA Level 4.
+
+**How work flows through it**
+
+- Sleep and watch: EM2/EM3/EM4: RTC/LETIMER/BURTC tick from LFRCO/LFXO/ULFRCO, PRS reflexes route peripheral events without the CPU, RFSENSE can wake on RF energy or OOK sync word.
+
+- Wake and schedule: Radio core/RAC wakes the synthesizer (fast fractional-N settling), restores calibration, and schedules the slot: BLE connection event, 802.15.4 CSMA-CA/LBT window, or concurrent-multiprotocol time slice.
+
+- Receive: LNA and I/Q mixer down-convert to configurable low IF (150-1371 kHz on MG29), IFADC samples, digital demodulator decimates/filters (0.1-2530 kHz bandwidths), FEC/DSSS and CRC run in hardware, frame lands in RAM radio buffers.
+
+- Decide and secure: M33 processes the packet; Secure Vault engine unwraps PUF-protected keys internally and runs AES/CCM/GCM or ECC on the accelerator so plaintext keys never reach application RAM.
+
+- Transmit: Frame controller times the ACK/response; shaping filter and synthesizer directly modulate the carrier; integrated PA drives up to family limit (+8 MG29, +10 SiMG301/MG26 example, +19.5 BG24 QFN, +20 ZG23).
+
+- Collapse: Stacks set the next wake deadline, PRS/LETIMER/RFSENSE are re-armed, clocks gate via CMU, DC-DC drops to sleep regulation, and the part returns to microamp EM2.
+
+**Inside the signature blocks (Level-2)**
+
+#### Multiprotocol radio + radio core/RAIL (Series 2 MG29/BG24/MG26, Series 3 SiMG301)
+
+**Internal organisation:** Published at block level in datasheets/reference manuals: fractional-N synthesizer (frequency resolution better than 100 Hz on MG29) used as receive LO and direct transmit modulator; low-IF receiver (LNA, I/Q down-conversion mixer, filtering/amplification, IFADC, AGC, RSSI, digital demodulator with configurable decimation/channel filtering, block/convolutional FEC and DSSS); direct-conversion transmitter with configurable Gaussian/raised-cosine shaping filter and hardware-timed CSMA-CA/LBT; Frame Controller with packet/state trace; Radio Buffer Controller handling up to four buffers of 64-4096 bytes in RAM for zero-copy (MG29); RAC controlling receiver/transmitter enable timing, run-time calibration and frame timing; RFSENSE wake block; dedicated radio core (M0+ in xG26 block diagram) running RAIL-based MAC timing under Bluetooth/Zigbee/Thread/Matter stacks. Concurrent Listening (xG21/xG24/xG26) reuses antenna-diversity hardware to switch 802.15.4 channels about every 48 us. Analogue internals (LNA/mixer/PA topology, ADC resolution of IFADC, synthesizer loop) are not published.
+
+**Trace:** Part sits in EM2 at 1.5 uA (MG29, 16 kB retention, RTC from LFXO) with RFSENSE/LETIMER armed; application M33 and most clocks off. 2. Wake and tune: Deadline or RF energy wakes the radio core; RAC enables the fractional-N synthesizer to the channel (38.4 MHz HFXO reference on MG29), fast settling keeps wake energy low. 3. Receive one Thread packet: Antenna pin feeds LNA and I/Q mixer to low IF; AGC sets gain, IFADC samples, demodulator filters/decimates, DSSS/FEC and CRC check run in hardware; RSSI is captured with the frame into a RAM radio buffer (zero-copy). 4. MAC turnaround: Radio core/frame controller times the 802.15.4 ACK inside the slot without waking the M33 for bit timing; if Zigbee is also active, concurrent multiprotocol scheduling or Concurrent Listening channel switching arbitrates the single radio. 5. Hand up and sleep: M33 wakes, stack (OpenThread/Matter) consumes the buffer via DMA/shared RAM, Secure Vault decrypts/authenticates if needed, next sleep deadline is programmed and the part collapses back to EM2.
+
+**Bottleneck relieved / created:** Relieves: application-core timing jitter and energy — MAC deadlines, channel switching and ACK turnaround happen in dedicated radio hardware/core while the M33 sleeps, and one radio serves Bluetooth commissioning plus Thread/Zigbee instead of two chips. Creates: single-radio contention — concurrent protocols share one antenna/synthesizer, so latency and sensitivity degrade under load (Concurrent Listening sensitivity drops to about -98 dBm), and stack complexity/memory (Matter plus Thread plus Bluetooth) becomes the binding constraint that Series 3 answers with 150 MHz and 4 MB XIP flash.
+
+**Governing numbers:** BG24 QFN: TX up to +19.5 dBm, -105.7 dBm @125 kbps, -97.6 @1 Mbit/s, -94.8 @2 Mbit/s, RX 4.4 mA, TX 5 mA @0 dBm / 156.8 mA @19.5 dBm, EM2 1.3 uA. MG29: TX up to +8 dBm, -102.2 dBm @250 kbps O-QPSK, -99 @1 Mbit/s, RX 3.6 mA @1 Mbps, EM2 1.5 uA (16 kB) / 3.4 uA (256 kB), EM4 0.16 uA, radio buffers 4 x 64-4096 B, IF 150-1371 kHz, synth resolution better than 100 Hz. MG26 example: -105.4 dBm 802.15.4, 10 dBm. SiMG301: +10 dBm, -98.6 dBm BLE, -106.3 dBm 802.15.4, RX 7.8/8.8 mA, 47 uA/MHz EM0. ZG23: +20 dBm, -110 dBm @100 kbps, TX 9.8 mA @0 dBm, RX 4.0 mA. Concurrent Listening switch about every 48 us, sensitivity about -98 dBm.
+
+**Sources:** Silicon Labs EFR32MG29 datasheet Rev 1.1 (radio, RAC, BUFC, RFSENSE sections); EFR32BG24 product page; EFR32MG26B510F3200IL136 product page; SiMG301 product page; Z-Wave 800 introduction page; multiprotocol-on-Linux system architecture docs (CPC/RCP/NCP, Concurrent Listening).
+
+#### Secure Vault secure engine + low-energy architecture (PRS, energy modes)
+
+**Internal organisation:** Secure engine: dedicated CPU isolating crypto from the host M33, autonomous crypto accelerator with DPA countermeasures (AES-128/192/256 in ECB/CTR/CBC/CFB/CCM/GCM/CBC-MAC/GMAC, ChaCha20-Poly1305, SHA-1/SHA-2, ECDSA/ECDH P-192/256/384/521, Ed25519/Curve25519, ECJ-PAKE, PBKDF2/HKDF), TRNG harvesting thermal entropy with NIST SP800-90B/AIS-31 start-up and SP800-90C online health tests (MG29 datasheet), PUF key management (wrapping key generated on power-up, visible only to AES engine, not retained without power), RTSL secure boot from immutable ROM with rollback prevention, secure debug unlock by public-key authentication, anti-tamper (voltage/temperature/EM monitors, 8 external tamper pins on MG29, programmable response up to destroying PUF reconstruction data), secure attestation (on-chip keypair, wrapped private key in OTP, X.509 certificate in OTP). Low-energy side: CMU per-peripheral clock gating, EM0-EM4, buck (1.8-3.8 V) or boost (1.2-1.7 V) DC-DC on MG29, precision LFRCO recalibrated against HFXO to plus/minus 500 ppm for BLE sleep timing, LETIMER (24-bit, EM0-EM3), RTCC/BURTC (32-bit), PRS producer/consumer reflex network with AND/OR/NOT logic (12 channels MG29, 16 BG24).
+
+**Trace:** ROM RTSL starts before application code; secure engine generates the PUF seed/wrapping key internally and authenticates the firmware chain, preventing rollback and malware injection. 2. Key use without exposure: Application requests AES-CCM decryption of a Matter/Thread frame via mailbox/API; wrapped key is unwrapped inside the engine, crypto accelerator runs with DPA countermeasures, only plaintext/ciphertext crosses to M33 RAM. 3. Tamper watch: Voltage/temperature/EM monitors and external tamper pins stay armed in sleep; an event increments a filtered counter and can escalate from interrupt to reset to destroying PUF reconstruction data (bricking protected keys). 4. Autonomous sensing: In EM2, LETIMER/RTCC and PRS reflexes let a timer trigger ADC/comparator sampling and threshold logic without waking the M33; only a qualifying event raises an interrupt. 5. Wake, act, re-sleep: M33 wakes for the real event, secure attestation can prove device identity to a cloud service, then clocks gate, RAM retention shrinks to 16 kB if configured, and current falls back to about 1.3-1.5 uA EM2.
+
+**Bottleneck relieved / created:** Relieves: key exposure and always-on energy — keys never exist in application memory, boot/OTA trust is hardware-rooted, and sensing/timing reflexes run while the CPU is off, which is what makes decade coin-cell and regulated-device claims plausible. Creates: a hard dependency on the vendor security boundary and provisioning flow (OTP certificates, debug unlock, tamper policy can brick devices), plus certification scope limits — PSA Level 3/4 claims attach to specific families/parts, not automatically to every SKU or firmware configuration.
+
+**Governing numbers:** PSA Level 3 designed/certified claims on Series 2 Secure Vault High (MG29 datasheet: designed for PSA level 3; ZG23 page: first wireless solutions with highest PSA Level 3); Series 3 Secure Vault claimed first PSA Level 4 (company platform page). EM2 1.3 uA BG24 (16 kB, LFRCO) and 1.5 uA MG29 (16 kB, LFXO), 3.4 uA MG29 full 256 kB retention, EM4 0.16 uA MG29; active 33.4 uA/MHz BG24 at 39 MHz, 30 uA/MHz MG29 at 76.8 MHz, 47 uA/MHz SiMG301 at 150 MHz, SiXG302 claimed 15 uA/MHz (planned). PRS 12 ch MG29 / 16 ch BG24; LETIMER 24-bit; RTCC/BURTC 32-bit; 8 external tamper pins MG29; LFRCO precision plus/minus 500 ppm.
+
+**Sources:** Silicon Labs EFR32MG29 datasheet Rev 1.1 sections 3.4-3.7; EFR32BG24 product page (PRS, EM2, security list); Series 3 platform page (PSA Level 4 claim, 22 nm, SiXG302 15 uA/MHz planned 2026); Z-Wave 800 page (PSA Level 3, PUF).
+
+**Down to the primitives (Level-3)**
+
+#### Multiprotocol radio — primitives
+
+Decomposed into the shared primitive vocabulary; parameters claimed only where datasheets publish them. RF analogue blocks are named as primitives of the signal chain, with unpublished parameters stated plainly.
+
+- Fractional-N PLL synthesizer: Generates receive LO and directly modulated TX carrier; MG29 resolution better than 100 Hz, fast settling for short wake times; loop/divider internals unpublished.
+
+- LNA + I/Q mixer + IF filter/amplifier: Low-IF front end on MG29, IF configurable 150-1371 kHz, high/low-side injection; gain, noise figure and topology unpublished beyond sensitivity numbers.
+
+- IFADC + digital demodulator (decimation/channel filter): Samples I/Q, configurable receive bandwidths 0.1-2530 kHz, carrier/baud offset estimation, FEC and DSSS; ADC resolution/sample rate unpublished in sources read.
+
+- Radio buffer FIFO/queue in SRAM (BUFC): Up to four buffers, 64-4096 bytes each on MG29, RX/TX/both, zero-copy in RAM; descriptor/FIFO pointer internals unpublished.
+
+- Frame-controller FSM + RAC arbiter: Sequences RX/TX enable, calibration, CSMA-CA/LBT timing and ACK turnaround; concurrent-multiprotocol arbitration shares one radio; state encoding unpublished.
+
+- CRC / FEC codec (convolutional + block): Hardware CRC, convolutional and block coding, DSSS spreading for 802.15.4/BLE robustness; polynomial/constraint length per standard, implementation unpublished.
+
+- PA + shaping-filter DAC path: Configurable Gaussian/raised-cosine shaping, integrated PAs +8 to +20 dBm by family; PA class, DAC width and matching unpublished.
+
+- RSSI comparator / RFSENSE threshold detector: Per-frame RSSI capture for CA/LBT and proximity; RFSENSE wakes from EM2/EM3/EM4 on RF energy or selective OOK sync; thresholds programmable, circuit unpublished.
+
+Unpublished: synthesizer loop parameters, IFADC resolution, demodulator filter taps, PA topology, radio-core pipeline and buffer-controller descriptor format. Sensitivity/current numbers are system-level datasheet values, not primitive parameters.
+
+#### Secure Vault + low-energy — primitives
+
+Same vocabulary applied to the security and sleep machinery; cryptographic widths are published, microarchitecture mostly is not.
+
+- Crypto accelerator datapath (AES/ECC/hash): AES-128/192/256, ChaCha20, SHA-1/256/384/512, ECC P-192 to P-521, Ed25519/Curve25519 with DPA countermeasures; rounds-per-cycle and masking scheme unpublished.
+
+- PUF key-wrapping register file / OTP: PUF seed generates wrapping key on power-up, visible only to AES engine; attestation private key wrapped in immutable OTP; PUF cell type and helper-data size unpublished.
+
+- TRNG entropy source + health-test FSM: Thermal entropy source with SP800-90B/AIS-31 start-up and SP800-90C online tests on MG29; entropy rate and conditioning unpublished.
+
+- Mailbox FIFO between M33 and secure engine: Command/response channel isolating keys from application core (named in Secure Vault presentations); depth/width unpublished in datasheets read.
+
+- PRS crossbar (producer-to-consumer reflex network): 12 channels MG29, 16 BG24; routes peripheral events with edge triggers and AND/OR/NOT logic without CPU wake; exact mux topology unpublished.
+
+- Energy-mode FSM + clock-gating muxes (CMU): EM0-EM4 sequencing, per-peripheral clock enable, oscillator selection among HFXO/HFRCO/FSRCO/LFXO/LFRCO/ULFRCO; retention/power-domain switch details unpublished.
+
+- Counters: LETIMER 24-bit, RTCC/BURTC 32-bit, TIMER 16/32-bit: Always-on timing, wake scheduling, PWM/capture/compare with 3 channels per TIMER; prescaler ranges in reference manuals, gate structure generic.
+
+- DC-DC buck/boost converter + coulomb counter: Buck 1.8-3.8 V or boost 1.2-1.7 V on MG29, coulomb counter in buck mode for battery gauging; switching frequency/inductor requirements in datasheet electrical section, control loop unpublished.
+
+Unpublished: secure-engine CPU type/clock in datasheets read, crypto pipeline, PUF construction, mailbox depth, PRS mux implementation and power-switch sizing. PSA levels are certification claims for specific families, not primitive parameters.
+
+**Down to the gates (Level-4)**
+
+#### Multiprotocol radio — gates
+
+Gate-level decomposition is textbook-standard construction of each primitive, labelled as such; Silicon Labs publishes no gate structure, cell library or transistor counts for these blocks. RF/PLL leaves are analogue and do not decompose into logic gates.
+
+- Buffer FIFO (textbook-standard): SRAM/register array plus write/read pointer counters and full/empty comparators; pointers are binary/Gray counters of flip-flops, comparators are XOR/AND trees; depth here is RAM-resident buffers (64-4096 B), not a fixed FIFO.
+
+- Frame-controller FSM (textbook-standard): State register of D flip-flops (each two cross-coupled latch stages, about 20-28 transistors in a standard cell), next-state combinational logic in NAND/NOR/AOI gates, output decode muxes.
+
+- CRC LFSR (textbook-standard): Shift register of flip-flops with XOR feedback taps per polynomial; parallel CRC unrolls the LFSR into XOR trees feeding pipeline registers.
+
+- Decimation/channel filter (textbook-standard): Multiplier arrays and adder trees (full adders = two half adders = XOR/AND/OR, about 28 transistors discrete-gate form), coefficient SRAM/register file, barrel shifters for scaling.
+
+- Synthesizer divider chain (textbook-standard, analogue leaf): Programmable counters and phase-frequency detector are digital (flip-flops, NAND reset logic); VCO, charge pump and loop filter are analogue transistor circuits, not gate-decomposable.
+
+- LNA/mixer/PA (analogue leaf): Transistor amplifiers, Gilbert-cell-style mixing and PA output devices sized for +8 to +20 dBm; no logic-gate decomposition applies and topology is unpublished.
+
+- IFADC (analogue/mixed-signal leaf): Comparator array (differential pairs plus latch), reference ladder/DAC muxes and encoder priority logic in generic form; actual architecture unpublished.
+
+- RSSI/RFSENSE comparator (textbook-standard): Differential-pair comparator with hysteresis latch feeding a threshold register compare (subtractor/comparator tree) and wake interrupt FSM.
+
+All gate/transistor counts are textbook-standard cell constructions, not Silicon Labs facts. The radio's specialness lives in analogue RF and MAC timing, which stop decomposing at transistor-level analogue design.
+
+#### Secure Vault + low-energy — gates
+
+Same labelling: generic textbook construction only. PUF, TRNG entropy source and DC-DC power stage are analogue/physical leaves where decomposition stops at device behaviour.
+
+- AES round datapath (textbook-standard): S-boxes as composite-field XOR/AND networks or ROM/LUT mux trees, MixColumns as XOR trees, key-schedule registers; DPA masking duplicates datapaths with random shares in generic masked designs.
+
+- ECC modular multiplier (textbook-standard): Multiplier array of AND gates feeding adder trees, modular reduction XOR/subtractor network, register file for field elements up to 521 bits here.
+
+- PUF cell (physical leaf): Exploits transistor threshold/mismatch variation (e.g. SRAM-cell power-up state in generic PUFs: cross-coupled inverters, 6T cell plus access transistors); Silicon Labs construction unpublished, do not assume SRAM PUF.
+
+- TRNG entropy source (analogue leaf): Thermal-noise amplifier/comparator or ring-oscillator jitter in generic designs, digitised by a latch/comparator, then health-test counters/FSM; actual source unpublished beyond thermal description.
+
+- PRS crossbar muxes (textbook-standard): Per-consumer mux trees (transmission gates, 2 transistors per leg, or NAND/NOR trees) selecting producer signals, plus AND/OR/NOT logic gates and edge-detect flip-flops.
+
+- Clock-gating cells and muxes (textbook-standard): Latch-based integrated clock gates (latch plus AND) per peripheral, glitchless clock muxes of transmission gates; retention registers add balloon latch cells in generic low-power libraries.
+
+- Counters/timers (textbook-standard): Ripple or synchronous binary counters of toggle flip-flops, compare registers with XOR-plus-AND equality trees, capture registers as plain DFF banks.
+
+- DC-DC converter (analogue/power leaf): Power MOSFET switches, gate drivers, error amplifier/comparator and PWM FSM in generic buck/boost form; magnetics are off-chip and the control loop is analogue/mixed-signal, not gates.
+
+No transistor counts are claimed for Silicon Labs silicon. Where the datasheet says thermal TRNG or PUF, the entry stops at that published description and labels everything below it generic or unpublished.
+
+**Key numbers**
+
+- Founded 1996 in Austin, Texas (secondary history); NASDAQ: SLAB; HQ Austin, operations in over 16 countries (company boilerplate)
+
+- Fiscal 2025 (ended 3 Jan 2026) revenue $785 million (+34% YoY; $784.764M in table), GAAP gross margin 58.2%, GAAP operating loss $71M, net loss $64.9M
+
+- Fiscal 2025 mix: Industrial and Commercial $445M (+31%), Home and Life $340M (+38%)
+
+- Skyworks divestiture completed 26 Jul 2021: Infrastructure and Automotive (power/isolation, timing, broadcast) sold for $2.75B cash; about $2.3B net proceeds
+
+- Texas Instruments definitive agreement 4 Feb 2026: $231.00/share cash, about $7.5B enterprise value, expected close H1 2027 (pending at announcement)
+
+- Series 2 BG24: Cortex-M33 78 MHz, up to 1536 kB flash / 256 kB RAM, TX up to +19.5 dBm (QFN), -97.6 dBm @1 Mbit/s GFSK, 1.3 uA EM2 (16 kB retention, RTC from LFRCO)
+
+- Series 2 MG26 (BGA136 example): Cortex-M33 78 MHz, 3200 kB flash / 512 kB RAM, -105.4 dBm 802.15.4 sensitivity, 10 dBm output, Secure Vault High, AI/ML accelerator
+
+- Series 2 MG29: Cortex-M33 76.8 MHz, 1024 kB flash / 256 kB RAM, TX up to +8 dBm, -102.2 dBm @250 kbps O-QPSK, 1.5 uA EM2 (16 kB, LFXO), 0.16 uA EM4
+
+- Series 3 SiMG301: 22 nm platform, Cortex-M33 150 MHz, up to 4 MB secure XIP QSPI flash / 512 kB RAM, +10 dBm TX, -98.6 dBm BLE 1 Mbps, -106.3 dBm 802.15.4, 47 uA/MHz EM0
+
+- Z-Wave 800 ZG23: Cortex-M33 78 MHz sub-GHz, up to +20 dBm, -110 dBm RX (100 kbps O-QPSK), 9.8 mA TX @0 dBm, 4.0 mA RX (company page claims)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) tri-core IoT SoC — application M33, dedicated radio core, Secure Vault engine — as the default endpoint architecture; (2) multiprotocol as a scheduling problem solved in silicon plus stacks (Bluetooth commissioning, Thread/Matter, Zigbee, Z-Wave, Wi-SUN sharing one or two radios, concurrent multiprotocol and Concurrent Listening); (3) security as a certified boundary (PSA Level 3 Series 2, claimed first PSA Level 4 Series 3, PUF-wrapped keys, RTSL, attestation) rather than a crypto peripheral; (4) energy as a system (EM0-EM4, PRS reflexes, RFSENSE, precision LFRCO, DC-DC) measured in single-digit microamps asleep. Limits: GAAP losses through fiscal 2025 despite 58.2% gross margin show the cost of stack/SDK breadth; single-radio concurrency trades latency/sensitivity; Series 3 active current on SiMG301 (47 uA/MHz) is line-powered positioning, with battery SiXG302 only planned for 2026 sampling; timing/isolation heritage was sold to Skyworks in 2021 and must not be presented as current lines; pending TI acquisition (expected H1 2027 close) puts roadmap, foundry reshoring and support under a new owner. Lineage: 1996 Austin mixed-signal start (modem/RF synthesizer per secondary history), broadcast/timing/isolation era, Energy Micro/EFM32 low-energy MCU heritage and Ember/Zigbee and Z-Wave acquisitions are commonly cited in secondary histories but were not verified from primary sources in this run; Series 1 Cortex-M4 EFR32, Series 2 Cortex-M33 tri-core, Series 3 22 nm. One-line summary: Silicon Labs turned the IoT endpoint into a sleeping tri-core computer — radio, application and vault — and sold the rest of the company to prove it.
+
+**Honesty / disputes**
+
+Honesty notes: founding year/founders, IPO, Series 1 Cortex-M4 details, Energy Micro/Ember/Z-Wave acquisition history, EFM32 LESENSE specifics, Wi-SUN/Wi-Fi part numbers, timing jitter and isolation kVrms/CMTI numbers were not verified from primary sources opened in this run (one search was rate-limited) and are marked unverifiable or omitted; timing/isolation were divested to Skyworks in 2021, so no current Si53xx/Si86xx specs are claimed. Series 3 general availability dates (Oct 2025), 22 nm node and PSA Level 4 are company claims via product page and secondary reporting; SiXG302 15 uA/MHz and 2026 sampling are planned, not confirmed shipped, which is why entry year 2026 rests on the February 2026 SDK Series 3 support plus the 2026 roadmap part. Vendor superlatives (more than 100x processing, best-in-class RF, 10-year coin-cell life, MVP 8x/1/6-power, 50% longer battery) are flagged as claims without baselines in sources read. Disputed/ambiguous: BG24 Bluetooth version listed as 6.0 on the current product page versus 5.x-era launch material; MG26 sensitivity quoted for 802.15.4 while BG26 page quotes same -105.4 dBm without protocol qualifier in snippet; Series 3 flash is co-packaged/QSPI XIP on SiMG301 examples, not plain on-chip flash, and one SKU lists 0 flash. Process nodes for Series 2 (often cited 40 nm) are secondary-only here and not claimed as verified.
+
+**Fact records**
+
+81 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 62, 'unverifiable': 16}); FY2025 revenue, Skyworks sale, TI acquisition, BG24/MG26/MG29/SiMG301/ZG23 radio and sleep numbers, Secure Vault/PUF/RTSL, Series 3 22nm/PSA L4 claims verified from primary pages; founding history, timing/isolation specs and analogue internals unverifiable or omitted.
+
+### GigaDevice — SPI NOR/NAND Flash and GD32 MCU House: GD25/GD5F, Cortex-M and RISC-V (founded 2005; 2025 revenue RMB 9.203 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+GigaDevice Semiconductor Inc. (SSE: 603986, 兆易创新) is China's specialty-memory and microcontroller house: the chip that holds an embedded system's code, and increasingly the chip that runs it. Founded in April 2005 and headquartered in Beijing (a 2019 company release says founded in Silicon Valley; see honesty notes), with a Singapore global headquarters opened in June 2025 and an H-share listing in January 2026 completing an A+H structure, it is a fabless designer whose four product lines are Flash memory, MCU, sensor and analog. Memory dominates: 2025 revenue was RMB 9.203 billion, up 25.12%, with net profit attributable to shareholders of RMB 1.648 billion, up 49.47%; memory-chip revenue grew about 26.41% and MCU revenue 12.98% (segment amounts are secondary-only in this run). The flash side is SPI NOR (GD25/GD55, 2 Mb to 2 Gb automotive family, up to 400 MB/s octal, random-access execute-in-place code storage, claimed No. 2 globally with 20.4% share in June 2025 after years as No. 3) plus SLC SPI NAND (GD5F, page-based data storage with internal ECC and bad-block marks) plus niche DRAM (DDR3L/DDR4/LPDDR4). The MCU side is GD32: Arm Cortex-M and RISC-V 32-bit general-purpose parts from entry M23 to 600/750 MHz Cortex-M7 GD32H7 (new generation launched November 2026, samples targeted January 2027), the 2019 GD32VF103 Bumblebee RISC-V line, and GD32VW553 Wi-Fi 6 + Bluetooth LE 5.2 combo wireless. One company thus sells both sides of the boot path: the serial flash the processor fetches from, and the processor.
+
+Why it matters: GigaDevice is the reference case for the specialty-memory vacuum. As global giants exit NOR, 2D SLC NAND and niche DRAM for HBM/DDR5 and 3D NAND, the code-storage and small-data-storage niches do not disappear — every cockpit, meter, router, robot joint and wearable still boots from serial flash. GigaDevice filled that vacuum at scale (automotive flash cumulative shipments over 300 million units by end-2025 per its board report; claimed No. 2 NOR share, No. 7 in 32-bit general-purpose MCU in June 2025) and paired it with GD32 so the same vendor owns both ends of the XiP fetch. For the zoo it is also the cleanest NOR-versus-NAND teaching entry: random-access, erase-in-sectors, execute-in-place NOR against page-programmed, block-erased, ECC-and-bad-block-managed NAND, sharing one SPI pinout philosophy. The risks are equally instructive: fabless dependence on foundry and DRAM supply partners, commodity price cycles (revenue fell in 2023 before recovering), and MCU competition where global share remains single-digit.
+
+**Building blocks**
+
+- SPI NOR array + serial interface (GD25/GD55): Random-access code storage: 4 KB sectors, 256 B pages (GD25Q128E), 1/2/4/8 I/O modes to 400 MB/s octal, XiP continuous-read wrap.
+
+- NOR command/control path: SPI command decoder, status registers, WEL, block-protect bits, page/byte address latch-counters, column decode, write-control FSM.
+
+- High-voltage generators (charge pumps): Raise program/erase voltages from 1.2-3.6 V rails; named in GD25Q128E block diagram, voltages/topology unpublished.
+
+- SLC SPI NAND array + registers (GD5F): 2048+128 B pages, 64 pages/block, cache + data registers, copyback, power-on first-page read for boot.
+
+- NAND ECC + bad-block machinery: Internal ECC 8 bits/528 B (GD5F1GM7) corrected in cache, ECC status, factory bad-block marks, NVB 1004/1024, host bad-block table.
+
+- Niche DRAM (DDR3L/DDR4/LPDDR4): Specialty working memory as majors exit; DDR4 8 Gb ramping 2025, LPDDR4 contributing; supply details secondary-only here.
+
+- GD32 MCU core complex: Cortex-M23 to M7 750 MHz and RISC-V Bumblebee/VW553; gFlash, TCM/cache, AXI/AHB, DMA, timers, ADC/DAC, Ethernet/CAN-FD/OSPI.
+
+- Wireless, security, ecosystem: GD32VW553 Wi-Fi 6 + BLE 5.2 PTA coexistence, WPA3/AES/PKCAU/TRNG; H7 secure boot; ASIL D flash, IEC 61508 MCU, SDK/IDE/boards.
+
+**The piece that makes it special**
+
+The piece that makes GigaDevice special is owning both ends of the boot path at specialty-memory scale: serial NOR the processor executes from, SLC NAND and niche DRAM beside it, and the GD32 processor itself — Arm or RISC-V — fetching over the same quad/octal serial philosophy (dual OSPI 200 MHz DTR on new GD32H7). The flash is not a commodity afterthought but the founding franchise, carried to automotive ASIL D and claimed No. 2 NOR share, while GD32 turns a memory vendor into a platform vendor. NOR-versus-NAND contrast inside one catalogue — random-access XiP versus page/ECC/bad-block data storage — is the architectural lesson.
+
+**The architecture**
+
+The architecture is two machines sharing a serial bus. In the flash, a host shifts an opcode and address into the command decoder; for NOR read/XiP, row decode selects a sector/block, column decode and the byte-address counter stream bytes through the page buffer onto 1/2/4/8 I/O lines, with wrap modes keeping a cache line filling without re-issuing addresses. Program loads up to a 256-byte page into the buffer, then the write-control FSM and high-voltage generators apply program pulses only to bits that must go 1-to-0; erase resets a whole 4 KB sector or 32/64 KB block to all-ones, which is why NOR code updates erase-then-program and why wear is managed by the host. NAND inverts the granularity: read senses a full 2048-byte page into the data/cache registers (about 120 us maximum page-read time on GD5F1GM7), ECC checks and corrects in cache before any byte leaves, and only corrected data is output with an ECC status; program computes parity in cache first (320 us typical), erase is per 128 KB block, and factory/runtime bad blocks are marked and mapped around by system software. In the MCU, the core fetches from on-chip flash (gFlash zero-wait claims on VF103/F470-class parts; TCM zero-wait on H7), interrupts land through NVIC on Cortex-M or ECLIC on RISC-V (68 external interrupts, 16 priority levels on VF103), DMA moves peripheral data without the core, and dual OSPI at 200 MHz DTR on new GD32H7 reaches back out to external serial flash — closing the loop to the GD25/GD5F side of the catalogue.
+
+**How work flows through it**
+
+- Power-on and boot fetch: Host SoC or GD32 core fetches reset code from NOR XiP (continuous read wrap fills cache) or NAND power-on read loads first page of first block into cache with ECC for host boot.
+
+- Command decode: Opcode/address shift in on SI/IO lines; decoder checks WEL, block-protect and status bits before any program/erase is allowed.
+
+- NOR read / XiP stream: Row decode selects sector/block, column decode + byte counter stream through page buffer onto 1/2/4/8 lines; wrap modes sustain cache-line fills.
+
+- Program: Host loads page buffer (256 B NOR; 2048 B NAND cache with ECC parity computed first), FSM + charge pumps pulse cells 1-to-0, status WIP/OIP polls to done.
+
+- Erase: NOR erases 4 KB sector or 32/64 KB block; NAND erases 128 KB block; all bits return to 1, wear counted by host, bad NAND blocks marked/mapped.
+
+- Execute and interrupt: GD32 core runs from on-chip flash/TCM, ECLIC/NVIC takes interrupts, DMA moves data, OSPI/QSPI reaches external GD25/GD5F for code/data expansion.
+
+**Inside the signature blocks (Level-2)**
+
+#### SPI NOR/NAND flash chain (GD25Q128E + GD5F1GM7)
+
+**Internal organisation:** Published blocks: SPI command and control logic, status registers, write-protect/write-control logic, page address latch/counter, byte address latch/counter, column decode, 256-byte page buffer, high-voltage generators, flash memory array (GD25Q128E block diagram). NAND adds cache register closest to I/O and data register closest to array, internal ECC engine, feature/status registers, OTP region and assistant bad-block management (GD5F1GM7). Charge-pump design, sense-amplifier organization, cell type (floating-gate vs charge-trap) and ECC code construction are not published in sources read; do not claim them.
+
+**Trace:** Quad I/O fast read (EBh class) with QE=1: address latched, row/column decode select bytes, page buffer streams 4 bits per clock at up to 133 MHz on GD25Q128E (532 Mbit/s); continuous read with wrap refills SoC cache without new address phase. 2. Page program: WREN sets WEL; PP (02h) loads up to 256 B into page buffer; CS# rise starts internal cycle, write-control FSM and high-voltage generators program 1-to-0 bits, WIP polls, 0.5 ms typical; WEL auto-resets. 3. Sector erase: SE (20h) erases uniform 4 KB sector in 45 ms typical (32/64 KB block 0.15/0.25 s, chip 50 s); block-protect bits BP4-BP0 and WP# can forbid the region entirely. 4. NAND page read with ECC: Page read to cache (13h class) senses 2048+128 B into data/cache registers in 120 us maximum; ECC recomputed and compared, errors corrected in cache, only corrected data output, ECC status reports success/failure; read-from-cache then streams at up to 133 MHz quad. 5. NAND program/erase + bad blocks: Program load fills cache, parity computed before array write (320 us typical program); block erase resets 64 pages; factory bad blocks carry 00h mark at byte 2048, NVB guarantees 1004 of 1024 blocks, host builds bad-block table and maps around invalid blocks; copyback moves pages internally with ECC for refresh/garbage collection.
+
+**Bottleneck relieved / created:** Relieves: pin count and board cost — 8-pin serial flash replaces parallel NOR/NAND buses, XiP avoids copying code to RAM, internal ECC removes host ECC burden for SLC NAND. Creates: serial bandwidth ceiling (400 MB/s octal best case), erase-before-write granularity and wear management pushed to host software, NAND bad-block/ECC status handling, and program/erase latency (ms to tens of ms) that must be hidden by suspend/resume, buffering or dual-bank schemes.
+
+**Governing numbers:** GD25Q128E: 128 Mbit/16 MB, 256 B page, 4 KB sector, 133 MHz, quad 532 Mbit/s, dual 266 Mbit/s, program 0.5 ms typ, sector erase 45 ms typ, 100,000 P/E, 20-year retention, standby 14 uA typ, deep power-down 1 uA typ, 2.7-3.6 V. GD25LX256E: 200 MHz octal, 400 MB/s. GD5F1GM7: 1 Gb, 2048+128 B page (2048+64 ECC-on user spare), 64 pages/block, 1024 blocks, ECC 8 bits/528 B, program 320 us typ, read 120 us max, 133 MHz at 3.3 V / 104 MHz at 1.8 V, DTR 104/80 MHz, NVB 1004. Automotive GD25/55: 2 Mb-2 Gb, 55/45 nm, ECC+CRC at 64 Mb+ (strength unpublished).
+
+**Sources:** GigaDevice GD25Q128E datasheet Rev1.3 Apr 2024 (features, block diagram, memory organization, SPI modes, data protection); GD5F1GM7 datasheet Rev1.5 Jul 2024 (features, array organization, bad-block, internal ECC sections; font-garbled extraction, quotes only from clean sentences); GD25/55 ASIL D release 5 Dec 2024; GD25LT/LX launch 13 Jun 2019.
+
+#### GD32 MCU chain (VF103 RISC-V, F470, H7, VW553)
+
+**Internal organisation:** Core options: Cortex-M23/M3/M4/M33/M7 and RISC-V. GD32VF103 Bumblebee (with Nuclei): two-stage variable-length pipeline, dynamic branch predictor, instruction prefetch, single-cycle multiplier, hardware divider, ECLIC, 64-bit timer, JTAG/RISC-V debug. GD32F470: Cortex-M4 240 MHz, up to 3072 KB flash, 768 KB SRAM, DMA, Ethernet/USB/CAN, EXMC SDRAM, TFT-LCD + IPA. New GD32H7: Cortex-M7 600/750 MHz, 640 KB TCM, 2 MB executable + 8 MB storage flash, 1.2 MB SRAM, dual OSPI 200 MHz DTR, math engine (trig/FFT/FIR), EtherCAT variants, AES/SHA-256/TRNG/secure boot. GD32VW553: RISC-V 160 MHz, Wi-Fi 6 + BLE 5.2 RF/baseband, PTA coexistence, 32 KB I-cache, WPA3 crypto engine.
+
+**Trace:** Reset fetches from on-chip flash with gFlash zero-wait access claimed on VF103 (108 MHz, 16-128 KB flash) and F470 (240 MHz); H7 critical code/data placed in 640 KB TCM for zero-wait execution, larger code in executable flash or external OSPI NOR. 2. Interrupt entry: Peripheral event raises ECLIC on VF103 (up to 68 external interrupts, 16 programmable priority levels, nesting, fast vectoring) or NVIC on Cortex-M; custom Bumblebee instructions optimize interrupt handling per vendor claim. 3. DMA data movement: Multi-channel DMA (two DMA controllers on VF103) moves ADC/UART/SPI data to SRAM without core involvement; core sleeps or computes while transfers complete, then takes completion interrupt. 4. Peripheral + radio work: Timers generate three-phase PWM for motor control (VF103 advanced timer with Hall interface); VW553 Wi-Fi/BLE baseband and PTA arbitrate shared 2.4 GHz spectrum, TWT schedules sleep/wake, hardware AES/hash protects traffic. 5. Secure update: H7 secure boot authenticates firmware (AES, SHA-256, TRNG, UID, anti-rollback claimed); VW553 WPA3/PKCAU secures wireless provisioning; OTA over Wi-Fi per SDK claims.
+
+**Bottleneck relieved / created:** Relieves: flash wait-state bottleneck that normally caps MCU clock (gFlash/TCM/cache), interrupt latency for control loops (ECLIC/vectoring), and BOM by integrating radio, Ethernet, LCD and motor timers. Creates: dependence on vendor flash-acceleration and SDK quality, single-core ceiling versus multicore SoCs, wireless coexistence and certification burden, and ecosystem lock-in questions when migrating Arm to RISC-V variants.
+
+**Governing numbers:** VF103: 108 MHz, 16-128 KB flash, 6-32 KB SRAM, 153 DMIPS / 360 CoreMark claimed, ECLIC 68 interrupts/16 levels, ADC 2x12-bit 2.6 MSPS, 2.6-3.6 V, 5 V-tolerant I/O. F470: 240 MHz M4, 3072 KB flash, 768 KB SRAM. H7 2023: 600 MHz M7, 1024-3840 KB flash, 1024 KB SRAM incl 512 KB TCM, 64 KB L1 cache, 1552 DMIPS / 2888 CoreMark claimed. H7 2026: 600/750 MHz, 640 KB TCM, 2+8 MB flash, 1.2 MB SRAM, CoreMark max 3736 claimed, EtherCAT latency below 50 ns claimed (H77R). VW553: 160 MHz, 4 MB flash, 320 KB SRAM, 32 KB I-cache, BLE 2 Mbps, 1.8-3.6 V, to 105 C.
+
+**Sources:** GigaDevice GD32V launch 22 Aug 2019 and VF103 product page; GD32F470/F427/F425 release and datasheet Rev1.9; GD32H7 launch 29 May 2023 and new-generation H7 launch 10 Nov 2026; GD32VW553 launch 6 Nov 2023; GD32 MCU overview page (families, 2026 news).
+
+**Down to the primitives (Level-3)**
+
+#### SPI flash — primitives
+
+Shared primitive vocabulary; parameters only where datasheets publish them. Analogue leaves named, not decomposed into invented circuits.
+
+- Command decoder FSM: Decodes opcode/address/dummy phases for read, program, erase, status, SFDP, suspend/resume; enforces WEL and block-protect before write cycles.
+
+- Page buffer / cache + data registers: 256 B NOR page buffer; NAND 2048+128 B cache register (I/O side) and data register (array side) enabling page/random read, program load and copyback.
+
+- Address latch/counters: Page/row and byte/column latch-counters sequence XiP streaming, wrap reads and page programming; NAND RA selects page/block, CA byte offset.
+
+- Row/column decoders + muxes: Select sector/block/page and byte lanes in NOR and NAND arrays; NAND block isolation keeps bad blocks from affecting rest of array (datasheet claim).
+
+- Charge-pump high-voltage generators: Generate program/erase bias from low-voltage supply; named in block diagram, voltages, stages and regulation unpublished — analogue leaf.
+
+- Sense amplifiers / read path: Sense cell state into page buffer/cache at read; organization, reference scheme and timing unpublished in sources read — analogue leaf.
+
+- ECC encoder/decoder (NAND; NOR auto 64 Mb+): GD5F1GM7: 8 bits/528 B, parity in cache on program, check/correct in cache on read, status bits; code family (BCH etc.) unpublished, do not claim.
+
+- Status/feature registers + protection logic: WIP/WEL, BP bits, QE, SUS suspend bits, ECC_EN, OTP/security registers with locks, unique ID, SFDP — the host-visible control plane.
+
+Unpublished: cell type (floating-gate vs charge-trap), charge-pump voltages/topology, sense-amp design, ECC code construction, wear-leveling (host responsibility), NOR ECC strength at 64 Mb+. Parameters claimed are per named part only.
+
+#### GD32 MCU — primitives
+
+Same vocabulary on the processor side; core internals are Arm/Nuclei IP, GigaDevice contribution is integration, flash acceleration and peripherals.
+
+- CPU pipeline + branch predictor: Bumblebee two-stage variable-length pipeline with dynamic predictor and prefetch (VF103); Cortex-M7 six-stage with branch prediction (H7 2023 claim).
+
+- Interrupt controller (ECLIC/NVIC): VF103 ECLIC: 68 external interrupts, 16 levels, nesting, fast vectoring; priority encoder + vector table in primitive terms.
+
+- Flash accelerator / I-cache / TCM SRAM: gFlash zero-wait claims (VF103/F470), VW553 32 KB configurable I-cache, H7 640 KB TCM + executable/storage flash split; prefetch/buffer widths unpublished.
+
+- Bus matrix / AXI-AHB interconnect + DMA: H7 high-bandwidth AXI+AHB; VF103 peripherals on two APB buses, two DMA controllers; DMA channel counts/FIFO depths per part, not generalized.
+
+- Timers, PWM, ADC/DAC: Advanced timer three-phase PWM + Hall (VF103), 12-bit ADC to 2.6 MSPS, DACs; H7 math engine trig/FFT/FIR, HPDF filters on variants.
+
+- Serial controllers (SPI/QSPI/OSPI, USART, I2C, CAN, USB, Ethernet): OSPI 200 MHz DTR dual on new H7 reaches external flash; EXMC on VF103/F470 connects NOR/SRAM/SDRAM; EtherCAT slave + PHYs on H77R/H75E variants.
+
+- Crypto accelerator + TRNG: VW553 DES/3DES/AES/hash + PKCAU; H7 AES/SHA-256/TRNG/UID secure boot; datapath widths and countermeasures unpublished.
+
+- RF/baseband + PTA arbiter (VW553): 2.4 GHz Wi-Fi 6 OFDMA/MU-MIMO/TWT and BLE 5.2 share spectrum via package-traffic arbitration; AGC analogue leaf, baseband internals unpublished.
+
+Unpublished: gFlash buffer organization, DMA FIFO depths in sources read, crypto pipeline, RF/baseband internals, foundry/process node for GD32 families in sources read. Do not generalize per-part numbers.
+
+**Down to the gates (Level-4)**
+
+#### SPI flash — gates
+
+Textbook-standard gate construction of each primitive, labelled as such; GigaDevice publishes no gate structure. Flash cells, charge pumps and sense amps are analogue/device leaves where decomposition stops.
+
+- Page buffer / cache register (textbook-standard): SRAM/register array plus write/read pointer counters and full/empty comparators; D flip-flops (two latch stages) or 6T SRAM cells per bit, column muxes select bytes.
+
+- Address counters (textbook-standard): Binary counter = toggle flip-flops with AND carry chain or adder + register; terminal-count comparator (XNOR + AND tree) ends wrap/page sequences.
+
+- Command decoder FSM (textbook-standard): State register (DFFs) + next-state combinational logic (NAND/NOR/XOR) + opcode comparators; one-hot or encoded states are textbook options, not claimed.
+
+- Row decoder (textbook-standard): Predecoder AND/NAND trees drive wordline drivers; NAND string select and NOR sector select differ in array, decoder gates are generic.
+
+- Column mux / I/O serializer (textbook-standard): Transmission-gate muxes (2 transistors per leg) or NAND-tree muxes; shift registers (DFF chains) serialize 1/2/4/8-bit lanes to pins.
+
+- ECC parity/syndrome logic (textbook-standard): XOR trees compute parity/syndrome; correction muxes flip erroneous bits in cache; specific code and gate count unpublished, not claimed.
+
+- Status/protection registers (textbook-standard): DFF/latch bits with set/reset priority logic; BP comparators gate erase/program enables through AND/NOR interlocks.
+
+- Flash cell, charge pump, sense amp (non-gate leaves): Floating-gate/charge-trap cell stores charge, not a logic gate; charge pump is switched-capacitor analogue; sense amp is differential analogue. Cell type for GigaDevice parts unpublished in sources read — decomposition stops here, labelled honestly.
+
+All gate/transistor descriptions are textbook-standard, not GigaDevice facts. No process node claimed for GD25Q128E/GD5F1GM7; automotive family 55/45 nm and NAND 38/24 nm claims are dated vendor statements, not per-part gate facts.
+
+#### GD32 MCU — gates
+
+Same labelling: generic textbook construction only. Core gate structure is Arm/Nuclei IP and unpublished; RF/ADC/PLL are analogue leaves.
+
+- Pipeline registers + forwarding muxes (textbook-standard): DFF banks between stages, transmission-gate/NAND mux trees select forwarded operands, comparators detect hazards.
+
+- ALU / multiplier / divider (textbook-standard): Full adders (XOR/AND/OR) in carry chains or prefix trees; multiplier as AND partial-product array + adder tree; divider as subtract/compare FSM.
+
+- Register file / TCM / cache SRAM (textbook-standard): 6T SRAM cells, row decoder, column muxes, sense amplifiers; cache tag CAM-like compare (SRAM + XOR match) for hit detection.
+
+- Interrupt priority encoder (textbook-standard): Priority-encoder tree over pending bits with mask registers (DFFs) and comparator for preemption level; ECLIC/NVIC specifics unpublished.
+
+- DMA controller (textbook-standard): Address counters, transfer-count comparator, channel arbiter (priority/round-robin FSM), FIFO buffers where fitted.
+
+- Bus arbiter / crossbar (textbook-standard): Request/grant arbiter FSM plus data mux trees per slave port; AXI/AHB/APB bridges are FIFO + FSM combinations generically.
+
+- Crypto datapath (textbook-standard): AES S-boxes as XOR/AND composite-field networks or ROM mux trees, MixColumns XOR trees; SHA as adder/XOR rounds; widths unpublished.
+
+- ADC/DAC, PLL, RF front end (non-gate leaves): SAR ADC = comparator + DAC ladder + SAR FSM generically; PLL/VCO and Wi-Fi/BLE RF are analogue. No GigaDevice circuit detail claimed.
+
+No transistor counts claimed for GigaDevice silicon. Textbook cell counts (NAND2 4T, 6T SRAM, DFF roughly 20-28T in standard libraries) belong to primer, not this vendor.
+
+**Key numbers**
+
+- Founded April 2005; headquartered Beijing per current boilerplate (2019 release says founded in Silicon Valley — disputed); SSE 603986 since Aug 2016; Singapore global HQ Jun 2025; H shares listed 13 Jan 2026 (A+H)
+
+- 2025 revenue RMB 9.203 billion (+25.12%), net profit attributable RMB 1.648 billion (+49.47%); memory revenue +26.41%, MCU revenue +12.98% (growth rates primary; segment amounts secondary-only)
+
+- SPI NOR claimed No. 2 globally, 20.4% share, and No. 7 in 32-bit general-purpose MCU (company, Jun 2025); earlier releases said No. 3 NOR — rank improved over time, treat as dated claims
+
+- GD25/GD55 automotive NOR: 2 Mb-2 Gb, 55/45 nm, 1/2/4/8-channel modes to 400 MB/s, 100,000 P/E cycles, 20-year retention, ECC+CRC at 64 Mb and above, ISO 26262 ASIL D, AEC-Q100 Grade 1
+
+- GD25Q128E: 128 Mbit, 256 B page, 4 KB sector, 32/64 KB blocks, 133 MHz fast read, quad 532 Mbit/s, page program 0.5 ms typ, sector erase 45 ms typ, XiP with continuous read wrap, 2.7-3.6 V
+
+- GD25LX256E octal: 256 Mbit, 200 MHz, 400 MB/s, JEDEC xSPI JESD251; GD25LT256E quad DTR 200 MHz, 200 MB/s (2019 launch)
+
+- GD5F1GM7 SPI NAND: 1 Gb SLC, 2048+128 B page (2048+64 with ECC on), 64 pages/block, 1024 blocks, internal ECC 8 bits/528 B, page program 320 us typ, page read 120 us max, min 1004 valid blocks
+
+- GD32VF103 RISC-V (2019): Bumblebee core with Nuclei, 108 MHz, 16-128 KB flash, 6-32 KB SRAM, ECLIC 68 interrupts/16 levels, gFlash zero-wait access, claimed 153 DMIPS / 360 CoreMark
+
+- GD32H7 new generation (Nov 2026): Cortex-M7 600 MHz (H77x) / 750 MHz (H78x), 640 KB TCM, 2 MB executable + 8 MB storage flash, 1.2 MB SRAM, dual OSPI 200 MHz DTR, samples targeted Jan 2027, mass production Apr 2027
+
+- GD32VW553: RISC-V 160 MHz, Wi-Fi 6 2.4 GHz + BLE 5.2, up to 4 MB flash, 320 KB SRAM, 32 KB I-cache, WPA3, hardware AES/hash/PKCAU/TRNG, QFN32/QFN40
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) specialty-memory vacuum filling — NOR, SLC NAND and niche DRAM as majors exit, carried to automotive ASIL D; (2) both ends of boot path — GD25/GD5F flash plus GD32 Arm/RISC-V MCU with OSPI/QSPI reaching back to external flash; (3) early RISC-V general-purpose MCU (GD32VF103 Bumblebee with Nuclei, 2019, vendor-claimed world first) alongside Cortex-M, later Wi-Fi 6 combo VW553; (4) voltage/interface ladder — 1.2 V ultra-low-power NOR, dual-supply 1.8/1.2 V GD25NE, octal xSPI 400 MB/s — matching flash to advanced SoC I/O. Limits and tradeoffs: fabless supply dependence, commodity memory price cycles, single-digit global MCU share against entrenched vendors, host-borne wear/bad-block management on NAND, serial bandwidth ceiling, and segment/DRAM-supply transparency limits in sources read. Lineage: SPI NOR pioneer claims from 2005 founding, GD32 from Cortex-M3 era to M7/RISC-V/wireless, Singapore global HQ 2025 and A+H listing 2026 as internationalization steps. One-line summary: GigaDevice sells the code store, the data store and the processor that boots from them.
+
+**Honesty / disputes**
+
+Honesty notes: founding place disputed in company sources (Silicon Valley in 2019 release vs Beijing-headquartered boilerplate; entry uses founded April 2005, HQ Beijing, Singapore global HQ 2025). NOR rank dated: No. 3 in 2024 releases, No. 2 with 20.4% in Jun 2025 — do not present either as timeless. GD32VF103 clock 108 MHz in launch/product page vs 120 MHz in a 2024 selection-guide table (secondary extraction) — entry uses 108 MHz, dispute recorded. Segment revenue amounts (memory about RMB 6.57B, MCU about RMB 1.91B) and CXMT DRAM manufacturing details are secondary-only in this run; growth rates are primary. Cell type, charge-pump voltages, sense-amp design, ECC code family, NOR ECC strength, gFlash internals and GD32 process nodes unpublished in sources read — not claimed. New GD32H7 (Nov 2026) samples/mass production are future targets at announcement, not shipped facts. Vendor superlatives (world first RISC-V MCU, zero wait, DMIPS/CoreMark, EtherCAT latency) are labelled claims.
+
+**Fact records**
+
+85 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 74, 'unverifiable': 8}); primary sources incl. GigaDevice product/datasheet pages and FY2025 annual summary/cninfo filings; disputes and unpublished internals recorded in research.md.
+
+### Kioxia — NAND Flash House: BiCS FLASH 3D NAND, CBA Bonding and Enterprise SSDs (Toshiba Memory spin-off 2017; FY2025 revenue JPY 2.338 trillion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Kioxia Holdings Corporation (TSE Prime: 285A), operating company Kioxia Corporation, Tokyo, is Japan's pure-play NAND flash and SSD house and the corporate descendant of the Toshiba division that invented NAND flash in 1987 under Fujio Masuoka. Toshiba Memory Corporation began operations 1 April 2017 after Toshiba separated its memory business; a Bain Capital-led consortium acquired it in June 2018; holding company established 1 March 2019; renamed Kioxia (kioku, memory, plus axia, value) 1 October 2019; listed on TSE Prime 18 December 2024. FY2025 (year ended 31 March 2026) consolidated revenue was JPY 2,337.6 billion with operating profit JPY 870.4 billion (non-GAAP operating profit JPY 876.2 billion), after FY2024 JPY 1,706.5 billion and a loss-making FY2023 at JPY 1,076.6 billion — the NAND price cycle in one line. The architecture is BiCS FLASH 3D NAND, co-developed and manufactured with Sandisk (formerly Western Digital flash) in joint fabs at Yokkaichi and Kitakami, extended through December 2034: generation 8 is 218 layers with CBA wafer bonding in mass production, generation 9 reuses proven arrays (120-layer 512 Gb and 230-layer 1 Tb variants) with newer CMOS, generation 10 is 332-layer 1 Tb TLC sampling since July 2026. Above the die sit enterprise/data-center NVMe SSDs (CM7/CM9, CD8/CD9P, 245.76 TB LC9 QLC), embedded UFS 4.0, client Exceria SSDs, and XL-FLASH low-latency storage-class memory feeding GP Series GPU-direct SSDs; OCTRAM oxide-transistor DRAM is research, not a product.
+
+Why it matters: Kioxia is the NAND inventor turned pure-play, and its choices show where 3D NAND architecture is actually decided — not layer count alone but bonding (CBA), dummy-hole removal (OPS), dual-axis product strategy (reuse a proven array with new CMOS for cost, or stack more layers for density), package stacking (32 dies, 8 TB BGA, 245.76 TB drive), and controller/firmware that turns unreliable QLC cells into a 0.3-DWPD data-lake drive or XL-FLASH cells into GPU memory extension. The Sandisk joint venture — shared fabs, shared technology, competing SSD brands — is also a unique industrial architecture, extended to 2034 with USD 1.165 billion of Sandisk payments 2026-2029. Risks: single-product NAND cyclicality (FY2023 operating loss to FY2025 record), customer/partner concentration, capex intensity (about JPY 470 billion/year planned average per Investor Day 2026, forward-looking), and layer-count competition from Samsung/SK hynix/Micron/YMTC where Kioxia deliberately stacks fewer layers than 400-plus-layer rivals per secondary reporting.
+
+**Building blocks**
+
+- BiCS 3D NAND array (charge-trap strings): Vertical strings through stacked plate wordlines; punch-and-plug batch processing; SLC/TLC/QLC threshold levels; 48L to 332L generations.
+
+- CBA wafer bonding + OPS: CMOS wafer and array wafer made separately, bonded; OPS removes unused holes, shortens bitlines; adopted since gen8, enables gen9 reuse and gen10 density.
+
+- NAND peripheral CMOS: Wordline drivers, charge pumps, page buffers, sense amps, Toggle DDR interface to 4.8 Gb/s gen9/10; pump voltages and page/block geometry unpublished.
+
+- Die and package stacking: 1 Tb TLC / 2 Tb QLC gen8 dies; 32-die stack = 8 TB in 154-ball BGA; package is a density architecture, not just packaging.
+
+- SSD controller + firmware (FTL/ECC): Proprietary enterprise controller/firmware, NVMe/PCIe, mapping, GC, wear leveling, ECC, PLP, FDP; ECC code/channels/queues unpublished.
+
+- Enterprise/data-center SSDs: CM7/CM9/CD8/CD9P TLC and LC9 QLC to 245.76 TB; DWPD tiers 0.3/1/3; dual-port, SED/FIPS options.
+
+- Embedded + client storage: UFS 4.0 TLC/QLC and automotive, e-MMC legacy, Exceria client NVMe (Phison controller per reviews, secondary).
+
+- XL-FLASH SCM + GP SSDs + OCTRAM research: 16-plane 4 KB-page low-latency flash, GP1/GP2 GPU-direct claims (future samples), OCTRAM 4F2 oxide DRAM research with Nanya.
+
+**The piece that makes it special**
+
+The piece that makes Kioxia special is CBA plus the dual-axis strategy it enables: because CMOS and array are separate wafers bonded together, Kioxia can advance either axis independently — generation 9 pairs proven 120/230-layer arrays with latest CMOS for cost and interface speed, generation 10 stacks 332 layers for density — instead of re-qualifying a monolithic die each time. Layer count is deliberately not maximised; density comes from bonding, OPS dummy-hole removal, planar scaling and 32-die package stacking (8 TB BGA, 245.76 TB LC9). The inventor lineage (NAND 1987, BiCS concept 2007) and the Sandisk fab JV are the industrial form of the same idea: share the expensive array, differentiate in CMOS, controller and SSD firmware.
+
+**The architecture**
+
+The mechanism is charge storage in a vertical string, managed by a controller that hides it. Program: controller FTL maps logical blocks to physical pages, ECC parity is computed, page buffer loads data, charge pumps raise selected wordline to program bias while bitlines set channel potentials so charge tunnels into the charge-storage film of selected cells (1 bit SLC, 3 bits TLC, 4 bits QLC as threshold-voltage levels), verify pulses check levels, other wordlines pass through. Read: selected wordline biased at read levels, unselected wordlines pass, string current sensed by sense amplifiers into page buffer, ECC corrects raw bit errors, FTL returns data over NVMe/PCIe or UFS. Erase: whole block (many pages/strings) reset at once — hence out-of-place writes, garbage collection copying still-valid pages, wear leveling spreading P/E cycles, bad-block retirement, and write amplification that FDP tries to reduce by host placement hints (LC9 RocksDB WAF about 1.1 claimed with FDP plug-in). CBA changes where the periphery lives: instead of CMOS beside or under the array on one wafer, a separately optimised CMOS wafer is bonded to the array wafer, freeing array area, shortening routing and letting Kioxia pair old arrays with new CMOS (generation 9) or new tall arrays with the same bonding (generation 10). XL-FLASH trades density for latency: SLC/MLC, 16 planes, short word/bitlines, 4 KB pages, so a read touches less array and finishes in under 5 microseconds at the die (generation 2 claim), versus tens of microseconds class for TLC (generation-8 read latency up to 42 microseconds in Oct 2026 technical brief).
+
+**How work flows through it**
+
+- Host write (NVMe/UFS): Logical blocks arrive over PCIe/NVMe or UFS; controller FTL chooses free physical pages (SLC cache/pseudo-SLC where fitted — model-specific, not generalised), computes ECC parity, queues program operations across dies/planes/channels for parallelism.
+
+- NAND program: Page buffer loads data, charge pumps bias selected wordline, bitlines inhibit or enable tunnelling into charge-storage film, program-verify pulses step threshold levels (8 TLC / 16 QLC levels); FTL updates mapping only after success, old pages marked invalid.
+
+- Host read: FTL translates LBA to physical page, selected wordline read bias, string current sensed into page buffer, ECC corrects raw errors (read-retry / voltage shifts if needed — generic NAND behaviour, Kioxia parameters unpublished), data returned; XL-FLASH shortens this path with 16 planes and 4 KB pages.
+
+- Erase and garbage collection: Blocks erased whole; GC copies valid pages out of mostly-invalid blocks, wear leveling rotates blocks, bad blocks retired; FDP hints let host group data by lifetime to cut write amplification (LC9 WAF about 1.1 claimed for RocksDB).
+
+- Power loss and protection: PLP capacitors/firmware flush mapping and in-flight writes on enterprise drives (CM7/LC9 claim PLP and end-to-end protection); SED/FIPS/SIE security options, CNSA 2.0 LMS firmware signing claimed on LC9.
+
+- GPU-direct path (GP Series, future): GP1/GP2 aim GPU direct access to XL-FLASH at 512-byte granularity, claimed 10M / over 18M random-read IOPS and PCIe 6.0 x4 28 GB/s for GP2; evaluation samples end-2026 / H2-end 2027 — targets, not shipped facts.
+
+**Inside the signature blocks (Level-2)**
+
+#### BiCS array + CBA bonding (gen8/9/10)
+
+**Internal organisation:** Array: alternately stacked plate electrodes (control gates/wordlines) and insulator, holes punched through, charge-storage film plus column electrode in each hole, cell at plate-column intersection (Kioxia technology page). Charge-trap storage implied by charge storage film wording and secondary comparison with floating-gate research cell; Kioxia does not name cell material stack in sources read. CBA: CMOS wafer and cell-array wafer manufactured separately under optimised conditions then bonded (gen9 releases); OPS removes unused memory holes to shorten bitline and reduce wordline capacitance (gen9 1 Tb release footnote). Interface: Toggle DDR6.0, SCA separate command/address, PI-LTT power-isolated low-tapped termination (ISSCC 2025). Unpublished: string length in cells beyond layer count, plane count for mainstream BiCS dies (four-plane claimed in secondary gen8 coverage only), page/block size, program/read/erase times per die, charge-pump voltages, sense-amp design, bonding pitch/interconnect count.
+
+**Trace:** Controller issues command/address (SCA separates command and address inputs in new interface), die/plane/block/page decoded in bonded CMOS; row decoder drives selected wordline, select gates connect strings to bitlines. 2. Program one TLC page: Data in page buffer, ECC parity appended by controller, selected wordline stepped to program bias, bitline voltages inhibit cells already at target level, verify reads at intermediate levels until 8 threshold distributions placed; gen9 512 Gb write performance +61% vs gen6 same capacity claimed (vendor, conditions in release footnotes). 3. Read one page: Selected wordline at read levels, other wordlines pass voltage, string conduction sensed, page buffer captures, controller ECC corrects; gen8 read latency up to 42 us (Oct 2026 brief, 1 Tb), XL-FLASH under 5 us gen2 / 3 us gen3 claim shows latency is an array-geometry choice. 4. Erase one block: Block wordlines grounded, substrate/channel bias raised (generic NAND erase; Kioxia bias values unpublished), charge removed from storage film, verify erased state; block returns to free pool for FTL. 5. Bonded-CMOS advantage in operation: Periphery on its own wafer can use advanced CMOS for 4.8 Gb/s Toggle DDR6.0 I/O and lower power (ISSCC: input power -10%, output -34% claimed) without array thermal/process compromise; gen9 reuses array, gen10 reuses bonding with taller stack.
+
+**Bottleneck relieved / created:** Relieves: monolithic process compromise (array wants tall etch and thermal budget, CMOS wants advanced logic), die area wasted on periphery, interface speed ceiling, and cost of re-qualifying arrays. Creates: wafer-bonding yield/alignment and known-good-wafer economics, thermal/mechanical stress, test complexity, and dependence on bonding capacity at Yokkaichi/Kitakami; taller stacks still face etch aspect-ratio, string resistance and read-disturb/retention limits that ECC and FTL must absorb.
+
+**Governing numbers:** Gen8: 218 layers, 1 Tb TLC / 1-2 Tb QLC, interface over 3.2 Gb/s (2023) vs up to 3.6 Gb/s (Oct 2026 brief) disputed, bit density over 23 Gb/mm2 and write over 200 MB/s and read latency up to 42 us (brief), 32-die 8 TB BGA. Gen9: 512 Gb 120L 3.6 Gb/s (4.8 demo), write +61%, read +12%, power efficiency +36% write / +27% read vs gen6 512 Gb; 1 Tb 230L 4.8 Gb/s. Gen10: 332 layers, 1 Tb TLC, 4.8 Gb/s (+33% vs gen8), bit density +59% vs gen8, sampling Jul 2026. XL-FLASH: 16 planes, 4 KB page, 128 Gb SLC / 256 Gb MLC, under 5 us gen2.
+
+**Sources:** Kioxia BiCS technology page; gen9 512 Gb release 24 Jul 2025; gen9 1 Tb release Aug 2026; ISSCC 2025 Kioxia/Sandisk release 19 Feb 2025; gen10 sample release 2-3 Jul 2026 (Business Wire); BiCS gen10 technical brief Oct 2026; XL-FLASH product page.
+
+#### SSD controller + FTL/ECC path (CM7/LC9, UFS, GP)
+
+**Internal organisation:** Enterprise: proprietary Kioxia controller, firmware and BiCS TLC (CM7-V page), PCIe 5.0/NVMe 2.0, dual-port U.3/E3.S, PLP, end-to-end protection, SIE/SED/FIPS options, OCP Datacenter NVMe support (not all requirements). LC9 adds FDP, CNSA 2.0 LMS signing, AES-256. UFS integrates BiCS die(s) plus controller in JEDEC package, MIPI M-PHY 5.0/UniPro 2.0. Client Exceria Plus G4 reportedly Phison E31T DRAM-less HMB controller (reviews, secondary) — Kioxia does not always use own controller. Unpublished: enterprise controller process node, CPU cores, NAND channel/CE count, DRAM size, ECC code/strength (LDPC assumed generic, not claimed as Kioxia fact), FTL mapping granularity, queue depths, GC policy.
+
+**Trace:** Host queues write; controller DMA fetches data, FTL allocates physical pages across channels/dies/planes to parallelise program latency, ECC parity generated, mapping journal protected by PLP. 2. Program and commit: Pages programmed and verified in NAND; on failure, block retired and data rewritten elsewhere (die-failure recovery claimed on FL6/XL-FLASH line, 6th generation — model-specific); mapping updated, completion returned. 3. NVMe read command: LBA translated, pages sensed, ECC decode corrects raw bit error rate that rises with P/E cycles, retention and read disturb; uncorrectable errors trigger stronger recovery (generic; Kioxia scheme unpublished). 4. Garbage collection / wear leveling: Background GC copies valid pages, erases blocks, levels wear; FDP placement groups (LC9) reduce mixing of hot/cold data, claimed RocksDB WAF about 1.1; DWPD rating (0.3 LC9, 1 CM-R, 3 CM-V) is the host-visible endurance contract. 5. Security and update: SED/FIPS encryption, sanitize instant erase, signed firmware (LMS on LC9 claimed); UFS automotive variants add AEC-Q100 Grade 2 and HS-LSS fast link startup.
+
+**Bottleneck relieved / created:** Relieves: NAND raw unreliability and erase-block granularity — host sees a block device with DWPD, latency and capacity contracts while FTL/ECC absorb bad blocks, wear, retention and QLC threshold crowding. Creates: write amplification, tail latency under GC, controller DRAM/power cost (CM7 active 22-25 W typ), firmware complexity as the real product, and qualification burden; QLC LC9 trades random write (45 KIOPS) and endurance (0.3 DWPD) for capacity.
+
+**Governing numbers:** CM7-V: seq 14,000/7,000 MB/s, random read to 2,700K IOPS, random write to 600K IOPS, 3 DWPD, 25 W typ active (12.8 TB), MTTF 2.5M hours. LC9: 245.76 TB max, seq 12,000/3,500 MB/s, random 1,000K/45K IOPS, 0.3 DWPD. CD9P/CM9: to 61.44 TB, seq read to 14,800 MB/s in datasheet extracts. UFS 4.0 QLC 512 GB: seq 4,200/3,200 MB/s claimed. GP2 target: over 18M 512B random-read IOPS, 28 GB/s PCIe 6.0 x4, 50 DWPD, samples H2/end 2027.
+
+**Sources:** CM7-V product page; LC9 release 22 Jul 2025 and product overview; CD9P/CM9 brochure/datasheet extracts; UFS 4.0 releases Apr/Oct 2024; GP1/GP2 releases Aug/Nov 2026 (future targets).
+
+**Down to the primitives (Level-3)**
+
+#### BiCS die — primitives
+
+Shared primitive vocabulary; parameters only where Kioxia publishes them. Analogue/device leaves named, not invented.
+
+- Charge-trap cell string: Vertical series string of cells at wordline plates; threshold voltage encodes 1/3/4 bits; string current is the read signal. Cell material stack unpublished.
+
+- Wordline plate + row decoder/drivers: Select one layer for read/program, pass bias on others; decoder/driver design and voltages unpublished.
+
+- Bitline + column mux / page buffer: Connect string tops to sense amps/page buffer; page size for mainstream BiCS unpublished (XL-FLASH 4 KB published).
+
+- Sense amplifiers: Detect string current vs references at multiple threshold levels for TLC/QLC; organisation unpublished — analogue leaf.
+
+- Charge pumps / high-voltage generators: Generate program/erase/pass biases from supply; topology and voltages unpublished — analogue leaf.
+
+- Select gates + OPS layout: SGD/SGS isolate strings; OPS removes unused holes, shortening bitline and cutting wordline capacitance (published function).
+
+- Toggle DDR I/O + SCA/PI-LTT: DDR NAND interface 3.2-4.8 Gb/s by generation (disputed gen8), separate command/address, low-tapped termination for I/O power (ISSCC 2025).
+
+- CBA bond interconnect: Wafer-to-wafer bonded connections between CMOS and array wafers; pitch, count and redundancy unpublished.
+
+Unpublished: mainstream page/block size, plane count (secondary four-plane gen8 only), program/erase times, pump voltages, sense-amp design, ECC inside die (ECC is controller-side in SSD/UFS), bond pitch. Do not invent.
+
+#### SSD/UFS controller — primitives
+
+Same vocabulary on controller side; Kioxia publishes features and performance, not microarchitecture.
+
+- Host interface PHY/controller (PCIe/NVMe, UFS M-PHY/UniPro): PCIe 5.0 x4 128 GT/s enterprise, PCIe 6.0 GP target, UFS 23.2 Gb/s per lane theoretical; PHY analogue leaf.
+
+- FTL mapping table + journal: LBA-to-physical mapping, invalid-page tracking, PLP-protected journal; granularity and DRAM size unpublished.
+
+- ECC encoder/decoder: Parity on write, correction on read; code family/strength unpublished for Kioxia enterprise controllers — do not claim LDPC parameters.
+
+- NAND channel controllers / queues: Parallelise die/plane operations; channel/CE counts and queue depths unpublished for enterprise, 4-channel Phison client per reviews secondary.
+
+- Garbage-collection / wear-level FSMs and counters: Valid-page copying, block erase rotation, P/E counters, bad-block retirement; policies unpublished, DWPD is published contract.
+
+- DRAM/SRAM buffers and cache: Write/read buffering, mapping cache; sizes unpublished enterprise, HMB DRAM-less client per reviews.
+
+- Crypto engine + secure boot: AES-256 SED, LMS firmware signing LC9 claimed, SIE sanitize; datapath unpublished.
+
+- Power-loss protection + power management: Capacitor-backed flush on enterprise drives, thermal/power caps (CM7 22-25 W typ); capacitance unpublished.
+
+Unpublished: controller node/cores, channels, queues, ECC strength, FTL granularity, GC policy, DRAM size. Performance numbers are per named model only.
+
+**Down to the gates (Level-4)**
+
+#### BiCS die — gates
+
+Textbook-standard gate construction, labelled as such; Kioxia publishes no gate structure. NAND cell, charge pump and sense amp are device/analogue leaves where decomposition stops.
+
+- Row decoder (textbook-standard): Predecoder AND/NAND trees plus level shifters drive wordline plates; high-voltage drivers are thick-oxide devices generically, not claimed for Kioxia.
+
+- Page buffer / latch array (textbook-standard): SRAM/register latches per bitline column, D flip-flops (two latch stages) or SRAM cells, column muxes select bytes to I/O.
+
+- Address counters / command FSM (textbook-standard): Binary counters (toggle flip-flops, AND carry) sequence pages/columns; state register plus next-state NAND/NOR logic decodes commands.
+
+- I/O serializer/deserializer (textbook-standard): Shift-register DFF chains and transmission-gate muxes (2 transistors per leg) move Toggle DDR data; termination is analogue.
+
+- Bond interconnect drivers/receivers (textbook-standard): CMOS buffer/inverter chains drive bonded vias generically; Kioxia bond pitch/count unpublished, no transistor claim.
+
+- Charge-trap cell (non-gate leaf): Charge stored in trapping film shifts transistor threshold; not a logic gate, decomposition stops at device physics. Material stack unpublished.
+
+- Charge pump (non-gate leaf): Switched-capacitor voltage multiplier, analogue; stages/voltages unpublished.
+
+- Sense amplifier (non-gate leaf): Differential analogue sensing of string current; reference scheme unpublished.
+
+All gate descriptions textbook-standard, not Kioxia facts. No gate/transistor counts claimed for Kioxia silicon.
+
+#### SSD controller — gates
+
+Generic textbook construction only; controller IP and process unpublished. PHY, PLL and PLP capacitor are analogue leaves.
+
+- Mapping-table SRAM/DRAM interface (textbook-standard): 6T SRAM cells with row decoder, column muxes, sense amps for on-chip tables; DRAM controller FSM plus PHY generically.
+
+- ECC syndrome/correction logic (textbook-standard): XOR trees for parity/syndrome, iterative decoder message-passing networks if LDPC-class, correction muxes flip bits; Kioxia code unpublished.
+
+- Queue FIFOs (textbook-standard): Register/SRAM array plus write/read pointer counters and full/empty comparators for NVMe submission/completion and NAND queues; depths unpublished.
+
+- Arbiter / crossbar (textbook-standard): Priority/round-robin arbiter FSM plus data mux trees between host, FTL, ECC and NAND channels generically.
+
+- GC/wear-level counters and comparators (textbook-standard): P/E and valid-page counters, threshold comparators trigger GC/retirement; policies unpublished.
+
+- Crypto datapath (textbook-standard): AES S-box XOR/AND networks or ROM mux trees, MixColumns XOR trees; widths unpublished.
+
+- CPU pipeline in controller (textbook-standard): DFF pipeline registers, forwarding muxes, ALU full adders (XOR/AND/OR); core type/count unpublished enterprise.
+
+- PCIe/UFS PHY, PLL, PLP (non-gate leaves): SerDes, clocking and capacitor energy storage are analogue; no Kioxia circuit detail claimed.
+
+No transistor counts for Kioxia silicon. Textbook counts (NAND2 4T, 6T SRAM, DFF about 20-28T) belong to primer.
+
+**Key numbers**
+
+- History: NAND invented Toshiba 1987 (Masuoka team; flash cell presented IEDM 1984, 4-Mbit NAND commercialised 1991 per secondary); Toshiba Memory from 1 Apr 2017; Bain consortium acquisition Jun 2018; Kioxia name 1 Oct 2019; TSE Prime listing 18 Dec 2024, code 285A
+
+- FY2025 (ended 31 Mar 2026): revenue JPY 2,337.6B, operating profit JPY 870.4B, non-GAAP operating profit JPY 876.2B; FY2024 revenue JPY 1,706.5B; FY2023 JPY 1,076.6B with operating loss — do not mislabel FY2024 figure as FY2025 (seen in secondary)
+
+- BiCS generations: 48L 2015, 96L 2018, 112L 2020, 162L 2022 (Kioxia technology page); generation 8 218L 1 Tb TLC/QLC announced 30 Mar 2023, CBA+OPS, interface over 3.2 Gb/s at announcement (3.6 Gb/s in Oct 2026 brief — disputed); 2 Tb QLC die, 32-die stack 8 TB BGA
+
+- Generation 9 dual-axis: 512 Gb TLC 120-layer (based on gen5 array) sampling Jul 2025, Toggle DDR6.0 3.6 Gb/s, 4.8 Gb/s demo; 1 Tb TLC 230-layer (based on gen8) sampling Aug 2026, 4.8 Gb/s — same generation number, two arrays
+
+- Generation 10: 332 layers, 1 Tb TLC, CBA+OPS, 4.8 Gb/s (+33% vs gen8), bit density +59% vs gen8 (ISSCC Feb 2025 preview; sample shipments Jul 2026, Kitakami Fab2; mass-production timing disputed — Sandisk Jul 2026 begin production vs secondary 2027)
+
+- LC9 SSD: BiCS gen8 QLC, 30.72-245.76 TB, PCIe 5.0/NVMe 2.0, seq read up to 12,000 MB/s, seq write 3,500 MB/s, random read 1,000 KIOPS, random write 45 KIOPS, 0.3 DWPD, FDP, sampling Jul 2025 (form-factor for 245.76 TB disputed: E3.L in overview, 2.5-inch also claimed in one release)
+
+- CM7-V enterprise: 112-layer TLC, PCIe 5.0/NVMe 2.0, to 12.8 TB (CM7-R to 30.72 TB), seq 14,000/7,000 MB/s, random read to 2,700K IOPS, 3 DWPD (V) / 1 DWPD (R), dual-port, PLP; CM9/CD9P gen8 TLC to 61.44 TB
+
+- XL-FLASH gen2: 16-plane, 4 KB page, 128 Gb SLC / 256 Gb MLC die, read latency under 5 us, mass production; gen3 prototype Nov 2026 claimed 3 us average, +70% bit density vs gen2, samples targeted Mar 2027 (future, vendor internal)
+
+- UFS 4.0: 256 GB/512 GB/1 TB sampling Apr 2024, 23.2 Gb/s per lane theoretical (46.4 Gb/s device), 9x13 mm package; QLC 512 GB mass production Oct 2024, seq read 4,200 MB/s, write 3,200 MB/s claimed
+
+- JV/fabs: Yokkaichi (est. 1992) and Kitakami plants with Sandisk, JV extended to 31 Dec 2034 (Jan 2026), Sandisk to pay USD 1.165B 2026-2029; Kitakami Fab2 opened Sep 2025, gen8 then gen10; market share disputed (TrendForce 13.9% Q1 2026 secondary vs JV about 28% production capacity basis in Integrated Report 2026)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) invent NAND (1987) then reinvent it vertically (BiCS punch-and-plug, 2007 concept); (2) CBA wafer bonding plus OPS, enabling dual-axis gen9 reuse vs gen10 stacking; (3) package/drive density as architecture — 32-die 8 TB BGA, 245.76 TB LC9 QLC with FDP; (4) latency tiering — XL-FLASH 16-plane SCM and GP GPU-direct SSDs attacking HBM/DRAM capacity gap, still pre-production at GP2 level; (5) JV manufacturing with Sandisk through 2034 while competing in SSDs. Limits: pure-play NAND cyclicality, capex and bonding-capacity intensity, QLC endurance/random-write tradeoffs, controller microarchitecture opacity, future GP/XL gen3 claims unvalidated independently, OCTRAM research only. Lineage: Toshiba flash division to Toshiba Memory (2017) to Kioxia (2019) to listed pure-play (2024); Lite-On SSD acquisition 2020. One-line summary: Kioxia bonds a CMOS wafer to a charge-trap array wafer and sells the result from phone UFS to a quarter-petabyte QLC drive.
+
+**Honesty / disputes**
+
+Honesty notes: gen8 interface disputed — over 3.2 Gb/s at Mar 2023 announcement (secondary extract of release) vs up to 3.6 Gb/s in Oct 2026 technical brief and EE Times reprint; secondary claims 3.6 belongs to gen9 — entry dates both. Generation 9 is two different arrays (120L 512 Gb, 230L 1 Tb), not one die. Gen10 status: sampling Jul 2026 primary; Sandisk says begin production at Kitakami Fab2 Jul 2026, secondary says mass production 2027 — disputed. LC9 245.76 TB form factor: E3.L in overview/brochure, one Jul 2025 release also lists 2.5-inch — disputed. FY labels: FY2025 ends Mar 2026 revenue JPY 2,337.6B primary; some secondary mislabels JPY 1,706.5B (FY2024) as FY2025. Market share: 13.9% Q1 2026 TrendForce secondary vs about 28% JV production-capacity basis Integrated Report 2026 — different denominators, do not merge. Vendor superlatives (industry first, world leader, best of show) and future targets (XL gen3 Mar 2027 samples, GP2 H2/end 2027, 100M IOPS, capex plan, K3 fab FY2029) labelled claims/targets. Unpublished: page/block geometry, plane count mainstream, pump voltages, sense-amp/ECC/controller internals, bond pitch, OCTRAM productisation. OCTRAM is IEDM research with Nanya, not a shipping DRAM.
+
+**Fact records**
+
+62 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 39, 'unverifiable': 6}); primary sources: Kioxia Holdings securities/integrated reports, BiCS technology page, gen9/gen10 and ISSCC releases, LC9/CM7 product docs, XL-FLASH/UFS/GP/OCTRAM releases, Sandisk JV releases; disputes and secondary-only items labelled in research.md
+
+### Montage Technology — Memory Interconnect House: DDR5 RCD/MRCD/MDB, CKD, CXL MXC and PCIe Retimers (founded 2004 Shanghai; 2025 revenue RMB 5.456 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Montage Technology Co., Ltd. (澜起科技; SSE STAR 688008, HKEX 6809 since February 2026), headquartered in Shanghai and founded in 2004, is a fabless interconnect-chip house whose products sit not in the processor or the DRAM die but on the wires and modules between them: the registering clock drivers (RCD), data buffers (DB), multiplexed-rank variants (MRCD/MDB), client clock drivers (CKD), SPD hubs, PMICs and temperature sensors that make DDR5 DIMMs work, plus CXL memory-expander controllers (MXC), PCIe/CXL retimers built on self-developed SerDes, clock chips, and the Jintide x86 server platform with hardware security checking. 2025 revenue was RMB 5,456 million (+49.9%), of which interconnect chips were RMB 5,139 million (94.2%); Jintide added RMB 308 million. The architectural through-line is buffering as bandwidth: Montage invented the DDR4 '1+9' distributed buffer architecture later adopted by JEDEC, evolved it into DDR5 '1+10' (one RCD/MRCD plus ten data buffers), and uses rank multiplexing in MRDIMM to double host-side data rate without speeding up the DRAM devices — Gen2 MRDIMM runs DRAM at 6400 MT/s while presenting 12800 MT/s to the host. In September 2026 its Gen5 RCD05 (8000 MT/s) and DDR5-9200 CKD (CK01P) entered mass production; its CXL 3.2 MXC entered trial production in July 2026.
+
+Why it matters: server memory bandwidth per core is falling even as core counts reach 192-256+, and the cheapest bandwidth is often not faster DRAM but smarter buffering between controller and DRAM. Montage is the clearest pure-play on that layer — it led JEDEC standards for DDR5 RCD, MDB and CKD, claims the DDR4 1+9 invention, and extends the same data-moving idea outward: CKD cleans the client clock, MXC pools memory over CXL, retimers rebuild PCIe signals across AI-server boards and cables. If HBM is bandwidth by stacking and MRDIMM/CXL are bandwidth by multiplexing and pooling, this entry is the multiplexing/pooling house. It also shows the standards game: whoever writes the RCD/MDB/CKD spec shapes every DIMM.
+
+**Building blocks**
+
+- RCD registering clock driver: Registers CA/control, PLL clock fan-out to DRAM; Gen1-Gen5 4800-8000 MT/s; RCD05 adds CTLE/ZQ.
+
+- Data buffer DB + 1+10 topology: Ten DBs isolate DQ loads on LRDIMM; from DDR4 1+9 invented by Montage, JEDEC-adopted.
+
+- MRCD/MDB rank multiplexing: MRCD broadcasts CA to PS0+PS1; MDBs 2:1 mux reads / 1:2 demux writes; 8800->12800 MT/s.
+
+- CKD client clock driver: Clock-only buffering for CUDIMM/CSODIMM/CAMM; 7200 and CK01P 9200 MT/s, zero-phase-delay.
+
+- SPD hub / PMIC / temperature sensor: Module identity EEPROM+hub, on-DIMM power conversion, thermal telemetry.
+
+- CXL MXC controller: Type 3 CXL.mem/io to dual DDR5; 64 GT/s, dual RISC-V APU/SPU, pooling/expansion.
+
+- PCIe/CXL retimer + PAM4 SerDes: Equalize-retime-redrive x16 links; Gen5 32 / Gen6 64 GT/s, telemetry, <3 ns claim.
+
+- Jintide CPU platform: Xeon-core x86 with PrC/DSC security checking; HSDIMM/RCP heritage, Tsinghua+Intel.
+
+**The piece that makes it special**
+
+The piece that makes Montage special is treating the buffer chip as the architecture: the 1+9/1+10 distributed-buffer topology and its MRDIMM rank-multiplexing extension turn standard DRAM into double-rate host bandwidth by parallelism and time-division multiplexing, not by faster devices — and Montage led the JEDEC RCD/MDB/CKD standards that define those chips, so the invention and the spec are the same asset. MXC and retimers are the same data-moving idea at rack scale: pool memory over CXL, rebuild signals over PCIe.
+
+**The architecture**
+
+The mechanism is registered, buffered, multiplexed data movement. On an RDIMM the memory controller drives one RCD load for CA/clock instead of every DRAM; the RCD registers CA, PLL-cleans and fans out clock with matched delays, so more ranks and higher rates stay signal-clean. On LRDIMM/MRDIMM ten data buffers isolate DQ loads too (1+10). MRDIMM goes further: the module is split into two sub-channels, each rank into two pseudo channels (PS0/PS1); MRCD broadcasts each CA command to both pseudo channels simultaneously (one-in, two-out), DRAM arrays run in parallel at standard rate, and each MDB merges two 4-bit DRAM-side streams into one double-rate host stream on reads (2:1) and splits on writes (1:2). Host sees two logical ranks; four physical ranks hide behind DCS decoding and even/odd clock phases. CKD applies only the clock half of the idea to client DIMMs. MXC moves the boundary: host speaks CXL.mem over PCIe 6.x PHY at 64 GT/s, MXC translates to dual DDR5 channels, with RISC-V APU/SPU managing configuration, events and security. Retimers sit mid-link: RX equalization (CTLE/DFE-class, DSP architecture claimed), clock/data recovery, elastic buffering, TX pre-emphasis re-drive, link training and telemetry — reconstructing the eye rather than amplifying noise.
+
+**How work flows through it**
+
+- RDIMM command: Controller CA/clock -> RCD register + PLL fan-out -> DRAM ranks; DQ direct to host (RDIMM) or via DBs (LRDIMM).
+
+- MRDIMM read: MRCD recodes CA to PS0+PS1 in parallel; both arrays drive MDBs; MDB 2:1 muxes to double-rate host stream.
+
+- MRDIMM write: MDB 1:2 demultiplexes double-rate host data into two standard-rate streams written in parallel.
+
+- Client clocking: Host clock -> CKD PLL (single/dual/bypass, zero-phase-delay) -> matched DRAM clock outputs; unused outputs disabled.
+
+- CXL expansion: Host CXL.mem flits at 64 GT/s -> MXC protocol/translation -> dual DDR5 controllers -> DIMM/SDRAM; APU/SPU manage.
+
+- Retimed link: Degraded PCIe eye -> RX equalization/CDR -> elastic buffer/retime -> TX pre-emphasis -> reconstructed eye; telemetry taps link state.
+
+**Inside the signature blocks (Level-2)**
+
+#### MRCD + MDB rank multiplexing (Gen2 MRDIMM, 12800 MT/s)
+
+**Internal organisation:** Module: 1 MRCD + 10 MDBs (1+10), standard DDR5 DRAM/SPD/PMIC/TS, RDIMM form factor/pinout. Two sub-channels SC0/SC1, each rank split into pseudo channels PS0/PS1 with same DRAM count as an RDIMM rank; each data path half width, same timing. 4Rx8 example: host sees 2 logical ranks via DCS0_n/DCS1_n, MRCD decodes to 4 physical ranks, even phase PS0 / odd phase PS1. MDB: host side two 4-bit interfaces at 2x rate, DRAM side four 4-bit interfaces (two per pseudo channel). Unpublished: MRCD/MDB internal pipeline depth, added latency in cycles/ns, PLL jitter, buffer FIFO depths, power per chip, process node.
+
+**Trace:** Host issues read to logical rank; MRCD recodes CA and distributes simultaneously to all DRAM in PS0 and PS1 (one-in, two-out). 2. Parallel array access: Both pseudo-channel arrays activate/read at DRAM rate 6400 MT/s (Gen2), each delivering half-width data. 3. MDB merge: MDB receives two standard-rate streams, 2:1 time-division multiplexes, drives host at 12800 MT/s. 4. Write reverse: Host double-rate write demultiplexed 1:2 by MDB into two parallel standard-rate writes. 5. Bandwidth result: Per channel ~102.4 GB/s theoretical (12800 x 8 B) vs ~64 GB/s DDR5-8000 RDIMM; 16ch 1DPC aggregate 1638.4 vs 1024 GB/s (vendor arithmetic).
+
+**Bottleneck relieved / created:** Relieves: DRAM device speed wall and per-core bandwidth decline without new DRAM/motherboard on capable platforms. Creates: buffer cost/power (MRCD+10 MDB), 1DPC capacity-density trade-off, tighter PCB/connector/thermal signal-integrity at 12800 MT/s, platform dependence (Diamond Rapids/Venice class).
+
+**Governing numbers:** Gen1 8800 (DRAM 4400), Gen2 12800 (DRAM 6400), Gen3 planned 16000 (DRAM 8000) MT/s; +~60% vs 8000 RDIMM; Gen2 sampled Jan 2025, large-scale trials 2026; latency/power/FIFO depths unpublished.
+
+**Sources:** Montage MRDIMM article 2026-12-10; About milestones; selection guide.
+
+#### CXL MXC memory-expansion path (M88MX6852) + RCD clock path
+
+**Internal organisation:** MXC: PCIe 6.2 PHY, CXL 3.1 Type 3 at launch (product page now lists CXL 1.1/2.0/3.2), CXL.mem + CXL.io, x8 64 GT/s or 2x x4, dual-channel DDR5 controller to 8000 MT/s, dual RISC-V APU (dynamic DDR/CXL config, event handling) + SPU (hardware security), SMBus/I3C/SPI/JTAG, 25x25 mm, 1211-ball FCBGA, EDSFF E3.S/AIC, RDK/SDK. RCD path: CA register + low-jitter PLL clock driver, CTLE + ZQ calibration (RCD05). Unpublished: MXC queue depths, cache/coherence internals beyond Type 3, DDR scheduler policy, added latency breakdown (~100 ns total claim only), APU/SPU core specs, process node.
+
+**Trace:** CPU issues load/store to CXL-attached memory; CXL.mem flits cross PCIe 6.x PHY at up to 64 GT/s. 2. MXC translation: Controller decodes CXL.mem/io, APU-configured address mapping routes to one of two DDR5 channels. 3. DDR5 service: Dual DDR5 controllers at up to 8000 MT/s drive backend SDRAM/DIMM; data returns over CXL. 4. Pooling: Dynamic/elastic allocation across hosts (vendor claim); SPU enforces hardware security management. 5. RCD contrast: On-module RCD instead registers CA and PLL-fans clock locally — nanosecond-scale clock cleaning vs ~100 ns CXL hop.
+
+**Bottleneck relieved / created:** Relieves: per-server capacity/bandwidth ceiling and stranded memory via pooling/tiering with HBM/MRDIMM. Creates: ~100 ns-class added latency vs local DRAM, CXL ecosystem/platform dependence, controller power/cost, coherence/pooling software complexity.
+
+**Governing numbers:** 64 GT/s x8 or 2x x4; DDR5 8000 MT/s dual channel; latency around 100 ns (vendor); terabyte-level expansion claim; CXL 3.2 trial production Jul 2026, Samsung/SK hynix integration claimed.
+
+**Sources:** Montage MXC product page; CXL 3.1 launch 2025-09-01; CXL 3.2 trial production PR 2026-07-31; RCD05 PR 2026-09-28.
+
+**Down to the primitives (Level-3)**
+
+#### MRCD/MDB — primitives
+
+Shared primitive vocabulary; parameters only where Montage publishes them. Analogue PLL/equalizer leaves named, not invented.
+
+- CA register / pipeline registers: Register command/address before fan-out to PS0+PS1; depth/latency unpublished.
+
+- PLL clock driver + clock muxes: Low-jitter PLL (RCD05 claim) generates matched DRAM clocks; jitter ps unpublished — analogue leaf.
+
+- 1:2 demux / 2:1 mux (MDB data path): Core primitive: split double-rate host stream, merge parallel DRAM streams; 4-bit interfaces published.
+
+- Elastic FIFOs / alignment queues: Align PS0/PS1 streams and clock phases in MDB; depths unpublished, role inferred from mux function — labelled as such.
+
+- Chip-select decoder: MRCD decodes logical DCS to physical ranks, even/odd phase mapping published.
+
+- CTLE equalizer + ZQ calibration: RCD05 signal-integrity primitives; tap counts/settings unpublished — analogue/mixed-signal leaf.
+
+- Control registers + I2C/I3C sideband: Configure output characteristics/topology (CKD published; RCD family sideband standard).
+
+- Output drivers / termination control: Re-drive CA/clock/DQ into DIMM net topologies; drive strengths unpublished.
+
+Primitive roles from published function; internal depths, jitter and power are not published and are not claimed.
+
+#### MXC + retimer — primitives
+
+Controller and SerDes primitives; queue/scheduler parameters unpublished.
+
+- PAM4 SerDes TX/RX (retimer/MXC PHY): 64 GT/s PAM4-class signalling, proprietary SerDes IP; equalizer taps unpublished — analogue leaf.
+
+- CDR + elastic buffer FIFO: Recover clock, absorb ppm offset, retime; retimer latency <3 ns claim bounds buffer depth.
+
+- RX equalization (CTLE/DFE/DSP): Compensate channel loss/crosstalk/reflection; 43 dB link budget claim Gen6 retimer.
+
+- TX pre-emphasis / FFE: Pre-distort transmitted eye for channel; coefficients unpublished.
+
+- CXL.mem/io protocol FSMs + flit buffers: Decode, order and forward memory transactions; queue depths unpublished.
+
+- DDR5 memory-controller scheduler + queues: Dual-channel arbitration to 8000 MT/s; policy/queue depths unpublished.
+
+- RISC-V APU/SPU cores + SRAM: Configuration, events, security management; core width/cache unpublished.
+
+- Telemetry counters / embedded analyzer: Link monitoring, fault diagnostics (retimer), event handling (MXC).
+
+SerDes/CDR/equalizer are mixed-signal leaves; digital primitives textbook-standard at Level-4.
+
+**Down to the gates (Level-4)**
+
+#### MRCD/MDB — gates
+
+Textbook-standard gate construction, labelled as such; Montage publishes no gate structure. PLL/CTLE/ZQ are analogue leaves where decomposition stops.
+
+- CA register (textbook-standard): D flip-flops (two latch stages, ~20-28T std-cell) per CA bit plus clock buffers.
+
+- 2:1 mux (textbook-standard): Transmission-gate mux (2T per leg) or NAND/NOR tree selected by phase clock.
+
+- Phase generator / divider (textbook-standard): Toggle flip-flops + AND decode for even/odd PS phases; PLL itself analogue.
+
+- FIFO pointer counters (textbook-standard): Binary/Gray counters (toggle FFs, XOR) + full/empty comparators (XNOR+AND tree).
+
+- CS decoder (textbook-standard): AND/NAND decode tree from logical DCS + phase to physical rank selects.
+
+- Control register file (textbook-standard): Latch/FF array + address decoder (priority/AND tree) + read muxes, I2C/I3C FSM.
+
+- Sideband FSM (textbook-standard): State register + next-state NAND/NOR logic + output decode.
+
+- Output driver (textbook-standard): Inverter chains sized for DIMM loads; ZQ calibration compares against reference resistor — analogue leaf.
+
+Generic constructions only; no Montage-specific gate counts claimed.
+
+#### MXC + retimer — gates
+
+Textbook-standard digital construction; SerDes analogue front-end, CDR loop and equalizers are non-gate-decomposable leaves.
+
+- Elastic FIFO (textbook-standard): SRAM/register array (6T cells) + Gray pointer counters + synchronizers (2-FF) across clock domains.
+
+- Protocol FSMs (textbook-standard): State FFs + NAND/NOR next-state logic + comparators for flit type/address decode.
+
+- Scheduler arbiter (textbook-standard): Priority encoder / round-robin counter + grant muxes across DDR queues.
+
+- RISC-V core datapath (textbook-standard): ALU full adders (XOR/AND/OR), register file (latch/SRAM), barrel shifter mux tree; APU/SPU specifics unpublished.
+
+- Address decoder / CAM (textbook-standard): Mapping tables as SRAM + decoder, or CAM cells (SRAM+XOR matchline) where associative — not claimed for MXC.
+
+- Telemetry counters (textbook-standard): Binary counters (toggle FFs) + comparator thresholds for error/link events.
+
+- CDR phase detector (mixed-signal leaf): Bang-bang/linear PD + charge pump + loop filter + VCO/PI — analogue, stops here.
+
+- PAM4 slicers / DAC (mixed-signal leaf): Comparator banks for 4-level eyes, TX FFE DAC taps — analogue, stops here.
+
+Leaf cells bottom out at primer: NAND2 4T, TG mux 2T/leg, DFF ~20-28T, 6T SRAM — textbook-standard, not chip facts.
+
+**Key numbers**
+
+- Founded 2004 Shanghai, fabless; SSE STAR 688008 (Jul 2019), HKEX 6809 (Feb 2026)
+
+- 2025 revenue RMB 5,456M (+49.9%); interconnect RMB 5,139M = 94.2%; Jintide RMB 308M
+
+- DDR5 RCD generations: 4800/5600/6400/7200 MT/s, Gen5 RCD05 8000 MT/s mass production Sep 2026
+
+- MRDIMM 1+10: Gen1 8800, Gen2 12800 MT/s host (DRAM 6400), Gen3 planned 16000 (DRAM 8000)
+
+- Gen2 MRDIMM ~102.4 GB/s per channel vs ~64 GB/s DDR5-8000 RDIMM (+~60%, vendor theoretical)
+
+- CKD: Gen1 7200 MT/s; CK01P 9200 MT/s mass production Sep 2026, JEDEC DDR5CKD01
+
+- CXL MXC M88MX6852: Type 3, 64 GT/s x8 or 2x x4, dual DDR5 to 8000 MT/s, ~100 ns, 1211-ball FCBGA, 25x25 mm
+
+- PCIe retimer: Gen5 M88RT51632 32 GT/s, Gen6 M88RT61632 64 GT/s, both x16 354-ball FCCSP, <3 ns claim
+
+- PCIe retimer cumulative shipments exceeded 1 million units (2024 milestone)
+
+- Jintide: x86, Intel Xeon core based, PrC/DSC; collaboration with Tsinghua/Intel since Apr 2016
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) 1+9/1+10 distributed buffering as JEDEC standard; (2) rank multiplexing — bandwidth by parallelism, standard DRAM; (3) clock-only CKD for client DIMMs; (4) same data-moving stack outward to CXL pooling and PCIe retiming. Limits: buffer chips add module cost/power; MRDIMM needs capable platforms and 1DPC trade-offs; CXL pooling latency/ecosystem still maturing; Jintide depends on Intel Xeon core licensing/partnership; customer concentration in memory makers (unquantified here); competition Renesas/Rambus in memory interface, retimer rivals. Lineage: DDR2 AMB (2008 certified) -> DDR4 1+9 -> DDR5 RCD/DB -> MRCD/MDB + CKD -> MXC/retimer/clock chips; Jintide from 2016 Tsinghua/Intel collaboration, HSDIMM/RCP to PrC/DSC. One-line summary: Montage sells the buffering, clocking and retiming silicon that lets standard DRAM and PCIe links run faster, farther and pooled — bandwidth by multiplexing, not by device speed.
+
+**Honesty / disputes**
+
+Honesty notes: vendor superlatives (world's first MXC, industry-first CXL 3.2 trial production, global leader, 43 dB, ~100 ns, <3 ns) labelled vendor claims. CKD speed is generation-dependent (7200 Gen1 page vs 9200 CK01P) — not one number. MXC launched as CXL 3.1 (Sep 2025) and product page now lists 3.2 for same part M88MX6852 — spec evolution, dated. Retimer latency <5 ns (Gen5, 2023) vs <3 ns (current page, Gen6 era). Market share ~36.8% is Frost & Sullivan via secondary/annual-report citation, not independently verified here. Secondary RCD05 6400 MT/s claim contradicts official 8000 — official wins, dispute recorded. Unpublished: process nodes, die sizes, PLL jitter, FIFO/queue depths, MXC scheduler/coherence internals, APU/SPU specs, per-chip power, Jintide current core counts (secondary only). Future: Gen3 MRDIMM 16000, PCIe 7.0 retimer, DDR6 pre-research — plans, not products.
+
+**Fact records**
+
+66 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 56, 'unverifiable': 6}); primary sources Montage official pages/releases, HKEX 2025 results; disputes CKD/MXC-spec/retimer-latency/RCD05-secondary; vendor superlatives labelled.
