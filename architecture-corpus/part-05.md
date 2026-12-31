@@ -50065,3 +50065,4891 @@ Honesty notes: vendor superlatives (world's first MXC, industry-first CXL 3.2 tr
 **Fact records**
 
 66 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 56, 'unverifiable': 6}); primary sources Montage official pages/releases, HKEX 2025 results; disputes CKD/MXC-spec/retimer-latency/RCD05-secondary; vendor superlatives labelled.
+
+### Nordic Semiconductor — Ultra-Low-Power Wireless House: nRF54L/H, nRF91 Cellular/DECT NR+, nRF70 Wi-Fi, Axon NPU and nPM PMICs (founded 1983 Trondheim; 2025 revenue USD 667.6 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Nordic Semiconductor ASA (OSEBX: NOD), founded in Trondheim, Norway in 1983 as Nordic VLSI and headquartered there, is the fabless house that effectively wrote the engineering specification for Bluetooth Low Energy and then built the IoT industry's default wireless SoC lineage on it: nRF51 (2012, first Arm core), nRF52 (shipped in the billions), dual-core nRF5340, and the fourth-generation nRF54 family on a low-leakage 22 nm node. Around that short-range core it has layered every other low-power radio a battery device might need: nRF91 cellular IoT SiPs (LTE-M/NB-IoT, NB-NTN satellite, GNSS) that also carry DECT NR+, the license-exempt 1.9 GHz private-5G mesh standard; nRF70 Wi-Fi 6 companion ICs; nPM PMICs with algorithm-based fuel gauging; and, since January 2026, edge AI in two forms — Neuton ultra-tiny CPU-run models on any Nordic chip and the Axon NPU in the nRF54LM20B. 2025 revenue was USD 667.6 million. The architectural through-line is energy per delivered bit: split the chip into domains that wake independently (application core, radio core, RISC-V peripheral processors, security domain), keep the radio's analogue front end and the protocol stack on the cheapest possible core, and let everything else sleep at sub-microamp currents.
+
+Why it matters: most IoT silicon decisions are really energy decisions, and Nordic set the terms — first by helping define Bluetooth LE itself, then by making the radio-plus-MCU SoC so integrated and so cheap to develop for (nRF Connect SDK, Zephyr) that 'wireless' became a peripheral rather than a subsystem. Its newer moves show where the bottleneck moved: when the radio is nearly free energetically, the costs are protocol diversity (Matter/Thread/Channel Sounding on one radio), wide-area coverage without subscriptions (DECT NR+ private mesh, NTN satellite fallback), battery truth (fuel gauging without a coulomb counter), and inference without waking a big core (Neuton/Axon). It is also a case study in domain architecture: the same silicon is partitioned so the cheapest domain that can do a job is the only one awake.
+
+**Building blocks**
+
+- Multiprotocol 2.4 GHz radio (4th gen): One radio: BLE + Channel Sounding, Mesh, Matter/Thread/Zigbee 802.15.4, proprietary to 4 Mbps; nRF54L 8 dBm/-96 dBm, H20 10 dBm/about -100 dBm.
+
+- Cortex-M33 application core: DSP/FPU/TrustZone; 128 MHz nRF54L, to 320 MHz H20, 64 MHz nRF9151; sleeps between radio events.
+
+- Radio/network core + domains: nRF5340 dual M33 (128+64 MHz); H20 app/radio/global/PPR/security domains wake independently.
+
+- RISC-V VPR coprocessors: 128 MHz nRF54L SoftPeripherals/custom protocols; H20 FLPR 320 MHz + PPR 16 MHz low-leakage.
+
+- RRAM/flash + SRAM: nRF54L RRAM 0.5-2 MB, RAM 64-512 KB; H20 2 MB + 1 MB; nRF9151 1 MB flash + 256 KB RAM.
+
+- nRF91 modem SiP + DECT NR+: LTE-M/NB-IoT/NB-NTN/GNSS + NR+ mesh in 11x12 mm SiP; PC3 23 dBm/PC5 20 dBm; PSM 2.7 uA.
+
+- nRF7002 Wi-Fi + nPM1300 PMIC: Wi-Fi 6 companion over QSPI w/ coexistence; PMIC charger/bucks/LDOs + algorithm fuel gauge.
+
+- Security, Axon/Neuton, nRF Cloud: PSA L3 design, crypto + tamper; int8 Axon NPU 128 MHz, Neuton <5 KB models; chip-to-cloud.
+
+**The piece that makes it special**
+
+The piece that makes Nordic special is domain-level energy architecture married to protocol ownership: it helped define Bluetooth LE, then partitioned every SoC so the cheapest domain awake does the work — radio core for protocol timing, RISC-V VPR for IO, M33 only for application bursts, modem subsystem for cellular sleep cycles — and extended the same trick across radios (one modem silicon serving LTE-M, NB-IoT, satellite NTN and DECT NR+ mesh; one 2.4 GHz radio serving BLE, Matter, Thread and proprietary links). Energy per delivered bit, not peak throughput, is the design variable everything else serves.
+
+**The architecture**
+
+The mechanism is wake-the-cheapest-domain. In nRF54L, a Bluetooth LE connection event is handled by the radio and protocol stack while the 128 MHz Cortex-M33 application core sleeps between events; the 128 MHz RISC-V coprocessor absorbs time-critical IO and SoftPeripherals so the main core need not wake for bit-banging; Global RTC runs in System-OFF at down to 0.8 uA at 3.0 V. nRF54H20 generalises this into explicit domains: application M33 to 320 MHz, radio M33 fixed at 256 MHz optimised for quick start/stop, FLPR VPR to 320 MHz for software-defined peripherals, 16 MHz PPR in the low-leakage area, and a security domain running Nordic-signed firmware. In nRF9151 the split is physical: a dedicated 64 MHz Cortex-M33 runs the application while the modem subsystem (LTE-M/NB-IoT/NB-NTN/DECT NR+/GNSS) handles 3GPP protocol, DRX/eDRX/PSM power saving (PSM floor 2.7 uA) and RF; the same modem silicon re-tuned to 1.9 GHz becomes a DECT NR+ mesh node with no SIM, base station or subscription. nRF7002 keeps Wi-Fi's power-hungry MAC/PHY in a companion IC woken over QSPI only when needed, with a coexistence interface arbitrating against the 2.4 GHz radio. Axon accelerates int8 LiteRT graphs (1D/2D and depthwise convolution, fully-connected, pooling, element-wise) so inference finishes and the SoC returns to sleep sooner; Neuton instead shrinks the model until the CPU itself is the accelerator.
+
+**How work flows through it**
+
+- BLE connection event: Radio wakes on schedule, stack runs on radio/network domain, M33 wakes only to consume/produce payload, then System-OFF/Global RTC at sub-uA.
+
+- Matter over Thread + BLE provisioning: 802.15.4 Thread data path and BLE commissioning share the multiprotocol radio time-sliced by the stack.
+
+- SoftPeripheral IO: RISC-V VPR implements e.g. sQSPI with IO acceleration while M33 sleeps.
+
+- Cellular uplink: App M33 queues data; modem wakes from PSM/eDRX, attaches LTE-M/NB-IoT, transmits PC3/PC5, returns to 2.7 uA PSM floor.
+
+- DECT NR+ mesh hop: Same nRF9151 modem at 1.9 GHz forwards mesh traffic, no SIM/base station/subscription.
+
+- Edge inference: Sensor sample -> Neuton model on CPU or Axon int8 graph -> wake radio only if result matters.
+
+**Inside the signature blocks (Level-2)**
+
+#### nRF54L/H domain split — multiprotocol radio + M33 + RISC-V VPR
+
+**Internal organisation:** nRF54L: 128 MHz Cortex-M33 (DSP/FPU/TrustZone), 128 MHz RISC-V coprocessor with IO acceleration, 4th-generation multiprotocol 2.4 GHz radio, RRAM NVM 0.5-2 MB and 64-512 KB RAM by variant, crypto accelerator with side-channel leakage protection, tamper detectors, Global RTC, ADC to 14-bit with oversampling, high-speed SPI/UART (HS USB on LM20A/B). nRF54H20 makes domains explicit: application M33 to 320 MHz, radio M33 fixed 256 MHz optimised for quick start/stop with 32 MHz crystal enabled while radio domain active, FLPR VPR to 320 MHz in high-speed global area, 16 MHz PPR VPR in low-leakage global area, security domain executing Nordic-signed firmware; 2 MB NVM + 1 MB RAM, HS USB 480 Mbps, CAN FD, two I3C, external memory interface 400 MBps (launch claim). Nordic publishes no radio analogue topology, baseband pipeline depths, VPR microarchitecture or RRAM cell parameters.
+
+**Trace:** Global RTC / radio schedule wakes the radio domain; in H20 the 32 MHz crystal starts for the radio CPU. Receive: Radio demodulates BLE 1M/2M/coded, 802.15.4 or proprietary 4 Mbps frame; link-layer timing handled without waking application core for every event. Stack: Protocol stack (BLE host / Thread / Matter) processes packet; multiprotocol arbitration time-slices BLE provisioning vs 802.15.4 data. Application burst: M33 wakes at 128 MHz (L) or to 320 MHz (H), consumes payload from RAM, optionally runs Neuton model or dispatches Axon graph on LM20B. IO offload: RISC-V VPR runs SoftPeripheral (e.g. sQSPI) or custom low-level protocol concurrently. Sleep: Domains power-gate; Global RTC System-OFF down to 0.8 uA @ 3.0 V (nRF54L claim).
+
+**Bottleneck relieved / created:** Relieves: application-core wake energy and protocol-diversity cost — one radio and one SDK cover BLE/Matter/Thread/Zigbee/proprietary, and IO bit-banging no longer wakes the M33. Creates: firmware/domain complexity (multiple images, IPC, security partitioning), radio time-slicing contention when BLE and 802.15.4 are both busy, and dependence on Nordic's stack/SDK for the power numbers to materialise.
+
+**Governing numbers:** nRF54L M33/RISC-V 128/128 MHz, 22 nm, TX 8 dBm CSP / 7 dBm QFN, RX -96 dBm BLE 1M, -101 dBm 802.15.4, proprietary 4 Mbps, Global RTC 0.8 uA; nRF54L15 1.5 MB/256 KB. H20: app 320 MHz, radio 256 MHz, FLPR 320 MHz, PPR 16 MHz, 2 MB/1 MB, TX 10 dBm, RX -99 dBm (product page) vs -100 dBm (launch/award) BLE, -104 dBm 802.15.4, ULPMark-CM 170 @ 515 CoreMark efficiency config / 132 @ 1290 CoreMark performance config. Vendor claims: L 2x processing / 3x efficiency vs nRF52840.
+
+**Sources:** Nordic nRF54L15 product page; nRF54H20 product page and Apr 2023 launch release; nRF Connect SDK nRF54H20 domains documentation; Axon NPU page/CES Jan 2026 release.
+
+#### nRF9151 modem SiP — LTE-M/NB-IoT/NB-NTN + DECT NR+ on one modem
+
+**Internal organisation:** SiP integration: dedicated 64 MHz Cortex-M33 application processor (1 MB flash, 256 KB RAM, TrustZone, CryptoCell 310), multimode modem subsystem (3GPP Rel-14 LTE-M Cat-M1 / NB-IoT Cat-NB1/NB2, Rel-17 IoT NTN, DECT NR+), GNSS (GPS/QZSS L1 C/A), RF transceiver/front end (700-2200 MHz LTE, 915 MHz + 1.9 GHz NR+), power management, single 50-ohm antenna interface, UICC/eSIM interface, EasyDMA peripherals, PPI, 32 GPIO, 11x12x1 mm LGA (product page; spec 12.1x11.1x1.2 mm). Power saving: DRX/eDRX/PSM; PC3 23 dBm and PC5 20 dBm (45% lower peak power claim). Nordic publishes no modem DSP architecture, decoder implementation, RF front-end topology or NR+ MAC internals beyond firmware changelogs.
+
+**Trace:** Modem in PSM floor 2.7 uA @ 3.7 V; eDRX 81.92 s cycle 18 uA Cat-M1 / 32 uA Cat-NB1 incl. UICC (spec). Wake/attach: Application M33 queues uplink; modem wakes, synchronises, attaches LTE-M/NB-IoT (or NB-NTN satellite bands B23/B252/B255/B256 per product page) with IP v4/v6 + TLS/DTLS socket API. Transmit: RF front end transmits at PC5 20 dBm for battery designs or PC3 23 dBm for coverage; sensitivity -108 dBm Cat-M1 low band. Position: GNSS receiver fixes GPS/QZSS L1 C/A between cellular bursts for asset tracking. NR+ mode: Same silicon reconfigured to DECT NR+ 1.9 GHz: self-healing mesh hop, up to 21 dBm Class II on bands 1/2/9/22, no SIM or subscription. Return to sleep: Modem re-enters eDRX/PSM; application core retains state in 256 KB RAM.
+
+**Bottleneck relieved / created:** Relieves: wide-area IoT integration cost — pre-certified SiP removes RF design, band certification and modem/application partitioning; NR+ removes operator dependency for private networks; PC5 removes peak-current battery sizing. Creates: SiP cost/size vs discrete, modem firmware opacity (AT-command boundary), NTN firmware-timing dependence (promised future firmware at launch, later listed), and NR+ ecosystem immaturity vs cellular.
+
+**Governing numbers:** 64 MHz M33, 1 MB/256 KB, 247 CoreMark from flash, LTE 700-2200 MHz, NR+ 915 MHz/1.9 GHz, PC3 23 dBm/PC5 20 dBm, -108/-107 dBm Cat-M1 sensitivity low/mid band, NR+ 21 dBm Class II / 19 dBm Class III band 4, PSM 2.7 uA, eDRX 18/32 uA, supply 3.0-5.5 V, -40 to 85 C, 32 GPIO. DECT NR+ vendor claims: 100 to 1M nodes/km2, >99.99% delivery, 1 ms latency design target.
+
+**Sources:** Nordic nRF9151 product page, Sep 2024 launch release and Product Specification key features; DECT NR+ technology page.
+
+**Down to the primitives (Level-3)**
+
+#### nRF54 domain SoC — primitives
+
+Shared primitive vocabulary; parameters only where Nordic publishes them. Radio analogue leaves named, not invented.
+
+- Multiprotocol radio front end + baseband: BLE/802.15.4/proprietary demodulation and Channel Sounding ranging; topology/ADC/DSP widths unpublished.
+
+- Cortex-M33 pipeline + FPU/DSP: Application bursts at 128-320 MHz; cache geometry published for nRF5340 app core (8 KB 2-way) not for nRF54.
+
+- RISC-V VPR core + IO acceleration: SoftPeripherals and custom protocols; ISA extensions/pipeline unpublished.
+
+- RRAM array + SRAM banks: NVM 0.5-2 MB, RAM 64-512 KB (L) / 1 MB (H20); cell/bank geometry unpublished.
+
+- Crypto accelerator + TRNG/tamper: Secure boot/storage, side-channel leakage protection; algorithm engines per PSA L3 design, internals unpublished.
+
+- EasyDMA + PPI interconnect: Peripheral-to-memory transfers and programmable peripheral interconnect without CPU wake; channel counts vary by part.
+
+- Power/clock domain controllers + RTC: Independent domain wake/sleep, Global RTC System-OFF 0.8 uA; regulator topology unpublished.
+
+- Axon NPU MAC array (LM20B): Int8 conv/depthwise/FC/pooling/element-wise at 128 MHz; MAC count/SRAM unpublished.
+
+Nordic publishes domain clocks, memory sizes and radio sensitivities, not baseband, VPR, RRAM or Axon internal parameters — those are named as primitives with roles only.
+
+#### nRF9151 modem SiP — primitives
+
+Modem DSP and RF leaves are Nordic-proprietary; named with roles, parameters only where the product specification publishes them.
+
+- LTE/NB-IoT/NTN baseband DSP: Cat-M1/NB1/NB2/NTN protocol and channel decoding; DSP architecture unpublished.
+
+- DECT NR+ PHY/MAC firmware: Mesh MAC/PHY on same modem silicon, bands 1/2/3/4/9/22; scheduler internals unpublished.
+
+- RF transceiver + front end: 700-2200 MHz LTE, 915 MHz/1.9 GHz NR+, PC3/PC5 PA; topology unpublished.
+
+- GNSS correlator receiver: GPS/QZSS L1 C/A positioning; channel count unpublished.
+
+- Cortex-M33 + CryptoCell 310: 64 MHz application domain isolated from modem by TrustZone; 1 MB flash/256 KB RAM.
+
+- EasyDMA + PPI: SPI/UART/I2C/I2S/PDM/PWM/ADC transfers without CPU; 12-bit 200 ksps ADC, 8 channels.
+
+- Power management + PSM/eDRX FSM: DRX/eDRX/PSM sleep states, 2.7 uA floor; regulator topology unpublished.
+
+- UICC/eSIM interface + secure socket: ETSI TS 102 221 UICC, TLS/DTLS API; credential storage internals unpublished.
+
+The SiP boundary is the product: modem internals stay behind AT commands/firmware, so primitives are roles plus published electrical/protocol numbers.
+
+**Down to the gates (Level-4)**
+
+#### nRF54 domain SoC — gates
+
+Textbook-standard gate construction, labelled as such; Nordic publishes no gate structure. Radio/RRAM analogue leaves stop decomposition.
+
+- M33/VPR pipeline registers (textbook-standard): D flip-flops (two latch stages, ~20-28T std-cell) per pipeline bit plus clock gating.
+
+- ALU/FPU adder trees (textbook-standard): Full adders (two half adders = XOR/AND/OR) in carry-lookahead/prefix trees; multipliers as partial-product arrays.
+
+- SRAM banks (textbook-standard): 6T cells + row decoder + column muxes + sense amplifiers; retention supplies for sleep states.
+
+- RRAM array (analogue leaf): Resistive cells + selectors + sense circuitry; Nordic cell structure unpublished — decomposition stops.
+
+- DMA/PPI crossbar muxes (textbook-standard): Transmission-gate/NAND-NOR mux trees with arbiter FSMs and credit/FIFO queues.
+
+- Crypto datapath (textbook-standard): S-box lookup/XOR networks and multiplier arrays with masking for side-channel resistance; Nordic masking unpublished.
+
+- Axon MAC array (textbook-standard): Int8 multipliers + adder trees + accumulator registers + activation comparators; array size unpublished.
+
+- Power-domain switches/retention (textbook-standard): Header/footer sleep transistors, isolation cells, retention flip-flops per domain.
+
+Generic constructions labelled textbook-standard; specific claims stop at published clocks, memories and sensitivities.
+
+#### nRF9151 modem SiP — gates
+
+Textbook-standard digital construction; RF/GNSS analogue leaves and modem DSP internals are unpublished.
+
+- Baseband FFT/filter datapaths (textbook-standard): Butterfly adder/subtractor + twiddle multiplier arrays, FIR MAC chains; Nordic widths unpublished.
+
+- Channel decoder (textbook-standard): Turbo/LDPC-class iterative message-passing in SRAM banks + comparator/check-node logic; implementation unpublished.
+
+- GNSS correlators (textbook-standard): Code NCO counters, XOR mixers, integrate-and-dump accumulators per channel.
+
+- RF PA/LNA/mixer (analogue leaf): Transistor-level RF design for PC3/PC5; topology unpublished — decomposition stops.
+
+- M33/CryptoCell logic (textbook-standard): Pipeline DFFs, ALU adder trees, AES/SHA XOR/S-box networks.
+
+- EasyDMA FIFO queues (textbook-standard): Register/SRAM FIFOs + pointer counters + full/empty comparators per channel.
+
+- Sleep FSM + RTC counters (textbook-standard): Counter chains + comparator wake logic for DRX/eDRX/PSM timing.
+
+- SiP interconnect (package leaf): Die-to-die/package routing inside 11x12 mm LGA; construction unpublished.
+
+Labelled textbook-standard throughout; no Nordic gate-level disclosure exists for the modem.
+
+**Key numbers**
+
+- Founded 1983 Trondheim as Nordic VLSI; Oslo-listed NOD; 2025 revenue USD 667.6M (2024: USD 511.4M)
+
+- nRF51 2012 first Arm-core BLE SoC; nRF52 shipped in the billions (vendor); nRF5340 first dual Cortex-M33 wireless SoC (vendor claim)
+
+- nRF54L: 128 MHz Cortex-M33 + 128 MHz RISC-V, 22 nm low-leakage, NVM 0.5-2 MB, RAM 64-512 KB, TX to 8 dBm, RX -96 dBm BLE / -101 dBm 802.15.4
+
+- nRF54L15: 1.5 MB NVM, 256 KB RAM; Global RTC System-OFF down to 0.8 uA @ 3.0 V
+
+- nRF54H20: M33s + RISC-V to 320 MHz, 2 MB NVM + 1 MB RAM, TX 10 dBm, RX about -99/-100 dBm BLE, -104 dBm 802.15.4, HS USB 480 Mbps, CAN FD
+
+- nRF9151 SiP 11x12x1 mm LGA: 64 MHz M33, 1 MB flash, 256 KB RAM, LTE-M/NB-IoT Rel-14, NB-NTN, DECT NR+, GNSS, PC3 23 dBm / PC5 20 dBm, PSM floor 2.7 uA
+
+- DECT NR+: 1.9 GHz license-exempt, vendor claims 100 to 1M nodes/km2, >99.99% packet delivery, 1 ms radio-interface latency design target
+
+- nRF7002: Wi-Fi 6 dual-band, 1 SS, 20 MHz, MCS7, 86 Mbps PHY, max TX 20 dBm, RX 49.6 mA (2.4 GHz) / 56 mA (5 GHz)
+
+- Axon NPU 128 MHz in nRF54LM20B (2 MB NVM, 512 KB RAM, 66 GPIO): vendor up to 15x vs CPU, 7x perf / 8x efficiency vs closest competing wireless NPU; Neuton models typically <5 KB
+
+- nPM1300: 800 mA charger, 2x 200 mA buck (to 93% eff.), 2x 50 mA LDO/100 mA load switch, ship 370 nA, hibernate 500 nA
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) co-defining Bluetooth LE then owning its SoC lineage nRF51->52->53->54; (2) domain architecture — cheapest awake domain does the job (radio core, VPR SoftPeripherals, security domain); (3) one modem silicon for cellular + satellite + DECT NR+ private mesh; (4) companions instead of monoliths (Wi-Fi IC, PMIC fuel gauge) plus two-tier edge AI (Neuton models, Axon NPU). Limits: short-range ASP pressure and China competition; cellular SiP cost vs modules; NR+ ecosystem still forming; modem/Axon/VPR internals opaque; revenue cyclicality (USD 776.7M 2022 -> 511.4M 2023/24 trough -> 667.6M 2025). Lineage: Nordic VLSI ASIC design house (1983) -> proprietary ISM radios -> Wibree/BLE -> nRF51/52/53/54, nRF91 cellular, nRF70 Wi-Fi, nPM power, Atlazo Axon (2023) and Neuton.AI acquisitions, Memfault chip-to-cloud (2025).
+
+**Honesty / disputes**
+
+Honesty notes: vendor superlatives labelled claims (world's first dual-M33 wireless SoC, first -100 dBm BLE, 2x/3x vs nRF52840, Axon 7x/8x/15x, NR+ 1M nodes/km2 and >99.99% delivery, smallest/lowest-power cellular SiP). RX sensitivity disputes recorded, not resolved: nRF54L -96 dBm current page vs -98 dBm launch-era material; nRF54H20 -99 dBm product page vs -100 dBm launch/award releases. Rename year disputed: Nordic history says rebranded 2004, Wikipedia says renamed 2003. nRF9151 package 11x12x1 mm (page) vs 12.1x11.1x1.2 mm (spec) — nominal vs exact. NTN was future firmware at Sep 2024 launch and is listed as supported later — dated, not simultaneous.
+
+**Fact records**
+
+71 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 60, 'unverifiable': 7}); primary sources Nordic history, nRF54L15/nRF54H20/nRF9151/nPM1300 pages and specs, DECT NR+/Axon pages, CES 2026 release, Q4 2025 factsheet read live
+
+### Skyworks Solutions — RF Front-End House: Sky5/SkyOne LPAMiD, SAW/TC-SAW/BAW Filters, Wi-Fi/IoT FEMs and Precision Timing (formed 2002; FY2026 revenue USD 3,959.6 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Skyworks Solutions, Inc. (Nasdaq: SWKS), headquartered in Irvine, California, was formed on June 25, 2002 by merging Alpha Industries (incorporated in Delaware in 1962, a GaAs compound-semiconductor house) with the wireless communications business of Conexant, and on October 5, 2026 it completed its combination with Qorvo, its closest RF rival, creating a combined company the vendors valued at about USD 22 billion at announcement. Standalone fiscal 2026 (52 weeks ended October 2, 2026, before Qorvo joined) net revenue was USD 3,959.6 million, down 3.1% from USD 4,086.9 million in fiscal 2025, with about 10,000 employees. Architecturally Skyworks is not a modem/baseband house: it owns everything between the transceiver and the antenna — Sky5/SkyOne low/mid/high/ultra-high-band front-end modules (LPAMiD: PA + integrated duplexers/filters + LNAs + antenna/band switches + coupler + MIPI RFFE silicon controller in one shielded laminate module), SAW/TC-SAW/BAW acoustic filters (Panasonic Filter Solutions lineage, more than 11 billion filters produced since 2015 by the company's undated filter page), antenna aperture/impedance tuners, Wi-Fi 6/6E/7/8 and IoT (Bluetooth LE/Zigbee/Thread/Matter/Wi-SUN/LoRa) FEMs, automotive telematics and 5.9 GHz C-V2X FEMs, and — via the 2021 USD 2.75 billion Silicon Labs Infrastructure & Automotive acquisition — precision timing (DSPLL/MultiSynth/ClockBuilder), power isolation, gate drivers and broadcast tuners. The through-line is heterogeneous integration under one laminate: GaAs HBT PAs, SOI/pHEMT switches, acoustic resonators and CMOS control, co-designed so the handset maker buys a calibrated RF subsystem, not parts.
+
+Why it matters: modern radios fail at the antenna, not in the baseband. A 5G handset must transmit at PC2 through a lossy duplexer, receive a second carrier 40 dB down through the same antenna, keep harmonics out of GPS/Wi-Fi, and do it in a few square centimetres next to a detuning hand — that is an integration and process-technology problem, and Skyworks (now with Qorvo) is one of the two or three houses that can solve it with its own GaAs, filter and module fabs. The same blocks recur everywhere connectivity spreads: Wi-Fi 7/8 access points need BAW simultaneous-transmit-receive filtering, cars need AEC-Q104 telematics and C-V2X FEMs, data centres need femtosecond timing, and IoT nodes need a FEM to turn a +4 dBm SoC radio into a +21 dBm link. Customer concentration is the counterweight: Apple alone was more than ten percent of revenue in each of FY2024-FY2026 (the 10-K gives no exact share; secondary FY2025 figures near two-thirds are recorded as disputed, not adopted), and FY2026 revenue fell on share loss at a significant customer.
+
+**Building blocks**
+
+- Sky5 LPAMiD module: PA blocks + integrated duplexers/filters + LNAs + band/antenna switches + coupler + MIPI controller on shielded laminate; the calibrated subsystem between transceiver and antenna.
+
+- GaAs HBT power amplifier: InGaP/GaAs HBT PA die (BiFET/BiHEMT add FET bias/switch), APT/ET/SkyBlue supply tracking for back-off efficiency at PC2/PC3.
+
+- Acoustic filter ladder: SAW/TC-SAW and BAW series/shunt resonators forming duplexers, quadplexers and multiplexers; sharp rejection LC networks cannot reach at handset size.
+
+- SOI/pHEMT switches and tuners: Antenna/band SPnT switches plus aperture and impedance tuners switching passive loads; claimed 1.5-3 dB antenna-gain recovery.
+
+- Receive path and coupler: Baseband-agnostic LNAs with bypass, MIMO/diversity RX filters, bi-directional coupler sampling forward/reflected power for closed-loop control.
+
+- MIPI RFFE silicon controller: Register-mapped digital control (RFFE 2.1/3.0, 52 MHz bus on several parts) sequencing band, mode, gain, bias and tuner state inside slot timing.
+
+- Wi-Fi/IoT connectivity FEMs: Tri-band Wi-Fi FEMs with BAW STR filters and DPD variants; 2.4 GHz Zigbee/Thread/Bluetooth and sub-GHz Wi-SUN/LoRa PA+LNA FEMs.
+
+- Precision timing and power: DSPLL/MultiSynth any-frequency clocks (55 fs class), ClockBuilder Pro, isolators, gate drivers and broadcast tuners from Silicon Labs I&A.
+
+**The piece that makes it special**
+
+The piece that makes Skyworks special is heterogeneous integration owned end-to-end: it designs the PA, the acoustic filter, the switch, the tuner and the controller, fabricates GaAs and filters in its own plants (Newbury Park/Woburn GaAs; Osaka/Singapore TC-SAW/BAW; Mexicali module assembly/test), and sells the co-designed stack as one 50-ohm, MIPI-controlled module whose band-combination table is limited by filter isolation it controls. Rivals can buy or build one of those layers; Skyworks' moat is that TX noise, RX desense, harmonic rejection, antenna detuning and thermal rise are solved together on one laminate, then re-solved at volume (vendor: about 10 million multi-chip modules assembled per day). The Qorvo combination extends the same logic to RF GaN, beamformers and defence SiPs.
+
+**The architecture**
+
+The mechanism is partition by physics, integrate by laminate. Each function goes to the process that does it best — GaAs HBT for PA power/efficiency, acoustic resonators for sharp filtering no LC network can match at handset size, SOI/pHEMT for linear low-loss switching, silicon CMOS for MIPI RFFE control and bias — then dies and passives are mounted on a multi-layer laminate substrate, shielded (SkyShield/DSMGA), matched to 50 ohms at every RF port and sold as one calibrated subsystem. Transmit: transceiver output enters the selected PA block, supply voltage follows average-power or envelope tracking (SkyBlue claims ET-like efficiency with APT simplicity), the duplexer/filter strips harmonics and TX noise in the RX band, the antenna switch routes to the right antenna port, and the bi-directional coupler samples forward/reflected power for the modem's closed loop. Receive: antenna switch and duplexer RX filter protect the LNA from the phone's own transmitter, the LNA sets system noise figure, and split/swap LNA outputs feed MIMO/diversity chains. Carrier aggregation and EN-DC are switching problems: quadplexers and band switches let two TX and several RX paths share antennas simultaneously, which is why filter isolation, not PA power, usually limits the band-combination table. Control is deliberately dumb and fast: the modem writes MIPI RFFE registers (band, mode, gain, tuner state) on a 52 MHz bus and the module sequences bias and switches internally, so RF state changes land inside slot timing without baseband involvement.
+
+**How work flows through it**
+
+- Configure: Modem writes MIPI RFFE registers: band combination, TX/RX paths, PA mode/gain, LNA state, antenna switch and tuner state; controller sequences bias and switches.
+
+- Transmit: Transceiver drives the selected LB/MB/HB PA block; supply follows APT/ET/SkyBlue tracking so efficiency holds at back-off, not only at peak PC2/PC3 power.
+
+- Filter and route: Duplexer/quadplexer strips harmonics and TX noise in RX bands; band and antenna switches route to the chosen antenna port, tuner state compensating hand/case detuning.
+
+- Sense: Bi-directional coupler samples forward and reflected power; modem closes the power-control loop and detects antenna mismatch.
+
+- Receive: Antenna switch and RX filter protect the LNA from own-TX leakage; LNA sets noise figure, split/swap outputs feed primary, MIMO and diversity chains.
+
+- Aggregate: Second TX (EN-DC) and extra RX carriers run simultaneously through quadplexer/multiplexer paths; isolation between acoustic ladders decides which combinations are allowed.
+
+**Inside the signature blocks (Level-2)**
+
+#### Sky5 LPAMiD (SKY58220-21) — one module, nine bands, two transmitters
+
+**Internal organisation:** Internal organisation per the product summary: 3G/4G/5G PA blocks in low-, mid- and high-band; a silicon controller containing the MIPI RFFE 3.0 interface (1.2/1.8 V nominal supply); RF band switches; LB/MB/HB antenna switches; bi-directional couplers with cascade support; integrated filters for Bands 26, 8, 28A, 1, 3, 34, 39, 40 and 41 including a quadplexer for Bands 1 and 3 and MIMO RX filters for Bands 40 and 41; one LB and three MHB baseband-agnostic LNAs with six LNA outputs supporting RX split and swap; one auxiliary TX output per band group and three auxiliary TRx ports for external filters; all RF I/O matched to 50 ohms; dies and passives on a multi-layer laminate in an 8.65x6.80x0.725 mm SkyShield 247-pad LGA. Skyworks does not publish die-level floorplans, PA stage counts, switch stack heights or filter resonator counts for this part, so those are not stated here.
+
+**Trace:** one concrete unit of work: a 5G EN-DC call with LTE B3 anchor plus NR n41 secondary, PC2 on the NR leg. Configure: modem writes RFFE registers selecting MB PA for B3, HB PA for n41, quadplexer path, antenna ports and LNA states; controller enables bias in sequence. Transmit: B3 and n41 PAs run simultaneously (internally supported 2Tx EN-DC; summary lists B1/3/39+n41 and B1/3+n40 combinations), each through its filter ladder to shared antenna ports. Isolate: quadplexer and band filters must keep each TX out of the other's RX band and out of the MIMO RX filters for B40/B41; this isolation, not PA headroom, gates the combination. Receive: DL CA carriers return through RX filters to baseband-agnostic LNAs; six LNA outputs split/swap to primary and diversity transceiver inputs. Close loop: couplers sample forward/reflected power per path for modem power control; low leakage current in standby maximises standby time (vendor).
+
+**Bottleneck relieved / created:** Relieves: the board-level RF integration bottleneck — dozens of discrete PAs, duplexers, switches and matching networks with hand-tuned 50-ohm interfaces collapse into one calibrated module, and CA/EN-DC combinations become a register write. Creates: a thermal and isolation bottleneck inside 8.65x6.80 mm — two PAs dissipating at PC2 next to temperature-sensitive acoustic filters, plus a single-vendor band table: if the module's filter set lacks a regional band, auxiliary ports and external filters must fill the gap.
+
+**Governing numbers:** Governing numbers published: PC2 power at Vcc=3.4 V; NR bands n26/n8/n28A/n1/n3/n34/n39/n40/n41; uplink to 256QAM; wider bandwidth 100 MHz and CA (summary), PA blocks support >100 MHz for n41 UL; package 8.65x6.80x0.725 mm, 247-pad LGA; MIPI RFFE 3.0 at 1.2/1.8 V; 50-ohm RF I/O. Not published: PA efficiency/PAE, LNA noise figure/gain, filter insertion loss/isolation, switch Ron/Coff for this part — omitted rather than guessed.
+
+**Sources:** Skyworks SKY58220-21 product summary 207052A (Jan 3, 2025); SKY58501-16 product page; Skyworks filter-technology page; FY2026 Form 10-K product portfolio.
+
+#### Acoustic filter ladder — SAW/TC-SAW/BAW duplexer and quadplexer
+
+**Internal organisation:** A BAW filter is a ladder network of series and shunt electromechanical resonators with slightly differing resonant frequencies, forming a bandpass with steep near-band roll-off; each resonator is a thin piezoelectric film between two metal electrodes over an acoustic mirror of alternating high/low acoustic-impedance layers (Skyworks SKY33100 datasheet description). TC-SAW instead propagates a surface wave across interdigital transducers on a temperature-compensated substrate, giving temperature stability at lower frequencies; BAW uses the vertical structure for higher Q, better rejection and higher-frequency support (Wi-Fi/5G). Duplexers pair TX and RX ladders at a common antenna port; quadplexers/multiplexers combine two duplexers so CA bands share one antenna. Skyworks publishes no resonator counts, Q values, coupling coefficients or layer stacks for current handset filters, so none are claimed.
+
+**Trace:** one FDD uplink slot on Band 3 while Band 3 downlink and a B41 MIMO carrier are received simultaneously. TX ladder: PA output enters the B3 TX ladder: series resonators pass the TX band, shunt resonators notch the RX band, suppressing TX noise where the receiver listens. Antenna port: TX and RX ladders meet at the common port; impedance of the RX ladder in the TX band is engineered high so TX power is not shunted. RX ladder: downlink passes the B3 RX ladder to the LNA while TX leakage is rejected by the ladder's stopband; B41 MIMO RX filter does the same for the TDD carrier. Temperature: TC-SAW/BAW temperature behaviour decides whether passband edges stay put from -30 C to PA-heated module temperatures; drift eats guard band first.
+
+**Bottleneck relieved / created:** Relieves: the selectivity bottleneck — acoustic Q gives duplexer isolation and harmonic rejection in millimetres that LC or LTCC filters cannot match, enabling FDD and CA band tables. Creates: insertion loss directly in front of the LNA (every 0.1 dB is sensitivity) and a fixed, mask-defined band plan: a filter is a physical object, so new bands mean new resonators, new masks and requalification, and high TX power handling limits BAW size/cost at low bands where TC-SAW remains.
+
+**Governing numbers:** Published: more than 11 billion filters produced since 2015 (undated vendor filter page); Panasonic JV patents 412 fundamental filter patents/applications at 2016 buyout (press release via SEC filing); historic SKY33100-360LF 2.4 GHz BAW: 70 MHz bandwidth, 1 dB typical mid-band insertion loss in features vs 2-3 dB in its electrical table (disputed, recorded), 2x2 mm QFN. Current handset duplexer loss/isolation/Q are not published in the sources read — omitted.
+
+**Sources:** Skyworks Advanced Filter Technology page; SKY33100-360LF datasheet; Panasonic FilterCo 8-Ks (2014/2016); SKY58220-21 summary filter list.
+
+**Down to the primitives (Level-3)**
+
+#### Sky5 LPAMiD — primitives
+
+Decomposition of the module into circuit primitives; parameters only where Skyworks publishes them (package, bands, PC2, bus), otherwise role only.
+
+- RF switch matrix (SPnT mux/demux): band and antenna switches route PA/LNA paths to antenna and auxiliary ports; SOI/pHEMT stacks, Ron/Coff not published for SKY58220-21.
+
+- Acoustic resonator ladder: series/shunt SAW/TC-SAW/BAW resonators as duplexer/quadplexer filters; resonator count and Q not published.
+
+- PA gain stages with bias FSM: LB/MB/HB PA blocks with mode/gain states set by RFFE registers; stage count and PAE not published.
+
+- LNA with bypass mux: baseband-agnostic LNAs, six outputs with split/swap muxing to primary/MIMO/diversity receivers; gain/NF not published.
+
+- Directional coupler: bi-directional coupler samples forward/reflected power with cascade support for modem closed-loop control; coupling factor not published.
+
+- MIPI RFFE register file + decoder: silicon controller holds band/mode/power register state, decodes 52 MHz RFFE writes (part-dependent) into switch/bias drives; register map not public.
+
+- Supply modulator interface: Vcc pin driven by APT/ET/SkyBlue tracking from the PMIC; module presents the load, tracking loop lives outside. PC2 at 3.4 Vcc published.
+
+- Matching networks (LC): input/output matching to 50 ohms on laminate, absorbing package parasitics so no external tuning is needed; values not published.
+
+Primitives here are analogue/RF, not logic: the only clocked digital primitive is the RFFE controller; everything else is continuous-time RF. Parameters Skyworks does not publish are named as unpublished, per the fact standard.
+
+#### Filter + timing control — primitives
+
+The acoustic ladder itself plus the digital primitives in adjacent Skyworks timing/control silicon (DSPLL), where counters and FSMs actually live.
+
+- Piezoelectric resonator: BAW: piezoelectric film between electrodes over acoustic mirror; SAW: interdigital transducers launching a surface wave. The frequency-setting primitive.
+
+- Ladder network (series/shunt): offset series/shunt resonators synthesise passband, stopband notches and duplexer common-port impedance.
+
+- Temperature-compensation layer: TC-SAW overlay that cancels substrate frequency drift; trades coupling/Q for stability in crowded spectrum.
+
+- Digital step attenuator: switched attenuator pads under SPI/GPIO control, e.g. SKY5A2105 DSA 0-31.75 dB in 0.25 dB (SPI) or 5 dB (GPIO) steps — published.
+
+- Fractional-N divider / MultiSynth: DSPLL timing parts synthesise any-frequency outputs from a reference; SKY63104: 1 DSPLL + 2 MultiSynths, 12 outputs to 3.2 GHz, 55 fs.
+
+- Phase detector + loop filter: DSPLL locks output phase to reference with digitally programmable jitter-attenuation bandwidth; loop parameters not published.
+
+- Register file + I2C/SPI slave: ClockBuilder Pro configuration stored in registers/OTP; host rewrites frequency plans without board changes.
+
+- Antenna tuner switch bank: SPST/SPnT switches selecting passive loads (aperture) or matching states (impedance); example SKY19256-701LF Ron 1.1 ohm, Coff 150 fF, 16 states (brochure).
+
+Filter primitives are electromechanical, not electronic logic; timing primitives are mixed-signal PLL blocks. Both are labelled by role, with numbers only where published.
+
+**Down to the gates (Level-4)**
+
+#### Sky5 LPAMiD — gates
+
+Gate-level decomposition applies only to the silicon MIPI RFFE controller and bias logic; the RF path does not decompose into logic gates and is labelled as such.
+
+- RFFE bus receiver: textbook-standard: CMOS input buffer + synchroniser flip-flops sampling the 52 MHz RFFE clock/data; Skyworks does not publish the controller netlist.
+
+- Register file: textbook-standard: D flip-flops (two cross-coupled latch stages, ~20-28 transistors each in standard cells) holding band/mode state, written via address decoder (NAND/NOR tree).
+
+- State decoder / FSM: textbook-standard: combinational NAND/NOR/INV logic mapping register state to switch-driver and bias enables, with interlocks so TX paths cannot collide.
+
+- Level shifters: textbook-standard: cross-coupled PMOS latch shifters translating 1.2/1.8 V logic to switch/bias drive voltages.
+
+- SOI/pHEMT RF switch: not logic gates: stacked FETs whose gate bias sets Ron/Coff; transistor count/stack height for this part not published.
+
+- GaAs HBT PA stage: not logic gates: heterojunction bipolar transistors in common-emitter/cascode gain stages; device sizes and stage count not published.
+
+- Acoustic resonator: not gates or transistors: piezoelectric film, electrodes and acoustic mirror; decomposition stops at electromechanics.
+
+- Coupler / matching LC: not gates: coupled transmission lines and lumped/distributed L-C on laminate; values not published.
+
+Textbook-standard label applies to every digital cell above; no gate count, process node or transistor count is claimed for Skyworks' actual controller, which is unpublished.
+
+#### Filter + timing — gates
+
+The acoustic filter has no gates; the DSPLL timing silicon decomposes to standard mixed-signal and digital cells, labelled textbook-standard.
+
+- BAW/SAW resonator: not gates: piezoelectric transduction between electrodes/IDTs; the atom here is the acoustic mode, below it is materials physics.
+
+- DSA switch bank: FET switches selecting attenuator pads; control bits from SPI shift register (DFF chain, textbook-standard) or GPIO.
+
+- SPI/I2C slave: textbook-standard: shift-register FIFO, address comparator (XOR + AND tree), ACK FSM built from NAND/NOR gates and DFFs.
+
+- Fractional divider counter: textbook-standard: synchronous counters (DFF + XOR/AND increment logic) with sigma-delta modulator FSM dithering divide ratio.
+
+- Phase/frequency detector: textbook-standard: two DFFs with AND-gate reset driving a charge pump; dead-zone and pump current are design-specific and unpublished.
+
+- MultiSynth output divider: textbook-standard: programmable counter + mux tree selecting divide ratios per output; 12 outputs on SKY63104 published, internals not.
+
+- OTP/configuration memory: textbook-standard: fuse/EEPROM cells read at power-up into shadow registers; Skyworks publishes ClockBuilder Pro flow, not cell structure.
+
+- Tuner switch FETs: not logic gates: SOI FET stacks, Ron 1.1 ohm / Coff 150 fF example published; gate drive from RFFE register bits via level shifters.
+
+Generic cell constructions are textbook-standard, not Skyworks chip facts; acoustic and RF devices stop at device physics, which is the honest floor for this entry.
+
+**Key numbers**
+
+- Formed June 25, 2002: Alpha Industries (inc. Delaware 1962) + Conexant wireless; HQ Irvine, California; Nasdaq SWKS
+
+- FY2026 standalone revenue USD 3,959.6M (52 wks ended Oct 2, 2026), -3.1% YoY; FY2025 USD 4,086.9M; net income FY2026 USD 172.1M
+
+- Qorvo combination completed Oct 5, 2026: USD 32.50 cash + 0.960 SWKS per Qorvo share; legacy holders ~63%/37%; ~12,000 patents, ~8,000 engineers (vendor)
+
+- SKY58220-21 Sky5 LPAMiD: LB/MB/HB, n26/n8/n28A/n1/n3/n34/n39/n40/n41, PC2 at 3.4 Vcc, 2Tx EN-DC, 8.65x6.80x0.725 mm, 247-pad LGA
+
+- SKY58501-16 Sky5 LB L-PAMiD: B8/B12/B13/B14/B20/B26/B28A/B28B/B29/B71, 5.6x8.25x0.75 mm, 154-pad DSMGA, MIPI RFFE 52 MHz
+
+- Filters: SAW/TC-SAW/BAW in house; Panasonic JV 2014 (66% for USD 148.5M), remaining 34% Aug 2016 for USD 76.5M; >11B filters since 2015 (vendor page)
+
+- Silicon Labs I&A acquired July 26, 2021 for USD 2.75B cash: timing, power/isolation, broadcast; SKY63104 DSPLL 12 outputs, 55 fs jitter, to 3.2 GHz
+
+- Wi-Fi 7 Gen 2 FEMs + BAW STR filters (SKY85922/23-11): 2.4/5/6 GHz, Vcc down to 3.15 V, to 36 dBm EIRP (vendor), DPD nonlinear variants
+
+- IoT FEMs: SKY66403 2.4 GHz Zigbee/Thread/Bluetooth PA+LNA 23 dBm dual-antenna; SKY66112 +21 dBm vs +4 dBm SoC alone (vendor test)
+
+- SKY5A2105 C-V2X FEM 5.855-5.925 GHz: SP4T+LNA+PA+BAW BPF+DSA 0-31.75 dB, +29 dBm LTE / +26.5 dBm NR, AEC-Q104 Grade 2, 3x5 mm
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) heterogeneous integration on laminate — GaAs PA + acoustic filter + SOI switch + CMOS control as one calibrated 50-ohm module; (2) owning the filter fab (Panasonic SAW/TC-SAW, then BAW) so CA/EN-DC band tables are a design choice, not a purchase; (3) SkyBlue/APT supply tracking for back-off efficiency without full envelope-tracking calibration; (4) buying adjacent analog franchises (Silicon Labs timing/power/broadcast, Qorvo RF GaN/defence) rather than building baseband. Limits: Apple/customer concentration and share-loss cyclicality (FY2026 revenue -3.1%, net income USD 172.1M); handset RF content per phone is contested by Qualcomm/Murata/Broadcom integrated front ends; filter capacity is capital-heavy and band-specific; module internals (PAE, NF, isolation, resonator counts) are unpublished, so this entry cannot verify RF performance beyond vendor summaries. Lineage: Alpha Industries GaAs (1962) + Conexant wireless (2002) -> SkyOne MMMB FEMs -> Panasonic filters (2014/2016) -> Sky5 5G LPAMiD -> Silicon Labs I&A timing/power (2021) -> Qorvo combination (Oct 2026).
+
+**Honesty / disputes**
+
+Honesty notes: founded 2002 (merger) vs Alpha incorporated 1962 — both kept, dated. HQ Irvine today vs Woburn in 2002/2005 filings — moved, not disputed. Apple share: FY2026 10-K says only more than ten percent; secondary FY2025 figure of 67% is recorded disputed/unverified for FY2026 and not used in the entry. Filter count more than 11 billion since 2015 is from an undated vendor page — verified as a vendor claim, not independently. SKY33100 insertion loss: features say 1 dB typical, electrical table says 2-3 dB — disputed. SkyBlue twice-the-power and 15-20% efficiency, antenna-tuner 1.5-3 dB recovery, Wi-Fi 7 only/36 dBm EIRP and IoT 40x claims are vendor claims labelled as such. Qorvo pro-forma USD 7.7B revenue / USD 22B value are announcement-era figures; FY2026 financials exclude Qorvo. No PAE/NF/isolation/Q numbers are claimed where Skyworks does not publish them.
+
+**Fact records**
+
+70 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 58, 'unverifiable': 8}); primary sources: FY2026 10-K, Skyworks product summaries/pages, SEC 8-Ks; disputed/unverifiable kept as recorded
+
+### Qorvo — RF Front-End, BAW Filters, GaN Power and UWB Precision Location (formed 2015; FY2026 revenue USD 3,678.5 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Qorvo, Inc. (formerly Nasdaq: QRVO), headquartered in Greensboro, North Carolina, was formed on January 1, 2015 by the merger of equals of RF Micro Devices (RFMD, founded 1991) and TriQuint Semiconductor (founded 1985), and on October 5, 2026 it completed its combination with Skyworks Solutions, ceasing independent trading and becoming part of Skyworks. Standalone fiscal 2026 (ended March 28, 2026) revenue was USD 3,678.5 million, down 1.1% from USD 3,719.0 million in fiscal 2025, with Apple about 50% and Samsung about 10% of revenue, reported in three segments: Advanced Cellular Group (ACG, smartphone RF front ends), High Performance Analog (HPA, defense/aerospace, infrastructure and power management) and Connectivity and Sensors Group (CSG, UWB, Matter/BLE/Zigbee/Thread, Wi-Fi and MEMS sensors). Architecturally Qorvo is the other half of the handset RF duopoly Skyworks now owns: RF Fusion / Fusion20 L-PAMiD modules (GaAs PAs + BAW multiplex filters/duplexers + LNA bank + distribution and antenna switches + MicroShield RF shielding, MIPI RFFE controlled, APT/ET capable), temperature-compensated SAW/BAW acoustic filters (NoDrift/LowDrift lineages), GaN-on-SiC and GaAs MMICs for radar, electronic warfare and infrastructure (QGaN25 0.25 um GaN on SiC; QPF5012 X-band T/R module), Decawave DW3000 IEEE 802.15.4z UWB precision-location transceivers, Active-Semi programmable analog power management, Cavendish RF MEMS antenna tuning and Anokiwave silicon beamformers. The through-line is compound-semiconductor ownership: GaAs, GaN-on-SiC and BAW fabricated in-house, then integrated on laminate so the phone, radar or access point buys a calibrated RF subsystem.
+
+Why it matters: Qorvo shows the RF front end is a process-technology contest, not a circuit contest. A 5G phone needs BAW isolation no LC network reaches, a GaAs PA efficient under envelope tracking, and switches linear enough for uplink CA — all in two laminate placements; a radar tile needs GaN power density and thermal headroom silicon cannot give; a car key or asset tag needs UWB time-of-flight accurate to centimetres with cryptographic ranging. Qorvo owned one of each fab — BAW, GaAs, GaN-on-SiC — which is why Skyworks paid to combine rather than compete, and why customer concentration (Apple about half of FY2026 revenue) was the structural risk: RF content per phone is negotiated annually against Qualcomm, Broadcom, Murata and now its own sibling portfolio.
+
+**Building blocks**
+
+- RF Fusion L-PAMiD module: PA paths + BAW multiplex filters/duplexers + LNA bank + distribution/antenna switches + MicroShield shielding on laminate; QM77048 6.5x8.6 mm MIPI RFFE V3.0, APT/ET.
+
+- Acoustic BAW/SAW filter ladder: Series/shunt BAW resonators (higher bands) and SAW (lower bands), NoDrift/LowDrift temperature compensation; duplexers/multiplexers set CA band tables.
+
+- GaAs PA and switches: Handset GaAs PAs optimised for envelope tracking, routing/antenna switches and couplers; efficiency at back-off, not only peak PC2.
+
+- GaN-on-SiC power/MMIC: QGaN25 0.25 um GaN on SiC to 40/48 V, DC-18 GHz; discrete 15-100 W class parts and DoD trusted foundry from Richardson TX.
+
+- Defence T/R front end: QPF5012 X-band: GaN PA/T-R switch + GaAs limiter/LNA, 10 W, 42% PAE, 2.1 dB NF in 7x5 mm for AESA tiles.
+
+- DW3000 UWB transceiver: Single-chip CMOS IR-UWB, 802.15.4z BPRF ch5/ch9, 6.8 Mbps, AES-256, timestamped ranging to 10 cm claim over 38 MHz SPI.
+
+- Connectivity/sensing FEMs: Wi-Fi 6/6E/7 FEMs/iFEMs with BAW, Matter/BLE/Zigbee/Thread SoCs, MEMS sensors, Cavendish RF MEMS antenna tuners.
+
+- Programmable power management: Active-Semi programmable analog PMICs/motor control generating tracked PA supplies and system rails; SiC power divested Jan 2025.
+
+**The piece that makes it special**
+
+The piece that makes Qorvo special is owning three compound-semiconductor/acoustic fabs at once — GaAs for handset PAs, BAW for the filters that gate carrier-aggregation tables, and GaN-on-SiC for defence/infrastructure power — then selling the co-designed stack as RF Fusion modules and, after Decawave, adding the CMOS UWB timestamping engine no RF rival had. Skyworks had the mirror-image stack (GaAs, SAW/TC-SAW/BAW, timing); the October 2026 combination is precisely the admission that neither balance sheet alone could fund BAW capacity, GaN and Wi-Fi 8 front ends against Qualcomm/Broadcom/Murata while Apple negotiated content annually.
+
+**The architecture**
+
+The mechanism is partition by physics, integrate by laminate — the same grammar as Skyworks, with different accents. Transmit: transceiver drives the selected GaAs PA path, supply follows APT or ET so efficiency holds at back-off, BAW multiplex filters strip harmonics and TX noise in receive bands, distribution and antenna switches route to the antenna port, coupler samples power for the modem loop. Receive: duplexer RX ladder and antenna switch protect the LNA bank from own-TX leakage; LNA gain states are MIPI-programmed per band combination. Control is register state, not baseband logic: MIPI RFFE writes select band, PA mode, LNA gain and switch throws inside slot timing, and MicroShield shielding keeps module-to-module coupling from breaking isolation budgets. Beyond the phone the same partition recurs at higher power and wider bandwidth: GaN-on-SiC HEMTs where voltage and thermal density dominate (radar, EW, infrastructure), silicon beamformers where channel count dominates (Anokiwave), and CMOS UWB where timestamping precision dominates (DW3000: analogue front end plus digital back end to a host over SPI, hardware AES for secure ranging). Power management closes the loop: programmable PMICs generate the tracked PA supply and motor/battery rails the RF blocks consume.
+
+**How work flows through it**
+
+- Configure: Modem writes MIPI RFFE registers: band combination, PA path/mode, LNA gain, distribution/antenna switch throws; module sequences bias internally.
+
+- Transmit: Transceiver drives selected GaAs PA; APT/ET supply tracking holds efficiency at back-off; BAW multiplexer strips harmonics/TX noise.
+
+- Route: Distribution and antenna switches select antenna port; MicroShield shielding limits module-to-module coupling; coupler samples forward power.
+
+- Receive: Duplexer RX ladder protects LNA bank from own-TX; programmed LNA gain feeds primary/MIMO/diversity transceiver inputs.
+
+- Range: DW3000 transmits/receives 802.15.4z UWB frames on ch5/ch9; timestamps + AES-256 secure ranging give centimetre-class time-of-flight to host over SPI.
+
+- Power: Programmable PMIC generates tracked PA supply and system rails; GaN stages in infrastructure/defence run from 28-48 V rails with thermal design as the limit.
+
+**Inside the signature blocks (Level-2)**
+
+#### QM77048 MHB L-PAMiD — Fusion20 mid/high-band placement
+
+**Internal organisation:** Internal organisation per the product overview: multi-mode high-efficiency Mid Band and High Band L-PAMiD (LNA plus Power Amplifier Module with integrated Duplexers) for NR/LTE/UMTS/CDMA equipment; PA paths and LNA bank for 3G/4G/5G mid/high frequencies, distribution switches, multiplex filters and antenna switches for multi-band TX/RX; band select, LNA gain and operating parameters programmed through MIPI bus(es), MIPI RFFE V3.0; supports APT and ET; integrated bands 1,3,4,7,32,34,39,40,41(38) with variant exclusions (B/D/E), NR n1/n3/n4/n7/n40/n41(38)/n66, intra-band UL/DL CA on B1/B3/B7/B39/B40/B41, additional bands through external AUX paths; 62-pin 6.5x8.6x0.8 mm leadless package, operating frequency range 1452-2690 MHz, -30 to +85 C. Qorvo does not publish PA stage counts, filter resonator counts, LNA NF/gain or switch Ron/Coff for this part in the sources read, so none are claimed. The datasheet read is marked FOR NEGOTIATIONS ONLY, LIMITS ARE NOT FINAL — treated as preliminary.
+
+**Trace:** one 5G uplink slot on n41 with downlink CA, PC2-class HPUE heritage from QM77031 B41. Configure: modem writes MIPI RFFE V3.0 registers selecting HB PA path, B41 multiplex filter path, antenna switch throw and LNA gain state. Transmit: GaAs PA output passes the BAW multiplex ladder; ET/APT supply follows envelope/average power so back-off efficiency holds. Isolate: multiplex filter rejection keeps TX noise and harmonics out of RX bands and Wi-Fi/GPS; isolation, not PA headroom, gates CA combinations. Receive: DL carriers return through RX filters to the LNA bank; programmed gain/bypass states feed transceiver diversity inputs. Close loop: coupler/antenna-switch path supports modem power control; AUX ports allow external filters for regional bands the module lacks.
+
+**Bottleneck relieved / created:** Relieves: board-level RF integration — PAs, duplexers, multiplexers, LNAs and switches collapse into two Fusion placements (low-band plus mid/high-band) with register-selected band tables. Creates: thermal/isolation density in 6.5x8.6 mm and a fixed acoustic band plan: a missing regional band needs AUX external filters, and BAW capacity/mask cost is incurred per band combination.
+
+**Governing numbers:** Published: 62-pin 6.5x8.6x0.8 mm; 1452-2690 MHz operating range; MIPI RFFE V3.0; APT/ET; bands and CA list above; VCC operating max 5.5 V, standby/idle 6.0 V, VDD_LNA 1.32 V abs max in the preliminary datasheet. Fusion20 portfolio claim: up to 200 MHz 5G bandwidth support. Not published in sources read: PAE, LNA NF/gain, filter insertion loss/isolation, switch Ron/Coff — omitted.
+
+**Sources:** Qorvo QM77048/B/D/E datasheet (preliminary, via distributor PDF); Qorvo RF Fusion release Feb 26, 2018 (QM77031/QM77033); RF Fusion20 release via RF Global Net.
+
+#### DW3000 UWB transceiver — timestamped secure ranging in CMOS
+
+**Internal organisation:** Internal organisation per the datasheet: fully integrated single-chip low-power IR-UWB transceiver, CMOS RF 6.5-8 GHz, compliant IEEE 802.15.4-2015 HRP UWB PHY, IEEE 802.15.4z (BPRF mode) and 802.15.8 in later revision text; analogue front end containing receiver and transmitter plus digital back end interfacing to an off-chip host processor; channels 5 (6489.6 MHz) and 9 (7987.2 MHz); 2-way ranging, TDoA and PDoA location schemes; integrated hardware AES-256 and enhanced time-of-flight security modes (STS); integrated MAC support features; packet length to 1023 bytes; data rates 850 kbps and 6.8 Mbps; SPI to 38 MHz; QFN40 5x5 mm and WLCSP52 3.1x3.5 mm. DWM3000 module variant integrates antenna, RF circuitry, power management and clock around DW3110 in 23x13 mm. Qorvo/Decawave do not publish ADC resolution, correlator length, timestamp LSB architecture or process node in the sources read.
+
+**Trace:** one secure two-way ranging exchange between a phone/car key and an anchor on channel 9. Configure: host programs DW3000 over SPI: channel, PRF, preamble/STS length, AES keys and TX power; MAC assist handles frame filtering/ACK timing. Transmit: digital back end builds 802.15.4z frame with scrambled timestamp sequence; analogue TX emits IR-UWB pulses at 7987.2 MHz centre. Receive: fully coherent receiver (module claim) correlates preamble/STS, timestamps first path; multipath rejection decides ranging bias indoors. Compute: host exchanges timestamps (SS/DS-TWR) or anchors use TDoA/PDoA; AES-256 protects STS against relay/spoofing of the ranging itself. Report: distance/angle result to host over SPI; 10 cm accuracy is the vendor system claim, dependent on antenna delay calibration and environment.
+
+**Bottleneck relieved / created:** Relieves: precision-location bottleneck — centimetre time-of-flight and secure ranging from a single CMOS chip plus host, where BLE RSSI gives metres and GNSS fails indoors. Creates: regulatory spectral-mask power limits (range is power-capped), antenna-delay calibration per design, and multipath/NLOS bias that no amount of digital back end fully removes.
+
+**Governing numbers:** Published: ch5 6489.6 MHz, ch9 7987.2 MHz; 850 kbps/6.8 Mbps; 1023-byte max packet; AES-256 HW; SPI to 38 MHz; QFN40 5x5 mm / WLCSP52 3.1x3.5 mm; 10 cm location accuracy claim; DWM3000 module 23x13 mm, supply 2.5-3.6 V. Not published in sources read: RX sensitivity table values, TX power spectral density, timestamp resolution, current consumption by state — omitted rather than copied from secondary module pages.
+
+**Sources:** Decawave/Qorvo DW3000 datasheet Rev B 2021 (via Mouser); Qorvo DWM3000 datasheet Rev B May 2021; Qorvo Decawave acquisition records (SEC).
+
+**Down to the primitives (Level-3)**
+
+#### L-PAMiD — primitives
+
+Decomposition of the Fusion module into circuit primitives; parameters only where Qorvo publishes them (package, bands, bus), otherwise role only.
+
+- RF switch matrix (SPnT mux/demux): distribution and antenna switches route PA/LNA paths to antenna/AUX ports; Ron/Coff not published for QM77048.
+
+- BAW resonator ladder: series/shunt BAW resonators as multiplex/duplexer filters; resonator count and Q not published.
+
+- PA gain stages with bias control: GaAs PA paths with APT/ET supply interface and MIPI mode states; stage count/PAE not published.
+
+- LNA bank with gain/bypass mux: integrated MB/HB LNAs, gain programmed via MIPI; NF/gain values not in sources read.
+
+- Directional coupler: samples forward power for modem closed-loop control (Fusion family description); coupling factor not published.
+
+- MIPI RFFE register file + decoder: V3.0 register state for band/LNA/switch selection decoded to bias/switch drives; register map not public.
+
+- Supply modulator interface: VCC driven by APT/ET from PMIC; module presents tracked load. Abs-max VCC 5.5 V operating (preliminary datasheet).
+
+- MicroShield shielding + matching: integrated RF shielding per Fusion20 module plus laminate matching to 50 ohm ports; shield construction not published.
+
+Primitives are analogue/RF except the RFFE controller; unpublished parameters are named as such per the fact standard.
+
+#### DW3000 + GaN power — primitives
+
+Digital/mixed-signal primitives in the UWB transceiver, plus the GaN power primitive family where counters/FSMs and HEMT cells actually live.
+
+- IR-UWB pulse TX / coherent RX front end: analogue front end emitting/correlating 6.5-8 GHz UWB pulses on ch5/ch9; ADC/correlator parameters not published.
+
+- Timestamp capture registers: first-path arrival timestamps for TWR/TDoA; resolution not published in sources read.
+
+- AES-256 hardware engine: encrypts/authenticates STS secure ranging; key handling via host/SPI, internals not published.
+
+- MAC assist FSM: frame filtering, ACK and ranging-exchange timing in digital back end; state machine not published.
+
+- SPI slave + register file: host interface to 38 MHz, configuration/status registers; QFN40/WLCSP52 packages published.
+
+- GaN HEMT power cell array: QGaN25 0.25 um GaN-on-SiC cells paralleled to 15-100 W class discretes; 6 W/mm at 10 GHz brochure claim.
+
+- Beamformer phase/gain control: Anokiwave silicon beamformers set per-element phase/attenuation for phased arrays; channel counts part-specific, not claimed here.
+
+- Programmable PMIC control loop: Active-Semi programmable analog regulation/motor control generating tracked supplies; loop parameters part-specific.
+
+UWB primitives are mixed-signal CMOS; GaN primitives are power HEMTs. Numbers only where published.
+
+**Down to the gates (Level-4)**
+
+#### L-PAMiD — gates
+
+Gate-level decomposition applies only to the MIPI RFFE controller/bias logic; the RF path does not decompose into logic gates and is labelled as such.
+
+- RFFE bus receiver: textbook-standard: CMOS input buffer + synchroniser flip-flops sampling RFFE clock/data; Qorvo does not publish controller netlist.
+
+- Register file: textbook-standard: D flip-flops (two cross-coupled latch stages, ~20-28 transistors each) holding band/mode state, address decoder NAND/NOR tree.
+
+- State decoder / FSM: textbook-standard: combinational NAND/NOR/INV logic mapping register state to switch/bias enables with TX-collision interlocks.
+
+- Level shifters: textbook-standard: cross-coupled PMOS latch shifters from logic IO to switch/bias drive voltages.
+
+- RF switch FET stack: not logic gates: stacked FETs whose gate bias sets Ron/Coff; stack height for QM77048 not published.
+
+- GaAs PA stage: not logic gates: GaAs HBT/FET gain stages under APT/ET supply; device sizes/stage count not published.
+
+- BAW resonator: not gates/transistors: piezoelectric film between electrodes over acoustic mirror; atom is the acoustic mode.
+
+- Coupler / matching / shield: not gates: coupled lines, lumped/distributed LC and MicroShield metalwork on laminate; values not published.
+
+Textbook-standard label on every digital cell; no gate count or node claimed for Qorvo's actual controller.
+
+#### DW3000 + GaN — gates
+
+CMOS digital back end decomposes to standard cells (textbook-standard); GaN HEMT and UWB analogue front end stop at device physics.
+
+- SPI shift-register FIFO: textbook-standard: DFF chain shifting host commands at to 38 MHz, address comparator XOR+AND tree.
+
+- AES round datapath: textbook-standard: S-box XOR/AND logic and MixColumns GF(2^8) XOR networks sequenced by FSM; Qorvo implementation unpublished.
+
+- Timestamp counter: textbook-standard: synchronous counter (DFF + XOR/AND increment) captured on first-path detect; width/LSB not published.
+
+- MAC FSM: textbook-standard: state registers + NAND/NOR next-state logic for frame/ACK/ranging sequencing.
+
+- Correlator / matched filter: textbook-standard form: multiplier/adder tree or 1-bit XOR+popcount tree; DW3000 architecture not published, not claimed.
+
+- PLL / clock generation: textbook-standard: phase detector (two DFF + AND reset), charge pump, divider counters; module integrates clock circuitry (DWM3000).
+
+- GaN HEMT cell: not logic gates: AlGaN/GaN heterostructure channel on SiC substrate; gate length 0.25 um for QGaN25 published, cell layout not.
+
+- Beamformer phase shifter: textbook-standard form: switched delay lines / vector modulator with DAC-controlled I/Q weights; Anokiwave internals not published here.
+
+Generic constructions labelled textbook-standard, never as Qorvo chip facts; acoustic/GaN devices stop at device physics.
+
+**Key numbers**
+
+- Formed Jan 1, 2015: RFMD (1991) + TriQuint (1985) merger of equals, HQ Greensboro NC, Nasdaq QRVO; Skyworks combination completed Oct 5, 2026
+
+- FY2026 revenue USD 3,678.5M (ended Mar 28, 2026), -1.1% YoY; FY2025 USD 3,719.0M; operating income FY2026 USD 411.4M; net income USD 339M
+
+- FY2026 segments: ACG about USD 2,551M, HPA USD 705.7M, CSG USD 421.7M; Apple about 50%, Samsung about 10% of revenue
+
+- QM77048 MHB L-PAMiD: bands 1/3/4/7/32/34/39/40/41 + NR n1/n3/n4/n7/n40/n41/n66, MIPI RFFE V3.0, APT/ET, 62-pin 6.5x8.6x0.8 mm
+
+- RF Fusion QM77031 (2018): three PAs + BAW filters/duplexers + multiplexer, bands 1/2/3/4/7/34/39/40/41, PC2 HPUE on B41, 6.5x8.6 mm
+
+- NoDrift SAW/BAW temperature drift 0 +/-2 ppm/C vs standard SAW -35 to -45 ppm/C and standard FBAR -22 to -31 ppm/C (TriQuint 2014)
+
+- DW3000 UWB: IEEE 802.15.4-2015/802.15.4z BPRF, ch 5 6489.6 MHz / ch 9 7987.2 MHz, 850 kbps/6.8 Mbps, AES-256 HW, SPI to 38 MHz, QFN40 5x5 mm
+
+- QGaN25: 0.25 um GaN on SiC, Vd to 40 V (HV 48 V), DC-18 GHz, PAE >60% at 10 GHz, 6 W/mm at 10 GHz (defence brochure)
+
+- QPF5012 X-band T/R module: 8.5-10.5 GHz, 10 W saturated, 42% PAE, 2.1 dB NF, 7x5 mm (vendor; 40% PAE in distributor article)
+
+- Acquisitions: Active-Semi May 6, 2019 USD 307.9M; Cavendish Oct 4, 2019 USD 198.4M; Decawave Feb 21, 2020 USD 374.7M; SiC power divested Jan 2025
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) RF Fusion integration — BAW multiplexing plus GaAs PA plus shielding as two placements, band table as register state; (2) temperature-compensated acoustic filters (NoDrift 0 +/-2 ppm/C) making crowded-spectrum guard bands usable; (3) GaN-on-SiC power density with a DoD trusted foundry, from handset-adjacent infrastructure to AESA T/R modules; (4) buying the missing layers — Decawave UWB timestamping, Active-Semi programmable power, Cavendish MEMS tuning, Anokiwave beamforming — rather than building them. Limits: Apple about 50% of FY2026 revenue and ACG mix shift to lower RF content drove revenue decline; BAW capacity is capital-heavy and band-specific; module internals (PAE/NF/isolation/resonator counts) unpublished; SiC power exit (Jan 2025) narrowed the power story; independence ended Oct 2026 — portfolio rationalisation against Skyworks' overlapping front ends is now the open question. Lineage: RFMD GaAs PAs (1991) + TriQuint GaAs/BAW/defence (1985) -> Qorvo (2015) -> RF Fusion/Fusion20 -> Active-Semi/Cavendish/Custom MMIC/Decawave (2019-20) -> UnitedSiC then SiC divestiture (2021-25) -> Skyworks combination (2026).
+
+**Honesty / disputes**
+
+Honesty notes: formed Jan 1, 2015 (8-K effective date) vs announced Jan 2, 2015 — both kept, dated. QM77048 datasheet read is preliminary (FOR NEGOTIATIONS ONLY, LIMITS ARE NOT FINAL) — values labelled preliminary. QPF5012 PAE 42% (Qorvo release via Microwave Journal) vs 40% typical at 20 dBm input pulsed (DigiKey article) — disputed, conditions differ. QPD1000 headline 15 W P3dB vs feature list output power 24 W and load-pull tables near 43.8 dBm — disputed/condition-dependent, entry uses 15 W class. Decawave price USD 374.7M (SEC) vs about USD 400M estimated (secondary) — SEC figure used. FY2026 segment split from secondary summary of the 10-K, recorded as such. No PAE/NF/isolation/Q claimed where Qorvo does not publish them.
+
+**Fact records**
+
+68 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 54, 'unverifiable': 11}); primary sources: Qorvo 2015 merger 8-K/release, FY2025 10-K MD&A, FY2026 10-K filing summary, QM77048 preliminary datasheet, RF Fusion/Fusion20 releases, TriQuint NoDrift article, DW3000/DWM3000 datasheets, QPD1000/TGF2023-2-20 datasheets, GaN defence brochure, QPF5012 release, acquisition 10-Q.
+
+### Cirrus Logic — Audio Codecs, Smart Boosted Amplifiers and Haptics Drivers (founded 1984; FY2026 revenue USD 1,997.4 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Cirrus Logic, Inc. (Nasdaq: CRUS), headquartered in Austin, Texas and founded in 1984, is a fabless low-power, high-precision mixed-signal house whose fiscal 2026 (ended March 28, 2026) revenue was USD 1,997.4 million, reported by product line as Audio (USD 1,159.9 million) and High-Performance Mixed-Signal, HPMS (USD 837.4 million). Architecturally it owns the analogue edges of the phone and PC: smart codecs (CS47L35: three DSP cores, 450 MIPS, 24-bit hub codec; CS42L43/B SmartHIFI SoundWire codec for PCs), smart boosted amplifiers (CS35L45 mobile: mono 6.8 W Class D plus digitally controlled Class H boost to 15 V with speaker-protection and battery-management DSP; CS35L56 for laptops), haptics drivers (CS40L26/27R: Halo Core DSP, waveform memory, sensor-less velocity control of an LRA, Class H boost to 11 V), plus camera controllers, battery/power ICs, standalone ADCs/DACs/DSPs and SoundClear software. The 2014 Wolfson Microelectronics acquisition brought the Edinburgh audio-DSP lineage behind the smart-codec family. The through-line is closed-loop control of a physical transducer — speaker, headphone, microphone array or linear resonant actuator — from a chip that senses voltage, current and motion proxies and spends battery only when the signal demands it.
+
+Why it matters: Cirrus is the clearest example in the zoo of architecture as control theory applied to transducers. A phone speaker is a 1 cm diaphragm that must sound like a portable speaker without tearing itself or browning out the battery; a haptic LRA must start, stop and brake in milliseconds at a resonance that drifts with temperature and grip. Cirrus answers both with the same grammar — boost the supply only as far as the waveform needs (Class H tracking), sense the load electrically instead of adding a motion sensor, and run a DSP model of the physics fast enough to intervene sample by sample. That grammar, plus extreme customer concentration (Apple about 91% of FY2026 sales per the 10-K reporting), is the business and the architecture in one.
+
+**Building blocks**
+
+- Smart codec / audio hub: Mic ADCs, headphone DAC/driver, digital routing and mixing with SRCs, FLL clocking; CS47L35 hub, CS42L43B SoundWire PC codec.
+
+- Programmable audio DSP: CS47L35 three cores at 450 MIPS/450 MMAC with 672 kB memory: multimic NR, AEC, trigger word, speaker protection, SoundClear.
+
+- Smart boosted amplifier: Class D stage + digitally controlled Class H tracking boost; CS35L45 6.8 W into 8 ohm, boost to 15 V, V/I sensing.
+
+- Protection and battery firmware: Excursion/thermal speaker model plus look-ahead adaptive battery management; loudness without damage or brownout.
+
+- SoundWire / SDCA interface: MIPI SoundWire 1.2-1.3 audio+control, SDCA/ACX integration, bridge to SPI/I2S companion amps and DSPs.
+
+- Haptics driver (SVC): CS40L26 Halo Core DSP, waveform memory, sensor-less velocity control of LRA, Class H boost to 11 V, I2S audio-to-haptics.
+
+- HPMS power and camera: Camera controllers, battery/power ICs and switched-capacitor conversion (CP9314) reusing the mixed-signal toolkit.
+
+- Software and tuning: SoundClear algorithms, WISCE tools, per-device acoustic calibration; the tuned system is the product.
+
+**The piece that makes it special**
+
+The piece that makes Cirrus special is closing the loop around a physical transducer with no extra sensor: the amplifier estimates speaker excursion and temperature from its own voltage/current sense and pre-positions a Class H boost rail; the haptics driver estimates LRA velocity from back-EMF and servos startup, amplitude and braking. Codec, amp and haptics are one control architecture instantiated at three transducers, which is why a codec company could take haptics and camera/power sockets with the same team.
+
+**The architecture**
+
+The mechanism is sense, model, boost, drive — repeated at audio and haptic rates. Capture: microphone ADCs (CS47L35 up to six analogue or four digital mics) feed DSP cores for beamforming, noise reduction and AEC while FLLs derive clean clocks from almost any reference. Playback: the codec routes PCM over SoundWire/I2S/TDM to one smart amp per speaker; each amp's DSP predicts excursion and temperature, sets the Class H boost voltage ahead of peaks, and limits battery current before the rail sags. Headphones get a Class H headphone amp whose supply tracks the signal (CS42L43B). Haptics: a trigger or I2S stream starts a stored or synthesised waveform; sensor-less velocity control estimates LRA velocity from drive voltage/current (back-EMF) and servos amplitude and braking, with the boost rail raised to 11 V for fast startup. Power ICs and camera controllers reuse the same low-power mixed-signal process discipline in HPMS.
+
+**How work flows through it**
+
+- Capture: Mic array ADCs digitise voice; DSP cores run multimic noise reduction, AEC and trigger-word detection at low power.
+
+- Route: Codec mixing/routing engine and SRCs send PCM over SoundWire/I2S/TDM to headphone path and per-speaker smart amps.
+
+- Predict: Amp DSP models excursion, temperature and battery impedance ahead of the waveform; sets boost voltage and gain limits.
+
+- Boost: Class H converter raises the rail only as far as peaks require (to 15 V mobile, notebook rail on PC); Class D stage drives the speaker.
+
+- Sense: Voltage/current feedback updates the speaker and battery models sample by sample; protection intervenes before limits.
+
+- Feel: Haptics trigger starts stored/streamed waveform; SVC servos LRA velocity with 11 V boost for crisp start, texture and braking.
+
+**Inside the signature blocks (Level-2)**
+
+#### CS35L45 smart boosted amplifier
+
+**Internal organisation:** Mono Class D output stage with Y-bridge driver; digitally controlled Class H inductive boost converter (battery 2.5-5.5 V in, up to 15 V amp supply); integrated DSP running speaker protection, EQ/compression/psychoacoustics and adaptive battery management; voltage/current sensing of speaker and battery; I2S/TDM/PDM audio, SoundWire/SPI/I2C control; 36-ball WLCSP, 6.5 mm2.
+
+**Trace:** one bass transient in stereo speaker playback at high volume on a partly discharged battery. Look ahead: DSP sees the peak in the PCM stream, predicts excursion and battery current, pre-raises the Class H boost toward 15 V. Drive: Class D stage delivers up to 6.8 W into 8 ohm at 1% THD+N; Y-bridge keeps receiver/speaker-mode efficiency. Sense: Speaker V/I feedback updates excursion and thermal estimates; battery V/I monitoring watches rail sag. Limit: If excursion, temperature or battery current approach limits, gain/compression trims the peak inaudibly instead of clipping. Idle: Between peaks boost tracks down; idle noise 5 uV and idle power 0.043 mW keep hiss and drain negligible.
+
+**Bottleneck relieved / created:** Relieves the battery-voltage ceiling on loudness and the speaker-damage ceiling on excursion, letting a micro-speaker play roughly 30% louder peak than the prior generation per Cirrus. Creates a new bottleneck: firmware tuning per speaker/battery/enclosure and battery peak-current capability — the amp can demand current the cell must actually supply.
+
+**Governing numbers:** 6.8 W @ 1% THD+N into 8 ohm (7 W capability in launch release); boost to 15 V; -79 dB THD+N @ 1 W; 5 uV idle noise; 0.043 mW idle; sample rates 8-192 kHz; 36-ball WLCSP 6.5 mm2; -40 to +85 C. DSP MIPS, boost switching frequency and sense ADC resolution are not published on the product page.
+
+**Sources:** Cirrus CS35L45 product page and Mar 24, 2021 launch release, read live.
+
+#### CS40L26 haptics driver with sensor-less velocity control
+
+**Internal organisation:** Halo Core DSP with waveform ROM/RAM (18 Kb storage class per product bulletin) and runtime waveform generation; sensor-less velocity control (SVC) estimating LRA velocity from electrical drive (IMON/VMON) with no motion sensor; Class D haptic amplifier with Class H digital boost to 11 V, 2 MHz switching per bulletin; I2C/SPI control, GPIO triggers, I2S audio-to-haptics streaming; 30-ball WLCSP.
+
+**Trace:** one HD haptic click synchronised to a game event, then braking to silence. Trigger: GPIO/I2C trigger or I2S stream wakes the part from hibernate (5 ms class wake per bulletin); DSP loads the waveform. Boost: Class H converter raises amp supply toward 11 V for fast LRA startup against its spring-mass resonance. Servo: SVC senses load condition via current/voltage monitoring, estimates velocity, widens effective LRA bandwidth and holds acceleration consistent across temperature and grip. Texture: Runtime-generated or audio-coupled waveform shapes the effect; closed loop tracks the commanded envelope. Brake: Drive phase reverses to actively brake the mass; protection watches thermal, short-circuit and battery brownout.
+
+**Bottleneck relieved / created:** Relieves open-loop LRA inconsistency — resonance drift made identical clicks feel different — and the voltage ceiling on startup/braking speed. Creates dependence on per-actuator characterisation and on DSP firmware; a mistuned model feels worse than open loop.
+
+**Governing numbers:** Boost to 11 V; 5.3 W output class and 30-ball WLCSP per consumer portfolio table; DSP 130 MHz class and 18 Kb storage per product bulletin; wake from hibernate 5 ms class. SVC loop rate, sense resolution and waveform RAM exact size are not published in the sources read.
+
+**Sources:** Cirrus consumer portfolio haptics table and CS40L26/CS40L26B product bulletin (Nov 2021), read live.
+
+**Down to the primitives (Level-3)**
+
+#### CS35L45 — primitives
+
+Decomposition of the smart amp into circuit primitives; parameters only where Cirrus publishes them, otherwise role only.
+
+- Class D PWM modulator + gate drivers: turns PCM into a switching waveform for the Y-bridge output FETs; PWM rate not published.
+
+- Class H boost converter (inductor, FETs, digital loop): tracks required rail up to 15 V from 2.5-5.5 V battery; switching frequency not published for CS35L45.
+
+- Voltage/current sense ADCs: sample speaker and battery V/I for excursion, thermal and brownout models; resolution/rate not published.
+
+- DSP MAC array + program/data SRAM: runs protection, EQ, compression and battery firmware; MIPS and memory size not published for this part.
+
+- Sample-rate converter / interpolation filters: bridges 8-192 kHz input rates to the amp internal rate; filter structure not published.
+
+- FIFO / stream buffers (I2S/TDM/SoundWire): absorb host jitter and give the look-ahead window for boost pre-positioning; depth not published.
+
+- Comparators and protection FSM: over-current, over-temperature and brownout trips sequence mute/restart; thresholds not published.
+
+- Register file / control interface: SoundWire/SPI/I2C register map configures gain, boost, protection and tuning coefficients.
+
+Analogue power primitives (boost FETs, output bridge, sense front end) dominate area; digital primitives are textbook-standard and labelled as such at Level-4.
+
+#### CS40L26 — primitives
+
+Decomposition of the haptics driver into circuit primitives; parameters only where Cirrus publishes them.
+
+- Halo Core DSP (MAC, ALU, instruction SRAM): executes SVC, waveform synthesis and audio-to-haptics at 130 MHz class per bulletin.
+
+- Waveform ROM/RAM: stores haptic effects (18 Kb storage class) for low-latency trigger without host streaming.
+
+- IMON/VMON sense ADCs: measure drive current/voltage so SVC can estimate LRA velocity sensor-lessly; resolution not published.
+
+- Class H boost converter: 2 MHz switching class per bulletin, programmable output to 11 V for startup/braking headroom.
+
+- Class D haptic amplifier bridge: drives LRA/VCM load both polarities for drive and active braking; 5.3 W output class.
+
+- I2S/TDM stream FIFO: buffers audio-coupled haptics stream into the DSP; depth not published.
+
+- GPIO trigger + wake FSM: always-on trigger path wakes from hibernate in 5 ms class with waveform retained.
+
+- Protection comparators / brownout engine: thermal, short-circuit and battery-rail brownout protection sequence the driver safely.
+
+The LRA itself is an external electromechanical load, not silicon; primitives above are the driver side only.
+
+**Down to the gates (Level-4)**
+
+#### CS35L45 — gates
+
+Gate/transistor decomposition; generic textbook-standard constructions labelled as such, analogue power devices are not gate-decomposable.
+
+- Class D bridge FETs (textbook-standard): power MOSFET half-bridges with gate-driver level shifters; on-resistance sets efficiency, not logic gates.
+
+- Boost FETs + synchronous rectifier (textbook-standard): switching power transistors and current-sense comparator; inductor and caps are external/board components.
+
+- PWM comparator + counter (textbook-standard): counter/comparator or sigma-delta modulator built from adders, registers (DFF approx. 20-28 transistors each) and NAND/NOR logic.
+
+- Sense ADC (textbook-standard): sigma-delta or SAR converter: integrator/comparator plus decimation FIR of adders and registers; exact topology unpublished.
+
+- DSP datapath (textbook-standard): multiplier array (AND partial products, adder tree of full adders = XOR/AND/OR), accumulator registers, SRAM banks of 6T cells with row decoders and sense amps.
+
+- Stream FIFO (textbook-standard): register/SRAM array plus read/write pointer counters and full/empty comparators.
+
+- Protection FSM (textbook-standard): state registers plus next-state NAND/NOR combinational logic; analogue comparators are differential pairs, not gates.
+
+- Control registers (textbook-standard): D flip-flops (two cross-coupled latch stages) behind an I2C/SPI/SoundWire serial interface FSM.
+
+No gate-level detail is published by Cirrus for CS35L45; all constructions above are generic textbook-standard, not chip facts.
+
+#### CS40L26 — gates
+
+Gate/transistor decomposition; generic textbook-standard constructions labelled as such.
+
+- Halo Core DSP logic (textbook-standard): standard-cell ALU/MAC: full adders (two half adders = XOR/AND/OR), multiplier AND-array plus adder tree, pipeline registers.
+
+- Waveform ROM/RAM (textbook-standard): ROM as programmed transistor array; SRAM as 6T cells with decoder, column muxes (transmission gates, 2 transistors per leg) and sense amplifiers.
+
+- Sense ADCs (textbook-standard): comparator-based converter front end (differential pair + latch) feeding digital decimation logic.
+
+- Boost converter switches (textbook-standard): power FETs with digital PWM control loop of counters, comparators and an FSM; 2 MHz class switching per bulletin.
+
+- Haptic bridge FETs (textbook-standard): Class D output transistors sized for 11 V rail and ampere-class peaks; analogue devices, not logic.
+
+- I2S FIFO (textbook-standard): SRAM/register array with pointer counters and full/empty comparators.
+
+- Wake/trigger FSM (textbook-standard): always-on latch/register state plus combinational next-state logic in the retention domain.
+
+- Protection comparators (textbook-standard): analogue differential-pair comparators with digital blanking/debounce counters.
+
+No gate-level detail is published by Cirrus for CS40L26; constructions are generic textbook-standard, and the LRA load is electromechanical.
+
+**Key numbers**
+
+- Founded 1984, HQ Austin, Texas, Nasdaq CRUS, fabless; Wolfson Microelectronics acquired Aug 21, 2014 (enterprise value about GBP 283M / USD 469M)
+
+- FY2026 revenue USD 1,997.4M (ended Mar 28, 2026), +5% YoY; Audio USD 1,159.9M, HPMS USD 837.4M; net income USD 414.4M
+
+- Apple about 91% of FY2026 net sales (10-K reporting); employees 1,815+ and 4,480+ patents per company overview
+
+- CS35L45: mono 6.8 W @ 1% THD+N into 8 ohm, Class H boost to 15 V, 5 uV idle noise, 0.043 mW idle, 36-ball WLCSP 6.5 mm2, 55 nm class process per product bulletin
+
+- CS35L56 (PC): 55 nm, 34-pin QFN, onboard DSP + sensing + notebook battery boost; paired with CS42L43 SoundWire v1.2 codec
+
+- CS47L35: 3 DSP cores, 450 MIPS / 450 MMAC, 672 kB memory, 4 ADCs / 3 DACs, 122 dB SNR headphone playback, up to 6 analogue or 4 digital mics, 101-ball WLCSP
+
+- CS42L43B: SoundWire 1.3, 114 dB headphone dynamic range, 2x33.7 mW into 30 ohm, stereo 2 W Class D BTL speaker driver, 70-ball WLCSP / 88-pin QFN
+
+- CS40L26/27R haptics: DSP + waveform memory, boost to 11 V, 5.3 W output class, 30-ball WLCSP, SPI/I2C plus I2S streaming
+
+- More than five billion amplifiers shipped (2023 PC release); in five of top 10 smartphone makers and four of top five PC OEMs at that date
+
+- Sample rates 8-192 kHz across codec/amp families; FLL reference clocks down to 32 kHz on CS47L35
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: Class H tracking boost married to a physics-model DSP; sensor-less closed-loop control of speakers and LRAs; codec-amp-haptics as one mixed-signal platform; SoundWire/SDCA system integration with firmware and tuning as part of the chip. Limits: extreme customer concentration (Apple about 91% of FY2026 sales) makes the architecture hostage to one buyer's socket decisions; performance claims are system-tuned, so headline watts do not transfer between enclosures; internals (DSP size, sense resolution, loop rates) are largely unpublished. Lineage: PC audio converters in the 1980s-90s, Wolfson (Edinburgh) smart codecs from 2014, boosted amps through CS35L41/CS35L45 to PC CS35L56, haptics from CS40L25 to CS40L26/27R and automotive CS40L5x. One-line summary: Cirrus sells closed-loop control of transducers — boost, sense, model, drive — as codecs, smart amps and haptics drivers.
+
+**Honesty / disputes**
+
+Disputed, not silently resolved: CS35L45 output 6.8 W @ 1% THD+N (product page) vs 7 W capability (launch release); CS47L35 mic SNR 100 dB (feature list) vs 101 dB ADC dynamic range (parametric table/datasheet); FY2026 revenue USD 2.0B rounded vs USD 1,997.4M exact. Unverifiable from primary sources read: Patil Systems 1981 origin, Apple share beyond 10-K reporting summary, DSP MIPS/memory and sense-ADC parameters for CS35L45/CS40L26, process node for CS47L35/CS40L26, die sizes and gate structure. Employee count 1,815+ is the current overview page; earlier presentations differ.
+
+**Fact records**
+
+64 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 54, 'unverifiable': 7}); primary sources: Cirrus company overview, CS35L45/CS47L35/CS42L43B product pages, CS35L45 and PC launch releases, Wolfson SEC filing, FY2026 results release, consumer portfolio and CS40L26 bulletin, all read live.
+
+### Synaptics — Touch, Display Drivers/TDDI, Fingerprint and Astra Edge-AI SoCs (founded 1986; FY2026 revenue USD 1,197.2 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Synaptics Incorporated (Nasdaq: SYNA), headquartered in San Jose, California and founded in 1986 by Carver Mead and Federico Faggin, is a fabless human-interface and edge-AI house whose fiscal 2026 (ended June 27, 2026) net revenue was USD 1,197.2 million, split Enterprise and Automotive USD 641.1 million, Core IoT USD 389.7 million and Mobile USD 166.4 million. Architecturally it owns the surfaces where people touch machines: ClearPad capacitive touch controllers and TouchPads, ClearView display driver ICs (DDICs), TouchView touch-and-display driver integration (TDDI, pioneered in mobile ClearPad 4191/4291 and 4300, retained in automotive TD7800), Natural ID and Clear ID fingerprint sensors (FS9500 optical in-display), DisplayLink video-over-USB dock SoCs (DL-7400), Broadcom-lineage Wi-Fi/Bluetooth combo chips (SYN43711), and the Astra edge-AI compute line (SL1680 quad Cortex-A73 plus 7.9+ TOPS NPU; SR100 Cortex-M55/Ethos-U55 MCUs; SR80 audio AI MCUs; SRW1500 Wi-Fi 7 MCU). On June 25, 2026 onsemi agreed to acquire Synaptics, first all-stock at about USD 7 billion enterprise value, amended October 1, 2026 to USD 123 per share in cash, about USD 5.7 billion, expected to close by mid-2027. The through-line, from 1986 neural-network pattern recognition to Astra, is sensing a messy analogue world — finger capacitance, fingerprint ridges, voice, radio channel state — and turning it into clean digital intent on-chip.
+
+Why it matters: Synaptics is the zoo's clearest case of integration as the architecture. A touchscreen is two chips fighting over the same electrodes — the display driver injects noise exactly where the touch controller listens — so merging them (TDDI) and synchronising sense windows to display blanking (TDsync) is worth more than either block alone; the same logic puts the fingerprint sensor under the OLED and lets the display illuminate the finger. The second lesson is reinvention by acquisition: Renesas SP Drivers (2014) bought DDIC depth, Validity (2013) fingerprint, Conexant and Marvell multimedia (2017) voice/video, Broadcom wireless IoT and DisplayLink (2020) connectivity and docks, DSP Group (2021) voice/ULE — then the mobile LCD TDDI business bought for USD 475 million was divested in 2020 for USD 120 million plus inventory when it commoditised, while automotive TDDI was retained. Astra closes the founding loop: a 1986 neural-network company shipping NPUs at every power tier, now being bought by onsemi for physical AI.
+
+**Building blocks**
+
+- ClearPad capacitive touch: Electrode drive/sense, noise rejection, ten-finger tracking, glove/moisture/pen, wake gestures; TouchPad lineage to 1995.
+
+- ClearView display drivers: Source/gate DDICs with gamma, LACO/LAACO, sunlight readability, one-billion colours; R6A354 auto, R66455/R66451 OLED.
+
+- TouchView TDDI: Single-die touch+display, TDsync sense/display synchronisation, in-cell panels; mobile 4191/4291/4300, automotive TD7800.
+
+- Natural ID / Clear ID fingerprint: Capacitive VFS6100 swipe and optical FS9500 in-display; SentryPoint matcher, PurePrint anti-spoof, SecureLink crypto.
+
+- Astra SL edge-AI SoCs: SL1680 quad A73 2.1 GHz, 7.9+ TOPS NPU, GE9920 GPU, ISP, 4K decode, LPDDR4x-3733; SL1640/SL1620 below.
+
+- Astra SR adaptive MCUs: SR100 M55/Ethos-U55 100 GOPS with M4 micro-NPU and AON tiers; SR80 audio AI; SRW1500 Wi-Fi 7 MCU.
+
+- Wireless connectivity: SYN43711 Wi-Fi 6E/BT 5.3 600 Mbps, CSI Wi-Fi Sensing, Smart Co-Ex; SYN438x Triple Combo with 802.15.4.
+
+- DisplayLink video + software: DL-7400 USB dock SoC quad 4K120/dual 8K60, 2.5G Ethernet; Design/Image Studio, Astra SDK and SyNAP toolkit.
+
+**The piece that makes it special**
+
+The piece that makes Synaptics special is co-designing the sensor and the thing that interferes with it. TDDI puts touch sensing and display driving on one die so sensing can be synchronised to display-quiet intervals (TDsync) instead of filtering display noise after the fact; Clear ID puts the fingerprint imager under the OLED and uses the display itself as the illuminator; Wi-Fi Sensing reuses the radio channel estimate as a presence sensor; Astra SR100 tiers inference so an always-on detector, not the big NPU, pays the standby power. Every product is the same move: find the hostile or idle resource already in the system and make it do the sensing.
+
+**The architecture**
+
+The mechanism is sense, synchronise, infer, drive. Touch: the controller scans mutual/self-capacitance electrodes, subtracts display-noise baselines, and reports finger centroids, gestures and wake events; in TDDI the same die schedules touch sensing in display-quiet intervals (TDsync) and drives source lines with gamma-corrected, locally contrast-optimised pixel data. Fingerprint: capacitive Natural ID images ridge capacitance directly, while Clear ID FS9500 uses OLED light reflected between pixels onto a CMOS sensor, then Quantum Matcher/PurePrint matching and anti-spoof run before a SecureLink-encrypted verdict leaves the sensor. Edge AI: Astra SL1680 pipelines camera ISP, NPU inference (SyNAP/TensorFlow Lite), GPU graphics and 4K decode under Linux/Android; SR100 tiers the same idea down — always-on motion/voice detectors wake a Cortex-M4 micro-NPU domain, which wakes the Cortex-M55/Ethos-U55 performance domain only when context demands. Wireless chips add Wi-Fi Sensing from channel-state information; DisplayLink compresses host framebuffers over USB and re-times them to four DP/HDMI outputs plus Ethernet and audio.
+
+**How work flows through it**
+
+- Sense: Capacitance grid, fingerprint imager, microphone/camera or radio CSI captures a weak analogue signal.
+
+- Synchronise: TDDI schedules touch scans against display drive (TDsync); fingerprint capture is timed to OLED illumination.
+
+- Clean: Baseline subtraction, noise cancellation and image processing reject display, charger, sunlight and motion artefacts.
+
+- Infer: Matcher/anti-spoof, gesture classification or Astra NPU inference turns samples into intent or identity.
+
+- Drive: DDIC source drivers, dock display outputs or host reports deliver pixels, coordinates or a verdict.
+
+- Sleep: Always-on domains (wake gesture, AON sensing, wake-on-finger) hold microwatt state until the next event.
+
+**Inside the signature blocks (Level-2)**
+
+#### Automotive TDDI (TD7800) and the TDDI idea
+
+**Internal organisation:** Single die combining ClearPad capacitive touch controller IP with ClearView-class display driver: source drivers and gate control for a-Si (single/dual/triple gate) and LTPS (3/6 MUX) panels to 17 inches, Ultra HD write; full in-cell touch electrodes shared with the LCD stack; SafeView image processing (LAACO local contrast, SRE sunlight readability with ambient-light gamma, independent white point, one-billion colours); touch features to ten fingers, low-power wake gestures, gloved and moist operation; mobile ancestors ClearPad 4191 (in-cell electrodes), 4291 (hybrid in-cell) and 4300 added ACO/CABC and passive pen. Internal ADC resolution, scan rates, source-driver channel count and process node are not published in the sources read.
+
+**Trace:** one gloved finger tap on a 17-inch automotive centre-stack display in bright sunlight while video plays. Drive: DDIC writes Ultra HD pixel data through source drivers; SafeView applies LAACO/SRE gamma for sunlight readability. Synchronise: TDsync-class scheduling places touch sensing in display-quiet intervals so drive transitions do not masquerade as fingers. Sense: In-cell electrodes measure capacitance change through glove and moisture; baseline tracking rejects panel noise. Classify: Controller resolves up to ten contacts, grip/face suppression class logic and wake gestures; reports coordinates to host. Sleep: Between interactions the touch side drops to low-power wake-gesture scanning while the display path idles.
+
+**Bottleneck relieved / created:** Relieves the two-chip fight: separate touch and display chips share electrodes and a noise environment, so integration cuts BOM, border width and display-induced touch noise, and enables in-cell stacks. Creates a new bottleneck: panel-specific co-design and qualification — the TDDI vendor is bound to panel makers' stacks, and in mobile LCD the integration premium commoditised, which is why Synaptics divested that business in 2020 while keeping automotive TDDI where qualification cycles protect margin.
+
+**Governing numbers:** TD7800: Ultra HD (can write 4K), displays up to 17 in, a-Si and LTPS support, ten fingers; ClearPad 4300: ACO with one-billion colours, CABC, glove/moisture/pen; R6A354 DDIC: HD to Full HD, screens to 15 in or cascaded larger. Touch report rate, sensing SNR, ADC bits, source channels and node are not published in sources read.
+
+**Sources:** Synaptics automotive TDDI release Sep 25, 2018; ClearPad 4300 release Jul 13, 2015; ClearPad 4191/4291 release Mar 2, 2015; R6A354 release Oct 13, 2016, read live.
+
+#### Astra SL1680 edge-AI SoC (with SR100 tiering)
+
+**Internal organisation:** Quad Arm Cortex-A73 to 2.1 GHz (64KB I-cache, 32KB D-cache per core, NEON/VFPU, 1MB shared L2, TrustZone, per-core power gating and DVFS); dedicated NPU to 7.9+ TOPS with SyNAP toolkit optimised for TensorFlow Lite; Imagination PowerVR Series9XE GE9920 GPU (5.6 Gpixel/s, 200 Mpolygon/s, OpenGL ES 3.2, Vulkan 1.1); secure ISP, multi-standard decode AV1/H.265/VP9/H.264 to 2160p60 and H.264 encode; 64/32-bit LPDDR4/LPDDR4x-3733 controller to 4GB with out-of-order issue; eMMC 5.1, GbE, PCIe, USB, MIPI DSI 4-lane 2160p30, HDMI 2.1 2160p60; 250 MHz Cortex-M3 secure CPU, Base Crypto Module, 32 Kbit OTP; 17x17 mm FCBGA. SR100 applies the same platform idea at MCU scale: M55 400 MHz plus Ethos-U55, M4 100 MHz plus proprietary micro-NPU, ULP always-on domain, up to 3008 kB system memory plus 630 kB ULP memory per brief.
+
+**Trace:** one camera frame in a smart display that must detect a person, show UI and stay private on-device. Capture: Secure ISP ingests the sensor stream; frames land in LPDDR4x through the 64-bit controller. Infer: NPU runs the detection network via SyNAP/TensorFlow Lite at up to 7.9+ TOPS; A73 cores handle pre/post-processing. Render: GE9920 GPU composites UI over video; display path outputs HDMI 2.1 or MIPI DSI. Connect: Wireless companion (SYN43711/SRW1500 class) reports only the event, not raw video, preserving privacy and bandwidth. Idle: DVFS and per-core power gating drop unused A73 cores; on SR100 the AON domain alone watches for the next trigger.
+
+**Bottleneck relieved / created:** Relieves cloud latency/privacy and the fixed-function ceiling: CPU, NPU, GPU, ISP and codec on one Linux/Android SoC let multimodal workloads be partitioned by energy per inference. Creates a new bottleneck: memory bandwidth and software maturity — LPDDR4x-3733 must feed ISP, NPU, GPU and 4K decode concurrently, and Astra competes with far larger SoC vendors' ecosystems; NPU internal array size, SRAM and process node are not published in the brief/datasheet excerpts read.
+
+**Governing numbers:** SL1680: A73 quad 2.1 GHz, about 40000 DMIPS, 7.9+ TOPS NPU, GE9920 89.6 16-bit GFLOPS, LPDDR4x-3733, decode 2160p60, HDMI 2.1 2160p60; SL1640 1.6+ TOPS, SL1620 no NPU per launch release. SR100: M55 400 MHz, Ethos-U55 100 GOPS tier, M4 100 MHz. Process node and NPU MAC count unpublished in sources read.
+
+**Sources:** Synaptics Astra launch release Apr 8, 2024; SL1680 product brief PN 190-000416-01 and datasheet PN 505-001413-01; SR100 release Mar 10, 2025 and brief PN 190-000412-01, read live.
+
+**Down to the primitives (Level-3)**
+
+#### TDDI — primitives
+
+Decomposition of the TDDI die into circuit primitives; parameters only where Synaptics publishes them, otherwise role only.
+
+- Capacitive sense front end (AFE + ADC): drives/senses in-cell electrodes and digitises finger capacitance; resolution and scan rate not published.
+
+- Source-driver DACs and output amplifiers: convert pixel data to column voltages with gamma correction; channel count and bits not published for TD7800.
+
+- Gate-driver control / timing controller (TCON): sequences row selection for a-Si/LTPS panels and synchronises touch windows (TDsync).
+
+- Image-processing pipeline (LAACO/SRE/gamma LUTs): per-region contrast, sunlight gamma and white-point correction in the pixel stream; LUT sizes not published.
+
+- Touch DSP / MCU core + SRAM: baseline tracking, centroid extraction, gesture and glove/moisture classification; core type not published.
+
+- Line/frame buffers (SRAM FIFO): absorb host pixel bursts and hold touch frames between scan and report; depth not published.
+
+- Charge pumps / level shifters: generate panel drive voltages above logic supply for gate/source operation; voltages not published.
+
+- Host interface + register file (MIPI/I2C/SPI class): pixel input, touch report output and tuning registers; exact TD7800 interface set not in sources read.
+
+Analogue leaves — electrode array in the panel, source amplifiers, charge pumps — are not digital primitives; the panel itself is external glass, not silicon.
+
+#### SL1680 / SR100 — primitives
+
+Decomposition of the Astra compute dies into circuit primitives; parameters only where Synaptics publishes them.
+
+- Cortex-A73 / M55 / M4 / M3 cores + caches: A73 quad with 64KB I/32KB D and 1MB shared L2 on SL1680; M55+M4+M3-class secure core on SR100/SL1680.
+
+- NPU MAC array + weight/activation SRAM: 7.9+ TOPS SL1680, Ethos-U55 100 GOPS tier SR100, proprietary micro-NPU; MAC count/SRAM unpublished.
+
+- GPU shader array (PowerVR GE9920): graphics and GPGPU compute, 5.6 Gpixel/s; internal cluster count not published in excerpts.
+
+- ISP + video codec pipelines: secure ISP, AV1/H.265/VP9/H.264 decode 2160p60, H.264 encode; line-buffer sizes unpublished.
+
+- DDR controller + PHY (LPDDR4x-3733): 64/32-bit, to 4GB, out-of-order transaction issue to maximise DRAM utilisation.
+
+- NoC / interconnect + QoS arbiters: shares DRAM among CPU, NPU, GPU, ISP and display; topology and widths not published.
+
+- Security block (BCM, OTP, crypto engines): secure boot, 32 Kbit OTP on SL1680; SR100 AES-256/RSA-4096/SHA-512 class per secondary summary.
+
+- Power domains, clock gating, DVFS controllers: per-core power gating on SL1680; SR100 performance/efficiency/AON tiers with clock gating and power switching.
+
+Licensed IP (Arm cores, Ethos-U55, PowerVR) is integrated, not designed in-house; primitives above describe the SoC composition Synaptics publishes.
+
+**Down to the gates (Level-4)**
+
+#### TDDI — gates
+
+Gate/transistor decomposition; generic textbook-standard constructions labelled as such, analogue panel-drive devices are not gate-decomposable.
+
+- Sense AFE (textbook-standard): charge-integrator / switched-capacitor front end with differential-pair amplifiers and comparator/ADC; analogue, not logic gates.
+
+- Source-driver DAC + amp (textbook-standard): resistor-string or segmented DAC feeding a class-AB output amplifier per column; transistor sizing sets drive, not Boolean function.
+
+- TCON / TDsync FSM (textbook-standard): state registers (DFF approx. 20-28 transistors each) plus NAND/NOR next-state logic scheduling drive vs sense windows.
+
+- Gamma/LACO LUT SRAM (textbook-standard): 6T SRAM cells with row decoder (priority-encoder tree), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers.
+
+- Touch DSP datapath (textbook-standard): multiplier AND-array plus adder tree of full adders (two half adders = XOR/AND/OR), accumulator registers, program SRAM.
+
+- Buffers / FIFO (textbook-standard): register/SRAM array plus read/write pointer counters and full/empty comparators.
+
+- Charge pump (textbook-standard): switched-capacitor voltage multiplier: power FET switches and flying capacitors, clocked by an oscillator/divider chain.
+
+- Level shifters (textbook-standard): cross-coupled latch pairs translating logic levels to panel drive voltages; analogue-adjacent devices.
+
+No gate-level detail is published by Synaptics for TD7800; constructions are generic textbook-standard, and the in-cell electrode array is panel glass, not gates.
+
+#### SL1680 / SR100 — gates
+
+Gate/transistor decomposition; generic textbook-standard constructions labelled as such.
+
+- CPU cores (textbook-standard): standard-cell pipelines: ALU full adders, multiplier arrays, register files (multi-port SRAM), cache SRAM banks of 6T cells.
+
+- NPU MAC array (textbook-standard): systolic/grid array of multiply-accumulate cells — AND partial products, adder trees, accumulator registers — beside weight SRAM.
+
+- GPU shaders (textbook-standard): SIMD floating-point lanes of multiplier/adder pipelines with texture-cache SRAM; licensed PowerVR internals unpublished.
+
+- Codec/ISP pipelines (textbook-standard): line buffers (SRAM FIFO), transform/entropy FSMs, comparators and counters clocked per pixel/block.
+
+- DDR PHY (textbook-standard): high-speed IO transistors, DLL/PLL (ring oscillator of inverters), training FSMs; analogue leaves not gate-decomposable.
+
+- NoC arbiters (textbook-standard): crossbar mux trees (transmission-gate or NAND/NOR) with priority-encoder arbiters and credit counters.
+
+- Crypto engines (textbook-standard): AES S-box logic/XOR networks, SHA adder/compressor rounds, RSA modular-multiplier arrays; OTP is fuse/antifuse devices.
+
+- Power/clock control (textbook-standard): always-on retention latches, clock-gating AND/OR cells, isolation cells and level shifters between domains.
+
+No gate-level detail is published by Synaptics for SL1680/SR100; constructions are generic textbook-standard, not chip facts. Fingerprint sensor and touch electrode leaves elsewhere in the portfolio are likewise analogue/sensor devices, not gates.
+
+**Key numbers**
+
+- Founded 1986 by Carver Mead and Federico Faggin, HQ San Jose, Nasdaq SYNA, fabless; first notebook TouchPad dated 1995 by Synaptics (1992 in secondary sources)
+
+- FY2026 revenue USD 1,197.2M (ended Jun 27, 2026), +11% YoY; Enterprise/Automotive USD 641.1M, Core IoT USD 389.7M (+43%), Mobile USD 166.4M; GAAP net loss USD 490.8M incl. USD 425.3M tax valuation allowance
+
+- onsemi acquisition agreed Jun 25, 2026 (all-stock, about USD 7B EV, 1.350x exchange), amended Oct 1, 2026 to USD 123/share cash, about USD 5.7B, close expected by mid-2027
+
+- Renesas SP Drivers acquired 2014 for about JPY 48.5B / USD 475M; mobile LCD TDDI divested Apr 16, 2020 to Hua Capital affiliate for USD 120M plus about USD 19.4M inventory; automotive TDDI retained
+
+- Automotive TD7800 TDDI: single-die touch+display, Ultra HD (4K write), displays to 17 in, a-Si/LTPS, SafeView LAACO/SRE, ten fingers, glove/moisture, AEC-Q100 class positioning
+
+- Clear ID FS9500 (2017): optical in-display fingerprint through OLED and cover glass, SentryPoint Quantum Matcher/PurePrint/SecureLink, claimed twice as fast as 3D facial
+
+- SL1680: quad Cortex-A73 to 2.1 GHz, 64KB I / 32KB D per core, 1MB shared L2, 7.9+ TOPS NPU, PowerVR GE9920, 64-bit LPDDR4x-3733 to 4GB, AV1/H.265/VP9 2160p60 decode, HDMI 2.1
+
+- SR100: Cortex-M55 to 400 MHz + Ethos-U55 (100 GOPS performance tier), Cortex-M4 100 MHz + Synaptics micro-NPU efficiency tier, ULP always-on; SR110/SR105/SR102
+
+- SYN43711: Wi-Fi 6E 1x1 600 Mbps tri-band + Bluetooth 5.3 LE Audio, Wi-Fi Sensing via CSI, Smart Co-Ex; DL-7400: USB3 10 Gbps in, quad 4K120 / dual 8K60, DP 1.4/HDMI 2.0, 2.5G Ethernet
+
+- Acquisitions: Validity 2013 (USD 92.5M + earnout to USD 255M), Conexant 2017 (USD 300M + 726,666 shares), Marvell Multimedia 2017 (USD 95M), Broadcom wireless IoT 2020 (USD 250M), DisplayLink 2020 (USD 305M announced), DSP Group 2021 (about USD 549M at close)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: TDDI integration with TDsync sense/display synchronisation; in-display optical fingerprint using the OLED as illuminator; tiered edge-AI inference (AON detector to micro-NPU to Ethos-U55 to SL-series NPU) matched to power; sensing reuse (Wi-Fi CSI as presence sensor, DisplayLink compression as dock). Limits: integration premiums commoditise (mobile LCD TDDI bought at USD 475M, sold at USD 120M plus inventory); much of Astra is licensed Arm/Imagination IP against larger SoC rivals; GAAP losses and customer/panel-maker dependence persist; internals (nodes, ADC bits, NPU arrays, scan rates) largely unpublished. Lineage: 1986 neural-network founding, TouchPad 1995, IPO 2002, Validity 2013, Renesas SP Drivers 2014, Conexant/Marvell 2017, Broadcom wireless + DisplayLink 2020, DSP Group 2021, Astra 2024, onsemi acquisition agreed 2026 (amended to cash). One-line summary: Synaptics turns touch, display, fingerprint, radio and voice surfaces into on-chip intent — TDDI and Astra are the same integration idea at two ends of the stack.
+
+**Honesty / disputes**
+
+Disputed, not silently resolved: first TouchPad year 1995 (Synaptics timeline) vs 1992 (secondary sources); FY2026 revenue USD 1.2B rounded vs USD 1,197.2M exact table; DSP Group price about USD 549M at close (Synaptics) vs USD 538M in secondary summaries; DisplayLink USD 305M announced vs higher accounting consideration in secondary analyses; SL1680 NPU 7.9 TOPS (launch) vs 7.9+ TOPS (brief/datasheet). Corrected: onsemi deal all-stock about USD 7B (Jun 2026) amended to USD 123/share cash about USD 5.7B (Oct 2026). Unverifiable from primary sources read: employee/patent counts (about 1,700 / 2,344 active via secondary 10-K summaries), iPod click-wheel details, process nodes, die sizes, TDDI ADC/scan parameters, NPU MAC/SRAM sizes.
+
+**Fact records**
+
+67 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 52, 'unverifiable': 9, 'corrected': 1}); primary sources: FY2026 results release, onsemi merger releases (Jun and Oct 2026), Renesas/Validity/Broadcom/DisplayLink SEC exhibits, TDDI/ClearView/Clear ID releases, Astra SL1680/SR100/SR80 briefs and datasheets, SYN43711 and DL-7400 briefs; disputes and unverifiable items listed in entry.
+
+### Rambus — Memory-Interface Chips, HBM/GDDR Controllers and Security IP (founded 1990; FY2025 revenue USD 707.6 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Rambus Inc. (Nasdaq: RMBS), headquartered in San Jose, California and founded in 1990 by Mark Horowitz and Mike Farmwald, is the company that turned the memory interface itself into the product. Fiscal 2025 revenue was USD 707.6 million (product USD 347.8 million, royalties USD 279.4 million, contract and other USD 80.5 million), and Q3 2026 set a quarterly record at USD 218.3 million. Architecturally it sells three things that all sit between a processor and its data: memory-interface chips that live on the module (DDR5 registering clock drivers to RCD06 at 9600 MT/s, MRCD/MDB multiplexing chips for MRDIMM 12800, PMIC5030 and client/SOCAMM2 PMICs, SPD hubs, temperature sensors, client clock drivers); digital controller IP that lives in the SoC (HBM4 at 10 Gbps per pin and HBM4E at 16 Gbps per pin for 4.1 TB/s per device, GDDR7 at 40 Gbps per pin, LPDDR, PCIe 7.0 controllers/retimers/switches with time-division multiplexing, CXL); and security IP (CryptoManager root of trust, now Caliptra-interoperable, DPA side-channel countermeasures from Cryptography Research, inline memory encryption, quantum-safe cores). It deliberately no longer sells PHY IP: the SerDes and memory-interface PHY business was sold to Cadence in September 2023, so Rambus controllers pair with third-party PHYs. The through-line from 1990 RDRAM to HBM4E is unchanged: bandwidth is won at the interface, by clocking, multiplexing and signal integrity, not by widening the DRAM array alone.
+
+Why it matters: every AI system in this zoo is bandwidth-bound at exactly the seams Rambus owns. An HBM4E stack at 4.1 TB/s, an MRDIMM that doubles DIMM bandwidth without faster DRAM, a PCIe 7.0 fabric multiplexing links in time, and a root of trust that decides whether the accelerator may boot at all are the same architectural move at four scales: put intelligence in the interface so the expensive resource (DRAM dies, pins, lanes, trust) is never idle or exposed. Rambus also proves a licensing house can become a chip house: product revenue passed royalties as DDR5 RCD content per server multiplied, while the 2023 PHY sale shows the opposite discipline, exiting the analogue block it could not differentiate and keeping the digital controller.
+
+**Building blocks**
+
+- Registering clock driver (RCD): Buffers command/address/clock on DDR5 RDIMMs; Gen5 8000 MT/s, RCD06 9600 MT/s (+20%). Host drives one load, DRAMs get clean copies.
+
+- MRCD + MDB multiplexing: MRDIMM 12800: one MRCD addresses two ranks on alternate cycles, ten MDBs interleave data; module runs at twice native DRAM rate.
+
+- Module PMIC / SPD / sensors: PMIC5030 server, PMIC5120/5200 client, LPDDR6 SOCAMM2 PMIC; SPD hub identity/telemetry, temperature sensors, sequencing and fault protection.
+
+- Client clock driver (CKD): Clock buffering for DDR5 CUDIMM/CSODIMM; complete JEDEC DDR5/LPDDR5 client chipsets for AI PCs (May 2025).
+
+- HBM4 / HBM4E controller IP: HBM4 to 10 Gbps, 2.56 TB/s/device; HBM4E 16 Gbps/pin, 4.1 TB/s/device, 8 devices over 32 TB/s; third-party PHY, 2.5D/3D.
+
+- GDDR7 / LPDDR controller IP: GDDR7 40 Gbps/pin, 160 GB/s/device, PAM3/NRZ, CRC-retry, RAS parity; LPDDR5T/5X/5 controllers for AI and client SoCs.
+
+- PCIe 7.0 / CXL IP: 128 GT/s controllers (FLIT, FEC, IDE), retimers, switches; May 2026 TDM switch multiplexes endpoints over shared lanes; XpressAGENT debug.
+
+- CryptoManager security IP: Root of trust with secure RISC-V, protected memory, key storage, crypto accelerators; Caliptra-interoperable, DPA countermeasures, IME, quantum-safe.
+
+**The piece that makes it special**
+
+The piece that makes Rambus special is owning the seam rather than either side of it. It makes neither DRAM nor processors, yet an MRDIMM cannot double its bandwidth, an HBM4E stack cannot be scheduled, a PCIe fabric cannot share lanes in time, and an AI SoC cannot prove its identity without interface intelligence of exactly the kind Rambus sells as chips on the module and IP in the SoC. The 2023 PHY sale is the tell: when the analogue PHY stopped being the differentiator, Rambus sold it to Cadence and kept the digital scheduling, multiplexing and security logic where its patents and design wins compound.
+
+**The architecture**
+
+The mechanism is buffer, multiplex, schedule, protect. On the module, the RCD registers command/address so signal integrity survives a fully populated RDIMM at 9600 MT/s, the PMIC converts and sequences low-voltage high-current rails locally instead of across the motherboard, and the SPD hub reports identity and temperature so the host can train and throttle. In MRDIMM the MRCD alternates ranks cycle by cycle while MDBs steer each data beat to or from the correct rank, so two slower ranks present as one faster channel. In the SoC, HBM/GDDR controllers schedule requests across channels and pseudo-channels, manage refresh and RAS, and hand a clean digital interface to someone else's PHY; PCIe switch TDM schedules endpoints onto shared lanes in time slots rather than dedicating fixed bandwidth. Around all of it, CryptoManager provisions keys in manufacturing, measures boot, and countermeasures keep power traces from leaking secrets. Rambus publishes rates and module chip counts but not controller queue depths, scheduler policy, RCD jitter budgets or process nodes in the sources read, so those internals are stated as unpublished rather than invented.
+
+**How work flows through it**
+
+- Configure: SPD hub reports module identity and temperature; host trains the RCD/MRCD chipset and sequences PMIC rails before first access.
+
+- Command: Host issues DDR5 commands; RCD registers and re-drives them to all DRAMs, or MRCD steers alternate cycles to rank A then rank B.
+
+- Data: MDBs interleave the two ranks' data beats into one 12,800 MT/s stream; on HBM, the controller schedules channels/pseudo-channels into the PHY.
+
+- Fabric: PCIe 7.0 switch TDM allocates time slots on shared 128 GT/s lanes so endpoints borrow idle bandwidth instead of owning fixed lanes.
+
+- Protect: CryptoManager provisions keys at manufacture, measures boot, encrypts memory inline and blunts DPA leakage during crypto operations.
+
+- Throttle: Temperature sensors and PMIC telemetry feed host thermal/power policy; refresh and low-power modes trade bandwidth for watts when idle.
+
+**Inside the signature blocks (Level-2)**
+
+#### MRDIMM 12800 multiplexing chipset (MRCD + MDB)
+
+**Internal organisation:** One Multiplexed Registering Clock Driver plus ten Multiplexed Data Buffer chips per module, with PMIC5030, SPD hub and temperature sensors shared with the RDIMM 8000 chipset. The MRCD addresses two ranks of DDR5 DRAM on alternate clock cycles; the MDBs direct the data stream to and from the correct DRAM devices, interleaving the two streams so the host bus runs at twice the native DRAM data rate on the same physical connections as a DDR5 RDIMM. A tall MRDIMM form factor carries four ranks for double the capacity of a dual-rank RDIMM. Internal buffer depths, added latency in cycles, clocking scheme and process node are not published in the sources read.
+
+**Trace:** one cache-line read from an MRDIMM 12800 in an AI server whose DRAM devices natively run at half the module rate. Address: Host drives the read command at 12,800 MT/s module timing; MRCD registers it and steers it to the rank whose turn it is this cycle. Interleave: The next command, one host cycle later, goes to the other rank, so both ranks work in parallel while each sees a legal native-rate command stream. Return: MDBs capture each rank's returning beats and multiplex them back onto the host data bus in order, presenting one continuous fast stream. Power: PMIC5030 supplies the extra logic chips and DRAM at low voltage and high current locally; SPD hub and sensors report module state to the host.
+
+**Bottleneck relieved / created:** Relieves the DRAM device speed wall: module bandwidth doubles without waiting for faster DRAM silicon or more host pins, reusing RDIMM connections. Creates a new bottleneck: ten extra MDB chips plus MRCD add cost, power, board area and a multiplexing latency that latency-sensitive workloads pay on every access, and the host controller must understand MRDIMM rank interleaving, so adoption is gated by CPU platform support rather than module vendors alone.
+
+**Governing numbers:** MRDIMM 12800 at up to 12,800 MT/s, twice native DRAM rate; one MRCD and ten MDB chips per module; tall MRDIMM four ranks, double dual-rank RDIMM capacity; sibling Gen5 RCD RDIMM at 8000 MT/s and RCD06 at 9600 MT/s. Added latency, buffer depths, power per chip and node not published in sources read.
+
+**Sources:** Rambus MRDIMM/RDIMM chipset release Oct 15, 2024; DDR5 9600 RCD06 release Jul 8, 2026; client chipset release May 13, 2025, read live.
+
+#### HBM4E memory controller IP
+
+**Internal organisation:** Digital controller IP for HBM4E stacks, capable of 16 Gbps per pin for 4.1 TB/s throughput to each memory device; eight attached devices give over 32 TB/s aggregate. It pairs with third-party standard or TSV PHY solutions to form a complete subsystem in a 2.5D or 3D package, as part of an AI SoC or a custom base die, a direct consequence of selling the PHY business to Cadence in 2023. Rambus cites over one hundred HBM design wins and advanced reliability features, but queue depths, scheduler policy, channel/pseudo-channel organisation as implemented, ECC scheme details and latency in nanoseconds are not published in the sources read; the predecessor HBM4 controller supports the JEDEC 6.4 Gbps spec and operation to 10 Gbps for 2.56 TB/s per device.
+
+**Trace:** one weight-tile read burst from an HBM4E stack feeding an AI accelerator matmul array. Request: Accelerator queues read requests; controller arbitrates across channels and pseudo-channels to keep every bank group busy without row thrash. Schedule: Commands are issued respecting DRAM timing, refresh obligations and reliability features; read data returns through the third-party PHY. Deliver: Data crosses the 2048-bit-class HBM interface at up to 16 Gbps per pin; eight stacks sustain over 32 TB/s into the SoC fabric. Recover: Link or data errors are detected and corrected or retried per the controller's RAS features; diagnostics expose link health to firmware.
+
+**Bottleneck relieved / created:** Relieves the memory-bandwidth wall that starves AI accelerators, pushing per-device throughput to 4.1 TB/s and letting customers pick any PHY or base-die strategy. Creates a new bottleneck: controller and PHY now come from different vendors, so timing closure, signal integrity and interoperability across the controller-PHY boundary become the customer's integration risk, and 16 Gbps per pin operation is headroom beyond the JEDEC HBM4 rate, so real stacks, packages and thermals decide how much of it is usable.
+
+**Governing numbers:** HBM4E 16 Gbps per pin, 4.1 TB/s per device, over 32 TB/s with eight devices; HBM4 JEDEC 6.4 Gbps, capable to 10 Gbps, 2.56 TB/s per device; over 100 HBM design wins claimed. Queue depths, latency, ECC overhead and node not published in sources read.
+
+**Sources:** Rambus HBM4E controller release 2026; HBM4 controller release 2024; Cadence PHY acquisition releases Jul/Sep 2023, read live.
+
+**Down to the primitives (Level-3)**
+
+#### MRDIMM chipset — primitives
+
+Decomposition of the MRCD/MDB chipset into circuit primitives; parameters only where Rambus publishes them, otherwise role only.
+
+- Command/address register + clock buffer (RCD core): registers host CA and re-drives clean copies to DRAM ranks; jitter and drive parameters not published.
+
+- Rank-steering mux/demux (MRCD): alternates commands between two ranks cycle by cycle; tall MRDIMM extends steering to four ranks.
+
+- Data multiplexers (MDB x10): ten buffers interleave two ranks' data beats onto the host bus and split write data back; buffer depth not published.
+
+- Elastic FIFO / retiming registers: absorb phase offset between host-rate and DRAM-rate domains inside MRCD/MDB; depth not published.
+
+- PLL / DLL clock generation: derives rank clocks from host clock at native DRAM rate; multiplication and jitter not published.
+
+- PMIC buck converters + sequencer FSM: PMIC5030 steps system supply to low-voltage high-current DRAM/logic rails with sequencing and fault protection.
+
+- SPD hub EEPROM + I2C/I3C interface: module identity, configuration and telemetry hub the host reads at boot; capacity not published.
+
+- Temperature sensor + ADC: module thermal telemetry for host throttling; accuracy and count per module not published.
+
+Analogue leaves — clock drivers, PMIC power stages, sensor front ends — are mixed-signal circuits, not digital primitives; DRAM dies themselves are other vendors' silicon.
+
+#### HBM4E controller — primitives
+
+Decomposition of the HBM4E controller IP into circuit primitives; it is licensable digital IP, so primitives are architectural, parameters only where published.
+
+- Request queues (FIFO per channel/pseudo-channel): hold accelerator read/write requests awaiting scheduling; depths not published.
+
+- Bank/row scheduler FSM + arbiter: orders commands to maximise bank parallelism under DRAM timing and refresh constraints; policy not published.
+
+- Address mapper (hash/xor network): spreads addresses across channels, pseudo-channels and banks to avoid hotspots; hash not published.
+
+- Refresh counter + directed-refresh logic: tracks refresh obligations per bank/rank and inserts refresh without starving demand reads.
+
+- ECC encoder/decoder + parity trees: reliability features protect data and stored state; code strength and overhead not published for HBM4E.
+
+- Credit counters / flow control: bound outstanding requests to PHY and fabric capacity so queues never overflow; credit counts not published.
+
+- Clock-domain crossing synchronizers: move requests and data between SoC fabric clock and memory clock domains; ratios are configuration-dependent.
+
+- PHY interface mux/register file (DFI-class): hands timed command/data to the third-party standard or TSV PHY; exact interface parameters are customer-specific.
+
+The PHY, interposer/base-die routing and HBM stack are explicitly not Rambus silicon since the 2023 Cadence sale; controller primitives bottom out at the PHY boundary.
+
+**Down to the gates (Level-4)**
+
+#### MRDIMM chipset — gates
+
+Gate-level decomposition, textbook-standard labelled; Rambus does not publish gate structure for MRCD/MDB, so constructions are generic, not chip facts.
+
+- CA register (textbook-standard): D flip-flops, each two cross-coupled latch stages, roughly 20-28 transistors per flop in a standard-cell library.
+
+- Rank mux (textbook-standard): transmission-gate legs, 2 transistors per input leg, or NAND/NOR tree equivalent for the steering select.
+
+- MDB data mux + FIFO (textbook-standard): mux trees feeding register-array FIFO with pointer counters and full/empty comparators built from XOR/AND gates.
+
+- Clock buffer tree (textbook-standard): inverter chains sized for drive strength; each inverter is one PMOS plus one NMOS transistor.
+
+- PLL (textbook-standard): phase-frequency detector from flip-flops and NAND gates, charge pump and VCO ring of inverters; analogue loop filter off the gate model.
+
+- PMIC sequencer FSM (textbook-standard): state register plus next-state NAND/NOR logic; power stage is MOSFET switches, not logic gates.
+
+- SPD EEPROM (textbook-standard): floating-gate or charge-trap cells with row decoder priority tree and column muxes; cell is not a 6T SRAM cell.
+
+- Sensor ADC (textbook-standard): comparator from differential pair plus latch; conversion logic is counters and SAR register flip-flops.
+
+Analogue leaves — clock drivers, buck power stages, PLL loop, sensor front end — do not decompose to logic gates; transistor counts above are textbook-standard, not Rambus-published.
+
+#### HBM4E controller — gates
+
+Gate-level decomposition, textbook-standard labelled; controller IP is synthesised by customers, so gate structure depends on their library and node.
+
+- Request FIFO (textbook-standard): SRAM bank of 6T cells with row decoder, column muxes and sense amplifiers, or register array with pointer counters.
+
+- Scheduler arbiter (textbook-standard): priority encoder tree and age counters; comparators are XOR gates feeding AND/OR reduction trees.
+
+- Address hash (textbook-standard): XOR gate network, each XOR built from NAND gates or transmission gates in standard cells.
+
+- Refresh counter (textbook-standard): binary counter of D flip-flops with half-adder increment logic, XOR for sum and AND for carry.
+
+- ECC codec (textbook-standard): XOR parity trees for encode, syndrome comparators and correction muxes for decode.
+
+- Credit counter (textbook-standard): up/down counter with full-adder cells, each full adder two half adders of XOR/AND/OR gates.
+
+- Synchronizer (textbook-standard): two or three cascaded D flip-flops per crossing bit to resolve metastability.
+
+- Register file / config (textbook-standard): flip-flop array with decoder priority tree on write and mux tree on read; parity bit per register where RAS requires.
+
+Because the IP is soft, there is no single Rambus gate netlist; counts are textbook-standard cell constructions, and the PHY/stack below the interface are third-party.
+
+**Key numbers**
+
+- Founded 1990 by Mark Horowitz and Mike Farmwald; HQ San Jose, Nasdaq RMBS; RDRAM defined Rambus 1.0, XDR/Mobile XDR followed
+
+- FY2025 revenue USD 707.6M: product USD 347.8M, royalties USD 279.4M, contract/other USD 80.5M; Q3 2026 record USD 218.3M (product USD 114.3M, royalties USD 77.0M, contract/other USD 27.0M)
+
+- DDR5 RDIMM chipsets: Gen5 RCD 8000 MT/s (Oct 2024), RCD06 9600 MT/s (Jul 2026, +20% data rate); PMIC5030, SPD hub, temperature sensors
+
+- MRDIMM 12800: one MRCD plus ten MDB chips per module multiplex two ranks to 12,800 MT/s, twice native DRAM rate; tall MRDIMM four ranks
+
+- HBM4 controller: JEDEC 6.4 Gbps, capable to 10 Gbps, 2.56 TB/s per device; HBM4E: 16 Gbps per pin, 4.1 TB/s per device, over 32 TB/s with eight devices; over 100 HBM design wins claimed
+
+- GDDR7 controller: 40 Gbps per pin, 160 GB/s per device, PAM3 and NRZ, CRC with retry, end-to-end parity; third-party PHY integration
+
+- PCIe 7.0 IP: 128 GT/s controllers with FLIT/FEC/IDE, retimers, switches; switch IP with time-division multiplexing announced May 5, 2026
+
+- Security: Cryptography Research acquired 2011 for USD 342.5M aggregate; CryptoManager root of trust Caliptra-interoperable Sep 14, 2026; DPA countermeasures, inline memory encryption, quantum-safe cores
+
+- PHY IP business sold to Cadence, completed Sep 7, 2023; Rambus retained digital controllers and security IP, controllers pair with third-party PHYs
+
+- Client/LPDDR modules: PMIC5200 LPDDR5 CAMM2, PMIC5120 DDR5 CSODIMM/CUDIMM (May 2025); LPDDR6 SOCAMM2 PMIC sampling to lead customers Oct 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: interface-as-product (RDRAM to HBM4E), rank multiplexing to double DIMM bandwidth (MRDIMM), complete module chipsets (RCD+PMIC+SPD+sensors) instead of single chips, time-division multiplexing of PCIe lanes, and security as interface IP (root of trust, DPA countermeasures, inline encryption). Limits and tradeoffs: Rambus depends on platform gatekeepers — CPU vendors must support MRDIMM, accelerator vendors must license controllers, DRAM vendors must ship HBM4E stacks — and on JEDEC cadence; royalties are litigated and lumpy; selling the PHY removed analogue differentiation and makes every controller sale a two-vendor integration. Lineage: founded 1990 by Horowitz and Farmwald, RDRAM revolutionised then lost the PC memory war to DDR, XDR powered consoles and TVs, Cryptography Research (2011) brought Paul Kocher's security line, DDR4/DDR5 RCDs rebuilt the company as a chip vendor, and the Cadence PHY sale (2023) refocused it on digital controllers plus module chips for AI infrastructure. One-line summary: Rambus sells the intelligence in the seams — module chips, memory controllers and roots of trust — so bandwidth, lanes and identity are never wasted.
+
+**Honesty / disputes**
+
+Honesty and disputes: the backlog label said HBM/DDR PHY, but Rambus sold its PHY IP to Cadence in 2023 and retains digital controllers only — corrected in this entry. HBM4E 16 Gbps per pin and 4.1 TB/s are capability claims for IP available for licensing, not measured silicon in a shipping accelerator, and exceed the JEDEC HBM4 6.4 Gbps spec the HBM4 controller was announced against. Revenue mix figures are FY2025 10-K values via secondary summaries of the filing; Q3 2026 figures are from the primary release. RDRAM/XDR-era performance numbers, patent counts, employee counts, process nodes, controller queue depths, scheduler policies, RCD jitter and MRDIMM added latency are not in the primary sources read and are recorded unverifiable rather than repeated from secondary sources. Over 100 HBM design wins is a company claim without a customer list.
+
+**Fact records**
+
+59 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 45, 'unverifiable': 10, 'corrected': 1}); primary sources read live; PHY-sale correction recorded
+
+### Credo Technology — SerDes, HiWire ZeroFlap AECs and Optical DSPs (founded 2008; FY2026 revenue USD 1.335 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Credo Technology Group Holding Ltd (Nasdaq: CRDO), founded in 2008 by analog/mixed-signal connectivity veterans Lawrence (Chi Fung) Cheng and Job (Yat Tung) Lam, with headquarters functions in San Jose, California and a Cayman Islands listed parent, is the company that turned the cable into a chip. Fiscal 2026 revenue (year ended May 2, 2026) was USD 1.335 billion, more than tripling year over year, and Q2 fiscal 2027 (ended October 31, 2026) set another record at USD 540.2 million, up 101.5% year over year, driven overwhelmingly by active electrical cable shipments to hyperscale AI customers. Architecturally everything Credo sells is one proprietary low-power SerDes/DSP core wearing different packages: HiWire ZeroFlap active electrical cables (AECs) that put retimer silicon in both ends of a purple copper cable at 400G/800G and now 1.6T; optical DSPs (Seagull, Dove, Bluebird, Robin and the 3nm Cardinal family) that drive 800G and 1.6T transceivers at 112G and 224G per lane, in full-retimed and linear-receive (LRO) variants; complete ZeroFlap optical transceivers built on DustPhotonics silicon photonics acquired in May 2026; line-card retimers, gearboxes and MACsec PHYs (Screaming Eagle, Osprey, Owl) and the 3nm Blue Heron 224G scale-up retimer for UALink/ESUN/Ethernet; Toucan PCIe Gen6/CXL retimers and PCIe AECs; SerDes chiplets and IP licensing; OmniConnect/Weaver memory-fanout gearboxes that move LPDDR off the accelerator substrate; and, from October 2026, a 1.6T ZeroFlap Active Light Cable using Hyperlume micro-emitter optics to reach 50 m. The PILOT telemetry platform ties the portfolio together, because at AI-cluster scale a link that flaps is worth less than a slightly slower link that never does.
+
+Why it matters: AI clusters are link-bound and flap-bound. Thousands of GPUs must exchange gradients and KV cache over 800G/1.6T links whose failure mode is not just bit errors but soft link flaps that stall collective operations; Credo's bet is that reliability, power per bit and reach per dollar at the connector decide cluster economics as much as GPU FLOPS. It also proves a SerDes IP house can become a systems house: licensing taught it every customer's channel, then AECs captured the whole cable, optics captured the transceiver, and OmniConnect reaches inward to the memory beachfront, so one SerDes core now monetizes scale-in, scale-up, scale-out and front-end links. The concentration risk is the mirror image: one customer was 51% of Q2 FY2027 revenue.
+
+**Building blocks**
+
+- Proprietary SerDes/DSP core + IP: Low-power PAM4 SerDes 56G/112G/224G per lane; licensed IP, chiplets, and the core inside AECs, DSPs and retimers. First 100G PAM4 demo in 28nm claimed.
+
+- HiWire ZeroFlap AECs: Retimer silicon in both ends of purple copper cables; 800G 8x112G PAM4 to 7 m, 1.6T demonstrated 2026; replaces DAC reach and optics cost in-rack.
+
+- Optical DSPs (Dove/Bluebird/Cardinal/Robin): 800G Dove/LRO to 3nm Cardinal 1.6T 224G/lane, full-retimed and LRO variants, integrated EML/SiPho/VCSEL drivers, under 40 ns per direction.
+
+- ZeroFlap optics + DustPhotonics SiPho: 800G/1.6T complete transceivers, Kfir200 PIC in 1.6T parts; DR8 on two lasers via low-loss coupling; Dust acquired May 2026 for USD 1.251B.
+
+- Line-card / scale-up retimers, MACsec: Screaming Eagle 112G retimers/gearboxes, Owl/Osprey MACsec (12nm, AES-256-GCM), Blue Heron 3nm 224G UALink/ESUN/Ethernet, 40+dB, 30+16 taps.
+
+- Toucan/Magpie PCIe-CXL retimers: Toucan Gen6 x8/x16 on TSMC N7, 11W x16, sub-7 ns; PCIe AEC 7 m/1 Tb/s; Magpie PCIe 7/CXL 4.x on N5.
+
+- OmniConnect / Weaver / chiplets: 112G VSR SerDes IP + 5nm Weaver gearbox VSR-to-LPDDR for off-substrate memory; 3.2T SerDes chiplets in production before it.
+
+- Active Light Cable + PILOT: Hyperlume micro-emitter wide-parallel NRZ optics, 1.6T to 50 m at 12W/end, shipping 2027; PILOT telemetry/logic-analyzer across the portfolio.
+
+**The piece that makes it special**
+
+The piece that makes Credo special is treating the link, not the chip, as the product, and reliability (ZeroFlap) as the specification that matters. One low-power SerDes core is sold four ways (IP, chiplet, IC, complete cable/transceiver) across four distances (scale-in memory fanout, scale-up backplanes, scale-out AEC/optics, front-end), with PILOT telemetry closing the loop in the field. Competitors sell a retimer or a DSP; Credo sells the regenerated eye at both ends of the cable plus the evidence it never flapped, which is why hyperscalers standardized purple cables in AI backends and why revenue tripled in a year. The 2025-26 acquisitions (Hyperlume micro-emitters, CoMira protocol IP, DustPhotonics silicon photonics) extend that same move to every physical medium: copper, single-mode laser optics and micro-emitter optics, chosen per link rather than by company identity.
+
+**The architecture**
+
+The mechanism is equalize, retime, monitor, and choose the medium per distance. A PAM4 SerDes receiver (CTLE/FFE/DFE-style equalization, clock/data recovery, FEC/PCS where the protocol requires it) recovers a degraded 112G or 224G lane, a DSP cleans jitter and reflections, and a transmitter re-drives a fresh eye into copper, fiber via laser/VCSEL/micro-emitter drivers, or a backplane. In an AEC both ends do this, so thin, flexible copper reaches 7 m at 800G with a regenerated eye at each connector instead of one long lossy channel. In LRO optics Credo deliberately removes the receive-side retiming DSP and lets the host SerDes absorb the optical channel, trading host equalization burden for module power. Gearboxes change lane count/rate (8x56G to 16x28G in Osprey; VSR to LPDDR in Weaver), MACsec engines encrypt in-line, and PILOT continuously logs link health so flaps are diagnosed before they stall training. Credo publishes rates, reaches, tap counts and some power/latency figures, but not AEC added latency, SerDes pJ/bit, DSP queue depths, ADC resolution or equalizer coefficients in the sources read, so those internals are stated as unpublished rather than invented.
+
+**How work flows through it**
+
+- Equalize: Host SerDes launches 112G/224G PAM4; Credo receiver equalization (CTLE/FFE/DFE class) and CDR recover data through up to 40+dB-class channels on retimer links.
+
+- Retime / gearbox: DSP retimes and cleans jitter, or a gearbox changes lane count/rate (Osprey 8x56G to 16x28G; Weaver VSR to LPDDR); FEC/PCS and MACsec run where protocol requires.
+
+- Drive the medium: Transmitter re-drives copper (AEC), EML/SiPho/VCSEL lasers (optical DSP/transceiver), micro-emitter arrays (ALC), or PCB backplane (Blue Heron/Toucan).
+
+- Far end: Second AEC end or peer DSP regenerates the eye again, so each connector sees a short clean channel instead of one long lossy span; LRO skips receive retiming and burdens host SerDes.
+
+- Monitor: PILOT telemetry, FEC counters and embedded logic analyzers log link health and flap events for fleet-scale diagnosis and hitless failover in ALC redundancy.
+
+- Scale: Same core tiles from memory beachfront (OmniConnect) to rack backplane (Blue Heron) to row-scale ALC (50 m) to 2 km-class optics, medium chosen per distance/power.
+
+**Inside the signature blocks (Level-2)**
+
+#### HiWire ZeroFlap active electrical cable (800G/1.6T AEC)
+
+**Internal organisation:** A complete cable, not a chip: thin twinax copper between two pluggable ends (OSFP/QSFP-DD class), each end carrying Credo retimer/DSP silicon that terminates the host electrical interface, equalizes and retimes every lane, and re-drives the cable, with CMIS management over I2C, single 3.3V supply in published 800G briefs, and PILOT telemetry. Published 800G SHIFT brief: 800G to 2x400G breakout, 8 lanes of 112G PAM4 each direction, 1.0-3.0 m for that variant, typical 10W per 800G side, BER under 1e-15 post-FEC; the wider 800G ZeroFlap family is claimed to 7 m for host-to-switch GPU-cluster links, and 1.6T AECs were demonstrated at OCP Oct 2026 including in the AMD Helios rack. Credo claims it invented the AEC (engineering from 2017, ITC complaint Mar 2025) and first 400G/800G AECs. Added latency, DSP architecture (ADC-based vs analog), equalizer taps and process node for AEC silicon are not published in the sources read.
+
+**Trace:** one 800G Ethernet frame burst from a GPU NIC to a top-of-rack switch over a 7 m ZeroFlap AEC in a lossless AI backend. Host launch: NIC SerDes drives 8x112G PAM4 into the near cable end over a short, controlled host channel. Regenerate: Near-end Credo silicon equalizes, recovers clock/data, checks FEC/PCS as configured, and retransmits a clean eye into thin copper; PILOT counters increment. Copper span: Signal crosses up to 7 m of twinax that a passive DAC could not reach at 112G/lane and that optics would carry at higher power/cost and flap risk. Far end: Far-end silicon regenerates again into the switch SerDes; no soft link flap is the design goal, so RDMA collectives do not stall on link retraining.
+
+**Bottleneck relieved / created:** Relieves the passive-copper reach wall and the optical power/cost/flap wall simultaneously for the 3-7 m rack-to-rack span where AI backends actually live, with thinner, more flexible cables than DACs. Creates new bottlenecks: active silicon in every cable end adds power (about 10W per 800G end in briefs), cost, supply-chain exposure and a hard reach ceiling, so beyond roughly 7 m (800G) copper physics forces optics or ALC; and hyperscaler concentration means one customer's cable architecture decision can halve or double revenue, as the 51% single-customer quarter shows.
+
+**Governing numbers:** 800G = 8x112G PAM4; family reach to 7 m at 800G, SHIFT breakout variant 1-3 m, typ. 10W per 800G side / 5W per 400G side, 3.3V, CMIS 5.0, BER under 1e-15 post-FEC (brief); 1.6T AEC demonstrated Oct 2026, reach/power not in primary sources read; about 1M AECs shipped Q2 FY2027 per earnings coverage; AECs contributed over 90% of the USD 272.2M YoY revenue increase in Q2 FY2027 per 10-Q summary.
+
+**Sources:** Credo About page and 2026-in-review (read live); HiWire 800G SHIFT product brief Sep 2025; AEC ITC complaint release Mar 13, 2025; Q2 FY2027 results Dec 1, 2026.
+
+#### Cardinal / Bluebird 1.6T optical DSP (224G/lane, full-retimed and LRO)
+
+**Internal organisation:** Optical DSP ICs for 1.6T transceivers: Bluebird (announced Sep 2025) offers four or eight lanes of 224G PAM4 for 800G/1.6T modules in full-DSP and LRO variants, latency below 40 ns in each direction, optional IEEE inner/outer FEC for 500 m, 2 km and beyond, enabling 1.6T transceivers well under 20W. Cardinal (Mar 17, 2026), the second-generation family on 3nm, adds dedicated full-retimed and LRO devices, low-power high-swing integrated drivers for both EML and silicon photonics, seventh-generation DSP architecture, link-monitoring toolkit, ultra-low latency below 40 ns per direction, and LRO transceivers under 15W; sampling to lead customers at announcement. Robin covers 800G/400G on sixth-generation DSP architecture per secondary coverage of the launch. Dove 850 (2023) is the 800G LRO ancestor: unidirectional 8x112G DSP. ADC resolution, equalizer tap counts, FEC latency breakdown and die size are not published in sources read.
+
+**Trace:** one 1.6T optical link between AI scale-out switches, 8x224G PAM4 electrical lanes converted to single-mode fiber and back. Electrical in: Switch SerDes drives 224G PAM4 lanes into the module; Cardinal receiver equalizes the host channel. DSP: Seventh-generation DSP retimes/cleans lanes (full-retimed variant) or passes receive path linearly (LRO), with optional inner/outer FEC for longer reaches. Optical out: Integrated high-swing drivers modulate EML or DustPhotonics SiPho PIC; in ZeroFlap transceivers the Kfir200 PIC and PILOT telemetry complete the module. Far end: Peer DSP recovers lanes under 40 ns per direction of DSP latency, so GPU-to-GPU collectives pay nanoseconds, not microseconds, per optical hop.
+
+**Bottleneck relieved / created:** Relieves the 224G electrical-channel and module-power walls: integrated drivers and LRO remove a retiming stage, cutting 1.6T module power from Bluebird-era well-under-20W to Cardinal LRO under 15W while holding sub-40 ns latency. Creates new bottlenecks: LRO shifts equalization burden onto host SerDes and tightens host-to-module channel budgets; 3nm DSP plus SiPho PIC supply and laser count become the cost/reliability frontier (hence two-laser DR8); and Credo now competes with merchant DSP incumbents and switch-vendor silicon on their home turf.
+
+**Governing numbers:** 224G/lane PAM4; Bluebird 4 or 8 lanes, under 40 ns/direction, 1.6T transceivers well under 20W, FEC reaches 500 m/2 km+; Cardinal 3nm, seventh-gen DSP, LRO under 15W, under 40 ns/direction, sampling Mar 2026; Dove 850 8x112G unidirectional LRO; Robin 800G/400G. Power per DSP alone, ADC bits, tap counts not published in sources read.
+
+**Sources:** Cardinal Business Wire release Mar 17, 2026; Bluebird release Sep 2025 via syndication; Dove 850 release Nov 29, 2023; Credo 2026-in-review, read live.
+
+**Down to the primitives (Level-3)**
+
+#### ZeroFlap AEC end — primitives
+
+Decomposition of one AEC cable end into circuit primitives; parameters only where Credo publishes them, otherwise role only. The analogue SerDes leaves are mixed-signal, not digital primitives.
+
+- PAM4 SerDes receiver (CTLE/FFE/DFE class): equalizes host/cable channel and slices 4-level PAM4 at 112G/lane (800G) ; tap counts and ADC use not published.
+
+- Clock/data recovery (CDR) + PLL: recovers lane clock from data and generates transmit clock; jitter budget not published.
+
+- Retiming FIFO / elastic buffer: absorbs clock-domain phase offset between recovered and retransmitted streams; depth not published.
+
+- FEC/PCS logic (where enabled): KP4-class forward error correction and physical coding sublayer handling; brief claims BER under 1e-15 post-FEC.
+
+- PAM4 transmitter driver + TX FFE: re-drives clean eye into twinax or host; swing/pre-emphasis programmability for AEC not published (Osprey brief: 100-1000 mVp-p).
+
+- Gearbox mux/demux (breakout variants): SHIFT variant splits 800G to 2x400G, CMIS-selectable 4x112G or 8x56G on 400G side.
+
+- CMIS/I2C management + telemetry counters: module identity, lane status, PILOT flap/FEC telemetry over I2C, CMIS 5.0 in brief; counter widths not published.
+
+- Power regulation (3.3V in): single 3.3V supply per brief, typ. 10W per 800G end; internal rails/regulator topology not published.
+
+Analogue leaves — CTLE/DFE front ends, CDR phase interpolators, PAM4 drivers, PLL VCOs — are mixed-signal circuits whose transistor-level design is Credo's core IP and is not published; only the digital shell decomposes to standard primitives.
+
+#### Cardinal optical DSP — primitives
+
+Decomposition of the 224G/lane optical DSP into primitives; 3nm node and latency/power published, internal parameters mostly not.
+
+- 224G PAM4 SerDes receivers x8: host-side electrical lanes at 224G PAM4; equalizer structure/taps not published for Cardinal (Blue Heron retimer publishes 30+16 taps).
+
+- DSP equalization datapath: seventh-generation DSP architecture cleans lanes for optical drive; ADC resolution/sample rate not published.
+
+- FEC encoder/decoder (inner/outer, optional): IEEE-compliant FEC options for 500 m/2 km+ reaches in Bluebird; code parameters beyond that not published.
+
+- Lane mux/gearbox + LRO bypass mux: 4-lane 800G or 8-lane 1.6T configurations; LRO variant bypasses receive retiming, muxing linear path to host.
+
+- EML / SiPho laser drivers (integrated): low-power high-swing drivers for EML and silicon photonics modulators; swing/current not published.
+
+- Clocking PLLs + CDRs: lane clock recovery/generation holding under 40 ns/direction latency; jitter not published.
+
+- Link-monitoring counters / PILOT interface: comprehensive link monitoring toolkit, FEC/flap telemetry; register map not published.
+
+- SRAM buffers / retiming FIFOs: lane alignment and FEC block buffering in digital shell; depths/widths not published.
+
+Laser/EML/SiPho modulator physics and analogue driver leaves are not gate-decomposable; DustPhotonics PIC is photonic, not CMOS logic. Digital FEC/mux/counter shell decomposes standardly.
+
+**Down to the gates (Level-4)**
+
+#### ZeroFlap AEC end — gates
+
+Gate-level decomposition of the AEC end's digital shell; analogue SerDes leaves labelled textbook-standard, not Credo-specific. Transistor is the atom.
+
+- Retiming FIFO: textbook-standard: register/SRAM array + write/read pointer counters (binary/Gray) + full/empty comparators (XOR/XNOR trees); DFF leaf two cross-coupled latches, about 20-28 transistors standard-cell.
+
+- FEC/PCS datapath: textbook-standard: XOR adder/parity trees for Reed-Solomon-class FEC, barrel shifters for alignment, FSM controllers for PCS states; full adder = two half adders (XOR/AND/OR), about 28 transistors static CMOS.
+
+- Gearbox mux/demux tree: textbook-standard: 2:1 muxes as transmission gates (2 transistors per leg) or NAND/NOR trees, priority-encoder arbitration where lanes contend.
+
+- Telemetry counters + CMIS registers: textbook-standard: counter flip-flop chains with AND carry trees, SRAM/register-file storage (6T cells: cross-coupled inverters + 2 access transistors), I2C FSM.
+
+- CDR digital loop filter: textbook-standard where digital: phase-detector output accumulated in adder/counter, DAC/phase-interpolator control; analogue loop parts not gate-decomposable.
+
+- PAM4 slicers / DFE summers: analogue/mixed-signal leaf: comparators and current-mode summers, not NAND/NOR logic; textbook label only, Credo circuit unpublished.
+
+- TX driver output stage: analogue leaf: stacked MOSFET current-mode driver segments switched by digital FFE tap-weight registers (DFFs); segment count unpublished.
+
+- PLL: analogue leaf: VCO (ring/LC oscillator transistors), charge pump, divider counters (digital part = DFF chains); Credo topology unpublished.
+
+Gate detail above is generic textbook construction of each primitive, labelled as such; it is not a claim about Credo's proprietary SerDes circuits, which are unpublished analogue/mixed-signal IP.
+
+#### Cardinal optical DSP — gates
+
+Gate-level decomposition of the DSP digital shell on 3nm; photonic and analogue leaves stop at device physics, labelled textbook-standard.
+
+- FEC encode/decode logic: textbook-standard: Galois-field multiplier arrays (AND/XOR trees), syndrome comparators, Chien/Forney FSMs; SRAM block buffers of 6T cells with row decoders and sense amplifiers.
+
+- DSP datapath arithmetic: textbook-standard: multiplier arrays (partial-product AND gates + adder trees of full adders), pipeline registers (DFFs), coefficient SRAM/register files; Credo precision unpublished.
+
+- Lane alignment FIFOs + muxes: textbook-standard: elastic FIFOs (pointer counters + comparators) and transmission-gate/NAND mux trees for 4/8-lane and LRO-bypass selection.
+
+- Monitoring counters / PILOT logic: textbook-standard: saturating counters, threshold comparators, event-log SRAM, I2C/SMBus FSM controllers.
+
+- Clock dividers / CDR digital control: textbook-standard digital part: DFF divider chains, phase-accumulator adders; VCO/phase interpolator analogue, unpublished.
+
+- Laser/EML driver output: analogue leaf: high-swing MOSFET driver stages, bias DACs (current-mirror transistor arrays); not gate logic, Credo design unpublished.
+
+- SiPho PIC (DustPhotonics): photonic leaf: silicon waveguides, modulators, photodetectors, laser coupling; no gates to decompose, below architecture into device physics.
+
+- SRAM banks (buffers/coefficients): textbook-standard: 6T bitcells, wordline decoder (NAND/NOR tree), column muxes, sense amplifiers (cross-coupled latch pairs).
+
+Generic textbook cell constructions labelled as such, not chip facts; Cardinal's actual DSP microarchitecture, ADC design and driver circuits are not published in sources read.
+
+**Key numbers**
+
+- Founded 2008 by Lawrence Cheng and Job Lam; Nasdaq CRDO since Jan 2022 at USD 10 IPO; HQ functions San Jose, Cayman Islands listed parent
+
+- FY2026 revenue USD 1,335.1M (ended May 2, 2026), up 206% YoY; Q4 FY2026 USD 437.0M; Q2 FY2027 record USD 540.2M, +101.5% YoY, Q3 FY2027 guided USD 645-655M
+
+- Customer concentration: largest customer 51% of Q2 FY2027 revenue (16% a year earlier), second 21%; top four end customers each at least 10% in Q4 FY2026
+
+- HiWire ZeroFlap AECs: 400G/800G firsts claimed, 800G 8x112G PAM4 to 7 m, 1.6T AECs demonstrated Oct 2026; roughly 1M AECs shipped in Q2 FY2027 per earnings coverage
+
+- Optical DSPs: Dove 850 800G LRO (8x112G, Nov 2023); Bluebird 1.6T 224G/lane under 40 ns/direction (Sep 2025); Cardinal 3nm second-gen 1.6T, LRO transceivers under 15W (Mar 2026); Robin 800G/400G
+
+- Blue Heron scale-up retimer: 3nm, 224G, UALink/ESUN/Ethernet, 40+dB recovery, 30-tap FFE + 16 reflection taps, sampling Jan 2026, first scale-up revenue in 2026
+
+- Toucan PCIe Gen6/CXL retimers: TSMC N7, x16 11W, sub-7 ns, 40dB-class; PCIe AEC to 7 m at 1 Tb/s; Magpie PCIe 7 on N5; first PCIe6 retimer PCIeSIG certification claimed
+
+- Acquisitions: Hyperlume microLED Sep 29, 2025 for USD 92.0M; CoMira link-layer/ECC/security IP Feb 25, 2026 for USD 35.1M; DustPhotonics SiPho May 28, 2026 for USD 1.251B total consideration
+
+- OmniConnect/Weaver: 112G VSR SerDes (reach to 10 inches claimed) plus 5nm Weaver VSR-to-LPDDR gearbox; lead customer Positron 2 TB inference XPU; revenue expected FY2028
+
+- 1.6T ZeroFlap Active Light Cable unveiled Oct 12, 2026: micro-emitter wide-parallel NRZ, 50 m, 12W per end, 100M-hour MTBF target, shipping 2027
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: inventing the AEC as a product category; ZeroFlap reliability as the headline spec with PILOT telemetry as proof; one SerDes core monetized as IP, chiplet, IC, cable and transceiver across scale-in/up/out/front-end; LRO to delete a retiming stage; wide-parallel micro-emitter ALC (wider, slower, better) instead of faster serial lanes; OmniConnect memory fanout to break the beachfront wall. Limits and tradeoffs: extreme customer concentration (51% one customer in Q2 FY2027, top four each 10%+ in Q4 FY2026); copper reach ceiling forces medium transitions competitors also contest (Marvell, Astera, Broadcom-class SerDes); DustPhotonics cost USD 1.251B mostly goodwill/intangibles with contingent consideration, so optics must ramp to justify it; AEC patent assertion against Amphenol/Molex/TE/Volex (ITC, Mar 2025) cuts both ways in a cable industry Credo does not fully control; ALC and OmniConnect revenue is 2027-28, not yet proven at scale. Lineage: founded 2008 as SerDes IP licensor, line-card PHYs from 2016, AEC engineering from 2017, IPO Jan 2022, Dove/LRO 2023, Toucan PCIe 2024, Hyperlume/OmniConnect 2025, Blue Heron/Cardinal/Robin/CoMira/DustPhotonics/ZeroFlap optics/ALC in 2026.
+
+**Honesty / disputes**
+
+Honesty and disputes: backlog label said retimers e.g. Toucan/Seagull; Seagull is an early optical DSP family, not a retimer, corrected here. Blue Heron is 224G in its Jan 2026 launch release but 200G-per-lane in Credo's own 2026-in-review; both recorded, launch figure used. Toucan reach is 40dB+/43dB in launch material but 36dB insertion loss in the current product page table; both recorded. Headquarters is San Jose operationally and Grand Cayman legally; founders are Cheng and Lam in filings/profiles, with some secondary sources adding CEO Bill Brennan as founder, not used. Weaver gains are 12x bandwidth/40x density in the FY2026 10-K summary vs 8x/30x on the earnings call; both recorded. DustPhotonics total consideration USD 1.251B in filings vs USD 1.3B rounded in release summaries. AEC added latency, SerDes pJ/bit, DSP internals, employee count and market share are not in primary sources read and are recorded unverifiable rather than repeated.
+
+**Fact records**
+
+70 fact records appended to fact-records.json in the same run ({'disputed': 5, 'verified': 58, 'unverifiable': 6, 'corrected': 1}); primary sources: Credo About/2026-review, FY2026 and Q2 FY2027 releases, Cardinal/Blue Heron/ALC/Dove releases, SEC 10-K/10-Q excerpts, product briefs; disputes on Blue Heron lane rate, Toucan loss, HQ, founders, Weaver gains.
+
+### Wolfspeed — Silicon-Carbide Materials, Gen 4/Gen 5 MOSFETs and WolfPACK Modules (founded 1987 as Cree; Q1 FY2027 revenue USD 155 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Wolfspeed, Inc. (NYSE: WOLF), headquartered in Durham, North Carolina and established in 1987 as Cree, is the vertically integrated silicon-carbide (SiC) pioneer that sold its LED business, renamed itself Wolfspeed on October 4, 2021, built the Mohawk Valley 200mm SiC device fab in Marcy, New York and the John Palmour Manufacturing Center materials plant in Siler City, North Carolina, then went through a prepackaged Chapter 11 in 2025 and emerged on September 29, 2025 with about 70% less total debt. Architecturally it is a crystal-to-chip power platform, not a logic SoC: SiC crystal growth, substrate slicing/polishing and epitaxy feed merchant wafers (150mm and 200mm, with a single-crystal 300mm wafer demonstrated in January 2026) and its own planar SiC MOSFET generations — Gen 3, the Gen 4 platform launched January 2025 in 750V/1200V/2300V classes, and Gen 5 unveiled June 2026 for 750V/1200V — plus SiC Schottky diodes, bare die, discrete packages and WolfPACK/baseplate power modules up to 3.3 kV for EV traction inverters, charging, renewables, storage, industrial drives and, increasingly, 800 VDC AI-datacenter power and solid-state transformers. Q1 fiscal 2027 revenue was about USD 155 million with a GAAP net loss of about USD 144 million, so the technology lead and the business recovery are still two different stories; a conditional USD 1.5 billion Department of War loan commitment (October 2026) and a USD 600 million Micron collaboration (December 2026) are the latest attempts to fund the platform without repeating the debt-funded capacity bet that led to bankruptcy.
+
+Why it matters: SiC is the switch that lets an 800V EV inverter, a DC fast charger, a solar/storage converter or an AI-datacenter 800 VDC sidecar move the same power with less loss, smaller magnetics and higher temperature than silicon IGBTs, and Wolfspeed is the company that industrialised the material itself — crystal, wafer, epi, device, module — in the United States. It is also the cautionary tale of the zoo: being first and vertically integrated did not prevent over-building ahead of EV demand, Chinese substrate price pressure, negative gross margins from under-utilised fabs, and a Chapter 11 that transferred most of the equity to lenders and Renesas. The 2026 question is whether Gen 5 device performance, AI-power demand, wafer supply deals (Infineon), device supply deals (BorgWarner), LITEON 800 VDC qualification, the conditional OSC loan and Micron 300mm/packaging collaboration can fill the fabs it already built.
+
+**Building blocks**
+
+- SiC crystal growth and substrate wafering (North Carolina materials): Grows SiC boules, slices/polishes substrates and sells 150mm/200mm merchant wafers; demonstrated single-crystal 300mm wafer Jan 2026. This is the scarce input: defect density here caps device yield and reliability everywhere downstream.
+
+- Epitaxy (drift-layer engineering): CVD epi sets drift thickness/doping for 750V to 3.3 kV blocking, and uniformity across the wafer; Gen 5 explicitly credits epi doping/thickness uniformity for tight RDS(on) distribution.
+
+- Mohawk Valley 200mm device fab (Marcy, NY): Automated 200mm SiC device fabrication opened 2022; Gen 4 and Gen 5 designed/manufactured/qualified there, giving 1.7x-class wafer area vs 150mm economics if utilisation and yield cooperate.
+
+- Planar SiC MOSFET generations (Gen 3 / Gen 4 / Gen 5): Hex-cell planar MOSFETs, soft body diode from Gen 4, Gen 5 RSP optimisation without trench/superjunction; voltage classes 750V, 1200V, 2300V and module nodes to 3.3 kV.
+
+- SiC Schottky diodes and bare power die: Majority-carrier rectifiers with no reverse-recovery charge (datasheet note) and bare die for customers building their own modules; the diode is the freewheeling partner in boost/PFC and inverter legs.
+
+- Discrete packages with Kelvin source: TO-247-4 and related outlines, separate driver-source pin, creepage-optimised and top-side-cooled variants; package inductance decides how much of the die speed survives on a PCB.
+
+- WolfPACK and baseplate power modules (YM/LM): Press-fit baseplate-less WolfPACK and baseplate modules: sintered die attach, copper clips, AlN/alumina DBC, epoxy encapsulant, integrated NTC; half/full-bridge and six-pack topologies to 3.3 kV and over 800A class.
+
+- Gate-drive, protection and reference ecosystem: SpeedVal evaluation, dual-channel isolated driver boards using third-party driver ICs (TI UCC21710 on CGD1700HB2M-UNA), desat/overcurrent, UVLO, soft shutdown and anti-overlap; SiC speed is only usable inside this protection envelope.
+
+**The piece that makes it special**
+
+The special piece is vertical integration from crystal to module in one U.S. company: Wolfspeed can co-optimise substrate defectivity, epi uniformity, planar cell design and module packaging, and sell every layer separately (wafer to Infineon, die to module makers, module to inverter OEMs). That integration is also the risk — it owns the fixed cost of crystal furnaces, a materials megaplant and a 200mm fab whether EV demand arrives on schedule or not, which is exactly how a technology pioneer ended up in Chapter 11 while its devices kept winning sockets.
+
+**The architecture**
+
+The mechanism is wide-bandgap switching at system scale. A SiC MOSFET blocks hundreds to thousands of volts across a thin, lightly doped drift region that silicon would need to be far thicker to sustain, so conduction and switching losses fall together; the gate charges a planar MOS channel, current flows vertically through channel, JFET neck and drift region to the backside drain, and the intrinsic body diode (softened in Gen 4/Gen 5) or an external Schottky diode carries freewheeling current with little or no reverse-recovery charge. Paralleled die in a module share current if RDS(on) distribution, gate-loop inductance and thermal paths are matched — hence press-fit pins, Kelvin source connections, sintered attach, copper clips and NTC sensing are architecture, not packaging trivia. Upstream, the same physics is decided months earlier in crystal growth: micropipes, basal-plane dislocations and epi defects become leakage, threshold drift or early failure, so substrate quality and epi uniformity are yield and reliability architecture. Downstream, isolated gate drivers apply roughly +15V/-4V class rails, desaturation/overcurrent protection and soft shutdown inside a short-circuit withstand window that Gen 4 rates up to 2.3 microseconds.
+
+**How work flows through it**
+
+- Grow: SiC boule growth in North Carolina furnaces; crystal quality (micropipes, dislocations) is set here and cannot be repaired later.
+
+- Wafer and epi: Boule sliced/polished to 150mm/200mm substrates (300mm demonstrated), epitaxial drift layer grown to the voltage class; merchant wafers ship to customers such as Infineon.
+
+- Fabricate: Mohawk Valley 200mm fab builds planar MOSFET cells, Schottky diodes and terminations; wafer sort screens leakage, threshold and RDS(on).
+
+- Package: Die into discretes (Kelvin source) or paralleled into WolfPACK/baseplate modules with sintered attach, copper clips, DBC substrate, press-fit pins and NTC.
+
+- Drive and protect: Isolated gate driver applies +15/-4V-class rails through a low-inductance Kelvin loop; desat/overcurrent and soft shutdown act inside the microsecond-scale short-circuit window.
+
+- Convert: Inverter/charger/SST switches DC link to AC or regulated DC at high frequency; lower switching loss shrinks magnetics/cooling, NTC and controller close the thermal loop.
+
+**Inside the signature blocks (Level-2)**
+
+#### Crystal-to-chip vertical integration: substrates, epi and the Mohawk Valley 200mm fab
+
+**Internal organisation:** Sub-blocks: (a) crystal-growth furnaces and boule handling in Durham/Siler City (John Palmour Manufacturing Center); (b) wafer slicing, lapping, polishing and cleaning to substrate spec; (c) epitaxial reactors growing the n-type drift layer whose thickness/doping pick the voltage class; (d) metrology/defect inspection feeding back to growth recipes; (e) Mohawk Valley front-end: lithography, implant, high-temperature anneal, gate oxidation, metallisation and passivation on 200mm; (f) wafer sort, dicing and known-good-die flow into discretes/modules or merchant wafer shipment. Wolfspeed does not publish furnace counts, boule yield, defect densities or fab wafer starts in the sources read, so no such numbers are claimed here.
+
+**Trace:** A 200mm substrate leaves Siler City/Durham materials with a defect map, receives epi for a 1200V drift layer, and enters Mohawk Valley. Cell formation: Planar hex cells are implanted and oxidised; gate oxide quality here decides threshold stability for the life of the part. Sort: Wafer probe bins die by RDS(on), leakage and threshold; Gen 5's claimed plus/minus 18% RDS(on) distribution is the sort-level signature of epi plus cell uniformity. Split: Good die go to discrete/module packaging; sister wafers without device fabrication ship as merchant substrates, for example under the Infineon supply agreement expanded to 200mm in Oct 2026. Feedback: Field and sort failures trace back to substrate/epi lots, which is the practical value of owning both ends of the chain.
+
+**Bottleneck relieved / created:** Relieves: merchant-wafer scarcity and the quality lottery of buying substrates on the open market; 200mm area lowers cost per die versus 150mm. Creates: enormous fixed cost and under-utilisation drag when demand slips — negative gross margins in FY2025/FY2026-Q1 are largely this bottleneck — plus concentration in two U.S. sites and exposure to Chinese substrate price competition in the merchant wafer business.
+
+**Governing numbers:** Published numbers only: 200mm wafers are 1.7x larger than 150mm (Wolfspeed Siler City release); Mohawk Valley opened Apr 25, 2022; Q4 FY2025 Mohawk Valley revenue USD 94.1M vs USD 41M a year earlier; single-crystal 300mm wafer announced Jan 13, 2026; more than 2,300 issued/pending patents claimed in that release. Furnace count, wafer starts, yield and defect density: not published in sources read.
+
+**Sources:** Wolfspeed Mohawk Valley opening release Apr 25, 2022; Siler City selection release Sep 9, 2022; Gen 5 release Jun 9, 2026; 300mm release Jan 13, 2026; Infineon supply release Oct 15, 2026; Q4 FY2025 results Aug 25, 2025.
+
+#### Gen 4/Gen 5 planar MOSFET plus WolfPACK module: the switching leg
+
+**Internal organisation:** Sub-blocks: (a) planar hex-cell array — MOS channel, JFET neck, drift region, backside drain — deliberately not trench in Gen 5; (b) gate pad/runner and source metallisation distributing gate charge across the die; (c) soft body diode integrated in the same die (Gen 4 onward); (d) edge termination rings holding off rated voltage at the die perimeter; (e) module assembly: paralleled die on DBC (AlN in WolfPACK/YM claims, alumina in earlier WolfPACK description), sintered die attach, copper clip top interconnect, epoxy encapsulant, press-fit pins, Kelvin source pins and NTC thermistor; (f) external isolated gate driver with desat/overcurrent, UVLO, soft shutdown and anti-overlap. Wolfspeed publishes datasheet electrical/thermal parameters per part, not cell pitch, oxide thickness or die count per module in the sources read.
+
+**Trace:** In an 800V traction inverter leg, the controller commands turn-on; the isolated driver charges the gate toward +15V through the Kelvin loop. Channel opens: Planar channels invert, current transfers from the opposite leg's body diode/Schottky to the MOSFET channel; soft body diode behaviour limits overshoot during commutation. Conduction: Load current flows vertically through channel, JFET region and drift layer; loss is I-squared times RDS(on), which Gen 5 minimises per unit area (RSP). Turn-off: Gate discharges toward -4V class rail, current commutates back to the freewheeling diode; switching energy Eon/Eoff and reverse-recovery charge set the frequency ceiling. Protection: If a short circuit drives desat detection, the driver soft-shuts-down inside the withstand window — Gen 4 claims up to 2.3 us — while the NTC reports module temperature to the controller.
+
+**Bottleneck relieved / created:** Relieves: silicon IGBT tail-current and diode reverse-recovery losses, enabling higher frequency, smaller magnetics and 800V-class efficiency. Creates: gate-oxide reliability and threshold-drift scrutiny, cosmic-ray FIT at high DC link voltage (Gen 4 claims up to 100x FIT improvement in white papers), dv/dt-driven EMI and motor-bearing stress, short-circuit fragility versus IGBTs, and module power-cycling fatigue that sintered attach/copper clips are designed to postpone.
+
+**Governing numbers:** Published numbers only: Gen 4 750/1200/2300V, up to 21% lower on-resistance at temperature, up to 15% lower switching loss, up to 2.3 us short-circuit withstand; Gen 5 RSP 3.4 (1200V) and 2.0 (750V) mOhm-cm2 at 175C, plus/minus 18% RDS(on) distribution, 200C continuous junction claim; 1200V six-pack 3x power cycling, 15% higher current, 22% RDS(on) improvement at 125C (vendor claims); example Gen 3 discrete C3M0021120K 1200V, 21 mOhm typ RDS(on) at 25C/50A, 38 mOhm at 175C (datasheet).
+
+**Sources:** Wolfspeed Gen 4 release Jan 22, 2025; Gen 5 release and engineering article Jun 2026; 1200V six-pack release Nov 17, 2025; 3.3 kV module release Jun 2026; C3M0021120K datasheet Rev. 4 Jun 2025; CGD1700HB2M-UNA user guide Rev. 2 Oct 2025.
+
+**Down to the primitives (Level-3)**
+
+#### Vertical integration down to primitives (materials and fab)
+
+Primitives here are process primitives, not logic gates: each is named with its role in this platform; parameters are given only where Wolfspeed publishes them.
+
+- Crystal-growth furnace / boule: Sublimation growth of the SiC boule; the defect population created here (micropipes, basal-plane dislocations) is the yield ceiling. Furnace count and growth rate not published in sources read.
+
+- Substrate wafer (150/200/300mm): Sliced, polished single-crystal disc; 200mm is 1.7x the area of 150mm per Wolfspeed, 300mm demonstrated Jan 2026 but not claimed as volume production.
+
+- Epitaxial drift layer: CVD-grown lightly doped layer that blocks voltage and carries current; thickness/doping per voltage class not published, uniformity credited for Gen 5 RDS(on) spread.
+
+- Defect inspection / metrology loop: Optical/electrical defect mapping that bins wafers and feeds growth recipes; the feedback primitive that makes vertical integration worth owning.
+
+- Lithography + ion implant + anneal: Defines planar cells, body/JFET regions and termination; implant activation in SiC needs very high temperature, a fab primitive silicon lines do not share. Temperatures not claimed here.
+
+- Gate oxidation furnace: Grows the MOS gate dielectric on SiC — historically the reliability-critical step (interface traps, threshold drift); oxide thickness not published in sources read.
+
+- Metallisation / ohmic contact formation: Source/drain contacts and top metal that must stay ohmic and electromigration-safe at 175-200C junction claims.
+
+- Wafer sort / binning: Probe test that sorts RDS(on), leakage and threshold; the primitive that converts process spread into sellable grades and module matching.
+
+No wafer-start, yield, defect-density or furnace-count figures are published in the primary sources read; any such number from secondary sources is recorded as unverifiable rather than repeated.
+
+#### MOSFET leg and WolfPACK module down to primitives
+
+The switching leg decomposed into device/package primitives; datasheet parameters are quoted per part, internal geometry is not published.
+
+- Planar hex-cell array: Thousands of parallel MOS cells (exact count/pitch not published) sharing current; Gen 5 modifies hex cell and active-area fraction (+12% active area at 1200V claimed in engineering article) instead of going trench.
+
+- Gate pad, runner and gate resistance: Distributes gate charge; internal gate resistance is datasheet-published per discrete (for example 3.3 Ohm typ on C3M0021120K), external gate resistor sets dv/dt versus loss.
+
+- JFET neck + drift region: Vertical current path whose resistance and blocking capability trade directly against each other; this is the RSP figure of merit Gen 5 optimises.
+
+- Soft body diode: Intrinsic PiN diode in the MOSFET die, softened in Gen 4/Gen 5 to cut overshoot and switching loss during commutation; external Schottky alternative has no reverse-recovery charge.
+
+- Edge termination rings: Guard-ring/JTE-style perimeter structures that spread electric field so the die edge blocks rated voltage; design details not published.
+
+- Sintered die attach + copper clip: Replaces solder/wire bonds for lower thermal resistance and power-cycling life; six-pack claims 3x power cycles vs best-in-class competitor in same footprint.
+
+- DBC substrate (AlN/alumina) + press-fit pins + Kelvin source: Ceramic-insulated copper substrate spreads heat and isolates voltage; press-fit pins solderlessly join the PCB, Kelvin source keeps power-current inductance out of the gate loop.
+
+- NTC thermistor + gate-driver protection comparators: Integrated 5.0 kOhm NTC (module datasheets) reports temperature; driver desat/overcurrent comparators, UVLO and soft-shutdown FSM protect inside the microsecond short-circuit window.
+
+Module datasheets publish NTC 5.0 kOhm at 25C, thermal resistance and switching energies per part; die count per module, cell pitch and oxide thickness are not published in sources read and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### Materials/fab primitives down to the floor
+
+Textbook-standard decomposition, labelled as such; crystal growth and drift-region physics are semiconductor-device physics, not logic gates, and do not decompose into NAND/NOR.
+
+- SiC crystal lattice: Textbook: 4H-SiC is a wide-bandgap (about 3.26 eV) covalent crystal; the bandgap is why thin drift layers block kilovolts and why junctions run hot. This is device physics, not a gate network.
+
+- Boule growth: Textbook: physical vapour transport sublimes SiC powder and recondenses it on a seed; temperature gradient control is the primitive, no transistors are involved.
+
+- Epi drift layer: Textbook: doping sets depletion width and breakdown field; the drift region is a resistor whose value is modulated by depletion, not a switch made of gates.
+
+- Gate oxide / MOS interface: Textbook: SiO2 on SiC with interface traps; channel mobility and threshold stability are interface physics, the historic SiC reliability battleground.
+
+- Ion-implanted body/JFET regions: Textbook: p-body and n-JFET doping profiles shape the electric field; activation anneal repairs implant damage in the lattice.
+
+- Ohmic contacts: Textbook: silicide-like contact metallurgy annealed to tunnel through the Schottky barrier at source/drain; contact resistance is part of RDS(on).
+
+- Sort/test electronics: Textbook-standard: probe-card multiplexers, comparators and ADCs in the tester are ordinary CMOS — muxes, sense amplifiers and FSM controllers — but they belong to the tester, not the product.
+
+- Fab automation controllers: Textbook-standard: FOUP handling, recipe control and interlocks are PLC/CMOS logic (FSMs, counters, comparators); Wolfspeed publishes no controller design, so none is claimed.
+
+Honest floor: below the wafer there is no gate decomposition — there is crystal and device physics. Logic-gate decomposition applies only to the test/automation electronics around the fab, labelled textbook-standard.
+
+#### MOSFET/module primitives down to the gates and transistors
+
+The power die itself is one giant transistor array, not logic; gate-level decomposition applies to the driver/protection electronics and is labelled textbook-standard.
+
+- Planar MOSFET cell: Textbook: each cell is a vertical MOS transistor — gate oxide over p-body channel, n+ source, JFET neck, drift, n+ substrate drain. Thousands in parallel act as one switch; there are no logic gates in the power path.
+
+- Body diode / Schottky diode: Textbook: PiN junction (body diode) or metal-semiconductor Schottky barrier; majority-carrier Schottky has no minority-carrier reverse recovery, hence the datasheet note.
+
+- Gate charge network: Textbook: Cgs/Cgd capacitors charged through gate resistance; Miller plateau is the gate-drain capacitance being charged while Vds slews — an RC primitive, not a logic threshold.
+
+- Gate-driver output stage: Textbook-standard CMOS: totem-pole PMOS/NMOS output transistors (each itself MOS channels in silicon) sourcing/sinking amperes into the gate; CGD1700HB2M-UNA uses TI UCC21710 driver ICs per Wolfspeed guide.
+
+- Desat/overcurrent comparator: Textbook-standard: differential pair plus current-mirror load and latch — transistors comparing sensed Vds/current against a reference, blanking timer is an RC/counter primitive.
+
+- UVLO and soft-shutdown FSM: Textbook-standard: bandgap reference, comparators and a small state machine sequencing fault, soft turn-off and reset; NAND/NOR latch pairs hold fault state.
+
+- Isolation barrier: Textbook: capacitive or magnetic isolation across kilovolt barriers in driver ICs; common-mode transient immunity is set by barrier capacitance, a physics primitive.
+
+- NTC readout: Textbook-standard: thermistor divider into an ADC (comparator ladder/SAR logic) in the system controller; the NTC itself is a temperature-dependent resistor, 5.0 kOhm at 25C per module datasheets.
+
+No gate counts are invented for the power die: it decomposes to transistor cells and junctions, then to device physics. CMOS gate/transistor decomposition is claimed only for driver/protection/test electronics and labelled textbook-standard.
+
+**Key numbers**
+
+- Founded/established 1987 as Cree in Durham, NC; LED business sold to SMART Global (completed Mar 1, 2021); renamed Cree to Wolfspeed and moved Nasdaq CREE to NYSE WOLF on Oct 4, 2021
+
+- Mohawk Valley Fab, Marcy NY: 200mm SiC device fab opened Apr 25, 2022, described by Wolfspeed as the world's first and largest 200mm SiC fab; John Palmour Manufacturing Center, Siler City NC for 200mm materials
+
+- Gen 4 platform Jan 22, 2025: 750V/1200V/2300V modules, discretes and bare die; up to 21% lower on-resistance at operating temperature, up to 15% lower switching losses, short-circuit withstand up to 2.3 us (vendor claims)
+
+- Gen 5 Jun 9, 2026: 1200V QEM50120-25D10 chip RSP 3.4 mOhm-cm2 at 175C, 750V QEM50075-025D10 2.0 mOhm-cm2, plus/minus 18% RDS(on) distribution, 200C continuous junction claim, planar hex cell, Mohawk Valley 200mm
+
+- 1200V Gen 4 six-pack modules Nov 17, 2025: 3x power-cycling and 15% higher inverter current claims, 22% RDS(on) improvement at 125C, about 60% lower turn-on energy vs previous generation (vendor claims)
+
+- 3.3 kV modules Jun 2026: LM half-bridge baseplate for over 800A and WolfPACK full-bridge baseplate-less for solid-state transformers, 2-level topology for 2 kV+ DC links; samples IBB020A33GM4/T and HAB900C33LM4
+
+- Chapter 11: filed Jun 30, 2025 (S.D. Tex.), emerged Sep 29, 2025, total debt down about 70%, maturities to 2030, annual cash interest down roughly 60%; Renesas 16,852,372 shares cleared by CFIUS Jan 2026, legacy holders 5% recovery
+
+- Revenue: FY2025 about USD 758M (Q4 USD 197M, Mohawk Valley USD 94.1M); Q1 FY2027 about USD 155M, GAAP gross margin -22%, GAAP net loss about USD 144M, cash/short-term investments about USD 1.0B at Sep 27, 2026
+
+- CHIPS: Oct 15, 2024 non-binding PMT for up to USD 750M proposed direct funding plus USD 750M Apollo-led financing and about USD 1B expected Section 48D refunds — PMT was proposed/conditional, not a final award in sources read
+
+- 2026 deals: conditional 30-year USD 1.5B OSC/Department of War loan commitment Oct 7, 2026 (not closed in sources read); Micron USD 600M collaboration incl. USD 200M equity Dec 17, 2026 targeting close Dec 18, 2026; Infineon 200mm wafer supply Oct 2026; BorgWarner 800V device supply Oct 2026; LITEON 800 VDC qualification Aug 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: crystal-to-chip vertical integration; 200mm-first SiC manufacturing; planar-cell persistence (Gen 5 hex-cell optimisation instead of trench) with soft body diode; module packaging as reliability architecture (sintered attach, copper clip, press-fit, Kelvin). Limits and tradeoffs: SiC wafer/device cost versus silicon IGBT and versus GaN at lower voltages; substrate defect/yield economics and Chinese substrate price pressure; gate-oxide/threshold reliability scrutiny and cosmic-ray FIT at high bus voltage; short-circuit withstand far below IGBT norms; customer concentration and long automotive qualification cycles; and a balance sheet that, even after Chapter 11, carries about USD 930M long-term debt plus about USD 750M convertible notes at Sep 2026 (Q1 FY2027 balance sheet) against negative gross margin. Lineage: Cree Research/Cree Inc. LED and SiC pioneer, Wolfspeed brand for power/RF, LED and RF divested, pure-play SiC after 2021/2023, Chapter 11 2025, Renesas/Apollo-era ownership, Micron/OSC-funded next chapter. One-line summary: Wolfspeed is the vertically integrated SiC crystal-to-module platform whose device generations keep advancing while its fabs wait for demand and financing to catch up.
+
+**Honesty / disputes**
+
+Honesty notes: vendor performance claims (Gen 4/Gen 5 percentages, 3x power cycling, lowest RDS(on), global leader) are recorded as Wolfspeed claims, not independently verified benchmarks. The USD 750M CHIPS figure was a non-binding preliminary memorandum of terms for proposed funding, not a final award in sources read; the USD 1.5B OSC loan is a conditional commitment, not closed financing; the Micron USD 600M collaboration targeted closing Dec 18, 2026 and closing confirmation was not in sources read. Emergence date is Sep 29, 2025 in the 8-K/release, while some secondary coverage says Sep 30 — recorded as disputed. Infineon wording (conversion to 200mm) versus Wolfspeed wording (adds 200mm to existing 150mm supply) is recorded as disputed framing. Market share, wafer starts, yield, defect density, employee count and customer revenue concentration percentages were not verified in primary sources read and are not repeated as facts.
+
+**Fact records**
+
+73 fact records appended to fact-records.json in the same run ({'disputed': 3, 'verified': 64, 'unverifiable': 5, 'corrected': 1}); quotes exact or null; vendor superlatives, CHIPS PMT, OSC conditional loan and Micron close-target recorded honestly.
+
+### Monolithic Power Systems — Monolithic Power Stages, Intelli-Phase/Intelli-Module AI Power and e-Motion/MagAlpha Motion Sensing (founded 1997; FY2025 revenue USD 2,790.5 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Monolithic Power Systems, Inc. (Nasdaq: MPWR), founded in 1997 by Michael Hsing, is the fabless power-electronics house built on one idea stated in its name: integrate an entire power system — controller, gate driver and power MOSFETs — monolithically on one die, in a proprietary semiconductor process installed at third-party foundries, then increasingly in a module with its inductor and capacitors. Its FY2025 revenue was USD 2,790.5 million; in Q3 2026 it crossed USD 1 billion in a quarter for the first time (USD 1,202.4 million), with Enterprise Data (AI and server power) at 42.1% of sales. MPS says it does not maintain a single headquarters: SEC filings list West Palm Beach, Florida and Kirkland, Washington principal-office addresses, and 2026 releases are datelined Schaffhausen, Switzerland.
+
+Why it matters: every AI accelerator, server CPU, optical module, ADAS SoC and SSD is only as fast as the thousand-amp, sub-volt rail feeding it, and that rail is a power-architecture problem — conversion efficiency, transient response, current density per square millimetre and telemetry — not a logic problem. MPS is the clearest pure-play example of power delivery becoming a first-class silicon architecture: monolithic integration shrinks the switching loop, modules move the regulator next to the load, and digital control turns the voltage regulator into a managed, observable subsystem. Its 2026 numbers show the centre of gravity shifting in real time, from broad point-of-load conversion to AI-datacenter core power.
+
+**Building blocks**
+
+- Proprietary process technology, fabless deployment (BCD-class integration): MPS designs its own semiconductor process technology and runs it at third-party foundries rather than owning fabs; the 10-K names semiconductor processes, system integration and packaging as its three proprietary-technology areas. The Sep 2026 GlobalFoundries agreement deploys that process at GF's 300mm Singapore fab. Secondary sources call the process BCD/BCD Plus (bipolar-CMOS-DMOS); MPS primary sources read here say proprietary process technology without publishing node details, so no node is claimed in this entry.
+
+- Monolithic DC/DC converters and PMICs: Point-of-load buck/boost/buck-boost converters with integrated power MOSFETs, constant-on-time or current-mode control, I2C/PMBus configuration on digital parts, and multi-rail PMICs (e.g. automotive MPQ5472 dual 12A buck plus LDO, AEC-Q100 Grade 1). This is the volume base across storage/computing, consumer and industrial rails.
+
+- Intelli-Phase DrMOS power stages: Monolithic half-bridges with built-in high-side/low-side MOSFETs and gate drivers, bootstrap switch, current sense, temperature sense, current-limit and fault reporting, driven by tri-state PWM from an external controller. Examples span 50A automotive (MPQ86750, LGA-38 5x6mm, AEC-Q100) to 90A server (MP87000-M) and dual-phase 90-100A-per-phase parts (MP87595/MP87597).
+
+- Digital multiphase controllers: Controllers such as the 16-phase MP2891 and dual-rail up-to-4-phase MPQ2967 generate interleaved PWM, balance phase currents from DrMOS sense outputs, sequence rails, and expose PMBus/I2C telemetry and fault status. MPS robotics material notes digital controllers need no external loop compensation and carry NVM configurable up to 1,000 times (MPQ2967-class claim).
+
+- Intelli-Module power modules: Complete buck phases in one package: Intelli-Phase ICs plus inductors and capacitors, with per-module current/temperature fault and sense reporting and independent phase outputs. Paired with a multiphase controller they scale from hundreds to thousands of watts; the two-phase MPC22167-130 is rated up to 130A continuous.
+
+- AC/DC, lighting and display power: PFC and LLC resonant controllers, flyback converters (including automotive QR flyback with integrated SiC switch in new-product listings), offline LED controllers, WLED boost drivers and TFT-LCD bias drivers. Q2 2026 commentary says MPS began sampling high-voltage AC-to-DC products for 800V data-center architectures.
+
+- Battery management, charging and protection: Multi-cell monitors/protectors with coulomb counting, active balancers with stackable interfaces, NVDC buck/buck-boost chargers with USB-C detection, hot-swap/O-ring controllers with PMBus, and battery-management AFE families (MP279x, up to 16 cells in series) used in module reference designs.
+
+- Motion, sensing and audio (e-Motion, MagAlpha, Axign): e-Motion/eMotion smart-motor modules integrate a magnetic angular position sensor, field-oriented controller and power drivers (77W NEMA-17 example, 0.3-degree position resolution, RS485/PULSE-DIR). MagAlpha angle sensors use patented SpinAxis Hall phase detection for instantaneous absolute angle. Axign adds programmable multicore DSP for class-D audio with post-filter feedback.
+
+**The piece that makes it special**
+
+The special piece is monolithic integration of the power stage itself, owned at the process level: MPS does not merely design a controller chip, it designs the process the power FETs are built in and installs that process in partners' fabs, then integrates driver plus FETs (Intelli-Phase) and finally the magnetics (Intelli-Module) so the switching loop, dead time and thermal path are engineered as one object. That is what lets a fabless company sell current density — amps per square millimetre next to an AI processor — rather than components.
+
+**The architecture**
+
+The mechanism is monolithic integration of the switching power stage. In a discrete design the controller, driver and MOSFETs sit in separate packages and the parasitic inductance between them rings at every switching edge, forcing slower edges, snubbers or larger spacing. MPS puts driver and power FETs on one die (Intelli-Phase), so dead time is optimised on-chip and loop inductance collapses; its Quiet Switcher Technology claims to limit peak switching voltage to under 2V above VIN on the 90A MP87000-M. A digital multiphase controller then interleaves many such phases — the MP2891 drives 16 — so ripple currents cancel, transient current is shared, and per-phase current/temperature sense (Accu-Sense) closes balancing and protection loops. Intelli-Module goes one step further, co-packaging the stage with its inductor and capacitors so the whole buck phase is a placement object that can sit millimetres from an AI processor; MPS reference designs pair first-stage modules with second-stage Intelli-Modules to deliver up to 2000A at 0.8V in an OAM form factor. The same integration pattern repeats in motion: MagAlpha senses absolute shaft angle magnetically with no ADC in the SpinAxis approach, and e-Motion controllers close field-oriented control around that angle.
+
+**How work flows through it**
+
+- Process: MPS process technology is qualified at a foundry partner; from early 2027 GF Singapore 300mm is slated to add capacity under the Sep 2026 agreement.
+
+- Stage: Intelli-Phase DrMOS dies integrate HS/LS MOSFETs, drivers, bootstrap, current/temperature sense and protection in 5x6mm to 6x6mm packages.
+
+- Module: Intelli-Modules co-package stages with inductors and capacitors; each module reports current, temperature and faults.
+
+- Control: A digital multiphase controller (up to 16 phases, MP2891) interleaves PWM, balances currents and sequences rails.
+
+- Deliver: First-stage modules step a high-voltage bus (e.g. 54V) down; second-stage modules deliver up to 2000A at 0.8V in the OAM reference design.
+
+- Observe: PMBus/I2C telemetry (VIN, VOUT, IOUT, temperature, faults) closes the loop to the host power manager.
+
+**Inside the signature blocks (Level-2)**
+
+#### Intelli-Phase / Intelli-Module AI core power: monolithic stage plus digital multiphase control
+
+**Internal organisation:** Sub-blocks: (a) monolithic half-bridge die — high-side and low-side power MOSFETs, gate drivers with optimised dead time, built-in bootstrap switch, tri-state PWM input logic, Accu-Sense current sensing, temperature sensing, current-limit/over-temperature/catastrophic-fault reporting; (b) Quiet Switcher Technology circuitry that suppresses switch-node ringing in the monolithic architecture (MP87000-M datasheet: limits peak switching voltages to under 2V above VIN); (c) package as architecture — exposed-top LGA/TLGA (5x6mm, 6x6mm) for top-side cooling, dual-phase variants putting two phases in one 6x6mm LGA-40; (d) Intelli-Module layer adding inductor and capacitors around the stage; (e) digital controller (MP2891, 16-phase) generating interleaved PWM and consuming per-phase current/temperature sense. MPS does not publish die-level internals (FET cell design, driver strength, sense topology) in the sources read; those are not invented here.
+
+**Trace:** A 54V rack bus enters first-stage power modules in the OAM reference design. First stage: Modules step 54V toward an intermediate rail sized for the second stage. Second stage: MPC22167-130 two-phase Intelli-Modules (4-16V in, up to 130A each) receive tri-state PWM from the MP2891 16-phase controller. Switching: Each phase's HS/LS MOSFETs chop the input; the module inductor smooths current; Quiet Switcher circuitry damps switch-node overshoot. Balance: Accu-Sense current reports let the controller equalise phase currents so no phase thermally runs away at kiloamp totals. Deliver: Phases sum at the load: up to 2000A at 0.8V in the reference design, placed close to the processor to cut PDN losses; MPS claims 2.5x power-density improvement for the module approach (vendor claim).
+
+**Bottleneck relieved / created:** Relieves: board-area and parasitic-inductance limits on AI core rails — discrete driver/FET/inductor placement cannot reach kiloamp currents beside the processor without ringing and PDN loss. Creates: thermal density (exposed-top cooling becomes mandatory), dependence on proprietary process capacity at foundries (hence the GF Singapore deal and the USD 6B capacity statement), and controller/module co-design lock-in.
+
+**Governing numbers:** MP86884: 55A, 4.5-14V, 100kHz-1MHz, 6x6mm TQFN. MP87000-M: 90A, 3-16V, TLGA-41 5x6mm, QST peak under VIN+2V (datasheet claim; non-QST comparison 26.5V at VIN=12V, IOUT=90A). MP87595: dual-phase, 90A/phase max continuous, 3-16V, LGA-40 6x6mm exposed top, Theta-JT 0.2C/W and Theta-JB 0.8C/W when exposed (Sep 2026 article). MP87597: 100A/phase, up to 8V. MPC22167-130: 130A, 4-16V, 3.5g. OAM reference: 2000A max, 54V in, 0.8V out. Eval boards: 170A module at 500kHz, 120A at 700kHz, VIN 10-16V, VOUT 0.8V.
+
+**Sources:** MPS Intelli-Module product page; MPC22167-130 OAM use case; dual-phase DrMOS article A-0083 Rev 1.01 (Sep 14, 2026); MP86884 and MP87000-M datasheets; MP2891 eval-board documents; Q3 2026 earnings commentary (Enterprise Data mix).
+
+#### e-Motion / MagAlpha motion sensing and field-oriented control
+
+**Internal organisation:** Sub-blocks: (a) MagAlpha magnetic angle sensor — Hall sensing elements using patented SpinAxis phase detection, which MPS says eliminates any need for analog-to-digital conversion or complex angle calculation, outputting instantaneous absolute angle digitally (SPI/SSI, PWM, ABZ quadrature, UVW commutation emulation on MAQ430); (b) newer MA600 variant integrating a precision TMR sensor for high bandwidth/accuracy; (c) motor-control ASIC/controller (MP6570 three-phase BLDC controller with integrated high-accuracy angle sensor; MP6710 eMotion servo controller) implementing field-oriented control with Park/inverse-Park transforms against the sensed electrical angle, including a stored theta-bias alignment; (d) three-phase MOSFET power stage and pre-drivers; (e) smart-motor module packaging all of it on one PCB sized for NEMA-17/23 motors with RS485 or PULSE/DIR interfaces. Sensor die internals beyond the SpinAxis description are not published in sources read.
+
+**Trace:** A diametrically magnetised disc magnet on the motor shaft rotates over the MagAlpha sensor (end-of-shaft, side-shaft or orthogonal placement). Sense: SpinAxis Hall phase detection converts field angle to a digital absolute angle — up to 15-bit resolution family-wide, 12-bit (3-sigma) on automotive MAQ470, up to 21kHz bandwidth. Align: The controller applies its stored theta bias so sensor angle maps to rotor electrical angle for Park transforms (MP6570 alignment procedure). Control: Field-oriented control computes phase currents; a dynamic speed observer variant filters position noise to estimate rotor speed (MPS article). Drive: Pre-drivers switch the three-phase MOSFET stage; UVW emulation or FOC PWM energises windings in sequence. Report: Angle, speed, direction and rotation count are readable over SPI/SSI or ABZ; smart-motor examples claim 0.3-degree position resolution at 77W continuous.
+
+**Bottleneck relieved / created:** Relieves: encoder cost, size and contact wear — absolute angle with no optical disc, no ADC latency in the SpinAxis claim, and commutation without three Hall sensors. Creates: dependence on magnet placement and stray-field immunity, theta-bias calibration per motor, and accuracy limits (INL under 0.1 degree family claim) versus high-end optical encoders.
+
+**Governing numbers:** MagAlpha family: up to 15-bit resolution, up to 21kHz bandwidth, INL under 0.1 degree, under 0.5uA idle, 2x2x0.6mm UTQFN smallest. MAQ430/MAQ470: 12-bit, 30-150mT field range, eight programmable thresholds in about 15mT steps, QFN 3x3mm, AEC-Q100 Grade 1, -40 to +125C. MA702: 12-bit. Smart motor EVKT-MSM942077-24: 77W, NEMA-17 42mm, 0.3-degree resolution. MP6570: integrated angle sensor plus FOC controller.
+
+**Sources:** MPS MagAlpha product page; MAQ430/MAQ470 article; MP6570 sensor-bias application note; eMotion emergency-ventilator article; FOC dynamic-speed-observer article.
+
+**Down to the primitives (Level-3)**
+
+#### AI core-power primitives
+
+Primitives are named with their role in this platform; parameters only where MPS publishes them (see Level-2 numbers).
+
+- Power MOSFET half-bridge (HS/LS pair): The switching primitive: alternately connects the inductor to VIN and ground; integrated monolithically with its driver in Intelli-Phase. Cell design and RDS(on) splits not published in sources read.
+
+- Gate driver with dead-time control: Drives HS/LS gates with on-chip optimised dead time to prevent shoot-through while minimising body-diode conduction.
+
+- Bootstrap switch and capacitor interface: Built-in switch charges the bootstrap capacitor (external 0.22-1uF on MP86884) to float the high-side driver above the switch node.
+
+- Tri-state PWM input decoder: Three-level logic input: high/low drive the phases, mid-state forces high-impedance/diode-emulation for light-load efficiency.
+
+- Current-sense amplifier (Accu-Sense): Reports inductor/phase current to the controller for balancing, current limit and telemetry; sense topology not published.
+
+- Temperature sensor and fault comparators: Junction-temperature sense plus over-current, over-temperature and catastrophic-fault comparators with fault flag reporting.
+
+- Multiphase PWM generator / phase interleaver: Controller primitive (MP2891: 16 phases) phase-shifting PWM edges so ripple cancels and transient current shares across phases.
+
+- Inductor and capacitor bank (module passives): Energy-storage primitives co-packaged in Intelli-Module; values not published in sources read, module ratings are (130A/170A classes).
+
+Digital-controller internals (ADC resolution, loop compensator structure, NVM cell type) are not published in the sources read and are not invented; PMBus/I2C register behaviour is documented at interface level only.
+
+#### Motion/sensing primitives
+
+Same rule: role in this block, parameters only where published.
+
+- Hall sensing elements (SpinAxis array): Sense in-plane magnetic field components; phase detection extracts angle without an ADC in MPS's description.
+
+- TMR sensor element (MA600): Tunnelling-magnetoresistance sensing integrated for precision high-bandwidth angle measurement in robotics/position control.
+
+- Phase detector / angle extractor: Converts Hall phase to digital absolute angle; up to 15-bit family resolution, 12-bit automotive parts.
+
+- Quadrature (ABZ) and UVW output generators: Emulate incremental-encoder and three-Hall commutation signals so legacy drives can consume the magnetic sensor directly.
+
+- SPI/SSI and PWM interface logic: Digital readout of angle/speed/direction; PWM duty encodes angle for simple controllers.
+
+- FOC transform datapath (Clarke/Park, inverse Park): Rotates phase currents into rotor frame using sensed electrical angle plus stored theta bias; implemented in motor-control ASIC.
+
+- Speed observer / filter: Dynamic observer filters position-measurement noise to estimate rotor speed for the control loop (MPS article).
+
+- Three-phase pre-driver and MOSFET stage: Six-switch bridge driving BLDC/PMSM windings under FOC PWM; smart-motor modules integrate it with sensor and controller.
+
+Hall-element geometry, SpinAxis circuit detail and FOC datapath widths are not published in sources read; named at primitive level only.
+
+**Down to the gates (Level-4)**
+
+#### AI core-power primitives down to the floor
+
+Textbook-standard decomposition, labelled as such; power-MOSFET and analogue leaves are semiconductor-device physics, not logic gates, and do not decompose into NAND/NOR trees. No gate counts are claimed for MPS dies.
+
+- Power MOSFET (textbook-standard): Vertical DMOS/LDMOS-style device in BCD-class processes generally: gate oxide over a channel, drift region sustaining blocking voltage, source/body contacts; on-resistance trades against breakdown voltage. MPS cell specifics unpublished.
+
+- Gate driver output stage (textbook-standard): Tapered CMOS inverter chain (NAND/NOR pre-logic plus large PMOS/NMOS output pair) sized to charge/discharge power-FET gate capacitance; level shifter (cross-coupled latch) floats the high-side command.
+
+- Dead-time / interlock logic (textbook-standard): Cross-coupled NAND/NOR interlock with delay elements (inverter chains or current-starved delays) so HS and LS commands can never overlap.
+
+- Bootstrap diode/switch (textbook-standard): Diode or synchronous MOSFET switch charging the bootstrap capacitor when the switch node is low; a device-level leaf, not gates.
+
+- Current-sense amplifier (textbook-standard): Sense FET or shunt plus differential pair, current mirrors and comparator/ADC interface; analogue leaf built from matched transistors, not logic gates.
+
+- Comparator (textbook-standard): Differential pair with active load and latch (cross-coupled inverters) for current-limit and fault thresholds; hysteresis from positive feedback devices.
+
+- PWM counter/comparator (textbook-standard): Digital primitive: binary counter (D flip-flops, each two cross-coupled latch stages, about 20-28 transistors in standard cells) plus magnitude comparator (XOR/AND tree) setting duty; phase interleaving offsets counter phases.
+
+- NVM / register file (textbook-standard): Configuration storage: SRAM/register cells (6T SRAM cell standard) for volatile settings and charge-trap/floating-gate-type NVM cells generally for retained settings; MPS cell type unpublished.
+
+Analogue/power leaves (MOSFET drift region, sense amplifier, bootstrap) stop at transistor/device level by physics; only the digital control primitives decompose to gates, and those constructions are textbook-standard, not MPS-specific facts.
+
+#### Motion/sensing primitives down to the floor
+
+Textbook-standard decomposition, labelled as such; magnetic sensing elements are device-physics leaves.
+
+- Hall plate (textbook-standard): Biased semiconductor cross: Lorentz force deflects carriers, producing a differential Hall voltage proportional to field; spinning-current chopping generally cancels offset. MPS SpinAxis circuit detail unpublished.
+
+- TMR element (textbook-standard): Magnetic tunnel junction: two ferromagnetic layers separated by a thin oxide barrier; resistance depends on magnetisation alignment. A spintronic device leaf, not gates.
+
+- Instrumentation amplifier (textbook-standard): Matched differential pairs, current mirrors and gain-setting resistors amplifying microvolt Hall signals; analogue transistor-level leaf.
+
+- Phase detector (textbook-standard): Comparator zero-crossing detection plus counter/timer (flip-flop chains) measuring phase, or multiplier-plus-filter in analogue form; exact MPS form unpublished.
+
+- ADC where present (textbook-standard): SAR form generally: comparator, DAC (capacitor/resistor array with mux switches) and successive-approximation register (flip-flops); MPS claims SpinAxis avoids ADC conversion for angle.
+
+- FOC arithmetic (textbook-standard): Multiplier arrays (AND partial products into adder trees of full adders — two half adders, XOR/AND/OR gates) and pipeline registers implement Clarke/Park rotations; widths unpublished.
+
+- Quadrature/UVW logic (textbook-standard): Small FSM (D flip-flops plus NAND/NOR next-state logic) sequencing ABZ edges or UVW states from decoded angle sectors (comparators plus priority encoding).
+
+- SPI interface (textbook-standard): Shift register (flip-flop chain), bit counter and muxes for MOSI/MISO; standard digital construction.
+
+Hall/TMR leaves stop at device physics; amplifier/comparator leaves stop at matched-transistor level; only interface/FSM/arithmetic primitives reach gates, as textbook-standard constructions.
+
+**Key numbers**
+
+- Founded 1997 by Michael Hsing (still CEO/chairman); Nasdaq: MPWR; fabless — no single headquarters per SEC filings (West Palm Beach FL and Kirkland WA principal offices; 2026 releases datelined Schaffhausen, Switzerland)
+
+- FY2025 revenue USD 2,790.459 million (+26.4% YoY); GAAP gross margin 55.2%; GAAP operating income USD 728.6 million; 10-K net income USD 621.5 million (restated; Feb 5, 2026 release had said USD 615.9 million)
+
+- FY2025 end markets: Storage and Computing USD 732.5M (26.3%), Enterprise Data USD 701.8M (25.2%), Automotive USD 592.5M, Communications USD 309.1M, Consumer USD 255.2M, Industrial USD 199.4M
+
+- Q3 2026 revenue USD 1,202.4 million (+63.1% YoY, +22.6% QoQ) — first USD 1 billion quarter; GAAP net income USD 271.1M, non-GAAP USD 402.7M; Q4 2026 guidance USD 1,315-1,385M
+
+- Q3 2026 Enterprise Data USD 506.7M = 42.1% of revenue (+164.6% YoY, AI/server power); Communications USD 187.4M (+134.7% YoY, optical modules/switches)
+
+- Intelli-Phase examples: MP86884 55A half-bridge in 6x6mm TQFN (4.5-14V, 100kHz-1MHz); MP87000-M 90A in 5x6mm TLGA-41 (3-16V) with Quiet Switcher; dual-phase MP87595 90A/phase and MP87597 100A/phase (8V) in 6x6mm LGA-40, Sep 2026 article
+
+- Intelli-Module MPC22167-130: two-phase module, up to 130A continuous, 4-16V in, 3.5g typical; OAM reference design up to 2000A output (54V in, 0.8V out) with MP2891 16-phase controller
+
+- MagAlpha: up to 15-bit resolution, up to 21kHz bandwidth, INL under 0.1 degree, under 0.5uA idle, 2x2mm UTQFN smallest; MAQ430/MAQ470 automotive 12-bit, 30-150mT, AEC-Q100 Grade 1, -40 to +125C
+
+- Axign B.V. acquired Jan 3, 2024 (announced Feb 7, 2024) for about USD 33.7M cash — programmable multicore DSP for class-D audio
+
+- Sep 9, 2026: GlobalFoundries long-term agreement to deploy MPS proprietary process technology at GF 300mm Singapore fab, capacity expansion targeted early 2027; Q3 2026 capacity surpassed USD 6B annual-revenue support (company statement)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: monolithic power-stage integration owned at process level; module-level integration (stage plus magnetics) for AI core power; digital multiphase control with per-phase sense/telemetry; magnetic absolute-angle sensing (SpinAxis) fused with FOC motor control. Limits and tradeoffs: fabless dependence on foundry capacity and process transfer (GF Singapore is mitigation, not ownership); concentration risk as Enterprise Data reached 42.1% of Q3 2026 revenue and Asia customers were 92% of FY2025 revenue per the 10-K excerpt; proprietary-process moat is opaque to outside verification (node and cell details unpublished); a Feb 2026 restatement of FY2024 statements and a disclosed material weakness in internal control (10-K) are governance blemishes. Lineage: founded 1997 in the BCD power-IC tradition; grew through point-of-load conversion into automotive, then AI/server core power; Axign (2024) added audio DSP. It competes, per its 10-K competitor list, with Analog Devices, Infineon, NXP, onsemi, Power Integrations, Renesas, ROHM, Semtech, STMicroelectronics and Texas Instruments. One-line summary: MPS turned the voltage regulator into a monolithic, module-scale, digitally managed architecture — and AI's kiloamp rails made that the main event.
+
+**Honesty / disputes**
+
+Honesty notes: vendor superlatives and performance claims (2.5x power density, Quiet Switcher overshoot limits, revolutionary MagAlpha advantages, capacity supporting USD 6B revenue) are recorded as MPS claims, not independently benchmarked. Headquarters is disputed in secondary sources (Kirkland vs West Palm Beach); MPS filings say it does not maintain a headquarters. BCD/BCD Plus naming and any process node (e.g. 55nm in secondary coverage) were not verified in primary sources read and are not asserted. FY2025 net income was corrected between the Feb 5, 2026 release (USD 615.9M) and the Feb 27, 2026 10-K (USD 621.5M) alongside an FY2024 restatement. Q4 2026 guidance and GF Singapore early-2027 capacity are forward-looking company statements, not results.
+
+**Fact records**
+
+70 fact records appended to fact-records.json in the same run ({'disputed': 4, 'verified': 60, 'unverifiable': 5, 'corrected': 1}); Monolithic Power Systems staged ADD, 650th ADD, 747 total after landing; primary sources SEC 10-K/Q4 release, Q3 2026 commentary, GF release, MPS product pages/datasheets/articles.
+
+### Vicor — Factorized Power Architecture, BCM/DCM Bus-Converter Modules and Vertical Power Delivery (founded 1981; FY2025 revenue USD 407.7 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Vicor Corporation (Nasdaq: VICR), incorporated in Delaware in 1981 and headquartered in Andover, Massachusetts, designs, manufactures and markets modular power components and systems built around one architectural idea: factorize power conversion — separate regulation from transformation/isolation, regulate first at a high bus voltage (typically 48V), bus that voltage to the load, and multiply current only at the point of load. Its Advanced Products implement Factorized Power Architecture (FPA) with PRM regulators and VTM current multipliers, BCM fixed-ratio bus converters and DCM regulated converters in ChiP/VIA packages; its older Brick Products serve conventional architectures. FY2025 total net revenues were USD 407.7 million (plus a separate USD 45.0 million patent litigation settlement); Q3 2026 revenue was USD 197.1 million, with royalty revenue USD 66.6 million, and on Nov 30, 2026 Vicor announced a new non-exclusive Vertical Power Delivery (VPD) patent license to an unnamed major hyperscaler effective Jan 1, 2027.
+
+Why it matters: AI processors draw kiloamp-class current at sub-volt rails, so the last centimetres of power delivery — distribution loss proportional to I-squared-R, transient response, and current density beside or under the processor — decide how much of the rack power budget becomes computation. Vicor is the architectural counterpoint to multiphase voltage regulators: instead of many PWM phases at the load, it buses 48V (or, via BCMs, converts 800V HVDC to 48V SELV) and uses a resonant fixed-ratio current multiplier at the load. Whether that wins on efficiency, density or manufacturability is contested and now litigated/licensed, which is itself part of the architecture's story in 2026.
+
+**Building blocks**
+
+- Factorized Power Architecture (FPA) — the system idea: Separate regulation from transformation/isolation and reverse the conventional sequence: regulate first, bus a regulated voltage approaching 48V, then current-multiply adjacent to the load. The 10-K contrasts this with Intermediate Bus Architecture, which needs an extra 48V-to-12V stage plus a multiphase VRM at the point of load. FPA is focused on, but not limited to, 48V DC distribution.
+
+- PRM pre-regulator modules: Non-isolated ZVS buck-boost regulators that generate the regulated factorized bus from an unregulated source; they can be placed where space/thermal conditions suit, away from the load. Current Vicor material lists 36-75V input, 5-55V output, up to 600W; the original FPA white paper generation was up to 320W at 1.5MHz. Control can be local, adaptive (compensating VTM output resistance) or remote loop per the white paper.
+
+- VTM current multipliers; MCD/MCM Power-on-Package; Vertical Power Delivery: Fixed-ratio SAC stages that step the factorized bus down to load voltage and multiply current, behaving as low-impedance DC transformers. Power-on-Package combines one MCD regulator with two MCM multipliers on the processor substrate (350W example: 0.7V, 650A average, 1,200A peak). VPD mounts the solution on the underside of the motherboard opposite the GPU/AI ASIC to cut distribution loss and free top-side I/O pins.
+
+- BCM bus-converter modules (fixed-ratio SAC): Isolated, unregulated fixed-ratio converters (K factor, e.g. 1/16) that translate a high-voltage bus to SELV: BCM4414 converts 500-800V to 31.3-50.0V at up to 35A in a 110.6 x 35.5 x 9.4mm VIA package; family material claims up to 150A and 98% peak efficiency. Bidirectional power flow is claimed for Vicor fixed-ratio converters in white-paper material. They front HVDC (380V/800V) systems and feed PRMs or 48V buses directly.
+
+- DCM DC-DC converter modules: Isolated, regulated, wide-input converters in ChiP packages: family up to 1300W and 96% peak efficiency claimed; DCM3623 up to 320W in 38.72 x 22.80 x 7.21mm, ZVS switching, trim/enable/fault pins, parallelable arrays (datasheets cite up to 8 units). Used where regulation plus isolation in one module beats factorizing, e.g. defense, industrial, rail and vehicle auxiliary rails.
+
+- ChiP / SM-ChiP / VIA packaging and Andover manufacturing: Converter-housed-in-Package technology integrates passives, magnetics, FETs and control into a thermally adept module with low top/bottom thermal impedance; the 10-K cites innovative electroplating of SM-ChiP modules as a proprietary manufacturing process. Manufacturing is concentrated in Andover (about 320,000 sq ft), with certain Advanced Products made/packaged/tested by third-party foundries and contractors in the US and Asia — vertically integrated compared with fabless peers, capacity-bound compared with IDMs.
+
+- Brick Products, Configurable and Custom Power: Integrated brick-format DC-DC converters plus AC rectification, filtering, PFC and transient protection for conventional CPA/DPA/IBA architectures, sold as mass-customized standard products, Configurable systems, and custom systems via Freedom Power Systems (Cedar Park, Texas) and Northwest Power (Milwaukie, Oregon). Still about 39.0% of FY2025 revenue, concentrated in aerospace/defense, industrial, instrumentation/test and transportation.
+
+- Patents, licensing and design tools: A portfolio around FPA, SAC, current multiplication and VPD, monetized through royalty licenses (royalty revenue USD 66.613M in Q3 2026 alone; Nov 30, 2026 hyperscaler VPD license effective Jan 1, 2027) and enforced through litigation/ITC actions whose merits are contested. Power System Designer and Whiteboard tools let customers architect, simulate efficiency/loss and configure systems — the Power Component Design Methodology.
+
+**The piece that makes it special**
+
+The special piece is factorization itself, implemented by a resonant fixed-ratio current multiplier: regulation is done once, upstream, at high voltage where current is low, and the load-side stage does no regulation at all — it is a SAC DC transformer with milliohm-class output impedance that can sit on the processor substrate or under the board. Every other choice (48V SELV bussing, BCM HVDC front ends, ChiP density, VPD placement, patent licensing) follows from splitting those two functions and optimizing each separately.
+
+**The architecture**
+
+The mechanism is factorization plus resonant fixed-ratio conversion. A PRM regulates an unregulated input to a factorized bus approaching 48V using a zero-voltage-switching buck-boost topology; that high voltage is bussed with low current, so copper loss and conduit volume fall. At the load, a VTM/MCM performs current multiplication: a Sine Amplitude Converter — a transformer-based series-resonant topology operated at fixed frequency locked to the primary tank resonance, switching at zero crossings — steps voltage down by a fixed ratio and current up by the inverse, behaving like a low-impedance DC transformer (hundreds of micro-ohms beyond 1MHz in Vicor material). Because output impedance stays flat to roughly two-thirds of resonant frequency, bulk capacitance can move upstream to the 48V side, where required capacitance falls with voltage squared. BCMs apply the same SAC idea at bus level (e.g. BCM4414: 500-800V in, 31.3-50.0V out, up to 35A, K=1/16), and DCMs wrap SAC/ZVS conversion with regulation and isolation in a ChiP module. Power-on-Package places MCMs on the processor substrate; vertical power delivery mounts them under the motherboard opposite the GPU/AI ASIC, freeing the processor perimeter for I/O.
+
+**How work flows through it**
+
+- Convert (optional): A BCM fixed-ratio SAC stage translates 800V/380V HVDC or a high-voltage battery to a 48V SELV bus (K=1/16 example), with galvanic isolation.
+
+- Regulate: A PRM ZVS buck-boost regulator creates the regulated factorized bus approaching 48V, placed for thermal convenience.
+
+- Bus: The factorized bus is distributed at high voltage/low current, minimizing I2R loss and copper volume versus 12V distribution.
+
+- Multiply: VTM/MCM current multipliers adjacent to, on-substrate with, or vertically under the processor step voltage down by fixed ratio and current up inversely.
+
+- Deliver: The load sees sub-volt, hundreds-of-amps power with low output impedance and fast transient response; bulk capacitance lives upstream at 48V.
+
+- Observe / license: Communications controllers and design tools monitor/configure the system; where OEMs build VPD themselves, Vicor licenses the patents for royalties.
+
+**Inside the signature blocks (Level-2)**
+
+#### Factorized Power Architecture: PRM regulator plus VTM/MCM current multiplier (SAC)
+
+**Internal organisation:** Sub-blocks: (a) PRM — ZVS buck-boost power stage, control ASIC supporting local/adaptive/remote loop control (adaptive loop compensates VTM output resistance; remote loop senses load voltage), placed away from the load; (b) factorized bus — regulated near-48V distribution with ceramic bulk capacitance moved upstream (white-paper example: 1000uF at 1.5V becomes about 1uF at 48V for equal stored energy); (c) VTM/MCM — SAC resonant power train: primary FET bridge locked to tank resonance, resonant capacitor plus transformer leakage inductance as tank, isolation transformer with fixed turns ratio, secondary synchronous rectifiers, drive/control transformer or ASIC generating zero-crossing switching; (d) MCD variant adding high-bandwidth low-noise regulation in Power-on-Package; (e) communications controller coordinating PRM/VTM. Die-level ASIC internals, FET cell design and transformer construction details are proprietary and not published in sources read; not invented here.
+
+**Trace:** A 48V server backplane feeds a PRM regulator. Regulate: The PRM ZVS buck-boost holds the factorized bus at the voltage that, divided by the VTM fixed ratio, yields the core rail (e.g. about 48V toward 1.0V in the 10-K example). Bus: Regulated 48V crosses the board at low current; distribution loss is minimized versus bussing 12V or 1V. Multiply: MCMs on the processor substrate (or under the board in VPD) run SAC resonance at fixed frequency; load increase raises sinusoidal tank amplitude, not frequency or duty cycle. Respond: Low, flat output impedance (hundreds of micro-ohms beyond 1MHz claimed; early white paper: ROUT as low as 0.8 milliohm, response under one microsecond at 3.5MHz effective) supplies transient current without massive point-of-load capacitance. Deliver: Example configuration delivers 0.7V at 650A average, up to 1,200A peak, for a 350W AI accelerator card (company claim).
+
+**Bottleneck relieved / created:** Relieves: point-of-load current density, PDN I2R loss and transient-capacitance bulk that limit multiphase VRMs at kiloamp currents, and frees processor perimeter/substrate pins for I/O in VPD/PoP placements. Creates: dependence on a proprietary two-stage ecosystem and patent licenses, resonant-tank/transformer design that few can second-source, thermal density at the multiplier, and Andover module-fab capacity as the scaling bottleneck.
+
+**Governing numbers:** PRM current material: 36-75V in, 5-55V out, up to 600W, 98% peak efficiency claimed; original white-paper PRM: 18-36V and 36-75V ranges, up to 320W, up to 1100W/in3, up to 97%, 1.5MHz. VTM white paper: ROUT as low as 0.8 milliohm single module, flat impedance to about 1MHz, response under 1us, 3.5MHz effective switching. PoP example: 350W, 0.7V, 650A average, 1,200A peak. 48V vs 12V: current /4, I2R loss /16. Efficiency/density figures are vendor claims under stated conditions, not independently benchmarked here.
+
+**Sources:** Vicor FY2025 10-K (FPA sequence, PoP, VPD); FPA white paper fpa101.pdf (PRM/VTM, SAC, loop control); 48V distribution white paper; bulk-capacitance white paper; SAC EEHE 2025 presentation.
+
+#### BCM/DCM converter modules in ChiP/VIA packaging (SAC and ZVS)
+
+**Internal organisation:** Sub-blocks: (a) BCM SAC power train — primary bridge, series resonant tank (capacitor plus transformer leakage), isolation transformer setting K factor, secondary synchronous rectification, fixed-frequency resonance-locked control; bidirectional in Vicor fixed-ratio material; (b) DCM regulated stage — wide-input ZVS conversion with regulation loop, trim (TR), enable (EN) and fault (FT) signal pins, over-current/over-voltage/short-circuit/thermal protection, parallel-array current sharing (up to 8 units on cited datasheets); (c) ChiP package — substrate integrating magnetics, FETs, passives and control with electroplated interconnect (SM-ChiP) and low top/bottom thermal impedance, through-hole or surface-mount/VIA variants; (d) EMI/filter interface — external common/differential-mode filtering in typical applications. Internal controller ASIC architecture, tank component values and FET ratings are not published in sources read.
+
+**Trace:** An 800V battery/HVDC bus enters a BCM4414. Transform: SAC resonance at fixed frequency transfers energy through the isolation transformer at K=1/16; output tracks input at 31.3-50.0V for 500-800V in, up to 35A. Bus at SELV: The isolated 48V-class bus powers loads directly or feeds downstream regulators, with fast transient response claimed to eliminate a bulky intermediate 48V battery in the ReVolt case study. Regulate locally: A DCM3623 taps the bus (or a wide 9-154V family input range) and produces an isolated regulated rail, e.g. 12V/15V/48V variants up to 320W, trimmable, with fault reporting. Protect: Enable/fault pins and internal OC/UV/short-circuit/thermal shutdown bound faults; arrays parallel for higher power. Cool: ChiP/VIA package conducts heat from top and bottom faces to chassis/board, enabling the claimed density.
+
+**Bottleneck relieved / created:** Relieves: high-voltage-to-SELV conversion size/weight and intermediate energy storage in EV, robotics, HVDC datacenter and defense systems; one fixed-ratio stage replaces bulkier multi-stage conversion. Creates: unregulated BCM output that still needs downstream regulation for tight rails, isolation/creepage and EMI-filter design burden at 800V, and single-source proprietary modules.
+
+**Governing numbers:** BCM family: 36-800V in, 2.4-55.0V out, up to 150A, 98% peak claimed, smallest 22.0 x 16.5 x 6.7mm. BCM4414: 500-800V in, 31.3-50.0V out, up to 35A, 110.6 x 35.5 x 9.4mm, 770W/in3 in ReVolt case study, more than 1,600W at greater than 97% in robotics eBook. 700V BCM VIA release: 1.75kW, 97% peak, 700W/in3, 4.3kV isolation. DCM: up to 1300W family, 96% peak claimed; DCM3623 up to 320W, 38.72 x 22.80 x 7.21mm, 24.0g on cited variant, 92.1-92.5% peak on 240W variants, 3000VDC isolation. SAC BCM example (EEHE 2025): up to 5kW peak/100A peak, 98.3% peak, 97.8% full power, 61 x 35 x 7mm — presentation example, not a catalog rating.
+
+**Sources:** Vicor robotics product material and eBook; ReVolt case study; 700V BCM VIA press release; DCM3623 datasheets (Rev 1.2, 03/2024 variants); SAC EEHE 2025 presentation; fixed-ratio converter white paper.
+
+**Down to the primitives (Level-3)**
+
+#### FPA primitives (PRM + VTM/MCM)
+
+Primitives named with their role in this platform; parameters only where Vicor publishes them (see Level-2 numbers).
+
+- ZVS buck-boost power stage (PRM): Regulates the factorized bus with zero-voltage switching to cut switching loss at megahertz-class frequency; exact switch arrangement not published in sources read.
+
+- SAC resonant tank (capacitor + transformer leakage inductance): Series-resonant energy-transfer primitive; operated at fixed resonant frequency, load changes amplitude not frequency. Tank values proprietary/unpublished.
+
+- Isolation / ratio transformer: Sets VTM fixed voltage ratio and provides isolation in VTM/BCM forms; turns ratio is the architecture (K factor), construction proprietary.
+
+- Primary FET bridge with resonance-locked gate drive: Switches at zero crossings of the sinusoidal tank current (ZCS-ZVS), minimizing switching dissipation and harmonics.
+
+- Secondary synchronous rectifiers: Rectify the secondary sinusoid with controlled slew for ZVS/ZCS above 1MHz per patent material; device details unpublished.
+
+- Control ASIC / communications controller: Locks frequency to resonance, implements local/adaptive/remote PRM loop control and system communication; internal architecture unpublished.
+
+- Upstream ceramic capacitor bank: Bulk energy storage moved to the 48V side where required capacitance falls with voltage squared (1000uF at 1.5V to about 1uF at 48V example).
+
+- Current-multiplier output network (MCM placement): Low-inductance substrate/under-board interconnect delivering hundreds of amps; placement itself is a primitive — PDN resistance, not silicon, dominates loss.
+
+Controller ASIC internals, gate-driver strengths, tank component values and transformer construction are proprietary and unpublished in sources read; no queue depths, process nodes or gate counts are claimed.
+
+#### BCM/DCM ChiP primitives
+
+Same rule: role in this block, parameters only where published.
+
+- Fixed-ratio SAC stage (BCM): DC-transformer primitive: Vout = K x Vin (e.g. K=1/16), isolated, bidirectional claimed, unregulated output tracking input.
+
+- Regulated ZVS converter stage (DCM): Wide-input isolated regulation with trim; internal compensation requires external output capacitance on cited datasheets (1000-20000uF range, 10mohm ESR example).
+
+- Magnetics (transformer / coupled structures): Energy transfer and isolation; leakage inductance doubles as resonant element in SAC, so magnetics are circuit, not just component.
+
+- Power MOSFET switches and synchronous rectifiers: High-frequency soft-switched devices; ratings/cell design unpublished in sources read.
+
+- Protection comparators and fault logic: Over-current, over-voltage/under-voltage, short-circuit and thermal shutdown with FT fault pin, EN enable and TR trim interfaces on DCM.
+
+- Parallel-array current-sharing interface: Datasheets cite arrays up to 8 DCM units (e.g. 1920W/1280W examples depending on variant) for scalable power.
+
+- ChiP electroplated interconnect / substrate: SM-ChiP electroplating integrates FETs, magnetics, passives and control; low top/bottom thermal impedance is the package primitive.
+
+- EMI filter interface: External common/differential-mode input filtering in typical applications; SAC narrow noise spectrum (switching frequency and 2x) reduces filter burden claimed.
+
+Package thermal impedances are described qualitatively (very low) in sources read except presentation examples; no invented depths, widths or process nodes.
+
+**Down to the gates (Level-4)**
+
+#### FPA primitives down to the floor
+
+Generic gate construction below is textbook-standard, labelled as such; it is not a claim about Vicor silicon. Analogue/power/magnetic leaves are explicitly not gate-decomposable.
+
+- Control ASIC logic (textbook-standard): Digital control/communication logic, where present, decomposes generically to NAND/NOR gates (NAND2 = 4 transistors textbook), latches/flip-flops (DFF about 20-28 transistors standard-cell textbook) and FSM counters; Vicor publishes no gate counts, so none are claimed for its ASICs.
+
+- Gate drivers (analogue/power leaf): Driver output stages are sized power transistors driving FET gate charge; textbook CMOS inverter/tapered buffer construction applies generically, but drive strength and dead-time circuitry are proprietary — not gate-counted.
+
+- Power MOSFETs (device leaf, not gates): Switching FETs are power devices whose drift region, channel and body diode set RDS(on), charge and breakdown; they do not decompose into logic gates. Cell design unpublished.
+
+- Resonant tank capacitor (passive leaf): Film/ceramic capacitor element; no transistor decomposition. Value proprietary/unpublished.
+
+- Transformer magnetics (magnetic leaf): Core, windings and leakage inductance; governed by flux, turns and geometry, not gates. Construction proprietary.
+
+- Synchronous rectifiers (power leaf): Power MOSFETs timed to secondary zero crossings; device-level, not logic. Timing generation is control-ASIC logic (textbook-standard above).
+
+- Sense/protection comparators (analogue leaf): Textbook construction: differential pair plus current-mirror load plus output stage (transistor-level analogue), but Vicor sense topology/thresholds beyond datasheet limits are unpublished.
+
+- Capacitor bank / PDN copper (passive leaf): Ceramic capacitors and board/substrate copper; ESR/ESL and I2R loss govern, no gate decomposition.
+
+The floor here is mostly not gates: transformer, resonant tank, power MOSFET drift regions and package copper are the architecture. Only control/communication logic bottoms out at textbook gates, and Vicor-specific counts are unpublished.
+
+#### BCM/DCM ChiP primitives down to the floor
+
+Same labelling rule: textbook-standard generic construction only; power/magnetic/package leaves named as non-decomposable.
+
+- DCM/BCM controller logic (textbook-standard): Enable/trim/fault sequencing and protection state logic decompose generically to NAND/NOR, latches and counters; no Vicor gate counts published or claimed.
+
+- Protection comparators (analogue leaf): Textbook differential-pair/current-mirror comparator construction generically; thresholds are datasheet limits, internal topology unpublished.
+
+- Primary bridge FETs (power leaf): High-voltage power MOSFETs (800V-class bus on BCM4414); drift-region device physics, not gates.
+
+- Secondary rectifiers (power leaf): Synchronous MOSFET rectification at megahertz resonance; device-level leaf.
+
+- Isolation transformer (magnetic/safety leaf): Reinforced isolation barrier (3000VDC DCM3623 variants, 4.3kV 700V BCM release) plus turns ratio; creepage/core/windings, no gate decomposition.
+
+- Resonant/filter passives (passive leaf): Tank and EMI-filter capacitors/inductors; values partly external per datasheets, internal values unpublished.
+
+- ChiP substrate and electroplated interconnect (package leaf): Electroplated copper structures and substrate vias carry current/heat; governed by geometry and thermal impedance, not transistors.
+
+- Thermal interface / chassis path (thermal leaf): Top/bottom package faces to heatsink/board; thermal resistance examples only where published (0.7K/W in EEHE SAC example), otherwise qualitative.
+
+No process node, gate count, queue depth or FIFO/mux parameter is published for Vicor modules in sources read, and none is invented; digital content is control/protection logic only.
+
+**Key numbers**
+
+- Incorporated in Delaware in 1981; IPO May 1991 per FY2025 10-K (some secondary sources say 1990 — entry follows the filing); Nasdaq: VICR; HQ and manufacturing in Andover, Massachusetts (approximately 320,000 sq ft facility); 1,092 full-time employees at Dec 31, 2025
+
+- FY2025 total net revenues USD 407.701 million (+13.5% YoY), of which Advanced Products including royalty revenue USD 248.562 million (about 61.0%) and Brick Products USD 159.139 million (about 39.0%); separate USD 45.0 million patent litigation settlement received Q2 2025 is NOT in that revenue figure (USD 452.7M totals in some databases add it)
+
+- FY2025 net income USD 118.556 million (USD 2.61 diluted); gross margin USD 259.429 million, 57.3% of total net revenues plus patent settlement; backlog USD 176.938 million at Dec 31, 2025
+
+- Q3 2026 (reported Oct 20, 2026): product and royalty revenues USD 197.1 million (+78.5% YoY, +37.5% sequential); product revenue USD 130.501M, royalty revenue USD 66.613M; net income USD 63.3M (USD 1.33 diluted); backlog USD 406 million (+166% YoY)
+
+- Power-on-Package example in 10-K: one MCD plus two MCMs, 350W AI accelerator card, delivers 0.7V, 650A average and up to 1,200A peak to the GPU/AI ASIC (company configuration claim)
+
+- BCM family (Vicor robotics/product material): isolated fixed-ratio, input 36-800V family-wide, output 2.4-55.0V, up to 150A, peak efficiency 98% claimed; BCM4414 example 500-800V in, 31.3-50.0V out, up to 35A, 110.6 x 35.5 x 9.4mm, K=1/16, more than 1,600W at greater than 97% efficiency claimed in eBook
+
+- DCM family: isolated regulated, up to 1300W family-wide, peak efficiency 96% claimed; DCM3623 examples up to 320W, 38.72 x 22.80 x 7.21mm ChiP, ZVS high-frequency switching, up to 3000VDC isolation on cited datasheets
+
+- PRM family (Vicor material): input 48V nominal (36-75V), output 48V nominal (5-55V), up to 600W, peak efficiency 98% claimed; earlier FPA white paper PRM attributes: up to 320W, up to 97% efficiency, 1.5MHz switching (generation-specific, not merged)
+
+- Nov 30, 2026: new non-exclusive VPD patent license granted to an unnamed major hyperscaler, effective Jan 1, 2027, explicitly without payment or release for prior infringement by suppliers including Delta Electronics (Vicor statement; licensee and royalty terms undisclosed)
+
+- 48V rationale (Vicor white paper): moving distribution from 12V to 48V cuts input current by 4x and I2R losses by 16x at same power; 48V remains within 60V SELV limit per 10-K
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: factorization (regulate first, multiply current at the load); SAC resonant fixed-ratio conversion as a DC transformer; 48V SELV distribution and 800V-to-48V BCM front ends; Power-on-Package/vertical placement of current multipliers; ChiP module packaging manufactured in Andover; patent licensing as a second revenue engine. Limits and tradeoffs: proprietary single-source ecosystem and contested IP (infringement allegations against suppliers/OEMs are Vicor claims, disputed by respondents; licensing terms largely undisclosed); module-fab capacity concentration in Andover versus IDM scale; Brick business in mature, price-competitive markets; customer concentration as Advanced Products focus on datacenter/hyperscalers; efficiency/density superlatives are vendor claims under specific conditions. Lineage: founded 1981 around high-frequency ZVS conversion and brick modules; FPA/VI Chip announced in the 2000s (secondary timelines vary — see fact records); ChiP packaging in the 2010s; Power-on-Package for AI, then VPD and HVDC BCMs. Competitors per 10-K framing: IDMs and fabless power-semiconductor vendors for Advanced Products, integrated power-supply makers for Brick Products (no named list in excerpts read). One-line summary: Vicor bet that power delivery is an architecture — factorize it, resonate it, put the multiplier under the processor, and license the idea.
+
+**Honesty / disputes**
+
+Honesty notes: FY2025 revenue USD 407.7M excludes the USD 45.0M patent settlement; databases showing USD 452.7M add the two — entry keeps them separate. IPO year: 10-K says May 1991, some secondary sources say 1990; incorporation: Delaware per 10-K, Massachusetts/Andover in some secondary sources. Efficiency (98% BCM/PRM peak, 96% DCM peak), density (770W/in3 BCM4414 case study, 700W/in3 700V BCM) and transient claims are vendor figures under specific conditions, recorded as claims. VPD infringement/liability statements (including naming Delta) are Vicor allegations in its Nov 30, 2026 release, not adjudicated facts in sources read; licensee identity and royalty rates are undisclosed. Founder patent counts, lead-customer identity, SAM forecasts and second-generation VPD performance multipliers seen in secondary coverage are unverifiable from primary sources read and are not asserted. Q4 2026 outlook statements in secondary call coverage are forward-looking and not used as results.
+
+**Fact records**
+
+73 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 55, 'unverifiable': 6, 'corrected': 1}); FY2025 revenue USD 407.7M excludes USD 45.0M patent settlement; VPD infringement/liability are Vicor allegations; vendor efficiency/density are claims.
+
+### Power Integrations — InnoSwitch/FluxLink, PowiGaN and EcoSmart High-Voltage Power Conversion ICs (founded 1988; FY2025 revenue USD 443.5 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Power Integrations, Inc. (Nasdaq: POWI), incorporated in California on March 25, 1988, reincorporated in Delaware in December 1997 and headquartered at 5245 Hellyer Ave, San Jose, designs analog and mixed-signal ICs for high-voltage power conversion around one architectural idea: put the high-voltage switch, its controller, protection and (with InnoSwitch) the secondary-side controller and isolated feedback into one package, so a power supply that once took dozens of discrete parts becomes a transformer, a rectifier and a chip. FY2025 net revenue was USD 443.5 million with 877 employees; Q3 2026 revenue was USD 125.5 million, driven per the company by PowiGaN gallium-nitride products and industrial strength. The portfolio spans milliwatts to megawatts in the company's framing: AC-DC supplies to about 500 W, BridgeSwitch BLDC motor drivers to about one horsepower, and SCALE gate drivers for IGBT/SiC systems from about 100 kW to gigawatts.
+
+Why it matters: almost every plugged-in device needs high-voltage AC turned into low-voltage DC, and the losses that matter are increasingly at standby/no-load (billions of always-on devices) and in the last watts of heat inside sealed chargers and appliances. Power Integrations attacked both by integration rather than by topology novelty: fewer components, no optocoupler, no heatsink, milliwatt no-load draw, and GaN switches rated far beyond the 650 V class to survive 800-1000 V DC buses in EVs, meters and industrial systems. The same FluxLink isolation primitive scales from a phone charger to a 1200 V gate driver, which is the platform's real signature.
+
+**Building blocks**
+
+- InnoSwitch integrated flyback IC: Primary high-voltage switch and QR flyback controller, secondary CV/CC controller, synchronous-rectifier driver and FluxLink feedback in one safety-rated InSOP package; silicon, PowiGaN or SiC switch options. The 10-K calls the 2014 family the first power-supply ICs to combine primary, secondary and feedback circuits into a single package.
+
+- FluxLink isolated digital feedback: Magneto-inductive coupling using the package leadframe and bond wires (InnoSwitch3-PD datasheet wording) carrying secondary-side demand and fault information to the primary, and bidirectionally in SCALE-iDriver. Deletes the optocoupler, whose cost, aging and bandwidth limit conventional secondary-side regulation.
+
+- PowiGaN high-voltage GaN switch: Proprietary GaN transistor integrated with driver/protection: 750 V (2019), 900/1250 V (2023), 1700 V (2024, InnoMux-2). Higher rating buys surge margin on 800-1000 V DC buses and three-phase/industrial inputs where 650 V GaN needs stacking or clamping.
+
+- EcoSmart monolithic switchers (TOPSwitch/TinySwitch/LinkSwitch): 700-900 V MOSFET plus oscillator, ON/OFF or variable-frequency/variable-current control, high-voltage start-up current source, jitter, current limit and thermal shutdown on one die, self-powered from the drain. EcoSmart is the standby/no-load efficiency discipline layered on top since 1998.
+
+- InnoMux-2 multi-output stage: Single-stage offline converter with up to three independently regulated outputs (or two CV plus one CC), FluxLink secondary regulation and zero-voltage switching without an active clamp claimed; removes downstream DC-DC post-regulators in TVs, appliances and industrial supplies.
+
+- SCALE / SCALE-iDriver gate drivers: Plug-and-play driver boards and driver cores (SCALE/SCALE-2, from CT-Concept acquisition 2012) plus standalone SCALE-iDriver ICs (2016) for IGBT/SiC modules: isolated command/fault link, split gate outputs to 8 A, desaturation detection, Advanced Soft Shut Down and active clamping variants.
+
+- BridgeSwitch integrated half-bridge: Two 600 V FREDFETs with self-biased high/low-side drivers, cycle-by-cycle current limit, lossless phase-current sensing (BRD126X/BridgeSwitch-2), dual thermal protection and single-wire MCU status interface in InSOP-24C; three devices make a three-phase BLDC inverter.
+
+- Fabless HV process, packages and design ecosystem: Proprietary high-voltage process run at Lapis, Epson and X-FAB foundries (older, lower-cost geometries per 10-K), proprietary InSOP/eSOP/eSIP packages with high creepage and PCB cooling, PI Expert software, reference designs and transformer samples that convert integration into design wins.
+
+**The piece that makes it special**
+
+The piece that makes it special is FluxLink plus the integration boundary it enables: once accurate digital information crosses the safety barrier inside the package, the secondary side can own regulation, synchronous rectification, USB PD negotiation and fault policy while the primary side owns only energy delivery, and the same primitive serves a 14 mW-no-load charger and a 1200 V gate driver. PowiGaN voltage rating is the second special piece, but it amplifies the first: integration is the architecture, GaN is the switch upgrade inside it.
+
+**The architecture**
+
+The mechanism is system-level integration around a flyback (or half-bridge) power stage. In InnoSwitch, the secondary controller senses output voltage/current directly, drives the synchronous rectifier, and sends digital demand/fault messages across FluxLink; the primary quasi-resonant controller answers with variable-frequency, variable-peak-current switching (QR/DCM/CCM) of the integrated silicon/GaN/SiC switch, so regulation accuracy lives on the low-voltage side while energy crosses through the external transformer. In the EcoSmart families the loop is deliberately cruder and cheaper: ON/OFF (cycle-skipping) control sampled once per oscillator cycle, frequency jitter for EMI, cycle-by-cycle current limit, auto-restart fault timing, and drain-derived self-powering that deletes the bias winding. SCALE-iDriver reuses FluxLink bidirectionally for gate commands and fault return, adding desaturation monitoring and soft shutdown so a shorted IGBT/SiC device is turned off slowly enough to survive its own stray inductance. BridgeSwitch integrates the half-bridge itself, self-supplies both drivers, and reports phase current and faults to the system MCU over a single-wire interface.
+
+**How work flows through it**
+
+- Sense: Secondary controller measures output voltage and current directly at the load side (InnoSwitch) or feedback current is sampled once per cycle (LinkSwitch ON/OFF control).
+
+- Communicate: FluxLink transmits demand/fault messages across the isolation barrier through leadframe/bond-wire magnetic coupling; no optocoupler in the loop.
+
+- Switch: Primary QR controller drives the integrated silicon/GaN/SiC switch with variable frequency and peak current (QR/DCM/CCM), or enables/skips whole cycles in EcoSmart ON/OFF families.
+
+- Transfer: Flyback transformer stores energy during switch on-time and delivers it to the secondary during off-time; synchronous rectifier (InnoSwitch) or diode (LinkSwitch) conducts with controlled timing.
+
+- Protect: Cycle-by-cycle current limit, leading-edge blanking, line/output over/undervoltage, thermal shutdown and auto-restart counters bound every fault; gate drivers add desaturation detection and soft shutdown.
+
+- Idle: At no load the controller drops to milliwatt consumption: burst/skip operation, drain-derived self-powering or bias-winding supply, and EcoSmart standby discipline.
+
+**Inside the signature blocks (Level-2)**
+
+#### InnoSwitch with FluxLink and PowiGaN (InnoSwitch3-PD / InnoMux-2 form)
+
+**Internal organisation:** Sub-blocks (InnoSwitch3-PD datasheet): (a) primary controller — frequency-jitter oscillator, FluxLink receiver magnetically coupled to the secondary, current-limit controller with ILIM selection by bypass capacitor (0.47 vs 4.7 uF cited), 5 V primary bypass regulator charged from the drain when the switch is off, audible-noise reduction engine, lossless line sensing for brown-in/brown-out/overvoltage, over-temperature protection, leading-edge blanking; (b) high-voltage switch — 650/725/900 V silicon MOSFET or 750 V PowiGaN in this family, SenseFET current sensing shown in the block diagram; (c) secondary controller — FluxLink transmitter, CV/CC regulation, synchronous-rectifier FET driver, QR-mode circuit, 4.4 V secondary bypass regulator, oscillator/timers, USB PD 3.0+PPS and Type-C controller with VCONN FETs in the PD variant, I2C telemetry/fault interface, NTC temperature sense; (d) InnoMux-2 variant adds multiplexed regulation of up to three outputs and ZVS without active clamp claimed. FluxLink coil geometry, message encoding, GaN cell design and control-law coefficients are proprietary and not published in sources read; not invented here.
+
+**Trace:** A notebook negotiates a PD contract; secondary controller sets the CV/CC target. Sense: Secondary senses VOUT and output current directly; SR driver times the rectifier FET to the transformer secondary conduction interval. Signal: FluxLink sends the demand message across the barrier to the primary receiver; fault states (OV/UV, open SR gate, thermal) travel the same link. Switch: Primary QR controller turns the PowiGaN switch on at a drain-voltage valley where possible, ramping primary current to the commanded peak; variable frequency/current tracks load. Deliver: Switch off: magnetizing energy transfers to the secondary, SR FET conducts, output capacitor recharges; VBUS series FET connects the regulated rail to the Type-C port. Idle: Load removed: switching rate and peak current collapse to EcoSmart no-load operation, as low as 14 mW claimed for InnoSwitch3-PD.
+
+**Bottleneck relieved / created:** Relieves: optocoupler bandwidth/aging and primary-side-estimation error, so transient response and CV/CC accuracy are set by direct secondary sensing; GaN rating relieves heatsink and clamp design at high bus voltage. Creates: package-level isolation integrity becomes the safety-critical element (HIPOT, creepage, partial discharge), the external transformer and SR FET remain discrete loss/cost items, and single-package integration concentrates thermal density that the InSOP PCB-cooling path must remove.
+
+**Governing numbers:** InnoSwitch3-PD: to 100 W (INN3870C, 230 VAC adapter table), no-load as low as 14 mW claimed, isolation over 4000 VAC, 100% production HIPOT testing claimed, primary bypass undervoltage disable about 4.5 V, ILIM select capacitors 0.47/4.7 uF. InnoMux-2 1700 V: 1000 VDC nominal bus, to 70 W three outputs, over 90% efficiency and 1% output regulation claimed, pricing from USD 4.90 at 10k units (2024 release). Family switch ladder 650/725/900 V Si, 750/900/1250/1700 V PowiGaN per 10-K/releases.
+
+**Sources:** Power Integrations InnoSwitch3-PD datasheet Rev. F 07/23; AN-72 InnoSwitch3 design guide (Nov 2025); FY2025 10-K product section; InnoMux-2 releases Feb/Nov 2024 via Business Wire.
+
+#### EcoSmart monolithic switchers: LinkSwitch-XT2 and TinySwitch-5
+
+**Internal organisation:** Sub-blocks (LinkSwitch-XT2 datasheet): 725/900 V power MOSFET; oscillator at 66 or 132 kHz average with frequency jitter (typically 4 kHz peak-to-peak LNK369X, 8 kHz LNK3604, 1 kHz modulation) generating DCMAX and cycle clock; feedback sense/logic (2.0 V source-follower FB pin, disable above 49 uA, shutdown above 670 uA for two consecutive cycles); 5.0 V bypass regulator plus 5.2 V shunt clamp, drain-derived start-up/operating current; cycle-by-cycle current limit with leading-edge blanking and capacitor-selected limit; auto-restart counter (50 ms fault window, 150 ms first off-time, 1500 ms subsequent); hysteretic thermal shutdown (142 C typical, 75 C hysteresis); line/output overvoltage via FB/BP pin currents. TinySwitch-5 variant: variable-frequency/variable-peak-current control, DCM/CCM transition, to 150 kHz, lossless primary current sensing, bias-winding supply after start-up for lowest no-load. Die-level layout, MOSFET cell and trim details unpublished.
+
+**Trace:** Rectified mains charges the bulk capacitor; drain sits at bus voltage. Sample: At the clock rising edge the feedback state is sampled: FB current above 49 uA disables this cycle entirely (ON/OFF control), otherwise the MOSFET turns on. Ramp: Primary current ramps in the flyback transformer; current-limit comparator (blanked at leading edge) terminates the pulse at ILIMIT or DCMAX ends it. Transfer: Secondary diode conducts, output capacitor tops up; feedback network reports whether more cycles are needed. Skip: At very light load most cycles are skipped, holding efficiency roughly constant to very light loads per datasheet, with jitter spreading EMI. Fault: Short/open-loop: feedback never recovers, auto-restart counter disables switching 150 ms then 1500 ms, bounding average fault power.
+
+**Bottleneck relieved / created:** Relieves: component count, bias-winding/start-up circuitry and standby waste — a linear transformer or RCC supply is replaced by a handful of parts with regulated, protected output. Creates: ON/OFF control gives coarser output ripple/regulation than secondary-sensed InnoSwitch, the integrated MOSFET caps power and forces package/PCB thermal design, and fixed internal thresholds (current limit, thermal, restart timing) remove design freedom a discrete controller would allow.
+
+**Governing numbers:** LinkSwitch-XT2: LNK3604 9.2 W at 230 VAC / 6.1 W universal; LNK3696 (900 V) 11 W / 8 W; no-load under 100 mW at 265 VAC without bias winding, under 10 mW with; FB thresholds 49 uA / 670 uA; bypass 5.0 V, shunt 5.2 V, undervoltage about 4.5 V; thermal 142 C typical with 75 C hysteresis; auto-restart 50/150/1500 ms. TinySwitch-5: to 150 kHz, up to 92% efficiency and under 30 mW no-load at 230 VAC claimed, to about 190 W from 400 VDC (eSIP-7) per AN-112.
+
+**Sources:** Power Integrations LinkSwitch-XT2 datasheet Rev. M 06/26; TinySwitch-5 datasheet Rev. G/I 2026 and AN-112 design guide Dec 2025; FY2025 10-K EcoSmart section.
+
+**Down to the primitives (Level-3)**
+
+#### InnoSwitch/FluxLink primitives
+
+Primitives named with their role in this platform; parameters only where Power Integrations publishes them (see Level-2 numbers).
+
+- FluxLink magnetic coupler (leadframe/bond-wire coils): Carries digital feedback/fault messages across the isolation barrier; replaces optocoupler. Coil geometry, data rate and encoding unpublished.
+
+- High-voltage switch (Si MOSFET / PowiGaN GaN / SiC): Chops primary current into the flyback transformer; rating sets bus/surge class (650-1700 V ladder). RDS(on) by variant in datasheets; cell design unpublished.
+
+- SenseFET current sensor: Lossless primary current sensing for cycle-by-cycle limit and peak-current control, shown in primary block diagram; sense ratio unpublished.
+
+- QR valley detector and jitter oscillator: Times turn-on near drain-voltage valley (QR) and spreads switching spectrum for EMI; exact valley thresholds unpublished.
+
+- Synchronous-rectifier driver: Drives external SR FET gate in phase with secondary conduction, cutting diode drop loss; drive strength by datasheet tables.
+
+- Bypass regulators (5 V primary / 4.4 V secondary): Self-power both controllers from drain/bias and output respectively; undervoltage thresholds about 4.5 V primary cited.
+
+- CV/CC error amplifiers and references (secondary): Direct output voltage/current regulation and PD contract enforcement; reference accuracy claimed via 1% InnoMux-2 regulation, internal design unpublished.
+
+- Protection comparators and fault FSM: OV/UV, brown-in/out, thermal, open-SR and watchdog detection with configured latch/auto-restart responses; thresholds in datasheet tables.
+
+FluxLink encoding, GaN/SiC cell design, control coefficients and process node are proprietary/unpublished in sources read; no queue depths, gate counts or process nodes are claimed.
+
+#### EcoSmart switcher primitives
+
+Primitives named with their role in the LinkSwitch-XT2/TinySwitch-5 form; parameters only where datasheets publish them.
+
+- 725/900 V power MOSFET: Integrated switch; rating sets surge/industrial class, package sets thermal limit (output tables by package).
+
+- Jitter oscillator (66/132 kHz): Generates cycle clock and DCMAX; 4-8 kHz peak-to-peak jitter at 1 kHz modulation spreads EMI.
+
+- Feedback sampler (FB pin, 49 uA threshold): Once-per-cycle enable/skip decision implementing ON/OFF control; 670 uA level triggers shutdown path.
+
+- Current-limit comparator with leading-edge blanking: Terminates each pulse at ILIMIT, ignoring capacitive/reverse-recovery spikes for tLEB; limit selected by bypass capacitor.
+
+- High-voltage start-up current source and 5.0 V regulator: Charges bypass capacitor from drain, deleting start-up resistors/bias winding; 5.2 V shunt clamp allows external bias for lowest no-load.
+
+- Auto-restart counter/timer: 50 ms fault detection window, 150 ms first and 1500 ms subsequent off-times bound fault power.
+
+- Thermal shutdown sensor (142 C typ, 75 C hysteresis): Hysteretic die-temperature protection with PCB-safe recovery point.
+
+- SR latch / gate logic (block-diagram S-Q latch): Combines clock, DCMAX, feedback and protection into the gate drive; shown explicitly in XT2 functional block diagram.
+
+Internal reference, trim and MOSFET cell details are unpublished; thresholds above are datasheet-published values, not inferred internals.
+
+**Down to the gates (Level-4)**
+
+#### InnoSwitch/FluxLink primitives down to the floor
+
+Generic gate construction below is textbook-standard, labelled as such; it is not a claim about Power Integrations silicon. Analogue/high-voltage/magnetic leaves are explicitly not gate-decomposable.
+
+- Digital control / PD controller logic (textbook-standard): State machines, timers and I2C/PD protocol logic decompose generically to NAND/NOR gates (NAND2 = 4 transistors textbook), latches/flip-flops (DFF about 20-28 transistors standard-cell textbook) and counters; no gate counts are published, so none are claimed.
+
+- FluxLink coupler (magnetic/package leaf): Leadframe/bond-wire inductive link plus transmitter/receiver analogue front-ends; governed by mutual inductance, spacing and insulation system, not logic gates. Construction proprietary.
+
+- PowiGaN GaN HEMT (device leaf, not gates): AlGaN/GaN heterojunction channel, field plates and drift region set breakdown (750-1700 V ratings) and charge; does not decompose into logic gates. Epitaxy/cell unpublished.
+
+- Silicon HV MOSFET / SiC MOSFET (device leaf): Drift region, channel and body diode set RDS(on), avalanche and switching charge; textbook power-device structure only, specific cell unpublished.
+
+- Gate/SR drivers (analogue/power leaf): Tapered CMOS buffer stages sized to gate charge (textbook inverter-chain construction); drive strength/dead-time circuitry proprietary, not gate-counted.
+
+- Error amplifiers, references, comparators (analogue leaf): Differential pairs, current mirrors and bandgap-type references in textbook form; offsets/trim proprietary and unpublished.
+
+- Flyback transformer and SR FET (external leaves): Core, windings, leakage inductance and external FET die; governed by flux/turns/geometry, not gates, and not part of the IC.
+
+- Isolation barrier / InSOP package (materials leaf): Mold compound, creepage distance and HIPOT-tested insulation system; a materials/qualification structure with no transistor decomposition.
+
+Textbook-standard labels apply to generic constructions only; Power Integrations publishes no process node, gate count or cell library for these ICs in sources read.
+
+#### EcoSmart switcher primitives down to the floor
+
+Generic gate construction below is textbook-standard, labelled as such; analogue/high-voltage leaves are explicitly not gate-decomposable.
+
+- ON/OFF logic and auto-restart counter (textbook-standard): Cycle-skip latch, fault counter and timers decompose generically to NAND/NOR gates, D flip-flops (about 20-28 transistors textbook) and ripple/synchronous counters; the XT2 block diagram shows an S-Q latch, but no gate count is published.
+
+- Oscillator and jitter modulator (analogue/mixed leaf): Current-starved or relaxation oscillator with jitter injection in textbook form; 66/132 kHz and jitter amplitudes are published, circuit topology is not.
+
+- Feedback/current-limit comparators (analogue leaf): Differential-pair comparators with reference thresholds (49/670 uA FB levels published); input stage and blanking timer design unpublished.
+
+- 5.0 V regulator and 5.2 V shunt (analogue leaf): Series/shunt regulator with pass device and reference in textbook form; dropout and loop design proprietary.
+
+- High-voltage start-up current source (HV analogue leaf): Depletion/HV device current source from drain to bypass capacitor; voltage rating is the design problem, not gate logic.
+
+- 725/900 V power MOSFET (device leaf, not gates): HV drift-region device whose breakdown, RDS(on) and thermal resistance (package-dependent) cap output power; cell design unpublished.
+
+- Thermal sensor (analogue leaf): Temperature-dependent junction/reference sensing with 142 C threshold and 75 C hysteresis published; sensor topology unpublished.
+
+- Package thermal path (materials leaf): DIP/SMD/SO creepage geometry and PCB heat-sinking set the practical power table; no transistor decomposition.
+
+Only datasheet thresholds/timings are chip-specific; all gate/transistor constructions above are textbook-standard generic forms.
+
+**Key numbers**
+
+- Incorporated in California March 25, 1988; reincorporated in Delaware December 1997; IPO December 1997 (Nasdaq: POWI); HQ 5245 Hellyer Ave, San Jose, California; founded by Klas Eklund, Art Fury and Steve Sharp per company history; 877 full-time employees at Dec 31, 2025
+
+- FY2025 net revenue USD 443.5 million (FY2024 USD 419.0 million), gross profit USD 241.6 million / 54.5% gross margin; international sales about 98% of revenue, Asia about 84%; top ten customers about 81% of revenue; distributors about 69% of sales
+
+- Q3 2026 (reported Nov 4, 2026): revenue USD 125.5 million (+5% sequential, +6% YoY), GAAP net income USD 18.3 million (USD 0.32 diluted), non-GAAP USD 26.1 million (USD 0.46), operating cash flow USD 42.6 million; Q4 2026 guidance USD 118-126 million revenue
+
+- Addressable ranges per FY2025 10-K: AC-DC applications to about 500 W output, gate-driver applications from about 100 kW to gigawatts, motor-drive to about one horsepower (746 W); served available market approximately USD 5 billion (company estimate)
+
+- InnoSwitch (2014) first combined primary, secondary and feedback circuits in one package per 10-K; InnoSwitch3-PD example: USB PD 3.0+PPS, up to 100 W with 750 V PowiGaN without heatsink claimed, no-load as low as 14 mW claimed, isolation voltage over 4000 VAC, InSOP-24D package; switch options 650/725/900 V silicon MOSFET or 750 V PowiGaN in that family
+
+- PowiGaN voltage ladder: 750 V GaN InnoSwitch in 2019, 900 V and 1250 V in 2023, 1700 V GaN in InnoMux-2 in 2024 (company claims industry-first at each step); 1700 V InnoMux-2 supports 1000 VDC nominal bus, up to 70 W from three outputs, over 90% efficiency claimed
+
+- EcoSmart: in AC-DC ICs since 1998; more than 21 billion EcoSmart ICs sold and hundreds of TWh standby savings are company estimates; LinkSwitch-XT2 example: 725/900 V MOSFET, ON/OFF control, no-load under 100 mW without bias winding at 265 VAC (under 10 mW with), 66/132 kHz oscillator with 4-8 kHz peak-to-peak jitter at 1 kHz modulation
+
+- TinySwitch-5 example: 725 V (and 900 V variants in later datasheet rev) MOSFET, switching to 150 kHz, up to 92% efficiency and under 30 mW no-load at 230 VAC claimed, output to about 190 W from 400 VDC in eSIP-7 package per design guide
+
+- SCALE-iDriver example (SID1182K): single-channel isolated IGBT/MOSFET driver, up to 8 A peak (7.3 A source / 8.0 A sink cited), for 600/650/1200 V switches, eSOP with 9.5 mm creepage, desaturation short-circuit protection with Advanced Soft Shut Down, FluxLink bidirectional communication
+
+- BridgeSwitch-2 (2024): integrated half-bridge BLDC driver to 1 HP / 746 W (30-746 W range), inverter efficiency up to 99% and sleep under 10 mW claimed, FREDFETs with integrated lossless current sensing, MotorXpert FOC/trapezoidal software; original BridgeSwitch (2018) to about 400 W with 600 V FREDFETs
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: system-level integration of switch plus controller (TOPSwitch 1994), EcoSmart standby discipline (1998), FluxLink in-package isolated feedback enabling secondary-side regulation without optocouplers (InnoSwitch 2014), PowiGaN voltage ladder to 1700 V, and reuse of the same isolation/protection primitives from chargers to SCALE gate drivers and BridgeSwitch motor drives. Limits and tradeoffs: integration caps power per package and concentrates heat; proprietary single-source ICs trade design freedom and second-sourcing for component count; flyback-centric AC-DC range tops out around 500 W, leaving LLC/forward high-power supplies and discrete GaN/SiC designs to competitors (Infineon, ST, TI, Navitas, InnoScience and Chinese vendors per 10-K); revenue is cyclical and distributor-heavy (69% distributor sales, top ten customers 81%), and FY2025 revenue remains well below the 2021 peak implied by company milestones. Lineage: descends from discrete SMPS and linear-transformer supplies it replaced; influenced the industry shift to integrated switchers, USB PD charger integration and GaN-in-package adapters; SCALE came via CT-Concept (2012) and Cambridge Semiconductor (2015) acquisitions, Odyssey vertical GaN assets in 2024.
+
+**Honesty / disputes**
+
+Honesty and disputes: efficiency, no-load, density and industry-first claims (100 W without heatsink, 14 mW no-load, 99% BridgeSwitch-2 inverter efficiency, 1700 V GaN first, EcoSmart billions of kWh / 21 billion ICs / hundreds of TWh) are vendor claims under vendor test conditions, recorded as disputed/claimed, not independently verified here. End-market mix percentages (industrial/consumer/computer/communications) were stripped from the 10-K mirror tables read, so mix is not asserted from that source. SAM about USD 5 billion and future AI-datacenter/EV GaN expansion are company estimates/plans. Process node, gate counts, FluxLink encoding/data rate, GaN epitaxy and control-law internals are unpublished in sources read and are not invented; Level-4 generic constructions are textbook-standard, labelled as such.
+
+**Fact records**
+
+73 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 55, 'unverifiable': 6, 'corrected': 1}); primary sources: FY2025 10-K, Q3 2026 release, InnoSwitch3-PD/LinkSwitch-XT2/TinySwitch-5 datasheets, InnoMux-2 and BridgeSwitch-2 releases; vendor efficiency/no-load/industry-first claims marked disputed/claimed
+
+### Navitas Semiconductor — GaNFast/GaNSafe GaN Power ICs and GeneSiC SiC (founded 2014; FY2025 revenue USD 45.9 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Navitas Semiconductor Corporation (Nasdaq: NVTS), founded in 2014 by Gene Sheridan, Dan Kinzer and colleagues from International Rectifier, headquartered in Torrance, California, and listed via the Live Oak Acquisition Corp. II SPAC business combination on October 19, 2021, is a fabless pure-play wide-bandgap power company built on one architectural idea: do not sell a bare GaN transistor, sell a GaN power IC in which the FET, its gate drive, logic, sensing and protection are monolithically integrated on GaN-on-Si, so the designer gets digital-in, power-out instead of a fragile gate loop. FY2025 revenue was USD 45.9 million (down from USD 83.3 million in FY2024) with about 190 employees and a USD 117.0 million net loss, after a deliberate Navitas 2.0 pivot away from low-power China mobile/consumer chargers toward high-power AI data centers, energy/grid, performance computing and industrial electrification; Q3 2026 revenue recovered to USD 14.0 million. The second leg is GeneSiC silicon carbide (acquired August 2022): trench-assisted planar SiC MOSFETs and MPS diodes from 650 V to 6.5 kV for the voltage tiers GaN cannot reach, plus SiCPAK modules, IntelliWeave digital PFC control, IsoFast isolators and, in 2026, Claros integrated voltage regulation for grid-to-xPU delivery.
+
+Why it matters: GaN switches far faster than silicon with no reverse-recovery charge, so magnetics, capacitors and heatsinks shrink — but a discrete GaN FET has a narrow, fragile gate window and picosecond-scale layout sensitivity that made early adoption hard. Navitas attacked the usability problem, not just the device physics: integrate drive/protection on the same GaN die and the parasitic gate loop largely disappears. The same integration ladder now scales from a phone charger to GaNSafe stages in kilowatt AI PSUs, while GeneSiC covers kilovolt grid/EV tiers, positioning one small company across the whole 800 V HVDC chain from solid-state transformer to GPU point-of-load — if it can convert design-ins into sustained profitable revenue, which FY2025 shows is not yet proven.
+
+**Building blocks**
+
+- GaNFast monolithic GaN power IC: 650 V eMode GaN FET plus monolithically integrated gate drive and logic (NV6117/NV6127C form): digital-in, power-out building block for QR/active-clamp flyback, PFC, LLC and half-bridge. Wide VCC 10-30 V (NV6117) / 10-24 V recommended (NV6127C), programmable turn-on dV/dt via RDD, 200 V/ns immunity, zero reverse-recovery charge.
+
+- GaNSafe high-power protected GaN IC: Fourth-generation high-power family (NV65xx TOLL/TOLT): integrates control, drive, sensing and critical protection — autonomous VDS-monitored short-circuit protection (350/50 ns), 2 kV ESD all pins, internally regulated VGS, Miller clamp, no negative gate drive, programmable on/off slew, four-terminal interface with VDRIVE carrying PWM plus bias.
+
+- GaNSlim / GaNSense / bi-directional GaN: GaNSlim: higher-integration small-form-factor ICs targeting chargers, TV supplies and lighting to 500 W. GaNSense motor-drive ICs: bi-directional lossless current sensing, voltage sensing, temperature protection. 650 V bi-directional GaNFast ICs with IsoFast isolated drivers claimed production-released at PCIM 2025, enabling two-stage to single-stage topology transition for OBC, solar, ESS and motor drives.
+
+- GeneSiC trench-assisted planar SiC MOSFETs and MPS diodes: Acquired Aug 2022. Patented trench-assisted planar structure claimed to combine planar ease/robustness with trench low resistance/smaller die; portfolio 650 V to 6.5 kV claimed, Gen-3 Fast devices AEC-Q101, low RDS(on) temperature coefficient, robust body diode, 100% avalanche (UIL) tested claimed. Discrete, externally driven — not monolithic ICs.
+
+- SiCPAK power modules: Epoxy-resin-potted modules using GeneSiC trench-assisted planar die, half/full-bridge and 3L-T-NPC configurations claimed in product material, for EV DC fast chargers, motor drives, UPS, solar/ESS, welding and induction heating; 5x lower thermal-resistance shift claimed at PCIM 2025.
+
+- IntelliWeave digital PFC control: Patented dual-loop, dual-feed-forward interleaving control for critical-conduction-mode totem-pole PFC: outer voltage loop, multiple inner current loops computing switch on-time directly, precision current sharing, minimal phase error, zero-voltage switching across load range claimed; demonstrated 500 kHz, 3.2 kW, 99.3% peak PFC efficiency including EMI filter claimed.
+
+- AI data-center / 800 V HVDC platforms and IVR: CRPS and OCP PSU reference platforms (3.2/4.5/8.5/12 kW claimed), NVIDIA 800 V HVDC Kyber collaboration, 80-120 V medium-voltage GaN for 48-54 V secondary conversion, solid-state-transformer grid interface (11-13 kV AC to 800/1500 VDC in 10-K framing), and Claros IVR acquisition (closed by Q3 2026) for vertical/embedded power delivery to xPUs.
+
+- AllGaN process, PDK, packages and fabless ecosystem: Proprietary lateral GaN-on-Si process design kit integrating FET, drive, logic and protection; fabless manufacturing via TSMC/GlobalFoundries (GaN) and X-FAB US (SiC), assembly/test mainly in Asia, low-inductance QFN/TOLL/TOLT packages, reference designs, PDK and applications labs. Over 300 patents issued/pending; process node, epitaxy stack and cell geometry unpublished.
+
+**The piece that makes it special**
+
+The piece that makes it special is monolithic GaN integration itself: building the driver, logic, sensing and protection in the same lateral GaN process as the power FET removes the discrete gate loop whose inductance and narrow gate-voltage window are GaN's main adoption barrier, and GaNSafe extends that to autonomous 50-350 ns short-circuit survival that an external driver cannot match. GeneSiC SiC is the complementary second piece — kilovolt ruggedness where GaN stops — but it is acquired discrete-device technology; the original architectural bet is AllGaN integration.
+
+**The architecture**
+
+The mechanism is monolithic integration on lateral GaN-on-Si. In GaNFast, an external controller supplies only a PWM logic signal and VCC; on-die logic, level shifting, regulated gate drive and protection switch the eMode FET with programmable slew rate, so turn-on/off propagation delays are about 11/9 ns (NV6127C) and switching extends to 2 MHz. In GaNSafe the interface collapses further: VDRIVE carries both isolated PWM and bias power, an internal 5 V supply, level-shift/deglitch, regulated VGS, Miller clamp and VDS-monitoring short-circuit protection soft-shut-down the FET autonomously within 350 ns (turn-on into a short, including blanking) or 50 ns (short during operation), holding the gate low cycle-by-cycle until clear or power-on reset. Around the switch, topologies do the conversion: active-clamp flyback/QR flyback in chargers, interleaved totem-pole PFC plus LLC/CLLC in data-center PSUs under IntelliWeave dual-loop control (outer voltage loop assigning current references to inner current loops that compute switch on-time directly), and GeneSiC MOSFET half-bridges where kilovolt blocking, avalanche ruggedness and low hot RDS(on) matter more than MHz switching. The 800 V HVDC system architecture removes in-rack AC-DC shelves: 13.8 kV AC converts at the perimeter via solid-state transformers/rectifiers to 800 V DC, then DC-DC stages (800-to-50/12/6 V boards claimed in 2026) feed GPUs.
+
+**How work flows through it**
+
+- Command: External controller or isolated driver delivers PWM (GaNFast logic input, or GaNSafe VDRIVE carrying PWM plus bias power); IntelliWeave or system controller sets frequency, duty and phase interleaving.
+
+- Drive: On-die regulated gate drive charges the GaN gate to its optimized VGS with programmable slew (RDD/RDRIVE resistors), level-shift/deglitch and Miller clamp holding off-state without negative bias.
+
+- Switch: GaN FET (650 V class, MHz-capable, zero reverse recovery) or GeneSiC SiC MOSFET (650 V-6.5 kV, externally driven) commutates the power stage: flyback, totem-pole PFC, LLC, half-bridge or inverter leg.
+
+- Transfer: Magnetics and capacitors move energy at high frequency, shrinking passives; synchronous rectification or SiC body/MPS diodes carry freewheeling current; 800 V HVDC distribution cuts I2R copper loss at rack scale.
+
+- Sense and protect: GaNSafe continuously monitors VDS and soft-shuts-down on short circuit in 350/50 ns, holding gate low cycle-by-cycle; GaNSense adds lossless current/voltage/temperature sensing; system DSP handles over-temperature/over-current policy.
+
+- Regulate: Outer voltage loop and inner current loops (IntelliWeave) balance interleaved phases, hold ZVS and output regulation through load transients; IVR stages deliver final volts/amps at the xPU.
+
+**Inside the signature blocks (Level-2)**
+
+#### GaNSafe monolithic GaN power IC (NV6512C form)
+
+**Internal organisation:** Sub-blocks (NV6512C datasheet Rev May 7, 2025): (a) 650 V continuous / 800 V transient GaN power FET, 55 mOhm max RDS(on) at 25 C, QOSS 59 nC, zero QRR; (b) VDRIVE multi-function input carrying isolated PWM plus internal bias, requiring over 500 mA isolated-driver output and over 10 V (11 V min recommended, 12-13 V typical bootstrap, to 15 V isolated supply); (c) integrated 5 V internal supply fed by VDRIVE, level-shift and deglitch circuits, minimum valid on-time 75 ns; (d) internally regulated VGS gate drive with programmable turn-on/off dV/dt via RDRIVE_ON/OFF series resistors setting internal gate-drive current; (e) Miller clamp holding gate off at 0 V without negative bias; (f) VDS-monitoring short-circuit protection with VDS_SAT threshold 11.5-13.5 V, blanking, soft shutdown and cycle-by-cycle gate hold until clear or power-on reset; (g) 2 kV HBM / 1 kV CDM ESD structures on all pins; (h) Kelvin source (SK) reference pin separating drive return from power source current. Earlier GaNFast NV6127C form exposes VCC/DZ/VDD/PWM pins with external 6.2 V Zener setting drive voltage and RDD programming turn-on slew. GaN cell design, driver transistor sizes, SCP comparator design and process node are proprietary/unpublished; not invented here.
+
+**Trace:** IntelliWeave/controller commands a phase of an interleaved CrM totem-pole PFC in an AI PSU. Command: Isolated driver drives VDRIVE high (12-15 V typical) through RDRIVE_ON; internal 5 V supply and level-shift/deglitch validate the pulse (75 ns minimum). Turn on: Regulated VGS rises at programmed slew; drain falls from bus (design VDS-OFF under 520 V recommended, 80% of 650 V) with zero reverse-recovery charge from the complementary device. Conduct: Inductor current ramps through the 40 mOhm typ channel; SCP continuously monitors VDS against the 11.5-13.5 V saturation threshold, set over 20% above saturation current to 150 C claimed. Turn off: VDRIVE falls through RDRIVE_OFF, gate discharges at programmed slew, Miller clamp holds gate at 0 V against dv/dt-induced turn-on (100 V/ns immunity rating). Fault branch: Short circuit during operation: SCP soft-shuts-down within 50 ns; turn-on into a short: 350 ns including blanking; gate held low cycle-by-cycle until fault clears or power-on reset.
+
+**Bottleneck relieved / created:** Relieves: discrete GaN gate-loop inductance, gate overvoltage fragility and slow external short-circuit response — GaN short-circuit withstand time is short, so autonomous on-die detection is the enabling feature for kilowatt stages. Creates: dependence on a strong isolated PWM driver (over 500 mA, over 10 V) as combined signal/power feed, four-terminal simplicity that hides internal state (no fault-report pin in this form; OTP/OCP left to system DSP per datasheet), paralleling limited to 2 devices recommended, and thermal density in TOLL/TOLT that PCB/heatsink design must remove (RthJC 0.60 C/W).
+
+**Governing numbers:** NV6512C: 650/800 V, RDS(on) 40 mOhm typ / 55 mOhm max at 25 C, 94 mOhm at TJ 150 C, IDS continuous 41 A at TCASE 25 C / 26 A at 100 C, pulsed 83 A (10 us, 25 C), propagation delay 24 ns typ on / 7 ns typ off at RDRIVE 1 Ohm (35/13 ns max cited), rise 8 ns, fall 7 ns, SCP 350/50 ns, threshold 11.5-13.5 V, ESD 2 kV HBM, RthJC 0.60 C/W, to 2 MHz. NV6127C: 125 mOhm typ, 11/9 ns delays, 200 V/ns, QFN 6 x 8 mm. Family TOLT RDS(on) max 25-98 mOhm, 1-22 kW applications claimed.
+
+**Sources:** Navitas NV6512C GaNSafe datasheet Rev May 7, 2025; NV6127C GaNFast preliminary datasheet Rev Mar 7, 2023; GaNSafe TOLT release Oct 9, 2024; NVIDIA 800 V HVDC release May 21, 2025 (SEC Exhibit 99.1).
+
+#### GeneSiC trench-assisted planar SiC MOSFET (G3R40MT12J form) with IntelliWeave system control
+
+**Internal organisation:** Sub-blocks: (a) vertical SiC MOSFET die — patented trench-assisted planar cell claimed to combine planar-gate manufacturability/robustness with trench-like low resistance and smaller die, multi-step p-well/current-spreading design described in company material; exact cell geometry, epi thickness/doping and process node unpublished. (b) Gate structure driven externally at +15 to +18 V on, -5 to -3 V off recommended (dynamic -10/+22 V max), internal gate resistance 1.2 Ohm, QG 88 nC (QGS 29 nC, QGD 28 nC), CISS 2897 pF, COSS 88 pF, CRSS 7.1 pF. (c) Robust body diode: VF 4.8 V typ at 17 A (4.3 V at 175 C), QRR 120 nC at 25 C / 300 nC at 175 C, trr 19/29 ns. (d) TO-263-7 package with Kelvin source separating gate return from power source inductance; LoRing electromagnetically optimized design claimed. (e) System layer: commercial gate driver plus IntelliWeave-style digital control in PFC/LLC stages, or inverter control in solar/EV/motor stages; SiCPAK modules parallel die in potted bridge configurations. Unlike GaNSafe, protection is external: driver desaturation/over-current and controller policy must handle short circuit, with device avalanche rating 374 mJ as ruggedness backstop.
+
+**Trace:** A 1200 V GeneSiC MOSFET in a solar/ESS or AI PSU stage commutates 35 A at 800 V (datasheet test condition). Gate charge: External driver charges gate through RG(ext) (4 Ohm test): QGS then Miller QGD, total QG 88 nC; turn-on delay 27 ns, rise 15 ns typ. Conduct: Channel carries 35 A at 40 mOhm typ (15 V gate, 25 C), rising to 57 mOhm at 175 C — low temperature coefficient is the claimed differentiator versus trench/planar competitors. Turn off: Gate discharges, delay 18 ns, fall 10 ns typ; COSS charge 128 nC / stored energy 34 uJ at 800 V must be handled by topology (ZVS in LLC/PFC) or dissipated. Freewheel: Body diode conducts during dead time at about 4.8 V, then recovers with QRR 120 nC at 25 C — nonzero, unlike GaN, so synchronous timing and dead-time minimization matter. Fault/avalanche: Unclamped inductive energy to 374 mJ (L 2.4 mH, 17.5 A test) is absorbed in avalanche, 100% UIL tested claimed; sustained short circuit depends on external driver protection speed.
+
+**Bottleneck relieved / created:** Relieves: kilovolt blocking with low hot conduction loss and avalanche ruggedness for grid, solar, EV charging and 800 V-plus buses where 650 V GaN needs series/multilevel tricks; Kelvin source and low QG ease paralleling and driver design. Creates: external gate-drive/protection burden GaNSafe internalizes, body-diode reverse recovery and high VF penalizing dead time, +15/-5 V bipolar drive requirement, and SiC substrate/epi cost and supply concentration (X-FAB US manufacturing, Magnachip licensing/foundry partnership claimed 2026).
+
+**Governing numbers:** G3R40MT12J: 1200 V, RDS(on) 40 mOhm typ / 52 mOhm max at 15 V, 34/45 mOhm at 18 V, 57 mOhm at 175 C (15 V), ID 66 A at TC 25 C / 47 A at 100 C / 34 A at 135 C, pulsed 150 A, PD 330 W, EAS 374 mJ, RthJC 0.45 C/W, TJ -55 to 175 C, Vth about 1.8-2.7 V range cited, gfs 16.1 S. Portfolio 650 V to 6.5 kV claimed; GeneSiC deal about USD 244.0 million total consideration; IntelliWeave demo 500 kHz / 3.2 kW / 99.3% peak PFC claimed.
+
+**Sources:** GeneSiC G3R40MT12J datasheet Rev Feb 2023; Navitas GeneSiC acquisition release Aug 15, 2022 (SEC) and FY2025 10-K; IntelliWeave release Oct 18, 2024 via GlobeNewswire mirror; PCIM 2025 release Apr 22, 2025.
+
+**Down to the primitives (Level-3)**
+
+#### GaNSafe/GaNFast primitives
+
+Primitives named with their role in this platform; parameters only where Navitas publishes them (see Level-2 numbers).
+
+- eMode GaN HEMT power FET (lateral, GaN-on-Si): Main switch; 650 V continuous / 800 V transient, RDS(on) 25-98 mOhm max family range in TOLT, zero reverse-recovery charge. Cell/epi design unpublished.
+
+- Regulated gate driver (internal VGS): Charges/discharges gate at optimized voltage from VDRIVE/VCC; programmable slew via external RDRIVE/RDD resistors setting drive current.
+
+- Level-shift and deglitch logic: Translates PWM/VDRIVE input to internal gate command, rejects dv/dt-induced false pulses; 75 ns minimum valid on-time (GaNSafe), 4 V/1 V thresholds with 0.5 V hysteresis (NV6127C).
+
+- Miller clamp: Low-impedance gate hold at 0 V during off-state, eliminating negative gate bias requirement against Miller dv/dt turn-on.
+
+- VDS saturation comparator (SCP): Continuously monitors on-state VDS vs 11.5-13.5 V threshold; triggers soft shutdown in 350 ns turn-on / 50 ns operating, cycle-by-cycle gate hold.
+
+- Internal 5 V regulator / bias generator: Derives logic/drive supplies from VDRIVE (GaNSafe) or VCC plus external 6.2 V Zener reference (GaNFast NV6127C); quiescent/operating currents in datasheets.
+
+- ESD protection network (2 kV HBM all pins): Clamps handling transients on every terminal, claimed differentiator vs discrete GaN; clamp topology unpublished.
+
+- Kelvin source and low-inductance package (QFN/TOLL/TOLT): Separates drive return from power current, minimizes common-source inductance; thermal pad/cooling pad sets RthJC 0.60 C/W (NV6512C).
+
+AllGaN epitaxy, cell geometry, driver sizing, SCP comparator design and process node are proprietary/unpublished in sources read; no gate counts or node claims are made.
+
+#### GeneSiC SiC and IntelliWeave primitives
+
+Primitives named with their role in the SiC/control form; parameters only where datasheets/releases publish them.
+
+- Trench-assisted planar SiC MOSFET cell array: Vertical power switch; 1200 V example 40 mOhm typ, portfolio to 6.5 kV claimed. Cell pitch, epi and p-well profile unpublished beyond patent/company description.
+
+- Gate oxide / gate electrode with internal RG 1.2 Ohm: Controls channel at +15/+18 V on, -5/-3 V off; QG 88 nC, CISS 2897 pF set driver charge/power.
+
+- Body diode (PiN) and MPS diode variants: Freewheeling path; VF about 4.8 V, QRR 120-300 nC by temperature in example; MPS merged PiN-Schottky diodes in portfolio.
+
+- Kelvin-source package (TO-263-7 / SiCPAK module): Gate return isolation from power source inductance; module potting/thermal path sets lifetime claims.
+
+- External gate driver with desaturation/OCP (system primitive): Required protection layer SiC does not internalize; speed must respect device short-circuit withstand, unpublished in sources read for this part.
+
+- IntelliWeave outer voltage loop: Regulates DC output and assigns current references to interleaved phases; bandwidth/coefficients proprietary.
+
+- IntelliWeave inner current loops with dual feed-forward: Each phase regulates average inductor current and computes switch on-time directly for current sharing, phase-error minimization and ZVS claimed.
+
+- Current/voltage sensors and ADC/PWM timing (controller): Sample phase currents and bus/output for CrM interleaving at 500 kHz demo; sensor/ADC resolution unpublished.
+
+SiC cell/epi details, short-circuit withstand time for the example part, and IntelliWeave coefficients are unpublished in sources read; efficiency figures are vendor demonstration claims.
+
+**Down to the gates (Level-4)**
+
+#### GaNSafe primitives down to the floor
+
+Generic gate construction below is textbook-standard, labelled as such; it is not a claim about Navitas silicon. Analogue/high-voltage/package leaves are explicitly not gate-decomposable, and GaN logic has no p-channel CMOS complement in the textbook sense.
+
+- GaN logic / level-shift / deglitch (device leaf, textbook-standard framing): Lateral GaN HEMT logic typically uses depletion-load or direct-coupled FET logic rather than complementary CMOS (no practical p-GaN in this process class); generic NAND/NOR transistor counts from silicon CMOS (NAND2 = 4 transistors textbook) do NOT transfer, and Navitas publishes no gate count, so none is claimed.
+
+- eMode GaN HEMT (device leaf, not gates): AlGaN/GaN heterojunction two-dimensional electron gas channel, p-GaN gate or recessed gate (specific structure unpublished), field plates and drift region set 650/800 V rating and dynamic RDS(on); does not decompose into logic gates.
+
+- Gate driver output stage (analogue/power leaf): Tapered HEMT buffer stages sized to gate charge in textbook inverter-chain form; drive strength is set by external RDRIVE current programming, internal sizing proprietary.
+
+- SCP comparator and soft-shutdown FSM (mixed leaf): Analogue VDS comparator plus blanking timer and latch logic generically; 11.5-13.5 V threshold and 350/50 ns latencies are published, circuit topology is not.
+
+- Internal regulator and reference (analogue leaf): Series regulator, reference and undervoltage lockout in textbook form; 5 V internal rail and 6.2 V external Zener reference (GaNFast form) published, design proprietary.
+
+- Miller clamp transistor (device leaf): Single low-impedance HEMT shunt from gate to source engaged in off-state generically; clamp resistance unpublished.
+
+- ESD clamps (device/package leaf): Diode/SCR-like clamp structures to rails generically, rated 2 kV HBM / 1 kV CDM; specific structure unpublished.
+
+- GaN-on-Si epitaxy, substrate and package (materials leaf): Buffer layers managing lattice/thermal mismatch on silicon, die attach, QFN/TOLL/TOLT leadframe and mold compound; governed by defect density, thermal resistance and creepage, not gates.
+
+Textbook-standard labels apply to generic constructions only; Navitas publishes no process node, gate count, epitaxy stack or cell library in sources read.
+
+#### GeneSiC SiC primitives down to the floor
+
+Generic gate construction below is textbook-standard, labelled as such; analogue/high-voltage/magnetic/package leaves are explicitly not gate-decomposable.
+
+- SiC MOSFET cell (device leaf, not gates): Vertical DMOS-style cell array generically: n+ source, p-body, channel under planar gate oxide, JFET neck, n- drift epi on n+ substrate; trench-assisted planar modification is proprietary, exact profile unpublished. Breakdown set by drift thickness/doping, not logic.
+
+- Gate oxide interface (materials leaf): SiC/SiO2 interface traps and oxide field set threshold stability and +15/+18 V drive choice; reliability physics, not gates.
+
+- Body PiN diode (device leaf): p-body/n-drift junction in parallel with channel generically; VF, QRR and bipolar degradation behavior are device-physics leaves.
+
+- External driver logic (textbook-standard): Controller/driver digital logic decomposes generically to CMOS NAND/NOR (NAND2 = 4 transistors textbook), D flip-flops about 20-28 transistors standard-cell textbook, counters and PWM timers; no Navitas gate counts published.
+
+- Desaturation/OCP comparator (analogue leaf): Differential-pair comparator with blanking generically in the external driver; thresholds are driver-vendor parameters, not GeneSiC die facts.
+
+- IntelliWeave control computation (textbook-standard): Dual-loop arithmetic generically maps to adders/multipliers, registers and FSMs in DSP/MCU silicon; coefficients, word widths and silicon implementation unpublished.
+
+- Magnetics and DC-link capacitors (external leaves): PFC inductors, LLC transformer/resonant tank and bus capacitors; governed by flux, core loss and ripple current, not gates.
+
+- SiC substrate/epi and module package (materials leaf): SiC wafer, epi growth, die attach, wire/ribbon bonds, epoxy potting in SiCPAK; thermal/mechanical structure with no transistor decomposition.
+
+Only datasheet electrical parameters are chip-specific; all gate/transistor constructions above are textbook-standard generic forms.
+
+**Key numbers**
+
+- Founded 2014 (Legacy Navitas); co-founders Gene Sheridan (CEO) and Dan Kinzer (CTO/COO), with Nick Fichtenbaum and Jason Zhang named in company material; HQ Torrance, California (3520 Challenger St); listed Oct 19, 2021 via Live Oak Acquisition Corp. II SPAC business combination, Nasdaq: NVTS; about 190 employees at Dec 31, 2025 (US 32%, Asia-Pacific 65%, Europe 3%)
+
+- FY2025 revenue USD 45.9 million (FY2024 USD 83.3 million, FY2023 USD 79.5 million), net loss USD 117.0 million, operating cash flow about USD -42.9 million, cash USD 236.9 million at Dec 31, 2025; decline attributed by company to China mobile/consumer weakness and deliberate deprioritization under Navitas 2.0
+
+- Q3 2026 (reported Nov 3, 2026): revenue USD 14.0 million (+33% sequential, +38% YoY, first YoY growth since 2024 per company), GAAP gross margin 21.5%, non-GAAP 40.0%, GAAP net loss USD 37.1 million, non-GAAP net loss USD 6.9 million, cash USD 531.5 million; Q4 2026 guidance USD 16.0 million plus/minus 0.5 million
+
+- Shipped by Dec 31, 2025: over 300 million GaN devices and nearly 30 million SiC devices; over 300 patents issued or pending; Infineon patent cross-license Oct 2024; 20-year limited GaNFast/GaNSafe warranty claimed
+
+- GaNFast NV6127C example: 650 V continuous / 800 V transient, 125 mOhm typical RDS(on) (180 mOhm max), 12 A continuous at TC 100 C, 200 V/ns dV/dt immunity, to 2 MHz, QFN 6 x 8 mm, propagation delay 11 ns on / 9 ns off, QOSS 27 nC and zero reverse-recovery charge at 400 V test conditions
+
+- GaNSafe NV6512C example: 650 V continuous / 800 V transient, 55 mOhm max RDS(on) at 25 C (40 mOhm typ), 41 A continuous at TCASE 25 C, TOLL-4L, SCP latency 350 ns turn-on / 50 ns operating, VDS SCP threshold 11.5-13.5 V, 2 kV HBM ESD, to 2 MHz, paralleling to 2 devices; family RDS(on) max 25-98 mOhm in TOLT, applications 1-22 kW claimed
+
+- GeneSiC acquired Aug 15, 2022: about USD 100 million cash plus 24.9 million shares plus up to USD 25 million earn-out (about USD 244.0 million total merger consideration in later filing); SiC MOSFETs/diodes 650 V to 6.5 kV claimed; G3R40MT12J example 1200 V, 40 mOhm typ at 15 V/35 A (57 mOhm at 175 C), 47 A at TC 100 C, QG 88 nC, avalanche energy 374 mJ, TO-263-7 with Kelvin source
+
+- AI data-center platforms claimed: 3.2 kW CRPS (Aug 2023, 40% smaller claimed), 4.5 kW CRPS at 137 W/in3 and over 97% efficiency claimed, 8.5 kW OCP ORv3 PSU at 98% efficiency claimed (Nov 2024), 12 kW PSU presented May 2025; IntelliWeave PFC peak 99.3% and 30% loss reduction claimed on 500 kHz 3.2 kW CrM interleaved totem-pole PFC demonstration
+
+- NVIDIA collaboration announced May 21, 2025: GaN/SiC selected for 800 V HVDC architecture supporting Kyber rack-scale systems and 1 MW IT racks and beyond; NVIDIA blog lists Navitas among silicon providers, 800 VDC production with Kyber in 2027; Navitas 2026 highlights claim 800 V-to-12 V board with NVIDIA plus earlier 800-to-6 V and 800-to-50 V solutions
+
+- Manufacturing: fabless; GaN-on-Si with TSMC (Taiwan) existing partner and GlobalFoundries US partner, two additional Asia fabs for GaN/CMOS, SiC manufactured in US by X-FAB using Navitas technologies per FY2025 10-K; Gen-5 GaNFast first shipments via GlobalFoundries and US-government 10 kV SiC development selection claimed in Q3 2026 highlights
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: monolithic GaN power IC integration (FET plus drive/logic/protection on GaN-on-Si), GaNSafe autonomous short-circuit protection with four-terminal discrete-like interface, bi-directional GaN for single-stage conversion, GeneSiC trench-assisted planar SiC spanning to 6.5 kV, IntelliWeave interleaving control, and system-level 800 V HVDC/CRPS platforms tying GaN plus SiC plus IVR from grid to GPU. Limits and tradeoffs: small scale and persistent losses (FY2025 revenue USD 45.9 million, net loss USD 117.0 million) against Infineon, TI, ST, onsemi, Wolfspeed, Power Integrations, Innoscience and EPC; fabless dependence on TSMC/GlobalFoundries/X-FAB and Asia assembly/test; GaN voltage class caps at 650 V continuous in flagship ICs, requiring multilevel/series designs or SiC above that; mobile/consumer exit shrinks near-term revenue and AI/grid design-ins are not yet proven at profitable volume; founder/CEO transition in 2025 (Chris Allexandre CEO by Q3 2026) and Claros acquisition add execution risk. Lineage: descends from International Rectifier integrated power IC heritage and HRL GaN work via founders; beachhead in mobile fast chargers (Xiaomi, Dell adapters) proved volume, then GeneSiC (2022) and VDD Tech isolators broadened to SiC/isolation, Navitas 2.0 (late 2025) pivoted to high power, and Claros IVR (2026) extends toward point-of-load.
+
+**Honesty / disputes**
+
+Honesty and disputes: efficiency, density, first/only and market claims (99.3% IntelliWeave PFC, 98% 8.5 kW PSU, 137 W/in3 4.5 kW CRPS, 40% energy savings, 100x faster switching, world safest GaN, first bi-directional GaN, 3x life, CO2 savings, USD 20 billion-plus market by 2026) are vendor claims under vendor conditions, recorded as disputed/claimed, not independently verified here. NVIDIA collaboration is selection/collaboration for a 2027 architecture, not disclosed production revenue. End-market/product revenue split, GaN epitaxy/cell design, process node, gate counts, SCP comparator design, SiC cell profile and IntelliWeave coefficients are unpublished in sources read and are not invented; Level-4 generic constructions are textbook-standard, labelled as such, with GaN logic explicitly not CMOS-counted.
+
+**Fact records**
+
+76 fact records appended to fact-records.json in the same run ({'disputed': 16, 'verified': 54, 'unverifiable': 6}); primary sources read live Dec 30, 2026; vendor efficiency/density/first claims disputed, internals unverifiable with quote null.
+
+### Melexis — Triaxis Magnetic, FIR, Pressure and Embedded Driver ICs (founded 1989; FY2025 sales EUR 839.6 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Melexis NV (Euronext Brussels: MELE), founded in 1989 and headquartered in Ieper, Belgium, is a fabless mixed-signal company built on one architectural idea: put the transducer, its analogue front end, calibration memory, digital compensation and the vehicle-network interface on one automotive-grade die, so a magnet, a pressure diaphragm, a thermopile array or a small motor becomes a calibrated digital node rather than a raw sensor plus external electronics. FY2025 sales were EUR 839.6 million, down 10 percent year on year, with gross result EUR 324.0 million (38.6 percent), operating result EUR 134.0 million (16.0 percent) and net result EUR 112.5 million; automotive was 88 percent of FY2025 sales. Q3 2026 sales recovered to EUR 223.7 million (9M 2026 EUR 642.9 million), with around 2,000 employees in 12 countries. The signature technology is Triaxis: a patented Integrated Magnetic Concentrator (IMC), a ferromagnetic structure on the die surface, bends in-plane Bx/By flux down into planar Hall plates so one flat IC measures all three field components and computes angle ratiometrically on chip. Around it sit IMC-Hall current sensors, inductive resolvers, Triphibian MEMS pressure sensors, far-infrared thermopile arrays (MLX90640), VGA time-of-flight imagers, and embedded LIN/CAN motor and LED drivers with on-chip 16-bit microcontrollers.
+
+Why it matters: the modern car, robot joint and heat pump are dense with small physical quantities - shaft angle, pedal travel, phase current, refrigerant pressure, cabin temperature, flap position - that must be measured or actuated cheaply, contactlessly and safely for 15 years in heat, vibration and stray fields. Melexis attacked the integration problem, not raw compute: a ferromagnetic concentrator printed on silicon turns a one-axis Hall plate into a 3D vector sensor; ratiometric angle computation cancels magnet-strength drift; factory calibration in EEPROM moves accuracy from the assembly line into the chip; and putting the MCU, LIN/CAN physical layer and power stage beside the sensor or motor removes boards, connectors and wiring. The same edge-sense-and-drive template now extends to robotics, alternative mobility, digital health and AI-server cooling.
+
+**Building blocks**
+
+- Triaxis magnetic position and magnetometer ICs: IMC ferromagnetic concentrator over planar Hall plates bends in-plane Bx/By flux into the plates so one flat die measures Bx, By and Bz; programmable-gain AFE, ADC, DSP ratiometric angle/linearisation, EEPROM calibration, diagnostics, SENT/PWM/SPI/I2C/analogue outputs. MLX90393 is the micropower node form; MLX90423/24/27 target steer/brake-by-wire; multipixel MLX90396 streams raw data while MLX90429 computes position with dual-die redundancy. This is the signature block.
+
+- Inductive position interfaces: MLX90514 dual-input and MLX90517 high-speed parts drive a Tx coil, read three star-connected Rx coils per input, filter/amplify/demodulate, apply Clarke and vernier/differential angle computation on chip, and output SENT/SPC/PWM/SPI or differential sine/cosine. No magnet is needed and stray magnetic fields do not disturb the principle, suiting e-motor resolvers and torque sensing.
+
+- IMC-Hall and isolated current sensors: The same IMC idea rotated to current: busbar or PCB-track field is concentrated into Hall elements for contactless measurement (MLX91216, MLX91218-LF below 100 A), alongside conventional-Hall parts and isolated integrated sensors (MLX91220/21, MLX91224/25) that put sensing, conditioning and kilovolt isolation in SOIC packages with analogue, sigma-delta or threshold over-current outputs for inverters, chargers and e-fuses.
+
+- Triphibian MEMS pressure sensors: MLX90830/33/34 suspend a micromachined diaphragm on a cantilever inside the package so gas or liquid pressure from 2 to 70 bar deflects it while bond wires stay sealed; piezoresistive readout, temperature compensation, regulators and analogue/LIN/SENT drivers complete a plug-and-play pressure node for EV thermal management. Earlier MLX90819 and PCB-less relative parts cover mid/low ranges.
+
+- Far-infrared thermopile arrays: MLX90640 integrates 768 thermopile FIR pixels (32x24), ambient and supply sensors, amplifiers/ADC, RAM frame storage and EEPROM calibration in a 4-lead TO39 can with optics; raw IR/Ta/VDD counts stream over I2C and the host reconstructs object temperatures. Single-pixel MLX90614 lineage and MLX90636 medical parts share the calibrated-thermopile template. Second signature block.
+
+- Optical time-of-flight imagers: MLX75027 VGA (640x480) and MLX75026 QVGA ToF sensors modulate a VCSEL to 100 MHz, capture phase-shifted returns in a back-illuminated pixel array, process depth on chip and stream CSI-2/MIPI D-PHY with I2C configuration, for in-cabin monitoring, gesture and eye tracking; rain/light sensors share the optical front-end heritage.
+
+- Embedded LIN/CAN motor and LED drivers: MLX81352/54 LIN motor drivers combine high-voltage SOI power stages (1 A/10 W), MLX16-FX 16-bit MCU plus coprocessors, Flash, LIN slave physical layer and direct 12 V regulators in one mechatronic node; MLX81132/34 MeLiBu LED drivers add 24 constant-current channels, multiplexing, a 16-bit MCU and UART-over-CAN at 4 Mbit/s for animated lighting. Sense and drive close the loop at the edge.
+
+- Calibration, safety, package and test platform: Factory trim, EEPROM/NVM coefficients, end-of-line programmable transfer curves, onboard diagnostics, ASIL-ready SEooC development, AEC-Q100 and IATF 16949 processes, PCB-less SMP/DMP connector packages, dual-die redundancy, online simulators and fabless foundry/assembly partners (including localized China manufacturing) turn each transducer into a qualified, calibrated, networked component.
+
+**The piece that makes it special**
+
+The piece that makes Melexis special is the Integrated Magnetic Concentrator: a patterned ferromagnetic film on the die surface that concentrates and redirects magnetic flux, letting ordinary planar Hall plates - intrinsically sensitive only to the perpendicular component - measure in-plane fields, so a single flat, cheap, automotive-grade IC becomes a 3D vector sensor and angle computer. Ratiometric computation from two or three components then cancels magnet strength drift, airgap and eccentricity to first order, and EEPROM calibration after module assembly absorbs the rest. The same concentrator, rotated, measures current contactlessly. Everything else - MEMS pressure, thermopile arrays, ToF, LIN/MeLiBu drivers - reuses the template the IMC proved: transducer plus calibration plus compensation plus network interface on one die, sold as a finished measurement rather than a component.
+
+**The architecture**
+
+The mechanism is transducer-first mixed-signal integration. A physical quantity is converted on die: Hall voltage under an IMC, piezoresistive bridge unbalance on a MEMS diaphragm, thermopile voltage from absorbed far-infrared, inductive coupling from a Tx coil to patterned Rx coils, or photon time-of-flight in a modulated pixel. A low-noise analogue front end (bias, chopping/spinning where used, programmable gain, filtering) feeds an ADC; a DSP or 16-bit MCU applies offset/gain/temperature compensation and linearisation from EEPROM coefficients, runs diagnostics, and formats the result for the vehicle network (SENT, PWM, SPI/I2C, LIN, CAN/MeLiBu) or drives the load directly (H-bridge motor phases, constant-current LED channels). Power is part of the architecture: internal regulators run sensor ICs from 5 V or driver ICs directly from the 12 V battery (5.5 to 28 V for MLX81352/54), sleep currents are tens of microamps, and wake-up arrives over LIN or pins. Packages are functional too: PCB-less SMP/DMP parts weld to connector leadframes, the MLX90640 TO39 can carries its optics/filter, and pressure packages expose the diaphragm to media while sealing bond wires. Safety is architectural: redundant dual-die variants, stray-field-immune gradiometric modes, and diagnostics designed as SEooC elements for ISO 26262 systems.
+
+**How work flows through it**
+
+- Sense: A magnet moves over a Triaxis die (or pressure deflects a diaphragm, infrared warms thermopiles, a Tx coil couples to Rx coils, a VCSEL return lands on ToF pixels); the transducer converts the physical quantity to microvolt-to-millivolt electrical signals on die.
+
+- Condition: Bias circuits, programmable-gain amplifiers, filters and chopping/offset cancellation raise the signal above noise and reject offsets; gain is set for the field/pressure/temperature range so the ADC sees a well-scaled input.
+
+- Convert: An on-chip ADC digitises each channel - time-multiplexed X/Y/Z/temperature in MLX90393, subpage by subpage in MLX90640, synchronised dual coil sets in MLX90514 - under a state machine or MCU schedule that also manages sleep duty cycles.
+
+- Compensate: DSP/MCU logic applies EEPROM factory coefficients: offset, sensitivity, temperature drift, linearisation points, stray-field gradient subtraction or vernier combination, producing an angle, pressure, current or raw-count frame with diagnostic flags.
+
+- Communicate or drive: Results leave over SENT/PWM/SPI/I2C/LIN/CAN-MeLiBu as calibrated digital values, or the same die drives the load: H-bridge phases commutate a flap motor, constant-current channels dim LED pixels, thresholds trip an e-fuse.
+
+- Calibrate and qualify: At factory and end-of-line, trim and multi-point calibration are written to EEPROM/NVM; onboard diagnostics, dual-die comparison and ASIL safety mechanisms monitor the chain in service, and wake/sleep control keeps parked-vehicle drain at microamps.
+
+**Inside the signature blocks (Level-2)**
+
+#### Triaxis magnetic node (MLX90393 form, IMC + Hall + DSP)
+
+**Internal organisation:** Internal organisation per datasheet block diagram: Triaxis Hall front end with IMC over Hall plates producing VX/VY/VZ plus temperature VT; bias generation; analogue multiplexer selecting axis/temperature; programmable-gain amplifier and filter settings; ADC; state machine sequencing conversions and sleep/burst/wake-on-change modes; temperature-compensation and digital filtering (OSR and DIG_FILT trade noise against conversion time and current); RAM holding runtime configuration and measurement results; EEPROM holding factory trim, gain/resolution settings and I2C address MSBs; SPI/I2C slave interface selected by the CS/SENB pin (COMM_MODE bits can force the protocol); interrupt/trigger pin for external triggering or field-change wake. Automotive position variants (MLX90371/72, MLX90427) replace the raw-vector output with on-chip angle computation, multi-point linearisation, SENT/PWM/SPI output drivers and ASIL diagnostics, and dual-die versions duplicate the chain in one package. Exact Hall-plate count/geometry, ADC architecture/resolution beyond the 16-bit output word, DSP word widths and compensation coefficients are not published in sources read and are not asserted.
+
+**Trace:** Host writes RAM configuration over I2C/SPI (gain, resolution, oversampling, filter, axes enabled, burst interval) or the part wakes on its internal timer/trigger; EEPROM defaults load at power-on reset (typ 0.6 ms, max 1.5 ms per datasheet). Field capture: The IMC concentrates Bx/By into the Hall plates while Bz acts directly; biased Hall elements output differential voltages proportional to each component, plus the on-board temperature sensor voltage. Multiplex and amplify: The state machine time-multiplexes T, X, Y, Z through the mux and programmable-gain AFE (5-50 mT dynamic range, on-the-fly gain), so one ADC serves all channels sequentially. Convert and filter: The ADC digitises each axis; OSR/DIG_FILT settings average/filter samples, trading conversion time (single-axis, programmable) and current (typ 2.29 mA X/Y, 2.96 mA Z, 1.60 mA temperature) against RMS noise. Compensate: Temperature compensation and scaling produce 16-bit signed field words and a 16-bit temperature word in RAM; in position variants the DSP instead computes ratiometric angle, applies 4-to-32-point linearisation and stray-field gradient rejection. Report and sleep: Host reads status plus data over I2C (7-bit address from EEPROM MSBs plus A0/A1 pins) or half-duplex SPI; the part returns to idle (typ 2.4 uA) or standby (typ 43 uA) until the next burst interval (0-1260 ms in 20 ms steps) or wake-on-change interrupt.
+
+**Bottleneck relieved / created:** Bottleneck relieved: mechanical and magnetic tolerance stack-up - a conventional one-axis Hall switch needs precise magnet alignment and drifts with magnet temperature, while Triaxis ratiometric vector measurement plus post-assembly calibration absorbs airgap, eccentricity and magnet-strength drift, enabling smaller/cheaper magnets and PCB-less connector modules. New bottleneck created: the IMC itself - ferromagnetic saturation caps the field range (about 50 mT class for MLX90393), in-plane sensitivity depends on concentrator gain matching between axes, and stray fields in electrified vehicles force gradiometric dual-IMC modes that consume area and calibration effort; sequential multiplexed conversion also caps simultaneous-axis bandwidth at micropower budgets.
+
+**Governing numbers:** Governing numbers (datasheet): 16-bit X/Y/Z and temperature outputs; 5-50 mT range, finest sensitivity step about 0.150 uT/LSB X/Y and 0.242 uT/LSB Z at highest gain (secondary summary of Rev 012, treated cautiously); supply 2.2-3.6 V, IO down to 1.8 V; conversion currents typ 2.29/2.96/1.60 mA (XY/Z/T), standby typ 43 uA, idle typ 2.4 uA, nominal 100 uA at 10 Hz TXYZ; duty cycle 0.1-100 percent; QFN-16 and UTDFN-8 packages. Automotive variants claim 160 C operation, ASIL-C SEooC per die and stray-field immunity to 4 kA/m - vendor claims, see fact records.
+
+**Sources:** MLX90393 datasheet Rev 006 (Jan 8, 2020) via Mouser mirror; Melexis Triaxis technology page (updated Dec 28, 2026); MLX90427 release May 8, 2024; multipixel MLX90396/MLX90429 release Dec 10, 2026.
+
+#### MLX90640 far-infrared thermopile array (32x24, EEPROM-calibrated)
+
+**Internal organisation:** Internal organisation per datasheet block diagram: 768 FIR thermopile pixels in a 32x24 array behind TO39 optics (55x35 or 110x75 degree FOV); ambient-temperature (Ta) sensor and VDD supply sensor; bandgap reference and PTAT sensor; regulator for the digital part; 34 MHz RC oscillator; M amplifiers and M ADCs reading the array (exact amplifier/ADC count and architecture not published in text read); storage RAM holding IR, Ta and VDD outputs; EEPROM holding calibration constants and configuration (832-word class map from 0x2400 in driver documentation); I2C slave interface (SDA/SCL, 4-lead TO39) with internal registers, RAM and EEPROM address spaces. Measurement is split into two subpages (chess pattern factory default, or TV interleave), each refresh interval updating one subpage; compensation pixels (CP) track package/ambient thermal gradients. Crucially, object-temperature computation is deliberately off-chip: the sensor streams raw counts plus EEPROM constants and the host library restores per-pixel sensitivity alpha, offset, Kta/Kv, gain, KsTa/KsTo and TGC coefficients to compute temperatures.
+
+**Trace:** Host sets refresh rate (0.5-64 Hz), reading pattern and resolution in control registers, or programs them into EEPROM (cell 0x240C class) so power-on defaults persist; I2C runs to 1 MHz for RAM, max 400 kHz for EEPROM operations. Expose: Far-infrared from the scene passes the TO39 filter/lens and warms thermopile hot junctions pixel by pixel; cold junctions track die temperature, so each pixel voltage encodes scene-minus-die radiant flux. Read subpage: Amplifiers and ADCs scan one subpage (384 pixels, chess or interleave pattern) plus Ta/VDD/CP sensors; at 4 Hz refresh a new subpage lands every 250 ms, alternating subpage 0 then 1 from power-on. Store: Raw 16-bit-class counts land in internal RAM (pixel words 0x0400-0x06FF region, Ta/CP/gain/VDDpix auxiliaries around 0x0700); status bit 3 flags new data, host clears it after reading. Transfer: Host burst-reads the subpage over I2C; both subpages must be read because Ta calculation combines data from both, so ambient updates at half the refresh rate. Reconstruct: Host library applies EEPROM calibration (gain compensation first, then offset, Kta/Kv, sensitivity alpha, KsTa/KsTo range correction, TGC and emissivity) to produce per-pixel object temperatures over -40 to 300 C target range.
+
+**Bottleneck relieved / created:** Bottleneck relieved: cost and integration of thermal imaging - a factory-calibrated 768-pixel FIR array with optics, ADCs, RAM and I2C in a TO39 can replaces a microbolometer camera module for presence, comfort and process monitoring, with no shutter or per-unit user calibration. New bottleneck created: the host and the bus - raw-count streaming plus floating-point reconstruction per pixel burdens the MCU, I2C bandwidth caps usable refresh at high rates, subpage alternation halves effective frame rate and can alias moving scenes, and NETD/accuracy depend on supply stability (3.3 V plus/minus 0.05 V recommended), package thermal gradients and emissivity assumptions the sensor cannot know.
+
+**Governing numbers:** Governing numbers (datasheet Rev 13, Oct 21, 2026): 32x24 = 768 pixels; refresh 0.5-64 Hz programmable per subpage; supply 3.3 V, current under 23 mA; I2C clock typ 0.4 MHz, max 1 MHz (EEPROM max 400 kHz); EEPROM erase/write cycles max 10, write cell time 5 ms; operating -40 to 85 C, target -40 to 300 C; FOV 55x35 or 110x75 degrees; 34 MHz RC oscillator; NETD 0.1 K RMS at 1 Hz is a vendor headline claim (disputed - per-variant tables differ).
+
+**Sources:** MLX90640 datasheet Rev 13 (Oct 21, 2026), Melexis PDF; Melexis MLX90640 library/driver documentation referenced in datasheet.
+
+**Down to the primitives (Level-3)**
+
+#### Triaxis node primitives
+
+Decomposing the MLX90393-form Triaxis node into circuit primitives. Parameters are given only where the datasheet publishes them; Hall/IMC leaves are magnetic/analogue, not digital primitives.
+
+- IMC + Hall plates (magnetic leaf): Ferromagnetic concentrator film over planar Hall elements converts Bx/By/Bz to differential voltages; saturation about 50 mT class, exact plate count/geometry unpublished. Role: the transducer that makes 3D sensing planar.
+
+- Bias and programmable-gain AFE (analogue): Current/voltage bias for Hall plates, gain selection for 5-50 mT range, offset cancellation; gain steps published as sensitivity tables, amplifier topology unpublished.
+
+- Analogue multiplexer: Time-multiplexes T/X/Y/Z channels into one ADC path under state-machine control; conversion sequence TXYZ per datasheet footnote. Switch count/charge injection unpublished.
+
+- ADC: Digitises each axis to a 16-bit output word; architecture (SAR/sigma-delta), native resolution and sample rate beyond OSR/filter settings unpublished - not asserted.
+
+- Digital filter / decimator: OSR and DIG_FILT settings average conversions, trading RMS noise (mGauss-class curves) against conversion time and current; coefficients unpublished.
+
+- State machine / FSM controller: Sequences wake, conversion, burst intervals (0-1260 ms, 20 ms steps), wake-on-change thresholds and sleep states; low-power oscillator keeps time in standby.
+
+- RAM + EEPROM register files: RAM holds runtime config and results read over the bus; EEPROM holds trim, settings and I2C address MSBs, loaded at POR (typ 0.6 ms). Word counts unpublished for MLX90393.
+
+- I2C/SPI slave interface + interrupt: Dual-protocol slave selected by CS pin or COMM_MODE bits, 7-bit I2C addressing (EEPROM MSBs plus A0/A1), half-duplex SPI, INT/TRIG pin for trigger/wake. Shift-register/FSM implementation generic.
+
+Only datasheet-published parameters are chip-specific; primitive roles are architectural, depths/widths beyond published words and timers are not invented.
+
+#### MLX90640 array primitives
+
+Decomposing the MLX90640 into primitives; thermopile/optical leaves are thermal, amplifier/ADC counts are not published in text read.
+
+- Thermopile pixel array (thermal leaf): 768 FIR pixels (32x24), each a thermocouple-series membrane absorbing infrared through TO39 optics; FOV 55x35 or 110x75 degrees. Junction count/materials unpublished.
+
+- Row/column readout muxing: Scans pixels in two subpages (chess default or TV interleave), 384 pixels per subpage, into M amplifiers/ADCs; exact parallelism unpublished.
+
+- Amplifiers + ADCs (analogue): Block diagram shows M amplifiers and M ADCs converting pixel, Ta, VDD and compensation-pixel signals; M, architecture and native resolution unpublished.
+
+- Bandgap + PTAT + regulator (analogue): Reference and ambient-temperature sensing plus digital regulator; supply sensitivity drives the 3.3 V plus/minus 0.05 V recommendation.
+
+- 34 MHz RC oscillator + timing FSM: Clocks scanning, refresh-rate divider (0.5-64 Hz), subpage alternation and status-flag generation; divider depths follow published rates only.
+
+- Storage RAM: Frame store for IR/Ta/VDD counts (pixel region 0x0400-0x06FF, auxiliaries near 0x0700), read over I2C; host clears new-data bit after reading.
+
+- EEPROM calibration store: Per-pixel alpha/offset/Kta/Kv and global gain/KsTa/KsTo/TGC constants from 0x2400 region; max 10 erase/write cycles, 5 ms write, 400 kHz max EEPROM bus speed.
+
+- I2C slave interface: Register/RAM/EEPROM address spaces over SDA/SCL, clock to 1 MHz for data; open-drain pads with sink-current thermal limit noted in datasheet.
+
+Published counts (768 pixels, subpages, rates, EEPROM limits) are chip-specific; internal parallelism and converter design are not asserted.
+
+**Down to the gates (Level-4)**
+
+#### Triaxis primitives down to the floor
+
+Gate/transistor decomposition of the Triaxis node primitives. Generic constructions are textbook-standard; IMC/Hall leaves do not decompose into gates.
+
+- IMC film + Hall plate (magnetic/analogue leaf): Ferromagnetic concentrator and semiconductor Hall cross: Lorentz-force charge separation in a biased plate, governed by mobility, geometry and concentrator permeability/saturation. No gates; not decomposable.
+
+- AFE amplifier/comparator (analogue leaf): Textbook-standard: differential pairs, current mirrors and cascodes in CMOS; chopping switches are transmission gates (2 transistors per leg textbook). Melexis topology unpublished.
+
+- Analogue mux switches (textbook-standard): Transmission-gate switches (NMOS+PMOS pair per path textbook) with break-before-make decoder logic of NAND/NOR gates; on-resistance/charge injection are analogue design, unpublished.
+
+- ADC (textbook-standard forms): If SAR: comparator (differential pair plus latch), DAC switch array, SAR register of D flip-flops (about 20-28 transistors each textbook). If sigma-delta: integrator opamps plus digital decimator adders. Actual MLX90393 architecture unpublished - neither asserted.
+
+- Digital filter arithmetic (textbook-standard): Adders (full adder = two half adders = XOR/AND/OR gates textbook), accumulator registers and coefficient multipliers; NAND2 = 4 transistors, NOR2 = 4 transistors textbook-standard.
+
+- FSM + timers/counters (textbook-standard): State registers (D flip-flops), next-state combinational logic, interval counters for burst timing and wake thresholds; low-power oscillator is an analogue RC/ring leaf.
+
+- RAM/EEPROM cells (textbook-standard): SRAM bitcell = 6T cross-coupled inverters plus access transistors textbook; EEPROM cell = floating-gate transistor with charge pump (analogue leaf) for program/erase. Cell counts unpublished.
+
+- I2C/SPI pads and shift logic (textbook-standard): Open-drain NMOS pull-downs, Schmitt-trigger inputs (inverter chains with feedback), shift registers and address comparators (XOR plus AND tree textbook); ESD structures are device leaves.
+
+Only published electrical parameters are chip-specific; all gate/transistor counts are textbook-standard generic constructions, and magnetic/analogue leaves are explicitly non-gate-decomposable.
+
+#### MLX90640 primitives down to the floor
+
+Gate/transistor decomposition of MLX90640 primitives; thermopile, optics and package are thermal/mechanical leaves.
+
+- Thermopile pixel (thermal leaf): Series thermocouples on a thermally isolated membrane: Seebeck voltage from absorbed infrared, governed by absorptivity, thermal conductance and Johnson noise. No transistors in the sensing leaf.
+
+- TO39 optics/filter/package (mechanical leaf): Lens/filter cap sets FOV (55x35 or 110x75 degrees) and spectral band; hermetic can and leads are mechanical/thermal structure, not gates.
+
+- Readout switches/mux (textbook-standard): Transmission-gate column/row switches (2 transistors per leg textbook) with decoder logic; leakage and charge injection set low-level signal integrity, unpublished.
+
+- Amplifier/ADC chain (analogue + textbook digital): Low-noise amplifiers are differential-pair/mirror analogue leaves; converter digital side generically comparators, registers and adder trees textbook-standard. Architecture and count unpublished.
+
+- Bandgap/PTAT/regulator (analogue leaf): BJT-based bandgap (delta-Vbe), PTAT current generation and LDO pass transistor with error amplifier; reference accuracy is analogue design, not logic.
+
+- RC oscillator + divider/FSM (textbook-standard): 34 MHz RC oscillator is an analogue comparator/RC leaf; refresh dividers and subpage FSM are counters and D flip-flops (about 20-28 transistors each textbook).
+
+- RAM/EEPROM arrays (textbook-standard): 6T SRAM cells plus row decoder (AND/NOR tree) and sense amplifiers textbook; EEPROM floating-gate cells with charge pump, 10-cycle endurance and 5 ms write are published limits, cell design unpublished.
+
+- I2C interface logic (textbook-standard): Address comparator (XOR/AND), shift register, ACK FSM and open-drain SDA driver; sink-current limit is a thermal pad constraint from the datasheet, not a logic parameter.
+
+Thermal/optical/package leaves are explicitly non-gate-decomposable; digital constructions are textbook-standard, never presented as Melexis-specific gate counts.
+
+**Key numbers**
+
+- Founded 1989 in Ieper, Belgium; Melexis NV, Euronext Brussels: MELE; CEO Marc Biron; fabless, external foundry partners including China localization; around 2,000 employees in 12 countries (Q3 2026 release); 20 sites on 3 continents (company about page)
+
+- FY2025 sales EUR 839.6 million (-10 percent), gross EUR 324.0 million / 38.6 percent, operating EUR 134.0 million / 16.0 percent, net EUR 112.5 million / EUR 2.78 per share; R&D 13.8 percent of sales; automotive 88 percent of FY2025 sales (89 percent in Q4); 19 new products launched in 2025
+
+- Q3 2026 sales EUR 223.7 million (+4 percent YoY, +3 percent QoQ), gross margin 40.7 percent, operating margin 18.5 percent, net EUR 31.3 million; 9M 2026 sales EUR 642.9 million (+3 percent); H2 2026 outlook EUR 445-455 million, gross margin around 41 percent, operating margin around 18 percent (guidance, not results)
+
+- Triaxis: Bx/By/Bz from one planar IC via IMC; 4 to 32-point on-chip calibration claimed; stray-field-immune mode to 4 kA/m (about 5 mT) claimed; operating to 160 C in harsh-environment variants claimed; over 1 billion Triaxis shipped by 2019 (vendor claim, disputed)
+
+- MLX90393: 16-bit X/Y/Z plus 16-bit temperature over I2C/SPI slave, 5-50 mT wide dynamic range with programmable gain, 2.2-3.6 V supply, duty cycle 0.1 to 100 percent, QFN-16/UTDFN-8
+
+- MLX90640: 32x24 = 768 FIR pixels, TO39 4-lead, I2C, refresh 0.5-64 Hz programmable, 3.3 V, under 23 mA, FOV 55x35 or 110x75 degrees, operating -40 to 85 C, target -40 to 300 C, NETD 0.1 K RMS at 1 Hz claimed
+
+- Triphibian MLX90830/33/34: absolute MEMS pressure 2 to 70 bar gas and liquid, suspended-cantilever diaphragm, spike immunity to 2000 bar/ms and burst to 210 bar claimed, analogue/LIN/SENT variants
+
+- Current: MLX91218-LF below 100 A, 400 kHz bandwidth, 2 us response, linearity plus/minus 0.5 percent FS claimed; MLX91220/21 isolated, 300 kHz, below 50 A RMS, isolation 2.4 kVrms SOIC8 / 4.8 kV SOIC16 claimed; MLX91224/25 to 100 ARMS claimed
+
+- Drivers: MLX81352/54 LIN motor 1 A / 10 W, 32/64 KB Flash, three-core MLX16-FX architecture, 24-40 MHz RC clock, 5.5-28 V, sleep typ 25 uA; MLX81134 MeLiBu LED 24 channels x4 multiplex to 96 LEDs, 80 mA, 16-bit MCU 64 KB Flash / 8 KB RAM, MeLiBu 2.0 to 4 Mbit/s
+
+- Optical/inductive: MLX75027 VGA 640x480 ToF, modulation to 100 MHz, to 135 FPS, 230 mW at 30 FPS claimed, CSI-2/MIPI D-PHY; MLX90514 dual inductive inputs, vernier/differential angle on chip, SENT/SPC to 24-bit payload, coil diameters 20-300 mm claimed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the IMC turning planar Hall plates into a 3D vector/angle sensor; ratiometric on-chip angle computation with post-assembly multi-point calibration; the transducer-plus-calibration-plus-network template reused across magnetic, inductive, pressure, FIR, ToF and current sensing; embedded edge drivers (LIN motor, MeLiBu LED) closing sense-drive loops in one node; and package-level integration (PCB-less connector parts, media-exposed pressure, TO39 optics, dual-die redundancy). Limits and tradeoffs: automotive concentration (88 percent of FY2025 sales) makes results cyclical - FY2025 sales fell 10 percent and operating margin compressed to 16.0 percent; fabless dependence on external foundries and assembly/test, now including China localization execution; sensor accuracy ultimately bounded by magnet/diaphragm/optics physics, calibration quality and host reconstruction (MLX90640), not digital resolution; proprietary interfaces (MeLiBu) trade ecosystem openness for bandwidth/cost; and larger rivals (Infineon, NXP, ST, onsemi, Allegro-class magnetic specialists) contest every socket with broader portfolios. Lineage: founded 1989 in Belgium's microelectronics cluster, listed on Euronext Brussels, built leadership in automotive Hall sensing through Triaxis, then layered MEMS pressure, FIR arrays, ToF imaging, inductive resolvers and smart drivers; 2025-2026 launches (inductive, protective snubber devices, multipixel Triaxis, MeLiBu 2.0, robotics tactile/position) extend the same edge template beyond the car.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor superlatives and performance headlines - over 1 billion Triaxis shipped, very precise/unique Triaxis wording, NETD 0.1 K, accuracy/linearity figures, stray-field immunity levels, Triphibian spike/burst robustness, current-sensor linearity/bandwidth, ToF first/only and sunlight-immunity claims, MeLiBu LED-count scaling, market-leadership and robotics physical-AI positioning, BYD/China record-sales commentary and H2 2026 outlook - are recorded as disputed/claimed where they rest on vendor assertion or guidance, not independently verified here. Employee count is around 2,000 per the Q3 2026 release (exact 1,995 appears only in secondary summaries and is not asserted as primary). Process nodes, gate counts, Hall-plate geometry, ADC architectures, DSP coefficients, MEMS diaphragm dimensions, thermopile materials and foundry identities are unpublished in sources read and are not invented; Level-4 constructions are textbook-standard, labelled as such, with magnetic/MEMS/thermal/optical/package leaves explicitly non-gate-decomposable.
+
+**Fact records**
+
+72 fact records appended to fact-records.json in the same run ({'disputed': 19, 'verified': 47, 'unverifiable': 6}); primary sources read live Dec 30, 2026; vendor claims disputed, unpublished internals unverifiable.
+
+### Sensata Technologies — MSG Pressure, Klixon Bimetal Protection and High-Voltage Switching (founded 1916; FY2025 revenue USD 3,704.5 million)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Sensata Technologies Holding plc (NYSE: ST), founded in 1916 in Attleboro, Massachusetts and now a UK-incorporated, Swindon-headquartered industrial technology company, is the sense-and-protect counterpart to a chip company: it sells calibrated physical decisions - a pressure value with CRC, a bimetal disc that opens a motor circuit, a hermetic contactor that connects an 800 V battery, an insulation monitor that reports leakage over CAN - rather than raw transducers. FY2025 revenue was USD 3,704.5 million, down 5.8 percent reported but up 0.1 percent organically after divestitures, with operating income USD 237.5 million (6.4 percent), adjusted operating income USD 704.9 million (19.0 percent) and net income USD 31.3 million; Automotive was 57.0 percent of revenue, Industrials 21.3 percent and Aerospace, Defense and Commercial Equipment 21.7 percent after a Q4 2025 reorganisation. Q3 2026 revenue was USD 1,003.6 million including a USD 24.0 million EV-program termination payment (USD 979.6 million without it), with about 16,700 employees at Dec 31, 2025, operations in 13 countries and a claimed 1.1 billion devices shipped each year. Two signature mechanisms anchor the portfolio: micro-fused strain-gauge (MSG) pressure sensing, glass-bonding a silicon strain gauge to a welded stainless substrate and calibrating it into a digital node (PTE7300 form, 0-10 to 0-600 bar, I2C with CRC, under 1 ms response); and the Klixon snap-action bimetal disc, a pre-set thermal-mechanical computer that senses current heating plus ambient heat and opens contacts with no electronics at all (3MP form, 80-170 C, 18 A class). Around them sit Schrader TPMS, position encoders, STEV/HEC high-voltage contactors, SIM100 insulation monitoring, Airpax hydraulic-magnetic breakers, refrigerant leak detection and Dynapower grid-forming power conversion.
+
+Why it matters: most mission-critical systems do not fail in the processor; they fail at the physical boundary - a refrigerant loop over-pressures, a compressor stalls and cooks its windings, a battery contactor welds, insulation chafes to chassis, a tire runs soft. Sensata's century-long bet is that the cheapest reliable computer for those decisions is often not software but physics packaged well: a bimetal disc whose curvature encodes a trip temperature, a strain gauge glass-fused to the pressure port itself so there is no seal to leak, a ceramic-sealed contact chamber that contains its own arc, a hydraulic-magnetic breaker whose delay is fluid viscosity rather than a thermal element that drifts with ambient. Where electronics do enter - ASIC conditioning, I2C/CAN/LIN reporting, CRC, diagnostics, insulation algorithms - they are wrapped around those physical mechanisms and calibrated at the factory, because the customer is buying a qualified decision over a 5-7 year vehicle platform or a 15-year appliance life, not a component. That is also why switching costs are high once designed in, a point the 10-K makes explicitly.
+
+**Building blocks**
+
+- MSG pressure sensing nodes: Micro-fused strain gauge elements - silicon gauge glass-bonded to a 17-4PH/316L substrate welded into the pressure port, no O-ring in the process seal - conditioned and calibrated into analogue (PTE7100), I2C-digital (PTE7300, 0-10 to 0-600 bar) and CANopen (PTE7500) nodes, plus automotive pressure-plus-temperature parts (2026 R290 P+T, analogue/LIN) and pressure switches. First signature block in PTE7300 form.
+
+- Klixon bimetal temperature/protection: Pre-set snap-action bimetal discs as combined sensor-comparator-actuator: 3MP motor protectors/thermal cut-outs (80-170 C, S-shaped resistive heater wire on a split plate for current sensitivity), 3HM hermetic compressor protectors (1-3 HP, to 80 A locked-rotor class), 204/206 thermostats and nitrogen-backfilled space-flight M2 thermostats. Second signature block in 3MP form.
+
+- Schrader tire pressure monitoring: Wheel-mounted TPMS sensing pressure/temperature and reporting by RF, with programmable EZ-sensor aftermarket parts collapsing 314.9/315/433 MHz variants into one SKU (about 10 s programming claimed in 2015); OE tire-management content sits in Automotive. Valves business was sold in 2018; TPMS remained.
+
+- Position, encoders and operator controls: BEI Sensors rotary encoders (H25 absolute to 13 bit, gray-code parallel output) and Hall position sensors, Newall linear encoders whose reader head detects coded magnetic inserts in a sealed scale and DSP-reports absolute position, ACW4/TCW4 two-part Hall assemblies, and commercial-equipment joysticks/controllers.
+
+- High-voltage contactors, fuses and distribution: GIGAVAC/STEV hermetic ceramic-sealed contactors (150-600 A claimed, non-polarity variants, single/dual assemblies), HEC bi-stable battery-reconfiguration contactor for 400/800 V charging compatibility, GXC CAN-bus contactors with current/voltage/temperature reporting and programmable trip points, fuses and high-voltage distribution units for megawatt charging.
+
+- Current/voltage/isolation sensing and BMS: SIM100MOD active insulation monitoring with patented-algorithm claims, excitation source, capacitance-to-chassis measurement and isolated CAN; Sendyne-heritage precision current/voltage ICs and modules; Lithium Balance i-BMS to 60 V with 15 voltage / 6 temperature channels, pre-charge, auto-calibrated shunt, MOSFET disconnect and CAN.
+
+- Circuit breakers, relays and gas leak detection: Airpax hydraulic-magnetic breakers (209 E-frame family, 1-6 poles, inertial delay for inrush, UL489/508/1077 variants), LineGard PGFM ground-fault modules (5/8/18/27 mA trip levels) driving shunt-trip breakers in about 60 ms nominal, solid-state relays/switches, and Resonix/SGD NDIR refrigerant leak sensors (0-100 percent LFL, plus/minus 2.5 percent LFL nominal claimed).
+
+- Dynapower conversion and manufacturing platform: CPS-1250/2500 grid-forming energy-storage inverters (1336/2672 kVA, 511-1500 VDC), high-power DC-DC converters, thyristor rectifiers to 100,000 ADC class, for renewables, hydrogen, EV charging, microgrids and data centers; behind the portfolio, claimed 550+ manufacturing lines, factory calibration/test, custom fit-form-function engineering and region-for-region production in 13 countries.
+
+**The piece that makes it special**
+
+The piece that makes Sensata special is that the decision element is the package: a Klixon disc is simultaneously the temperature sensor, the threshold comparator (its pre-set snap temperature), the actuator (curvature reversal drives the contact) and the reset timer (cooling differential), with an S-shaped heater wire adding current-squared sensitivity so one stamped part integrates motor thermal history with no power supply, no software and no drift-prone electronics. The pressure line makes the same move in silicon: glass-fusing the strain gauge to the welded port substrate deletes the seal interface that leaks, and factory calibration plus CRC-protected digital output deletes the customer's signal-chain design. Everything else - contactors whose ceramic chamber contains the arc, breakers whose delay is hydraulic, insulation monitors that inject their own excitation - reuses the template: put the physics, the threshold and the qualification inside the component, sell the decision, and let the customer's system stay simple for a decade.
+
+**The architecture**
+
+The mechanism is calibrated transduction plus packaged protection, in three layers. Sense layer: pressure strains a silicon gauge or diaphragm, temperature bends a bimetal or shifts an RTD/thermistor, position moves a magnet or encoder disc, current/voltage/isolation are sampled by dedicated front ends, refrigerant absorbs infrared in an NDIR cell. Decide layer: either physics decides (disc snaps at its pre-set temperature, breaker armature overcomes spring plus hydraulic delay, contactor coil pulls contacts against spring and arc forces) or an ASIC/MCU decides (bridge excitation, amplification, ADC, temperature compensation from bridge-temperature data, linearisation, CRC generation, CAN/LIN/I2C framing, insulation modelling from excitation-source measurements). Act/report layer: contacts open the motor or battery circuit, a shunt trip fires, a value with status and serial number reaches a PLC/ECU, or a power stage converts DC to grid AC. Packaging is functional throughout: welded 17-4PH ports and glass-to-metal seals make pressure nodes hermetic to IP69K, ceramic brazing seals contactor arcs, Mylar sleeves insulate protectors against motor frames, nitrogen backfill keeps space thermostats condensation-free. Calibration is the hidden architecture: pre-set disc temperatures in 5 K increments, factory-trimmed pressure spans, programmable TPMS protocols and BMS parameters all move accuracy from the customer's line into Sensata's factory test.
+
+**How work flows through it**
+
+- Couple: A physical quantity reaches the element: pressure strains the MSG substrate, motor current heats the 3MP heater wire and disc, battery voltage appears across contactor terminals and insulation paths, refrigerant fills an NDIR cell.
+
+- Transduce: The element converts it: bridge unbalance in millivolts per volt, bimetal curvature stress, armature force against spring/hydraulic delay, Hall voltage from a coded scale, infrared absorption at a gas line.
+
+- Decide: Physics or electronics compare against a threshold: disc snaps at its pre-set temperature, breaker trips on ampere-turns, ASIC compensates bridge output with temperature data and linearisation, insulation algorithm models leakage resistance and capacitance.
+
+- Act or report: Contacts open the motor/battery circuit, a shunt trip fires, or a calibrated value with status, CRC and serial number leaves over I2C/CAN/LIN/SENT/RF for a PLC or ECU to act on.
+
+- Reset and endure: Discs re-close on cooling (or self-hold variants wait for power interruption), contactors cycle thousands of times, pressure nodes survive proof/burst multiples and water-hammer cycles; endurance ratings, not resolution, are the governing spec.
+
+- Calibrate and qualify: Factory trim, pre-set disc selection in 5 K steps, programmable TPMS/BMS parameters, agency approvals (UL, ENEC, EN60730, IEC 60068) and platform certification lock the decision in for the product lifecycle.
+
+**Inside the signature blocks (Level-2)**
+
+#### PTE7300 hermetic digital pressure node (MSG family, I2C + CRC)
+
+**Internal organisation:** Internal organisation as published: a hermetic stainless pressure port (G1/4A, 1/4-19 PT, 7/16-20 UNF or 1/4-18 NPT) with optional 0.5 mm snubber damping hole; sense-element assembly (ordering-code SEA type bands 0-29/30-100/101-250/251-400/401-600 bar) whose bridge temperature is reported, implying a resistive bridge element - the PTE7300 datasheet itself does not name the element technology, while Sensata's hydraulic white paper documents MSG (silicon gauge glass-bonded to 17-4PH/316L, substrate welded to port, no O-ring) as its high-pressure approach and the PTE7500 flyer ties the family to IMSG; conditioning electronics (EMA type 4 = I2C) providing excitation, amplification, conversion, compensation and diagnostics, with available data pressure int16, bridge temperature int16 (reference only), status int16 and device serial int32; I2C interface with CRC for memory integrity and data transmission at fixed addresses 0xDA including CRC / 0x6C excluding CRC; glass-to-metal-seal M12x1 5-pin connector (IP69K sensor form) or 5x1 pin header (IP00 module form), pins ALARM/VSUPPLY/GND/SDA/SDC; sleep/active power management (6.5 uA sleep typ, 3.7 mA active typ). ADC architecture, ASIC process, calibration coefficient storage, excitation scheme and alarm-pin behaviour are not published in sources read and are not asserted.
+
+**Trace:** Hydraulic/refrigerant/process pressure (full scale selectable 10-600 bar) acts on the welded substrate through the port, optionally damped by the snubber against hammer/cavitation spikes; proof ratings run 60-1200 bar by band, burst 200-4000 bar by band. Bridge unbalances: Strain in the substrate unbalances the resistive bridge; Sensata's white paper notes MSG higher sensitivity (mV/V) than thin film allows a thicker membrane and higher burst strength, with raw non-linearity corrected by calibration. Condition and convert: The electronics excite and amplify the bridge and digitise pressure plus bridge temperature; response is under 1 ms at default setting in active mode, resolution stated 15 bit on the specification page (13 ENOB in the ordering code - see disputes). Compensate: Temperature and span/zero corrections produce the reported value inside claimed plus/minus 0.25 percent FS best-fit-straight accuracy at 25 C and plus/minus 1.5 percent FS total error band from -20 to 85 C, the latter including non-linearity, hysteresis, offsets and thermal effects. Report with integrity: Host reads pressure/temperature/status/serial over I2C (1-10 kohm pull-ups, 400 pF max bus capacitance); CRC covers memory integrity and data transmission so a corrupted frame is detectable, and status carries diagnostics. Sleep or endure: Between on-demand single-cycle probes the node sleeps at 6.5 uA typ; in service it must survive 30 g vibration (sensor), 500 g min shock (hermetic form), water hammer 1.6x FS for 100k cycles and over 10M operating cycles claimed.
+
+**Bottleneck relieved / created:** Bottleneck relieved: sealing and signal integrity at high pressure - welding the sense substrate into the port removes the O-ring leak path that ceramic elements need, and digitising at the sensor with CRC removes analogue noise pickup over cable runs while adding temperature, status and serial data an analogue 4-20 mA loop cannot carry. New bottleneck created: the fixed I2C address and bus physics - 0xDA/0x6C addressing limits multi-drop counts without multiplexing, 400 pF capacitance caps cable length, and accuracy is bounded by calibration quality and thermal gradients (bridge temperature is reference-only) rather than the 15-bit word; hermetic construction also makes the node unrepairable and range-specific, so standardisation happens by family, not by field reconfiguration.
+
+**Governing numbers:** Governing numbers (2025 datasheet Rev 07/08/25): ranges 0-10 to 0-600 bar (145-8700 psi) in 13 full-scale steps; supply 3.3-5.5 V; sleep 6.5 uA typ, active 3.7 mA typ / 4 mA max; response under 1 ms; ambient -40 to 100 C, media -40 to 125 C; vibration 30 g sensor / 20 g module (10-2000 Hz), shock 500 g min hermetic / 50 g min module; ESD plus/minus 4 kV contact / 8 kV air; media compatibility 17-4PH stainless. Earlier 2021 revision stated 0-16 to 0-600 bar, 2.7-5.5 V supply and 13-bit resolution - corrected by the 2025 revision, kept in fact records.
+
+**Sources:** PTE7300 datasheet Rev 07/08/25 (2025, via RS mirror); Sensata hydraulic pressure white paper WP-00013 Rev 07/13/2023; digital pressure sensors white paper; PTE7500 flyer reference in resource index.
+
+#### Klixon 3MP bimetal motor protector (snap disc + heater wire)
+
+**Internal organisation:** Internal organisation per datasheet: metal housing with integrated terminal holding the pre-set Klixon snap-action bimetal disc (two dissimilar metals bonded and formed with specific curvature, per Sensata glossary); split plate carrying a resistive S-shaped wire heater in series with the load, providing additional current sensitivity; contact system with one contact on the disc and one on the plate; standard/crimp terminal configurations (A/B/C/D/G/H forms), optional Mylar insulation sleeve where the device touches conductive motor parts, optional coding tape; self-hold variant adds a PTC heater that keeps the disc above its close temperature while power is applied, resetting only when supply is interrupted. Bimetal alloy pair, disc dimensions, heater resistance values and contact material are not published in sources read and are not asserted.
+
+**Trace:** Motor current flows through heater wire and closed contacts; disc temperature tracks winding/ambient heat plus I-squared heating in the S-shaped wire, staying below its pre-set open temperature (80-170 C range, 5 K increments, plus/minus 5 K tolerance). Overload begins: Locked rotor or sustained overload raises current; heater dissipation rises with current squared while surrounding parts conduct heat into the housing - the protector is actuated by both, per datasheet. Disc snaps: At the pre-set temperature internal bimetal stress reverses disc curvature with snap action, driving the disc contact away from the plate contact and interrupting the circuit; time check is 4-10 s at 25 C ambient under test current, with first-cycle trip curves selectable by disc/heater/temperature choice. Circuit rests: Motor de-energised; contact ratings bound the interruption duty (18 A cos0.6 at 250 Vac for 1000 cycles, 18 A at 120 Vac for 15000 cycles, 27.5 A cos1 at 250 Vac for 500 cycles). Cool and reset: As the device cools to a safe temperature the disc returns to normal curvature and contacts automatically reset (automatic reset characteristic, EN60730 type 2B/3C actions); self-hold form instead stays open via PTC heating until power is removed. Repeat for life: The cycle repeats for the appliance life off-winding in fixed position, IP00 incorporated construction, switchhead limit 170 C, peak 200 C for 5 min, max ambient T-open plus 20 C.
+
+**Bottleneck relieved / created:** Bottleneck relieved: protecting a motor without electronics, power supply or software - the disc integrates current heating and ambient temperature into one thermal state variable that tracks winding temperature history, including locked-rotor events where current alone would need timing logic; moving the protector outside the winding also frees motor manufacturing. New bottleneck created: precision and information - plus/minus 5 K open tolerance, ambient coupling (max ambient T-open plus 20 C), no fault reporting, automatic reset that can cycle a stalled motor indefinitely unless the self-hold PTC variant is used, and trip curves fixed at manufacture by disc/heater selection rather than programmable in the field.
+
+**Governing numbers:** Governing numbers (2024 datasheet Rev 06/05/2024): 120/250 Vac applications; open temperature 80-170 C in 5 K increments, tolerance plus/minus 5 K (self-hold plus/minus 8 K); peak 200 C 5 min; time check 4-10 s at 25 C ambient; contacts as traced above; declarations EN60730-2-9 thermal cut-out and EN60730-2-22 thermal motor protector, PTI 250 insulation, pollution degree 1/2, ENEC 2014531.07 and UL/cUL E15962 approvals. World-leader wording is a vendor claim, disputed.
+
+**Sources:** 3MP datasheet Rev 06/05/2024 and 3MP Self-Hold datasheet (Sensata PDFs); Sensata glossary bimetal disc definition; 3HM hermetic protector datasheet Rev 02/14/25 for family context.
+
+**Down to the primitives (Level-3)**
+
+#### PTE7300 node primitives
+
+Decomposing the PTE7300 node into circuit primitives. Published parameters are chip-specific; bridge/ASIC internals beyond the datasheet are named by role only.
+
+- Strain-gauge bridge (mechanical/analogue leaf): Resistive bridge on a welded stainless substrate converts pressure strain to differential millivolts; bridge temperature reported as int16. Gauge geometry, resistance and excitation unpublished.
+
+- Pressure port + snubber (mechanical leaf): Threaded 17-4PH port is the pressure boundary; optional 0.5 mm snubber hole damps hammer/cavitation spikes before they reach the element. Proof/burst bands published, diaphragm dimensions unpublished.
+
+- Excitation + programmable-gain AFE (analogue): Biases the bridge and amplifies unbalance to converter range; gain/offset trim absorbed in factory calibration. Topology and chopping/auto-zero use unpublished - not asserted.
+
+- ADC: Digitises pressure and bridge temperature to int16 data words; stated resolution 15 bit, ordering code 13 ENOB. Architecture (SAR/sigma-delta), sample rate beyond under-1-ms response unpublished.
+
+- Compensation arithmetic: Applies zero/span, non-linearity and thermal corrections to meet BFSL/total-error-band claims; coefficient count and polynomial order unpublished.
+
+- Calibration/status storage: Holds factory coefficients, status diagnostics and int32 device serial; CRC protects memory integrity per datasheet. Memory technology and size unpublished.
+
+- I2C slave + CRC generator: Fixed-address (0xDA/0x6C) bus interface with CRC on data transmission, ALARM pin, 400 pF max bus load, 1-10 kohm pull-ups. CRC polynomial unpublished in sources read.
+
+- Power management + GTMS package: Sleep 6.5 uA / active 3.7 mA modes from 3.3-5.5 V; glass-to-metal-seal M12 connector and hermetic housing give IP69K, ESD/EMC ratings are package-plus-ASIC properties.
+
+Only datasheet-published parameters are node-specific; converter and memory internals are role-level, never invented depths or widths.
+
+#### 3MP protector primitives
+
+Decomposing the 3MP into primitives: there is no digital logic; every primitive is thermal, mechanical or contact-electrical, which is the point of the design.
+
+- Bimetal snap disc (thermal/mechanical leaf): Bonded dissimilar-metal disc with formed curvature; snaps at pre-set 80-170 C, plus/minus 5 K. Acts as sensor, comparator and actuator. Alloy pair/dimensions unpublished.
+
+- S-shaped heater wire (thermal leaf): Resistive wire on the split plate dissipates I-squared heat for current sensitivity, sharpening locked-rotor trip times. Resistance values per variant unpublished.
+
+- Split plate + housing (mechanical leaf): Metal housing with integrated terminal holds disc and plate, conducts ambient/winding heat, sets thermal coupling; off-winding fixed mounting. IP00 incorporated construction.
+
+- Contact pair (electrical leaf): One contact on disc, one on plate; carries/interrupts 18 A class loads at 120/250 Vac for rated cycle counts. Contact material and gap unpublished.
+
+- Thermal mass / differential (state element): Heating/cooling time constants plus open-close differential form the memory: trip integrates overload history, reset waits for safe temperature. Differential value unpublished for 3MP.
+
+- PTC self-hold heater (variant leaf): In self-hold form, a PTC heater holds the disc open while power is applied; reset requires interrupting supply. Stable self-hold guaranteed from 0 C ambient per datasheet.
+
+- Terminals + insulation sleeve (package leaf): Crimp/standard terminal forms, optional Mylar sleeve against conductive motor parts, PTI 250 insulation, pollution degree 1/2 declarations.
+
+- Agency-qualified trip curves (system primitive): First-cycle trip time and ultimate trip current curves, selectable by disc/heater/pre-set choice, are the programmed transfer function; EN60730/UL approvals bound their use.
+
+No FIFO, mux or FSM exists in this block; listing thermal/mechanical primitives honestly is the Level-3 content, parameters only where the datasheet publishes them.
+
+**Down to the gates (Level-4)**
+
+#### PTE7300 primitives down to the floor
+
+Gate/transistor decomposition where gates exist; strain, port and package leaves do not decompose into gates. Generic constructions are textbook-standard.
+
+- Strain bridge (mechanical/analogue leaf): Piezoresistive silicon gauge on steel substrate: resistance change with strain, governed by gauge factor, glass-bond integrity and substrate elasticity. No transistors in the sensing leaf.
+
+- Port/snubber/housing (mechanical leaf): Welded 17-4PH pressure boundary, threaded forms, snubber orifice fluid damping, hermetic GTMS pins. Burst/proof are material/geometry limits, not logic.
+
+- AFE amplifier (analogue leaf, textbook-standard): Differential pairs, current mirrors and cascodes in CMOS generically; offset-cancellation switches would be transmission gates (2 transistors per leg textbook). Sensata topology unpublished.
+
+- ADC (textbook-standard forms): If SAR: comparator plus DAC switch array plus SAR register of D flip-flops (about 20-28 transistors each textbook). If sigma-delta: integrator opamps plus decimation adders. Actual architecture unpublished - neither asserted.
+
+- Compensation arithmetic (textbook-standard): Adders (full adder = two half adders = XOR/AND/OR gates textbook), multipliers and coefficient registers; NAND2/NOR2 = 4 transistors textbook-standard. Word widths unpublished.
+
+- Calibration memory (textbook-standard): Nonvolatile cells generically floating-gate transistors with charge pump, or fuse/OTP links; SRAM working cells 6T cross-coupled inverters plus access devices textbook. Technology unpublished.
+
+- I2C/CRC logic (textbook-standard): Shift register, address comparator (XOR plus AND tree), CRC LFSR (flip-flops plus XOR gates), open-drain SDA driver and Schmitt inputs textbook-standard; polynomial unpublished.
+
+- Regulator/ESD/package (analogue/device leaf): LDO pass transistor with error amplifier, ESD clamp diodes/SCR structures and EMC filtering are device-level design; plus/minus 4/8 kV ESD rating is published, structures are not.
+
+Mechanical/analogue leaves explicitly non-gate-decomposable; all gate/transistor counts textbook-standard, never Sensata-specific.
+
+#### 3MP primitives down to the floor
+
+The floor here is metallurgy and contact physics: no gates, no transistors, and saying so plainly is the decomposition.
+
+- Bimetal disc (thermal/mechanical leaf): Two bonded metals with different thermal expansion coefficients; curvature stress reverses at the pre-set temperature. Governed by alloy pair, thickness ratio and formed dome geometry - unpublished, not gate-decomposable.
+
+- Heater wire (thermal leaf): Resistive alloy wire: Joule heating proportional to current squared times resistance; S-shape packs length into the plate footprint and couples heat to the disc.
+
+- Contacts (electrical leaf): Metal contact pair making/breaking AC load current; erosion, welding risk and bounce are contact-material and snap-speed physics, bounded by published cycle ratings.
+
+- Housing/plate/terminals (mechanical leaf): Stamped/formed metal parts set spring force, thermal conduction paths and creepage; integrated terminal and crimp forms are manufacturing design.
+
+- Thermal differential (state leaf): Open/close temperature gap from disc geometry and heat flow; the hysteresis is the memory element, analogous to a latch but implemented in stressed metal.
+
+- PTC element (device leaf, variant): Positive-temperature-coefficient ceramic/polymer resistor self-regulates hold heating; semiconductor-ceramic device physics, no logic gates.
+
+- Insulation sleeve/coding tape (package leaf): Mylar film dielectric and identification tape; PTI 250 tracking resistance is a material property under EN60730 declarations.
+
+- Absence of electronics (architectural leaf): No supply, clock, firmware or semiconductor switch: reliability comes from part count near five and agency-qualified curves, at the cost of plus/minus 5 K tolerance and zero diagnostics.
+
+Every 3MP primitive is a non-gate-decomposable leaf; contrast with PTE7300 is the entry's central architectural lesson.
+
+**Key numbers**
+
+- Founded 1916 in Attleboro, MA; Sensata Technologies Holding plc, incorporated in England and Wales, NYSE: ST, Swindon HQ / Attleboro US base (529 Pleasant Street on datasheets); CEO Stephan von Schuckmann; about 16,700 employees at Dec 31, 2025 (10-K table 16.7 thousand), operations in 13 countries, 550+ manufacturing lines and 1.1B+ units/year claimed
+
+- FY2025 revenue USD 3,704.5 million (-5.8 percent reported, +0.1 percent organic), operating income USD 237.5 million / 6.4 percent, adjusted operating USD 704.9 million / 19.0 percent, net income USD 31.3 million, adjusted EPS USD 3.42, R&D USD 133.8 million / 3.6 percent; Dynapower goodwill impairment USD 225.7 million inside restructuring-related charges
+
+- Segments FY2025 (Q4 2025 reorganisation, prior Performance Sensing/Sensing Solutions dissolved): Automotive USD 2,111.7 million / 57.0 percent, Industrials USD 787.8 million / 21.3 percent, Aerospace Defense and Commercial Equipment USD 805.0 million / 21.7 percent
+
+- Q3 2026 revenue USD 1,003.6 million (+7.7 percent) including USD 24.0 million EV termination payment (USD 979.6 million without), operating income USD 175.3 million / 17.5 percent, adjusted operating USD 215.3 million / 21.5 percent, EPS USD 0.78, adjusted EPS USD 1.13; 9M 2026 revenue USD 2,929.1 million, free cash flow USD 489.3 million
+
+- PTE7300 (2025 datasheet Rev 07/08/25): 0-10 to 0-600 bar, I2C with CRC, addresses 0xDA/0x6C, supply 3.3-5.5 V, sleep 6.5 uA typ, active 3.7 mA typ, resolution stated 15 bit (ordering code says 13 ENOB + CRC - disputed), response under 1 ms, accuracy plus/minus 0.25 percent FS BFSL at 25 C / plus/minus 1.5 percent FS total error band -20 to 85 C claimed, IP69K hermetic form, over 10M cycles endurance claimed
+
+- 3MP Klixon protector (2024 datasheet): 120/250 Vac, open temperature 80-170 C in 5 K increments, tolerance plus/minus 5 K, peak 200 C for 5 min, time check 4-10 s at 25 C ambient, contacts 27.5 A cos1 250 Vac 500 cycles / 18 A cos0.6 250 Vac 1000 cycles / 18 A cos0.6 120 Vac 15000 cycles, automatic reset, EN60730-2-9/-2-22, IP00 incorporated construction
+
+- STEV contactors (Jan 14, 2026 launch): continuous carry 150-600 A and short-circuit withstand over 20 kA claimed, hermetic ceramic sealing, IP67 on specific variants, coil-to-contact dielectric to 3.0 kV, insulation resistance 1000 Mohm at 1000 VDC; STEV150 form 150 A, contact resistance at most 0.4 mohm at 150 A, max switching 750 VDC (product page)
+
+- HEC-3P (preliminary overview Rev 07/17/2026): to 1000 V, continuous to 1000 A depending on cooling/busbar, device resistance about 60 uohm, short-circuit withstand 20 kA, bi-stable 0 W hold, switch time under 0.5 s typ, SENT position feedback, ASIL-D state confirmation claimed - preliminary values, disputed
+
+- SIM100MOD insulation monitor: battery inputs plus/minus 1500 V max per channel, isolated CAN 2.0B 250/500 kbit/s, isolation reporting 0-2.727 Mohm, update period 0.5 s, rapid-change detection under 5 s claimed, supply 4.8-53 V, power under 375 mW at 5 V, electronics -40 to 125 C
+
+- Patents at Dec 31, 2025: 282 US + 636 non-US granted, 70 US + 282 non-US pending filed within last five years, expiries through 2045; perpetual royalty-free TI cross-license from 2006 (10-K); top-ten customer relationships average 36 years, no customer over 10 percent of revenue 2023-2025
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the Klixon disc as a one-part thermal computer; MSG glass-fused pressure elements deleting the process seal; hermetic ceramic contactor chambers containing arcs for 400/800 V reconfiguration and megawatt charging distribution; active insulation monitoring that injects excitation and models leakage plus capacitance rather than passively thresholding; and application-specific customisation at 1.1-billion-unit claimed scale across automotive, industrial and aerospace platforms. Limits and tradeoffs: revenue concentration in cyclical automotive (57.0 percent) and platform lifecycles of five to seven years; reported revenue fell 5.8 percent in FY2025 on divestitures (Insights sold 2024, MSP sold Q1 2025) and Dynapower took a USD 225.7 million goodwill impairment as clean-energy policy shifted; R&D at 3.6 percent of revenue is manufacturing-led, not silicon-led, so ASIC internals stay unpublished and differentiation rests on calibration, packaging and qualification; bimetal protection gives no diagnostics and plus/minus 5 K tolerance; tariffs, metals and best-cost footprint migration are explicit margin risks in the 10-K. Lineage: founded 1916 in Attleboro, long a Texas Instruments sensors-and-controls business (perpetual TI cross-license 2006), spun out and listed 2010, then assembled by acquisition - Schrader TPMS (2014), Kavlico pressure, GIGAVAC contactors (2018), Lithium Balance BMS, Sendyne current/isolation sensing, Dynapower power conversion - before the Q4 2025 three-segment reorganisation and 2026 STEV/R290 launches extended the same sense-and-protect template into electrified thermal and high-voltage systems.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor superlatives and forward claims - world leader in appliance motor protection, best-in-class PTE7300 accuracy, 1.1B+ units and 550+ lines, STEV over-20-kA withstand and millions-of-vehicles wording, HEC preliminary 1000 A/60 uohm/ASIL-D figures, SIM100 first-device and patented-algorithm claims, SGD leak accuracy, TPMS share/first-programmable claims from 2015, R290 high-accuracy wording without published numbers, data-center and growth commentary - are recorded disputed/claimed, not independently verified. PTE7300 resolution is internally inconsistent in the 2025 datasheet (15 bit specification page vs 13 ENOB ordering code) and is flagged disputed; 2021-to-2025 range/supply/resolution changes are corrected with old values kept. Employee count is 16.7 thousand in the 10-K table versus more-than-16,000 in releases - both primary, table wins for precision. ASIC process nodes, ADC architectures, calibration storage, bimetal alloys, contact materials, heater resistances, foundry identities and product-level revenue splits are unpublished in sources read and are not invented; Level-4 constructions are textbook-standard where gates exist, with MEMS/strain, bimetal, thermal, contact and package leaves explicitly non-gate-decomposable.
+
+**Fact records**
+
+74 fact records appended to fact-records.json in the same run ({'disputed': 14, 'verified': 53, 'unverifiable': 6, 'corrected': 1}); quotes exact from primary sources read live or null; vendor superlatives/guidance disputed; unpublished internals unverifiable.
+
+### Bosch Sensortec — MEMS Motion, Environmental and Smart Sensor Systems (founded 2005; more than 1 billion sensors shipped in 2024)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Bosch Sensortec GmbH, founded in 2005 as a fully owned subsidiary of Robert Bosch GmbH, is the consumer-electronics arm of the Bosch MEMS business that began with automotive pressure sensors leaving Reutlingen in 1995. It sells calibrated physical decisions rather than raw transducers: a 16-bit acceleration and angular-rate pair with motion interrupts (BMI270 form, plus/minus 16 g and plus/minus 2000 dps in 2.5 x 3.0 x 0.8 mm), a programmable smart IMU that fuses motion on-sensor and wakes the host only for events (BHI385 form, Fuser2 microcontroller, 256 kByte SRAM, self-learning AI), a four-in-one gas, pressure, humidity and temperature node whose metal-oxide element is temperature-cycled to fingerprint gas mixtures (BME690 form), a tunnel-magnetoresistance magnetometer (BMM350, 1.28 x 1.28 x 0.5 mm), barometric pressure sensors (BMP581, gel-protected BMP585), a fanless laser particulate sensor (BMV080) and, since the 2022 Arioso Systems acquisition, MEMS microspeakers. Bosch says it shipped more than 1 billion integrated MEMS sensors in 2024, brings together experts from more than 50 nationalities across 17 global locations, and targets over 10 billion intelligent sensors in total by 2030; market-leader and accuracy superlatives are vendor or analyst claims, recorded disputed. At CES 2026 it introduced the BMI5 platform (BMI560/563/570, shared hardware adapted through software, latency below 0.5 ms claimed) and the BMI423 IMU (plus/minus 32 g, plus/minus 4000 dps, 25 uA always-on acceleration claimed). Two signature mechanisms anchor the portfolio: the Fuser2 programmable sensor hub, which moves fusion, activity recognition and custom machine learning into the sensor package; and the MEMS-plus-ASIC inertial chain, where a capacitive proof mass and a vibrating gyroscope structure are read by an ASIC that filters, calibrates (including motionless Component Re-Trimming of gyro sensitivity after soldering), buffers in a 2 KB FIFO and raises feature interrupts so the host can sleep.
+
+Why it matters: Bosch Sensortec is the clearest large-scale example of the sensor becoming a computer. The classic MEMS part reported samples and left fusion, calibration and context to a host processor that then had to wake hundreds of times per second; the Sensortec trajectory - feature interrupts in plain IMUs, then a programmable hub with virtual sensors, then self-learning and customer-trained models on the sensor - moves the always-on workload into a package drawing hundreds of microamps, and makes the host interface event-shaped instead of sample-shaped. It also shows the manufacturing moat behind a sensor catalogue: the Bosch process, in-house fabs, wafer-level packaging and factory calibration are what let a 2.5 x 3 mm part hold plus/minus 0.4 percent sensitivity error after soldering. For the zoo it complements the inertial entries (consumer IMUs, sensor hubs) with the vendor-scale view across motion, magnetic, pressure, gas, particulate and acoustic MEMS, and with an honest boundary: Bosch publishes register maps, FIFO sizes, currents and algorithm frameworks, but not proof-mass geometry, ASIC process nodes or ADC architectures, so those leaves stay labelled unpublished.
+
+**Building blocks**
+
+- Motion elements (BMA accelerometers, BMI IMUs): Capacitive triaxial accelerometers and 6-axis IMUs (BMA400/456/530/580; BMI260/270/323/330/423, BMI5 family) with programmable range, bandwidth and output data rate, feature interrupts, step and tap detection, voice activity detection in BMA580/BMI423, and FIFOs (1 KB BMA family, 2 KB BMI270, 4 KB BMI423) so hosts batch reads instead of polling.
+
+- Magnetometers (BMM350 TMR): 3-axis tunnel-magnetoresistance compass supplying absolute heading to inertial fusion; plus/minus 2000 uT typical range, about 0.1 uT resolution, field-shock recovery after strong magnet exposure, I2C/I3C in a 1.28 x 1.28 x 0.5 mm wafer-level package.
+
+- Smart sensor systems (BHI360/380/385): Programmable IMU plus Fuser2 microcontroller (ARC EM4, 20/50 MHz, 256 kByte SRAM) and a low-power custom processor, running BSX fusion, activity and gesture algorithms, self-learning AI (Klio) and customer models from Motion AI Studio; virtual sensors, wake/non-wake FIFOs and secondary masters make it a hub for external magnetometer and pressure parts.
+
+- Barometric pressure (BMP390/581/585): Absolute pressure sensing for altitude, floor detection and vertical velocity; BMP581 claims plus/minus 6 Pa relative accuracy typical at 1.3 uA at 1 Hz, BMP585 adds a gel-filled cavity for liquid and swimming exposure in a metal-lid LGA.
+
+- Environmental gas and humidity (BME280, BME680/688/690): Four-in-one gas, pressure, humidity and temperature sensing; a temperature-cycled metal-oxide layer produces resistance fingerprints across 16 supported heater profiles, and BSEC plus BME AI-Studio turn scans into IAQ, bVOC/CO2 equivalents or customer-trained gas classifications.
+
+- Particulate matter (BMV080): Fanless laser-scattering sensor with integrated photodiodes reporting PM1, PM2.5 and PM10 mass concentration (0 to 1000 ug/m3, 1 ug/m3 resolution on product page) without fan-induced dust buildup, aimed at air-quality monitors, HVAC and wearables.
+
+- MEMS microspeakers and optical microsystems: Arioso Systems technology acquired in 2022: vertically oriented lamellas inside the silicon chip displace air using chip volume rather than a membrane surface, claimed up to 120 dB SPL from 10 mm2 active area for hearables; optical microsystems sit in the same portfolio statement.
+
+- Software, tools and in-house manufacturing: BSX fusion, BSEC environmental library, Motion AI Studio and BME AI-Studio training flows, sensor APIs, SDKs and shuttle boards; MEMS and ASIC layers combined with through-silicon vias and buried bonding, produced in-house at Reutlingen (44,000 m2 cleanroom) and Dresden on the Bosch DRIE process.
+
+**The piece that makes it special**
+
+The piece that makes Bosch Sensortec special is the programmable sensor hub as a product category: BHI3xx parts put a real microcontroller, a software framework of physical and virtual drivers, fusion and machine-learning runtimes inside the IMU package, so the deliverable is no longer samples but decisions - orientation, activity, a learned gesture, a wake event - at sub-milliamp average current. The second special piece is calibration as architecture: motionless Component Re-Trimming re-trims gyroscope sensitivity after soldering drift, factory trim plus temperature compensation hold sensitivity error to a claimed plus/minus 0.4 percent, and the BME gas line treats a single non-selective metal-oxide element as a programmable instrument by scanning heater temperature and classifying the resistance fingerprint with trained models. Underneath both sits vertical integration - Bosch process micromachining, in-house fabs, wafer-level and LGA packaging, and the software stack - which is why the same company can ship a 1.2 x 0.8 mm accelerometer, a TMR compass and a self-learning hub as one catalogue.
+
+**The architecture**
+
+The architecture is a three-layer stack repeated across families. At the bottom, a micromachined element converts physics to a small electrical signal: a capacitive proof mass deflects under acceleration, a driven vibrating structure deflects under Coriolis force, a TMR stack changes resistance in a magnetic field, a diaphragm strains under pressure, a heated metal-oxide layer changes resistance with gas composition, a laser scatters off particles. In the middle, an ASIC conditions that signal - amplification, conversion, digital filtering, temperature compensation, factory and in-field calibration, feature detection (any-motion, tap, step, voice activity), FIFO buffering and I2C, I3C or SPI transport with interrupts - so the host receives calibrated 16-bit samples or events, not analogue voltages. At the top, software decides what the samples mean: BSX fusion inside BHI3xx hubs produces orientation and virtual sensors, BSEC on a host or in the loop turns BME resistance scans into IAQ and gas classes, and Motion AI Studio or BME AI-Studio train customer models that are deployed back onto the sensor or host library. Power is managed as a hierarchy of sleep states and wake sources: the cheapest element that can detect the event stays on (25 uA acceleration-only claimed for BMI423, 8 uA standby for BHI385), richer processing wakes only on interrupt, and the application processor wakes last, if at all. The 2026 BMI5 platform generalises the pattern: one shared MEMS hardware foundation, three software-adapted variants for XR, robotics and wearables, with sub-millisecond latency and nanosecond-scale timestamping claimed for motion-to-photon and SLAM pipelines.
+
+**How work flows through it**
+
+- Sense: A micromachined element transduces motion, field, pressure, gas, particles or sound pressure into a small electrical signal; drive and sense electrodes, TMR stacks, diaphragms and heated MOX layers are the physics leaves, mostly unpublished in geometry.
+
+- Condition: The ASIC amplifies, converts, filters and temperature-compensates the signal, applies factory trim and range scaling, and timestamps samples (BMI5 claims about 0.6 us time increment and 1 ns timing resolution) so downstream fusion can align axes and external sensors.
+
+- Detect: Feature engines watch for any-motion, no-motion, tap, step, orientation, voice activity or gas-scan thresholds at microamp currents and raise interrupts, keeping the host asleep until something meaningful happens.
+
+- Buffer: FIFOs decouple sampling from host wake-ups: 1 KB in the BMA family, 2 KB in BMI270, 4 KB in BMI423, and wake/non-wake virtual-sensor FIFOs in BHI3xx hubs, with watermark and full interrupts.
+
+- Fuse and classify: BSX fusion combines accel, gyro and external magnetometer/pressure data into orientation and virtual sensors; BSEC and trained models classify gas fingerprints and motion patterns on-sensor or on the host library.
+
+- Report: The host reads events, virtual-sensor frames or batched raw data over I2C, I3C or SPI (BHI360/380 claim 50 MHz SPI and 3.4 MHz I2C host interfaces), or receives a single wake interrupt and decides whether to power the application processor.
+
+**Inside the signature blocks (Level-2)**
+
+#### BHI385 Fuser2 programmable smart hub (BHI3xx family)
+
+**Internal organisation:** Internal organisation, as published: a 6-axis IMU element (accel ranges plus/minus 4/8/16 g and plus/minus 28 g typical maximum at the plus/minus 32 g full scale, gyro to plus/minus 2000 dps, 16-bit outputs, ODR to 1.6 kHz accel and 6.4 kHz gyro at the element) shares the 2.5 x 3.0 x 0.95 mm package with the Fuser2 programmable 32-bit microcontroller - an ARC EM4 floating-point CPU at 20 MHz Long Run or 50 MHz Turbo, up to 3.6 CoreMark/MHz claimed, 256 kByte on-chip SRAM and 144 kByte ROM per the product selector - plus a low-power custom processor that runs simpler algorithms such as gesture detection and step counting without waking the main device processor (described for BHI360/380, same architecture family). Firmware is split into a ROM image and RAM or external-flash images that customise and patch it; the programmer's manual describes a 16 MByte address space in sixteen 1 MByte regions holding ROM, SRAM and memory-mapped IO. Software is layered as physical drivers for accel, gyro and external sensors, the BSX fusion library with wake-up, non-wake-up and custom output gates, and virtual drivers that turn fused data into virtual sensors and algorithms, including the Klio self-learning engine for cyclic gestures and customer neural networks deployed from Motion AI Studio. Interfaces: host SPI or I2C, two secondary master interfaces (one I2C, one selectable SPI/I2C) for magnetometer and pressure parts, up to 14 GPIOs on BHI385 (12 on BHI360/380 selector entries). Bosch does not publish the low-power core's architecture, cache sizes, FIFO depths in bytes for the hub, or the IMU element's internal layout; those are not asserted.
+
+**Trace:** Host or attached flash loads a RAM firmware image over the ROM base; board configuration selects physical and virtual drivers (for example the ImuFusionXLite configuration named for BHI385), sensor rates and FIFO routing. Sample: Accel and gyro elements sample at configured ODR; physical drivers deliver timestamped raw frames to BSX, which applies calibration and produces corrected, combined and raw outputs. Fuse: BSX computes orientation-class virtual sensors (game rotation vector is the datasheet current benchmark) at up to 800 Hz virtual-sensor ODR per the family documentation, merging external BMM350 magnetometer or BMP581 pressure data when attached. Learn: Klio self-learning observes cyclic motion directly on raw accel/gyro data on Fuser2, building a personalised gesture model on-device without cloud training; the February 2026 application note measures 53.2 KB memory usage for the deployed core algorithm library setup. Batch: Virtual-sensor frames land in wake and non-wake FIFOs; the host sleeps while the hub accumulates, then drains bursts over SPI/I2C on watermark or wake events instead of servicing every sample. Wake: An activity, gesture or learned-pattern event raises the interrupt; typical currents claimed are 8 uA standby, about 1.0 mA fusion at 100 Hz ODR on the BHI385 page (selector says under 500 uA at 50 Hz), versus waking an application processor for the same decision.
+
+**Bottleneck relieved / created:** Bottleneck relieved: host wake-ups and bus traffic for always-on context - fusion, step counting, gesture and activity recognition run at hundreds of microamps inside the sensor, and the application processor sees events. New bottleneck created: hub compute and memory (a 20/50 MHz ARC core and 256 kByte SRAM bound model size and fusion rate, with virtual sensors capped at 800 Hz while raw elements run faster), plus firmware complexity - customers now debug a second programmable processor, its SDK, configuration files and FIFO semantics, and Bosch must maintain ROM patches and algorithm variants per part (BHI360, BHI380 PRO algorithms, BHI385 high-g self-learning).
+
+**Governing numbers:** Governing numbers published: package 2.5 x 3.0 x 0.95 mm; ARC EM4 20/50 MHz, up to 3.6 CoreMark/MHz claimed; 256 kByte SRAM, 144 kByte ROM (selector); standby 8 uA; Fuser2 CoreMark current 950 uA Long Run and 2.8 mA Turbo, fusion 1.2 mA at 800 Hz ODR and 1.0 mA at 100 Hz ODR on the product page, while the selector claims 700 uA at 100 Hz and under 500 uA at 50 Hz for 6DoF fusion - configuration-dependent, flagged disputed; accel noise 160 ug/root Hz at 8 g, gyro noise 0.007 dps/root Hz performance mode; host SPI 50 MHz and I2C 3.4 MHz claimed for BHI360/380; supply 1.71 to 3.6 V VDD, 1.71 to 1.89 V VDDIO on BHI385 page.
+
+**Sources:** Sources: BHI385 product page and BHI360/BHI380 launch release (bosch-sensortec.com); BHI3xx Programmer's Manual BST-BHI3xx-AN002-11, December 2025; Self-Learning AI Software application note BST-BHI385-AN001-04, February 2026; product selector PDF; BSX fusion application note. Exact quotes in fact records.
+
+#### BMI270 MEMS-plus-ASIC inertial chain (feature IMU form)
+
+**Internal organisation:** Internal organisation, as published: a 16-bit triaxial accelerometer (plus/minus 2 to 16 g, 16384 to 2048 LSB/g) and 16-bit triaxial gyroscope (plus/minus 125 to 2000 dps, 262.1 to 16.4 LSB/dps) in a 14-pin 2.5 x 3.0 x 0.8 mm LGA, pin-to-pin compatible with BMI160 and BMI260. The ASIC side provides programmable filter bandwidth (accel 5 to 684 Hz, gyro 11 to 751 Hz), output data rates (accel 12.5 Hz to 1.6 kHz, gyro 25 Hz to 6.4 kHz), a 2 KB FIFO with streaming (overwrite oldest) and FIFO (discard newest) modes, header or headerless frames, watermark and full interrupts, and enable bits per accel, gyro and auxiliary data. A primary SPI/I2C interface, a secondary auxiliary interface for an external magnetometer or pressure sensor synchronised with IMU data, a dedicated OIS interface for camera stabilisation, and two interrupt pins complete the digital side. On-chip features include any-motion, no-motion, stationary and significant-motion detection, activity-change recognition, wrist step counter/detector, and motionless Component Re-Trimming (CRT) that re-trims gyro sensitivity to compensate soldering drift, claimed to hold post-soldering sensitivity error to plus/minus 0.4 percent. Bosch does not publish proof-mass or gyro structure geometry, drive frequency, ADC architecture or resolution beyond 16-bit output, calibration memory size, or feature-engine implementation; none are asserted.
+
+**Trace:** Acceleration deflects the capacitive proof mass; angular rate deflects the driven vibrating gyro structure through Coriolis force. Offset versus PCB strain is specified (accel plus/minus 0.01 mg per microstrain, gyro plus/minus 1.5 mdps per microstrain), a reminder that package stress is part of the signal chain. Convert and filter: The ASIC converts and digitally filters each axis at the programmed bandwidth and ODR; noise density is 160 ug/root Hz accel and 0.007 dps/root Hz gyro on the current product page (an older flyer says 0.008, flagged). Full-ODR aliasing-free operation draws 685 uA claimed. Calibrate: Factory trim, temperature compensation (accel TCO plus/minus 0.25 mg/K, gyro plus/minus 0.02 dps/K) and CRT re-trimming after soldering hold zero-g offset to plus/minus 20 mg and zero-rate offset to plus/minus 0.5 dps typical claims. Detect: Feature logic evaluates motion, stationarity, significant motion, activity change and steps on-chip and asserts INT1/INT2, so a sleeping host wakes for events rather than samples. Buffer: Enabled accel, gyro and aux frames accumulate in the 2 KB FIFO in streaming or stop-on-full mode; watermark interrupts tell the host when a batch is worth draining. Serve two masters: The host reads batched data over primary SPI/I2C while the OIS interface streams gyro data to a camera controller and the aux interface time-aligns an external magnetometer - one element, three consumers with different latency needs.
+
+**Bottleneck relieved / created:** Bottleneck relieved: host polling and soldering-induced gyro error - features, FIFO batching and CRT move detection and re-calibration into the part. New bottleneck created: the feature set is fixed-function (new algorithms need a hub part or host compute), FIFO depth bounds sleep duration at high ODR (2 KB is about 170 accel-plus-gyro frames at 12 bytes, arithmetic from published frame content, not a Bosch figure), and analogue performance - noise, offset drift, vibration rectification and PCB strain - becomes the system limit that no amount of downstream software fully removes.
+
+**Governing numbers:** Governing numbers published: ranges plus/minus 2 to 16 g and plus/minus 125 to 2000 dps, 16-bit; ODR accel to 1.6 kHz, gyro to 6.4 kHz; filter bandwidth accel 5 to 684 Hz, gyro 11 to 751 Hz; noise 160 ug/root Hz and 0.007 dps/root Hz (flyer 0.008, disputed); offsets plus/minus 20 mg and plus/minus 0.5 dps; sensitivity error plus/minus 0.4 percent with CRT claimed; FIFO 2 KB; current 685 uA at full ODR aliasing-free; supply 1.7 to 3.6 V VDD, 1.2 to 3.6 V VDDIO; package 2.5 x 3.0 x 0.8 mm 14-pin LGA; temperature -40 to 85 C.
+
+**Sources:** Sources: BMI270 product page and flyer BST-BMI270-FL000; BMI270 Legacy Features application note BST-BMI270-AN002-01 (FIFO modes and 2 KB size); product selector PDF. Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### BHI385 hub down to primitives
+
+The hub is a small computer glued to a sensor; its primitives are the standard embedded ones, with parameters only where Bosch publishes them.
+
+- ARC EM4 CPU core (Fuser2): 32-bit floating-point programmable core at 20 MHz Long Run or 50 MHz Turbo, up to 3.6 CoreMark/MHz claimed; pipeline depth, cache and branch prediction unpublished.
+
+- Low-power custom processor: Second core for simple algorithms such as gesture detection and step counting so the main device processor stays asleep; architecture and clock unpublished.
+
+- SRAM bank (256 kByte): On-chip SRAM holds firmware images, algorithm state, learned Klio models and FIFO storage; bank organisation and port count unpublished.
+
+- ROM (144 kByte, selector): Boot and base firmware image that RAM/flash images patch and customise; mask-ROM versus other technology unpublished.
+
+- Wake and non-wake FIFOs: Virtual-sensor frame queues with output gates (wake-up, non-wake-up, custom) decoupling hub production from host draining; byte depths unpublished in sources read.
+
+- Secondary master interfaces (I2C, SPI/I2C): Bus-master controllers that poll external BMM350 magnetometer and BMP581 pressure sensors and time-align them with internal IMU data for 9-axis fusion.
+
+- Host interface and GPIO/interrupt lines: SPI or I2C host port (50 MHz SPI, 3.4 MHz I2C claimed for BHI360/380) plus up to 14 GPIOs and wake interrupts; the event path that replaces sample polling.
+
+- Power-mode controller / clock gating FSM: High-performance, normal, low-power and suspend modes with 8 uA standby; mode sequencing and retention details unpublished beyond mode names and currents.
+
+Parameters are Bosch-published where stated; core microarchitecture, cache, FIFO byte depths and low-power core design are not published and are not invented.
+
+#### BMI270 chain down to primitives
+
+The feature IMU decomposes into a mechanical leaf, an analogue front end Bosch does not detail, and a digital feature/FIFO machine it documents at register level.
+
+- Capacitive proof mass and sense electrodes (mechanical leaf): Triaxial acceleration element; geometry, mass, spring constants and electrode gaps unpublished - explicitly non-gate-decomposable.
+
+- Vibrating gyroscope structure (mechanical leaf): Driven resonator whose Coriolis deflection encodes angular rate; drive frequency, Q factor and electrode layout unpublished - non-gate-decomposable.
+
+- Analogue front end and ADC: Amplification and conversion to 16-bit outputs per axis; ADC architecture (SAR, sigma-delta or other), sample rate and resolution beyond output width unpublished and not asserted.
+
+- Digital filter chain: Programmable bandwidth filters (accel 5 to 684 Hz, gyro 11 to 751 Hz) and ODR decimation; filter order and coefficients unpublished.
+
+- Calibration and CRT trim registers: Factory trim, temperature compensation coefficients and motionless Component Re-Trimming values correcting soldering drift; storage technology and bit widths unpublished.
+
+- Feature-detection FSMs and comparators: Any-motion, no-motion, stationary, significant-motion, activity and step logic comparing filtered axes against programmable thresholds and durations; state counts unpublished.
+
+- 2 KB FIFO with header logic: Frame queue for accel, gyro and aux data in streaming or stop-on-full modes, header/headerless formats, watermark and full interrupts - size and modes published in the application note.
+
+- Interface controllers (primary, aux, OIS) and interrupt pins: SPI/I2C primary port, auxiliary master for external sensors, dedicated OIS stream for camera stabilisation, two programmable interrupt outputs.
+
+Mechanical leaves and the analogue front end are named with roles only; Bosch publishes digital behaviour and performance, not element geometry or converter design.
+
+**Down to the gates (Level-4)**
+
+#### BHI385 hub down to gates
+
+Gate-level view: standard digital constructions, labelled textbook-standard; Bosch publishes no transistor counts, process node or cell library for Fuser2.
+
+- CPU datapath (ALU, multiplier, FPU): Textbook-standard: adders are full-adder trees (each full adder two half adders, XOR/AND/OR gates), multipliers are partial-product adder arrays, the floating-point unit adds exponent comparators and barrel shifters; NAND2 is 4 transistors, NOR2 is 4, inverter is 2 in static CMOS.
+
+- Register file and pipeline registers: Textbook-standard: D flip-flops of two cross-coupled latch stages, roughly 20 to 28 transistors per standard-cell DFF, with transmission-gate muxes (2 transistors per input leg) selecting operands and bypass paths.
+
+- SRAM banks (256 kByte): Textbook-standard 6T SRAM cells with row decoders (predecoder plus NAND/NOR tree), column muxes and sense amplifiers; Bosch bank count, word width and cell size unpublished.
+
+- ROM array (144 kByte): Textbook-standard mask ROM: programmed transistor presence at row/column crossings read by sense amplifiers, or via-programmed variants; Bosch implementation unpublished.
+
+- FIFO queues: Textbook-standard: SRAM or register array plus write/read pointer counters (binary or Gray), full/empty comparators (XOR/XNOR trees) and watermark threshold comparators feeding interrupt logic.
+
+- Bus controllers (SPI, I2C, GPIO): Textbook-standard shift registers (DFF chains), bit counters, FSM controllers built from next-state NAND/NOR logic and state registers, open-drain drivers for I2C and tri-state drivers for SPI/GPIO.
+
+- Interrupt and wake logic: Textbook-standard priority encoders and OR trees combining virtual-sensor wake events, with set/reset latch flags the host clears over the bus.
+
+- IMU element and package interconnect: MEMS proof mass, gyro resonator, through-silicon vias and buried bonding are mechanical/package leaves - explicitly non-gate-decomposable; no gate construction is claimed for them.
+
+All gate and transistor figures are textbook-standard constructions, not Bosch-published facts about Fuser2 silicon.
+
+#### BMI270 chain down to gates
+
+Gate-level view of the digital ASIC side; the MEMS elements and analogue front end stop at named leaves.
+
+- Proof mass, springs and electrodes: Mechanical leaf: etched silicon structure from the Bosch DRIE process; not gates, not transistors - decomposition stops at the micromachined element, whose geometry Bosch does not publish.
+
+- Capacitive sense and drive circuits: Analogue leaf: charge amplification and demodulation are transistor circuits, but Bosch publishes no topology; textbook forms (switched-capacitor integrator, chopper amplifier) are labelled generic only, not asserted for BMI270.
+
+- ADC: Architecture unpublished; textbook candidates are a SAR converter (comparator plus DAC ladder plus successive-approximation register FSM) or a sigma-delta modulator (integrator, 1-bit comparator, decimation filter) - neither is claimed for this part.
+
+- Digital filters and decimation: Textbook-standard multiply-accumulate datapaths: multiplier arrays, adder trees and coefficient registers clocked at ODR-related rates, with pipeline registers between stages.
+
+- Threshold comparators and feature FSMs: Textbook-standard magnitude comparators (subtractor plus sign logic), duration counters and FSM next-state logic in NAND/NOR gates with DFF state registers for motion, tap and step detection.
+
+- 2 KB FIFO: Textbook-standard SRAM array (6T cells, row decoder, column muxes, sense amps) with pointer counters and full/watermark comparators; header insertion is a mux selecting header or data words.
+
+- Trim and calibration storage: Textbook-standard one-time-programmable or register storage read at boot into coefficient registers; Bosch storage type and size unpublished.
+
+- Interface and interrupt logic: Textbook-standard SPI shift registers, I2C FSM with open-drain drivers, OIS streaming path and interrupt flag latches with priority encoding.
+
+Mechanical and analogue leaves are explicitly non-gate-decomposable or unpublished; digital constructions are textbook-standard, not Bosch cell-level facts.
+
+**Key numbers**
+
+- Founded 2005; fully owned subsidiary of Robert Bosch GmbH; more than 50 nationalities across 17 global locations (company pages).
+
+- More than 1 billion integrated MEMS sensors shipped in 2024; goal over 10 billion intelligent sensors in total by 2030 (vendor statement, disputed as scale claim).
+
+- BMI270: 16-bit triaxial accel plus/minus 2 to 16 g and gyro plus/minus 125 to 2000 dps; ODR to 1.6 kHz accel and 6.4 kHz gyro; 685 uA at full ODR; 2.5 x 3.0 x 0.8 mm, 14-pin LGA; 2 KB FIFO (application note).
+
+- BHI385: Fuser2 ARC EM4 at 20 MHz Long Run or 50 MHz Turbo, up to 3.6 CoreMark/MHz claimed; 256 kByte SRAM, 144 kByte ROM (product selector); standby 8 uA; fusion at 100 Hz ODR about 1.0 mA on product page, under 500 uA at 50 Hz in selector - figures differ by configuration, flagged.
+
+- BMM350 TMR magnetometer: plus/minus 2000 uT typical, about 0.1 uT resolution, 200 uA at 100 Hz typical, 1.28 x 1.28 x 0.5 mm WLCSP, I2C and I3C.
+
+- BME690: 3.0 x 3.0 x 0.93 mm; pressure 300 to 1100 hPa, humidity 0 to 100 percent, temperature -40 to 85 C; 4.2 uA at 1 Hz for humidity/pressure/temperature, 3.1 mA in standard gas scan mode; IAQ deviation plus/minus 15 percent plus/minus 15 IAQ claimed.
+
+- BMP581: relative accuracy plus/minus 6 Pa typical and absolute plus/minus 30 Pa typical claimed, 1.3 uA at 1 Hz; BMP585 gel cover, 3.25 x 3.25 x 1.86 mm.
+
+- BMA580: 1.2 x 0.8 x 0.55 mm WLCSP, 16-bit, plus/minus 2 to 16 g, 1 KB FIFO, bone-conduction voice activity detection.
+
+- CES 2026 BMI5 (BMI560/563/570): shared hardware, software-adapted; latency below 0.5 ms, time increment about 0.6 us, timing resolution 1 ns claimed; samples for direct customers, high-volume production planned from Q3 2026.
+
+- CES 2026 BMI423: plus/minus 32 g and plus/minus 4000 dps, gyro noise 5.5 mdps per root Hz, 25 uA acceleration operation claimed, 2.5 x 3 x 0.8 mm, 4 KB FIFO on product page; distribution from Q3 2026 planned.
+
+- Bosch Group context (not Sensortec alone): 2025 sales EUR 91.0 billion, 412,774 associates at Dec 31, 2025; more than 50 percent of new smartphones equipped with Bosch MEMS sensors claimed in annual report summary.
+
+- Manufacturing: Bosch process (DRIE) patented 1994, MEMS mass production Reutlingen from 1995, 200 mm wafers from 2010, Reutlingen cleanroom 44,000 m2; MEMS on 300 mm in Dresden expected to start 2026 per Bosch Semiconductors history.
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the programmable hub - fusion, virtual sensors and machine learning inside the IMU package, turning the host interface from samples into events; (2) calibration as a shipped feature, from CRT re-trimming after soldering to BME heater-profile gas fingerprinting with customer-trained models; (3) one micromachining platform stretched across motion, magnetic (TMR), pressure, gas, particulate and acoustic actuation, manufactured in-house on the Bosch process; (4) software-adapted variants on shared hardware (BMI5) and algorithm-tiered variants on one hub architecture (BHI360/380/385). Limits and tradeoffs: consumer MEMS accuracy is bounded by noise, drift, vibration and package stress, and headline figures are typical-condition vendor claims; smart hubs add firmware complexity, a second processor to debug, and algorithm licensing and SDK dependence (BSX, BSEC, AI-Studio flows); gas sensing is classification of fingerprints, not selective chemical analysis, and needs training data per use case; several 2026 parts were samples-only with production planned from Q3 2026 at announcement, so launch specs are pre-production claims; Bosch publishes little about element geometry, ASIC nodes or converter design, limiting independent modelling. Lineage: Bosch MEMS research and the 1992-filed, 1994-patented DRIE Bosch process; automotive pressure (1995), airbag (1996) and ESP (1998) sensors from Reutlingen; Sensortec founded 2005 to take MEMS into consumer electronics as smartphones rose; BME680 to BME688 to BME690 gas line; BHI160-class hubs to BHI260 to BHI360/380/385 Fuser2 hubs; Arioso microspeakers acquired 2022; BMI5 and BMI423 at CES 2026. One-line summary: Bosch Sensortec is the volume MEMS house that turned the sensor into a calibrated, programmable, learning computer in a few square millimetres - and manufactures the micromachined elements itself.
+
+**Honesty / disputes**
+
+Honesty and disputes: market-leader wording (Yole Group via Bosch), more than 1 billion sensors shipped in 2024, 10 billion by 2030 goal, more than 50 percent of new smartphones, smallest/fastest/most-intelligent superlatives, BMI5 sub-0.5 ms latency and 1 ns timing, BMI423 25 uA always-on, accuracy and noise typicals, BMV080 smallest-particulate and 450-times-smaller claims, Arioso 120 dB SPL figure and forward production dates are vendor or analyst claims recorded disputed, not independently verified. Internal inconsistencies flagged, not smoothed: BMI270 gyro noise 0.007 dps/root Hz on the current product page versus 0.008 in the flyer; BHI385 fusion current about 1.0 mA at 100 Hz on the product page versus 700 uA in the selector; BMV080 element dimensions 4.2 x 3.5 x 3 mm in the launch release versus 4.4 x 3.0 x 3.0 mm on the product page; headquarters shown as Reutlingen in company material while a 20-year story photo caption says Kusterdingen. Sensortec-only revenue and headcount are not published in sources read (Bosch Group figures are group-wide; a Yole-attributed USD 2 billion 2024 MEMS revenue circulates in secondary coverage and is recorded disputed). ASIC process nodes, ADC architectures, proof-mass and gyro geometry, drive frequencies, cache and hub FIFO byte depths, low-power core design and calibration memory are unpublished and not invented; Level-4 constructions are textbook-standard where gates exist, with MEMS, TMR, MOX, laser, gel, lamella and package leaves explicitly non-gate-decomposable.
+
+**Fact records**
+
+81 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 57, 'unverifiable': 3, 'corrected': 1}); primary sources are Bosch Sensortec and Bosch Group pages, releases, datasheets, manuals and product selector read live; vendor and analyst claims disputed, quotes exact or null.
+
+### Vishay Intertechnology — Discrete Semiconductors and Passive Components (founded 1962; FY2025 net revenues USD 3.07 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Vishay Intertechnology, Inc. (NYSE: VSH), founded in 1962 by Dr. Felix Zandman to manufacture his Bulk Metal foil resistors, is a broadline discrete-semiconductor and passive-component house: six reportable segments - MOSFETs, diodes and optoelectronic components on the semiconductor side; resistors, inductors and capacitors on the passive side - with FY2025 net revenues of USD 3,069.0 million and about 22,600 full-time employees at December 31, 2025 (Form 10-K). The foil-resistor and strain-gage businesses that founded the company were spun off as Vishay Precision Group in 2010, so today's Vishay is the acquisition-built catalogue that grew around that origin from 1985 onward: Siliconix TrenchFET power MOSFETs (the 100 V SUP70042E form reaches 4.0 milliohm maximum RDS(on) at 10 V gate drive with 84 nC typical gate charge), TMBS trench MOS barrier Schottky rectifiers in eSMP packages, infrared emitters, detectors, receivers and optocouplers, Dale/Draloric/Beyschlag/Sfernice resistors including Power Metal Strip current-sense shunts down to 0.0002 ohm, IHLP/IHLE/IHXL power inductors, and tantalum, ceramic, film and aluminium electrolytic capacitors under Sprague, Vitramon, Roederstein, BCcomponents and ESTA brands. Under the Vishay 3.0 programme it bought MaxPower Semiconductor in 2022 for silicon and silicon-carbide MOSFET technology (MaxSiC 1200 V parts shown at APEC 2025), Nexperia's Newport 200 mm wafer fab in 2024 for about USD 177 million, and Ametherm thermistors in 2024; in 2026 it showed 650 V GaN and SiC reference designs at electronica, released 650 V superjunction SOT-227 power modules in October, and won a Best Discrete award for the 80 V SiEH4800EW TrenchFET Gen IV MOSFET in December. Market-leader and best-in-class wording is vendor claim, recorded disputed. Two signature mechanisms anchor the entry: the trench-cell power MOSFET, where millions of vertical cells in parallel trade on-resistance against gate charge and avalanche ruggedness; and the Power Metal Strip shunt, where a solid alloy strip welded between copper terminals turns current into a millivolt signal with element TCR under 20 ppm per degree C.
+
+Why it matters: Vishay is the catalogue underneath other people's architectures. A converter, inverter, charger or motor drive is mostly discrete switches, rectifiers, shunts, magnetics and capacitors by component count - Vishay claims its parts can populate greater than 80 percent of the components on the circuit board in many applications - so its cell designs, packages and passive constructions set the conduction loss, switching loss, sensing accuracy and EMI floor of systems whose headline chip gets the credit. It also documents the acquisition route to breadth: foil resistors in 1962, passive acquisitions from 1985, semiconductor acquisitions from the late 1990s, then MaxPower, Newport and Ametherm under Vishay 3.0, with commodity, certified and custom products at 26, 48 and 26 percent of FY2025 revenue. For the zoo it complements the power-semiconductor and passive entries with the vendor-scale view across all six segments, and with an honest boundary: Vishay publishes datasheet electricals, packages and segment financials in detail, but not trench cell pitch, gate-oxide thickness, wafer process nodes or alloy compositions beyond family names, so those leaves stay labelled unpublished.
+
+**Building blocks**
+
+- Power MOSFETs (Siliconix TrenchFET, superjunction, MaxSiC SiC, GaN): Solid-state power switches: low/medium-voltage TrenchFET, high-voltage planar and superjunction silicon, MaxSiC silicon-carbide MOSFETs (1200 V, 45/80/250 milliohm at APEC 2025), 650 V GaN in 2026 AI-server reference designs, power ICs and integrated function devices; FY2025 revenue USD 630.5M, segment operating margin -4.8 percent in the 10-K.
+
+- Diodes, rectifiers and protection: Broadest line: TMBS trench MOS barrier Schottky rectifiers (V30C103 form 100 V, 30 A, VF 0.37 V at 5 A and 125 C), standard/hyperfast/FRED Pt rectifiers, small-signal and Zener diodes, TransZorb TVS, ESD/EMI protection, thyristors and power modules; USD 592.8M.
+
+- Optoelectronics: Infrared emitters/detectors, IR remote-control receivers, optocouplers, solid-state relays, ambient-light/proximity/colour/UV sensors, encoders, LEDs, displays and photovoltaic MOSFET drivers crossing isolation barriers optically; USD 216.6M, all certified or custom per 10-K.
+
+- Resistors and thermistors: Original business, largest segment at USD 759.3M: thick/thin-film chip, wirewound, Power Metal Strip shunts to 0.0002 ohm, networks, variable resistors, Ametherm NTC/PTC thermistors for inrush limiting, precharge and temperature sensing; Dale, Draloric, Beyschlag, Sfernice, Ametherm brands.
+
+- Inductors and magnetics: IHLP low-profile high-current inductors, IHLE with integrated grounded E-field shield (up to 20 dB radiated reduction claimed), IHXL radial parts to 209 A and 10 uH with pressed powdered-iron soft-saturation bodies, transformers and custom magnetics; USD 364.4M, highest segment margin at 23.3 percent.
+
+- Capacitors: Tantalum (molded, coated, wet, polymer, MicroTan), multilayer ceramic (automotive MLCC ratings extended to 3 kV in Dec 2026 releases), film and DC-link power film, aluminium electrolytic, EDLC supercapacitors for backup; USD 505.6M.
+
+- Power ICs, modules and reference designs: microBRICK buck modules integrating controller, MOSFETs and inductor; SOT-227 superjunction/SiC/TMBS modules; 48 V 100 A and 800 V 40 A bidirectional eFuse reference designs; AI data-centre, on-board-charger, robotics and drone converters at electronica/PCIM 2026 - the solution-selling layer over the catalogue.
+
+- Manufacturing, fabs and channel: Owned fabs and passive plants (Newport 200 mm automotive-certified, more than 30,000 wafers/month capacity; Itzehoe 8-inch plus planned 12-inch; Mexico, Taiwan, Turin expansions), foundries/subcontractors for commodity volume, OEM/EMS/distributor channels and field application engineers.
+
+**The piece that makes it special**
+
+The piece that makes Vishay special is catalogue breadth as an architecture: one vendor spanning the switch, the rectifier, the shunt, the magnetics, the capacitor and the optocoupler in the same converter, so reference designs and one-stop-shop selling turn six commodity-adjacent segments into a system bill of materials. The two device-level special pieces are the trench power MOSFET cell array - vertical cells paralleled until RDS(on) reaches single-digit milliohms while gate charge, body-diode recovery and avalanche energy stay datasheet-bounded - and the Power Metal Strip shunt, an all-welded solid alloy strip between copper terminals that measures hundreds of amps at millivolt drops with element TCR under 20 ppm per degree C and 4-terminal Kelvin sensing. Underneath both sits the acquisition machine: passive lines from 1985, semiconductors from the late 1990s, MaxPower silicon-carbide IP in 2022, the Newport fab in 2024 and Ametherm thermistors the same year, funded while commodity products are pushed to subcontractors and certified/custom lines keep the margin.
+
+**The architecture**
+
+The architecture is a two-sided catalogue joined by solution selling. On the semiconductor side, vertical power devices switch and rectify: trench, planar, superjunction, SiC and GaN MOSFET cells carry load current with RDS(on) in milliohms, TMBS Schottky and hyperfast diodes freewheel and rectify with forward drops around 0.4 to 0.8 V, TVS devices clamp surges, and optocouplers and photovoltaic drivers cross isolation barriers with light. On the passive side, resistors set and sense current (milliohm Power Metal Strip shunts for measurement, thick-film and wirewound parts for pulse and precharge duty, thermistors for inrush and temperature), inductors store energy and filter ripple (pressed powdered-iron bodies with soft saturation, shielded IHLE constructions for EMI), and capacitors decouple, link and filter (MLCC, film DC-link, tantalum and electrolytic bulk). Reference designs wire the two sides together - a 48 V eFuse with TrenchFET switches, an 800 V bidirectional eFuse PowerStage with 1200 V SiC MOSFETs and a low-TCR shunt, microBRICK buck modules integrating controller, MOSFETs and inductor, and 2026 AI-server and on-board-charger converters - so the same catalogue sells as a bill of materials, not single parts. Manufacturing follows the same split: owned wafer fabs and passive plants for certified and custom lines, subcontractors and foundries absorbing commodity volume, and capacity expansion (Newport, Itzehoe 12-inch, Mexico, Taiwan and Turin) aimed at electrification, AI power and automotive demand.
+
+**How work flows through it**
+
+- Switch: Trench, superjunction, SiC or GaN MOSFET cells turn on with a gate-charge budget (84 nC typical for the SUP70042E form) and carry load current at milliohm RDS(on); gate plateau charge Qgd sets the Miller interval and switching loss.
+
+- Rectify and clamp: TMBS Schottky, hyperfast and body diodes freewheel inductor current at a few tenths of a volt; TVS devices clamp transients and ESD, and avalanche-rated MOSFETs absorb unclamped inductive energy (125 mJ single-pulse form).
+
+- Store and filter: IHLP/IHLE/IHXL inductors store energy per cycle with soft saturation under transient spikes, MLCC/film/tantalum capacitors decouple and link DC buses, and shielded magnetics contain E- and B-field EMI.
+
+- Sense: Power Metal Strip shunts convert current to a Kelvin-sensed millivolt signal for control loops, eFuse trip and battery management; thermistors report temperature and limit inrush; optoelectronic sensors report light, proximity and position.
+
+- Isolate and drive: Optocouplers and photovoltaic gate drivers cross safety barriers with light, driving SiC/Si switches in 800 V discharge, eFuse and charger stages without a conductive path.
+
+- Protect and precharge: eFuse reference designs (48 V to 100 A, 800 V bidirectional 40 A with precharge switch and resistor) break fault currents in microseconds - SiC switches claim 3 us short-circuit withstand - replacing melting fuses with resettable semiconductor protection.
+
+**Inside the signature blocks (Level-2)**
+
+#### TrenchFET power MOSFET cell array (SUP70042E / SiEH4800EW form)
+
+**Internal organisation:** Internal organisation, as published: a single n-channel die in TO-220AB (SUP70042E) or bond-wireless PowerPAK 8x8SW (SiEH4800EW, 8 x 8 mm, 1 mm profile, enlarged solderable source area and wettable flanks) whose active area is a parallel array of vertical trench cells - gate electrode in etched trenches, channel along the trench sidewall, drift region below carrying current to the backside drain. Vishay publishes the electrical envelope, not the cell geometry: 100 V drain-source rating, RDS(on) 0.0033 ohm typical and 0.0040 maximum at VGS 10 V and ID 20 A, transconductance 60 S typical, Ciss 6490 pF, Coss 570 pF, Crss 20 pF at VDS 50 V, gate charge Qg 84 nC typical split Qgs 33.5 nC and Qgd 9.5 nC, internal gate resistance 1.3 ohm typical, body-diode forward voltage 0.8 V typical at 10 A with reverse recovery charge 126 nC typical, avalanche current 50 A and single-pulse avalanche energy 125 mJ at L 0.1 mH, junction temperature to 175 C, 100 percent Rg and UIS (unclamped inductive switching) tested. The datasheet feature line states the design intent directly: very low Qgd reduces power loss from passing through the gate plateau. Cell pitch, trench depth, gate-oxide thickness, epi doping and wafer process node are not published and are not asserted; superjunction (charge-balanced pillars) and MaxSiC SiC variants change the drift-region design, described at family level only.
+
+**Trace:** Driver current charges Ciss; VGS rises to threshold (2 to 4 V form) and drain current begins, controlled by the 60 S transconductance and the external plus internal gate resistance. Cross the plateau: VDS collapses while VGS stalls at the Miller plateau; the charge delivered in this interval is Qgd (9.5 nC typical form), and minimising it is the stated TrenchFET loss lever. Conduct: Fully enhanced, the cell array presents RDS(on) of a few milliohms; at 20 A the form dissipates about 1.3 W conduction (I squared R arithmetic from published typicals, not a Vishay figure) and current is package-limited at 150 A. Freewheel: On turn-off in a bridge or buck stage, inductor current commutates to the body diode (0.8 V typical at 10 A) or a TMBS rectifier until the opposite switch enhances. Recover: When the opposite device turns on, stored body-diode charge (Qrr 126 nC typical form) is swept out as a reverse current spike, adding switching loss and EMI that layout and gate drive must absorb. Avalanche if unclamped: If inductive energy has no path, the drain junction avalanches at breakdown and dissipates it in the die; the form is rated 50 A avalanche current and 125 mJ single-pulse, 100 percent UIS tested, to 175 C junction.
+
+**Bottleneck relieved / created:** Bottleneck relieved: conduction plus switching loss in low-voltage power stages - milliohm RDS(on) with single-digit-nC Miller charge lets 48 V, battery, motor-drive and OR-ing/e-fuse stages run cooler in smaller packages (PowerPAK form claims 50 percent less PCB space than TO-263). New bottleneck created: gate-drive and layout parasitics (84 nC gate charge, 1.3 ohm internal Rg, package inductance), body-diode recovery in hard-switched bridges, thermal resistance from junction to board, and price erosion - MOSFET segment gross margin fell to 9.8 percent and operating margin to -4.8 percent in FY2025 per the 10-K as average selling prices dropped and Newport fab costs landed before SiC volume.
+
+**Governing numbers:** Governing numbers published (SUP70042E form): VDS 100 V, VGS plus/minus 20 V, ID 150 A package-limited at TC 25 C, IDM 200 A pulsed, RDS(on) 0.0033/0.0040 ohm typ/max at 10 V, Qg 84 nC typ (Qgs 33.5, Qgd 9.5), Ciss/Coss/Crss 6490/570/20 pF, Rg 1.3 ohm typ, td(on) 25 ns, tr 18 ns, td(off) 45 ns, tf 14 ns typicals, body-diode VSD 0.8 V typ at 10 A, trr 58 ns, Qrr 126 nC typ, IAS 50 A, EAS 125 mJ, RthJC 0.55 C/W, TJ -55 to +175 C. SiEH4800EW claims 15 percent lower RDS(on) and 18 percent lower thermal resistance than competing same-footprint devices (disputed vendor comparison). SOT-227 superjunction modules: 650 V, RDS(on) typ 14.8 to 45 milliohm, Qg 167 to 508 nC.
+
+**Sources:** Sources: SUP70042E datasheet document 63051 (Rev. A, Mar 15, 2021); SiEH4800EW EE Awards release Dec 4, 2026; SOT-227 module release Oct 2026; FY2025 Form 10-K MOSFETs segment. Exact quotes in fact records.
+
+#### Power Metal Strip current-sense shunt (WSL2726 form)
+
+**Internal organisation:** Internal organisation, as published in the construction outline: a solid metal resistive element - nickel-chrome, manganese-copper or manganese-copper-tin alloy depending on value - welded between solid copper terminals in an all-welded construction, surface-mounted in 2726 size (about 6.9 x 6.6 mm) with four terminals so current force and voltage sense separate (Kelvin connection). Values run 0.2 to 5 milliohm at 1 percent tolerance, power rating 3.0 W at 70 C terminal-dependent, element TCR under 20 ppm per degree C while component TCR including copper terminals ranges from -100 ppm/C at 0.2 milliohm to plus/minus 25 ppm/C at 2 to 5 milliohm, inductance 0.5 to 5 nH, thermal EMF under 3 uV per degree C, operating range -65 to +170 C, AEC-Q200 qualified. Thermal resistance from element to terminal is tabulated per value (3 C/W at 0.2 milliohm Mn-Cu-Sn to 38 C/W at 5 milliohm Ni-Cr) and the datasheet explicitly treats board copper, thermal vias and pad area as part of the power rating, like a power semiconductor junction. Alloy compositions beyond family names, strip thickness, weld geometry and trimming method are not published and are not asserted.
+
+**Trace:** Load current enters one copper terminal pair and crosses the alloy strip; at 0.5 milliohm and 40 A eFuse-class current the drop is 20 mV and dissipation 0.8 W (arithmetic from published value, not a Vishay figure). Sense Kelvin: The second terminal pair taps the strip ends inside the force path, so solder and copper resistance outside the taps do not enter the measurement - the 4-terminal design is what allows 1 percent tolerance down to 0.0002 ohm. Reject thermal EMF: Dissimilar-metal junctions at the welds generate thermoelectric voltages; the construction holds thermal EMF under 3 uV per degree C so temperature gradients do not masquerade as current at millivolt signal levels. Track temperature: Element resistance drifts under 20 ppm per degree C by alloy choice; the copper terminals add their own TCR, which is why component TCR at the lowest values reaches -100 ppm/C and control loops budget for it. Survive pulses: The solid strip absorbs pulse energy as bulk metal heating rather than film damage; datasheet pulse capability and short-time overload are specified by curve/calculator, and flame-retardance notes state the technology does not fuse like thick film under extreme overpower. Shed heat to the board: Element heat flows through the copper terminals into pads, planes and thermal vias; the tabulated thermal resistance and derating curves make PCB copper area a governing parameter of the sensing accuracy, not just reliability.
+
+**Bottleneck relieved / created:** Bottleneck relieved: accurate high-current measurement without a current transformer or Hall sensor - milliohm shunts give DC-accurate, wideband (0.5 to 5 nH) current signals for converter control, battery management and eFuse trip at low cost. New bottleneck created: insertion loss and self-heating (I squared R in the power path, TCR drift with element temperature), millivolt signal integrity against thermal EMF and layout resistance, and board thermal design - the shunt's accuracy is only as good as its Kelvin layout and copper spreading, which the datasheet pushes onto the customer.
+
+**Governing numbers:** Governing numbers published (WSL2726 form): 0.2 to 5 milliohm, plus/minus 1 percent, 3.0 W at 70 C, element TCR under 20 ppm/C, component TCR -100 ppm/C (0.2/0.3 milliohm) to plus/minus 25 ppm/C (2 to 5 milliohm), inductance 0.5 to 5 nH, thermal EMF under 3 uV/C, -65 to +170 C, thermal resistance 3 to 38 C/W by value, AEC-Q200 qualified, size about 6.9 x 6.6 mm, height 2.68 to 3.81 mm by value. Wider WSL family reaches 0.0005 ohm in 2512 and 2.0 W in 2816 (datasheet 30100).
+
+**Sources:** Sources: WSL2726 datasheet document 30131 (Rev. Jun 29, 2026) including construction outline and thermal table; WSL family datasheet 30100; FY2025 Form 10-K resistors segment (Power Metal Strip innovation statement). Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### TrenchFET MOSFET down to primitives
+
+A discrete power switch decomposes into device-physics primitives, not logic blocks; parameters only where the datasheet publishes them.
+
+- Trench gate electrode and gate oxide: Polysilicon-filled trenches form the gate; sidewall channel inverts under VGS. Oxide thickness, trench pitch/depth unpublished; VGS rating plus/minus 20 V, threshold 2 to 4 V form.
+
+- Channel and accumulation region: Inversion channel along trench walls plus accumulation layer set the channel component of RDS(on) and transconductance (60 S typical form).
+
+- Drift region (epi): Lightly doped vertical drift layer blocks 100 V form voltage and dominates RDS(on) at higher ratings; superjunction variants charge-balance it with p-pillars, SiC variants shrink it. Doping/thickness unpublished.
+
+- Body diode (p-body / n-drift junction): Intrinsic antiparallel diode: VSD 0.8 V typical at 10 A, Qrr 126 nC typical form; its recovery charge is a switching-loss primitive in bridges.
+
+- Gate charge reservoirs (Cgs, Cgd/Miller): Ciss 6490 pF, Crss 20 pF form; Qg 84 nC with Qgd 9.5 nC typical - the charge primitives the driver must move each cycle.
+
+- Internal gate resistance and gate runner: Distributed polysilicon/metal gate network, 1.3 ohm typical form, damping gate ringing and setting cell-to-cell switching uniformity; 100 percent Rg tested.
+
+- Source metallisation and package interconnect: Top metal, bond wires or bond-wireless clip (PowerPAK form), leadframe and solderable source area carrying 150 A package-limited current form; package inductance unpublished.
+
+- Avalanche / UIS energy sink: Drain junction breakdown volume absorbing unclamped inductive energy: IAS 50 A, EAS 125 mJ form, 100 percent UIS tested to 175 C junction.
+
+Cell geometry, oxide and epi parameters are unpublished; electrical primitives above are datasheet-published for the named form.
+
+#### Power Metal Strip shunt down to primitives
+
+A passive sensing element decomposes into material and thermal primitives; construction per the datasheet outline.
+
+- Alloy resistive strip (Ni-Cr / Mn-Cu / Mn-Cu-Sn): Solid metal element whose resistivity and geometry set 0.2 to 5 milliohm form values; element TCR under 20 ppm/C. Composition ratios and thickness unpublished.
+
+- Copper terminals (force pair): Solid copper end pieces carrying load current and heat to the board; their TCR dominates component TCR at the lowest values (-100 ppm/C form).
+
+- Element-to-terminal welds: All-welded joints replacing solder in the current path for pulse robustness and sulfur resistance by construction; weld geometry unpublished.
+
+- Kelvin sense taps (second terminal pair): 4-terminal separation of force and sense, enabling 1 percent tolerance down to 0.0002 ohm by excluding terminal and solder resistance.
+
+- Parasitic inductance of strip and loop: 0.5 to 5 nH published family range; sets sensing bandwidth and voltage error under fast di/dt in switching converters.
+
+- Thermal EMF junctions: Alloy-copper thermocouple pairs at the welds, held under 3 uV per degree C so gradients do not offset millivolt sense signals.
+
+- Thermal resistance path element-to-board: Tabulated 3 to 38 C/W by value form; pads, planes and thermal vias complete the path and govern derating like a semiconductor junction.
+
+- Pulse energy capacity of bulk strip: Bulk metal mass absorbing overload pulses without fusing like thick film; specified by pulse curves and online calculator, not a single joule number.
+
+Material families and electrical/thermal parameters are datasheet-published; alloy recipes and weld geometry are not.
+
+**Down to the gates (Level-4)**
+
+#### TrenchFET MOSFET down to gates
+
+Gate-level view: the power MOSFET is itself the transistor - decomposition stops at device structure, honestly labelled; there is no logic-gate construction inside a discrete switch.
+
+- MOS gate stack (metal/polysilicon - oxide - silicon): Textbook-standard MOS capacitor: gate charge Qg is the integral of this capacitance over VGS; oxide thickness for this device unpublished, so no field or capacitance-per-area figure is asserted.
+
+- Inversion channel (transistor leaf): The cell is one MOSFET of a parallel array; channel current follows square-law/velocity-saturation device physics, not gate logic. Cell count unpublished.
+
+- Drift-region resistor network: Textbook-standard: epi drift acts as a voltage-dependent resistor (JFET pinch between adjacent body regions in planar cells, accumulation-assisted in trench cells); specific resistances unpublished.
+
+- Body diode junction: P-N junction leaf: forward drop near 0.8 V form and stored minority charge Qrr 126 nC typical are junction physics, not gates.
+
+- Avalanche multiplication region: Impact ionisation at the body-drift junction clamps VDS at breakdown and converts inductive energy to heat; rated 125 mJ form. No gate construction applies.
+
+- Gate distribution RC network: Textbook-standard distributed RC line (polysilicon resistance, gate capacitance) with 1.3 ohm typical lumped Rg form; driver-side totem-pole or CMOS driver gates are external to the discrete part.
+
+- Package conductors: Leadframe, clip/bond wires and solder are ohmic/thermal leaves; bond-wireless PowerPAK form removes wire inductance qualitatively, values unpublished.
+
+- External driver logic (not in part): Where Vishay sells drivers/power ICs, textbook CMOS constructions apply (NAND2 4 transistors, DFF roughly 20 to 28 transistors standard-cell); no such logic is claimed inside the discrete TrenchFET.
+
+Discrete-device physics labelled honestly: the transistor is the atom here; textbook CMOS gate counts apply only to separate driver/IC products, not this switch.
+
+#### Power Metal Strip shunt down to gates
+
+Gate-level view: a metal resistor has no gates and no transistors - decomposition stops at material physics, stated plainly rather than inventing cell counts.
+
+- Metallic conduction in alloy strip: Electron scattering in Ni-Cr/Mn-Cu lattice sets resistivity and its temperature coefficient; element TCR under 20 ppm/C is alloy engineering, not circuitry.
+
+- Copper terminal conduction: High-conductivity copper spreads current and heat; its positive TCR explains component TCR at sub-milliohm values. No semiconductor junction exists in the part.
+
+- Weld interfaces: Metallurgical bonds between alloy and copper; contact resistance and thermoelectric (Seebeck) voltage under 3 uV/C form are interface physics leaves.
+
+- Kelvin tap geometry: Sense taps sample equipotential points on the strip; accuracy comes from geometry and layout, not amplifier gates - the sense amplifier is external and not part of the shunt.
+
+- Parasitic L and C of strip/board loop: 0.5 to 5 nH inductance and board capacitance form a passive RLC leaf bounding measurement bandwidth; values layout-dependent beyond the published range.
+
+- Joule heating and thermal conduction: I squared R heating, conduction through terminals into PCB copper, tabulated 3 to 38 C/W form; thermal time constants unpublished.
+
+- Pulse fusing limit: Bulk strip temperature rise under overload; datasheet notes it does not fuse like thick film and can exceed 350 C under extreme overpower test - a material limit, not a protection circuit.
+
+- External sense/protection electronics (not in part): Amplifiers, comparators and eFuse controllers that read the shunt are separate ICs; textbook constructions (comparator = differential pair plus latch) apply there, not inside the resistor.
+
+Analogue passive leaf: no gates, no transistors, no invented counts; decomposition ends at alloy, weld and thermal physics.
+
+**Key numbers**
+
+- Founded 1962 by Dr. Felix Zandman (loan from Alfred P. Slaner) for Bulk Metal foil resistors; incorporated in Delaware, principal offices 63 Lancaster Avenue, Malvern, Pennsylvania; NYSE: VSH, Fortune 1000 (10-K, releases).
+
+- FY2025 net revenues USD 3,069.0 million (FY2024 USD 2,937.6 million, FY2023 USD 3,402.0 million); gross margin 19.4 percent; about 22,600 full-time employees at Dec 31, 2025 (10-K).
+
+- FY2025 segment revenues: resistors USD 759.3M, MOSFETs USD 630.5M, diodes USD 592.8M, capacitors USD 505.6M, inductors USD 364.4M, optoelectronics USD 216.6M (10-K).
+
+- Product mix FY2025: commodity 26 percent, certified 48 percent, custom 26 percent of revenues; about 25 percent of revenues from products developed in the previous five years (10-K).
+
+- SUP70042E TrenchFET form: 100 V, RDS(on) max 0.0040 ohm at VGS 10 V (0.0033 typical), Qg 84 nC typical (Qgs 33.5, Qgd 9.5), ID 150 A package-limited, EAS 125 mJ at L 0.1 mH, TJ to 175 C, TO-220AB (datasheet 63051).
+
+- SiEH4800EW: 80 V TrenchFET Gen IV in 8 x 8 mm PowerPAK 8x8SW, 1 mm profile; 15 percent lower on-resistance and 18 percent lower thermal resistance than competing devices claimed; 2026 EE Awards Asia Best Discrete (Dec 4, 2026 release).
+
+- October 2026 SOT-227 modules VS-FC50/100/150SA65 and VS-FC50LA65: 650 V superjunction, RDS(on) typical 44/22/14.8 milliohm (45 low-side chopper with integrated 650 V SiC diode), Qg 167/338/508 nC, lead time 12 weeks claimed.
+
+- MaxSiC: 1200 V SiC MOSFETs at 45, 80 and 250 milliohm shown at APEC 2025; roadmap 650 to 1700 V claimed; MaxPower acquired Oct 28, 2022 for USD 50.0M cash plus up to USD 57.5M contingent.
+
+- Newport fab: acquired Mar 2024 for about USD 177M cash net of cash acquired; 28 acres, automotive-certified 200 mm, capacity more than 30,000 wafers per month; planned SiC MOSFET and diode scaling (10-K, release).
+
+- WSL2726 Power Metal Strip shunt: 4-terminal, 0.2 to 5 milliohm, 1 percent tolerance, 3.0 W at 70 C, element TCR under 20 ppm/C, inductance 0.5 to 5 nH, thermal EMF under 3 uV/C, -65 to +170 C (datasheet 30131, Jun 2026).
+
+- IHXL inductors (May 2026): rated current to 209 A, inductance to 10 uH, DCR typical 0.12 to 1.10 milliohm (1500 case), operation to +155 C, 20 percent improved core losses claimed.
+
+- SiC967 microBRICK: 4.5 to 60 V input, adjustable output down to 0.8 V, 6 A continuous, 100 kHz to 2 MHz, 95 percent peak efficiency claimed, 10.6 x 6.5 x 3 mm package (datasheet 76444).
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) breadth as system architecture - six segments covering switch, rectifier, isolation, sensing, magnetics and energy storage so one catalogue populates most of a power board and sells by reference design; (2) trench-cell power MOSFETs optimised on the RDS(on)-Qg tradeoff with avalanche/UIS screening, extended into superjunction, MaxSiC silicon-carbide and GaN as voltage rises; (3) Power Metal Strip shunts and shielded IHLE/IHXL magnetics - passive constructions engineered like semiconductors, with Kelvin sensing, tabulated thermal resistance and EMI containment; (4) acquisition-led growth from foil resistors to a Fortune 1000 catalogue, renewed under Vishay 3.0 with MaxPower, Newport and Ametherm. Limits and tradeoffs: commodity exposure and price erosion (MOSFET segment operating margin -4.8 percent in FY2025, group gross margin 19.4 percent down from 28.6 percent in FY2023), cyclical distribution inventory corrections, heavy capex for Newport/Itzehoe before SiC revenue, tariff and metals-cost pressure named in the 10-K, and competition from larger discrete and passive houses in every segment; the founding foil technology now lives in spun-off Vishay Precision Group, not Vishay Intertechnology. Lineage: PhotoStress and foil-resistor patents in the 1950s; Vishay founded 1962, strain gages alongside; passive acquisitions from 1985 (Dale, Draloric, Beyschlag, Sfernice, Sprague and others), semiconductor acquisitions from the late 1990s (Siliconix, General Semiconductor lineages); VPG spin-off 2010; MaxPower 2022, Newport and Ametherm 2024; 2026 GaN/SiC reference designs, superjunction SOT-227 modules and award-winning TrenchFET Gen IV. One-line summary: Vishay is the discrete-and-passive catalogue under the power stage - trench switches, rectifiers, shunts, magnetics and capacitors from one acquisition-built house, now betting capacity on SiC and electrification.
+
+**Honesty / disputes**
+
+Honesty and disputes: one of the world's largest portfolios, worldwide leader in rectifiers, broadest resistor portfolio worldwide, market/technology leader lists, best-in-class and industry-leading wording, SiEH4800EW 15/18 percent comparisons, IHLE 20 dB E-field and IHXL 20 percent core-loss improvements, microBRICK smallest/95 percent efficiency, greater-than-80-percent board population, APEC/electronica roadmap ranges and forward capacity plans are vendor claims recorded disputed, not independently verified. Inconsistencies flagged, not smoothed: the Newport press-release exhibit text reads March 6, 2023 in the SEC exhibit crawl while the 8-K and 10-K place completion in March 2024; SiC967 material describes 6 A continuous in the current datasheet description while older datasheet operational text says up to 10 A (corrected record keeps both); headline current ratings on MOSFET datasheets are package-limited (150 A form) rather than silicon-limited. Trench cell pitch, gate-oxide thickness, epi parameters, wafer process nodes, SiC/GaN device structures, alloy compositions, weld geometry and exact market shares are unpublished in sources read and not invented; Level-4 for the discrete switch and the metal shunt stops at device/material physics with textbook CMOS constructions labelled as external-driver context only.
+
+**Fact records**
+
+85 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 64, 'unverifiable': 3, 'corrected': 1}); exact quotes from primary sources read live; vendor superlatives recorded disputed; none fabricated.
+
+### Littelfuse — Circuit Protection and Power Control (founded 1927; FY2025 net sales USD 2.39 billion)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Littelfuse, Inc. (NASDAQ: LFUS), founded in 1927 and incorporated in Delaware in 1991, is a diversified industrial-technology manufacturer built around one idea: put a deliberately weak, fast or smart element between electrical energy and everything it can destroy, then control the energy that gets through. FY2025 (year ended December 27, 2025) net sales were USD 2,386.3 million across three segments - Electronics USD 1,345.5 million, Transportation USD 676.4 million, Industrial USD 364.4 million - with about 17,000 employees in the Form 10-K (2026 releases say approximately 16,000 associates; both figures are kept, see disputes). The catalogue spans melting fuses (the June 2026 NANO2 708 surface-mount series carries 60-200 A with a 14 kA interrupting rating at 80 VDC for 48 V AI data-centre rails), PTC resettable fuses, varistors/MOVs (December 2026 NSM20: 12 kA peak surge, AEC-Q200), gas discharge tubes, TVS diodes and arrays, ESD suppressors, protection/switching thyristors, silicon and silicon-carbide MOSFETs and diodes, IGBTs, gate drivers, eFuse/load-switch protection ICs (LS0503EVD22L: 5 V, 3 A, 100 milliohm, 250 ns overvoltage response), reed-switch magnetic sensing, electromechanical switches (C&K 8500 sealed toggles, December 2026), automotive blade/high-current/high-voltage fuses, power distribution modules, and industrial protective relays, GFCIs, arc-fault and residual-current devices. Acquisitions built the modern breadth: IXYS power semiconductors in 2018, Carling and Hartland in 2021, C&K Switches for USD 540 million in 2022, Western Automation shock protection in 2023, the Dortmund 200 mm wafer fab from Elmos at the end of 2024, and Basler Electric grid/data-centre protection in December 2025. Leadership and industry-first wording is vendor claim, recorded disputed. Two signature mechanisms anchor the entry: the integrated eFuse, where a MOSFET switch, current sense, comparators and a hiccup timer replace a melting element with a programmable, resettable trip; and the trench SiC MOSFET half-bridge (MCR29P1200LB: 1200 V, 36 milliohm typical, 43 A, SMPD isolated top-side-cooled package), where wide-bandgap cells switch hundreds of volts in tens of nanoseconds.
+
+Why it matters: every higher-power architecture in this zoo - 48 V AI racks, 800 V EV drivetrains, SiC inverters, grid storage - fails first at its protection and power-control layer, and Littelfuse is the reference catalogue for that layer across passive, semiconductor and electromechanical forms of the same function. Category SoC Platform follows the Vishay precedent: this is a component-platform vendor whose parts sit on every board and in every power path rather than a single chip architecture, so it belongs with the platform/catalogue entries, not CPU/GPU/AI. Year 2026 is the latest primary-source-verified product year: NSM20 MOVs and C&K 8500 toggles launched December 2026, NANO2 708 fuses June 2026, and LS0503EVD22L / MCR29P1200LB datasheets revised in 2026.
+
+**Building blocks**
+
+- Passive overcurrent protection (fuses, PTC): Melting-element fuses from blade and cartridge to NANO2 surface-mount 708 (60-200 A, 14 kA at 80 VDC) and PTC resettable fuses; supplemental protection where fault current is anticipated, interrupting without supply or software.
+
+- Passive overvoltage protection (MOV, GDT, ESD): Metal-oxide varistor discs (NSM20: 12 kA peak, 300-440 J, vertical SMD), gas discharge tubes and polymer ESD suppressors clamp lightning/switching transients at primary side before they reach silicon.
+
+- Semiconductor protection (TVS, thyristor, eFuse): TVS diodes/arrays avalanche-clamp, protection thyristors crowbar, and eFuse ICs (LS0503EVD22L) add programmable current limit, 250 ns OVP cutoff, soft-start, hiccup retry and thermal shutdown in DFN2x2.
+
+- Power semiconductors (IXYS Si/SiC, IGBT): Silicon and trench SiC MOSFETs (650/1200 V), SiC Schottky diodes, IGBTs, rectifiers and SCR modules; MCR29P1200LB half-bridge in isolated top-side-cooled SMPD, 2500 V AC isolation for 1 minute.
+
+- Gate drivers and power ICs: IXD/IX43xx low-side drivers: ampere-class source/sink, UVLO options, DESAT soft turn-off, charge-pump negative bias to -10 V class, fault output - protection for the switch itself (vendor/datasheet claims as recorded).
+
+- Switching, relays and power distribution: C&K electromechanical switches (8500 IP67 toggles to 20 A/277 VAC), Carling breakers/switches, contactors, relays and vehicle power distribution modules/units - deliberate disconnect and distribution.
+
+- Sensing: Reed-switch magnetic sensing, TMR switches, automotive occupant/speed/position/fluid/battery sensors and temperature sensors feeding ECUs and protection relays.
+
+- Industrial/grid protection systems and fabs: Western Automation shock protection, Basler excitation/high-energy protection, Hartland HVAC/eMobility controls, GFCI/arc-fault/residual-current devices; Dortmund 200 mm fab plus stamping/plating/moulding/epitaxy in-house.
+
+**The piece that makes it special**
+
+The piece that makes Littelfuse special is owning every rung of the protection ladder for the same socket: a melting fuse element for kiloamp faults, a PTC for resettable overloads, an MOV disc for lightning energy, a TVS junction for nanosecond clamps, an eFuse state machine for programmable disconnect-and-retry, and a protected SiC switch for the power stage itself - qualified across automotive, industrial and data-centre standards and sold through broad-line distribution. The two device-level special pieces are the eFuse, where current limit is set by one external resistor (I = 650 A*kohm / RILIM) and faults are regulated for 60 us before hiccup disconnect, turning protection into firmware-free logic; and the trench SiC half-bridge in an isolated SMPD package, where 1200 V blocking, 36 milliohm conduction and 8 ns body-diode recovery coexist with 2500 V isolation and top-side cooling. Underneath sits the acquisition machine: IXYS (2018) for power silicon, C&K/Carling for switching, Western Automation/Basler for system protection, and the Dortmund fab (2024) for supply resilience - breadth bought, then cross-sold as complete solutions (2025 sales realignment in the 10-K).
+
+**The architecture**
+
+The architecture is layered defence in depth around an energy path. First, passive sacrificial or self-resetting elements (fuse element, PTC, MOV disc, gas tube) absorb or interrupt fault energy with no supply or software. Second, semiconductor clamps (TVS avalanche junction, thyristor crowbar) react in nanoseconds to microseconds at board level. Third, active protection ICs (eFuse) sense current and voltage continuously, regulate for tens of microseconds, then disconnect and retry on a timer - protection becomes a state machine. Fourth, the power stage itself (Si/SiC MOSFET, IGBT, thyristor) is driven by gate drivers that add UVLO, DESAT detection, soft turn-off and negative bias so the switch survives its own faults. Fifth, system protection (relays, GFCI/arc-fault/residual-current monitors, Basler excitation/protection) watches people, wiring and grid interfaces. Sensing (reed/TMR, temperature, current) closes the loop to controllers, and switches/contactors give humans and ECUs a deliberate disconnect. The clever idea is technology substitution along one axis: as fault energy, speed and reset requirements rise, the same socket migrates melting element to PTC to TVS to eFuse to protected SiC switch, all from one vendor qualified into automotive, industrial and data-centre standards (AEC-Q200, UL 1449, IEC/EN 60127).
+
+**How work flows through it**
+
+- Interrupt: Fuse element melts under I2t fault energy (708 nominal melting I2t specified at 14,000 A in datasheet table) or PTC resistance rises, opening the path before wiring or cells are damaged.
+
+- Clamp: MOV disc conductance rises nonlinearly above varistor voltage (NSM20 390-680 V at 1 mA), TVS junction avalanches, or gas tube ionises, diverting surge current and bounding voltage.
+
+- Sense and decide: eFuse continuously monitors switch current and input voltage against resistor-programmed limit and fixed 5.7 V-class OVP threshold; gate drivers watch DESAT voltage and supply UVLO.
+
+- Regulate, disconnect, retry: eFuse regulates at current limit for 60 us, disconnects, waits a hiccup interval (datasheet says both 8 ms and 10 ms - disputed), retries; short-circuit 2 A above limit trips immediately.
+
+- Switch the power: SiC/Si MOSFET or IGBT cells carry load at milliohm RDS(on), gate charge tens of nC, switching in tens of ns; body diode or SiC Schottky freewheels inductive current.
+
+- Report and isolate: Sensors, fault outputs, protective relays and GFCI/arc-fault monitors report to controllers and people; switches/contactors and isolation packages (SMPD 2500 V) separate domains.
+
+**Inside the signature blocks (Level-2)**
+
+#### eFuse protection IC (LS0503EVD22L form)
+
+**Internal organisation:** Internal organisation, as published in the functional block diagram: IN to OUT power path through an internal MOSFET load switch (100 milliohm RDS(on)) driven by a Driver block with Charge Pump (gate overdrive for the pass device), Soft Start ramp generator, UVLO supervisor (2.48 V typ threshold, 180 mV hysteresis), Vref reference, OVP comparator (5.7 V nominal threshold, 330 mV hysteresis, 250 ns typ response, 80 ohm output Discharge path), Current Limit loop sensing switch current against the ILIM pin resistor (36 kohm to 1100 kohm recommended; IINLIM = 650 A*kohm/RILIM, KLIM 650 A*kohm typ), Thermal Protection (160 C typ shutdown, 40 C hysteresis) and EN logic input (1.2 V high / 0.4 V low). Pins: OUT, ILIM, NC, EN, GND, IN plus exposed thermal pad tied to GND, DFN2X2_6L. Littelfuse publishes no die process, transistor count, sense-amplifier topology or comparator design; those internals are not invented here.
+
+**Trace:** EN high and VIN in 2.7-5.7 V valid range: UVLO releases, charge pump raises gate drive. Soft-start: OUT ramps with fixed slew, 230 us typ soft-start time, limiting inrush into downstream capacitance. Conduct: Switch fully on at 100 milliohm; quiescent current 200 uA typ, 260 uA max at 5 V. Overload: Current reaches programmed limit: loop regulates load current for 60 us to prevent runaway. Disconnect: Limit persists: switch turns off, hiccup wait (8 ms in one datasheet paragraph, 10 ms in another - disputed), then restart attempt; output can be shorted indefinitely without damage per datasheet. Overvoltage/thermal: VIN above OVP threshold: switch off in 250 ns typ, 80 ohm discharge, auto-restart when VIN valid; TJ above 160 C typ: MOSFET shut down until 40 C cooler.
+
+**Bottleneck relieved / created:** Relieves: sacrificial-fuse replacement, inrush and hot-plug stress, and unprogrammable trip points - one resistor sets 1-3 A-class limit and retry is automatic. Creates: continuous conduction loss (100 milliohm, 1.52 W max dissipation, thetaJA 82 C/W), a 30 V absolute-max ceiling far below automotive/load-dump rails, hiccup retry into a persistent short (average power bounded but load never latches off), and dependence on external 1 uF-class input/output capacitors for stability.
+
+**Governing numbers:** VIN 2.7-5.7 V operating, 30 V abs max IN/OUT; RDS(on) 100 milliohm typ; peak current up to 3 A; current limit 1.35/1.5/1.65 A at RLIM 500 kohm; OVP 5.415/5.7/5.985 V min/nom/max as printed, response 250 ns typ; soft-start 230 us typ; thermal shutdown 160 C typ; thetaJA 82 C/W, thetaJC 52 C/W; shutdown current 5 uA typ. Datasheet revised VL 02/27/26.
+
+**Sources:** LS0503EVD22L Protection IC Datasheet, Littelfuse, revised VL 02/27/26 (primary, read live).
+
+#### Trench SiC MOSFET half-bridge (MCR29P1200LB form)
+
+**Internal organisation:** Internal organisation, as published: two trench SiC MOSFET chips in half-bridge (top/bottom, T1/T2) in a compact top-side-cooled isolated SMPD (SMPD-B) ceramic-based package with separate driver source (Kelvin) pin, 2500 V AC RMS isolation for 1 minute, small chip-to-heatsink stray capacitance for reduced EMI (vendor claim). Each chip is a parallel array of vertical trench cells - gate in etched trenches, channel on trench sidewall, SiC drift region blocking 1200 V, intrinsic body diode freewheeling with 8 ns typ reverse recovery. Recommended gate drive 18 V on / 0 V off (features list 15-18 V on), absolute gate -4 to +21 V DC. Littelfuse publishes no cell pitch, trench geometry, gate-oxide thickness, epi doping or die size; those are unverifiable and not invented.
+
+**Trace:** Off chip holds up to 1200 V drain-source at VGS 0 V, leakage 1 uA typ / 80 uA max at 25 C. Turn on: Driver charges gate: QGS 23 nC typ, QGD 17 nC typ (800 V, 21 A test), td(on) 12 ns typ, rise 13 ns typ, Eon 237 uJ typ at 25 C. Conduct: RDS(on) 36 milliohm typ / 47 max at 25 C, 70 typ at 150 C, 80 typ at 175 C (21 A, 18 V); ID 43 A at 25 C case, 34 A at 80 C, 30 A at 100 C. Freewheel: Body diode carries reverse current, VSD 3.3 V typ at 21 A, trr 8 ns typ, Qrr 158 nC typ - or synchronous conduction via channel. Turn off: td(off) 29 ns typ, fall 10 ns typ, Eoff 87 uJ typ, Etot 324 uJ typ at 25 C (800 V, 21 A, Rg(ext) 3.3 ohm). Cool: Top-side cooling through ceramic isolation, Rth(j-c) 0.78 typ / 0.84 max K/W per MOSFET, Tvj to 175 C, package weight 8 g typ.
+
+**Bottleneck relieved / created:** Relieves: silicon switching loss and body-diode recovery at 800-1200 V, enabling higher frequency / smaller magnetics in EV charging, storage, drives and SMPS, with package isolation removing separate insulator assembly. Creates: gate-drive fragility (-4 V abs min, threshold 2.8-4.8 V spread), RDS(on) more than doubling by 175 C, high VSD body-diode drop if dead-time conduction is used, dv/dt EMI through package capacitance, and cost/supply exposure that the Dortmund fab and IXYS/Monolith lineage only partly mitigate.
+
+**Governing numbers:** VDSS 1200 V; RDS(on) 36/47 milliohm typ/max 25 C; ID25 43 A, IDM 86 A peak; Ciss 2350 pF (features), Coss 88 pF typ, Crss 6 pF typ at 800 V; gfs 18 S typ; Rg(int) 1 ohm typ; Eoss 28 uJ typ at 800 V; Ptot 193 W at 25 C case; isolation 2500 V AC 1 min. Datasheet revised AO.08/17/2026.
+
+**Sources:** MCR29P1200LB SiC MOSFET Datasheet, Littelfuse, revised AO.08/17/2026; 2026 SiC catalogue (primary, read live).
+
+**Down to the primitives (Level-3)**
+
+#### eFuse primitives
+
+Primitives named from the published block diagram; parameters only where the datasheet publishes them, otherwise role only.
+
+- Pass MOSFET switch: IN-OUT conduction element, 100 milliohm typ, peak 3 A; die size/process not published.
+
+- Current-sense element + sense amplifier: Continuously monitors switch current for limit loop; sense ratio/topology not published (KLIM 650 A*kohm external programming published).
+
+- Comparator (OVP): VIN vs 5.7 V nominal reference, 250 ns typ response, 330 mV hysteresis; offset/delay distribution not published.
+
+- Comparator/supervisor (UVLO): 2.48 V typ threshold, 180 mV hysteresis gates start-up; internal reference design not published.
+
+- Charge pump: Raises gate drive above VIN for low RDS(on); pump frequency/capacitors internal, not published.
+
+- Soft-start ramp / current source + capacitor: Fixed slew, 230 us typ ramp; internal ramp current/capacitance not published.
+
+- Hiccup timer / FSM controller: 60 us regulation window then off-wait-retry sequence (8 vs 10 ms disputed); counter/oscillator implementation not published.
+
+- Thermal sensor + discharge switch: 160 C typ shutdown, 40 C hysteresis; 80 ohm typ OUT discharge resistor at OVP; sensor type not published.
+
+No FIFO/crossbar/register-file primitives exist in this analogue protection IC; forcing digital vocabulary onto it would be invention.
+
+#### SiC half-bridge primitives
+
+Primitives in the power switch and package; cell-level parameters are not published by Littelfuse.
+
+- Trench MOS cell array: Parallel vertical cells set RDS(on) 36 milliohm typ and current 43 A; cell count/pitch not published.
+
+- Gate electrode + gate oxide: 18 V recommended on-drive, -4/+21 V abs max, threshold 2.8-4.8 V; oxide thickness not published.
+
+- SiC drift region (epi): Blocks 1200 V, dominates RDS(on) temperature rise to 80 milliohm typ at 175 C; doping/thickness not published.
+
+- Body diode (p-n junction): Freewheel path, VSD 3.3 V typ at 21 A, trr 8 ns typ, Qrr 158 nC typ.
+
+- Gate resistance network: Rg(int) 1 ohm typ at 1 MHz; external 3.3 ohm in switching tests; distributed gate mesh not published.
+
+- Kelvin source / driver source pin: Separate sense return removes common-source inductance from gate loop; package inductance not published.
+
+- Ceramic isolation substrate: 2500 V AC 1 min isolation, top-side cooling, Rth(j-c) 0.78/0.84 K/W typ/max; ceramic material/thickness not published in datasheet read.
+
+- Package terminals / creepage structure: SMPD-B half-bridge pinout, 8 g typ; creepage/clearance values not in text read, not invented.
+
+External gate driver (DESAT, UVLO, charge-pump bias) is a separate Littelfuse product family, not inside this module.
+
+**Down to the gates (Level-4)**
+
+#### eFuse down to gates/transistors
+
+Analogue/mixed-signal IC: decomposition stops at device physics for the pass/sense elements; textbook CMOS labelled external context only, no Littelfuse gate counts claimed.
+
+- Pass MOSFET (textbook-standard): Gate oxide over channel, source/drain junctions; on-resistance from channel + drift + package - specific structure unpublished, textbook construction only.
+
+- Comparator (textbook-standard): Differential pair + current-mirror load + output stage in generic CMOS/BiCMOS; Littelfuse topology unpublished.
+
+- Bandgap/reference Vref (textbook-standard): Generic PTAT/CTAT summing for thresholds; whether this die uses bandgap vs other reference is unpublished.
+
+- Charge pump (textbook-standard): Switched-capacitor stages with MOS switches and flying capacitors in generic form; stage count unpublished.
+
+- Timer/FSM (textbook-standard): Generic counter = D flip-flops (two latch stages, about 20-28 transistors per standard-cell DFF, textbook) or analogue RC timer; which is used is unpublished.
+
+- EN logic input (textbook-standard): Generic CMOS inverter/level shifter, NAND2 = 4 transistors textbook; input structure unpublished.
+
+- Thermal sensor (textbook-standard): Generic diode-connected transistor PTAT sensor; actual sensor unpublished.
+
+- Discharge switch (textbook-standard): MOS switch + 80 ohm resistor element (poly/diffusion generic); resistor type unpublished.
+
+No gate-level fact about this specific die is asserted; all cell constructions above are textbook-standard external context.
+
+#### SiC MOSFET down to gates/transistors
+
+Discrete wide-bandgap switch: no logic gates; decomposition stops at semiconductor device physics.
+
+- Trench gate (device physics): MOS capacitor on trench sidewall inverts p-body channel; oxide field limits gate to -4/+21 V abs max.
+
+- Channel + JFET region (device physics): Current constriction between adjacent p-bodies contributes RDS(on); geometry unpublished.
+
+- Drift region (device physics): Lightly doped SiC epi supports 1200 V depletion, sets breakdown vs on-resistance tradeoff; doping unpublished.
+
+- Body diode junction (device physics): p-body/n-drift p-n junction, minority-carrier recovery trr 8 ns typ - far faster than silicon PiN, still nonzero Qrr 158 nC typ.
+
+- Source/body contacts (device physics): Ohmic contacts and body tie suppress parasitic bipolar latch; contact metallurgy unpublished.
+
+- Gate oxide reliability (device physics): Threshold spread 2.8-4.8 V and 18 V drive reflect SiC/SiO2 interface traps - generic SiC physics, not a Littelfuse-specific published value.
+
+- Ceramic substrate (materials): Electrical isolation + thermal conduction in one layer; phonon transport, not gates - decomposition stops here.
+
+- External driver logic (textbook-standard): DESAT/UVLO comparators and soft-turn-off in separate driver ICs would decompose to textbook CMOS (NAND2 4T, DFF 20-28T); not part of this module, external context only.
+
+Transistor is the atom here in the literal sense: the product is two large transistors; below cell structure is device physics.
+
+**Key numbers**
+
+- Founded 1927 (Edward V. Sundt, per company history); Delaware incorporation 1991; NASDAQ: LFUS
+
+- FY2025 net sales USD 2,386.3M: Electronics 1,345.5 / Transportation 676.4 / Industrial 364.4 (10-K)
+
+- FY2025 net loss USD 71.7M after USD 301.2M non-cash goodwill impairment, Electronics-Semiconductor unit (secondary summaries of 10-K; see facts)
+
+- Employees about 17,000 at Dec 27, 2025 (10-K) vs approximately 16,000 associates in 2026 releases - disputed
+
+- R&D USD 106.9M in FY2025; backlog USD 1,070.9M at Dec 27, 2025 (10-K)
+
+- NANO2 708 fuse: 60-200 A, 14 kA interrupting at 80 VDC, tape-and-reel 500 (Jun 2026 release)
+
+- NSM20 MOV: 12 kA Imax 8/20 us, 6 kA In 15 pulses, 40 pulses 8 kV/4 kA, 250-420 VAC, AEC-Q200 (Dec 2026)
+
+- LS0503EVD22L eFuse: 2.7-5.7 V in, 30 V max, 100 milliohm RDS(on), OVP response 250 ns typ, DFN2x2-6L
+
+- MCR29P1200LB SiC half-bridge: 1200 V, 36 milliohm typ / 47 max, 43 A at 25 C case, trr 8 ns typ, SMPD
+
+- C&K 8500 toggle: IP67, up to 20 A at 277 VAC, 14 A at 36 VDC, 10,000 cycles (Dec 2026)
+
+- Dortmund 200 mm fab from Elmos, completed Dec 31, 2024, about EUR 94M (10-K)
+
+- Basler Electric completed Dec 11, 2025; 10-K consideration USD 350.3M net of cash acquired
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: protection as a ladder of substitutable technologies (melt, PTC, MOV, TVS, eFuse, protected SiC) under one qualification umbrella; surface-mount migration of kiloamp-class protection (708 fuse, NSM20 MOV) so AI-rack and EV boards can be fully automated; buying breadth (IXYS, C&K, Carling, Basler) then realigning sales from product silos to market-facing complete solutions. Limits and tradeoffs: FY2025 net loss and USD 301.2M Electronics-Semiconductor goodwill impairment show the IXYS/Dortmund power-semiconductor bet has not yet earned its purchase price; R&D at USD 106.9M is modest against Infineon/onsemi/ST scale named as competitors; catalogue breadth spreads engineering thin across fuses to grid relays; eFuse form read here is 30 V-max consumer-class, not automotive load-dump; SiC RDS(on) doubles hot and gate window is narrow. Lineage: Sundt fast-acting meter fuse (1927, company history) to automotive blade-fuse standardisation claims, Hamlin sensing, TE circuit-protection and onsemi TVS/IGBT lines (2016, secondary), IXYS + Monolith SiC (2018), C&K/Carling switching (2021-22), Western Automation (2023), Dortmund fab (2024), Basler (2025); influenced by and competing with Eaton, Bourns, TDK, onsemi, Infineon, ST, Semtech and Vishay per 10-K competition list. One-line summary: Littelfuse is the protection-and-power-control catalogue - every way to interrupt, clamp, switch and sense electrical energy, from a melting element to a trench SiC half-bridge.
+
+**Honesty / disputes**
+
+Honesty/disputes: employee count 17,000 (10-K, Dec 27 2025) vs approximately 16,000 associates in June/December 2026 releases - both kept, neither smoothed. eFuse hiccup wait is 8 ms in the Detailed Description and 10 ms in Programmable Over-Current Protection of the same datasheet revision - disputed, entry flags both. 8500 release Additional Details description erroneously describes AK-FB/AK-A TVS diodes, and published dates sit one day before datelines on 708/NSM20/8500 releases - metadata treated as unreliable. Basler consideration USD 350.3M net of cash in 10-K vs USD 361.7M purchase price / USD 352.0M net in later 10-Q summaries - definitions differ, flagged. Market-leader, industry-first, broadest and ultra-high wording is vendor claim recorded disputed, not independently verified. Unverifiable and omitted: eFuse die process/topologies, SiC cell pitch/oxide/epi, fuse element alloy/geometry, MOV grain structure, exact market shares. FY2025 impairment/loss figures beyond segment sales come from secondary summaries of the 10-K and are labelled as such in fact records.
+
+**Fact records**
+
+89 fact records appended to fact-records.json in the same run ({'disputed': 14, 'verified': 68, 'unverifiable': 6, 'corrected': 1}); primary sources read live; exact quotes only, vendor claims disputed, unverifiable omitted/labelled.
+
+### Semikron Danfoss — Power Modules, IPMs and Stacks (SEMIKRON founded 1951; merged 2022; Danfoss 100% owner 2026)
+
+**Added: 2026-12-30**
+
+**What it is / why it matters**
+
+Semikron Danfoss is the power-module platform formed on August 22, 2022 by merging SEMIKRON (family-owned, founded 1951, headquartered in Nuremberg, Germany; more than 3,000 staff in 24 subsidiaries at announcement) with Danfoss Silicon Power (established in Schleswig-Holstein in 1998 with around 20 employees, based in Flensburg), initially a joint business majority-owned by Danfoss. In March 2026 Danfoss acquired the remaining shares, moving from 62% to 100% ownership, and said it intends to divest the electric-passenger-car power-module business as non-core; from August 1, 2026 the business unit was renamed Danfoss Power Electronics under Kern Jain, with the Semikron Danfoss brand retained for products. Around 4,000 employees and annual sales over EUR 1 billion were reported in 2024 (the company page still says more than 3,500 people - both kept, see disputes). The catalogue is not a chip but the packaging layer every high-power converter is built from: IGBT, SiC MOSFET, diode and thyristor power modules (SEMIPACK, SEMITOP E, SEMiX, SEMITRANS Classic/3/10/20, MiniSKiiP), intelligent power modules with integrated gate drivers and cooling (SKiiP 4 up to 3600 A / 2 MW class, SKiiP 7), SKYPER gate drivers, ready-to-use power electronic stacks, SKAI vehicle converters, discrete diodes/thyristors, and bare rectifier/thyristor/CAL freewheeling-diode dies. SEMIKRON's medium-output range was described at merger as approx. 2 kW up to 10 MW. Two signature mechanisms anchor the entry: the SEMITRANS 20 high-power half-bridge (1700 V IGBT 900/1200 A traction versions; 2000 V SiC 1700 A / 1 milliohm industry version with ROHM 2 kV SiC MOSFETs in SMA's Sunny Central FLEX for 1500 VDC solar/storage; June 2026 joint standard package with Mitsubishi Electric integrating a complete 3-level T-type circuit for IGBT/SiC up to 3.3 kV), and the SKiiP 4 IPM, where sintered, baseplate-free pressure-contact power dies, a digital isolated gate driver with CAN interface, and air/water/high-performance cooling are sold as one tested inverter phase-leg. Leadership, first and best wording is vendor claim, recorded disputed.
+
+Why it matters: every architecture in this zoo that moves real power - wind and solar converters, traction inverters, industrial drives, UPS, EV chargers, data-centre power - bottoms out in a power module, and Semikron Danfoss is the reference catalogue for that layer, including the packaging physics (sintering, pressure contact, stray inductance, thermal cycling) that decides whether a die's datasheet survives contact with a heatsink. Category SoC Platform follows the Vishay/Littelfuse component-platform precedent: this is a module-platform vendor, not a single chip architecture, and the entry says so. The 2026 ownership and renaming changes make the entry current: Danfoss 100% owner, passenger-car modules slated for divestment, business unit renamed Danfoss Power Electronics with the brand retained.
+
+**Building blocks**
+
+- Standard power modules (SEMIPACK / SEMITOP E / SEMiX / SEMITRANS): Isolated half-bridge, sixpack, rectifier and 3-level modules from SEMITOP E (10-300 A class) through SEMITRANS 10 (1200/1700/2300 V IGBT, 450-1800 A) to SEMITRANS 20 (1700 V IGBT 900/1200 A traction, 2000 V SiC 1700 A); mechanical, thermal and electrical interface between die and converter.
+
+- Intelligent power modules (MiniSKiiP, SKiiP 4/7): Power dies plus integrated digital gate driver, sensing and cooler as one tested unit: MiniSKiiP 0.4-110 kW solder-free spring-contact modules; SKiiP 4 half-bridges to 3600 A / 2 MW class with CAN-configurable driver; SKiiP 7 150 kW-2.4 MW sixpack/half-bridge.
+
+- Gate drivers (SKYPER cores and plug-and-play boards): Two-channel ASIC-based drivers for modules up to 1700 V and 1500 V continuous DC bus in brochure wording, 8-35 A peak per channel, reinforced insulation for signal and power, isolated DC-link voltage/temperature signals, over-voltage and over-temperature lockout.
+
+- Stacks and SKAI converters: Cabinet-ready power electronic stacks (rectifier/IGBT/SiC, 380-690 VAC classes in UPS material, SKiiPRACK) and SKAI converters for on-/off-highway vehicles, marine and material handling, shortening customer development and supply chain.
+
+- Discretes and bare dies: Axial, stud and capsule/disc diodes and thyristors from PCB designs to megawatt-class converters; mesa-terminated rectifier/thyristor chips and CAL (Controlled Axial Lifetime) freewheeling diodes fabricated in-house to pair with latest-generation IGBTs.
+
+- Die attach and interconnect (sintering, pressure contact, press-fit): Silver single-/double-sided sintering replacing solder under (and over) the die, Direct Pressed Die compliant pressure element in eMPack, AlCu wire bonds, SEMiX press-fit pins, MiniSKiiP spring contacts, pre-applied thermal interface material - the reliability layer.
+
+- Substrate, baseplate and cooling: DBC ceramic isolation substrates, Si3N4 substrate with AlSiC baseplate in SEMITRANS 20 Traction, copper baseplates, pin-fin inserts, air/water/custom heatsinks, HPC high-performance cooling and Danfoss ShowerPower direct-liquid-cooling heritage.
+
+- Multi-source chip strategy and application engineering: IGBT/SiC dies sourced from multiple suppliers (Infineon multi-year electromobility agreement, ROHM SiC/IGBT collaboration, Mitsubishi Electric package standardisation) plus in-house bipolar dies, simulation, lifetime and thermal design support - chip independence as a feature.
+
+**The piece that makes it special**
+
+The piece that makes it special is that the product is the interface, not the transistor. A power die alone is unusable at kilovolt/kiloampere scale: it needs electrical isolation that still conducts heat, a commutation loop with nanohenry-class stray inductance so switching overshoot stays inside the voltage rating, a die attach that survives tens of thousands of thermal cycles, and a gate driver that can turn it off safely into a short circuit. Semikron Danfoss sells exactly those interfaces, characterised together - sintered die attach with a silver melting point around 961 C instead of solder, pressure-contact baseplate-free constructions, pre-applied TIM, integrated drivers with isolated sensing, and standard footprints (SEMITRANS 20, LV100-compatible 3-level package) that let customers second-source the whole phase-leg. Chip independence follows: because the value is packaging, the same housing can carry Infineon, ROHM or other dies as the silicon-to-SiC transition proceeds.
+
+**The architecture**
+
+The architecture is a thermal-electrical sandwich with a control layer on top. Power dies (IGBT/SiC MOSFET switches plus antiparallel CAL or SiC diodes) are sintered or soldered to a ceramic DBC substrate that isolates kilovolts while conducting heat; top-side connections are wire bonds, flex layers or pressure contacts chosen to minimise commutation-loop inductance; the substrate sits on a baseplate or directly on a cooler through pre-applied TIM; main terminals bring DC-link and AC phase currents out with a layout optimised so paralleled dies share current. Around that sandwich sit the gate driver (isolated, with desaturation/short-circuit, undervoltage, over-temperature and DC-link monitoring), temperature/current sensing, and - at IPM and stack level - the cooler, busbar interface and cabinet mechanics. Topologies scale by replication: half-bridge phase-legs parallel for current, sixpacks make three-phase inverters, 3-level NPC/TNPC/T-type legs halve device voltage stress for 1500 VDC links, and stacks parallel whole legs into megawatt converters. The clever idea is selling the reliability-critical interfaces - die attach, isolation, cooling, gate drive - as one characterised, 100%-tested unit instead of leaving them to each converter designer.
+
+**How work flows through it**
+
+- Source the dies: IGBT, SiC MOSFET, CAL diode and thyristor dies are fabricated in-house (bipolar line) or bought multi-source; dies are tested and binned before module assembly - exact die counts per module are not published in sources read.
+
+- Attach and interconnect: Dies are silver-sintered (or soldered in cost-optimised families) to DBC substrates; top side is AlCu wire bonds, sintered flex layer or pressure contacts; substrates are mounted to baseplate/cooler with pre-applied TIM.
+
+- Isolate and terminate: Ceramic substrate and moulding provide kilovolt isolation (2500 V AC class in MiniSKiiP datasheet examples; 4300 V DC in SKiiP 4 example); main terminals, press-fit pins or spring contacts bring power and gate signals out.
+
+- Drive and protect: SKYPER or integrated SKiiP driver charges/discharges gates with stabilised positive/negative voltages, watches desaturation/short-circuit, undervoltage, DC-link voltage and temperature, and reports faults over isolated digital links or CAN.
+
+- Switch the phase-leg: Half-bridge or 3-level leg commutates DC-link current between switch and antiparallel diode thousands of times per second (SKiiP 4 example fsw 5 kHz max); low stray inductance bounds overshoot, paralleled dies share current by symmetric layout.
+
+- Remove the heat, prove the lifetime: Losses flow die-sinter-DBC-baseplate-TIM-heatsink to air or water; HPC/ShowerPower cooling raises output; power/thermal cycling qualification (e.g. SKiM 93 temperature-cycle graphs) substantiates lifetime claims, which remain vendor claims.
+
+**Inside the signature blocks (Level-2)**
+
+#### SEMITRANS 20 high-power half-bridge and the 2026 3-level standard package
+
+**Internal organisation:** A standard-footprint high-power module: paralleled IGBT or SiC MOSFET dies with antiparallel diodes sintered to ceramic substrates on a baseplate (Si3N4 substrate and AlSiC baseplate in the Traction version, with sintered chips and AlCu wire bonds), main power terminals laid out for low parasitic inductance and simple busbars, auxiliary gate/sense terminals, and pre-applied TIM options. Ratings in brochures: 1700 V IGBT 900 A and 1200 A (traction, from 500 kW), 1200/1700 V IGBT 1200-1800 A (UPS), 2000 V SiC 1700 A / 1 milliohm industry version; ROHM 2 kV SiC version targets 1500 VDC solar/storage links in SMA Sunny Central FLEX. The June 8, 2026 joint development with Mitsubishi Electric reuses the SEMITRANS 20 footprint (compatible with Mitsubishi LV100-type terminal layout/function) to integrate a complete 3-level T-type circuit - outer and inner switches plus clamping path in one module - for IGBT and SiC up to 3.3 kV, with three additional AUX control terminals. Internal die count, substrate stack thicknesses and stray-inductance value for SEMITRANS 20 are not published in sources read; eMPack's 2.5 nH figure must not be transferred to it.
+
+**Trace:** 1500 VDC link (solar/storage case) sits across the half-bridge or 3-level leg; 2000 V SiC devices hold off link plus switching overshoot with margin the 2 kV class is chosen for. Gate command: External driver (SKYPER class or customer driver) drives auxiliary gate terminals; three extra AUX terminals in the 3-level standard simplify drive circuitry for the additional inner switches. Turn-on commutation: Switch turns on, current commutates from antiparallel diode of the opposing device; low-inductance terminal layout limits L di/dt overshoot and diode reverse-recovery stress. Conduction: Load current flows through paralleled dies; on-state loss is VCE(sat) or RDS(on) driven (1 milliohm class for the 2000 V SiC industry version), heat crosses sinter-DBC-baseplate-TIM to the cooler. Turn-off / freewheel: Gate discharges, current transfers back to the diode; in 3-level T-type operation the output can also clamp to the DC-link midpoint, halving voltage steps and filter burden versus 2-level. Parallel and scale: Modules parallel for higher current or stack into multi-megawatt converters; standardised pinout lets the same inverter design accept Semikron Danfoss or Mitsubishi Electric modules, diversifying supply.
+
+**Bottleneck relieved / created:** Relieves: the converter designer's hardest interfaces - isolation, thermal path, commutation inductance and second-sourcing - by standardising them in one characterised footprint, and enables 1500 VDC 2-level or 3-level topologies without series-stacked devices. Creates: dependence on the standard footprint's terminal geometry and cooling interface, paralleling/current-sharing burden at kiloampere scale, and gate-drive design still external for standard modules (unlike SKiiP).
+
+**Governing numbers:** 1700 V / 900 A and 1200 A IGBT traction; 2000 V SiC 1700 A / 1 milliohm; 3-level standard up to 3.3 kV IGBT/SiC with three additional AUX terminals (2026); SEMITRANS 10 sibling 1200/1700/2300 V, 450-1800 A, up to 1.5 MW without paralleling in 2300 V wind wording. Die counts, Rth and stray inductance for SEMITRANS 20 not published in sources read.
+
+**Sources:** Semikron Danfoss Mitsubishi standard-package release Jun 8, 2026; SMA/ROHM 2 kV SiC release; traction/UPS/wind brochures (assets.danfoss.com).
+
+#### SKiiP 4 intelligent power module (IPM) phase-leg
+
+**Internal organisation:** Baseplate-free pressure-contact power section (sintered dies on DBC, pressed to the cooler - SKiM/SKiiP technology lineage), integrated digital gate driver with safe isolation for switching signals and parameter measurements, CAN interface for configuration and application-parameter readback, temperature/DC-link sensing, and flexible air, water, custom or HPC cooling (HPC claimed about 25% more output than standard water cooling; double-sided HPC option). Family ratings: 1200/1700 V IGBT 500-3600 A, 2000 V SiC 1200-2400 A, up to 2 MW. Worked example from a 2015 datasheet (SKiiP 3614 GB12E4-6DUW, hosted by a distributor): 1200 V, ICnom 3600 A, operating DC link 900 V, isolation 4300 V DC, driver supply 19.2-28.8 V, fsw 5 kHz, dv/dt secondary-to-primary 75 kV/us, VCE(sat) typ 2.01 V at 3600 A/25 C and 2.49 V at 150 C, Eon+Eoff 1405 mJ at 600 V/3600 A/150 C, Rth(j-s) 0.0106 K/W per IGBT switch, DC overvoltage trip 950/980/1010 V configurable via CAN. Current-generation internals (ASIC vs FPGA driver logic, sensor types) are not fully published; older SKiiP 4 coverage describes FPGA-based digital logic and two driver boards - labelled historical, not asserted for current parts.
+
+**Trace:** Controller sets SKiiP 4 configuration parameters and reads application parameters over the CAN interface; driver supply 24 V nominal class (19.2-28.8 V in example). Command isolation: Switching commands cross reinforced isolation digitally; driver guarantees safe isolation for both switching signals and parameter measurements in vendor wording. Gate drive: Driver charges paralleled IGBT/SiC gates with stabilised rails, short-pulse suppression and undervoltage monitoring on primary and secondary sides (historical SKiiP 4 description). Conduct kiloamperes: Phase-leg carries up to 3600 A nominal in the example; conduction loss at VCE(sat) about 2.0-2.5 V is kilowatts, removed through pressure-contact DBC to water/HPC cooler at Rth(j-s) 0.0106 K/W per switch. Protect: Short-circuit monitoring and DC-link overvoltage trip (about 980 V typ in example, CAN-deactivatable) shut the leg down and report the fault instead of letting the dies absorb the fault energy. Report and cool: Temperature and DC-link signals return over the isolated interface/CAN for derating and lifetime management; HPC cooling raises continuous output about 25% over standard water cooling per vendor claim.
+
+**Bottleneck relieved / created:** Relieves: gate-driver design, isolation, sensing, cooling integration and paralleling - the customer buys a tested phase-leg, not a bag of dies. Creates: vendor lock-in to the IPM footprint/driver protocol, higher unit cost than a bare module, and a single integrated unit whose driver electronics share the thermal/mechanical environment of kiloampere switching.
+
+**Governing numbers:** Family 500-3600 A IGBT (1200/1700 V), 1200-2400 A SiC (2000 V), up to 2 MW; example datasheet 3600 A, 900 V operating link, 4300 V isolation, 5 kHz, 75 kV/us, Rth(j-s) 0.0106 K/W, Eon+Eoff 1405 mJ at 600 V. HPC +25% output is a vendor claim.
+
+**Sources:** UPS/wind/traction brochures; SKiiP 3614 GB12E4-6DUW datasheet Rev. 1.0 2015 via distributor; products page IPM description.
+
+**Down to the primitives (Level-3)**
+
+#### SEMITRANS 20 half-bridge / 3-level leg primitives
+
+Decomposition of the standard module into circuit and packaging primitives. Parameters are given only where brochures/releases publish them; die counts and internal geometry are not published in sources read.
+
+- Paralleled switch dies (IGBT or SiC MOSFET): Current-carrying switches of the leg; 1700 V/900-1200 A IGBT or 2000 V/1700 A SiC module ratings, die count not published.
+
+- Antiparallel freewheeling diodes (CAL / SiC): Carry inductive load current during dead time and freewheeling; CAL diodes are the in-house pairing for silicon IGBTs.
+
+- Silver sinter die-attach layer: Replaces solder under dies in SEMITRANS 20; melting point about 961 C class for silver versus solder, power-cycling lifetime primitive.
+
+- DBC ceramic isolation substrate (Si3N4 in Traction): Kilovolt electrical isolation with heat conduction; silicon-nitride substrate specified for SEMITRANS 20 Traction.
+
+- AlSiC / copper baseplate: Spreads heat to the cooler and provides the mounting interface; AlSiC specified in Traction version for thermal-expansion matching.
+
+- AlCu wire bonds / top-side interconnect: Gate and emitter/source connections; AlCu bonds named in Traction material, chosen for cycling robustness over pure aluminium.
+
+- Main terminal layout (low-inductance busbar interface): Terminal placement optimised to reduce parasitic inductance and simplify inverter busbars; numeric inductance not published for this family.
+
+- Auxiliary gate/sense terminals (plus three AUX in 3-level standard): Separate gate-drive and sensing connections, Kelvin-style separation in principle; three additional AUX terminals added for 3-level drive flexibility.
+
+Primitive parameters beyond module ratings (die count, bond count, substrate thickness, stray inductance, Rth) are not published in sources read and are not invented here.
+
+#### SKiiP 4 IPM primitives
+
+Decomposition of the intelligent phase-leg into power, drive, sensing and cooling primitives, using family brochure ratings and the 2015 example datasheet where labelled.
+
+- Pressure-contact power section (baseplate-free): Sintered dies on DBC pressed directly to cooler; removes baseplate solder layer, the historical thermal-cycling weak point.
+
+- Digital isolated gate driver: Reinforced isolation for commands and measurements; 75 kV/us dv/dt secondary-to-primary in example datasheet.
+
+- CAN configuration/monitoring interface: Sets configuration parameters (e.g. DC overvoltage trip) and reads application parameters without opening the converter.
+
+- Protection comparators and lockouts: Short-circuit monitoring, undervoltage primary/secondary, short-pulse suppression, DC-link overvoltage trip about 980 V typ in example.
+
+- Temperature and DC-link sensors: Isolated analogue signals for derating, lockout and lifetime estimation; sensor type/count not published in sources read.
+
+- Gate-drive power stage: Charges kiloampere-class paralleled gates; driver supply 19.2-28.8 V, bias current 430 mA at 24 V idle in example, scaling with fsw and load current.
+
+- HPC / water / air cooler interface: High-performance cooling claimed about 25% more output than standard water cooling; double-sided HPC option for power density.
+
+- Paralleled half-bridge replication: Legs replicate/parallel to 3600 A family maximum and multi-megawatt stacks; current sharing by symmetric layout and matched driver timing.
+
+Driver ASIC/FPGA internals, sensor types and current-generation protection thresholds are not published in sources read; 2015 example values are labelled as such.
+
+**Down to the gates (Level-4)**
+
+#### SEMITRANS 20 - down to devices, not gates
+
+A power module is not gate-decomposable in the logic sense: its switches are vertical power devices whose behaviour is device physics, and its reliability lives in materials interfaces. Decomposition stops at the device and interface level, stated plainly.
+
+- IGBT cell (textbook-standard): MOS gate over a p-body/n-drift structure with p+ collector injecting minority carriers; conductivity modulation gives low VCE(sat) at kiloampere scale, tail current at turn-off. Generic construction, not a claim about a specific sourced die.
+
+- SiC MOSFET cell (textbook-standard): Planar/trench MOS channel in wide-bandgap drift region; unipolar conduction, RDS(on) milliohm class at module level here, body diode or external Schottky freewheeling. Generic construction.
+
+- CAL diode structure: Controlled Axial Lifetime freewheeling diode: lifetime profiling for soft reverse recovery paired to IGBT switching; exact profile not published.
+
+- Silver sinter joint microstructure: Sintered silver particle network, low porosity, melting about 961 C; creep/fatigue behaviour, not transistor gates, sets cycling life.
+
+- DBC substrate stack: Copper-ceramic-copper direct-bonded stack (Si3N4 ceramic in Traction); isolation and thermal spreading, CTE mismatch is the failure driver.
+
+- Wire-bond heel and interface: AlCu bond wires; heel cracking and lift-off under thermal cycling are classic wear-out modes the sinter/pressure technologies attack.
+
+- Gate oxide and threshold (device level): Gate charge, threshold and oxide reliability govern driver sizing; per-die gate charge for SEMITRANS 20 dies not published in sources read.
+
+- Package creepage/clearance and moulding: Kilovolt isolation geometry in housing and gel/mould compound; partial-discharge limits, not logic levels, bound the design.
+
+No NAND/NOR decomposition applies to the power path; textbook device descriptions are labelled generic and are not chip facts. Driver ASIC gate-level internals are not published.
+
+#### SKiiP 4 IPM - driver logic vs power devices
+
+Only the driver/control portion is logic at all, and its gate-level design is not published; the power section stops at device physics like the standard module.
+
+- Driver ASIC / digital logic (unpublished internals): Historical SKiiP 4 coverage describes FPGA-based pulse logic evaluated differentially; current ASIC gate count, process and architecture not published - not invented.
+
+- Isolation barrier (reinforced): Capacitive/magnetic/optical-class reinforced isolation for signals and power in SKYPER/SKiiP drivers; exact barrier technology per product not stated in sources read.
+
+- Gate-drive output stage (textbook-standard): Complementary MOSFET totem-pole charging gate capacitance at ampere-class peak currents; SKYPER family 8-35 A peak per channel in brochure wording.
+
+- Desaturation / short-circuit comparator (textbook-standard): Comparator watching VCE(sat) rise under short circuit with blanking timer, then soft turn-off; thresholds for current SKiiP 4 not published in sources read.
+
+- CAN controller and transceiver (textbook-standard): Standard CAN protocol logic plus differential transceiver for configuration/monitoring; bit rate not published in sources read.
+
+- ADC / sensing front-end (textbook-standard): Temperature and DC-link measurement chain behind the isolated interface; resolution and sample rate not published.
+
+- Power dies (device level): IGBT4/CAL4-class devices in the 2015 example with Tjmax 175 C; current dies multi-sourced, cell design is the die vendor's, not published here.
+
+- Pressure-contact interface: Spring/pressure system maintaining thermal and electrical contact force over life; contact resistance and force values not published in sources read.
+
+Gate-level decomposition of the driver ASIC would be invention; textbook-standard blocks are labelled as such, per GOAL.md Level-4 rule.
+
+**Key numbers**
+
+- SEMIKRON founded 1951, Nuremberg; Danfoss Silicon Power established 1998, Flensburg (about 20 employees then)
+
+- Merger announced Mar 29, 2022; business started Aug 22, 2022; more than 3,500 specialists at formation
+
+- Danfoss ownership 62% to 100% announced Mar 9, 2026; electric-passenger-car module business intended for divestment
+
+- Business unit renamed Danfoss Power Electronics Aug 1, 2026 (Kern Jain president); Semikron Danfoss brand retained for products
+
+- Around 4,000 employees and annual sales over EUR 1 billion (2024 release) vs more than 3,500 people on company page - disputed
+
+- Production sites: Germany, Slovakia, United States, Italy, China, India, France, Brazil (company page)
+
+- SEMITRANS 20: 1700 V IGBT 900/1200 A traction; 2000 V SiC 1700 A / 1 milliohm industry version (brochures)
+
+- June 8, 2026: joint SEMITRANS 20 / Mitsubishi LV100 standard package, integrated 3-level T-type, IGBT/SiC up to 3.3 kV, three AUX terminals
+
+- SKiiP 4 IPM: 1200/1700 V IGBT 500-3600 A, 2000 V SiC 1200-2400 A, up to 2 MW, HPC cooling about 25% more output (vendor claim)
+
+- SKiiP 3614 GB12E4-6DUW datasheet (2015): 1200 V, ICnom 3600 A, VCE(sat) typ 2.01 V at 3600 A/25 C, Rth(j-s) 0.0106 K/W per switch
+
+- eMPack/DCM automotive platforms: 750/1200 V, up to 900 ARMS, 100-750 kW inverter range, eMPack stray inductance 2.5 nH incl. terminals (brochure)
+
+- First electrically isolated power module in 1975 (SEMIPACK) - vendor claim, disputed; pre-applied TIM, more than 30 million pre-printed modules - vendor claim
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) the isolated power module itself - SEMIPACK 1975 in vendor history - turning dies into a standard, mountable, second-sourceable building block; (2) solder-free reliability engineering: silver sintering, pressure contact, Direct Pressed Die and pre-applied TIM attacking the interfaces that actually wear out; (3) integration upward from module to IPM to stack/converter, absorbing driver, sensing and cooling; (4) chip independence and package standardisation (multi-source dies, SEMITRANS 20/LV100 3-level standard) as supply-chain architecture. Limits and tradeoffs: packaging excellence cannot repeal die physics - conduction/switching loss, cosmic-ray failure rates at high voltage and thermal resistance still bound designs; standard footprints constrain busbar/cooler design; IPM integration trades unit cost and vendor lock-in for design effort; the passenger-car automotive business that motivated eMPack/DCM investment was declared non-core in 2026 with divestment intended, so that platform's future ownership is open; sales/employee figures are release-grade, not audited segment reporting, because the business sits inside Danfoss. Lineage: SEMIKRON (1951, Nuremberg) plus Danfoss Silicon Power (1998, Flensburg, ShowerPower cooling, custom modules) merged 2022; Danfoss majority then 100% owner 2026; business unit renamed Danfoss Power Electronics August 2026 with brand retained. It competes with Infineon, Mitsubishi Electric, Fuji Electric, Hitachi Energy, onsemi and Wolfspeed module lines, and partners with some of the same firms for dies and standards - coopetition is the industry structure.
+
+**Honesty / disputes**
+
+Honesty/disputes: global technology leader, ultimate partner, market leader, best-in-industry, first isolated module 1975, first pre-applied TIM and more than 30 million pre-printed modules, HPC +25% output, SKiM 93 about 20 C lower junction temperature than typical OEM stacks, unmatched service and more than 90 years combined expertise are vendor claims recorded disputed, not asserted. Employee/sales figures conflict across official pages (more than 3,500 people on the current company page and SMA release boilerplate versus around 4,000 employees and over EUR 1 billion sales in the 2024 Dorfner release) - both kept. Family-owned wording on current pages is stale after Danfoss reached 100% ownership in March 2026. Ownership before 2026 is given as 62% Danfoss in the 2026 release; a secondary source said 61%/39% - the primary 62% is used and the secondary figure recorded disputed. SKiiP 4 worked numbers come from a 2015 datasheet via a distributor, labelled historical; current-generation driver internals, die counts, SEMITRANS 20 stray inductance/Rth, exact market share and divestment outcome/price are unverifiable from sources read and are not asserted.
+
+**Fact records**
+
+83 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 65, 'unverifiable': 5, 'corrected': 1}); primary sources read live; vendor leadership/first claims disputed; employee figures conflict kept.
+
+### TDK — Ferrite, Multilayer Passives, TMR Sensors and Batteries (founded 1935; FY March 2026 net sales JPY 2,504.8 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+TDK Corporation is the materials-first electronic-components platform founded on December 7, 1935 in Tokyo as Tokyo Denki Kagaku Kogyo K.K. by Kenzo Saito to industrialize ferrite, the oxide magnetic material invented by Dr. Yogoro Kato and Dr. Takeshi Takei; ferrite cores were commercialized in 1937 and the company name became TDK Corporation in 1983. In FY March 2026 (April 2025-March 2026) TDK reported record consolidated net sales of JPY 2,504.8 billion, operating profit JPY 272.4 billion and net profit attributable to owners of parent JPY 195.7 billion, with 106,545 employees and more than 250 factories, R&D and sales offices in more than 30 countries and regions. The catalogue is not a single chip architecture but the component layer under almost every architecture in this zoo, in four reporting segments: Passive Components (JPY 593.2 billion in FY March 2026: ceramic, aluminium electrolytic and film capacitors, inductive devices, high-frequency components, piezoelectric products and circuit protection, including the EPCOS heritage from 2008); Sensor Application Products (JPY 224.6 billion: temperature/pressure, magnetic including TMR, and MEMS sensors under TDK, InvenSense, Micronas, Chirp and Tronics brands); Magnetic Application Products (JPY 262.9 billion: HDD magnetic heads and suspension assemblies for nearline data-centre drives, plus ferrite and neodymium magnets); and Energy Application Products (JPY 1,370.3 billion, over half of sales: ATL lithium-ion rechargeable batteries and TDK-Lambda power supplies). Two signature mechanisms anchor the entry: fine multilayering, the co-sintered ceramic stack that turned capacitors (MLCCs from 1971) and then inductors (multilayer inductors mass-produced in 1980, a coil built by stacking printed half-patterns instead of winding wire) into surface-mount chips, and later into the CeraCharge solid-state SMD battery; and thin-film magnetoresistance, from the 1987 thin-film HDD head through AMR/GMR to TMR elements (1-2 nm tunnel barrier, about 100% MR ratio in TDK's comparison), repurposed from 2009 into TMR angle/current sensors mass-produced from 2014. World-first, largest-share and leadership wording is vendor claim, recorded disputed.
+
+Why it matters: every SoC in this zoo is surrounded by TDK-class parts whether the designer notices or not - MLCCs on every power rail, inductors in every converter, ferrite in every EMI filter, TMR/Hall/MEMS sensors at every motor and hinge, and a lithium-ion cell behind the whole product. TDK is the reference case for materials science as architecture: the same ceramic multilayer process makes a capacitor, an inductor, an EMC filter and a solid-state battery, and the same thin-film magnetoresistance stack reads a hard-disk bit and measures a steering angle. Category SoC Platform follows the Vishay/Littelfuse/Semikron Danfoss component-platform precedent: this is a component-platform vendor, not a single chip, and the entry says so. The FY March 2026 record results, with AI data-centre demand lifting ceramic/film capacitors and nearline HDD heads while smartphone batteries still supply over half of sales, make the entry current.
+
+**Building blocks**
+
+- Ceramic capacitors / MLCCs: Co-sintered dielectric/electrode stacks for decoupling, smoothing and EMI suppression, from 0603 automotive X7R (6.3-50 V) to MEGACAP metal-frame stacks to 150 uF/1000 V; ceramic capacitor sales to automotive and industrial/AI data-centre markets drove FY March 2026 passive growth despite lower average selling prices.
+
+- Inductive devices and ferrite cores: The founding ferrite material in cores, transformers, EMC components and multilayer chip inductors (1980, coil as stacked printed half-patterns in ferrite); MLD2012 example 0.47 uH at 1200 mA in 2.0 x 1.25 x 0.5 mm.
+
+- Aluminium electrolytic / film capacitors, piezo, protection: Bulk energy storage and filtering for industrial, renewable and AI-server power (hybrid polymer axial 390-2100 uF, ESR typically 2-3.52 mohm, -40 to +150 C in TDK Electronics material), piezoelectric products and circuit-protection components, EPCOS heritage since 2008.
+
+- Sensors (temperature/pressure, magnetic, MEMS): Piezoresistive pressure and temperature sensors, Hall and TMR magnetic sensors, MEMS microphones and inertial/motion sensors; brands TDK, InvenSense, Micronas, Chirp, Tronics, with ICsense ASIC design; JPY 224.6 billion FY March 2026.
+
+- HDD magnetic heads and suspensions: Thin-film (1987), GMR (1998), TMR (developed 1999) and perpendicular (2005) recording heads plus Hutchinson suspension assemblies; nearline data-centre HDD demand lifted head sales about 14% and suspensions about 35% in FY March 2026.
+
+- Magnets: Ferrite magnets since 1960, neodymium magnets and heavy-rare-earth-free/dysprosium-free development for automotive and industrial motors; magnet sales rose in FY March 2026 but the business remained loss-narrowing, not yet profitable, in briefing wording.
+
+- Rechargeable batteries (ATL + CeraCharge): ATL lithium-ion polymer cells for smartphones and medium-capacity industrial uses - the profit engine, Energy segment JPY 246.7 billion operating profit FY March 2026 - plus CeraCharge solid-state SMD ceramic batteries (100 uAh, 1.5 V) from the MLCC multilayer process.
+
+- Power supplies (TDK-Lambda): AC-DC switching, programmable and DC-DC supplies and xEV automotive supplies; switching supplies since 1974, Lambda Power Group joined 2005; gradual industrial recovery in FY March 2026.
+
+**The piece that makes it special**
+
+The piece that makes it special is process reuse across physics. TDK was founded to industrialize one material, ferrite, and spent ninety years turning materials/process platforms into component families: fine multilayering co-sinters printed electrodes with dielectric ceramic to make MLCCs, with ferrite to make a coil without winding, with composite stacks to make EMC filters and varistors, and with solid ceramic electrolyte to make the CeraCharge battery - a battery manufactured like a capacitor. In parallel, thin-film magnetoresistance moved from HDD read heads (AMR to GMR to TMR) into angle and current sensors when the Asama Techno Factory deliberately repurposed its head processes from 2009, reaching mass production in 2014. Acquisitions (EPCOS passives, ATL batteries, Lambda supplies, InvenSense/Micronas/Tronics sensors, SAE/Headway/Hutchinson head chain) were layered onto those platforms rather than replacing them. The result is a vendor whose moat is not a circuit topology but powder, paste, printing, sintering and thin-film yield at billions-of-units scale - the layer every chip architecture silently depends on.
+
+**The architecture**
+
+The architecture is a materials stack with three process platforms. First, ceramic multilayering: alternating printed electrode patterns and ceramic dielectric/ferrite sheets are stacked, laminated and co-sintered into a monolithic chip, so capacitance scales with layer count and overlap area, and an inductor coil becomes a vertical helix of printed half-patterns joined through vias in ferrite - no winding, no lead wires, surface-mountable by pick-and-place. Second, thin-film magnetics: semiconductor-like deposition and microfabrication in cleanrooms build nanometre magnetic stacks (free layer, 1-2 nm tunnel barrier, pinned layer for TMR) whose resistance reports magnetic field direction, whether the field is a recorded bit flying under an HDD head or a rotating permanent magnet over an angle sensor; Wheatstone bridges of such elements, plus an ASIC in system-in-package types, turn resistance ratios into sin/cos angle signals. Third, electrochemistry at manufacturing scale: ATL lithium-ion polymer cells (electrode coating, winding/stacking, formation and grading - cell internals for current smartphone products are not published in sources read) and Lambda switching supplies that convert with the very capacitors and inductors the passive segment sells. Around these platforms sits an acquisition-built sensor and magnetics portfolio (EPCOS, SAE, Headway, Hutchinson, Micronas, Tronics, InvenSense, ICsense) integrated as brands under one materials/process umbrella. The clever idea is process reuse across physics: one multilayer ceramic line, four component functions; one TMR stack, storage and sensing.
+
+**How work flows through it**
+
+- Start from material: Ferrite (1930 invention, 1935 company, 1937 cores), dielectric ceramics, piezoelectric ceramics, magnetic thin films and battery electrode materials are formulated in-house; exact compositions for current MLCC/TMR/battery products are not published in sources read.
+
+- Form the stack: Ceramic sheets with printed electrode/coil half-patterns are stacked and co-sintered (multilayer passives and CeraCharge), or magnetic layers are deposited and microfabricated on wafers in cleanrooms (heads and TMR sensors), or electrodes are coated and assembled into polymer lithium-ion cells (ATL).
+
+- Terminate and package: Chip components get end terminations for surface mounting; sensors get bridges plus ASIC signal processing in TSSOP/TO-6-type packages; heads are lapped, mounted on suspensions and tested as head-gimbal assemblies; cells are formed, aged and graded.
+
+- Qualify for the application: Automotive AEC-Q200/Q100-class qualification, temperature ranges such as -40 to +150 C for TMR angle sensors and -55 to +125 C for X7R MLCCs, and customer-specific battery/sensor tuning convert a material stack into a design-in.
+
+- Do the circuit job: MLCCs hold rails and shunt EMI, inductors store energy and filter, ferrite absorbs noise, TMR bridges report angle/current, heads read nearline HDD bits, batteries deliver charge and Lambda supplies convert power - mostly invisibly, at component prices.
+
+- Feed demand back: ICT, automotive, industrial and AI data-centre demand signals drive capacity and portfolio moves: FY March 2026 record sales, restructuring costs in passives/sensors, and capex concentrated in rechargeable batteries per the briefing.
+
+**Inside the signature blocks (Level-2)**
+
+#### Fine multilayer ceramic stack: MLCC and multilayer inductor (and CeraCharge)
+
+**Internal organisation:** A monolithic co-sintered stack of ceramic sheets and printed internal electrodes. In an MLCC, alternating electrode layers connect to opposite end terminations, so hundreds of dielectric layers (exact layer count and dielectric thickness for current TDK parts are not published in sources read) act as parallel capacitors in one chip; optimized internal electrode structure raised AC withstanding voltage in the 2012 C3216/C3225 types (rated DC 630 V class in release wording, AC 500 VRMS for 60 s / 600 VRMS for 3 s). In a multilayer inductor, printed half-patterns on ferrite sheets stack into a vertical coil joined by interlayer connections - TDK's 1980 coil without winding - so inductance, rated current and self-resonance are set by pattern geometry and ferrite permeability. The same platform with solid ceramic electrolyte and battery electrodes yields CeraCharge. Variants attack mechanical failure: MEGACAP vertical stacks in metal frames for bending/thermal-shock resistance to 150 uF/1000 V, soft-termination CN types 2.2-22 uF at 16-100 V for board-flex robustness. Fine-grain dielectric materials enabled the 0603 automotive X7R series (0.6 x 0.3 x 0.3 mm, 6.3-50 V, 0.1-10 uF) in 2013.
+
+**Trace:** A load step or switching edge hits the power rail; the MLCC's parallel dielectric layers supply/absorb charge with low ESL/ESR set by termination geometry and layer count (values per part in datasheets, not in sources read). Charge stores in dielectric: Electric field polarizes the ceramic dielectric; capacitance is layer count times overlap area over dielectric thickness, derated by DC bias and temperature in X7R/X5R-class behaviour (generic MLCC physics, labelled as such). Inductor resists change: In the converter/filter, current through the printed coil builds flux in the ferrite stack; inductance holds current ripple down, ferrite losses absorb high-frequency noise in EMC types. Heat and stress cycle: Automotive -40/+125 to +150 C cycling and board bending stress the ceramic; metal frames, soft terminations and fine-grain dielectric are the countermeasures TDK markets. Battery variant discharges: In CeraCharge, lithium ions move through solid ceramic electrolyte between multilayer electrodes instead of liquid electrolyte; 100 uAh at 1.5 V nominal, 20 uA nominal discharge, mA-class pulses in product material. Age and drift: Capacitance aging, insulation resistance and ferrite permeability drift bound lifetime; exact endurance models for current parts are datasheet material not read here.
+
+**Bottleneck relieved / created:** Relieves: board area, height and assembly cost - one surface-mount chip replaces wound coils and leaded capacitors and enables smartphone/automotive miniaturization; multilayering scales capacitance/inductance without footprint growth. Creates: ceramic brittleness (bending cracks, thermal shock), DC-bias capacitance loss, acoustic noise in MLCCs, ferrite saturation and temperature limits in inductors, and dependence on powder/paste/sintering yield that competitors with the same topology cannot easily copy.
+
+**Governing numbers:** MLCC 1971, multilayer inductor 1980; CGA1 0603 0.6 x 0.3 x 0.3 mm, 6.3-50 V, 0.1-10 uF, X7R -55 to +125 C (2013); C3216/C3225 AC withstand 500 VRMS/60 s and 600 VRMS/3 s (2012); MEGACAP to 150 uF/1000 V, CN 2.2-22 uF at 16-100 V; MLD2012 0.47 uH at 1200 mA, 2.0 x 1.25 x 0.5 mm, -40 to +125 C; CeraCharge EIA 1812, 100 uAh, 1.5 V, 20 uA nominal, -20 to +80 C, up to 1000 cycles claimed. Layer counts, dielectric thickness and paste compositions not published in sources read.
+
+**Sources:** TDK history and 90th-anniversary story; TDK MLCC press releases 2012/2013; TDK Electronics driving-new-mobility article; TDK Product Center CeraCharge page.
+
+#### TMR thin-film element: HDD read head repurposed as angle/current sensor
+
+**Internal organisation:** A thin-film stack in which a 1-2 nm insulating tunnel barrier is sandwiched between ferromagnetic free and pinned layers, made with semiconductor-like deposition/microfabrication inherited from HDD heads (thin-film heads 1987, GMR 1998, TMR heads developed 1999, sensor mass production 2014). Current flows perpendicular to the film; resistance is smallest when free and pinned magnetizations are parallel and extremely large when antiparallel, by quantum-mechanical tunnelling. TDK's comparison gives MR ratio about 100% for TMR vs about 12% GMR and about 3% AMR, output reaching 3,000 mV in text (3,300 mV in its table - both kept) at 5 V, 20x AMR and 6x GMR, temperature dependency -0.13 %/C. Angle sensors arrange TMR elements as Wheatstone bridges (TAS2141: two full bridges, XY axes, sin/cos differential outputs 1.5 Vp-p at 5 V, TSSOP8; TAS414x redundancy types; TAD2140 adds an ASIC in a TO-6 system-in-package). Exact layer materials, thicknesses beyond the barrier range, and ASIC design are not published in sources read.
+
+**Trace:** A permanent magnet on a shaft/steering column or a current-carrying conductor produces a rotating/changing field over the sensor; in the HDD ancestor, recorded bit transitions produce the field instead. Free layer follows: Free-layer magnetization tracks the external field while the pinned layer stays fixed, so relative angle encodes field direction continuously over 360 degrees. Tunnelling current reports angle: Bias current tunnels through the 1-2 nm barrier; parallel alignment gives low resistance, antiparallel gives extremely high resistance, intermediate angles give proportional resistance. Bridge makes sin/cos: Two full Wheatstone bridges offset by 90 degrees output differential sin and cos signals (1.5 or 3.0 Vp-p at 5 V in TAS types), cancelling common-mode drift. ASIC or MCU computes: TAD2140's integrated ASIC or an external microcontroller computes atan2-style angle; claimed accuracy plus/minus 0.6 degree or smaller at 20-80 mT over -40 to +150 C, TAD2140 plus/minus 0.2 degree (vendor claims). Actuate and control: Steering, EPS motor, pedal, crank/cam, wheel-speed, smartphone autofocus and current-sensing loops consume the angle/current signal; low power (5 mW under recommended conditions in overview) suits always-on sensing.
+
+**Bottleneck relieved / created:** Relieves: Hall/AMR sensitivity and drift limits - TMR output is claimed 500x a Hall element with low temperature drift and aging, enabling contactless 360 degree angle sensing at automotive temperatures without wear. Creates: dependence on nanometre barrier uniformity and magnetic stack yield, need for a bias/rotating magnet and careful stray-field design, bridge/ASIC calibration burden, and exposure to the HDD-head process base it was repurposed from.
+
+**Governing numbers:** Barrier 1-2 nm; MR ratio about 100% (AMR about 3%, GMR about 12%); output 3,000 mV text vs 3,300 mV table at 5 V (disputed within source), 20x AMR, 6x GMR, 500x Hall claimed; angle error plus/minus 0.6 degree or smaller at 20-80 mT, -40 to +150 C; TAS2141 1.5 Vp-p differential sin/cos at 5 V, two full bridges, TSSOP8, AEC-Q100 in distributor-hosted TDK datasheet summary; power 5 mW under recommended conditions. Layer materials and ASIC internals not published in sources read.
+
+**Sources:** TDK Product Center TMR sensor overview; TDK 90th-anniversary story (TMR section); TDK Electronics mobility article (TAD2140); TAS series catalog via distributor (labelled).
+
+**Down to the primitives (Level-3)**
+
+#### Multilayer ceramic stack primitives
+
+Decomposition of the MLCC/multilayer-inductor/CeraCharge platform into circuit and process primitives. Parameters only where TDK material publishes them; layer counts and compositions are not published in sources read.
+
+- Dielectric ceramic layers (MLCC): Charge-storage dielectric between internal electrodes; X7R temperature characteristic -55 to +125 C with plus/minus 15% tolerance in 2012 release wording; thickness/count unpublished.
+
+- Printed internal electrodes: Alternating electrode patterns connected to opposite terminations, paralleling layer capacitances; optimized electrode structure is the AC-withstand mechanism in C3216/C3225.
+
+- Ferrite sheets and printed coil half-patterns (inductor): Stacked half-patterns joined vertically form the coil inside ferrite; MLD2012 0.47 uH at 1200 mA in 0805-class footprint.
+
+- End terminations (incl. soft termination): Surface-mount electrical/mechanical interface; soft-termination CN types absorb board-flex stress, 2.2-22 uF at 16-100 V.
+
+- Metal frame / vertical stack (MEGACAP): Stacks MLCC elements vertically in a frame for high capacitance with bending/thermal-shock resistance, to 150 uF/1000 V.
+
+- Solid ceramic electrolyte + battery electrodes (CeraCharge): Lithium-ion transport through solid electrolyte in an MLCC-like multilayer; 100 uAh at 1.5 V, 20 uA nominal, series/parallel connection for voltage/capacity.
+
+- Co-sintering / fine multilayer process: Simultaneous sintering of dissimilar materials (ferrite, dielectric, electrodes) - the yield-critical primitive behind the whole platform; process parameters unpublished.
+
+- ESR/ESL parasitic network (textbook-standard): Series resistance/inductance of electrodes and terminations bounds decoupling effectiveness and ripple heating; per-part values are datasheet material not read here.
+
+Primitive parameters beyond published ratings (layer count, dielectric thickness, ferrite composition, sintering profile) are not published in sources read and are not invented here.
+
+#### TMR sensor primitives
+
+Decomposition of the TMR angle/current sensor into magnetic, bridge and signal-processing primitives, from TDK's product overview and TAS catalog material.
+
+- Free ferromagnetic layer: Magnetization follows external field direction; its angle against the pinned layer encodes the measurand.
+
+- Tunnel barrier, 1-2 nm insulator: Quantum-mechanical tunnelling path; resistance minimal parallel, extremely large antiparallel; MR ratio about 100% in TDK comparison.
+
+- Pinned ferromagnetic layer: Fixed magnetization reference, invariant to external fields in operating range; pinning mechanism/materials unpublished.
+
+- Wheatstone bridge of TMR elements: Four-branch bridge converts resistance changes to differential voltage; TAS2141 uses two full bridges for sin and cos.
+
+- Quadrature sin/cos pair: Bridges offset 90 degrees give unambiguous 360 degree angle via atan2; 1.5/3.0 Vp-p differential at 5 V in TAS types.
+
+- Signal-processing ASIC (TAD2140): Integrated processing in TO-6 system-in-package, two TMR bridges plus ASIC, claimed plus/minus 0.2 degree accuracy; ASIC internals unpublished.
+
+- Bias/rotating permanent magnet interface: External magnet or gear pulsar shapes the field the free layer tracks; 20-80 mT operating field range for stated angle accuracy.
+
+- Temperature-drift compensation (system level): Low intrinsic drift (-0.13 %/C output dependency in comparison table) plus bridge common-mode rejection; calibration method unpublished.
+
+Layer materials, element count per bridge beyond catalog wording, and ASIC architecture are not published in sources read; textbook bridge behaviour is labelled generic where used.
+
+**Down to the gates (Level-4)**
+
+#### Multilayer ceramic stack - down to materials, not gates
+
+A passive ceramic stack has no logic gates to decompose into: its behaviour is dielectric, magnetic and electrochemical materials physics plus parasitics. Decomposition stops at the material/device level, stated plainly.
+
+- Ferroelectric dielectric grains (textbook-standard): Barium-titanate-class MLCC dielectrics polarize by domain/grain response; DC-bias and temperature derating follow from that physics. Generic construction, not a claim about a specific TDK formulation.
+
+- Ferrite spinel ceramic (textbook-standard): Iron-oxide-based magnetic ceramic whose permeability and losses set inductance and EMI absorption; TDK's founding material, exact current compositions unpublished.
+
+- Electrode metal layers: Printed internal electrodes carry termination current into the stack; metal system (base vs precious metal) per product not stated in sources read.
+
+- Ceramic-electrode interface and defects: Delamination, voids and microcracks at co-sintered interfaces are the reliability-limiting structures; bending-crack countermeasures are frames/soft terminations.
+
+- Solid electrolyte ion conduction (CeraCharge): Lithium ions hop through ceramic electrolyte lattice/grain boundaries; internal resistance under 200 ohm initial in older table material, limiting nominal discharge to 20 uA.
+
+- Termination metallurgy and solder joint: End termination to PCB solder interface carries mechanical stress into the ceramic; soft termination inserts a compliant layer (generic description).
+
+- Parasitic L/R/C network (textbook-standard): Electrode inductance, dielectric loss and insulation resistance form the equivalent circuit a designer actually simulates; values are per-part datasheet data.
+
+- No transistor/gate level: There is no NAND/NOR decomposition for a capacitor/inductor/battery stack; forcing one would be invention, so the floor is materials physics.
+
+Textbook material descriptions are labelled generic and are not chip facts; TDK formulations and process parameters are not published in sources read.
+
+#### TMR sensor - spin tunnelling floor, ASIC unpublished
+
+Only the signal-processing ASIC is logic, and its gate-level design is not published; the sensing element itself bottoms out in spin-dependent tunnelling, below transistor level.
+
+- Spin-dependent tunnelling (device physics): Electrons tunnel through the 1-2 nm barrier with probability set by relative spin alignment of free/pinned layers; parallel low resistance, antiparallel extremely high - the transduction atom of this entry.
+
+- Exchange pinning (textbook-standard): Antiferromagnetic pinning is the standard way to fix a reference layer in TMR stacks; TDK's specific pinning stack is not published in sources read.
+
+- Free-layer anisotropy and hysteresis: Shape/material anisotropy sets how faithfully magnetization follows the field and how much hysteresis error appears; parameters unpublished.
+
+- Bridge resistors as elements: Each bridge branch is TMR elements whose resistance is the signal; matching and temperature tracking set offset drift (generic bridge behaviour).
+
+- ASIC analogue front-end (textbook-standard): Differential amplification, filtering and ADC conversion of sin/cos are the standard chain in integrated angle sensors; TAD2140 ASIC blocks/resolution unpublished.
+
+- Digital angle computation (textbook-standard): CORDIC/arctangent logic and calibration coefficients convert sin/cos to angle in integrated types; implementation unpublished.
+
+- Output interface: Analogue sin/cos differential in TAS types (1.5/3.0 Vp-p at 5 V); integrated types add processed outputs per product material.
+
+- Package and magnetic environment: TSSOP8/TO-6 packages place the die in the magnet's field; stray fields and magnet ageing, not gate delay, bound accuracy.
+
+Gate-level decomposition of the sensor ASIC would be invention; textbook-standard blocks are labelled as such, per GOAL.md Level-4 rule.
+
+**Key numbers**
+
+- Founded December 7, 1935 as Tokyo Denki Kagaku Kogyo K.K., Tokyo; ferrite cores commercialized 1937; renamed TDK Corporation 1983
+
+- FY March 2026: net sales JPY 2,504.8 billion (+13.6%), operating profit JPY 272.4 billion (+21.5%), net profit JPY 195.7 billion - record highs (briefing speech)
+
+- Employees 106,545; more than 250 factories, R&D and sales offices in more than 30 countries and regions (FY March 2026 glance page)
+
+- Segments FY March 2026: Energy JPY 1,370.3 billion / operating profit JPY 246.7 billion; Passive JPY 593.2 / 41.8; Magnetic JPY 262.9 / 27.0; Sensor JPY 224.6 / 20.7 billion
+
+- MLCCs introduced 1971; multilayer inductors mass-produced 1980; thin-film HDD heads 1987; TMR sensors mass production 2014 (company history/story)
+
+- TMR element: 1-2 nm insulating tunnel barrier between ferromagnetic free/pin layers; MR ratio about 100% vs AMR about 3% and GMR about 12% in TDK comparison
+
+- TMR angle accuracy plus/minus 0.6 degree or smaller at 20-80 mT, -40 to +150 C (product overview); TAD2140 system-in-package claimed plus/minus 0.2 degree, plus/minus 0.05 degree at room temperature
+
+- CGA1 automotive MLCC 0603 (0.6 x 0.3 x 0.3 mm), 6.3-50 V, 0.1-10 uF, X7R -55 to +125 C, AEC-Q200 (2013 release)
+
+- MEGACAP CA MLCC vertical stack with metal frames up to 150 uF / 1000 V; CN soft-termination 2.2-22 uF at 16-100 V (TDK Electronics article, undated)
+
+- MLD2012 multilayer inductor 2.0 x 1.25 x 0.5 mm, 0.47 uH at 1200 mA rated, -40 to +125 C
+
+- CeraCharge EIA 1812 solid-state SMD battery: 100 uAh, rated 1.5 V (current product page; older material 1.4 V and 4.5 x 3.2 x 1.1 mm vs 4.4 x 3.0 x 1.1 mm - disputed), nominal discharge 20 uA, -20 to +80 C, up to 1000 cycles claimed
+
+- Ferrite development recognized as IEEE Milestone in 2009; headquarters 2-5-1 Nihonbashi, Chuo-ku, Tokyo; listed Tokyo Stock Exchange
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) industrializing ferrite and building a materials-first component empire on it (IEEE Milestone 2009); (2) fine multilayering - MLCCs, the coil without winding, composite EMC parts and a battery built like a capacitor; (3) thin-film magnetoresistance carried from HDD heads into TMR sensors, deliberately repurposing a maturing process base; (4) acquisition-layered platforms (EPCOS, ATL, Lambda, InvenSense and the head/suspension chain) integrated under shared materials/process technology. Limits and tradeoffs: component economics mean average-selling-price erosion (ceramic capacitor profit fell on lower prices in FY March 2026 despite volume growth), smartphone concentration through ATL batteries (Energy is over half of sales and most of operating profit), HDD cyclicality in heads, magnet business still loss-narrowing, restructuring costs across segments, and exposure to ICT/automotive cycles and yen exchange rates (about JPY 2.0 billion operating-profit sensitivity per yen-dollar move in briefing wording). CeraCharge remains micro-capacity (100 uAh) - a safety/form-factor play, not an energy-density challenger to lithium-ion. Lineage: Tokyo Denki Kagaku Kogyo (1935) to TDK Corporation (1983); cassette-era recording media exited (marketing sold 2007, business withdrawn 2014); EPCOS 2008, ATL/Lambda 2005, sensor acquisitions 2016-2017, TDK Ventures 2019, ATL-CATL joint venture 2022, SoftEye 2025 and Linergy/OQmented assets 2026 in company history. It competes with Murata, Taiyo Yuden, Samsung Electro-Mechanics and Vishay in passives (Murata and Vishay are separate zoo entries/backlog), with Allegro/Melexis-class magnetic sensor makers, and with CATL/BYD-class battery makers through ATL - while supplying components to nearly all of them.
+
+**Honesty / disputes**
+
+Honesty/disputes: world leader, world's first (ferrite core industrialization, multilayer inductor mass production 1980, hybrid polymer axial capacitor, CeraCharge SMD solid-state battery, 0603 50 V automotive MLCC), largest smartphone battery share, industry leader in automotive MLCCs, lowest ESR and highest accuracy wording are vendor claims recorded disputed, not asserted. Internal inconsistencies kept: TMR output 3,000 mV in overview text vs 3,300 mV in its table; CeraCharge rated voltage 1.5 V current vs 1.4 V older material and dimensions 4.4 x 3.0 x 1.1 mm vs 4.5 x 3.2 x 1.1 mm; employees 106,545 exact vs about 107,000 boilerplate; FY2025 USD sales 14.4 vs 14.8 billion in subsidiary boilerplates; sensors about 8% of revenue in the 90th-anniversary story vs 8.6% FY March 2025 and about 9.0% computed FY March 2026. FY March 2027 projections in the April 2026 briefing (JPY 2.58 trillion) were superseded by the October 30, 2026 revision to JPY 3.05 trillion - forecasts, not results, and not asserted as outcomes. MLCC layer counts/dielectric thickness, ferrite and electrode compositions, TMR layer materials, sensor ASIC internals, ATL cell chemistry/energy density for current products and exact market shares are unverifiable from sources read and are not asserted.
+
+**Fact records**
+
+92 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 69, 'unverifiable': 5, 'corrected': 1}); primary TDK sources read live; vendor first/leader claims disputed; internal inconsistencies kept
+
+### Murata — Fine-Ceramic MLCCs, SAW/RF Modules, Sensors and Batteries (established 1944; revenue JPY 1,830.9 billion as of March 31, 2026)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Murata Manufacturing Co., Ltd. is the fine-ceramics electronic-components platform established in October 1944 and incorporated on December 23, 1950, headquartered at 10-1 Higashikotari 1-chome, Nagaokakyo-shi, Kyoto. As of March 31, 2026 Murata reports consolidated revenue of 1,830,856 million yen, 74,302 consolidated employees (35,375 in Japan, 38,927 overseas), 83 subsidiaries (30 in Japan, 53 overseas), common stock of 69,444 million yen, Tokyo listing under local code 6981, and its function as research, production and sales of electronic devices made from fine ceramics. The catalogue is not a single chip architecture but the component and module layer around almost every architecture in this zoo: capacitors (ceramic/MLCC, polymer aluminium, single-layer microchip, silicon, film and variable types), chip inductors and EMI/noise-suppression products (ferrite beads, EMIFIL LC filters, common-mode chokes, TVS diodes), acoustic-wave RF devices (SAW filters, duplexers, diplexers, resonators) and front-end/connectivity modules, timing devices (crystal units and CERALOCK ceramic resonators), sensors (thermistors, MEMS inertial, AMR magnetic, ultrasonic, pyroelectric, pressure and environmental types), lithium-ion and solid-state batteries, and power products from board-mounted DC-DC converters to 12k-54kW data-centre PowerShelf systems. Two signature mechanisms anchor the entry: the fine multilayer ceramic stack, in which electrode paste on ceramic sheets is stacked in hundreds of layers - some products over 1,000 layers in Murata wording - to make MLCCs down to a 0.16 x 0.08 mm device developed in September 2024, three-terminal low-ESL variants and soft-termination automotive types; and the piezoelectric acoustic-wave filter integrated into RF front ends, from I.H.P. SAW and TC-SAW temperature compensation to PAMid modules that mount self-made power amplifier and SAW duplexer dies on LTCC substrates with built-in harmonic filters and matching. World-first, smallest, share and leadership wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: a high-end smartphone carries roughly 1,000 capacitors in Murata 2021 wording and about 1,800 in its 2025 brand interview (both kept, disputed as counts), more than half its components by count in that interview, and Murata claims about one in three capacitors worldwide and over 20 trillion sold - vendor claims, recorded disputed, but the structural point stands without them: every SoC power rail, RF path, clock, sensor input and battery in this zoo is conditioned by Murata-class ceramic passives and modules. Murata is the reference case for miniaturization as architecture: capacitance, selectivity and integration are won by thinning ceramic sheets, printing finer electrodes, compensating piezoelectric temperature drift and co-firing matching circuits into LTCC, not by circuit topology alone. Category SoC Platform follows the Vishay/Littelfuse/TDK component-platform precedent: this is a component-platform vendor, not a single chip, and the entry says so. The October 30, 2026 plan to invest about 1 trillion yen from fiscal 2026 to fiscal 2030 to expand MLCC capacity, targeting fiscal 2030 MLCC sales at least twice fiscal 2025, makes the entry current.
+
+**Building blocks**
+
+- Capacitors / MLCCs: Fine multilayer ceramic stacks plus polymer aluminium, silicon, film, single-layer and variable types; 0.16 x 0.08 mm MLCC (2024), three-terminal low-ESL LLD and soft-termination automotive GCJ types (2026) mark the current edge.
+
+- Inductors and EMI suppression: RF/power/general/PoC chip inductors, ferrite beads, EMIFIL LC filters, common-mode chokes, L Cancel Transformers reducing capacitor/board ESL effects, and TVS/ESD diodes.
+
+- Acoustic-wave RF devices: SAW filters, duplexers, diplexers and resonators from IDTs on piezoelectric substrates; I.H.P. SAW and TC-SAW push selectivity, Q and temperature stability into former BAW territory in Murata wording.
+
+- RF front-end / connectivity modules: PAMid PA-plus-SAW-duplexer modules on LTCC with built-in harmonic filtering and matching; front-end modules for LTE/Wi-Fi/Bluetooth/GPS/DOCSIS and IoT connectivity modules for MCU/MPU/hostless hosts.
+
+- Timing devices: Crystal units and CERALOCK ceramic resonators: piezoelectric frequency references sharing materials science with SAW filters but serving clocks, not RF selectivity.
+
+- Sensors: Thermistors, MEMS inertial (SCI36LT 6-DoF IMU with embedded MCU), AMR magnetic, ultrasonic, pyroelectric, pressure, CO2, soil, vibration and Picoleaf film sensors for automotive, wearable, medical and industrial uses.
+
+- Batteries: Cylindrical/laminated lithium-ion cells, FORTELION olivine-LFP 24V modules with BMU for AGVs/robots, and oxide-ceramic solid-state SMD batteries reusing MLCC multilayer processing; micro primary business to Maxell March 1, 2026.
+
+- Power products: AC-DC front ends and PowerShelf to 54kW, isolated/non-isolated DC-DC modules, PoE, gate-drive supplies (MGJ2T2 2W, 6kVDC isolation, 2.5pF) and power ICs, closing from passive component to complete conversion.
+
+**The piece that makes it special**
+
+The piece that makes it special is miniaturization through materials and process control, applied relentlessly for eight decades. Murata began with ceramic capacitors and turned thinning ceramic sheets and printing finer electrodes into a compounding advantage: hundreds to over 1,000 stacked layers in some MLCCs, 1.0 uF in 0.4 x 0.2 mm, 0.1 uF in 0.25 x 0.125 mm, then 0.16 x 0.08 mm, while simultaneously pushing the other direction into high-voltage automotive soft-termination parts and three-terminal low-ESL geometries. The same fine-ceramics base extends sideways: piezoelectric substrates become SAW filters whose temperature drift is compensated toward zero, LTCC sheets become RF module substrates with filters and matching co-fired inside, oxide ceramic electrolyte becomes a solid-state battery, and MEMS plus MCU plus crystal collapse into one IMU package. Acquisitions and M&A (PA and RF switch technologies for PAMid in the technical magazine wording) are layered onto self-made key devices rather than replacing them. The moat is not a circuit topology competitors can redraw; it is powder, paste, sheet forming, printing, sintering, photolithography and mounting yield at trillion-unit cumulative scale in vendor wording - the layer every chip architecture silently depends on.
+
+**The architecture**
+
+The architecture is a materials-and-process stack with three platforms. First, fine multilayer ceramics: electrode paste is applied to ceramic sheets and hundreds of layers are laminated and co-sintered into a monolithic chip, so capacitance scales with layer count and overlap area while footprint shrinks through proprietary thinning and thin-layer sheet forming; variants split the termination into three terminals with four shorter current paths for lower ESL, add soft termination to absorb board-flexure stress, or reuse multilayer processing with oxide ceramic electrolyte for solid-state batteries. Second, piezoelectric thin-film microfabrication: interdigital transducers (IDTs) are photolithographically formed on a piezoelectric substrate, diced, bonded to a package substrate and resin-encapsulated; IDT spacing sets centre frequency, piezoelectric material sets bandwidth, TC-SAW compensation flattens temperature drift from about -50 ppm/degC conventional toward near zero in Murata wording, and I.H.P. SAW confines acoustic energy for higher Q, lower insertion loss and better heat dissipation, pushing SAW into domains previously served mainly by BAW. Third, module integration on LTCC and in packages: PAMid mounts wafer-level PA and SAW duplexer dies on low-temperature co-fired ceramic with built-in harmonic filters and impedance matching, deliberately not forcing 50 ohm interfaces between PA and duplexer to cut matching loss; connectivity modules, SCI36LT IMUs (MEMS plus MCU plus crystal plus passives in one LGA) and FORTELION battery modules (cells plus battery management unit) repeat the pattern of moving system functions into the component. Around these platforms sit global production sites - Fukui as flagship MLCC plant, Izumo, new Okayama and Yasugi facilities, Thailand, Philippines, Wuxi and India packaging - and simulation tools such as Femtet and SimSurfing. The clever idea is process reuse across physics: one ceramic sheet, capacitor, substrate, resonator and battery; one piezoelectric substrate, filter, duplexer and clock.
+
+**How work flows through it**
+
+- Start from fine ceramics: Dielectric, piezoelectric and ferrite ceramics, electrode pastes and thin-film materials are formulated in-house; exact compositions for current MLCC/SAW/battery products are not published in sources read.
+
+- Form the stack or pattern: Ceramic sheets with printed electrodes are stacked and co-sintered (MLCC, LTCC, solid-state battery), or IDTs are photolithographically formed on piezoelectric substrates and diced (SAW), or MEMS structures are microfabricated (sensors).
+
+- Terminate, package, integrate: Chips get end or soft terminations; SAW dies are bonded to package substrates and resin-encapsulated or CSP-packaged; PA/duplexer dies mount on LTCC; IMU MEMS, MCU, crystal and passives share one LGA; battery cells gain a BMU.
+
+- Qualify for the application: Automotive temperature ranges (-55 to +125 degC GCJ MLCC, -40 to +85 degC SCI36LT), isolation/safety standards (IEC 60664-1 wording for MGJ2T2, UL2271 for FORTELION module) and customer mounting processes convert a material stack into a design-in.
+
+- Do the circuit job: MLCCs hold rails and shunt noise, SAW filters extract one band from a crowded spectrum, resonators set clocks, sensors report motion/field/temperature, batteries deliver charge and power modules convert - mostly invisibly, at component prices.
+
+- Feed demand back: Smartphone, automotive, industrial and data-centre demand drives capacity: about 1 trillion yen MLCC investment planned fiscal 2026-2030, new Okayama/Yasugi facilities and overseas expansion in the October 2026 plan.
+
+**Inside the signature blocks (Level-2)**
+
+#### Fine multilayer MLCC stack: thinning, three terminals and soft termination
+
+**Internal organisation:** A monolithic co-sintered stack of ceramic sheets printed with electrode paste, alternating layers connected to opposite terminations so hundreds of dielectric layers (some products over 1,000 layers in Murata brand wording; exact layer count and dielectric thickness per part are not published in sources read) act as parallel capacitors. Capacitance at fixed footprint is won by proprietary thinning technology for ceramic elements and thin-layer sheet forming (2021 award release), plus fine particle size and uniformity control in ceramic material design (2026 GCJ release). Size ladder: 3216M in the 1970s, 2012M/1608M in the 1980s/1990s, 1005M/0603M in the 2000s, 0402M 1.0 uF and 0201M 0.1 uF by 2020-2021, 0.16 x 0.08 mm developed September 2024. Two geometry variants attack parasitics and mechanics: three-terminal LLD types split current into four shorter paths for lower ESL than two-terminal parts, at 0201-inch (0.6 x 0.3 mm) with about 64% less mounting area than the previous 0402-inch type; soft-termination GCJ types absorb board-flexure stress to reduce post-mount cracking while reaching 2.2 uF/100 Vdc in 0805-inch, previously a 1206-inch rating, about 51% less mounting area and about 2.2x the capacitance of the previous 0805-inch 100 Vdc product.
+
+**Trace:** A fast IC load step pulls current; nearby MLCC layers supply charge and hold the rail, with three-terminal geometry shortening current paths to cut ESL at high frequency (LLD release wording). Charge stores in dielectric: Field polarizes each ceramic layer; total capacitance is layer count times overlap area over dielectric thickness, derated by DC bias and temperature (generic MLCC physics, labelled as such; per-part curves are datasheet material not read here). Noise is shunted: Small-capacitance, low-variation MLCCs filter unused-band noise in RF sections while large-capacitance types stabilize processor and battery rails (2021 5G article). Board flexes and heats: Vibration and thermal cycling flex the PCB; soft termination absorbs stress in GCJ automotive types rated -55 to +125 degC, X7T. Mounting limit bites: At 0.16 x 0.08 mm the part can be blown away by breath in Murata wording; mounting-machine collaboration becomes part of the product, not an afterthought. Age and drift: Capacitance aging, insulation resistance and cracking bound lifetime; endurance models for current parts are not published in sources read.
+
+**Bottleneck relieved / created:** Relieves: board area and rail instability - over 200 of the 1,000-plus MLCCs in a high-end smartphone correspond to the 0.1/1.0 uF classes shrunk by the 2020 generation in Murata wording, freeing volume for battery and functions. Creates: mounting and inspection difficulty at sub-0.2 mm sizes, ceramic brittleness and board-flex cracking, DC-bias capacitance loss, acoustic noise, and dependence on sheet-forming/sintering yield and raw-material procurement that topology alone cannot copy.
+
+**Governing numbers:** Layers hundreds, some over 1,000 (brand interview, not per-part); 01005 inch 0.4 x 0.2 mm to 1.0 uF, 008004 inch 0.25 x 0.125 mm to 0.1 uF; GRM011R60J104M 0.1 uF, 6.3 V, plus/minus 20%, 1/2 mounting area and 1/5 volume vs previous 0402M; 0.16 x 0.08 mm September 2024; LLD 1 uF at 4 Vdc/-55 to +85 degC and 2.5 Vdc/-55 to +105 degC, about 64% area reduction; GCJ 2.2 uF/100 Vdc 0805-inch, -55 to +125 degC X7T, about 51% area reduction. Dielectric thickness, electrode metal and paste composition not published in sources read.
+
+**Sources:** Murata Facts and Figures; Small is Dynamic capacitor interview; 2021 Nikkei award release; MLCC for 5G smartphones article; LLD and GCJ 2026 releases; MLCC capacity expansion release Oct 30, 2026.
+
+#### I.H.P./TC-SAW acoustic filter inside the PAMid RF front end
+
+**Internal organisation:** A piezoelectric substrate carrying photolithographically formed interdigital electrodes (IDTs): centre frequency is set by IDT spacing, bandwidth by piezoelectric material, and simulation-optimized electrode/material choice minimizes loss. Manufacturing dices the substrate, bonds chips to a package substrate and resin-encapsulates, or uses CSP to cut product area to less than half the 2010 level in Murata technology wording. TC-SAW temperature compensation flattens drift from about -50 ppm/degC conventional toward close to zero ppm; I.H.P. SAW confines acoustic energy for excellent resonator Q, temperature stability and heat dissipation, expanding SAW into high-difficulty domains previously relying mainly on BAW - the 2017 Wi-Fi ISM 2.4 GHz filter (1.1 x 0.9 mm, SAFQ series) claims steepness, low insertion loss and temperature stability superior to conventional BAW in vendor wording. Multiplexers integrate multiple TX/RX band filters in one package for carrier aggregation and EN-DC; sizes reach 0907 single filter, 1411 duplexer, 1612 quadplexer. PAMid then mounts wafer-level self-made PA and SAW duplexer dies on LTCC with more than twice the layers of common resin substrates in magazine wording, co-firing harmonic filters and matching, and deliberately relaxing the 50 ohm PA-to-duplexer interface to simplify the circuit, reduce matching loss and optimize phase for TX efficiency and RX noise suppression, verified with the self-developed Femtet electromagnetic simulator.
+
+**Trace:** Cellular, Wi-Fi, Bluetooth and GNSS energy arrives at a shared antenna; the duplexer/multiplexer must split TX and RX bands and reject neighbours, including LTE bands near 2.4 GHz Wi-Fi in the 2017 release. IDT launches a surface wave: RF voltage on IDT fingers strains the piezoelectric surface; only frequencies matching IDT spacing propagate efficiently, converting electrical to acoustic energy and back at the output IDT (generic SAW operation, consistent with Murata description). Temperature tries to detune: Ambient and self-heating shift velocity and dimensions; TC-SAW compensation and I.H.P. heat dissipation hold centre frequency near target, close to zero ppm/degC in Murata wording. PA transmits through the duplexer: In PAMid, PA output passes TX low-pass/harmonic filtering in LTCC and the SAW duplexer to the antenna, with phase-optimized non-50-ohm matching cutting loss in magazine wording. Receiver extracts the weak band: RX SAW filtering delivers the wanted band to the transceiver while TX leakage and out-of-band blockers are rejected; isolation equal or superior to the duplexer alone is claimed via DPX-LTCC electromagnetic coupling. Bands multiply: Carrier aggregation and EN-DC add simultaneous bands; quadplexers and higher multiplexers aggregate more filters at one antenna port instead of adding discrete front ends.
+
+**Bottleneck relieved / created:** Relieves: spectrum crowding and front-end size - one 1.6 x 1.2 mm quadplexer or 7.5 x 6.0 mm PAMid replaces discrete filters, matching networks and packages, enabling multiband/CA phones. Creates: acoustic loss and power-handling limits versus BAW in some bands, temperature-drift and aging sensitivity, LTCC/PA thermal coupling, simulation-heavy co-design burden, and dependence on piezoelectric material and IDT lithography yield.
+
+**Governing numbers:** I.H.P. SAW Wi-Fi filter 1.1 x 0.9 mm, ISM 2.4 GHz, mass production June 2017; TC-SAW close to zero ppm/degC vs about -50 ppm/degC conventional (Murata wording); sizes 0907 (0.9 x 0.7 mm) filter, 1411 (1.4 x 1.1 mm) duplexer, 1612 (1.6 x 1.2 mm) quadplexer; CSP area less than half 2010 level; PAMid LMTWHT 7.5 x 6.0 mm, LTCC more than 2x layers of common resin substrates (magazine). Insertion loss, Q values, IDT finger dimensions and piezoelectric composition not published in sources read.
+
+**Sources:** Murata SAW technology application page; I.H.P. SAW 2017 release; PAMid metamorphosis no.20; acoustic-wave and front-end module product pages.
+
+**Down to the primitives (Level-3)**
+
+#### Multilayer ceramic stack primitives
+
+Decomposition of the MLCC/LTCC/solid-state-battery platform into circuit and process primitives. Parameters only where Murata material publishes them; compositions and per-part layer counts are not published in sources read.
+
+- Ceramic dielectric sheets (MLCC): Charge-storage layers between printed electrodes; thinning and thin-layer sheet forming are the named enablers of 1.0 uF in 01005 inch and 0.1 uF in 008004 inch.
+
+- Printed internal electrodes: Electrode paste patterns alternating to opposite terminations, paralleling hundreds of layer capacitances; some products over 1,000 layers.
+
+- End terminations, incl. soft termination: Surface-mount interface; soft termination absorbs board-flexure stress and reduces post-mount cracking in GCJ automotive types.
+
+- Three-terminal electrode geometry (LLD): Four shorter current paths lower ESL versus two-terminal parts, stabilizing IC rails at high frequency in 0.6 x 0.3 mm.
+
+- LTCC multilayer substrate: Low-temperature co-fired ceramic with built-in harmonic filters and matching circuits; more than twice the layers of common resin substrates in PAMid magazine wording.
+
+- Oxide ceramic electrolyte + battery electrodes: Solid-state battery stack reusing MLCC multilayer processing; 2-25 mAh at 3.8 V rated, surface-mount, noncombustible electrolyte in 2019 release wording.
+
+- Co-sintering / sheet-forming process: Simultaneous firing of ceramic and electrodes; fine particle size and uniformity control named for GCJ; process parameters unpublished.
+
+- ESR/ESL parasitic network (textbook-standard): Electrode/termination resistance and inductance bound decoupling and ripple heating; L Cancel Transformers attack board/capacitor ESL in EMI products; per-part values are datasheet material not read here.
+
+Primitive parameters beyond published ratings (dielectric thickness, electrode metal, sintering profile, LTCC layer count) are not published in sources read and are not invented here.
+
+#### SAW / RF front-end primitives
+
+Decomposition of the SAW filter and PAMid front end into acoustic, electrical and packaging primitives, from Murata technology and magazine material.
+
+- Piezoelectric substrate: Sets bandwidth and acoustic velocity; material selection optimized by simulation to minimize filter loss; composition unpublished.
+
+- Interdigital transducer (IDT): Photolithographically formed fingers; spacing determines centre frequency, geometry shapes selectivity and loss.
+
+- TC-SAW compensation layer/structure: Flattens temperature drift from about -50 ppm/degC conventional toward close to zero ppm in Murata wording; structure details unpublished.
+
+- I.H.P. SAW energy-confinement structure: Propagates SAW energy with greater efficiency for high Q, low insertion loss, steepness and heat dissipation; proprietary structure, details unpublished.
+
+- Duplexer / multiplexer combining network: Shares one antenna among TX/RX and multiple bands; quadplexer 1.6 x 1.2 mm, carrier-aggregation and EN-DC support.
+
+- Power amplifier die (PAMid): Self-manufactured wafer-level PA mounted on LTCC; non-50-ohm phase-optimized matching to duplexer cuts loss in magazine wording.
+
+- RF switch IC + TX LPF + RX SAW filter (PAMid): Integrated on the multilayer substrate with PA and duplexer; switch technology came via M&A in magazine wording.
+
+- CSP / resin encapsulation: Chip-size packaging cut SAW product area to less than half the 2010 level; resin encapsulation completes discrete filters.
+
+Q values, insertion-loss figures, IDT dimensions and piezoelectric/PA process details are not published in sources read and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### Multilayer ceramic stack at the materials/device floor
+
+Gate/transistor decomposition does not apply to a passive ceramic stack; the floor is materials and device physics, labelled as such. Generic constructions are textbook-standard, never Murata-specific facts.
+
+- Dielectric polarization (textbook-standard): Capacitance bottoms out in ionic/electronic polarization of the ceramic lattice under field; permittivity, loss tangent and DC-bias saturation are material properties, Murata compositions unpublished.
+
+- Electrode conductor (textbook-standard): Printed metal paste sinters into thin conductive sheets; sheet resistance and current crowding set ESR/ESL floor; metal system unpublished.
+
+- Ceramic grain structure (textbook-standard): Fine particle size and uniformity control (named by Murata for GCJ) govern breakdown field, insulation resistance and mechanical strength at grain boundaries.
+
+- Soft-termination compliant layer (generic): A deformable termination interlayer absorbs flexure strain before it cracks ceramic; Murata layer material unpublished.
+
+- LTCC glass-ceramic composite (textbook-standard): Low-fire glass phase lets ceramic densify below electrode melting points, enabling co-fired conductors; Murata glass system unpublished.
+
+- Oxide electrolyte ion conduction (textbook-standard): Lithium ions hop through oxide ceramic lattice/interstitial paths instead of liquid solvent; conductivity and interface resistance bound solid-state battery rate.
+
+- Olivine LFP cathode (FORTELION, published): Olivine-type lithium iron phosphate crystalline structure is Murata's stated safety mechanism; anode/separator details unpublished.
+
+- Sintering densification (textbook-standard): Powder compact shrinks and pores close at firing temperature; shrinkage matching between dissimilar layers is the yield-critical floor process.
+
+No transistor/gate floor exists in these passives; transistor-level decomposition applies only to integrated ASIC/MCU/PA dies, whose internals Murata does not publish in sources read.
+
+#### SAW/RF front end at the materials/device floor
+
+The acoustic floor is piezoelectricity and wave propagation; PA/switch dies are semiconductor devices whose transistor internals are not published in sources read. Generic constructions labelled textbook-standard.
+
+- Piezoelectric coupling (textbook-standard): Strain and electric field convert in the non-centrosymmetric crystal lattice; coupling coefficient bounds bandwidth and loss; Murata substrate composition unpublished.
+
+- Surface acoustic wave propagation (textbook-standard): Rayleigh-type wave energy concentrates within about a wavelength of the surface; velocity sets IDT pitch for a target frequency.
+
+- IDT metal fingers (textbook-standard): Thin-film metal electrodes launch/receive the wave; finger resistance, mass loading and reflections bound Q and spurious modes.
+
+- Temperature-compensation physics (generic): A compensating layer/structure with opposing temperature coefficient of velocity cancels substrate drift toward zero ppm/degC; Murata stack unpublished.
+
+- Acoustic energy confinement (generic): I.H.P. structure traps wave energy near the surface/electrodes to raise Q and heat spreading; exact layer stack unpublished.
+
+- PA transistor die (generic semiconductor): Power amplification bottoms out in transistor transconductance, breakdown and thermal limits; Murata PA process/device type unpublished in sources read.
+
+- RF switch transistor die (generic semiconductor): Switching bottoms out in transistor on-resistance/off-capacitance tradeoff; Murata switch process unpublished in sources read.
+
+- LTCC embedded passives (textbook-standard): Printed inductor/capacitor patterns in ceramic layers form harmonic filters and matching; conductor/dielectric loss bounds module efficiency.
+
+Transistor counts, PA/switch processes, piezoelectric composition and IDT dimensions are not published in sources read and are not invented here.
+
+**Key numbers**
+
+- Established October 1944; incorporated December 23, 1950; head office 10-1 Higashikotari 1-chome, Nagaokakyo-shi, Kyoto 617-8555; Tokyo listing, local code 6981
+
+- As of March 31, 2026: consolidated revenue 1,830,856 million yen; employees 74,302 consolidated (Japan 35,375, overseas 38,927); subsidiaries 83 (30 Japan, 53 overseas)
+
+- MLCC stack: electrode paste on ceramic sheets, hundreds of layers, some products over 1,000 layers (Murata brand interview); 0.16 x 0.08 mm MLCC developed September 2024
+
+- MLCC sizes: 01005 inch (0.4 x 0.2 mm) to 1.0 uF and 008004 inch (0.25 x 0.125 mm) to 0.1 uF (2021 award release); GRM011R60J104M 0201M 0.1 uF, 6.3 V, plus/minus 20% (2021 article)
+
+- LLD three-terminal low-ESL MLCC 0201-inch (0.6 x 0.3 mm), 1 uF at 4 Vdc (-55 to +85 degC) or 2.5 Vdc (-55 to +105 degC), mass production September 30, 2026 release
+
+- GCJ21BD72A225KE02 soft-termination automotive MLCC 2.2 uF/100 Vdc, 0805-inch (2.0 x 1.25 mm), -55 to +125 degC, X7T (June 4, 2026 release)
+
+- SAW: centre frequency from IDT spacing, bandwidth from piezoelectric material; TC-SAW near zero ppm/degC vs about -50 ppm/degC conventional in Murata wording; sizes 0907/1411/1612 for filter/duplexer/quadplexer
+
+- I.H.P. SAW Wi-Fi ISM 2.4 GHz filter 1.1 x 0.9 mm, SAFQ series, mass production from June 2017
+
+- PAMid LMTWHT series 7.5 x 6.0 mm: PA, SAW duplexer, switch IC, TX low-pass filter and RX SAW filter on LTCC multilayer substrate (technical magazine)
+
+- SCI36LT IMU 11.2 x 9.2 x 2.9 mm LGA, gyro plus/minus 490 deg/s, accelerometer plus/minus 16 g, 3.1-5.5 V, -40 to +85 degC, mass production scheduled Q1 2027
+
+- Solid-state battery (2019): 5-10 x 5-10 x 2-6 mm, 2-25 mAh, 3.8 V rated, oxide ceramic electrolyte, surface-mount; FORTELION LFP designed for over 10,000 cycles, 90% charge in about one hour (vendor wording)
+
+- MLCC capacity plan Oct 30, 2026: about 1 trillion yen fiscal 2026-2030 (buildings about 350 billion, equipment about 650 billion), fiscal 2030 MLCC sales at least 2x fiscal 2025 (plan, not result)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: fine multilayering as a compounding miniaturization engine (sheet thinning, electrode printing, co-sintering); piezoelectric selectivity with temperature compensation (TC-SAW/I.H.P. SAW) integrated into LTCC front-end modules (PAMid) instead of discrete 50 ohm blocks; process reuse sideways into solid-state batteries, resonators, sensors and power modules; and system-in-component integration (SCI36LT IMU, connectivity modules, FORTELION BMU) that sells certification and design effort saved, not just parts. Limits and tradeoffs: ceramic brittleness, board-flex cracking and mounting limits at 0.16 mm; DC-bias/temperature derating inherent to high-permittivity MLCC dielectrics (generic); SAW loss/power limits versus BAW in some bands, which I.H.P. SAW mitigates in vendor wording rather than eliminates; huge capex intensity (about 1 trillion yen MLCC plan) and exposure to smartphone/automotive/data-centre cycles and raw-material procurement; battery and power businesses compete with specialists while micro primary batteries were exited to Maxell in 2026. Lineage: established 1944, incorporated 1950, MLCC size ladder from 1970s 3216M to 2024 0.16 x 0.08 mm, SAW from ceramic-package to CSP to I.H.P./multiplexers for 5G CA/EN-DC, PAMid via PA/switch M&A, and forward into AI data-centre MLCC demand, SiC gate-drive supplies and intelligent IMUs. One-line summary: Murata is the fine-ceramics platform that shrinks the passive, acoustic and module layer around every chip until the component itself becomes the system.
+
+**Honesty / disputes**
+
+Honesty/disputes: worldwide leader, number 1 share globally (40% global share footnote as of March 31, 2025), about one in three capacitors, over 20 trillion sold, world's smallest/first/highest MLCC and SAW claims, more than 50% share of 0402M MLCCs, industry's highest solid-state energy density, top-class/most extensive acoustic-wave portfolio and superior-to-BAW wording are vendor claims recorded disputed, not asserted. Internal inconsistencies kept: high-end smartphone capacitor count about 1,000 (2021) vs 1,800 range (2025 interview) vs approximately 800-1000 MLCCs per smartphone (2021 article); president named Norio Nakajima on corporate/facts and October 2026 releases vs Christophe Pottier on November 2026 European product releases (role scope unresolved in sources read); revenue labelled only as of March 31, 2026 on the facts page, fiscal-year naming not asserted beyond that. The 1 trillion yen MLCC plan and fiscal 2030 sales target are plans/forecasts, not results. Sony battery-business acquisition history, segment revenue splits, MLCC dielectric/electrode compositions, SAW substrate/IDT dimensions, PA/switch processes, sensor ASIC/MCU internals, lithium-ion cell chemistry for smartphone products and exact market shares are unverifiable from sources read (search was rate-limited this run) and are not asserted.
+
+**Fact records**
+
+102 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 76, 'unverifiable': 6}); primary Murata sources read live; vendor first/smallest/share claims disputed; internal count/president inconsistencies kept; search rate-limited so Sony/segment history unverifiable
+
+### ams OSRAM — Digital Photonics: LEDs, Lasers, Optical Sensors and Automotive Lamps (ams founded 1981, OSRAM brand 1906; revenue EUR 3,323 million in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+ams-OSRAM AG is the Austrian-German optical-semiconductor platform formed when ams AG, started in 1981 as a joint venture between AMI Semiconductor and voestalpine AG, acquired OSRAM in 2020; the OSRAM trademark was registered in 1906 and lamp production was consolidated under the brand in 1919. Headquartered in Premstaetten/Graz, Austria, with co-headquarters in Munich, Germany, and listed on the SIX Swiss Exchange (ISIN AT0000A3EPA4), the group reported EUR 3,323 million revenue in 2025 at an 18.3 percent adjusted EBITDA margin, around 18,500 employees in its 2026 boilerplate (19,120 at end-2025 in annual-report summaries, kept disputed), and around 12,000 patents granted and applied for. It calls the strategy Digital Photonics: intelligent optical semiconductor emitting and sensing technologies, organized after 2026 divestments around Opto Semiconductors (LEDs and lasers), Light Sensors and Photonics (formerly CMOS Sensors and ASICs: light, spectral, proximity, time-of-flight and vital-sign sensors), and Lamps and Systems (halogen, xenon and LED automotive lamps). Two signature mechanisms anchor the entry: EVIYOS HD25, a monolithic 25,600-pixel micro-LED array at 40 um pitch with a driver that individually controls every pixel for adaptive driving beam and road projection; and the TMF8829 direct time-of-flight sensor, a SPAD/TDC/histogram depth imager with two integrated VCSELs, up to 48x32 zones, 80 degree field of view and 11 m range in a 5.7 x 2.9 x 1.5 mm module. The recent history is restructuring: the February 2024 cancellation of a cornerstone microLED project (about EUR 700 million one-off cost), deleveraging sales of entertainment/industry lamps to Ushio (EUR 114 million, closed March 2026), the non-optical sensor business to Infineon (EUR 570 million, closed 2026) and the CMOS image sensor business to indie (EUR 40 million, closed 1 December 2026), and a November 2026 Samsung Display strategic partnership for ultra-small microLED with a EUR 210 million equity investment. Leader, first and brightest wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: ams OSRAM is one of the few platforms that owns both ends of an optical link - the emitter that makes photons and the sensor that counts them - plus the driver/ASIC layer that makes light addressable. That closed loop is the architectural idea behind Digital Photonics: a headlamp becomes a 25,600-pixel projector that blanks glare pixel by pixel; a phone or robot depth sensor fires VCSEL pulses and histograms SPAD arrival times on-chip; a spectral sensor puts deposited interference filters directly on CMOS so color is measured in 14 bands instead of three; and the same micro-emitter array technology is being re-aimed at wide-and-slow AI datacenter interconnects, many parallel 850 nm channels instead of fewer faster ones. The counterweight is financial: the 2020 OSRAM acquisition left heavy debt, the 2024 microLED cornerstone cancellation forced about EUR 700 million of one-off cost and restructuring of the Kulim 8-inch factory, and 2025-2026 growth has been funded partly by selling businesses (Ushio, Infineon, indie) and a planned Samsung Display equity stake. Whether pixelated light and optical interconnects outgrow lamps and commodity LEDs is the open question the entry tracks.
+
+**Building blocks**
+
+- Visible LEDs (OSLON / OSCONIQ / OSIRE / SYNIOS): Automotive forward, signal and interior LEDs, horticulture and industrial high-power LEDs; OSLON Square 3 x 3 mm, 120 degree pattern, CRI 70/80/90 options in family wording.
+
+- Pixelated emitters (EVIYOS, microLED): Monolithic micro-LED matrix with per-pixel driver control: 25,600 pixels, 40 um pitch, adaptive beam and road projection; ultra-small display microLED in joint development, not shipped.
+
+- IR emitters, EEL and VCSEL lasers: Infrared LEDs, 905 nm multi-junction edge emitters for LiDAR/ToF (75 W peak SPL PL90AT03), VCSELs for 3D sensing, 850 nm thin-film microVCSEL arrays for AI interconnects.
+
+- Optical sensor ICs (ALS / color / spectral / proximity): Photodiode arrays with deposited interference filters, parallel ADCs, FIFOs and I2C: AS7343 14-channel spectral, TCS3720 RGB-clear behind OLED, TMD4903 color/proximity with IRBeam.
+
+- Depth and vital-sign sensing (dToF, PPG/ECG): TMF8829 SPAD/TDC/histogram depth imager with dual VCSEL; AS7038 PPG/ECG biosensor family with LED drivers, optical AFE and sequencer (variant read discontinued).
+
+- CMOS image sensors (divested 2026): NanEye miniature medical imagers: 1 x 1 mm, 249 x 250 / 320 x 320, rolling shutter, 10-bit ADC, LVDS over up to 3 m cable; CIS business sold to indie, closed 1 Dec 2026.
+
+- Driver / companion ASICs and AFEs: LED drivers, EVIYOS companion ASIC, sensor interfaces and analog front ends; the digital control layer that makes emitters addressable and sensors self-calibrating.
+
+- Lamps and systems: Halogen and xenon automotive lamps, signal lamps, LED retrofit/replacement lamps and modules for OEM and aftermarket; entertainment/industry specialty lamps sold to Ushio in 2026.
+
+**The piece that makes it special**
+
+The piece that makes it special is owning both ends of the optical link and making light digitally addressable. Most LED makers sell lumens and most sensor makers sell counts; ams OSRAM's Digital Photonics claim is that the emitter, detector, driver ASIC and algorithm are one design problem. EVIYOS turns a headlamp into a display: 25,600 micro-LED pixels on a monolithic chip, each switched by its driver, so the beam is a bitmap that can cut a dark notch around oncoming traffic and project symbols on the road. TMF8829 turns ranging into histogram statistics: dual VCSELs flood the scene, a SPAD array timestamps returning photons with TDCs, and on-chip peak detection converts arrival-time histograms into 1,536 depth zones. AS7343 puts the spectrometer on the CMOS die itself, deposited interference filters defining 14 spectral channels. The same micro-emitter array competence is now pointed at AI interconnects (850 nm thin-film microVCSEL, 25 um pitch, wide-and-slow parallelism) and, with Samsung Display, at ultra-small microLED displays. The risk is equally specific: this breadth was bought with debt in 2020, the first microLED cornerstone customer cancelled in 2024, and the portfolio is still being pruned by divestment to fund the photonics core.
+
+**The architecture**
+
+The architecture is an emitter-sensor-ASIC stack on shared epitaxy, CMOS and packaging platforms. At the bottom, III-V epitaxy makes LED and laser dies (visible, infrared, UV-C in portfolio wording; exact epitaxial stacks and process nodes for current products are not published in sources read), while CMOS processes make photodiode arrays, SPADs, analog front ends, ADCs, TDCs, histogram engines, sequencers and I2C/I3C/SPI interfaces. In the middle, optical functions are integrated by deposition and packaging: interference filters on CMOS for spectral channels, UV/IR blocking filters over RGB-clear arrays, lenses over SPAD arrays, phosphor conversion for white LEDs, and multi-chip or hybrid LED-plus-driver-IC packages for EVIYOS. At the top, firmware and algorithms close the loop: proximity engines synchronize IR emission and detection with ambient subtraction and crosstalk cancellation, dToF firmware peak-detects histograms into distance plus confidence, PPG sequencers time LED pulses against photodiode sampling, and headlamp systems combine the pixel matrix with a scene-scanning camera. Manufacturing spans Premstaetten (CMOS), Regensburg and other emitter sites in company wording, and the Kulim 8-inch LED factory in Malaysia whose future was re-aimed after 2024 toward automotive microLED and, from November 2026, a reserved capacity corridor for Samsung Display ultra-small microLED. Segment reporting in Q3 2026 shows the shape: Opto Semiconductors EUR 399 million, Light Sensors and Photonics EUR 227 million, Lamps and Systems EUR 204 million, group EUR 829 million.
+
+**How work flows through it**
+
+- Epitaxy and CMOS: III-V epitaxy grows LED/laser active regions; CMOS wafers carry photodiodes, SPADs, AFEs, ADCs, TDCs and digital control. Exact stacks/nodes for current products are not published in sources read.
+
+- Optical integration: Interference filters are deposited on CMOS, phosphors convert blue to white, lenses sit over SPAD arrays, and LED dies are hybrid-bonded or co-packaged with driver ASICs (EVIYOS LED/IC hybrid plus companion ASIC in family wording).
+
+- Emit: Drivers pulse or modulate emitters: headlamp pixels per bitmap, VCSEL bursts for dToF, IR LED pulses synchronized to proximity sampling, PPG LEDs sequenced against skin reflectance.
+
+- Detect: Photodiodes, color/spectral arrays or SPADs convert returning photons to charge or single-photon events; ambient subtraction, crosstalk cancellation and histogramming reject background.
+
+- Convert and decide: ADCs/TDCs digitize, FIFOs buffer datasets, firmware peak-detects histograms or thresholds proximity, and I2C/I3C/SPI delivers distance, spectrum, lux or bitmap updates to the host.
+
+- Sell as platform: Segments report the flow: Opto Semiconductors (emitters), Light Sensors and Photonics (detectors/ASICs), Lamps and Systems (finished lamps); divestments remove non-optical and image-sensor branches.
+
+**Inside the signature blocks (Level-2)**
+
+#### EVIYOS HD25 multi-pixel LED: monolithic emitter matrix plus per-pixel driver
+
+**Internal organisation:** A monolithic micro-LED chip array of 25,600 individually controllable LEDs at 40 um pitch on a 40 mm2 footprint, offered 1:4 (25,600 pixels) or 1:3 (19,200 pixels), paired with a driver/companion ASIC that individually controls each pixel (family wording: LED/IC-Hybrid + Companion ASIC). In an adaptive driving beam system the emitter sits in a lensed headlamp assembly with an intelligent camera scanning the scene; the host computes a beam bitmap and only required LEDs are energized. EVIYOS Shape wording adds cold white CCT 6000K, contrast more than 160:1, luminance min. 80 Mnits and luminous flux up to 13,500 lm pulsed / 4,000 lm continuous for that product set. Internal pixel circuit, driver process, refresh rate, gray depth and interconnect pitch between emitter and driver are not published in sources read.
+
+**Trace:** Forward camera detects oncoming vehicle / pedestrian positions; headlamp controller maps them to pixel coordinates in the beam field. Bitmap computed: Controller builds a high-beam bitmap with dark notches where glare would hit other road users, plus optional pictogram/text projection regions. Driver addresses pixels: Companion/driver ASIC sets per-pixel current or on/off state for the 25,600-pixel matrix; unpublished whether control is analog current, PWM, or both. Pixels emit: Monolithic micro-LED array emits through headlamp lens; only energized pixels consume power, in company wording light is not wasted. Road illuminated: Beam lights the driver's field while cut-off regions protect others; NIO ET9 wording claims projection distance extended from conventional 350-400 m to 500 m (vendor/system claim, disputed). Loop repeats: As traffic moves, bitmap updates; frame rate and latency are not published in sources read.
+
+**Bottleneck relieved / created:** Relieves the fixed-beam bottleneck: a conventional headlamp chooses low or high beam, EVIYOS shapes light per pixel, gaining visibility without glare and adding projection. Creates new bottlenecks: per-pixel driver complexity and interconnect density at 40 um pitch, thermal density in a 40 mm2 high-flux source, uniformity/binning across 25,600 emitters, and dependence on camera perception and regulation for adaptive beam and projections.
+
+**Governing numbers:** 25,600 pixels (1:4) or 19,200 (1:3); 40 um pixel pitch; 40 mm2 footprint; launched 19 July 2023 after 10 years of development in company wording, volume production claimed; EVIYOS Shape: CCT 6000K, contrast >160:1, min. 80 Mnits, up to 13,500 lm pulsed / 4,000 lm continuous; German Future Award 2024 for Digital Light in company wording.
+
+**Sources:** ams OSRAM EVIYOS 2.0 launch release 19 July 2023; EVIYOS product family page; multi-pixel LED innovation page; NIO ET9 media story 24 July 2025.
+
+#### TMF8829 direct time-of-flight depth imager: dual VCSEL, SPAD array, TDC and histogram engine
+
+**Internal organisation:** A modular optical package (5.7 x 2.9 x 1.5 mm) with two integrated VCSELs and a SPAD receiver behind a lens, based on SPAD, TDC and histogram technology in datasheet wording. Configurable depth resolution 8x8, 16x16, 32x32 and 48x32 zones over an 80 degree field of view, detection range up to 11,000 mm, distance resolution 0.25 mm in product wording. All raw-data processing is on-chip: histograms and peak detection produce distance, confidence, signal amplitude and ambient light per zone, tolerant to cover-glass smudges and multiple objects per depth point in company wording. Interfaces are I3C (I2C compatible) and SPI for control/raw streaming. SPAD count, TDC bin width, histogram depth, VCSEL wavelength/power and firmware algorithm details are not published in sources read.
+
+**Trace:** Dual integrated VCSELs emit invisible infrared pulses into the 80 degree field; Class 1 eye-safe in launch wording. Photons return: Reflections from objects at different depths arrive at the SPAD array at different times; ambient photons arrive uniformly. SPAD + TDC timestamp: Single-photon avalanche diodes detect events and time-to-digital converters bin arrival times relative to emission. Histogram accumulates: Many iterations build per-zone arrival-time histograms; signal peaks rise above ambient background. Peak detection: On-chip algorithm finds histogram peaks, including multiple objects per zone, and computes distance with confidence and amplitude. Host reads depth map: Up to 1,536 zones delivered over I3C/I2C or SPI; raw histogram streaming available for further processing in product wording.
+
+**Bottleneck relieved / created:** Relieves the single-point ranging bottleneck: instead of one distance, the host gets a depth image that distinguishes closely spaced objects, with ambient rejection from histogram statistics rather than optical filtering alone. Creates new bottlenecks: photon budget at 11 m over 80 degrees (range, accuracy and frame rate trade against VCSEL power and eye safety), SPAD dark counts and pile-up, histogram memory/processing per zone, and calibration of lens, VCSEL and SPAD alignment in a 1.5 mm-thin module.
+
+**Governing numbers:** Up to 48x32 = 1,536 zones (vs 64 in 8x8); 80 degree FOV; up to 11 m / 11,000 mm range; 0.25 mm resolution wording; dual VCSEL, Class 1 eye-safe; 5.7 x 2.9 x 1.5 mm module; I3C/I2C and SPI; datasheet DS001140 v3-00 dated 2026-Dec-10 in search result; availability Q4 2025 in launch wording.
+
+**Sources:** ams OSRAM TMF8829 datasheet DS001140; TMF8829 launch release 27 August 2025; robotics application page product summary.
+
+**Down to the primitives (Level-3)**
+
+#### EVIYOS pixel-matrix primitives
+
+Decomposition of the EVIYOS emitter/driver into circuit and optical primitives. Parameters only where ams OSRAM material publishes them; driver internals are not published in sources read.
+
+- Micro-LED pixel array: 25,600 monolithic emitters at 40 um pitch; each pixel is an independently switchable light source in the beam bitmap.
+
+- Per-pixel driver switches / current sources: Driver ASIC individually controls each LED; whether analog current, PWM or both is not published - parameters not published.
+
+- Companion ASIC / controller interface: Receives beam bitmaps and sequences pixel updates; interface type, refresh rate and gray depth not published.
+
+- Hybrid interconnect (LED/IC): Family wording LED/IC-Hybrid + Companion ASIC; bump pitch, bonding method and TSV use for EVIYOS specifically not published.
+
+- Phosphor / color conversion: Cold white CCT 6000K in EVIYOS Shape wording implies conversion; phosphor composition and placement not published.
+
+- Headlamp lens / optics: Lensed assembly projects the pixel field to the road; focal length and optical efficiency not published.
+
+- Camera + perception input: Intelligent camera scans the scene for adaptive beam decisions; sensor and algorithm are system-level, not part of the LED product.
+
+- Thermal path / package: 40 mm2 footprint high-flux source; package material, thermal resistance and junction limits not published in sources read.
+
+Primitive vocabulary matches the primer: arrays, switches/current sources, controllers/FSMs, interconnect, optics and thermal paths. Unpublished parameters are named as such, never invented.
+
+#### TMF8829 dToF primitives
+
+Decomposition of the depth imager into emitter, detector, timing and processing primitives. Parameters only where datasheet/product material publishes them.
+
+- Dual VCSEL emitters: Two integrated VCSELs flood the field with IR pulses; wavelength, peak power and pulse width not published in sources read.
+
+- SPAD array: Single-photon avalanche diode receiver behind a lens; SPAD count per zone and pitch not published.
+
+- TDC (time-to-digital converter): Bins photon arrival times relative to emission; bin width / LSB not published.
+
+- Histogram memory: Accumulates arrival-time counts per zone over many iterations; bin count and depth not published.
+
+- Peak-detection FSM / algorithm: Finds signal peaks, handles multiple objects per zone, outputs distance + confidence; algorithm details not published.
+
+- Lens on SPAD: Defines 80 degree FOV and zone mapping; focal length and distortion not published.
+
+- I3C/I2C + SPI interfaces: Control, depth-map readout and raw streaming; clock rates not stated in sources read beyond interface names.
+
+- Module package / optical window: 5.7 x 2.9 x 1.5 mm fully contained optical module; window material and smudge tolerance mechanism beyond histogram claim not published.
+
+Same primitive vocabulary as other entries: emitters, detector arrays, TDCs/counters, SRAM histogram buffers, FSM controllers and serial interfaces.
+
+**Down to the gates (Level-4)**
+
+#### EVIYOS at the device/gate floor
+
+Gate decomposition applies to the driver ASIC, not to the LED die. Textbook-standard constructions are labelled generic; ams OSRAM does not publish EVIYOS driver schematics in sources read.
+
+- LED pixel (device floor): p-n junction diode: forward current recombines carriers and emits photons. Not a gate circuit; epitaxy and junction design specific to the product are not published.
+
+- Pixel switch transistor (textbook): Generic: a MOS transistor gate controls pixel current; NAND/NOR logic in the driver is built from complementary PMOS/NMOS pairs, NAND2 = 4 transistors textbook-standard.
+
+- Current source / DAC (textbook): Generic: current-mirror transistor pairs set LED current; mirror ratio sets brightness steps. EVIYOS gray-depth method not published.
+
+- Bitmap SRAM / registers (textbook): Generic: 6T SRAM cells (two cross-coupled inverters + two access transistors) or DFF registers (two latch stages, about 20-28 transistors) hold pixel states.
+
+- Row/column decoders (textbook): Generic: decoder trees of NAND/NOR gates and priority-encoder-like selection address pixel rows/columns; EVIYOS addressing scheme not published.
+
+- PWM counter / FSM (textbook): Generic: binary counter (toggle flip-flops) plus comparator generates pulse-width dimming if used; use in EVIYOS not published.
+
+- Interface logic (textbook): Generic: shift registers, synchronizers (two-flop) and FSM controllers move bitmaps across clock domains.
+
+- Phosphor and lens (materials floor): Optical materials, not gates: phosphor down-conversion and lens refraction bottom out in material/device physics, labelled as such.
+
+Transistor is the atom for the driver logic; the emitter itself bottoms out at the p-n junction. Generic constructions are textbook-standard, not chip facts.
+
+#### TMF8829 at the device/gate floor
+
+Gate decomposition applies to TDC, histogram and control logic; VCSEL and SPAD are optoelectronic devices. Textbook constructions labelled generic.
+
+- VCSEL (device floor): Vertical-cavity laser diode: quantum-well active region between Bragg mirrors emits surface-normal light. Not gates; mirror stack and aperture not published.
+
+- SPAD (device floor): Avalanche photodiode biased above breakdown (Geiger mode) with quench circuit; generic quench is a transistor/resistor network resetting the diode after each photon.
+
+- TDC delay line / counter (textbook): Generic: inverter/buffer delay chains (each inverter = PMOS+NMOS) or ring-oscillator counters quantize time; TMF8829 TDC architecture not published.
+
+- Histogram SRAM (textbook): Generic: 6T SRAM banks with row decoder (NAND tree), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers accumulate counts.
+
+- Adder / incrementer (textbook): Generic: full adders (two half adders = XOR/AND/OR gates) increment histogram bins and compute distances.
+
+- Comparator / peak finder (textbook): Generic: magnitude comparators and priority encoders select maximum bins; peak algorithm specifics not published.
+
+- Sequencer FSM (textbook): Generic: state registers (DFFs, two cross-coupled latch stages) plus next-state NAND/NOR logic sequence emit-detect-read cycles.
+
+- Serial interface (textbook): Generic: shift registers, open-drain I2C/I3C drivers and SPI logic; pad and ESD structures are device-level, not published for this part.
+
+Optoelectronic devices bottom out at junction/avalanche physics; timing, memory and control bottom out at gates and transistors, textbook-labelled.
+
+**Key numbers**
+
+- ams started 1981 as AMI Semiconductor / voestalpine joint venture (company FAQ); OSRAM trademark 1906, lamp production consolidated 1919; ams acquired OSRAM in 2020, combined operation from 2021
+
+- Headquarters Premstaetten/Graz, Austria; co-headquarters Munich, Germany; SIX Swiss Exchange listing, ISIN AT0000A3EPA4
+
+- FY2025 revenue EUR 3,323 million, adjusted EBITDA margin 18.3 percent, free cash flow EUR 144 million (February 2026 release); Q3 2026 revenue EUR 829 million, adjusted EBITDA margin 16.3 percent
+
+- Employees around 18,500 in 2026 boilerplate; 19,120 at 31 December 2025 in annual-report summary - both kept, disputed as different dates/definitions; around 12,000 patents granted and applied for
+
+- Q3 2026 segments: Opto Semiconductors EUR 399 million (+9 percent YoY), Light Sensors and Photonics EUR 227 million, Lamps and Systems EUR 204 million; semiconductor revenue EUR 625 million
+
+- EVIYOS HD25: 25,600 individually controllable LEDs, 40 um pixel pitch, 40 mm2 footprint, 1:4 (25,600) or 1:3 (19,200) aspect; launched July 2023, in volume production in company wording
+
+- TMF8829 dToF: up to 48x32 = 1,536 zones, 80 degree FOV, up to 11 m, 0.25 mm distance resolution wording, dual VCSEL, SPAD/TDC/histogram, 5.7 x 2.9 x 1.5 mm module
+
+- AS7343 spectral sensor: 14 channels about 380-1000 nm, 11 visible plus NIR and clear, interference filters on CMOS, 3.1 x 2 x 1 mm package, I2C address 0x39
+
+- SPL PL90AT03 EEL: 905 nm, 75 W peak in 30 ns at 25 A max, 110 um aperture, three vertically stacked emitters, 5 nm spectral bandwidth, 12 x 25 degree divergence
+
+- MicroLED cornerstone cancellation announced 28 February 2024; about EUR 700 million one-off cost, EUR 513 million impairment and EUR 119 million transformation costs in Q1 2024 wording, more than 500 employees affected
+
+- Divestments: entertainment/industry lamps to Ushio EUR 114 million closed 2 March 2026; non-optical sensors to Infineon EUR 570 million (2025 revenue about EUR 220 million); CIS to indie EUR 40 million closed 1 December 2026
+
+- Samsung Display partnership 25 November 2026: EUR 210 million for 9,984,439 new shares at EUR 21.00, about 9.1 percent after closing (expected early 2027); ultra-small microLED joint development and Kulim 2 capacity corridor
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: digital light (pixelated emitters with per-pixel drivers, EVIYOS); both-ends-of-the-link integration (emitter + sensor + ASIC + algorithm); filters-on-CMOS spectral sensing; histogram dToF depth imaging; wide-and-slow micro-emitter optical interconnects. Limits and tradeoffs: acquisition debt and restructuring overhang (2024 microLED cancellation, about EUR 700 million one-off, Kulim 8-inch factory re-aimed, Simplify program targeting about 2,000 employees in February 2026 wording); lamps are a declining, cash-generative tail; consumer sensor exposure to smartphone cycles (Q3 2026 consumer weakness in call wording); microLED displays and AI photonics are development/qualification stories, not yet proven revenue at scale; customer concentration historically (cornerstone project) remains a caution. Lineage: OSRAM lamp brand 1906/1919, Siemens subsidiary then spin-off in secondary wording, OSRAM Opto Semiconductors emitter lineage; ams analog/sensor lineage from 1981; combination 2020-2021; divestments 2025-2026 prune to Digital Photonics; Samsung Display partnership November 2026 reopens display microLED with funded development. One-line summary: ams OSRAM is the emitter-plus-sensor platform trying to turn light into addressable data - headlamps as displays, depth as histograms, interconnects as micro-emitter arrays - while paying down the cost of buying that breadth.
+
+**Honesty / disputes**
+
+Honesty/disputes: global leader, broadest portfolio, number 1 in light sensors / automotive LEDs / traditional lamps, number 2 in LED, world's brightest EVIYOS, first LED with 25,600-pixel monolithic chip, 500 m projection, design-win totals and 2030 targets are vendor/market claims recorded disputed, not asserted. Employee count differs by source/date (around 18,500 boilerplate 2026 vs 19,120 end-2025 vs 19,700 FAQ) - all kept. Segment names changed (CSA to Light Sensors and Photonics) and portfolio changed by divestment, so segment revenue comparisons across years need care. MicroLED: 2024 cornerstone cancellation is primary-sourced; customer identity (Apple in secondary reporting) is not named in primary sources read and is not asserted. Samsung Display stake was agreed November 2026 with closing expected early 2027 - not closed at entry date in sources read. AI photonics 32 Gb/s / 0.25 pJ/bit are demonstration claims, not product revenue. Process nodes, epitaxial stacks, driver schematics, SPAD/TDC parameters and exact market shares are not published in sources read - unverifiable, never invented.
+
+**Fact records**
+
+119 fact records appended to fact-records.json in the same run ({'disputed': 22, 'verified': 91, 'unverifiable': 6}); exact quotes for verified/disputed records; superlatives, market positions, first/brightest and guidance/targets disputed; process nodes, driver/SPAD/TDC internals, cornerstone customer identity and exact shares unverifiable.
+
+### ROHM — Power and Analog IDM: EcoSiC, EcoGaN, PMICs and Resistors (founded 1958; net sales JPY 481,148 million in FY ended March 2026)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+ROHM Co., Ltd. is the Kyoto power-and-analog integrated device manufacturer (IDM) that began with a parallel lead-type fixed resistor: Toyo Electric was established on September 17, 1958 (forerunner activity from 1954), the R.ohm brand combined R for resistor/reliability with ohm, the corporate objective Quality First dates to 1966, a Silicon Valley presence followed in 1971, and the name became ROHM Co., Ltd. in 1981. Listed in Tokyo under code 6963 and headquartered at 21 Saiin Mizosaki-cho, Ukyo-ku, Kyoto, it reported consolidated net sales of 481,148 million yen in the fiscal year ended March 31, 2026 (up 7.3 percent), operating profit 10,864 million yen, but a 158,424 million yen loss attributable to owners of parent after a 193,600 million yen impairment mainly on SiC production equipment; six months to September 30, 2026 sales were 279,483 million yen, up 14.4 percent. Segments in FY ended March 2026: ICs 218,390 million yen (45 percent), Discrete Semiconductor Devices 205,263 million yen (43 percent), Modules 31,589 million yen (7 percent) and Others, mainly resistors, 25,903 million yen (5 percent). Employee counts in sources read differ by date (23,754 consolidated at March 31, 2023; 22,405 in June 2025 highlights) and are kept disputed. Two signature mechanisms anchor the entry: EcoSiC double-trench SiC MOSFETs, mass-produced since 2010 in company wording, trench type since 2015, fourth generation from 2020 and fifth generation developed March 2026 with about 30 percent lower on-resistance at Tj=175C than fourth generation under same breakdown/chip-size conditions; and the BD96801Qxx-C configurable automotive PMIC, 4 buck converters plus 3 LDOs in a 6.0 x 6.0 mm UQFN48, OTP/EEPROM/I2C-programmable sequencing, internal MOSFETs to 8 A or external driver MOS to 40 A in product wording, ASIL-D process support. Leader, first and industry-leading wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: ROHM is the clearest surviving example of the vertically integrated analog/power IDM, where the architecture is not one chip but the co-design of device physics, analog control and manufacturing. The same company grows SiC crystal (SiCrystal), etches the double trench that keeps electric field off the gate-trench bottom, molds the TRCDRIVE pack module at 5.7 nH in company wording, designs the isolated gate driver that switches it, and sells the shunt resistor that measures its current and the PMIC that powers the controller. Its analog signature is control at the extremes: Nano Pulse Control switches a buck on for nanoseconds so 60 V becomes 2.5 V in one stage, Nano Energy sips nanoamps, Nano Cap keeps an LDO stable into nanofarads, and EMARMOUR keeps an op amp output within percent under ISO 11452-2 noise. The counterweight is capital intensity: the SiC bet required wafer fabs and module lines ahead of BEV demand, and FY ended March 2026 booked 193,600 million yen of impairment mainly on SiC equipment while the discrete segment lost 22,704 million yen; March 2026 brought talks on integrating Toshiba's semiconductor business and Mitsubishi Electric's power-device business, still at memorandum stage in the May 2026 report.
+
+**Building blocks**
+
+- EcoSiC devices and molded modules: SiC MOSFETs/SBDs, bare chips to TRCDRIVE pack/HSDIP20/DOT-247 molded modules and TSC3PAK package; double-trench cell, 750-1700 V classes.
+
+- Silicon power and EcoGaN: EcoIGBT IGBTs/IPMs (600 V BM6437x), EcoMOS MOSFETs, SBD/FRD diodes; 650 V GaN HEMTs and GaN power-stage ICs with integrated driver.
+
+- Gate and motor drivers: Isolated gate drivers with on-chip transformer (3750 Vrms BM61M41, Miller clamp, UVLO), TriC3 active-gate-drive brushless drivers, motor-driver ICs.
+
+- Power-management ICs (Nano): DC/DC, LDO, PMIC: Nano Pulse Control ns on-time, Nano Energy nA quiescent, Nano Cap nF-stable LDO; BD96801 configurable SoC PMIC; AC/DC with built-in 1700 V SiC MOSFET.
+
+- Analog, image and interface ICs: EMARMOUR op amps/comparators, zero-drift amps, current-sense, display/image ICs, SerDes for cockpit/ADAS, ADCs expanding.
+
+- Sensors and Solist-AI MCUs: Kionix MEMS accelerometers, pressure/optical/color/current sensors and modules; ML63Q2500 Cortex-M0+ MCUs with AxlCORE-ODL on-device learning accelerator.
+
+- Opto and small-signal discretes: LEDs (automotive RGB), laser diodes to 120 W LiDAR class, VCSELED infrared source, small-signal transistors/diodes, digital transistors.
+
+- Resistors, printheads and IDM base: MCR chip, shunt, anti-surge and wide-terminal resistors; thermal printheads; vertically integrated wafer/mask/lead-frame/die manufacturing, SiCrystal SiC wafers.
+
+**The piece that makes it special**
+
+The piece that makes it special is vertical integration applied to power conversion: crystal, device cell, package, driver, controller, sensor and shunt resistor are one design space. The double trench is the emblem - a second trench in the source area pulls electric-field concentration away from the gate-trench bottom so a trench SiC MOSFET can be mass-produced reliably, cutting on-resistance about 50 percent versus second-generation planar DMOS in 2018 TechWeb wording and enabling the 4th/5th generation road map. Around the device, ROHM molds modules like discretes (TRCDRIVE pack press-fit pins, two-layer wiring, 5.7 nH), isolates gate drive through an on-chip transformer, and controls conversion with analog extremes (9 ns, then 2 ns, pulse control; 180 nA quiescent; nF-stable LDOs). Few rivals can co-optimize all of those layers; the cost is owning the fabs when demand undershoots, as the 193,600 million yen FY2026 SiC impairment shows.
+
+**The architecture**
+
+The architecture is a Power Eco Family stack. At the bottom, materials: SiC single-crystal wafers from SiCrystal (Nuremberg), silicon wafers from in-house ingot pulling, GaN epitaxy via the Ancora/Delta joint development for 650 V HEMTs. Device layer: EcoSiC MOSFETs/SBDs for 750-1700 V high-power switching, EcoGaN HEMTs for 650 V high-frequency supplies, EcoIGBT/EcoMOS and diodes where silicon still wins on cost. Package/module layer turns dies into systems: TRCDRIVE pack (2-in-1 molded, press-fit signal pins, maximized heat-dissipation area), HSDIP20 4-in-1/6-in-1, DOT-247 2-in-1, IGBT IPMs with HVIC/LVIC drivers and bootstrap diodes, GaN power-stage ICs and AC/DC ICs with the SiC MOSFET inside the package. Control layer: isolated gate drivers with on-chip transformers, motor gate drivers, PMICs/DC-DC/LDOs with Nano technologies, EMARMOUR analog front ends, sensors and Solist-AI MCUs closing the loop. Around it, the IDM manufacturing system - photomasks, lead frames, dies, 4M traceability (Man, Machine, Material, Method) in catalog wording - is treated as part of the product, trading capital intensity for quality control and supply assurance. Segments report the stack: ICs, Discrete, Modules, Others (resistors).
+
+**How work flows through it**
+
+- Grow and slice: SiCrystal grows SiC boules by physical vapor transport above 2200C in blog wording; silicon ingots are pulled in-house; wafers move to 8-inch SiC migration for cost.
+
+- Fabricate devices: SiC epitaxy and double-trench MOSFET cells, GaN HEMTs, silicon IGBT/MOSFET/diodes, BCD/analog ICs for PMICs, drivers and op amps; photomasks made in-house.
+
+- Package and module: Dies become discretes (TO-247-4L Kelvin source, TSC3PAK top-side cooling), molded modules (TRCDRIVE pack, HSDIP20, DOT-247), IPMs and power-stage ICs.
+
+- Drive and control: Isolated gate drivers switch SiC/GaN/IGBT gates with Miller clamp and UVLO; PMICs sequence SoC rails by OTP/EEPROM/I2C; Nano control loops regulate DC/DC and LDO outputs.
+
+- Sense and protect: Shunt resistors plus current-sense/EMARMOUR amps, MEMS/optical/pressure sensors and Solist-AI MCUs measure current, motion and environment; protection (OVP/UVP/TSD, watchdog) reacts.
+
+- Sell as segments: ICs, Discrete, Modules and Others report the flow; reference designs (REF66004 cockpit, REF67001 FPGA) bundle PMIC, SerDes and converters around partner SoCs.
+
+**Inside the signature blocks (Level-2)**
+
+#### EcoSiC double-trench SiC MOSFET and TRCDRIVE pack module
+
+**Internal organisation:** A vertical SiC MOSFET whose gate sits on a trench sidewall, with a second trench in the source area: ROHM wording is that the source trench alleviates electric-field concentration at the bottom of the gate trench and secures long-term reliability, while the trench gate removes JFET resistance present in planar DMOS, bringing on-resistance close to the SiC material limit. Third generation (2015 trench mass production) cut on-resistance about 50 percent and input capacitance about 35 percent versus second-generation planar in TechWeb wording; fourth generation (1200 V, samples June 2020) improved the double trench for 40 percent lower on-resistance per unit area without sacrificing short-circuit withstand time and 50 percent lower switching loss via reduced gate-drain capacitance; fifth generation (bare-die support 2025, development completed March 2026, discrete/module samples from July 2026) claims about 30 percent lower on-resistance at Tj=175C versus fourth generation at same breakdown voltage and chip size, through structural enhancements and process optimization whose details are not published. Devices ship as bare chips, discretes (for example SCT3040KR 1200 V, 55 A, 40 mohm TO-247-4L with separate power/driver source terminals; TSC3PAK 750/1200 V lineups) and molded modules: TRCDRIVE pack 2-in-1 for traction inverters up to 300 kW, unique structure maximizing heat-dissipation area, press-fit control pins on top, two-layer main wiring at 5.7 nH, production capacity about 30 times conventional case-type modules in business-page wording. Cell pitch, trench depth/width, gate-oxide thickness, drift-layer doping/thickness, die size per part and module internal layout are not published in sources read.
+
+**Trace:** Isolated driver raises gate voltage; channel forms along trench sidewalls in the p-body, connecting source to the n-drift region without a planar JFET neck. Current flows vertically: Electrons cross channel, drift layer and substrate to the drain; on-resistance is channel plus drift plus substrate/contact terms, the drift term set by breakdown class (750/1200/1700 V). Switching transition: Gate charge moves through Miller plateau; reduced Cgd in 4th gen wording halves switching loss versus previous generation; Kelvin source terminal (TO-247-4L) keeps load-current di/dt out of the gate loop. Freewheeling: In a half-bridge module the opposing device or its body diode / SiC SBD carries inductive current; SCH-series discretes integrate a SiC SBD to improve body-diode reverse recovery in TechWeb wording. Heat leaves: Losses heat the die; TRCDRIVE pack spreads heat over maximized dissipation area, TSC3PAK moves the dissipation surface to the package top for surface-mount heatsinking. Protection window: Short-circuit withstand time trades against on-resistance; driver UVLO/Miller clamp and system desaturation/overcurrent protection must act inside that window, whose numeric value per part is not in sources read.
+
+**Bottleneck relieved / created:** Relieves the planar SiC bottleneck: JFET resistance and gate-oxide field crowding that kept trench SiC unreliable, enabling lower loss at 800 V-class traction and server supplies. Creates new bottlenecks: SiC wafer cost/defects and 8-inch migration, gate-oxide reliability at trench corners, module inductance/thermal density at hundreds of amps, and fab utilization risk when BEV growth slows - the FY2026 impairment is that bottleneck made financial.
+
+**Governing numbers:** Mass production SiC MOSFET 2010; trench 2015; 3rd gen on-resistance about -50 percent, Ciss about -35 percent vs 2nd gen planar; 4th gen 1200 V, on-resistance/area -40 percent, switching loss -50 percent vs previous; 5th gen about -30 percent on-resistance at Tj=175C vs 4th gen same breakdown/chip size; SCT3040KR 1200 V/55 A/40 mohm; TSC3PAK 14.00 x 18.58 x 3.50 mm, creepage 6.66 mm, 750 V 13 mohm/102 A best, 1200 V 18 mohm/79 A best in launch table; TRCDRIVE pack to 300 kW, 1.5x power density claim, 5.7 nH.
+
+**Sources:** ROHM 4th Generation SiC MOSFET release 17 June 2020; 5th Generation release 21 April 2026; TechWeb trench-structure article 11 Jan 2018; TSC3PAK release 9 June 2026; discrete business page; TRCDRIVE pack online-sales release 12 March 2026.
+
+#### BD96801Qxx-C configurable PMIC: 4 bucks, 3 LDOs, OTP sequencer and supervision
+
+**Internal organisation:** An automotive configurable PMIC for application processors, SoCs and FPGAs in UQFN48FV6060, 6.0 x 6.0 x 1.0 mm. Four switching buck channels (spec table: 0.5-3.3 V, 2 A, 2 A, 4 A, 4 A) with built-in MOSFETs for BUCK3/BUCK4 and selectable built-in or external driver MOS (BD96340MFF-C) for BUCK1/BUCK2, dual-phase operation for BUCK1+2 and BUCK3+4, remote sensing at point of load, ultra-high buck switching frequency up to 4 MHz in feature wording while the spec table lists SW frequency max 2.25 MHz - both kept, disputed. Three LDO channels (0.3-3.3 V, 0.3 A each), LDO5/6 multipurpose, LDO7 selectable load switch or LDO. Input 2.7-5.5 V, circuit current typ 8.2 mA, shutdown typ 0 uA in spec table, -40 to 125C, AEC-Q100 Grade 1, ISO 26262 process compliant to support ASIL-D. A programmable power sequencer is set by factory OTP, user EEPROM or I2C (Fast Mode 400 kHz, Fast Mode Plus 1 MHz with CRC); supervision includes OVD/UVD and thermal warning, protection OVP/UVP/TSD and UVLO on VIN, PVIN1-7 and VREG15IN; digital self-test covers OTP, sequence and detection, analog self-test covers detection, critical pins PRSTB/INTB/EN are self-tested, VREF and oscillator mutually monitor, and a Q and A watchdog timer runs. Scalable wording: internal MOSFET delivering up to 8 A output or external driver MOS with 40 A output. Control-loop topology per buck, compensation, OTP size, sequencer step count/timing granularity and die process node are not published in sources read.
+
+**Trace:** EN asserted; UVLO releases as VIN/PVIN rise; digital/analog self-tests check OTP, detection paths and critical pins before rails ramp. Sequencer reads configuration: OTP/EEPROM/I2C settings define each rail voltage, order and delay; VREF and oscillator cross-monitor while the sequence state machine steps. Bucks ramp: BUCK1-4 switch (built-in or external MOS, single or dual phase) into external inductors; remote sense trims voltage at the SoC load point, not the package pin. LDOs clean up: LDO5/6 supply noise-sensitive rails, LDO7 acts as LDO or load switch; supervision comparators watch OVD/UVD per rail. Host supervises: SoC talks I2C with CRC, services Q and A watchdog, reads interrupts; thermal warning precedes thermal shutdown if junction rises. Fault or shutdown: OVP/UVP/TSD or watchdog fault forces defined reset/interrupt behavior; shutdown current typ 0 uA in spec table when disabled.
+
+**Bottleneck relieved / created:** Relieves the SoC power-tree bottleneck: one configurable chip replaces discrete regulators and sequencer logic across cockpit, ADAS and FPGA boards, with OTP variants (BD96801Q12 for SemiDrive X9, Q30 for Spartan7/Artix7) instead of board respins. Creates new bottlenecks: 2.7-5.5 V input means an upstream pre-regulator in 12 V vehicles, external inductors/caps still dominate area, 4 MHz-class switching trades EMI against magnetics size, and ASIL-D supervision adds self-test/watchdog complexity the host must service correctly.
+
+**Governing numbers:** 7 channels (4 buck + 3 LDO); Vin 2.7-5.5 V; buck outputs 0.5-3.3 V at 2/2/4/4 A spec table, scalable wording 8 A internal / 40 A external MOS; LDO 0.3-3.3 V at 0.3 A; switching up to 4 MHz feature wording vs 2.25 MHz spec-table max (disputed); I2C 400 kHz / 1 MHz with CRC; 8.2 mA typ circuit current; UQFN48 6.0 x 6.0 x 1.0 mm; -40 to 125C.
+
+**Sources:** ROHM BD96801Qxx-C product page (specifications and features); SemiDrive REF66004 release 22 May 2024; APEC 2025 scalable PMIC wording.
+
+**Down to the primitives (Level-3)**
+
+#### EcoSiC MOSFET/module primitives
+
+Primitives of the double-trench SiC switch and its module. Parameters only where ROHM material publishes them; cell geometry is not published in sources read.
+
+- Trench gate channel: Gate on trench sidewall forms inversion channel vertically; removes planar JFET resistance. Pitch/depth not published.
+
+- Source trench (field relief): Second trench in source area alleviates field concentration at gate-trench bottom for reliability; dimensions not published.
+
+- Drift region / substrate: Sets 750/1200/1700 V breakdown and most on-resistance; doping and thickness not published.
+
+- Body diode / integrated SiC SBD: Freewheel path; SCH series integrates SBD to improve reverse recovery versus body diode.
+
+- Gate capacitances Cgs/Cgd/Cds: Parasitic capacitances set switching loss; 4th gen reduces Cgd for 50 percent lower switching loss claim. Values per part in datasheets, not in sources read.
+
+- Kelvin source terminal: TO-247-4L separates power and driver source to maximize switching speed; TSC3PAK adds top-side thermal pad and 6.66 mm creepage groove.
+
+- Module wiring / press-fit pins: TRCDRIVE pack two-layer main wiring at 5.7 nH; press-fit signal terminals connect gate-driver board from top.
+
+- Thermal interface / heatsink path: Maximized dissipation area in molded module; TSC3PAK top surface comparable to TO-247-4L in company wording.
+
+No queue/FIFO primitives exist in a power switch; the governing primitives are field, charge and heat. Generic cell details beyond ROHM wording are labelled textbook-standard at Level-4.
+
+#### BD96801 PMIC primitives
+
+Primitives of the configurable PMIC. Parameters only where the product page publishes them; loop compensation and OTP size are not published.
+
+- Buck power stages (MOSFET pairs): BUCK3/4 built-in MOSFETs; BUCK1/2 built-in or external BD96340MFF-C driver MOS; dual-phase pairing for higher current. 2/2/4/4 A spec table.
+
+- PWM control loops: Regulate 0.5-3.3 V rails at up to 4 MHz feature wording (2.25 MHz spec max, disputed); topology/compensation not published.
+
+- LDO pass devices: Three 0.3 A linear regulators 0.3-3.3 V; LDO7 doubles as load switch.
+
+- OTP / EEPROM configuration memory: Stores rail voltages and power sequence; factory OTP variants per SoC, user EEPROM or I2C override. Capacity not published.
+
+- Sequencer FSM: Steps rails in programmed order/delay, runs digital self-test of OTP/sequence/detection; step count not published.
+
+- Supervision comparators: OVD/UVD per rail, thermal warning, OVP/UVP/TSD protection, UVLO on VIN/PVIN1-7/VREG15IN; thresholds not in sources read.
+
+- VREF + oscillator mutual monitor: Reference and clock cross-check each other for functional safety; Q and A watchdog supervises host.
+
+- I2C interface with CRC: Fast Mode 400 kHz and Fast Mode Plus 1 MHz configuration/status channel to SoC host.
+
+External inductors and capacitors remain off-chip primitives; remote-sense pins move the feedback point to the load.
+
+**Down to the gates (Level-4)**
+
+#### EcoSiC device floor: gates and device physics
+
+Below the primitives is device physics, labelled as such. ROHM-specific published structure is the double trench; the rest is textbook-standard construction, not ROHM fact.
+
+- MOS gate stack (textbook-standard): Gate electrode / gate oxide / SiC channel: oxide field at trench corners is the reliability limiter the source trench relieves; oxide thickness not published by ROHM in sources read.
+
+- p-body / n-drift junction (textbook-standard): Reverse-biased junction supports drain voltage; field peaks near trench bottom unless shielded - generic vertical-MOSFET physics.
+
+- Channel inversion layer (textbook-standard): Gate bias inverts p-body surface along trench sidewall; channel resistance falls with gate overdrive and cell density.
+
+- Drift conduction (textbook-standard): Majority-carrier drift through lightly doped SiC; wide bandgap allows thinner drift for same voltage than silicon - material property, not a ROHM claim.
+
+- Body-diode PN junction (textbook-standard): Parasitic diode between p-body and drift; bipolar conduction can degrade SiC in principle, hence SBD integration options.
+
+- Schottky barrier (textbook-standard): Metal-SiC barrier conducts majority carriers only, near-zero reverse recovery versus PN diode.
+
+- Gate charge / Miller plateau (textbook-standard): Cgd charge during drain-voltage swing sets switching time and loss; driver current and gate resistance govern dv/dt and EMI.
+
+- Thermal conduction path (textbook-standard): Die, die-attach, substrate/leadframe and heatsink resistances in series set junction rise; module structure maximizes area in ROHM wording.
+
+Transistor-level decomposition stops at the power device itself: it is one large transistor made of many parallel cells, cell count not published. No logic-gate floor applies to the switch; its driver IC has the gate floor.
+
+#### BD96801 gate/transistor floor
+
+Generic textbook-standard constructions for the PMIC primitives, labelled as such; ROHM does not publish transistor counts, process node or cell library in sources read.
+
+- Power MOSFET switches (textbook-standard): Large LDMOS/DMOS-style devices (BCD-class process is generic for such PMICs, not confirmed for this part) carry buck current; Rds(on) trades die area against switching loss.
+
+- Gate drivers (textbook-standard): CMOS inverter chains with dead-time logic drive high/low-side gates; shoot-through prevention is an FSM/interlock function.
+
+- Error amplifier / comparator (textbook-standard): Differential pair plus current mirror compares feedback to VREF; PWM comparator against ramp sets duty cycle in voltage-mode loops generically.
+
+- Bandgap reference (textbook-standard): PTAT plus CTAT junction voltages sum to temperature-stable VREF; mutual monitoring compares it against oscillator-derived checks in ROHM wording.
+
+- OTP memory cells (textbook-standard): One-time-programmable fuses/antifuses store configuration; EEPROM variant uses floating-gate cells generically. ROHM cell type not published.
+
+- Sequencer FSM gates (textbook-standard): D flip-flops (two cross-coupled latch stages, about 20-28 transistors in standard libraries) plus NAND/NOR next-state logic step the rails.
+
+- Watchdog counter (textbook-standard): Binary counter plus window comparators implement Q and A timing; overflow/underflow raises fault.
+
+- I2C logic (textbook-standard): Open-drain drivers, synchronizers, shift register and CRC LFSR (XOR feedback) implement the serial interface generically.
+
+All transistor counts are textbook-standard library figures, not BD96801 facts. Published ROHM facts stop at channel counts, voltages, currents, package and feature list.
+
+**Key numbers**
+
+- Founded September 17, 1958 in Kyoto (Toyo Electric; resistor activity from 1954); R.ohm brand circa 1966; Silicon Valley 1971; renamed ROHM Co., Ltd. 1981; Tokyo listing code 6963; HQ 21 Saiin Mizosaki-cho, Ukyo-ku, Kyoto
+
+- FY ended March 31, 2026: net sales 481,148 million yen (+7.3 percent), operating profit 10,864 million yen, ordinary profit 19,222 million yen, loss attributable to owners of parent 158,424 million yen, EBITDA 67,890 million yen
+
+- Impairment FY ended March 2026: 193,600 million yen, mainly Discrete (power devices), particularly SiC production equipment at domestic and overseas plants
+
+- Segments FY ended March 2026: ICs 218,390 million yen / 45 percent, Discrete 205,263 / 43 percent, Modules 31,589 / 7 percent, Others 25,903 / 5 percent; segment profit ICs 24,535, Discrete loss 22,704, Modules 3,522, Others 4,104 million yen
+
+- Six months ended September 30, 2026: sales 279,483 million yen (+14.4 percent), operating profit 17,487 million yen; FY ending March 2027 forecast raised to 550,000 million yen sales, 50,000 million yen operating profit (November 2026 report)
+
+- Employees disputed by date/source: 23,754 consolidated at March 31, 2023 (corporate profile); 22,608 at March 2025 and 22,405 at June 2025 in financial highlights wording
+
+- EcoSiC: SiC MOSFET mass production 2010, trench type 2015, 4th gen 1200 V samples June 2020 (on-resistance per area -40 percent, switching loss -50 percent vs previous in company wording), 5th gen developed March 2026 (about -30 percent on-resistance at Tj=175C vs 4th gen, same breakdown/chip size)
+
+- TRCDRIVE pack: 2-in-1 SiC molded module for xEV traction inverters up to 300 kW, 1.5x power density vs general SiC molded modules in company wording, 5.7 nH inductance, press-fit signal terminals; mass production launched 2024
+
+- TSC3PAK package (June 2026): 14.00 x 18.58 x 3.50 mm top-side cooling, 6.66 mm creepage, 750 V parts 13-65 mohm / 24-102 A and 1200 V parts 18-90 mohm / 18-79 A in launch lineup
+
+- BD96801Qxx-C PMIC: 4 buck + 3 LDO, Vin 2.7-5.5 V, outputs 0.5-3.3 V bucks (2/2/4/4 A) and 0.3-3.3 V LDOs (0.3 A each) in spec table, up to 8 A internal / 40 A external MOS wording, UQFN48 6.0 x 6.0 x 1.0 mm, AEC-Q100 Grade 1, ASIL-D process
+
+- Nano technologies: Nano Pulse Control 9 ns on-time (2017, 60 V to 2.5 V BD9V100MUF), control pulse improved to 2 ns in 2023 wording; Nano Energy 180 nA class; Nano Cap stable with 100 nF at MCU side, output capacitance below 1/10 conventional
+
+- EcoGaN: 650 V HEMTs mass production May 2023 (GNP1070TC-Z 70 mohm, 20 A, Qg 5.2 nC; GNP1150TCA-Z 150 mohm, 11 A), jointly developed with Ancora Semiconductors (Delta affiliate); BM3G0xxMUV-LB power-stage ICs integrate HEMT plus driver, 2.5-30 V drive range
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: double-trench SiC cell; molded SiC modules built like discretes (TRCDRIVE pack); Nano analog extremes (ns pulse, nA quiescent, nF-stable LDO); EMARMOUR EMI-hard analog; vertical IDM from crystal/resistor to module. Limits and tradeoffs: capital intensity and SiC fab utilization (193,600 million yen impairment, discrete segment loss 22,704 million yen in FY ended March 2026); BEV demand sensitivity; resistor/Others stagnation and site consolidation; analog breadth without leading-edge digital SoC scale - PMICs power other vendors' SoCs rather than ROHM application processors; GaN jointly developed with Ancora/Delta rather than wholly in-house; employee and market-share numbers vary by source/date. Lineage: resistor pioneer (1954/1958) to transistors/diodes (1967 in company histories), ICs (1969), Silicon Valley design (1971), SiCrystal acquisition (2009), SiC mass production (2010), Kionix MEMS (joined 2009), LAPIS merger (2024), Solist-AI MCUs (2025), and March 2026 business-integration discussions with Toshiba Electronic Devices and Storage semiconductor business and Mitsubishi Electric power devices at memorandum stage. One-line summary: ROHM is the vertically integrated power-and-analog IDM whose double-trench SiC, Nano control ICs and resistor-to-module manufacturing make conversion efficiency a materials-to-system co-design - and whose fabs make it pay when EV demand slows.
+
+**Honesty / disputes**
+
+Honesty and disputes: first/leading/industry-leading/world claims (SiC MOSFET mass production 2010, trench 2015, lowest on-resistance, TRCDRIVE 1.5x density, TSC3PAK class-leading creepage, GaN figure of merit, laser-diode production volume, AI MCU first, Nano smallest/industry-best) are vendor claims recorded disputed, not independently verified here. Conflicting numbers kept both ways: 5th-gen on-resistance about 30 percent lower at Tj=175C in April 2026 release versus discrete business page wording of a 30 percent increase in on resistance per unit surface area (read as page error, both recorded); BD96801 switching up to 4 MHz feature wording versus 2.25 MHz spec-table max; employee counts 23,754 (Mar 2023) versus 22,608 (Mar 2025) versus 22,405 (Jun 2025); founding 1954 activity versus September 17, 1958 establishment; FY2027 forecasts 510,000 million yen sales in May 2026 report versus 550,000 million yen in November 2026 report (forecast revision, both dated). Unverifiable from primary sources read: SiC cell geometry, gate-oxide/drift parameters, die sizes, short-circuit withstand numeric values, PMIC process node/loop topology/OTP size, exact market shares, and whether Toshiba/Mitsubishi integration reaches definitive agreement. Generic Level-4 constructions are labelled textbook-standard/device-physics, never ROHM facts.
+
+**Fact records**
+
+108 fact records appended to fact-records.json in the same run ({'disputed': 30, 'verified': 72, 'unverifiable': 6}); leader/first claims and conflicting 5th-gen, PMIC frequency, employee and forecast numbers disputed; internals not published recorded unverifiable.
+
+### Diodes Incorporated — Discrete, Analog and Connectivity Platform: SiC MOSFETs, Pericom Crossbars and Timing (incorporated 1959; net sales $1,482.1 million in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Diodes Incorporated is the Plano, Texas application-specific standard-products platform built around the small parts that surround every SoC: discrete power devices, protection, analog and power management, logic, and — after the 2015 Pericom acquisition — high-speed connectivity, signal integrity and timing. Incorporated in California in 1959 and reincorporated in Delaware in 1968, listed on Nasdaq as DIOD and headquartered at 4949 Hedgcoxe Road, Suite 200, Plano, Texas 75024, it reported 2025 net sales of $1,482.1 million, up 13.0 percent, gross profit $462.4 million at 31.2 percent margin, operating income $35.5 million and net income $66.1 million; Q3 2026 revenue reached a record $532.6 million, up 35.8 percent year over year, with Q4 2026 guided to about $550 million. The catalog exceeds 28,000 products, about 45 billion units shipped in 2025 to over 50,000 customers, in a single reported segment. End markets in 2025: computing 27 percent, industrial 23 percent, automotive 19 percent, consumer 18 percent, communications 13 percent. Two signature mechanisms anchor the entry: the DMWSH120H18HQTSCQ 1200 V SiC MOSFET in topside-cooling QDPAK (18 mohm max at VGS=18 V, 144 A at TC=25C, Kelvin driver-source pin), representing the discrete power core; and the Pericom PI3USB31532Q 6:4 differential crossbar switch routing 10 Gbps USB 3.2 and DisplayPort 2.1 UHBR10 through one USB Type-C connector at -1.7 dB insertion loss and 8.3 GHz bandwidth, representing the connectivity layer. Leading, premier and industry-first wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: Diodes is the counterpoint to the SoC itself — proof that system value also lives in the dozens of standard parts that switch power, clamp transients, route 10-128 Gbps signals, generate sub-30 fs clocks and sense position around the main processor. Its architecture is breadth engineered as one catalog: the same total-solutions sale can place the SiC MOSFET in an on-board charger, the isolated driver that switches it, the Hall latch that commutates the motor, the LED driver in the lamp, the TVS on the USB-C port, the crossbar that routes DisplayPort through that port, and the PCIe clock that times the server the car talks to. Acquisitions are the integration mechanism — Pericom (2015, about $413 million) for connectivity/timing, Lite-On Semiconductor (2020, about $446 million cash) for discrete scale and glass-passivated rectifiers, Fortemedia (2024) for voice processing, ElevATE (2026, $250 million) for automated-test-equipment analog — layered on a hybrid manufacturing model that mixes owned fabs with external sourcing. The counterweight is cyclicality and mix: 2025 gross margin fell to 31.2 percent from 33.2 percent despite 13.0 percent sales growth, operating income was only 2.4 percent of sales, and the stated goal of $1.0 billion gross profit on $2.5 billion sales at 40 percent margin remains well ahead of reported results; Q3 2026 record revenue and 36.1 percent gross margin show the operating leverage when loading rises.
+
+**Building blocks**
+
+- Discrete power (Si/SiC MOSFETs, SBR, rectifiers): 1200-1700 V SiC MOSFETs, silicon MOSFETs, Schottky/SiC diodes, super barrier rectifiers, bridges and bipolar transistors; on-resistance, forward drop and package thermal path are the design variables.
+
+- Protection (TVS/ESD, USB-C, power line): Low-capacitance TVS arrays and data/power-line protection clamp ESD and surge at high-speed ports without closing the eye; IEC 61000-4-2 to plus/minus 30 kV in datasheet wording.
+
+- Analog and power management: AC-DC/DC-DC converters, LDOs, LED drivers (AL8860Q hysteretic buck, AL8866Q multi-topology), op amps, references, supervisors and USB power switches.
+
+- Isolation and gate drive (RobustISO): Silica capacitive barriers carry dual-channel gate-drive commands across up to 13 kVRMS breakdown in company wording, with deadtime, de-glitch filtering and UVLO.
+
+- Connectivity and signal integrity (Pericom): PI3USB31532Q 6:4 USB/DP crossbar, PI3EQX linear ReDrivers to PCIe 5.0 32 Gbps, mux/demux, packet switches and level shifters preserve signal integrity without retiming.
+
+- Timing and frequency control: PI6C clock generators/buffers (PI6CG33A06 under 30 fs RMS jitter for PCIe 7.0) with LP-HCSL integrated termination, plus crystals and oscillators.
+
+- Sensing, logic and protocol control: Hall switches/latches and AH4930Q 3D linear sensor, standard/single-gate logic, analog switches, AP43776Q USB PD decoder MCU, Fortemedia voice and ElevATE ATE analog.
+
+- Hybrid manufacturing and co-packaging: Owned fabs and assembly/test in Asia, Europe and the US plus external sourcing; multichip arrays co-package discrete, analog and mixed-signal silicon in miniature packages.
+
+**The piece that makes it special**
+
+The piece that makes it special is catalog breadth treated as a system architecture: Diodes sells the connective tissue of electronic systems — power switching, protection, regulation, isolation, high-speed routing, clocking and sensing — as one total-solutions platform, and buys missing layers (Pericom connectivity/timing, Lite-On discrete scale, Fortemedia voice, ElevATE test-equipment analog) instead of building a flagship SoC. The two emblems sit at opposite ends of that tissue: a 1200 V SiC MOSFET whose value is milliohms, nanocoulombs and a topside thermal path in QDPAK, and a passive 6:4 differential crossbar whose value is -1.7 dB insertion loss at 10 Gbps in 3 x 6 mm. Both are judged by how little they disturb the system around them — conduction and switching loss in one case, eye closure in the other — and both depend on packaging and manufacturing as much as die design. The cost is exposure to standard-product price pressure and semiconductor cyclicality across 28,000-plus SKUs.
+
+**The architecture**
+
+The architecture is a standard-products platform in four layers. Device layer: discrete silicon/SiC power and protection dies optimized for on-resistance, forward voltage, capacitance and avalanche ruggedness, plus analog/mixed-signal dies for regulation, sensing, isolation, switching and timing. Package layer is a first-class design variable: miniature high-power-density and topside-cooling packages (QDPAK with Kelvin source, PowerDI, DFN2020 2 x 2 mm), wettable-flank QFNs for automotive inspection, and multichip arrays that co-package separate discrete, analog and mixed-signal chips so one part replaces several. Signal/power layer: crossbar switches and linear ReDrivers preserve eye opening across connectors and traces without retiming, LP-HCSL clock generators distribute reference clocks with integrated termination, capacitive isolation barriers carry gate-drive commands across kilovolts, and PD decoders negotiate USB-C power contracts in firmware. Manufacturing/sales layer: hybrid internal/external wafer fabrication and assembly/test across China, Taiwan, the UK, Germany and the US, ISO 9001/14001 and IATF 16949 automotive certification, distribution-led sales (distributor sales $959.7 million of $1,482.1 million in 2025) to over 50,000 customers, and total-solutions design-in selling across automotive, industrial, computing, consumer and communications end markets. One reported segment, standard semiconductor products, reflects that the catalog is managed as a single platform.
+
+**How work flows through it**
+
+- Design the standard part: Circuit, device and package engineers translate customer electrical and packaging requirements into a catalog specification; design centers span Plano, Milpitas, Taiwan, China, Oldham, Greenock and Bratislava.
+
+- Fabricate wafers: Owned fabs in Shanghai/Wuxi, Oldham, Greenock, Hsinchu and South Portland run discrete, analog and mixed-signal processes; external foundries supplement capacity in the hybrid model.
+
+- Assemble and co-package: Assembly/test in Shanghai, Chengdu, Wuxi, Neuhaus and Chongli builds miniature, topside-cooling and wettable-flank packages and multichip arrays combining separate dies.
+
+- Qualify for the market: Automotive parts are AEC-Q100/Q101 qualified, PPAP capable and built in IATF 16949 facilities; ISO 9001/14001 cover the manufacturing base.
+
+- Design in as a solution: Field application engineers sell total solutions — MOSFET plus driver plus protection plus clock plus crossbar — into automotive, industrial, computing, consumer and communications sockets.
+
+- Ship at unit scale: About 45 billion units shipped in 2025, mostly through distribution ($959.7 million distributor vs $522.4 million direct sales), to over 50,000 customers.
+
+**Inside the signature blocks (Level-2)**
+
+#### DMWSH120H18HQTSCQ 1200 V SiC MOSFET in QDPAK
+
+**Internal organisation:** A vertical n-channel silicon-carbide power MOSFET rated 1200 V, presented as a discrete switch for on-board chargers, DC/DC converters, e-fuses and auxiliary inverters. Published internals are terminal-level: drain, gate, source and a separate K driver-source (Kelvin) pin in the QDPAK topside-cooling/negative-standoff package, weight about 2.14 g, AEC-Q101 qualified and PPAP capable. Electrical organization is given by the datasheet tables: RDS(on) typ 13 mohm / max 18 mohm at VGS=18 V, ID=75 A (typ 16 mohm at VGS=15 V), continuous ID 144 A at TC=25C and 102 A at TC=100C, pulsed IDM/ISM 316 A, body-diode forward voltage typ 4.1 V at VGS=-3 V and IS=75 A, transconductance typ 21 S. Dynamic organization: Ciss 4279 pF, Coss 227 pF, Crss 8.2 pF at VDS=800 V; Qg 173.8 nC (Qgs 74.3 nC, Qgd 33.9 nC) for VGS=-5/+18 V; internal gate resistance typ 1.04 ohm; switching at VDS=800 V, ID=75 A, Rg=4.7 ohm gives tD(on) 21.1 ns, tr 36.4 ns, tD(off) 36.2 ns, tf 10.6 ns, Eon 1182 uJ and Eoff 223 uJ; body-diode reverse recovery tRR 26.9 ns, QRR 283 nC, IRRM 18.2 A. Recommended gate drive is -5/+18 V (absolute -10/+22 V), threshold 2.04-4.4 V, junction range -55 to 175C, RthetaJC 0.268 C/W. Cell geometry (planar vs trench), cell pitch, gate-oxide thickness, drift-layer doping/thickness, die size and short-circuit withstand time are not published in sources read; Diodes application notes state its SiC products use an optimized Crss/Ciss ratio for VGS spike suppression and discuss 0 V turn-off, without publishing the cell design.
+
+**Trace:** Isolated or non-isolated driver charges the gate through the Kelvin source reference; gate charge Qgs then Qgd moves the device through the Miller plateau, with Crss only 8.2 pF limiting drain-voltage coupling back into the gate. Channel and drift conduct: At VGS=18 V the channel plus drift region present typ 13 mohm; at 75 A that is about 0.98 V drop and roughly 73 W conduction loss before temperature rise, which is why the QDPAK topside path at 0.268 C/W junction-to-case matters. Switching transition: Inductive turn-on at 800 V/75 A dissipates typ 1182 uJ and turn-off 223 uJ with 4.7 ohm gate resistance; total gate charge 173.8 nC sets driver current and deadtime needs in a half bridge. Freewheel through body diode: During deadtime the intrinsic body diode carries current at typ 4.1 V forward drop — far above a silicon diode — so synchronous rectification or an external SiC Schottky is favored; reverse recovery charge is 283 nC. Heat exits the top: Losses flow through the QDPAK topside cooling surface to a heatsink/cold plate rather than only through the PCB, with negative standoff aiding assembly; junction limit is 175C.
+
+**Bottleneck relieved / created:** Relieves the silicon MOSFET/IGBT bottleneck at 1200 V: SiC drift-region physics (generic textbook context) allows much lower on-resistance for a given breakdown class and nanosecond switching, cutting conduction and switching loss in chargers and DC/DC stages. Creates new bottlenecks: gate-drive design (18 V drive, tight threshold window 2.04-4.4 V, Miller coupling through Crss), body-diode drop and recovery during deadtime, EMI from fast edges (the subject of Diodes AN1202), and thermal extraction at 144 A class currents, which the QDPAK topside package and Kelvin pin are meant to address.
+
+**Governing numbers:** 1200 V BVDSS; RDS(on) 13 typ / 18 max mohm at 18 V, 75 A; ID 144 A (TC=25C), 102 A (TC=100C), pulsed 316 A; Qg 173.8 nC, Qgd 33.9 nC; Ciss 4279 pF, Coss 227 pF, Crss 8.2 pF at 800 V; Eon 1182 uJ, Eoff 223 uJ at 800 V/75 A/Rg 4.7 ohm; tRR 26.9 ns, QRR 283 nC; VSD typ 4.1 V; RthetaJC 0.268 C/W, RthetaJA 38.2 C/W; TJ -55 to 175C; QDPAK, about 2.14 g; AEC-Q101. Cell pitch, oxide thickness, drift parameters, die size and short-circuit time not published in sources read.
+
+**Sources:** DMWSH120H18HQTSCQ datasheet DS47683 Rev. 2-2 (September 2026); Diodes SiC MOSFET product page (rated to 1700 V); AN1200 0 V turn-off and AN1202 gate-driver EMI application notes (2026).
+
+#### PI3USB31532Q 6:4 USB Type-C / DisplayPort crossbar switch
+
+**Internal organisation:** A passive differential crossbar from the Pericom line that routes high-speed lanes between host-side sources and a reversible USB Type-C connector. Published organization: six differential channels on one side to four on the connector side (6:4/4:6), supporting three Type-C configuration modes — one lane of USB 3.2 Gen 2 (10 Gbps) alone; one USB lane plus two DisplayPort 2.1 UHBR10 channels; or four DP UHBR10 channels — with DP AUX connected to SBU1/SBU2 sideband pins in DisplayPort modes. Configuration is by I2C or on-chip logic from four external pins. The automotive PI3USB31532Q is AEC-Q100 Grade 2 (-40 to +105C), IATF 16949 manufactured, PPAP capable, in a 40-pin W-QFN3060-40 occupying 3 x 6 mm, priced $1.10 in 3,500-piece quantities in release wording. Signal-integrity numbers: -3 dB bandwidth 8.3 GHz, insertion loss -1.7 dB, return loss -15 dB and crosstalk -38 dB at 10 Gbps; the earlier PI3USB31532 release adds 10 ps bit-to-bit skew and 1 mW active power for the non-automotive part. Internal switch-cell design, on-resistance, off-capacitance per lane, ESD structure and process node are not published in sources read; application note AN1141 treats the family as passive switches and gives trace-length budgets (for example maximum 4.0 inch DP 1.3 and 4.5 inch USB 3.1 paths from an Intel source through the switch to the connector in its guideline wording).
+
+**Trace:** USB PD/CC logic (often a companion decoder such as AP43776Q) determines plug orientation and whether the port carries USB data, DisplayPort alt mode, or both; the crossbar itself is configured over I2C or four control pins. Select the mode: Control logic sets the 6:4 matrix to USB-only, USB plus two DP lanes, or four DP lanes, and connects AUX to SBU1/SBU2 when DisplayPort is active, handling connector flip by lane swapping. Pass the differential eye: 10 Gbps USB or UHBR10 DisplayPort differential pairs traverse the passive switch cells with -1.7 dB insertion loss and -38 dB crosstalk at 10 Gbps; no retiming or equalization is performed, so the source eye budget must absorb the loss. Reach the connector: Signals exit to the Type-C receptacle within the trace budget the application note describes; a companion ReDriver (for example PI3DPX1207Q) can be added where channel length demands equalization.
+
+**Bottleneck relieved / created:** Relieves the Type-C lane-assignment bottleneck: one reversible connector must carry USB, DisplayPort or both in either orientation, and a passive crossbar does the permutation in 3 x 6 mm at milliwatt-class power instead of separate muxes and redrivers. Creates the channel-loss bottleneck: passive insertion loss (-1.7 dB at 10 Gbps) and crosstalk consume link budget and cap trace length, so longer channels still need a linear ReDriver or retimer, and signal integrity depends on package/board design rather than active correction.
+
+**Governing numbers:** 6:4 differential crossbar; 10 Gbps USB 3.2 Gen 2 and DP 2.1 UHBR10; three configuration modes; I2C or four-pin control; -3 dB bandwidth 8.3 GHz; insertion loss -1.7 dB, return loss -15 dB, crosstalk -38 dB at 10 Gbps; 40-pin W-QFN3060-40, 3 x 6 mm; AEC-Q100 Grade 2, -40 to +105C; $1.10 at 3,500 pieces. Earlier PI3USB31532: 10 ps skew, 1 mW active power in release wording. Switch Ron, lane capacitance, ESD cell and process node not published in sources read.
+
+**Sources:** PI3USB31532Q automotive crossbar press release (2024); Pericom PI3USB31532 USB 3.1 Gen 2 / DP 1.3 release; AN1141 Type-C application note (April 2018); C-Link automotive PD charging and video evaluation board guide (April 2024).
+
+**Down to the primitives (Level-3)**
+
+#### SiC MOSFET primitives
+
+Primitives of the 1200 V SiC switch. Parameters only where the DMWSH120H18HQTSCQ datasheet publishes them; cell geometry is not published in sources read.
+
+- Gate channel (inversion layer): Forms under the gate at threshold 2.04-4.4 V and connects source to drift region; recommended drive -5/+18 V. Channel length/pitch not published.
+
+- Drift region: Lightly doped SiC layer that blocks 1200 V and dominates on-resistance; doping and thickness not published.
+
+- JFET / accumulation region: Textbook-standard vertical-MOSFET region between adjacent body regions; whether this design is planar or trench is not published in sources read.
+
+- Body diode (p-body/n-drift junction): Freewheel path with typ 4.1 V drop at 75 A, tRR 26.9 ns and QRR 283 nC; motivates synchronous rectification.
+
+- Gate capacitances Cgs/Cgd/Cds: Measured as Ciss 4279 pF, Coss 227 pF, Crss 8.2 pF at 800 V; optimized Crss/Ciss ratio claimed for gate-spike suppression.
+
+- Gate charge reservoir Qg: 173.8 nC total (Qgs 74.3 nC, Qgd 33.9 nC) that the driver must move each cycle; internal Rg typ 1.04 ohm.
+
+- Kelvin driver-source pin (K): Separate gate-return terminal in QDPAK so load-current di/dt in the power source lead does not modulate VGS.
+
+- Topside thermal path: QDPAK cooling surface with RthetaJC 0.268 C/W; package weight about 2.14 g, negative standoff for assembly.
+
+No queues or logic primitives exist in a power switch; governing primitives are field, charge and heat. Generic vertical-MOSFET structure is labelled textbook-standard at Level-4, not a Diodes cell disclosure.
+
+#### Crossbar switch primitives
+
+Primitives of the passive 6:4 differential crossbar. Parameters only where Diodes/Pericom material publishes them; switch-cell internals are not published in sources read.
+
+- Differential pass switch cell: Each lane pair is connected or isolated by a passive switch; together they give -1.7 dB insertion loss at 10 Gbps. Ron and cell topology not published.
+
+- Crossbar matrix (6:4 permutation): Any of six host-side differential channels can route to four connector-side channels, implementing USB/DP mode and plug-flip permutation.
+
+- AUX/SBU sideband path: Lower-speed DisplayPort AUX channel switched to SBU1/SBU2 pins in DP modes, alongside the high-speed lanes.
+
+- Control decoder (I2C / pin logic): I2C interface or four external pins select among three Type-C configuration modes; register map not in sources read.
+
+- Off-state capacitance / crosstalk path: Parasitic coupling between lanes measured as -38 dB crosstalk at 10 Gbps; per-lane capacitance not published.
+
+- Return-loss / impedance discontinuity: Package and cell parasitics give -15 dB return loss at 10 Gbps and 8.3 GHz -3 dB bandwidth.
+
+- ESD protection network: Textbook-standard clamp structures protect high-speed pins; ratings for this part not in sources read.
+
+- QFN package interconnect: 40-pin W-QFN3060-40, 3 x 6 mm; bondwire/leadframe parasitics are part of the channel budget in AN1141 trace guidelines.
+
+The crossbar is passive: no equalizer, CDR or FIFO primitives. Its primitives are switch cells, parasitics and control logic; adding a ReDriver supplies the missing equalization primitive.
+
+**Down to the gates (Level-4)**
+
+#### SiC MOSFET down to the gates and device floor
+
+Gate/transistor floor for the SiC switch. Textbook-standard constructions are labelled generic and are not Diodes disclosures; published part numbers are from the datasheet.
+
+- MOS gate stack: Textbook-standard: polysilicon or metal gate over gate oxide over SiC channel; oxide thickness and material for this part not published. Gate leakage max plus/minus 100 nA at -10/+22 V is published.
+
+- Inversion channel transistors: Textbook-standard: thousands of parallel cell transistors sum to gfs typ 21 S and 13 mohm typ on-resistance; cell count and pitch not published.
+
+- Drift-region resistor: Textbook-standard: undepleted drift layer acts as a voltage-dependent resistor in series with the channel; its design sets the 1200 V / 18 mohm tradeoff.
+
+- p-body/n-drift diode junction: Textbook-standard PN junction forming the body diode; published behavior is 4.1 V typ drop and 283 nC recovery charge at 75 A.
+
+- Miller capacitor Cgd: Textbook-standard gate-drain overlap/depletion capacitance; published Crss is 8.2 pF at 800 V, the coupling path for dv/dt-induced gate spikes.
+
+- Gate resistance network: Textbook-standard distributed poly/metal gate fingers; published internal Rg typ 1.04 ohm.
+
+- Source metallization and bond/clip: Textbook-standard current-spreading metal and package interconnect; QDPAK construction details beyond topside cooling and 2.14 g weight not published.
+
+- Thermal conduction stack: Textbook-standard die-attach, leadframe and mold compound conduction; published RthetaJC 0.268 C/W and RthetaJA 38.2 C/W bound the stack.
+
+Decomposition stops at the MOS transistor cell and PN junction; below that is SiC device physics (mobility, defect density, oxide interface traps), not architecture, and none of it is published for this part in sources read.
+
+#### Crossbar switch down to the gates
+
+Gate/transistor floor for the passive crossbar. Textbook-standard constructions are labelled generic; Diodes does not publish the switch-cell design in sources read.
+
+- Transmission-gate switch cell: Textbook-standard: parallel NMOS/PMOS pair passes differential signals bidirectionally; transistor sizes set Ron versus capacitance. Actual cell not published.
+
+- Gate-drive inverters: Textbook-standard CMOS inverter chains drive switch gates from decoded control signals; drive strength not published.
+
+- I2C slave / register file: Textbook-standard shift register, address comparator and mode registers behind the I2C interface; register map not in sources read.
+
+- Mode decoder logic: Textbook-standard combinational gates mapping I2C/pin inputs to the three Type-C lane configurations and AUX routing.
+
+- ESD clamp diodes / snapback devices: Textbook-standard diode strings or grounded-gate NMOS clamps on high-speed pins; structure and ratings not published for this part.
+
+- Parasitic junction capacitors: Textbook-standard drain/source junction and overlap capacitances of off switches load the lane; aggregate effect appears as -1.7 dB loss and 8.3 GHz bandwidth.
+
+- Substrate coupling path: Textbook-standard capacitive/resistive substrate network carrying lane-to-lane crosstalk, measured -38 dB at 10 Gbps.
+
+- QFN leadframe and bondwires: Textbook-standard package inductance/capacitance in series with each lane; 40-pin 3 x 6 mm W-QFN3060-40 is published, parasitics are not.
+
+Generic CMOS switch construction is textbook-standard, never a claim about the PI3USB31532Q die; published facts stop at bandwidth, loss, crosstalk, package and control interface.
+
+**Key numbers**
+
+- Incorporated 1959 in California, reincorporated Delaware 1968; Nasdaq DIOD; HQ 4949 Hedgcoxe Road, Suite 200, Plano, Texas 75024; 7,989 employees at December 31, 2025 (6,753 Asia, 790 Europe, 446 Americas)
+
+- 2025 net sales $1,482.1 million (+13.0 percent), gross profit $462.4 million, gross margin 31.2 percent, operating income $35.5 million (2.4 percent of sales), net income $66.1 million, diluted EPS $1.43
+
+- 2025 operating cash flow $215.5 million, capital expenditures $78.4 million (5.3 percent of sales); units shipped about 45 billion in 2025 vs 39 billion in 2024; over 28,000 products, over 50,000 customers
+
+- End markets 2025 (percent of product revenue): computing 27, industrial 23, automotive 19, consumer 18, communications 13; sales by region Asia $1,156.8 million, Europe $185.2 million, Americas $140.0 million
+
+- Q3 2026 revenue $532.6 million (+35.8 percent YoY, +19.5 percent sequential), GAAP gross margin 36.1 percent, GAAP net income $43.7 million, non-GAAP EPS $1.18; Q4 2026 guidance about $550 million revenue, 37.0 percent non-GAAP gross margin
+
+- DMWSH120H18HQTSCQ SiC MOSFET: 1200 V, RDS(on) typ 13 / max 18 mohm at VGS=18 V and ID=75 A, ID 144 A at TC=25C and 102 A at TC=100C, Qg 173.8 nC, Ciss 4279 pF, Crss 8.2 pF, RthetaJC 0.268 C/W, QDPAK topside cooling, AEC-Q101
+
+- PI3USB31532Q crossbar: 6:4 differential, 10 Gbps USB 3.2 Gen 2 / DP 2.1 UHBR10, -3 dB bandwidth 8.3 GHz, insertion loss -1.7 dB, return loss -15 dB, crosstalk -38 dB at 10 Gbps, 3 x 6 mm 40-pin W-QFN, AEC-Q100 Grade 2, $1.10 at 3,500 pieces in release wording
+
+- PI6CG33A06 PCIe 7.0 clock generator: six outputs, 25/100 MHz, RMS jitter under 30 fs vs 67 fs PCIe 7.0 maximum in company wording, LP-HCSL integrated termination, up to 24 external resistors eliminated, 5 x 5 mm VQFN, $2.80 at 3,000 pieces
+
+- API21550/API21552 RobustISO isolated gate drivers (Nov 2026): silica capacitive barrier to 13 kVRMS breakdown, predicted barrier life over 40 years in company wording, 4 A source / 6 A sink, 5 ns de-glitch filter, UVLO both sides, $0.99 at 1,000 pieces
+
+- Acquisitions: Pericom completed Nov 24, 2015 at $17.75/share, about $413 million; Lite-On Semiconductor completed Nov 30, 2020, about $446 million cash; Fortemedia Oct 2024; ElevATE completed Aug 27, 2026, $250 million all-cash, about $50 million expected first-year revenue
+
+- Stated goal: $1.0 billion gross profit on $2.5 billion net sales at 40 percent gross margin; interim 3-year targets $2.0 billion sales, about $700 million gross profit, 35 percent plus margin
+
+- Manufacturing: wafer fabs Shanghai/Wuxi, Oldham, Greenock, Hsinchu, South Portland; assembly/test Shanghai, Chengdu, Wuxi, Neuhaus am Rennweg, Chongli; single segment, standard semiconductor products
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: standard-products breadth as a platform (28,000-plus SKUs, 45 billion units, one segment); packaging as architecture (QDPAK topside cooling, PowerDI/DFN miniature power, multichip co-packaging); Pericom connectivity/timing layered onto discretes so one vendor covers power, protection, routing and clocking around the SoC; hybrid manufacturing mixing owned fabs with external sourcing for cost and flexibility; acquisition-led portfolio expansion (Pericom, Lite-On, Fortemedia, ElevATE). Limits and tradeoffs: standard parts face intense price pressure from larger rivals named in the 10-K (Infineon, Nexperia, NXP, onsemi, Renesas, TI, Vishay and others); gross margin 31.2 percent in 2025 fell despite growth, operating margin was 2.4 percent, and the $2.5 billion / 40 percent goal is distant; Asia concentration is high ($1,156.8 million of 2025 sales by shipment region, most employees and fabs in Asia) with tariff risk listed first among risk factors; passive crossbars and discrete switches depend on companion drivers/redrivers to complete a system. Lineage: incorporated 1959 as a discrete maker; Zetex-era analog and BCD/Pericom/Lite-On acquisitions broadened it into analog, mixed-signal and connectivity; recent direction is automotive/industrial content, AI data-center computing (27 percent of 2025 product revenue) and 48 V power conversion. One-line summary: Diodes is the standard-parts platform around the SoC — discrete power and protection plus Pericom routing and timing, manufactured hybrid-style and sold as total solutions at tens of billions of units a year.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor leading/premier/industry-first wording (including Pericom industry-first USB Type-C claims, ElevATE leading provider, glass-passivated rectifier leadership from the Lite-On deal, and record-revenue framing) is recorded disputed, not verified. Pericom aggregate consideration is about $413 million in the 2015 8-K/release but about $403.2 million in later pro-forma wording; Lite-On cash paid about $446 million vs aggregate consideration about $458 million including currency translation and about $453.4 million purchase outflow in Q4 2020 wording — kept disputed. ElevATE $250 million is the announced all-cash/base figure; earnout or adjustment detail was not in the completion release read, so final cost is not asserted. Employees 7,989 at Dec 31, 2025 in the 10-K vs about 8,400 in 2025 investor-presentation wording and 8,593 at Dec 31, 2024 — dated counts kept disputed. Sites: 32 sites in a 2024 release boilerplate vs the 2025 10-K location list; not reconciled. Q3 2026 results were preliminary/unaudited in the release wording. Unverifiable in sources read: SiC cell geometry/process and short-circuit time, crossbar switch-cell design/process node, exact market shares, process nodes for analog/connectivity dies, and December 2026 headcount. Generic Level-4 constructions are textbook-standard, not chip facts.
+
+**Fact records**
+
+119 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 91, 'unverifiable': 8}); exact quotes from primary sources read live; vendor leading/first claims disputed; internals not published are marked unverifiable.
+
+### Nexperia — Essential Semiconductors Platform: Cascode GaN FETs and TrEOS ESD Protection (independent 2017; revenue $2.04 billion in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Nexperia is the Nijmegen-headquartered essential-semiconductors platform that was NXP's Standard Products division until it became independent at the beginning of 2017, backed initially by Beijing Jianguang Asset Management and Wise Road Capital. It defines, designs and manufactures the discrete, logic, MOSFET, protection and analog parts that surround every SoC: revenue was $2.04 billion in 2025 against $2.06 billion in 2024, market share in its defined markets 9.8 percent, over 10,000 employees in current wording, around 100 billion products shipped annually, 700-plus patent families and 1,500-plus new products a year in company wording. Q3 2026 revenue was $389 million, up 9.3 percent on Q2, after the late-2025 loss of actual control over five Chinese subsidiaries, deconsolidated from 1 October 2025 with $1.18 billion of one-off losses in 2025. Two signature mechanisms anchor the entry: the GANC035-650TBH 650 V, 35 mohm cascode GaN FET, a normally-off device combining a high-voltage GaN HEMT with a low-voltage silicon MOSFET so standard 0-10/12 V MOSFET gate drivers and a plus/minus 20 V gate rating apply; and the PESD5V0R1BDSF-Q TrEOS ESD diode, a bidirectional snap-back clamp with 0.125 pF capacitance at 10 GHz and 5.7 V clamping at 8 A TLP in a 0.6 x 0.3 mm package. Leading, fastest and best wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: Nexperia is the volume counterpoint to the flagship SoC — evidence that system value also lives in the hundred-billion-unit layer of switches, rectifiers, clamps, logic gates and load switches around the processor, where a fraction of a picofarad, a milliohm or a cent of package cost decides a design. Its architecture is inherited scale plus packaging: Philips/NXP standard-products process and package heritage (Hamburg fab operating since 1953, SOT23-era miniaturization, TrenchMOS from Manchester) run as an integrated device manufacturer, with copper-clip LFPAK/CCPAK, DFN/DSN leadless and topside-cooled packages treated as electrical components, not enclosures. The cascode GaN FET and TrEOS diode show the two directions of travel: hiding wide-bandgap physics behind a silicon-MOSFET gate interface customers already know how to drive, and hiding ESD physics behind a near-invisible 0.125 pF load on a 10 Gbps-class line. The counterweight is concentration and governance: the 2025 loss of control over five Chinese subsidiaries removed key back-end capacity, forced deconsolidation and $1.18 billion of one-off losses, and 2026 has been a capacity-recovery year (about 55 billion pieces of annual back-end capacity installed in Malaysia/Philippines by October 2026) rather than a normal growth year.
+
+**Building blocks**
+
+- Silicon power MOSFETs (TrenchMOS, ASFET, LFPAK/CCPAK): 12-200 V P/N-channel devices; copper-clip LFPAK and 12 x 12 mm CCPAK1212 packages to 1.5 kW and 0.99 mohm at 100 V make package resistance part of the device.
+
+- Wide-bandgap power (cascode GaN, SiC MOSFET/diodes): GaN FETs under 80 V, 80-200 V and 650 V-plus plus bidirectional switches; 650-1200 V SiC MOSFETs with Kelvin source; Hamburg contributes GaN/SiC manufacturing.
+
+- Diodes (Zener, Schottky, fast recovery, avalanche): Rectification, voltage reference/clamping and switching diodes from the Hamburg small-signal/power discrete base.
+
+- Bipolar transistors (RET, BISS low VCEsat): General-purpose and resistor-equipped transistors up to Breakthrough In Small Signal low-VCEsat devices for load switching and gate driving.
+
+- ESD protection, TVS and signal conditioning (TrEOS): Snap-back TrEOS diodes at 0.125 pF-class capacitance, TVS, common-mode chokes and EMI filtering for high-speed and automotive lines.
+
+- Analog and logic ICs (logic, interface, power management): Standard/PicoGate logic, analog switches, I2C interface, translators, isolation, load switches (NPS4053, NPS1000) and eFuse.
+
+- IGBTs and power modules: 650/1200 V discrete IGBTs with carrier-stored trench-gate advanced field-stop construction; modules named in R&D growth areas.
+
+- Integrated manufacturing and packaging: Hamburg/Manchester front-end fabs, Seremban/Cabuyao assembly-test with clip-bond, ITEC automation, plus foundry/OSAT partners after China deconsolidation.
+
+**The piece that makes it special**
+
+The piece that makes it special is essential-semiconductor scale treated as architecture: roughly 100 billion mostly cent-priced parts a year, where the design variables are milliohms, picofarads, package inductance and cents, manufactured in owned European fabs and Southeast Asian back-ends inherited from Philips/NXP. The two emblems hide new physics behind familiar interfaces: the cascode GaN FET puts a depletion-mode-class GaN HEMT behind a low-voltage silicon MOSFET gate so customers keep 0-10/12 V standard drivers and a plus/minus 20 V gate rating, and the TrEOS diode puts a snap-back clamp behind 0.125 pF so a USB4/SerDes line barely sees it until an ESD strike. Both depend as much on package (TOLL, DSN0603-2) and placement as on die design. The cost is exposure to standard-product pricing, automotive/industrial cycles, and — shown in 2025 — to concentrated back-end geography and ownership/governance disputes.
+
+**The architecture**
+
+The architecture is a catalog-plus-factory system. Product groups (bipolar, diodes, ESD/TVS, MOSFETs, SiC, GaN, IGBTs, analog and logic ICs, automotive-qualified variants) share front-end processes in Hamburg and Manchester and back-end assembly/test in Seremban and Cabuyao, with clip-bond and wire-bond lines, wafer test and backgrind, and automotive qualification (AEC-Q100/Q101, IATF 16949) as a common layer. Design wins are won on parametric fit — RDSon, Qg, capacitance, clamping voltage, package footprint and price — supported by interactive datasheets, electrothermal models, SPICE/IBIS models and application notes rather than by software ecosystems. Wide-bandgap devices plug into the same system: Hamburg contributes GaN and SiC manufacturing, cascode GaN presents a standard MOSFET gate, SiC MOSFETs present Kelvin-source TO-247/X.PAK terminals, and TrEOS protection is placed at the connector of the same boards. Since late 2025 the system has added external capacity — foundry and OSAT partners, Tata Electronics and Polar Semiconductor collaborations, Malaysia expansion of about 7,000 square meters and over 6,200 product types re-released and shipping by October 2026 — to replace deconsolidated China back-end operations. Revenue scale is $2.04 billion (2025) on roughly 100 billion units, so average selling price is cents; margin comes from manufacturing efficiency, package miniaturization and mix shift toward wide-bandgap, modules and power-management ICs, the stated 2026-2030 R&D direction.
+
+**How work flows through it**
+
+- Define the standard part: Product groups translate parametric targets (RDSon, Qg, Cd, VCL, footprint, AEC grade) into catalog devices; 1,500-plus new products a year in company wording.
+
+- Fabricate wafers: Hamburg (bipolar small-signal/power discretes, GaN/SiC contribution, over 1 million wafers a year) and Manchester (TrenchMOS, 6/8-inch) run front-end processes.
+
+- Assemble and clip-bond: Seremban and Cabuyao perform wafer test, backgrind, wire-bond and clip-bond assembly into LFPAK/CCPAK, DFN/DSN and leaded packages.
+
+- Qualify for automotive: AEC-Q100/Q101 qualification, IATF 16949 manufacturing, ISO 9001/14001/45001 certification layer across sites.
+
+- Design in parametrically: Customers select by datasheet, interactive datasheet/electrothermal model and application note; reference designs place MOSFET, GaN/SiC switch, protection, logic and load switch together.
+
+- Ship at unit scale and recover capacity: Around 100 billion units a year; in 2026 over 6,200 product types re-released and about 55 billion pieces/year of Malaysia/Philippines back-end capacity installed after China deconsolidation.
+
+**Inside the signature blocks (Level-2)**
+
+#### GANC035-650TBH 650 V cascode GaN FET in TOLL
+
+**Internal organisation:** A normally-off 650 V switch that combines a high-voltage GaN HEMT with a low-voltage silicon MOSFET in cascode, per the datasheet general description; the external gate is the silicon MOSFET gate, which is why standard MOSFET gate drivers, 0 V to 10 or 12 V drive and a plus/minus 20 V VGS rating apply, with threshold 3/3.5/4 V min/typ/max. Published organization is terminal- and package-level: six source pins, Kelvin source pin 7, gate pin 8 and drain tab in TOLL (SOT8136-1), 9 terminals, 1.2 mm pitch, 10.43 x 9.9 x 2.3 mm body. Static: RDSon typ 35/max 39 mohm at VGS=10 V, ID=30 A, Tj=25C (dynamic on-resistance), typ 70 mohm at Tj=150C; ID 44 A at Tmb=25C, 28 A at 100C, pulsed IDM 240 A (10 us); Ptot 131 W; Rth(j-mb) 0.95 K/W. Dynamic: QG(tot) 27 nC, QGS 9 nC, QGD 8 nC at ID=30 A/VDS=400 V; Ciss 1690 pF, Coss 114 pF, Crss 8.7 pF at 400 V; td(on) 47 ns, tr 8.8 ns, td(off) 64 ns, tf 7.8 ns in the datasheet test circuit (RON 30 ohm, ROFF 22 ohm); Qoss 126 nC. Reverse conduction VSD typ 1.6 V at IS=30 A/VGS=0 V (1.2 V at 15 A), trr 34 ns. Peak drain voltage 800 V non-repetitive / 750 V repetitive under stated spike conditions. Application organization is unusually explicit: a ferrite bead in series with the gate close to the gate pin (120-180 ohm at 100 MHz recommended), Ron 30-150 ohm, Roff 15-47 ohm, compact gate-source loop, and a DC-link resonance damper (20-40 nF in series with 1.5-2.5 ohm). GaN epitaxy, HEMT gate structure, silicon MOSFET die size, cascode interconnect, die sizes and process nodes are not published in sources read.
+
+**Trace:** Standard MOSFET driver drives the silicon gate 0 to 10/12 V through the ferrite bead and Ron; total gate charge is 27 nC, of which QGD is 8 nC, setting driver current for the 8.8 ns rise time in the test circuit. Cascode turns on: Silicon MOSFET channel conducts, pulling the GaN HEMT source down so the HEMT channel opens (cascode operation; internal node behavior is textbook-standard, not a Nexperia disclosure); combined RDSon is typ 35 mohm, so 30 A drops about 1.05 V and dissipates roughly 32 W before temperature rise. Switch the bus: At 400 V/30 A the output capacitance is only 114 pF and Qoss 126 nC, so switching transitions are nanosecond-class; the datasheet warns the gate loop inductance and input capacitance form a resonant circuit the ferrite bead must damp. Freewheel in reverse: During deadtime reverse conduction shows VSD typ 1.6 V at 30 A with trr 34 ns — the low-voltage silicon body-diode path in cascode terms — lower than a SiC body diode, simplifying deadtime in company wording. Heat exits through TOLL: Losses flow to the mounting base at Rth(j-mb) 0.95 K/W; Tj range is -55 to 150C and Ptot 131 W at Tmb=25C bounds the thermal design.
+
+**Bottleneck relieved / created:** Relieves the GaN gate-drive bottleneck: enhancement-mode GaN gates are fragile and unfamiliar, while the cascode presents a robust silicon-MOSFET gate (plus/minus 20 V, high threshold for gate-bounce immunity) and lets existing drivers, layouts and deadtime practice carry over, with low QGD/Coss for fast, efficient switching in 1-12 kW data-center/telecom supplies, PV inverters, BESS and motor drives. Creates new bottlenecks: two-die cascode complexity and dynamic on-resistance, gate-loop resonance requiring a ferrite bead and DC-link damper, reverse-conduction drop during deadtime, and thermal extraction from a 10.43 x 9.9 mm TOLL at 44 A class currents.
+
+**Governing numbers:** 650 V VDS (800 V peak non-repetitive, 750 V repetitive spike conditions); RDSon 35 typ/39 max mohm at 10 V/30 A/25C, 70 mohm typ at 150C; ID 44 A (25C), 28 A (100C), IDM 240 A pulsed; QG(tot) 27 nC, QGS 9 nC, QGD 8 nC; Ciss 1690 pF, Coss 114 pF, Crss 8.7 pF, Qoss 126 nC; td(on) 47 ns, tr 8.8 ns, td(off) 64 ns, tf 7.8 ns (test circuit); VSD 1.6 V at 30 A, trr 34 ns; Rth(j-mb) 0.95 K/W, Ptot 131 W, Tj -55 to 150C; TOLL 10.43 x 9.9 x 2.3 mm. Epitaxy, HEMT structure, die sizes, process nodes not published in sources read.
+
+**Sources:** GANC035-650TBH product data sheet (25 May 2026); Nexperia GaN FETs product page; AN90053 cascode GaN SPICE models and TN90004 GaN technology note listings (2026).
+
+#### PESD5V0R1BDSF-Q TrEOS snap-back ESD diode
+
+**Internal organisation:** A bidirectional ESD protection diode for one signal line, part of the TrEOS family, in DSN0603-2 (SOD962-2) leadless package, 0.6 x 0.3 x 0.3 mm body, 0.4 mm pitch, two cathode terminals K1/K2. Published organization is a two-terminal shunt clamp placed between the protected line and ground, suitable where signal polarities are both positive and negative with respect to ground, for automotive LVDS, multigigabit Ethernet, SerDes, displays/cameras and USB4/Thunderbolt 4 lines. The datasheet states the mechanism plainly: an advanced clamping structure showing negative dynamic resistance, whose snap-back behavior strongly reduces clamping voltage during an ESD event, with a warning not to connect unlimited DC current sources that could keep the device in snap-back after breakdown. Electrical organization: VRWM plus/minus 5 V, breakdown VBR 7.5/9.5/11 V min/typ/max at IR=1 mA, leakage typ 1 nA/max 50 nA at 5 V, Cd typ 0.125/max 0.145 pF at 10 GHz, clamping VCL typ 5.7 V at IPP=8 A TLP (100 ns), Rdyn 0.4 ohm both polarities, insertion loss -0.35 dB and return loss -15 dB at 10 GHz, f-3dB 32 GHz. Ratings: IEC 61000-4-2 contact/air plus/minus 12 kV, IPPM plus/minus 4.8 A 8/20 us surge, AEC-Q101 qualified, Tamb -40 to 125C. Layout organization is part of the device: place as close to the connector as possible, minimize protected-line and ground-return path lengths, avoid shared transient return paths, use ground planes/vias. TrEOS cell structure, doping, trigger/holding voltages as named parameters, die size and process node are not published in sources read; Nexperia says it invented TrEOS, recorded as company claim.
+
+**Trace:** A multi-gigabit differential signal sees only Cd 0.125 pF to ground: insertion loss -0.35 dB at 10 GHz and 32 GHz f-3dB mean the clamp is nearly invisible in the channel budget. ESD strike arrives: A plus/minus 12 kV IEC 61000-4-2 contact pulse drives the line past breakdown (typ 9.5 V at 1 mA); the advanced clamping structure triggers. Snap-back clamps: Negative dynamic resistance folds the voltage back so clamping is typ 5.7 V at 8 A TLP with Rdyn 0.4 ohm, diverting the transient through the low-inductance path to ground instead of into the transceiver. Surge energy absorbed: For slower 8/20 us surge the part is rated IPPM plus/minus 4.8 A; TLP and VF-TLP curves in the datasheet characterize positive and negative clamping. Recovery and latch warning: After the pulse the device must return to standoff; the datasheet warns unlimited DC sources can hold it in snap-back, so the protected line source impedance is part of the design.
+
+**Bottleneck relieved / created:** Relieves the high-speed protection bottleneck: conventional TVS capacitance closes multi-gigabit eyes, while 0.125 pF and snap-back clamping protect LVDS/Ethernet/SerDes/USB4 lines at 5.7 V clamping in 0.6 x 0.3 mm. Creates new bottlenecks: snap-back latch risk with low-impedance DC sources, layout sensitivity (connector proximity, ground-return inductance and shared returns dominate real clamping), and a narrow standoff window (plus/minus 5 V) that must match the line signaling.
+
+**Governing numbers:** VRWM plus/minus 5 V; VBR 7.5/9.5/11 V at 1 mA; IRM typ 1 nA, max 50 nA at 5 V; Cd 0.125 typ/0.145 max pF at 10 GHz; VCL 5.7 V at 8 A TLP; Rdyn 0.4 ohm; insertion loss -0.35 dB, return loss -15 dB at 10 GHz; f-3dB 32 GHz; IEC 61000-4-2 plus/minus 12 kV; IPPM plus/minus 4.8 A 8/20 us; DSN0603-2 0.6 x 0.3 x 0.3 mm; AEC-Q101. Cell structure, trigger/holding parameters, die size, process node not published in sources read.
+
+**Sources:** PESD5V0R1BDSF-Q product data sheet (2 July 2025); Nexperia automotive infotainment/SerDes and ESD protection pages; PESD4V0Z2BCDF TrEOS data sheet (12 Nov 2025) for family context.
+
+**Down to the primitives (Level-3)**
+
+#### Cascode GaN FET primitives
+
+Primitives of the 650 V cascode switch. Parameters only where the GANC035-650TBH datasheet publishes them; epitaxy and die internals are not published in sources read.
+
+- GaN HEMT channel (2DEG): High-voltage conduction path of the cascode; combined RDSon typ 35 mohm. Epitaxy, barrier and gate structure not published.
+
+- Low-voltage silicon MOSFET gate: External control primitive: 0-10/12 V drive, plus/minus 20 V rating, threshold typ 3.5 V, QG(tot) 27 nC.
+
+- Cascode internal node: Textbook-standard series node between silicon MOSFET drain and GaN source that sets normally-off behavior; internal voltage not published.
+
+- Gate charge reservoir QGS/QGD: QGS 9 nC and QGD 8 nC the driver must move; Ciss 1690 pF, Crss 8.7 pF at 400 V.
+
+- Output capacitance / Qoss: Coss 114 pF and Qoss 126 nC bound switching loss and deadtime charge in a half bridge.
+
+- Reverse-conduction diode path: VSD typ 1.6 V at 30 A, trr 34 ns; freewheel primitive during deadtime.
+
+- Kelvin source pin: Separate gate-return terminal (pin 7) so load di/dt in source pins does not modulate VGS.
+
+- Gate ferrite bead + damper (application primitives): Datasheet-required external primitives: 120-180 ohm at 100 MHz bead, Ron 30-150 ohm, Roff 15-47 ohm, DC-link RC damper 20-40 nF with 1.5-2.5 ohm.
+
+No logic primitives; governing primitives are channel charge, cascode node, resonance damping and heat. Generic cascode structure is labelled textbook-standard at Level-4, not a Nexperia die disclosure.
+
+#### TrEOS ESD diode primitives
+
+Primitives of the snap-back shunt clamp. Parameters only where the PESD5V0R1BDSF-Q datasheet publishes them; cell internals are not published in sources read.
+
+- Snap-back clamping structure: Advanced structure with negative dynamic resistance; folds clamping to typ 5.7 V at 8 A TLP. Cell design not published.
+
+- Breakdown junction: VBR 7.5/9.5/11 V min/typ/max at 1 mA sets trigger above plus/minus 5 V standoff.
+
+- Diode capacitance Cd: 0.125 typ/0.145 max pF at 10 GHz; the primitive the protected channel budget sees.
+
+- Dynamic resistance Rdyn: 0.4 ohm both polarities in TLP; slope of clamping voltage versus ESD current after snap-back.
+
+- Leakage path: Typ 1 nA, max 50 nA at VRWM=5 V; standby load on the line.
+
+- Low-inductance ground path: DSN0603-2 leadless package and layout rules minimize return inductance; inductance value not published.
+
+- Surge current path: IPPM plus/minus 4.8 A 8/20 us and plus/minus 12 kV IEC 61000-4-2 ratings bound energy handling.
+
+- Bidirectional symmetry: K1/K2 two-cathode organization protects lines with both signal polarities; Rdyn specified at plus and minus 5 A.
+
+The clamp is a two-terminal analog primitive: no control logic. Its system primitives are capacitance, snap-back, dynamic resistance and layout inductance.
+
+**Down to the gates (Level-4)**
+
+#### Cascode GaN FET down to the gates and device floor
+
+Gate/transistor floor for the cascode switch. Textbook-standard constructions are labelled generic and are not Nexperia disclosures; published part numbers are from the datasheet.
+
+- GaN HEMT gate stack: Textbook-standard: gate metal over AlGaN barrier over GaN channel with 2DEG; barrier/gate details for this part not published.
+
+- 2DEG channel resistor: Textbook-standard: polarization-induced electron sheet whose resistance, with access regions, sets most of the 35 mohm typ RDSon; sheet density/mobility not published.
+
+- Silicon MOSFET cells: Textbook-standard: parallel trench/planar cells forming the low-voltage gate device; cell count, pitch and oxide thickness not published. Gate leakage max plus/minus 20 uA is published.
+
+- Silicon body diode junction: Textbook-standard PN junction giving reverse conduction; published behavior is VSD 1.6 V typ at 30 A and trr 34 ns.
+
+- Miller capacitor Crss: Textbook-standard gate-drain overlap/depletion capacitance; published Crss 8.7 pF at 400 V couples drain dv/dt into the gate loop.
+
+- Gate resistance and ferrite bead: Textbook-standard distributed gate fingers plus external bead; datasheet specifies bead impedance 120-180 ohm at 100 MHz, internal Rg not published.
+
+- Source/drain metallization and clip: Textbook-standard current-spreading metal and package interconnect; TOLL construction beyond 9 terminals and body size not published.
+
+- Thermal conduction stack: Textbook-standard die-attach, leadframe and mold conduction; published Rth(j-mb) 0.95 K/W and Rth(j-a) 45 K/W bound the stack.
+
+Decomposition stops at the HEMT channel and silicon MOS transistor; below that is GaN device physics (polarization, trapping, dynamic RDSon mechanisms), not architecture, and none of it is published for this part in sources read.
+
+#### TrEOS ESD diode down to the gates
+
+Gate/transistor floor for the snap-back clamp. Textbook-standard constructions are labelled generic; Nexperia does not publish the TrEOS cell design in sources read.
+
+- Snap-back transistor structure: Textbook-standard: thyristor-like or bipolar snap-back element whose negative resistance folds voltage back after trigger; actual TrEOS structure not published.
+
+- Avalanche breakdown junction: Textbook-standard reverse-biased PN junction; published VBR typ 9.5 V at 1 mA.
+
+- Junction capacitance: Textbook-standard depletion capacitance of the clamp junction; published Cd 0.125 pF typ at 10 GHz.
+
+- Series/dynamic resistance: Textbook-standard bulk, contact and metallization resistance; published Rdyn 0.4 ohm in TLP.
+
+- Leakage generation centers: Textbook-standard junction generation/recombination leakage; published typ 1 nA at 5 V.
+
+- Bidirectional mirror structure: Textbook-standard back-to-back or symmetric clamp elements for both polarities; layout symmetry claimed for family parts, cell layout not published.
+
+- Package terminals and ground return: Textbook-standard leadless DSN0603-2 pads (0.6 x 0.3 mm) with parasitic inductance; inductance value not published.
+
+- PCB transmission-line environment: Textbook-standard controlled-impedance line the clamp shunts; measured aggregate is -0.35 dB insertion loss and -15 dB return loss at 10 GHz.
+
+Generic snap-back construction is textbook-standard, never a claim about the PESD5V0R1BDSF-Q die; published facts stop at capacitance, clamping, dynamic resistance, ratings and package.
+
+**Key numbers**
+
+- Independent 2017: former NXP Standard Products division, launch completed Feb 7, 2017; initial backers Beijing Jianguang (JAC Capital) and Wise Road Capital; divestiture price about $2.75 billion in NXP wording
+
+- Revenue $2.04 billion in 2025, $2.06 billion in 2024; defined-market share 9.8 percent in 2025, 9.7 percent in 2024, 8.9 percent in 2023
+
+- Q3 2026 revenue $389 million, up 9.3 percent vs Q2 2026 $356 million; Q1 2026 $300.3 million; cash $446 million at end Q3 2026
+
+- 2025 one-offs: $1.18 billion losses, incl. $448 million goodwill impairment and $308.3 million deconsolidation loss; operating income before one-offs about $414 million; operating cash flow $444 million
+
+- Scale: over 10,000 employees current wording (over 12,500 in 2024/early-2026 boilerplate); around 100 billion products annually; 700+ patent families; 1,500+ new products annually
+
+- GANC035-650TBH cascode GaN FET: 650 V, RDSon 35 typ/39 max mohm at 10 V/30 A, ID 44 A, QG(tot) 27 nC, QGD 8 nC, Ciss 1690 pF, Coss 114 pF, VSD 1.6 V at 30 A, TOLL 10.43 x 9.9 x 2.3 mm
+
+- GaN gate interface: standard MOSFET drivers, 0 V to 10 or 12 V drive, plus/minus 20 V VGS rating, threshold 3/3.5/4 V min/typ/max; ferrite bead 120-180 ohm at 100 MHz recommended in datasheet
+
+- PESD5V0R1BDSF-Q TrEOS: VRWM plus/minus 5 V, Cd 0.125 typ/0.145 max pF at 10 GHz, VCL 5.7 V at 8 A TLP, Rdyn 0.4 ohm, insertion loss -0.35 dB at 10 GHz, f-3dB 32 GHz, DSN0603-2 0.6 x 0.3 x 0.3 mm
+
+- ESD/surge ratings (TrEOS part): IEC 61000-4-2 contact and air discharge plus/minus 12 kV, IPPM plus/minus 4.8 A 8/20 us, AEC-Q101 qualified
+
+- NSF040120L4A1-Q SiC MOSFET: 1200 V, RDSon 40 typ/60 max mohm at 18 V/30 A, ID 53 A, QG(tot) 81 nC, Ciss 1980 pF, Crss 3 pF, Eon 326 uJ/Eoff 51 uJ at 800 V/30 A, TO-247-4 Kelvin source
+
+- CCPAK1212: 12 x 12 mm copper-clip package, bottom- or top-side cooled, up to 1.5 kW, 100 V 0.99 mohm parts (BUK7A1R0-100L, PSMN1R0-100ASF), AEC-Q101 variants
+
+- Manufacturing: Hamburg fab since 1953, over 1 million 6/8-inch wafers/year; Manchester TrenchMOS home, 6/8-inch lines; Seremban capacity doubled after expansion; about 55 billion pieces/year Malaysia+Philippines back-end capacity by Oct 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: essential-semiconductor breadth at 100-billion-unit scale (discretes, logic, MOSFETs, protection, analog) from Philips/NXP standard-products heritage; packaging as architecture (copper-clip LFPAK/CCPAK1212 to 1.5 kW in 12 x 12 mm, DSN0603-2 0.6 x 0.3 mm protection, TOLL/X.PAK topside cooling); hiding wide-bandgap physics behind familiar interfaces (cascode GaN with silicon-MOSFET gate, SiC with Kelvin source); TrEOS snap-back protection at 0.125 pF for multi-gigabit lines; integrated European fabs plus Southeast Asian back-end with automotive qualification as the common layer. Limits and tradeoffs: cent-priced standard parts face intense price pressure and cyclicality (revenue flat at $2.04-2.06 billion 2024-2025); defined-market share 9.8 percent is company-defined; ownership/governance conflict cost control of five Chinese subsidiaries, $1.18 billion of 2025 one-offs and a 2026 capacity-recovery year; cascode GaN needs ferrite-bead/damper application care and TrEOS snap-back can latch with DC sources. Lineage: Philips semiconductor heritage in Hamburg (fab since 1953) and Nijmegen, Signetics/Mullard/Valvo roots in company timeline wording, NXP Standard Products until independence in 2017, JAC/Wise Road backing, Wingtech parentage by 2021 wording, Newport Wafer Fab acquired 2021 and later sold (2024 results exclude sale of Newport), Tata/Polar partnerships in 2026. One-line summary: Nexperia is the essential-parts platform around every SoC — a hundred billion discretes, MOSFETs, logic and protection devices a year, now pushing cascode GaN, SiC and snap-back ESD from its European fab base.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor leading/fastest/best/world-class wording (leading expert, fastest GaN transition, best power efficiency, industry-leading quality, world's largest bipolar fab, invented TrEOS) is recorded disputed, not verified. Employees over 10,000 in current (late-2026) wording vs over 12,500 in 2024 and early-2026 boilerplate — scope changed with China deconsolidation, kept disputed. Units around 100 billion vs more than 100/110 billion in different releases; market share 9.8 percent is in company-defined markets. Hamburg 100th anniversary in 2024 vs wafer fab operating since 1953 (site vs fab). Q3 2026 release still said full-year 2025 results pending, later published Nov 27, 2026. Ownership/governance: Wingtech parentage in 2021 wording vs 2025-2026 Enterprise Chamber proceedings, suspended CEO and China subsidiaries outside governance — current ultimate ownership not asserted beyond company statements. Unverifiable in sources read: GaN epitaxy/HEMT structure and process, cascode die sizes, SiC cell geometry, TrEOS cell structure and trigger/holding parameters, logic/analog process nodes, exact product count, segment revenue split and December 2026 headcount. Generic Level-4 constructions are textbook-standard, not chip facts.
+
+**Fact records**
+
+95 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 77, 'unverifiable': 8}); exact quotes in staged-facts.json; disputed superlatives and unverifiable internals recorded with notes.
