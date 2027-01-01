@@ -54953,3 +54953,4851 @@ Honesty and disputes: vendor leading/fastest/best/world-class wording (leading e
 **Fact records**
 
 95 fact records appended to fact-records.json in the same run ({'disputed': 10, 'verified': 77, 'unverifiable': 8}); exact quotes in staged-facts.json; disputed superlatives and unverifiable internals recorded with notes.
+
+### GlobalFoundries — Differentiated Foundry Platform: 22FDX+ FD-SOI and GF Fotonix/SCALE Silicon Photonics (founded 2009; revenue $6.791 billion in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+GlobalFoundries (GF, Nasdaq: GFS) is the Malta, New York-headquartered differentiated foundry formed in 2009 as a joint venture between Mubadala and AMD, expanded by Chartered Semiconductor in Singapore (2010) and IBM microelectronics (2015), and public since its 2021 Nasdaq IPO. It deliberately does not chase the smallest logic node; it sells feature-rich platforms where the transistor, RF device, photonic device, package and fab geography are the product. Revenue was $6.791 billion in 2025 against $6.750 billion in 2024, net income $888 million, wafer shipments 2.345 million 300mm-equivalent; Q3 2026 revenue was $1.899 billion with record non-IFRS gross margin 31.4 percent, but an IFRS net loss of $270 million after a $441 million non-cash charge for 9.9 million shares issued to the U.S. government. Two signature mechanisms anchor the entry: 22FDX+ fully depleted SOI, a planar process with adaptive body biasing, 0.4 V nominal operation, logic-based bitcell memory from 0.4 to 0.9 V and ULL SRAM retention leakage down to 0.35 pA/cell; and GF Fotonix/SCALE silicon photonics, monolithic photonics plus RF-CMOS heritage now expressed as a co-packaged-optics light engine with 50/100 Gbps micro-ring modulators, 8 and 16 wavelength bidirectional DWDM demonstrated, TSVs and sub-45 um copper pads. Leading, first and best wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: GF is the clearest large-scale test of the post-leading-edge foundry thesis — that value migrates from the smallest transistor to differentiated devices (FD-SOI body bias, RF-SOI switches, SiGe optical drivers, GaN power, photonic rings), to packaging (interposers, 3D bonding, fiber attach) and to geography (U.S., Europe and Asia fabs customers can qualify for sovereignty and supply assurance). Its 2018 pivot away from leading-edge FinFET, framed on its About page as differentiation through FDX FD-SOI and RF leadership, looks different in the AI era: communications infrastructure and data center was only $745 million of 2025 revenue but grew 29 percent, Q3 2026 that market grew at record year-over-year rates on optical networking, and governments are now funding GF photonics ($300 million CHIPS R&D award finalized December 9, 2026), Dresden capacity (1.1 billion euro SPRINT) and even two new Malta fabs under a U.S.-Japan initiative of up to $21 billion. The counterweight is scale and mix: smart mobile devices is still the largest market ($2.678 billion in 2025, down 12 percent), revenue was essentially flat in 2025, and much of the 2026 story is agreements, awards and capacity that must still ramp.
+
+**Building blocks**
+
+- FDX FD-SOI (22FDX/22FDX+): Planar fully depleted SOI with adaptive body biasing, 0.4-0.9 V libraries, logic bitcell memory, ULL SRAM 0.35 pA/cell retention, RF above 350 GHz Ft.
+
+- FinFET (12LP/12LP+): Edge-AI and Wi-Fi 7 FinFET with 1 to 3-fin cells and 0.4 V low-voltage SRAM; density where FD-SOI is not enough.
+
+- RF (RF-SOI, SiGe BiCMOS, GaN-on-Si): 45RFSOI mmWave front ends, SiGe optical/wireless drivers, GaN high-power RF; Burlington center, multi-site U.S./Singapore.
+
+- Silicon photonics (GF Fotonix/SCALE): Monolithic photonics heritage to SCALE CPO light engine: micro-rings, DWDM, TSVs, detachable fiber, 100G to 400G per lambda roadmap.
+
+- Feature-rich CMOS, BCD and power: Long-lifecycle CMOS, BCD power management, embedded memory, automotive platforms; MPS and Navitas GaN partnerships.
+
+- Advanced packaging and interposers: NY packaging/photonics center, wafer-to-wafer bonding, 3D/HI, silicon interposers for TSMC CoWoS from Malta.
+
+- Processor IP and design enablement: MIPS plus agreed Synopsys ARC acquisition, GlobalSolutions 100-plus partners, GlobalShuttle MPW, foundation IP and models.
+
+- Global manufacturing footprint: Malta, Burlington, Dresden, Singapore fabs, virtual fab model, Trusted Foundry, SPRINT and Malta expansion programs.
+
+**The piece that makes it special**
+
+The piece that makes it special is differentiation as architecture: GF exited the leading-edge node race in 2018 and rebuilt around devices and integration that leading-edge logic cannot easily replicate — a planar FD-SOI transistor whose threshold voltage software can move after fabrication via body bias, RF-SOI/SiGe/GaN front ends, and photonic rings and waveguides manufactured like CMOS and packaged with fiber. The two emblems are mirror images: 22FDX+ tunes electrons with a back gate (0.4 V operation, 0.35 pA/cell SRAM retention, RF power amplifiers on the same die as logic), while SCALE tunes photons with rings and wavelength multiplexing (8/16 lambda DWDM, detachable fiber, TSV stacking next to single-digit-nanometer compute dies). Both depend as much on ecosystem (ABB foundation IP, photonic PDK/EDA, fiber-attach partners) and fab geography (Dresden/Malta FDX, Malta/Singapore photonics) as on the device. The cost is forgoing leading-edge logic revenue, dependence on government incentives and customer agreements for expansion, and exposure to smart-mobile cyclicality.
+
+**The architecture**
+
+The architecture is a platform-plus-footprint system. Customers co-design on a process platform (FDX, FinFET, RF-SOI, SiGe, GaN, BCD, photonics) with foundation IP, memory compilers, RF models and EDA flows from the GlobalSolutions ecosystem, tape out through MPW or dedicated masks, and manufacture in a qualified fab, with the same or related platforms in multiple geographies for second-sourcing. Design wins are won on power, RF/photonic performance, integration (digital plus analog plus RF or photonics on one die), longevity, automotive/trusted qualification and supply geography rather than on logic density. Advanced packaging closes the loop: photonics dies get fiber attach and TSV stacking, 12LP+/22FDX dies get wafer-to-wafer bonding and 3D/HI assembly, and silicon interposers made in Malta will feed TSMC CoWoS. Processor IP (MIPS plus ARC) moves GF up the stack from wafer supplier toward custom-silicon partner, especially for physical AI. Financially the system shipped 2.345 million 300mm-equivalent wafers in 2025 for $6.791 billion, so revenue per wafer is a few thousand dollars; margin expansion in 2026 (Q3 non-IFRS gross margin 31.4 percent, a record in company wording) is mix shift toward automotive, data center optics and industrial, not node leadership.
+
+**How work flows through it**
+
+- Pick a differentiated platform: Customer selects FDX, FinFET, RF-SOI, SiGe, GaN, BCD or photonics by power, RF/optical performance, integration and longevity, not by node name.
+
+- Co-design with ecosystem IP: Foundation IP, memory compilers, RF/photonic models and EDA flows from GlobalSolutions partners; ABB methodology for 22FDX, photonic PDK for Fotonix/SCALE.
+
+- Tape out and qualify: GlobalShuttle MPW or dedicated masks; automotive, trusted and long-lifecycle qualification layers as required.
+
+- Manufacture in qualified geography: Malta, Burlington, Dresden or Singapore, with related platforms in multiple sites for second-sourcing and sovereignty flows.
+
+- Package, attach, stack: Advanced packaging: bump, wafer-to-wafer bonding, 3D/HI assembly, TSV/interposer stacking, fiber attach and test, increasingly onshore in New York.
+
+- Ship wafers, dies or light engines: 2.345 million 300mm-equivalent wafers in 2025; Q3 2026 mix shifting to automotive, data-center optics and industrial IoT.
+
+**Inside the signature blocks (Level-2)**
+
+#### 22FDX+ FD-SOI with adaptive body biasing
+
+**Internal organisation:** A planar fully depleted silicon-on-insulator process: GF describes 22FDX as its fully depleted SOI technology delivering FinFET-class performance and energy efficiency in a planar technology, and 22FDX+ as the latest generation FD-SOI in volume production. Internal organization published is platform-level: ULP, HP and ULL library options supporting VDD 0.4 to 0.9 V, a variety of memory IPs, LDMOS devices for integrated power amplifiers, ultra-low-leakage standard cells, and RF transistors with Ft above 350 GHz and Fmax above 400 GHz and NFmin down to 0.2 dB in company wording. The signature sub-block is adaptive body biasing (ABB), developed with Synopsys, Racyics and Dolphin Semiconductor, which dynamically adjusts transistor threshold voltage to fit a power envelope or add compute; ABB supports Vnom 0.4 V, reducing total power (mW/MHz) by 30 percent compared with Vnom 0.5 V in company wording, and designers can use ABB for process-variability improvement, performance or leakage reduction. Memory organization is equally specific: a new logic-based bitcell supports 0.4 to 0.9 V on a single rail with up to 30 percent power savings and 1.8-2x performance over foundry bitcells typically limited to 0.65 V single rail, and ULL SRAM retention leakage is down to 0.35 pA/cell with source bias, about 5x lower than a 12nm process in company wording; an always-on block offers up to 50 percent lower leakage than other technologies. RF organization is quantified in the Wi-Fi table: at 6 GHz the 22FDX+ integrated PA shows Iddq 125 mA, gain 26.5 dB, Psat 29 dBm and peak PAE 40 percent, versus 12LP+ at 56 mA, 25 dB, 26.8 dBm and 32.5 percent, while the iLNA table shows noise figure 2.1 dB at 5.6 GHz. FDX Fusion, announced October 2026 for Dresden, targets 7nm-like digital performance with analog, mixed-signal, embedded memory and high-performance RF, subject to IPCEI approval. Silicon film thickness, buried-oxide thickness, body-bias voltage range and coefficient, cell dimensions, SRAM bitcell area and process mask count are not published in sources read.
+
+**Trace:** A battery device idles in an always-on block with ULL SRAM retention at 0.35 pA/cell; ABB reverse-biases logic to cut leakage, up to 50 percent lower always-on leakage in company wording. Sense and infer at 0.4 V: The SoC runs embedded-AI inference at Vnom 0.4 V enabled by ABB, with logic bitcell memory on a single 0.4-0.9 V rail; total power per MHz is 30 percent lower than at 0.5 V in company wording. Burst with forward bias: When latency matters, ABB dynamically adjusts threshold voltage to add compute power within the envelope instead of raising supply voltage across the die. Transmit on the same die: The integrated LDMOS/RF path drives Wi-Fi: 22FDX+ iPA gain 26.5 dB, Psat 29 dBm, PAE 40 percent at 6 GHz, with Ft above 350 GHz devices handling RF. Return to retention: Bias and voltage collapse back to retention; single-rail memory avoids dual-rail level shifting that foundry bitcells need below 0.65 V.
+
+**Bottleneck relieved / created:** Relieves the endpoint power bottleneck: planar FD-SOI plus body bias gives software a post-fabrication threshold-voltage knob, enabling 0.4 V logic and memory, pA-class SRAM retention and integrated RF/LDMOS without FinFET cost or a separate RF die. Creates new bottlenecks: body-bias generation and distribution, ABB-aware design methodology and foundation IP, SOI wafer cost and supply, limited logic density versus FinFET (hence 12LP+ alongside), and ecosystem dependence on partners for ABB IP.
+
+**Governing numbers:** VDD libraries 0.4-0.9 V (ULP/HP/ULL); Vnom 0.4 V with ABB, 30 percent total power (mW/MHz) reduction vs 0.5 V; logic bitcell 0.4-0.9 V single rail, up to 30 percent power saving, 1.8-2x performance vs foundry bitcell; ULL SRAM retention 0.35 pA/cell with source bias; always-on leakage up to 50 percent lower; Ft above 350 GHz, Fmax above 400 GHz, NFmin 0.2 dB; Wi-Fi iPA 6 GHz gain 26.5 dB, Psat 29 dBm, PAE 40 percent, Iddq 125 mA. Film/BOX thickness, bias range/coefficient, cell and bitcell dimensions not published in sources read.
+
+**Sources:** GF 22FDX+ embedded AI blog (Mar 12, 2025); GF FDX and FinFET Wi-Fi blog (Jul 2, 2025); GF Dresden SPRINT/FDX Fusion release (Oct 9, 2026); GF About page.
+
+#### GF Fotonix / SCALE silicon photonics light engine
+
+**Internal organisation:** A silicon photonics platform whose heritage is monolithic integration of optical and electrical components on a single die — modulators, couplers, multiplexers plus CMOS/RF logic — now expressed in SCALE, the Silicon photonics Co-packaged Advanced Light Engine announced May 4, 2026 for co-packaged optics. Published organization: fully-qualified photonic devices including 50 Gbps and 100 Gbps micro-ring modulators, coupled ring resonators and integrated photodiodes; coarse and dense wavelength-division multiplexing (CWDM, DWDM) for bidirectional transmission over each fiber, with 8 lambda and 16 lambda bidirectional DWDM already demonstrated natively; through-silicon vias for high-speed signaling and power delivery; copper pad pitches from 110 um down to sub-45 um for 2.5D/3D stacking from organic substrates to silicon interposers; integration of electrical ICs on single-digit advanced nodes; and broadband detachable fibers with flat insertion loss over the CWDM spectrum, scaling from 4 lambda in each direction to 8 lambda and beyond with serviceability and known-good-die testability. Process generations are quantified: first generation up to 100G per lambda, 100-400 GHz channel spacing, 55 GHz bandwidth; second generation proven up to 200G per lambda, above 65 GHz bandwidth, 200 GHz spacing; next generation path to 400G per lambda in early access. Manufacturing is 300mm and 200mm in Malta and Singapore with in-house packaging and test, flexible fiber attach (v-groove undercut, non-undercut, detachable), TSVs, sub-100 um Cu pads and on-die lasers in development. The December 9, 2026 CHIPS award targets 5x energy-efficiency increase over current generation and 3D hybrid bonding for NPO/CPO; that is a target, not a measured product result. Ring radius/Q, waveguide loss, modulator insertion loss/extinction, photodiode responsivity, laser source details and energy per bit are not published in sources read.
+
+**Trace:** A single-digit-node electrical IC stacked via TSVs and sub-45 um pads drives 50/100 Gbps micro-ring modulators in the SCALE engine. Rings imprint data on wavelengths: Micro-rings modulate multiple CWDM/DWDM wavelengths; 8 and 16 lambda bidirectional DWDM has been demonstrated natively on the platform. Fiber leaves the package: Broadband detachable fiber with flat insertion loss over CWDM carries 4 lambda per direction today, scaling to 8 and beyond, while remaining serviceable and testable as known-good die. Receive and detect: At the far end coupled ring resonators and integrated photodiodes convert wavelengths back to electrical signals for the receiving compute die. Scale beyond copper: Bandwidth density and scalability versus copper are the claimed system win; 100G/lambda is production-proven, 200G/lambda proven, 400G/lambda is the next-generation path.
+
+**Bottleneck relieved / created:** Relieves the AI interconnect bottleneck: copper reach, bandwidth density and energy per bit between accelerators, by moving optics into the package (CPO/NPO) with DWDM fiber bandwidth and CMOS-like manufacturing in Malta/Singapore. Creates new bottlenecks: fiber attach alignment and serviceability, laser integration (on-die lasers still in development), thermal tuning of rings next to hot compute, known-good-die test of photonic engines, and ecosystem/standards dependence (OCI MSA) plus government-funded ramp risk.
+
+**Governing numbers:** 100G/lambda production-proven (55 GHz, 100-400 GHz spacing); 200G/lambda proven (above 65 GHz, 200 GHz spacing); 400G/lambda next-gen path, early access; micro-ring modulators 50 and 100 Gbps; 8/16 lambda bidirectional DWDM demonstrated; SCALE detachable fiber 4 lambda per direction to 8-plus; TSVs, Cu pads 110 um to sub-45 um (sub-100 um on technology page); 300mm/200mm Malta/Singapore. Ring Q/radius, waveguide/modulator loss, responsivity, laser and pJ/bit not published in sources read.
+
+**Sources:** GF SCALE release (May 4, 2026); GF silicon photonics technology page; GF CHIPS photonics award release (Dec 9, 2026); GF NY Advanced Packaging and Photonics Center release (Jan 17, 2025).
+
+**Down to the primitives (Level-3)**
+
+#### 22FDX+ primitives
+
+Primitives of the FD-SOI platform. Parameters only where GF publishes them; film, BOX and bias-network internals are not published in sources read.
+
+- FD-SOI transistor with back gate: Planar fully depleted channel whose threshold ABB moves; Ft above 350 GHz, Fmax above 400 GHz. Film/BOX thickness not published.
+
+- Adaptive body-bias generator and distribution: Dynamically adjusts threshold voltage for power envelope or compute; enables Vnom 0.4 V. Bias range/coefficient not published.
+
+- ULP/HP/ULL standard-cell libraries: Operating voltages 0.4 to 0.9 V; ultra-low-leakage cells for always-on blocks, up to 50 percent lower leakage claim.
+
+- Logic-based bitcell memory: 0.4-0.9 V single rail, up to 30 percent power saving, 1.8-2x performance vs foundry bitcell in company wording.
+
+- ULL SRAM retention cell: 0.35 pA/cell retention leakage with source bias, about 5x lower than 12nm in company wording.
+
+- LDMOS power device: Integrated PA device: Wi-Fi iPA Psat 29 dBm, PAE 40 percent, gain 26.5 dB at 6 GHz in GF table.
+
+- RF transistor and passives: NFmin down to 0.2 dB; iLNA noise figure 2.1 dB at 5.6 GHz. Passive Q and layout rules not published.
+
+- ABB foundation IP and methodology: Ecosystem primitive from Synopsys/Racyics/Dolphin collaboration; variability, performance or leakage use modes.
+
+Governing primitives are threshold control, single-rail low-voltage memory and RF integration. No queue or crossbar parameters are published for this process platform.
+
+#### GF Fotonix/SCALE primitives
+
+Primitives of the photonic light engine. Parameters only where GF publishes them; device physics parameters are not published in sources read.
+
+- Micro-ring modulator: 50 Gbps and 100 Gbps fully-qualified devices imprint data on wavelengths. Radius, Q, loss not published.
+
+- Coupled ring resonator: Wavelength-selective coupling/filtering in DWDM paths; 8/16 lambda bidirectional DWDM demonstrated.
+
+- Integrated photodiode: Optical-to-electrical conversion at receive. Responsivity and bandwidth not published in sources read.
+
+- CWDM/DWDM multiplexer: Bidirectional transmission over each fiber; channel spacing 100-400 GHz gen1, 200 GHz gen2.
+
+- Silicon waveguide and coupler: Routes light between rings, couplers and fiber; waveguide loss not published in sources read.
+
+- Detachable fiber attach: Broadband detachable fiber, flat insertion loss over CWDM, 4 lambda per direction to 8-plus; v-groove options.
+
+- TSV and micro Cu pad stack: High-speed signaling and power delivery; pads 110 um to sub-45 um for 2.5D/3D stacking.
+
+- Advanced-node EIC interface: Electrical ICs on single-digit nodes integrated with optics; driver/TIA details not published.
+
+The light engine primitives are rings, waveguides, wavelength multiplexing, fiber attach and 3D electrical stacking; laser source remains external or in development in sources read.
+
+**Down to the gates (Level-4)**
+
+#### 22FDX+ down to the gates and device floor
+
+Gate/transistor floor for FD-SOI. Textbook-standard constructions are labelled generic and are not GF disclosures; published numbers are from GF pages.
+
+- FD-SOI MOS transistor: Textbook-standard: thin undoped silicon film on buried oxide with front gate and back-gate well; GF film/BOX dimensions not published.
+
+- Back-gate bias junction: Textbook-standard: buried well under BOX capacitively shifts threshold; ABB published behavior is Vnom 0.4 V operation.
+
+- Standard-cell NAND/NOR/inverter: Textbook-standard CMOS gates from FD-SOI transistors; ULP/HP/ULL variants trade leakage, drive and voltage 0.4-0.9 V.
+
+- SRAM bitcell transistors: Textbook-standard cross-coupled inverters plus access devices; published ULL retention is 0.35 pA/cell with source bias.
+
+- Logic bitcell latch: Textbook-standard latch/flip-flop style storage enabling 0.4-0.9 V single-rail operation; exact cell not published.
+
+- LDMOS drift region: Textbook-standard lateral drift region sustaining PA voltage; published Psat 29 dBm and PAE 40 percent at 6 GHz.
+
+- RF gate resistance and substrate network: Textbook-standard distributed gate and SOI substrate parasitics bounding Ft/Fmax; published Ft above 350 GHz, Fmax above 400 GHz.
+
+- Body-bias DAC/regulator transistors: Textbook-standard analog bias generation and routing switches; generator design and bias voltages not published.
+
+Decomposition stops at the FD-SOI transistor and its back gate; below that is SOI device physics, not architecture, and GF does not publish film/BOX or bias-network details in sources read.
+
+#### GF Fotonix/SCALE down to the gates and photon floor
+
+Gate/transistor and photonic-device floor. Textbook-standard constructions are labelled generic; GF does not publish ring, waveguide or detector physics parameters in sources read.
+
+- Micro-ring resonator waveguide: Textbook-standard: silicon ring evanescently coupled to a bus waveguide, resonance set by circumference and index; GF radius/Q not published.
+
+- Ring modulator junction: Textbook-standard: PN junction in ring waveguide whose carrier density shifts resonance; published rates are 50/100 Gbps.
+
+- Photodiode junction: Textbook-standard: germanium-on-silicon or silicon absorption junction generating photocurrent; responsivity not published.
+
+- Waveguide core/cladding: Textbook-standard: high-index silicon core in oxide cladding confining light; propagation loss not published.
+
+- Wavelength multiplexer grating/rings: Textbook-standard: ring or grating filters separating CWDM/DWDM channels; spacing published as 100-400 GHz and 200 GHz by generation.
+
+- Fiber coupler/v-groove: Textbook-standard: edge or grating coupling with mechanical alignment features; detachable flat-loss behavior is the published claim.
+
+- TSV and Cu pad metallurgy: Textbook-standard: copper through-silicon via and micro-pad stack; published pitches 110 um to sub-45 um.
+
+- EIC driver/TIA transistors: Textbook-standard CMOS/SiGe driver and transimpedance stages on the electrical die; circuit details not published.
+
+Generic photonic constructions are textbook-standard, never claims about GF device geometry; published facts stop at rates, wavelength counts, spacing, pad pitches and packaging features.
+
+**Key numbers**
+
+- Founded 2009 as Mubadala-AMD joint venture; Chartered Semiconductor Singapore 2010; IBM microelectronics 2015; Nasdaq IPO 2021 (GFS); headquarters Malta, New York
+
+- Revenue $6.791 billion in 2025 vs $6.750 billion in 2024; gross margin 24.9 percent (non-IFRS 26.1); net income $888 million; diluted EPS $1.59 (non-IFRS $1.72)
+
+- 2025 end markets: Smart Mobile Devices $2,678M, Automotive $1,410M, Home and Industrial IoT $1,189M, Communications Infrastructure and Data Center $745M, Non-Wafer $769M
+
+- Wafer shipments 2.345 million 300mm-equivalent in 2025 vs 2.124 million in 2024; Q4 2025 revenue $1.830 billion, shipments 619k
+
+- Q3 2026: revenue $1.899 billion (+13 percent YoY), non-IFRS gross margin 31.4 percent, non-IFRS net income $298 million, IFRS net loss $270 million after $441 million non-cash U.S. government share charge, shipments 647k
+
+- 22FDX+: adaptive body biasing, Vnom 0.4 V (30 percent total power reduction vs 0.5 V in company wording), logic bitcell 0.4-0.9 V single rail, ULL SRAM retention 0.35 pA/cell, libraries ULP/HP/ULL 0.4-0.9 V
+
+- 22FDX RF: Ft above 350 GHz, Fmax above 400 GHz, NFmin down to 0.2 dB in company wording; Wi-Fi 7 iPA at 6 GHz: gain 26.5 dB, Psat 29 dBm, peak PAE 40 percent (22FDX+ table)
+
+- Silicon photonics: 100G/lambda production-proven (55 GHz bandwidth, 100-400 GHz spacing), 200G/lambda proven (above 65 GHz), path to 400G/lambda; SCALE 50/100 Gbps micro-ring modulators, 8/16 lambda bidirectional DWDM demonstrated
+
+- SCALE packaging: TSVs, copper pad pitch 110 um down to sub-45 um, detachable broadband fiber, 4 lambda per direction scaling to 8 and beyond; OCI MSA-capable in company wording
+
+- Dresden: around 3,000 employees, ca. 60,000 m2 cleanroom/lab, up to 950,000 300mm wafers/year; SPRINT 1.1 billion euro to over 1 million by end 2028; over 10 billion euro invested since 2009
+
+- Malta: approximately 2,500 employees, over $16 billion invested since fab opened in 2011 (Jan 2025 wording); NY packaging/photonics center $575M plus $186M R&D over 10-plus years
+
+- 2026 agreements: TSMC $2 billion silicon interposer agreement (ramp H1 2028), CHIPS $955M reallocation, $300M photonics R&D award over five years, U.S.-Japan up to $21B for two Malta fabs, Marvell SiGe expansion, MPS Singapore deployment
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: differentiated platforms instead of node leadership (FDX body bias, RF-SOI/SiGe/GaN, photonics, BCD); integration of digital, analog, RF and photonics on one die or in one package; geography as a feature (U.S./Europe/Asia fabs, Trusted Foundry, sovereign flows); packaging and interposers as first-class products (NY photonics/packaging center, TSMC interposers); moving up-stack into processor IP and custom silicon (MIPS, ARC). Limits and tradeoffs: no leading-edge logic, so GF cannot serve flagship CPU/GPU dies; revenue flat in 2025 at $6.791 billion with smart mobile still largest and declining; expansion depends on government incentives (CHIPS, Green CHIPS, SPRINT, U.S.-Japan) and customer agreements that must ramp; Q3 2026 IFRS loss shows government equity charges can swamp operating profit; photonics targets (400G/lambda, 5x efficiency) are roadmap, not shipped product measurements. Lineage: AMD Dresden fabs plus Mubadala/ATIC 2009, Chartered Singapore 2010, IBM microelectronics (Burlington, East Fishkill, RF/photonics) 2015, 2018 differentiation pivot, IPO 2021, Tagore/MIPS/AMF/InfiniLink/ARC acquisitions 2022-2026, FDX Fusion and SCALE in 2026. One-line summary: GlobalFoundries is the differentiated foundry — FD-SOI body bias, RF and silicon photonics manufactured across three continents for the chips around the leading-edge die.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor leading/first/best/world-class wording (leading manufacturer, industry first OCI MSA platform, best-in-class PPA, industry only FD-SOI ABB ecosystem, Europe largest foundry site, largest pure-play silicon photonics foundry) is recorded disputed, not verified. About page says FDX introduced and RF-SOI leadership in 2018, while 22FDX launched earlier as a platform; kept as pivot wording, not invention date. Fab 8 construction begins 2013 on About page vs Malta fab opened in 2011 in Jan 2025 release and built beginning in 2009 on site page — milestones differ, kept disputed. Footprint spanning four continents (About) vs U.S., Europe and Asia (releases/manufacturing) — scope wording differs. Employees: Malta approximately 2,500 and Dresden around 3,000 published; total company headcount not in sources read. Q3 2026 record margin and growth are company preliminary results; IFRS loss driven by government share charge. SCALE 400G/lambda and 5x efficiency are targets/early access, not measured shipping results. Unverifiable in sources read: FD-SOI film/BOX thickness, body-bias range/coefficient, SRAM bitcell area, ring radius/Q/loss, waveguide loss, photodiode responsivity, laser details, energy per bit, exact capacity by platform, customer concentration and December 2026 headcount. Generic Level-4 constructions are textbook-standard, not chip facts.
+
+**Fact records**
+
+99 fact records appended to fact-records.json in the same run ({'disputed': 13, 'verified': 78, 'unverifiable': 8}); exact quotes from GF/SEC primary sources read live; superlatives and targets disputed; device-physics parameters unverifiable where unpublished.
+
+### Tower Semiconductor — High-Value Analog Foundry Platform: PH18 Silicon Photonics and SBC18 SiGe BiCMOS (founded 1993; revenue $1.566 billion in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Tower Semiconductor Ltd. (Nasdaq/TASE: TSEM) is the Migdal Haemek, Israel-headquartered specialty foundry founded in 1993 with the acquisition of National Semiconductor 150mm fab, grown through the Jazz Semiconductor merger (TowerJazz), the Panasonic/Nuvoton TPSCo joint venture in Japan and the Maxim San Antonio fab, and independent again after Intel terminated its acquisition in August 2023 for a $353 million reverse termination fee. It does not chase leading-edge logic; it sells high-value analog platforms where the device is the product. Revenue was $1.566 billion in 2025, up 9 percent from $1.436 billion in 2024, net profit $220 million; Q3 2026 revenue was a record $526 million, up 33 percent year over year, with Q4 2026 guidance of $600 million implying about $2 billion for 2026. Two signature mechanisms anchor the entry and they are the two sides of one optical link: PH18 silicon photonics (200mm PH18M in high-volume production, 300mm SiPho released November 2024, PH18DA InP-on-silicon integrating lasers, SOAs, modulators and photodetectors, 400 Gbps/lane silicon MZM demonstrated March 2026) and SBC18 SiGe BiCMOS (SBC18H5 tailored for 1.6 Tb/s transceiver TIAs, laser drivers, limiting amplifiers and CDRs; SBC18H7 at Ft/Fmax 400/500 GHz adopted for 400 Gbps/lane TIAs and drivers enabling 3.2 Tb/s). Leading, first and best wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: Tower is the purest public test of the specialty-foundry thesis at the moment AI infrastructure made analog the bottleneck. For decades its platforms served mobile RF, imaging, power and industrial niches; in 2025-2026 the same PH18 photonics and SBC18 SiGe devices became the optical engine and the electrical front end of AI datacenter links, driving record quarterly revenue, a $920 million SiPho/SiGe capacity program, customer prepayments reserving over 70 percent of SiPho capacity through 2028, and a roughly $3 billion Japan expansion backed by METI. Tower guiding Q4 2026 SiPho to a $1.1 billion annualized run rate, 5x its 2025 SiPho revenue, shows how value migrated from logic density to waveguides, modulators, TIAs and drivers. The counterweight is concentration and execution: growth now depends on a small set of optics customers and capacity ramps across Israel, the U.S. and Japan, the Intel New Mexico capacity corridor is in mediation after Intel said it would not perform, TPSCo restructuring does not close until April 2027, and much of the 2028 $3.6 billion model rests on Track One Japan capacity not yet in production.
+
+**Building blocks**
+
+- Silicon photonics (PH18 / 300mm SiPho): PH18M silicon-only, PH18DA InP laser/SOA/modulator/detector PICs, PH18DB QD lasers, 300mm Si/SiN waveguides; NPO and 800G-1.6T engines.
+
+- SiGe BiCMOS (SBC18H5/H7): HBT Ft/Fmax to 400/500 GHz with 180/130/65nm CMOS for 1.6-3.2 Tb/s TIAs, drivers, CDRs, radar and mmWave front ends.
+
+- RF-SOI and RF CMOS: 300mm RFSOI Wi-Fi 7 FEMs integrating switch, LNA and PA on one die; high-resistivity SOI raises passive Q and PA efficiency.
+
+- Power management (BCD / 700V): 0.18um BCD 1.8-140V, SOI to 120V operation, 65nm BCD, Gen3 LDMOS for DrMOS/smart power stages and AI power delivery.
+
+- CMOS image sensors: Ci18N/P 2.25-20um 4T/5T/6T pixels, global shutter, BSI Cu-Cu stacking, stitching, charge-domain imaging.
+
+- Sensors, MEMS and displays: Radiation/temperature/magnetic/UV/gas sensors, MEMS, LCOS and micro-OLED backplanes to 10V pixels on dedicated flows.
+
+- Mixed-signal CMOS and enablement: RF/mixed-signal CMOS, PDKs, MPW shuttles, models and process transfer for fabless and IDM customers.
+
+- Global manufacturing footprint: Israel, Newport Beach, San Antonio, TPSCo Japan and Agrate Italy; multi-fab sourcing, Japan expansion with METI.
+
+**The piece that makes it special**
+
+The piece that makes it special is owning both sides of the analog optical link as foundry platforms. PH18 turns a 220nm SOI wafer into waveguides, modulators and photodetectors, and with PH18DA/PH18DB heterogeneously integrates the III-V laser and SOA that silicon cannot make efficiently, so a customer tapes out a photonic integrated circuit the way it would tape out a CMOS chip, PDK and MPW included. SBC18 is its electrical twin: SiGe HBTs at 400/500 GHz Ft/Fmax beside CMOS logic implement the TIA that turns photodetector current back into voltage, the driver that swings the modulator, and the CDR/equalizer that cleans the lane, at 224-400 Gbps per lane. Either platform alone is a niche; together, qualified across Israel, U.S. and Japan fabs with customer-prepaid capacity, they let Tower sell the whole high-speed connectivity front end for pluggable, linear, near-package and co-packaged optics. The cost is analog customization economics: every platform is a family of device options and PDKs to maintain, capacity must be built ahead of lumpy optics demand, and Tower remains exposed to customer concentration and to partners for lasers, packaging and DSPs it does not own.
+
+**The architecture**
+
+The architecture is a platform-plus-footprint system. Customers co-design on a customizable analog platform (SiPho, SiGe, RF-SOI, BCD, CIS, MEMS/display) using Tower PDKs, device models, MPW shuttles and design enablement, then manufacture in a qualified fab, increasingly with the same platform qualified in multiple geographies for multi-fab sourcing: Innolight NPO across four facilities, Semtech SiGe capacity across the U.S., Israel and Japan. Design wins are won on device figures of merit (waveguide loss, modulator bandwidth, HBT Ft/Fmax and noise, RFSOI Ron-Coff, LDMOS Rdson, pixel noise and full well), integration (laser plus modulator plus detector on one PIC; switch plus LNA plus PA on one RFSOI die; bipolar plus CMOS plus DMOS on one BCD die), customization and capacity assurance rather than logic density. The optical link closes the loop between the two signature blocks: SiGe TIAs and drivers are the electrical twin of the photonic PIC, and near-package optics pulls both toward the switch or accelerator package, replacing DSP-heavy retimed optics with linear analog front ends in some architectures.
+
+**How work flows through it**
+
+- Pick a differentiated analog platform: Customer selects SiPho, SiGe, RF-SOI, BCD, CIS or MEMS/display by device figure of merit and integration, not by logic node.
+
+- Co-design with PDK and models: Photonic/electronic PDKs, device pcells, EM stack-ups and MPW shuttles; OpenLight PH18DA PDK in Cadence is one published example.
+
+- Tape out and qualify: MPW or dedicated masks; automotive, medical, aerospace/defense and long-lifecycle qualification layers as required.
+
+- Manufacture in qualified geography: Migdal Haemek, Newport Beach, San Antonio, Uozu/Tonami or Agrate, with platforms qualified in multiple fabs for second-sourcing.
+
+- Attach, package, test: Fiber attach and optical test for PICs, advanced packaging in Japan Track One, RF/power package integration for FEMs and DrMOS.
+
+- Ship wafers or optical engines: Record Q3 2026 revenue $526M; SiPho targeted at $1.1B annualized run rate in Q4 2026, 5x 2025 SiPho revenue.
+
+**Inside the signature blocks (Level-2)**
+
+#### PH18 silicon photonics (PH18M / PH18DA / 300mm SiPho)
+
+**Internal organisation:** A modular photonic foundry platform family. Base PH18M is the silicon-only, high-volume 200mm process with low-loss waveguides, photodetectors and modulators heterogeneously integrated on a single silicon chip in company wording, offering ultra-high-bandwidth modulators, photodetectors, low-loss waveguides and light-coupling solutions with model-to-silicon match. PH18DA adds heterogeneously integrated InP components enabling monolithic integration of lasers, semiconductor optical amplifiers, modulators and photodetectors on a single PIC; NewPhotonics ships 800G-1.6T, 200G-per-lane laser-integrated PICs on it and plans 6.4T NPO chipsets. PH18DB adds GaAs quantum-dot lasers and SOAs on the PH18M base as a 220nm SOI platform with laser and SOA pcells, developed with DARPA LUMOS PDK support. The 300mm SiPho process released November 26, 2024 complements 200mm PH18 with silicon waveguides and low-loss silicon-nitride waveguides and OSAT compatibility. System organization is lane-count driven: NPO typically integrates 16 or more optical channels on one device with wavelength multiplexing/demultiplexing on chip; Innolight first NPO device entered early production on PH18M in California with multiple 300mm tape-outs in parallel. Waveguide loss in dB/cm, modulator Vpi and bandwidth per device, photodetector responsivity and dark current, laser threshold/output power, coupling loss and heater power are not published in sources read.
+
+**Trace:** On PH18DA the InP laser and SOA are on the PIC itself; on silicon-only PH18M an external or separately integrated laser feeds low-loss Si/SiN waveguides. Split and multiplex wavelengths: Waveguides route light to modulator lanes; WDM/demultiplexing functions are monolithically integrated for multi-channel NPO devices of 16-plus channels. Modulate at lane rate: Silicon modulators encode data: 200G-per-lane in shipping NewPhotonics PICs; a silicon MZM demonstrated 400 Gbps/lane with open eye at 420 Gb/s PAM4 using a Coherent InP CW laser. Amplify and exit to fiber: SOAs where integrated restore optical power before fiber coupling; serviceable optical engines target pluggable and NPO socket form factors. Detect on the receive PIC: Photodetectors convert returning light to current for the SiGe TIA; the same platform serves transmit and receive functions.
+
+**Bottleneck relieved / created:** Relieves the optical integration bottleneck: waveguides, modulators, detectors and optionally III-V lasers/SOAs are manufactured with CMOS-like foundry repeatability, PDKs and MPWs, instead of discrete optical assembly, enabling 800G-1.6T engines and 16-plus-channel NPO. Creates new bottlenecks: fiber attach and optical test at volume, laser yield and reliability inside a silicon flow, thermal tuning power, capacity built ahead of demand across four fabs, and dependence on customer designs for the DSP, package and system that determine energy per bit.
+
+**Governing numbers:** 200mm PH18M high-volume; 300mm SiPho released 2024-11-26; PH18DB 220nm SOI; NPO 16-plus channels typical; NewPhotonics 800G-1.6T shipping, 200G/lane, 6.4T planned 1H27 chipsets; Coherent demo 400 Gbps/lane, 420 Gb/s PAM4 open eye, 3.2T target; SiPho Q4 2026 run-rate target $1.1B annualized. Waveguide loss, Vpi, responsivity, laser power, coupling loss, heater power not published in sources read.
+
+**Sources:** Tower 300mm SiPho release 2024-11-26; Innolight NPO release 2026-11-03; NewPhotonics PH18DA release 2026-09-17; PH18DB QD release 2023-03-02; Coherent 400G/lane release 2026-03-23; Q3 2026 results 2026-11-02.
+
+#### SBC18 SiGe BiCMOS (SBC18H5 / SBC18H7)
+
+**Internal organisation:** A bipolar-plus-CMOS platform whose signature device is the SiGe heterojunction bipolar transistor. Tower page organization: most popular volume process SBC18H5 tailored for data rates up to 1.6 Tb/s and beyond for copper and optical transceiver TIAs, laser drivers, limiting amplifiers and CDRs, now adopted for next-generation 1.6 Tb/s networks with 3.2 Tb/s around the corner; latest SBC18H7 with Ft/Fmax 400/500 GHz adopted for 400 Gbps/lane TIAs and drivers enabling 3.2 Tb/s optical communications and beyond. Around the HBT sit 180, 130 and 65nm CMOS nodes, single and dual gate CMOS for mixed-signal and logic integration, complementary vertical PNP to Ft 23 GHz and BVceo to 16V, MIM caps to 5.6 fF/um2, varactors, poly/metal resistors, high-Q inductors, deep-trench and triple-well isolation, Al and Cu metallization, standard-cell and I/O libraries, memory generators, Synopsys/Cadence flows and EM toolboxes. Receiver noise is under 1.3 dB at 40 GHz for mmWave phased arrays; applications span 24/77 GHz automotive radar, 5G mmWave, smartphone/GPS receivers and mobile/IoT transmitters. Semtech signal-integrity portfolio of TIAs, modulator/laser drivers and linear equalizers is built on Tower SiGe, including a 224 Gbps/lane TIA family for linear pluggable optics. HBT emitter geometry, base/collector doping, breakdown voltages for the high-speed HBT, noise figure versus frequency tables, TIA input-referred noise and driver output swing are not published in sources read.
+
+**Trace:** A photodetector delivers a small differential current to the SiGe TIA input; HBT transconductance and low noise set receive sensitivity at 224-400 Gbps/lane. Transimpedance and limiting gain: TIA plus limiting amplifier convert current to a clean voltage swing; linear equalizers compensate channel loss in LPO/LRO/NPO architectures without full DSP retiming. Clock recovery and retiming where present: CDR functions in the same BiCMOS family recover timing for fully retimed optics; CMOS logic handles control, calibration and interface. Drive the modulator or laser: Laser/modulator drivers swing the PH18 modulator or laser with the bandwidth the 400/500 GHz HBT enables, targeting 3.2 Tb/s aggregate links. Transmit over copper or fiber: The same platform serves copper active cables and PCB equalizers, so one analog front-end family covers electrical and optical reaches.
+
+**Bottleneck relieved / created:** Relieves the electrical front-end bottleneck at 200-plus Gbps/lane: SiGe HBT speed and noise with CMOS integration give TIA/driver performance that leading-edge CMOS reaches only at higher power or cost, and linear analog equalization can remove DSP power and latency in LPO/NPO. Creates new bottlenecks: HBT/CMOS co-optimization and model accuracy at mmWave, thermal density beside photonic dies, capacity reservation across three regions, and roadmap pressure as lane rates move 224 to 400 Gbps.
+
+**Governing numbers:** SBC18H5 1.6 Tb/s tailored, 3.2 Tb/s next; SBC18H7 Ft/Fmax 400/500 GHz, 400 Gbps/lane TIA/driver; platform Ft/Fmax 340/450 GHz and beyond in feature list; CMOS 180/130/65nm; PNP Ft to 23 GHz, BVceo to 16V; MIM to 5.6 fF/um2; noise under 1.3 dB at 40 GHz; Semtech 224 Gbps/lane TIA. HBT geometry/doping, high-speed BVceo, TIA noise, driver swing not published in sources read.
+
+**Sources:** Tower SiGe BiCMOS platform page (updated 2026-12-28); Semtech SiGe partnership release 2026-10-13; Q3 2026 results 2026-11-02; FY2025 results SEC exhibit 2026-02-11.
+
+**Down to the primitives (Level-3)**
+
+#### PH18 silicon photonics primitives
+
+Down to the primitives, a PH18 PIC is built from optical primitives plus the electronic control primitives that tune them. Parameters are given only where Tower publishes them; waveguide loss, ring/MZM dimensions, detector responsivity and laser power are not published in sources read, so those primitives are named by role.
+
+- Silicon waveguide: Routes light between laser, modulator, multiplexer and detector on the 220nm SOI heritage platform; 300mm flow adds best-in-class wording for Si waveguides, loss value unpublished.
+
+- Silicon-nitride waveguide: Low-loss routing layer in the 300mm offering for longer on-chip paths and higher optical power handling; loss and dimensions unpublished.
+
+- Mach-Zehnder modulator (MZM): Phase-shifter arms encode PAM4 data; demonstrated 400 Gbps/lane, open eye 420 Gb/s PAM4; Vpi, length and insertion loss unpublished.
+
+- Photodetector: Converts received light to current feeding the SiGe TIA; responsivity, bandwidth and dark current unpublished in sources read.
+
+- Heterogeneously integrated InP laser/SOA (PH18DA): Provides gain silicon cannot: lasers and semiconductor optical amplifiers monolithically on the PIC for 800G-1.6T engines; threshold and output power unpublished.
+
+- GaAs quantum-dot laser/SOA (PH18DB): Alternative III-V gain block with laser/SOA pcells on PH18M base; power and reliability figures unpublished.
+
+- WDM multiplexer/demultiplexer: Combines/separates wavelength channels for 16-plus-channel NPO devices on one chip; channel spacing and crosstalk unpublished.
+
+- Fiber coupler and thermal tuner control: Light coupling solutions get light on/off chip; heater/DAC control primitives in the companion electronics hold wavelength and phase, parameters unpublished.
+
+Primitive parameters Tower does not publish in sources read: waveguide propagation loss, bend radius, MZM Vpi/length, detector responsivity, laser threshold/power, coupling loss, heater efficiency. Naming the primitive and its role is the honest Level-3 floor here.
+
+#### SBC18 SiGe BiCMOS primitives
+
+Down to the primitives, SBC18 is an analog front-end kit: HBT gain stages, passive networks and CMOS control/memory primitives. Published parameters are Ft/Fmax, CMOS nodes, PNP limits, MIM density and one noise point; device geometry and circuit-level noise/swing are not published.
+
+- SiGe HBT differential pair: Core gain device for TIA input, limiting amplifier and driver output stages; Ft/Fmax 400/500 GHz in H7, geometry unpublished.
+
+- CMOS logic and standard cells: 180/130/65nm single/dual-gate CMOS for control, calibration, CDR logic and interfaces beside the HBTs.
+
+- MIM capacitor: AC coupling, matching and charge storage in front ends; density to 5.6 fF/um2 published.
+
+- High-Q inductor / transmission line: Peaking, matching and ESD-tolerant input networks at mmWave; toolbox synthesis published, Q values unpublished.
+
+- Varactor and poly/metal resistor: Tuning and bias/termination primitives for VCOs, equalizers and driver loads; ranges unpublished.
+
+- Deep-trench and triple-well isolation: Substrate-noise isolation between noisy CMOS and sensitive HBT receiver stages; dimensions unpublished.
+
+- Memory generator / register file: Calibration coefficients, equalizer taps and CDR state stored on-chip; sizes are customer-design dependent, not a Tower platform number.
+
+- Comparator, priority and FSM control primitives: Textbook control primitives for CDR lock, gain switching and fault handling in customer front-end designs; Tower publishes flows/libraries, not customer FSMs.
+
+Customer TIA/driver/CDR circuit parameters (input-referred noise, swing, jitter, equalizer tap counts, FIFO/queue depths in CDRs) are design-specific and not published by Tower in sources read; no depths or counts are invented here.
+
+**Down to the gates (Level-4)**
+
+#### PH18 photonics down to gates and devices
+
+Level-4 for photonics bottoms out differently: optical primitives decompose to material/device structures, while their electronic control decomposes to gates and transistors. Generic constructions below are textbook-standard, labelled as such, not Tower-specific facts; Tower-specific published facts are the platform names, 220nm SOI for PH18DB and lane rates.
+
+- Waveguide core/cladding (textbook-standard): Textbook-standard: a high-index silicon or SiN core confines the optical mode by total internal reflection against lower-index oxide cladding; no gates, the atom is the guided mode, below which is device physics.
+
+- MZM phase shifter (textbook-standard): Textbook-standard: reverse-biased PN junctions in each arm change refractive index via plasma dispersion; the interferometer converts phase difference to amplitude, driven by a differential driver stage.
+
+- Photodetector junction (textbook-standard): Textbook-standard: a reverse-biased PIN junction absorbs photons creating electron-hole pairs swept to contacts as photocurrent; Tower detector material/stack not published in sources read.
+
+- III-V laser diode (textbook-standard): Textbook-standard: forward-biased InP/GaAs quantum-well or quantum-dot active region between cladding layers emits by stimulated emission in a cavity; heterogeneous bonding joins it to silicon.
+
+- SOA gain section (textbook-standard): Textbook-standard: a laser diode without cavity feedback, electrically pumped to amplify passing light by stimulated emission.
+
+- Thermal tuner DAC (textbook-standard): Textbook-standard: a resistor heater driven by a current DAC; DAC is a resistor ladder or current-mirror array switched by transmission gates, each transmission gate is one NMOS plus one PMOS transistor.
+
+- Control FSM and registers (textbook-standard): Textbook-standard: D flip-flops are two cross-coupled latch stages, each latch cross-coupled NAND/NOR gates, NAND2 is 4 transistors; FSM next-state logic is NAND/NOR/inverter trees.
+
+- SRAM calibration store (textbook-standard): Textbook-standard: 6T SRAM cells (two cross-coupled inverters plus two access transistors) with row decoder, column muxes and sense amplifiers hold tuning coefficients.
+
+Textbook-standard label applies to every generic construction above. Tower does not publish PH18 device cross-sections, junction profiles, heater geometry or control-circuit schematics in sources read, so none are claimed as Tower facts.
+
+#### SBC18 SiGe down to gates and transistors
+
+Level-4 for SiGe bottoms out at the HBT and the CMOS transistor. Generic gate/cell constructions are textbook-standard; Tower-specific published facts are Ft/Fmax, CMOS nodes, PNP and MIM numbers.
+
+- SiGe HBT (textbook-standard structure): Textbook-standard: emitter, graded SiGe base and collector; germanium bandgap grading accelerates electrons across the base, raising Ft; Tower doping/profile not published.
+
+- CMOS inverter/NAND/NOR (textbook-standard): Textbook-standard: inverter is one PMOS plus one NMOS; NAND2 is 4 transistors, NOR2 is 4 transistors; all control logic reduces to these gates.
+
+- D flip-flop (textbook-standard): Textbook-standard: two cross-coupled latch stages (master/slave), about 20-28 transistors in a standard-cell library; holds CDR/calibration state.
+
+- Transmission-gate mux (textbook-standard): Textbook-standard: each mux input leg is one NMOS plus one PMOS in parallel; selects equalizer taps, gain settings and test paths.
+
+- Current-mirror bias array (textbook-standard): Textbook-standard: matched MOS/HBT pairs copy reference currents to TIA/driver stages; matching, not logic, sets accuracy.
+
+- MIM capacitor plates (textbook-standard): Textbook-standard: two metal plates separated by thin dielectric; Tower publishes density to 5.6 fF/um2, dielectric stack unpublished.
+
+- Inductor spiral (textbook-standard): Textbook-standard: patterned top-metal spiral over oxide; Q limited by metal resistance and substrate loss, hence high-resistivity/isolation options.
+
+- 6T SRAM cell (textbook-standard): Textbook-standard: two cross-coupled inverters plus two access transistors per bit, with decoder, column mux and sense amplifier periphery.
+
+Textbook-standard label applies to generic constructions. Tower HBT cross-section, emitter size, base/collector doping and standard-cell transistor counts are not published in sources read and are not claimed.
+
+**Key numbers**
+
+- Founded 1993 acquiring National Semiconductor 150mm Fab 1 in Migdal Haemek; Nasdaq listing, Netanya design center, Tel Aviv listing, Fab 2 0.18um and below; Jazz merger to TowerJazz; Panasonic TPSCo JV; Maxim San Antonio fab; 2020 rebrand to Tower Semiconductor
+
+- Revenue $1.566 billion in 2025 vs $1.436 billion in 2024 (+9 percent); gross profit $364M, operating profit $194M, net profit $220M, diluted EPS $1.94; Q4 2025 revenue $440M, net profit $80M
+
+- Q3 2026: revenue $526M (+33 percent YoY vs $396M), gross profit $179M (+92 percent), operating profit $127M, net profit $120M (23 percent margin, $1.05 diluted EPS); Q4 2026 guidance $600M plus/minus 5 percent, about $2B for 2026
+
+- Intel acquisition agreed February 2022, terminated August 16, 2023 after outside date; Intel paid $353M reverse termination fee; September 2023 Intel New Mexico 300mm capacity contract later in mediation, flows redirected to Fab 7 Japan
+
+- PH18 SiPho: 200mm PH18M high-volume, 300mm SiPho standard offering November 26, 2024; PH18DA InP lasers/SOAs/modulators/photodetectors; PH18DB GaAs QD lasers on 220nm SOI; 400 Gbps/lane silicon MZM demo, open eye 420 Gb/s PAM4 (March 2026)
+
+- SiPho scale: $650M plus $270M = $920M SiPho/SiGe CapEx, capacity target over 5x Q4 2025 annualized run rate, over 70 percent reserved/prepaid through 2028; Q4 2026 SiPho run-rate target $1.1B annualized, 5x 2025 SiPho revenue
+
+- SBC18 SiGe: H5 tailored for 1.6 Tb/s TIAs/LDs/LAs/CDRs, H7 Ft/Fmax 400/500 GHz for 400 Gbps/lane TIAs/drivers enabling 3.2 Tb/s; CMOS 180/130/65nm, PNP Ft to 23 GHz BVceo to 16V, MIM to 5.6 fF/um2, receiver noise under 1.3 dB at 40 GHz
+
+- RF-SOI: 300mm Wi-Fi 7 FEMs with Broadcom, switch+LNA+PA on single RFSOI die, high-resistivity SOI for high-Q passives (September 2024); BCD: 0.18um 1.8-140V, SOI 200V platform/120V operation, 65nm BCD, Gen3 LDMOS March 2026
+
+- CIS: Ci18N/Ci18P pitch 2.25-20um, 4T/5T/6T, 50 percent higher linear full well claim, BSI Cu-Cu stacking, stitching to one die per wafer; displays: 180/65nm micro-OLED backplane, pixels to 10V, in-pixel MIM caps
+
+- Footprint: Israel 200mm, U.S. Newport Beach + San Antonio 200mm, Japan TPSCo 200/300mm at 51 percent, Agrate 300mm shared with ST; TPSCo split (Tower full Fab 7, NTCJ full Fab 5, $25M to Tower) targeted close April 1, 2027
+
+- Japan dual-track (July 14, 2026): Track One repurpose Arai ex-Fab 6 for 300mm SiPho + advanced packaging, readiness Q4 2027; Track Two new 300mm fab adjacent to Fab 7; about $3B Tower investment net of $1B Japan grants; 2028 model $3.6B revenue, $1.2B net profit on Track One alone
+
+- Customers named in sources read: Innolight (NPO PH18M early production, 300mm tape-outs), NewPhotonics (800G-1.6T PH18DA PICs, 200G/lane), Semtech (multi-year SiGe capacity, 224 Gbps/lane TIA), Broadcom (Wi-Fi 7 RFSOI FEMs), Coherent (400G/lane demo laser)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: high-value analog customization instead of node leadership; both sides of the optical link (PH18 PIC plus SBC18 front end) as prepaid, multi-fab foundry capacity; heterogeneous III-V integration (InP PH18DA, QD PH18DB) to give silicon a laser; device-option families (BCD voltages, CIS pixel types, RFSOI FEM integration) maintained as PDK platforms. Limits and tradeoffs: revenue scale is an order below leading foundries, growth is concentrated in AI optics customers and capacity ramps, analog platforms carry many flows to qualify and support, Japan expansion and TPSCo restructuring are not yet closed/producing, Intel capacity corridor is disputed in mediation, and Tower depends on partners for DSPs, packages, fibers and end systems. Lineage: National Semiconductor Fab 1 (1993) to Fab 2, Jazz merger and TowerJazz, Panasonic TPSCo, Maxim San Antonio, Intel acquisition attempt and termination, then AI-optics capacity cycle with Innolight, Semtech, NewPhotonics, Broadcom and Coherent as named customers/partners in sources read. One-line summary: Tower sells the analog devices AI links are made of - photonic waveguides and modulators on one wafer, SiGe TIAs and drivers on the next.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor leading/first/best/world-class wording (leading foundry, best-in-class waveguides, most advanced SiN, industry-leading SiGe/BCD, world first QD integration, first laser-integrated engines in volume, primary provider for 1.6T SiPho, strongest growth phase) is recorded disputed, not verified. Conflicting or time-varying footprint descriptions are kept visible: older releases list two Israel facilities (150/200mm) and Intel New Mexico corridor access, newer releases list one operating Israel 200mm facility and no Intel corridor after Intel said it would not perform and mediation began. SiGe page carries both 340/450 GHz and 400/500 GHz Ft/Fmax statements for different generations; both are recorded with generation labels, not merged. 2026 revenue about $2B and 2028 $3.6B are guidance/model targets, not results. Unverifiable in sources read: waveguide loss, modulator Vpi, detector responsivity, laser power/reliability, coupling loss, HBT geometry/doping, TIA noise and driver swing, RFSOI Ron-Coff value, Gen3 LDMOS Rdson value, capacity by platform in wafers, customer concentration percentages, total December 2026 headcount.
+
+**Fact records**
+
+102 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 71, 'unverifiable': 11}); exact quotes in staged-facts.json; vendor superlatives disputed; unpublished device parameters unverifiable
+### SiTime — MEMS Precision Timing Platform: DualMEMS Super-TCXOs, Epoch OCXOs and Cascade Clock SoCs (founded 2005; revenue $326.7 million in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+SiTime Corporation (Nasdaq: SITM), Santa Clara, is the fabless silicon-MEMS precision-timing company: instead of a machined quartz crystal it etches the resonator in silicon, hermetically seals it at wafer level, and pairs it with its own analog mixed-signal CMOS for sustaining, temperature compensation, frequency synthesis and output driving, then batch-produces and custom-programs parts to frequency, stability, voltage and package. Founded in 2005 to develop MEMS-based timing references (incorporated in Delaware December 3, 2003 per its 10-K), acquired by MegaChips in 2014, public since its 2019 IPO, it grew from oscillators into clocks (Cascade ClkSoC 2020, Aura clock products December 2023), resonators (Titan, September 2025) and synchronization software (TimeFabric, June 2025), and on July 1, 2026 completed acquisition of Renesas timing business (TPD) for $1.5 billion cash plus stock, adding over 550 clocking products. Revenue was $326.7 million in 2025, up 61 percent from $202.7 million in 2024; Q3 2026 revenue was $298.7 million including first full quarter of TPD. Two signature mechanisms anchor the entry: (1) DualMEMS plus TurboCompensation - a TempFlat timing resonator and a TempSense temperature-sensor resonator co-fabricated 100 um apart on one die, their frequency ratio giving 30 uK temperature resolution at 100s of Hz bandwidth, feeding compensation and a low-noise PLL in the CMOS die (Elite Super-TCXOs to plus/minus 100 ppb, Epoch OCXOs to plus/minus 1 ppb at 420 mW); (2) Cascade clock-system-on-chip programmable PLL synthesis - integrated MEMS reference, four independent fractional-N PLLs, up to 11 outputs 8 kHz to 2.1 GHz, loop bandwidth programmable down to 1 milli-Hz for IEEE 1588 / Synchronous Ethernet jitter cleaning and network synchronization. Leading, first, only and best wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: every SoC, SerDes, radio and network still needs a frequency reference, and quartz - a non-silicon mechanical part in a ceramic package, specified months ahead, with activity dips, micro-jumps, airflow sensitivity and weak thermal coupling to its compensation sensor - is the least integrable component on the board. SiTime is the purest public test of replacing that reference with a semiconductor process: if the resonator is silicon, it can be co-fabricated with its own temperature sensor, sealed at wafer level, programmed after fabrication, co-packaged with the SoC it clocks, and sold as a complete clock tree (resonator, oscillator, clock IC, sync software) rather than a crystal. The AI datacenter buildout made the abstract argument concrete: CED revenue grew over 100 percent year over year for seven straight quarters through Q4 2025, Elite RF differential Super-TCXOs target 800G SerDes references without a separate jitter cleaner, and Epoch OCXOs plus TimeFabric target IEEE 1588 holdover in SmartNICs and switches. The Renesas TPD acquisition converts a differentiated oscillator vendor into a full clocking supplier overnight, at the cost of debt, integration and a large quartz-based legacy portfolio to migrate.
+
+**Building blocks**
+
+- Silicon MEMS resonator (TempFlat / ApexMEMS / FujiMEMS): Etched silicon vibrating element, EpiSeal hermetic wafer-level seal, plastic/WLCSP package; sixth-generation FujiMEMS under Titan.
+
+- DualMEMS die: TempFlat timing resonator plus TempSense sensor resonator on one die, 100 um apart, frequency-ratio thermometry at 30 uK resolution.
+
+- Analog mixed-signal CMOS oscillator die: Sustaining amplifier, TDC, TurboCompensation, low-noise fractional-N PLL, regulators, drivers, I2C/SPI pulling; MEMS die mounted on CMOS die in QFN.
+
+- Elite / Elite RF Super-TCXOs: Plus/minus 100 ppb class, 1 ppb/C slope, SiT5977 differential 156.25 MHz / 80 fs for 800G SerDes without separate jitter cleaner.
+
+- Epoch Platform OCXOs: Micro-oven plus DualMEMS: SiT5811 plus/minus 1 ppb, 12-hour holdover, 420 mW, 9.0 x 7.0 x 3.6 mm.
+
+- Cascade ClkSoC and clock ICs: SiT9514x: integrated MEMS reference, 4 PLLs, 11 outputs to 2.1 GHz, 1 milli-Hz loop bandwidth, hitless input switching; plus Aura and Renesas TPD clocks/buffers/synchronizers.
+
+- Titan standalone resonators: 0.46 x 0.46 mm MEMS resonator component or bare die co-packaged with SoC/MCU, replacing board-level quartz crystal.
+
+- TimeFabric software and programmable supply chain: IEEE 1588 servo/stack and 24-hour holdover extension; fabless Bosch/Teledyne MEMS, TSMC/UMC CMOS, batch-produce then custom-program.
+
+**The piece that makes it special**
+
+The piece that makes it special is co-fabricating the thermometer as a second resonator on the same silicon die as the timing resonator. Quartz compensation is limited by geometry: crystal and sensor are different materials in different places, so the loop must run at 5-10 Hz to stay stable and still applies errant corrections during airflow transients. DualMEMS collapses that distance to 100 um of silicon, identical construction and thermal paths, so temperature is read as a frequency ratio with 30 uK resolution at 100s of Hz and corrected through the PLL before the output moves - dynamic stability (ppb per degree, under airflow and thermal shock), not just static stability, is the product. Everything else follows: Super-TCXOs doing OCXO-class work without an oven, Epoch micro-ovens heating 100x less volume, Cascade clock SoCs with the reference inside the package, Titan resonators inside the customer SoC package, and a programmable semiconductor supply chain instead of machined quartz. Where SiTime does not publish internals - resonator Q, drive level, PLL loop parameters, compensation coefficients - this entry says so rather than inventing them.
+
+**The architecture**
+
+Mechanism: a silicon MEMS resonator vibrates at a designed frequency; a sustaining circuit in the CMOS die keeps it oscillating and senses its motion, a second co-fabricated resonator reports die temperature as a frequency ratio, the TurboCompensation algorithm converts that reading into a correction applied through the fractional-N PLL synthesizer so the output frequency stays flat as temperature, airflow, vibration and supply noise move, and programmable dividers/drivers format the result as the exact frequency, voltage and logic family the customer ordered. In clock SoCs the same MEMS reference (or an external input, hitlessly switched among four inputs) feeds multiple independent PLLs whose loop bandwidth can be narrowed to 1 milli-Hz to filter wander for network synchronization, or widened for low-jitter generation, distributing up to 11 outputs across independent clock domains. Epoch OCXOs add a micro-oven: heating a volume 100x smaller than a quartz oven holds the DualMEMS die near constant temperature at 420 mW steady state, with digital pulling for disciplining and TimeFabric software extending holdover. Titan removes the oscillator die entirely, selling the sealed resonator as a component or bare die for the customer SoC oscillator circuit. Programmability is the manufacturing mechanism: one batch-produced MEMS-plus-CMOS platform is trimmed and programmed late, collapsing quartz-style part proliferation into configuration.
+
+**How work flows through it**
+
+- Resonator vibrates: TempFlat silicon MEMS element, sealed in vacuum at wafer level, vibrates at its designed frequency; sustaining amplifier in CMOS die keeps amplitude constant.
+
+- Temperature is read as frequency: TempSense resonator frequency shifts about 7 ppm/C; ratio against TempFlat gives die temperature at 30 uK resolution, 100s of Hz bandwidth.
+
+- Compensation corrects synthesis: TurboCompensation algorithm maps temperature (and factory calibration) to a correction in the fractional-N PLL divider, flattening output frequency vs temperature.
+
+- PLL synthesizes exact output: Low-noise PLL plus dividers generate any ordered frequency (Elite 1-700 MHz class; Cascade outputs to 2.1 GHz) with programmed stability, voltage and logic family.
+
+- Clock tree distributes and synchronizes: Cascade/Aura/Renesas clock ICs fan out multiple domains, clean jitter with milli-Hz loop bandwidth, hitlessly switch inputs; TimeFabric PTP servo disciplines phase, holdover extension rides through reference loss.
+
+- Program late, ship fast: Parts are batch-produced then custom-programmed to customer configuration, enabling short lead times and 40,000-plus part numbers from shared platforms.
+
+**Inside the signature blocks (Level-2)**
+
+#### DualMEMS plus TurboCompensation oscillator (Elite Super-TCXO / Epoch OCXO)
+
+**Internal organisation:** Two dies in one package: DualMEMS die mounted directly on mixed-signal CMOS die (QFN schematic in 2018 tech paper). MEMS die carries TempFlat timing resonator (flat frequency vs temperature by design, uncompensated under plus/minus 60 ppm -40 to +85C) and TempSense sensor resonator (linear about plus/minus 7 ppm/C), identical construction, same small mass, 100 um separation, thermally shunted through silicon. CMOS die carries sustaining/oscillator circuit, temperature-to-digital converter, proprietary TurboCompensation scheme, low-noise frequency synthesizer (fractional-N PLL), on-chip regulators, output drivers and I2C/SPI digital pulling (plus/minus 400 ppm, 0.05 ppt resolution on Epoch/Elite RF). Epoch adds micro-oven heating of the small DualMEMS volume plus optimized control circuitry and packaging; heater geometry, setpoint and control-loop parameters are not published in sources read. Resonator Q, motional impedance, drive level, electrode geometry and compensation polynomial order/coefficients are likewise unpublished - named by role only.
+
+**Trace:** Fan gust cools one side; both resonators, 100 um apart in silicon, move together; simulated worst-case offset 52 mK settling in under 10 ms (vs quartz about 3.5 K, about 1 s). Ratio readout: CMOS counts TempSense vs TempFlat frequency; ratio converts to temperature at 30 uK resolution with 100s of Hz bandwidth, vs 5-10 Hz quartz compensation loops. Correction applied in synthesis: TurboCompensation computes frequency correction from temperature and factory trim; fractional-N PLL divider is nudged so output stays within plus/minus 100 ppb (Elite) or plus/minus 1 ppb (Epoch, oven-assisted). Slope, not just offset, stays small: Residual dF/dT is plus/minus 1 ppb/C (SiT5977) to plus/minus 10 ppt/C (SiT5811), so IEEE 1588 servo sees slow, predictable drift instead of jumps; no activity dips or micro-jumps claimed. Output drives SerDes / synchronizer: SiT5977 LVDS 156.25 MHz at 80 fs jitter feeds 800G SerDes directly, removing jitter cleaner; Epoch output disciplines network synchronizer and holds 12 hours within 1.5 us if reference is lost.
+
+**Bottleneck relieved / created:** Relieves the thermal-coupling bottleneck of quartz TCXOs and the size/power bottleneck of quartz OCXOs: fast, co-located sensing makes dynamic stability a semiconductor property, and micro-oven volume cuts OCXO power to 420 mW and footprint to 9.0 x 7.0 mm. Creates new bottlenecks: MEMS process control and hermetic seal quality now set aging and retrace, compensation accuracy depends on factory calibration and algorithm fidelity across -40 to +105C, PLL phase noise must not spoil resonator stability (80-100 fs class budgets), and single-source MEMS fabrication (Bosch/Teledyne) concentrates supply risk the 10-K flags explicitly.
+
+**Governing numbers:** TempFlat uncompensated under plus/minus 60 ppm (-40 to +85C, 2018 paper); TempSense about plus/minus 7 ppm/C; 30 uK resolution; 100s of Hz bandwidth; 100 um separation; 52 mK / under 10 ms simulated offset; Elite plus/minus 100 ppb -40 to +105C, 1-5 ppb/C at 10C/min, 3e-11 ADEV 10 s, 0.1 ppb/g; SiT5977 156.25 MHz, 80 fs, plus/minus 400 ppm / 0.05 ppt; Epoch SiT5811 plus/minus 1 ppb, 420 mW, 12 h holdover, plus/minus 0.1 ppb/day aging, 8 ms startup. Q, drive level, heater setpoint/power split, PLL loop parameters not published in sources read.
+
+**Sources:** DualMEMS/TurboCompensation tech paper Sep 2018; Elite Platform launch Sep 26, 2016; Epoch Platform page; Elite RF SiT5977 page; FY2025 10-K.
+
+#### Cascade ClkSoC programmable PLL clock synthesis (SiT9514x, Aura and Renesas TPD clocking)
+
+**Internal organisation:** Clock-system-on-chip: integrated third-generation MEMS resonator reference inside the package (no external quartz), four independent PLLs for independent clock domains, up to 11 outputs 8 kHz to 2.1 GHz plus 1 PPS, four inputs with hitless switching on input failure, programmable PLL loop bandwidth down to 1 milli-Hz for wander filtering in IEEE 1588 and Synchronous Ethernet, PSNR-focused supply design, minimal external filtering, blank in-system-programmable or pre-programmed variants, TimeMaster software to map clock trees and generate configuration scripts. Aura acquisition added network synchronizers, jitter cleaners, clock generators and buffers with exclusive perpetual IP rights; Renesas TPD added over 550 clocking products (generators, buffers, synchronizers, jitter attenuators) and over 10,000 customers. PLL architecture details beyond fractional-N class (VCO type/range, divider ranges, loop filter implementation, jitter-cleaner FIFO/elastic-buffer depth, hitless-switch phase transient magnitude) are not published in sources read.
+
+**Trace:** Internal MEMS reference (or external TCXO/OCXO input) provides stable base; no quartz capacitive mismatch or activity dips in the reference path. Inputs monitored, hitless switch: Four inputs watched for failure; on loss, device switches source with minimum phase transient so downstream PLL stays locked and system keeps running. PLLs synthesize domains: Each of four PLLs multiplies/divides to its domain frequencies; narrow 1 milli-Hz loop bandwidth cleans wander for PTP/SyncE, wider settings favor jitter generation performance. Outputs fan out: Up to 11 outputs 8 kHz-2.1 GHz plus 1 PPS drive SerDes, FPGA, processor, memory and framer clock domains from one device, consolidating clock tree. Software closes the loop: TimeMaster/TimeFabric configuration and IEEE 1588 servo discipline phase/frequency; holdover extension plus Epoch reference rides through GNSS/network reference loss to 24 hours claimed.
+
+**Bottleneck relieved / created:** Relieves clock-tree fragmentation: one programmable device with internal reference replaces multiple clock ICs plus quartz references, and milli-Hz loop bandwidth gives network synchronization filtering that fixed quartz-referenced parts cannot reconfigure. Creates new bottlenecks: PLL jitter vs loop-bandwidth tradeoff must be configured per application (software competence becomes part of the product), integrating reference and PLLs in one package couples supply/thermal noise paths, and post-Renesas portfolio breadth (550-plus legacy clock products, many quartz-referenced) must be supported and migrated without breaking 10,000-customer designs.
+
+**Governing numbers:** Cascade: 4 PLLs, 11 outputs, 8 kHz-2.1 GHz, 1 PPS, loop bandwidth to 1 milli-Hz, 4 inputs hitless switching, sampling 2020 / production Q4 2020. Aura: 20 clocks at acquisition, 20 more planned by end-2024, $148M fixed plus $120M earnout cap. Renesas TPD: over 550 products, over 10,000 customers, about 70 percent gross margin claimed, $300M expected revenue 12 months post-close (forecast, disputed). VCO range, divider depth, FIFO depth, phase transient on switching not published in sources read.
+
+**Sources:** Cascade launch Aug 4, 2020 (Business Wire); Aura acquisition Nov 1, 2023; Renesas agreement Feb 4, 2026 and Q2/Q3 2026 results; FY2025 10-K.
+
+**Down to the primitives (Level-3)**
+
+#### DualMEMS oscillator primitives
+
+Down to primitives, the oscillator is a mechanical resonator pair plus mixed-signal CMOS: sensing, counting, compensation arithmetic, synthesis and driving. Published parameters are stability, slope, jitter, pull range and power; resonator Q, drive level and loop parameters are not published, so primitives are named by role there.
+
+- MEMS resonator (mechanical spring-mass): TempFlat element sets base frequency; silicon construction, hermetic EpiSeal cavity; Q and dimensions unpublished.
+
+- TempSense resonator: Second spring-mass element with about 7 ppm/C slope; its frequency is the thermometer.
+
+- Sustaining amplifier / transimpedance sense: CMOS circuit drives resonator and senses motion, closing oscillation loop; gain/drive level unpublished.
+
+- Frequency counter / ratio TDC: Counts TempSense vs TempFlat cycles, converting ratio to temperature at 30 uK resolution; counter width unpublished.
+
+- Compensation lookup / polynomial engine: Maps temperature plus factory trim to PLL correction (TurboCompensation); table size/coefficients unpublished.
+
+- Fractional-N PLL (PFD, charge pump, VCO, dividers): Synthesizes exact output frequency and applies compensation/pulling; loop bandwidth and VCO parameters unpublished for oscillator parts.
+
+- Voltage regulator / LDO: On-chip regulation removes external LDO, gives PSNR (0.2 ps/mV Elite claim); dropout/headroom unpublished.
+
+- Output driver and I2C/SPI register interface: LVCMOS/clipped-sine/LVDS drivers; digital pull plus/minus 400 ppm at 0.05 ppt via registers.
+
+Unpublished in sources read: resonator Q, motional resistance, drive level, electrode gap, compensation table size, PLL loop bandwidth/VCO range for Elite/Epoch, heater setpoint and power split in Epoch. No depths or counts invented.
+
+#### Cascade clock SoC primitives
+
+Down to primitives, Cascade is a programmable clock tree: reference, input muxing with failure detection, four PLLs, divider/output matrix and configuration state. Published parameters are PLL/output/input counts, frequency range and minimum loop bandwidth; internal FIFO/divider details are not published.
+
+- Integrated MEMS reference resonator: Third-generation MEMS reference inside package replaces external quartz for clock IC.
+
+- Input mux and clock monitors: Selects among four inputs, detects failure, hitlessly switches with minimum phase transient; detector thresholds unpublished.
+
+- Phase-frequency detector and charge pump: Compares reference and divided VCO phase in each PLL; textbook PLL primitive, SiTime implementation unpublished.
+
+- VCO and fractional divider (sigma-delta modulated): Generates high-frequency clock, fractional division sets exact output ratios; VCO range/modulator order unpublished.
+
+- Loop filter (programmable bandwidth): Sets filtering down to 1 milli-Hz for wander rejection; component values/implementation unpublished.
+
+- Output divider matrix / crossbar: Routes PLL outputs to up to 11 pins, 8 kHz-2.1 GHz plus 1 PPS; divider depths unpublished.
+
+- Configuration registers / NVM and ISP interface: Stores clock-tree configuration; blank ISP vs pre-programmed variants; register map via TimeMaster scripts.
+
+- Output drivers (differential/single-ended): Drive SerDes/FPGA/processor domains with low jitter; slew/format options per datasheet, not in sources read.
+
+Unpublished in sources read: VCO type/range, divider ranges, elastic FIFO depth in jitter cleaners, hitless-switch phase transient, PLL jitter contribution per output. Named by role only.
+
+**Down to the gates (Level-4)**
+
+#### DualMEMS oscillator down to gates and devices
+
+Level-4: mechanical primitives bottom out at silicon device structures; CMOS primitives bottom out at gates and transistors. Generic constructions are textbook-standard, labelled as such, not SiTime-specific facts; SiTime-specific published facts are DualMEMS geometry (100 um), slopes, stability, jitter and power above.
+
+- MEMS beam/plate resonator (textbook-standard): Textbook-standard: etched single-crystal silicon flexures suspend a proof mass; electrostatic drive/sense electrodes across micron gaps transduce motion; frequency set by geometry and stiffness.
+
+- Hermetic cavity seal (textbook-standard): Textbook-standard: epitaxial silicon cap seals vacuum cavity at wafer level (EpiSeal class), keeping contaminants off resonator surfaces to limit aging.
+
+- Sustaining amplifier transistors (textbook-standard): Textbook-standard: CMOS differential pair with current-mirror loads; inverter is one PMOS plus one NMOS, NAND2/NOR2 are 4 transistors each.
+
+- Counter registers (textbook-standard): Textbook-standard: D flip-flops are two cross-coupled latch stages, about 20-28 transistors per standard-cell DFF; ripple/synchronous counters chain them.
+
+- Compensation arithmetic (textbook-standard): Textbook-standard: SRAM/ROM lookup (6T cells: two cross-coupled inverters plus two access transistors) plus adder/multiplier trees of full adders (two half adders: XOR/AND/OR gates).
+
+- Charge pump and loop filter (textbook-standard): Textbook-standard: matched PMOS/NMOS current sources switched by transmission gates (one NMOS plus one PMOS per leg) into RC filter; current-mirror matching sets accuracy.
+
+- VCO delay/ring or LC tank (textbook-standard): Textbook-standard: ring VCO is inverter delay stages with current starving; LC VCO is inductor plus varactor tank with cross-coupled pair sustaining oscillation.
+
+- Heater resistor and DAC (textbook-standard): Textbook-standard: Epoch micro-oven heater is a resistive element driven by current DAC (resistor ladder or current-mirror array switched by transmission gates) under feedback control.
+
+Textbook-standard label applies to every generic construction. SiTime does not publish resonator cross-sections, electrode geometry, CMOS node, cell library or heater layout in sources read; none claimed as SiTime facts.
+
+#### Cascade clock SoC down to gates and transistors
+
+Level-4 for clock synthesis bottoms out at PLL analog cells and CMOS logic. Generic constructions are textbook-standard, labelled as such; SiTime-specific published facts are PLL/output/input counts, frequency range and 1 milli-Hz minimum loop bandwidth.
+
+- PFD flip-flops and reset logic (textbook-standard): Textbook-standard: two D flip-flops (cross-coupled latch pairs) plus NAND reset detect phase/frequency error sign and magnitude.
+
+- Charge-pump current mirrors (textbook-standard): Textbook-standard: matched MOS pairs copy reference current to up/down switches; mismatch creates reference spurs.
+
+- Sigma-delta modulator (textbook-standard): Textbook-standard: accumulators (full-adder trees plus DFF registers) dither fractional divider ratio to shape quantization noise.
+
+- Divider counters and muxes (textbook-standard): Textbook-standard: toggle flip-flops divide by two per stage; transmission-gate muxes select taps/ratios for output matrix.
+
+- Clock monitor comparators/FSM (textbook-standard): Textbook-standard: counters plus comparators detect missing/slow input clocks; FSM next-state logic is NAND/NOR/inverter trees driving hitless switch.
+
+- NVM configuration cells (textbook-standard): Textbook-standard: floating-gate/OTP cells store configuration; sense amplifiers (cross-coupled inverter pairs) read them at power-up.
+
+- Output driver transistors (textbook-standard): Textbook-standard: sized PMOS/NMOS push-pull stages, differential pairs for LVPECL/LVDS/HCSL formats, ESD diodes at pads.
+
+- 6T SRAM / register file (textbook-standard): Textbook-standard: 6T cells with row decoder, column muxes and sense amplifiers hold live configuration and servo state.
+
+Textbook-standard label applies to generic constructions. SiTime PLL schematics, VCO implementation, divider architecture and NVM type for Cascade are not published in sources read and are not claimed.
+
+**Key numbers**
+
+- Founded 2005 to develop MEMS timing references (IEEE JSSC author bio hosted by SiTime); incorporated in Delaware December 3, 2003 (FY2025 10-K); MegaChips subsidiary by 2016 Elite launch, IPO 2019; HQ 5451 Patrick Henry Drive, Santa Clara
+
+- Revenue $326.7 million in 2025 (+61 percent vs $202.7 million 2024); Q4 2025 $113.3 million; GAAP net loss $42.9 million FY2025, non-GAAP net income $82.6 million ($3.20 diluted); cash plus short-term investments $808.4 million at Dec 31, 2025
+
+- Q3 2026 revenue $298.7 million vs $83.6 million year ago (first full TPD quarter; core CED +202 percent YoY per release); GAAP net income $4.4 million, non-GAAP $130.3 million ($4.01); cash $324.3 million Sep 30, 2026; 3-for-1 split Dec 2026
+
+- DualMEMS: TempFlat uncompensated under plus/minus 60 ppm -40 to +85C; TempSense slope about plus/minus 7 ppm/C; ratio readout 30 uK resolution, 100s of Hz bandwidth; resonators 100 um apart; simulated offset 52 mK settling under 10 ms vs quartz about 3.5 K and about 1 s
+
+- Elite Super-TCXO (2016): plus/minus 100 ppb -40 to +105C, 1-5 ppb/C slope at 10C/min ramp, 3e-11 ADEV at 10 s, 0.1 ppb/g, any frequency 1-700 MHz via PLL; SiT5977 Elite RF: 156.25 MHz, plus/minus 100 ppb, plus/minus 1 ppb/C, 80 fs jitter 12 kHz-20 MHz, 5.0 x 3.5 mm
+
+- Epoch OCXO SiT5811: plus/minus 1 ppb, 10-60 MHz, -40 to +95C, 12-hour holdover (1.5 us), 9.0 x 7.0 x 3.6 mm, 420 mW, plus/minus 10 ppt/C slope, aging plus/minus 0.1 ppb/day, startup 8 ms, digital pull plus/minus 400 ppm / 0.05 ppt
+
+- Cascade SiT9514x (2020): integrated MEMS reference, 4 independent PLLs, up to 11 outputs 8 kHz-2.1 GHz plus 1 PPS, PLL loop bandwidth programmable to 1 milli-Hz, hitless switching among 4 inputs, blank ISP or pre-programmed, TimeMaster configuration software
+
+- Titan (Sep 17, 2025): sixth-gen FujiMEMS, 0505 CSP 0.46 x 0.46 mm, SiT11100 32 MHz production samples, 38.4/40/48/76.8 MHz variants sampling Dec 2025, PCB or bare-die SoC/MCU co-package; SAM expansion claim $400 million now to $1 billion in three years (disputed as forecast)
+
+- Aura (Nov-Dec 2023): clock products plus exclusive perpetual clock IP license, $148 million fixed plus earnouts capped $120 million, 20 clocks added then 20 more planned by end-2024, Bengaluru office
+
+- Renesas TPD: definitive agreement Feb 4, 2026, $1.5 billion cash plus about 4.13 million shares (3,558,691 shares issued at close per SEC note), $900 million Wells Fargo committed debt, completed July 1, 2026, over 550 clocking products, over 10,000 customers, about 70 percent gross margin claimed for acquired business
+
+- TimeFabric (June 2025): IEEE 1588 PTP servo/stack plus holdover extension to 24 hours with SiT5811/12-class OCXOs; up to 9X sync accuracy vs quartz claim disputed; software not sold separately per 10-K
+
+- Scale markers: over 3.5 billion devices shipped (Sep 2025), over 4 billion (Feb 2026), over 40,000 unique part numbers shipped by Dec 31, 2025, products in over 400 applications; MEMS fab Bosch/Teledyne, CMOS TSMC/UMC, Bosch supply initial term through Feb 2027 auto-renewing
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: resonator as semiconductor (silicon MEMS, wafer-level hermetic seal, plastic package, programmable after fabrication); thermometer as second resonator (DualMEMS ratio sensing enabling dynamic stability quartz geometry cannot reach); complete clock tree from one vendor (Titan resonator, Elite/Epoch oscillator, Cascade/Aura/Renesas clock IC, TimeFabric sync software); late customization collapsing quartz part proliferation into configuration. Limits and tradeoffs: MEMS still a small fraction of an about $11 billion timing market dominated by quartz cost at commodity end; GAAP profitability lagged non-GAAP through 2025 (stock compensation, acquisition costs); Renesas deal adds $900 million debt financing, integration of 550-plus legacy products and quartz-referenced portfolio; MEMS supply concentrated in Bosch (initial term through Feb 2027) and Teledyne with purchase-order discretion; customer concentration and AI-datacenter cyclicality flagged in 10-K; compensation/PLL internals unpublished so independent verification rests on datasheet stability/jitter under stated conditions. Lineage: Bosch-licensed MEMS research roots, founded 2005, MegaChips acquisition 2014 and Elite Platform 2016, IPO 2019, Cascade 2020, Aura clocks 2023, TimeFabric and Titan 2025, Renesas TPD July 2026; competitors named in filings include quartz and clock vendors (Abracon, Daishinku, Diodes, Kyocera, Microchip, Murata, NDK, Rakon, Seiko Epson, Skyworks, TI, TXC class). One-line summary: SiTime turns the clock reference from a machined quartz part into a programmable silicon system - resonator, thermometer, synthesizer and sync software on semiconductor supply chains.
+
+**Honesty / disputes**
+
+Honesty and disputes: vendor leading/first/only/best/world-most-accurate wording (leading provider, only provider of complete timing components, first TCXO with high-speed differential output, best-in-class dynamic stability, world most accurate temperature sensor, premier pure-play, industry-leading portfolio) recorded disputed, not verified. Founding year: 2005 in IEEE JSSC bio and secondary sources vs incorporated December 3, 2003 in 10-K - both kept, title uses 2005. Device-shipped counts are time-varying boilerplate (1.5 billion Aug 2020, 3 billion Nov 2023, 3.5 billion Sep 2025, 4 billion Feb 2026), recorded with dates, not merged. Market-size and SAM figures ($8B/$10B/$11B timing market across years, Titan SAM $400M to $1B, $300M TPD revenue 12 months post-close, $1B revenue path, 60-65 percent gross margin target, 25-30 percent growth target, Q4 2026 guidance in call coverage) are forecasts/estimates, disputed as present facts. Comparative multipliers (10x reliability, 30x vibration, 40x temperature tracking, 9X sync accuracy, 2x holdover time error) are vendor test claims under stated conditions, disputed as general facts. Unverifiable in sources read: resonator Q/drive level/geometry, compensation coefficients/table size, PLL loop parameters/VCO range, Epoch heater setpoint/power split, Cascade FIFO/divider depths and switch transient, MEMS/CMOS process nodes, customer concentration percentages Dec 2026, TPD standalone Dec 2026 run rate.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 27, 'verified': 74, 'unverifiable': 9}); primary sources SiTime press releases/product pages/tech paper, FY2025 10-K and SEC acquisition note; vendor superlatives and forecasts disputed; unpublished internals unverifiable.
+### Elmos — Fabless Automotive Mixed-Signal Platform: Ultrasonic Ranging, HALIOS Optical Sensing and LED/Motor Control (founded 1984; sales 582.6 million Euro in 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Elmos Semiconductor SE (FSE: ELG), Leverkusen HQ with main site Dortmund, is the fabless automotive analog mixed-signal specialist founded in 1984 by Prof. Dr. Guenter Zimmer, Dr. Klaus Weyer and Norbert Ellenberger as the first company in the Dortmund Technologiepark to make customer-specific CMOS microchips. It sold its Dortmund 200mm wafer fab to Littelfuse for about 93 million Euro effective December 31, 2024, completing the fabless transformation, and now designs ASSPs and ASICs manufactured by foundry partners. Sales were 582.6 million Euro in 2025, a fifth consecutive record, with Q3 2026 sales 166.7 million Euro and nine-month 2026 sales 481.2 million Euro. The portfolio clusters into ranging, sensing, lighting, motor control and safety/connectivity: ultrasonic distance ICs for parking and 360-degree ADAS, pressure/rain/light/HALIOS optical sensor ICs, LIN RGB and rear-light LED drivers, BLDC/stepper/DC motor controllers from under 5W to over 1kW, and eFuse/airbag/cybersecurity ICs including a 2mm x 2mm CMOS quantum random number generator (QRNG) that won the German Innovation Award 2026. Two signature mechanisms anchor the entry: (1) ultrasonic transducer driver plus digital echo signal processor (E524 family: programmable 30-83kHz bursts, sensitivity time control, automatic/near-field threshold generation, echo peak detection, smart damping, LIN/DSI3/IO interfaces, Arm Cortex-M0 in E524.17); (2) HALIOS (High Ambient Light Independent Optical System) closed-loop optical sensing, where a compensation transmitter nulls the receiver signal so ambient light, dirt and drift cancel and only the object-reflected component remains, enabling gesture, proximity, rain and light sensing immune to 200,000 lux in catalog parts. Worldwide number-one, leading and smallest wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: the modern car is a distributed analog system long before it is a computer - dozens of small mixed-signal nodes must measure distance, pressure, rain and light, drive LEDs and motors, distribute power safely and communicate over LIN/CAN/DSI3 at automotive temperature, EMC and cost points, in packages a Tier-1 can solder next to a transducer or LED. Elmos is a pure public example of that layer done as a platform: one analog mixed-signal design competence, reused across ranging, sensing, lighting, motion and safety, with patented signal-processing tricks (HALIOS nulling loop, ultrasonic echo peak detection and threshold generation, Power Zeroing) substituting for expensive optics, mechanics or shielding. Going fabless in 2024 converted a 200mm fab into foundry access and cash generation (adjusted free cash flow margin 11.4 percent in 2025, operating margin 19.4 percent in Q3 2026), while software-defined vehicle architectures, electrification thermal management and humanoid robotics (over 120 potential IC applications claimed) expand the socket count per vehicle - Elmos claims 10 ICs on average in every new car globally, recorded disputed. The QRNG shows the same CMOS analog craft pushed into quantum entropy for post-quantum-era cryptography.
+
+**Building blocks**
+
+- Ultrasonic ranging ICs (E524 family): Transducer driver, PGA receiver, ADC, digital echo processing (STC/ATG/NFTG/FTC/EPD), temp sensor, EEPROM/OTP, LIN/DSI3/IO; E524.17 adds Cortex-M0.
+
+- HALIOS optical sensor ICs (E909/E527): IR emitter plus compensation transmitter, photodiode, TIA, synchronous demodulator, patented nulling control loop; gesture/proximity/rain/light to 200,000 lux.
+
+- Pressure sensor signal processors (E520/E703): Bridge interface, low-noise amp, 14-16 bit ADC, linearization/temp compensation, SENT/SPI/I2C/analog out, ASIL variants for brake pressure.
+
+- LED lighting drivers (E521/E522): LIN RGB/RGBW MCU controllers, 48MHz 16-bit PWM, precision current sinks, auto-addressing, Power Zeroing rear-light drivers, animation channels.
+
+- Motor control ICs (E523): Arm/16-bit MCU plus gate drivers, current sense, sensorless BLDC support, DC/DC, MotCoS software; under 5W to over 1kW, 12V/48V.
+
+- Safety, power, connectivity: eFuse intelligent power distribution (Cortex-M23 software architecture), airbag activation, CAN/LIN transceivers, system basis chips, PSI5.
+
+- CMOS QRNG cybersecurity chip: 2mm x 2mm standard-CMOS quantum random number generator, photons generated/detected in-chip, ID Quantique partnership, licensable.
+
+- Fabless foundry/test platform: Dortmund fab sold to Littelfuse end-2024, capacity-sharing to 2029, foundry partners, in-house design/test, AEC-Q100/ISO 26262.
+
+**The piece that makes it special**
+
+The piece that makes it special is nulling instead of measuring: HALIOS does not try to read a tiny reflected IR signal on top of sunlight, dirt and drift - it injects a known compensation optical signal into the same photodiode and servos it until the receiver output cancels, so the compensator effort itself is the measurement and every common disturbance is rejected by the loop. The ultrasonic line applies the same philosophy in time: sensitivity time control, automatic and near-field threshold generation and echo peak detection continuously re-derive what counts as an echo from the current noise, ringing and ground conditions, rather than applying a fixed threshold to a raw envelope. That adaptive, self-referencing analog front end - calibration in EEPROM, diagnostics, temperature correction and a small MCU on the same die as the driver and receiver - is what lets a QFN20 next to a piezo transducer or an LED replace optics, shielding and ECU-side signal processing, and it recurs across pressure (bridge linearization), LED (forward-voltage/temperature color servo) and motor (sensorless commutation) parts. Where Elmos does not publish internals - ADC architecture/resolution in E524 receivers, filter coefficients, threshold-generation equations, HALIOS loop gain/bandwidth, process nodes - this entry says so rather than inventing them.
+
+**The architecture**
+
+Mechanism: put the physics interface and the decision on one mixed-signal die at the edge. In ranging, the IC drives the ultrasonic transducer with a programmable burst, then listens: the echo is amplified with time-varying gain (sensitivity time control compensates spreading loss), digitized, filtered, and compared against automatically generated thresholds that track noise and near-field ringing, with echo peak detection timing the strongest return for distance; smart damping shortens the blind zone, temperature sensing corrects sound speed, and LIN/DSI3/IO reports distance and diagnostics to the ECU, or an on-chip Cortex-M0 classifies echoes locally. In HALIOS, emitter and compensator alternate at up to 1MHz: the compensator injects a reference optical signal into the same photodiode, and the control loop drives receiver output to null, so ambient light (DC/low frequency), dirt and drift are rejected by construction and the compensator current needed to null becomes the measurement of object reflectivity/distance. LED drivers close a similar loop electrically: MCU plus 48MHz PWM plus precision current sinks plus ADC measurement of forward voltage and temperature hold color homogeneous over aging and temperature, addressed automatically on the LIN bus. Motor controllers integrate MCU, gate drive and current measurement for sensorless BLDC commutation. Across all of them: calibration stored in EEPROM/OTP/flash, diagnostics and functional-safety monitors, and automotive qualification are part of the architecture, not afterthoughts.
+
+**How work flows through it**
+
+- Stimulus emitted: Ultrasonic burst at programmable 30-83kHz drives transducer via transformer or directly (E524.33); or HALIOS IR emitter pulses alternate with compensator pulses up to 1MHz.
+
+- Physics returns a weak signal: Echo reflects from obstacle 10-600cm away, or IR reflects from hand/rain/light path into photodiode on top of ambient light up to 200,000 lux.
+
+- Front end conditions it: PGA with sensitivity time control raises gain as echo decays; HALIOS TIA plus high-pass strips DC ambient, synchronous demodulator separates emitter and compensator phases.
+
+- Adaptive decision: ATG/NFTG thresholds track noise/ringing, EPD times echo peak, FTC suppresses fast noise; HALIOS loop nulls receiver, compensator current encodes reflectivity.
+
+- Local intelligence and diagnostics: Cortex-M0 (E524.17) or 16-bit CPU (E909.21) classifies, temperature-corrects, runs self-test/ringing diagnostics, stores calibration in EEPROM/OTP/flash.
+
+- Report over automotive bus: Distance/gesture/rain result plus diagnostics go to ECU via LIN, DSI3 up to 444kbit/s, IO 2/3-wire, SENT or SPI, for parking, ADAS, wiper/light or HMI control.
+
+**Inside the signature blocks (Level-2)**
+
+#### Ultrasonic transducer driver and digital echo signal processor (E524.08/.09, E524.17 DSI3, E524.33 direct drive)
+
+**Internal organisation:** Transmit path: programmable burst generator (30-83kHz, configurable burst power/length) driving center-tapped transformer (E524.08/.09/.17) or transducer directly with smart damping (E524.33, removing transformer and external components). Receive path: programmable-gain amplifier, ADC (architecture/resolution not published in sources read), digital filtering tracking sending frequency, envelope detection. Decision layer: sensitivity time control (gain vs time), automatic threshold generation, near-field threshold generation, fast time constant algorithm, echo peak detection (all-peak in E524.33), two static plus one automatic threshold and three configurable measurement profiles (near/medium/far) in E524.33, ultrasound signal coding in E524.17 for robustness against other ultrasound sources. Support: integrated temperature sensor, supply monitoring, ringing time/frequency measurement, transducer diagnostics, envelope readout via IO/testmode, embedded EEPROM calibration; E524.17 adds Arm Cortex-M0, 32kByte OTP (31kByte customer), 256Byte EEPROM (208Byte customer), 4kByte SRAM, DSI3 interface, ISO 26262 ASIL B development. Interfaces across family: 2-wire supply-modulated IO, 3-wire dedicated IO, LIN 2.2 with auto-addressing, DSI3 bus.
+
+**Trace:** LIN/DSI3/IO command selects profile; IC checks supply and temperature, loads EEPROM calibration for transducer frequency, power and sensitivity. Burst transmitted, blind zone managed: Driver emits burst; receiver is blanked/damped while transducer rings; smart damping (E524.33) minimizes blind zone, near-field detection still flags objects directly in front. Echo window opens with rising gain: STC ramps receiver gain with time to compensate spreading/absorption; digital filter centered on burst frequency rejects out-of-band noise, FTC tracks fast noise changes. Thresholds adapt, peak timed: ATG/NFTG set detection threshold from measured noise/ringing floor; when envelope crosses, EPD locates echo peak for time-of-flight; coded bursts (E524.17) reject foreign ultrasound. Distance and health reported: Time-of-flight plus temperature correction becomes distance (10-600cm class); ringing diagnostics, noise level and envelope optionally reported via DSI3 at up to 444kbit/s for sensor fusion.
+
+**Bottleneck relieved / created:** Relieves the ECU and harness bottleneck: a self-contained sensor node next to the transducer does drive, receive, adaptive detection and diagnostics, reporting only distance/health over 2/3 wires, LIN or DSI3, instead of streaming raw echo to a central controller - enabling 360-degree arrays and automatic parking. Creates new bottlenecks: acoustic physics (ringing blind zone, ground/temperature/material dependence, cross-talk between sensors), threshold adaptation that must not adapt away real low obstacles, and qualification of coded/adaptive algorithms for ASIL-rated ADAS; direct drive saves transformer cost/size but pushes high-voltage drive and damping accuracy onto the IC.
+
+**Governing numbers:** E524.08/.09: 30-83kHz programmable, 10-600cm, QFN20L4, AEC-Q100, 2-wire (E524.08) / 3-wire (E524.09). Catalog E524.14/.24: 8-18V, 30-80kHz, 15-500cm, LIN 2.2, QFN20L5. E524.17: Cortex-M0, 32kByte OTP, 256Byte EEPROM, 4kByte SRAM, DSI3 444kbit/s, ASIL B, QFN20L5. E524.33: direct drive, 3 profiles, recommended supply 6-18V, ambient -40 to +105C, abs max supply 36V (40V under 500ms). Receiver ADC resolution, filter order, threshold equations, burst length limits and queue depths not published in sources read.
+
+**Sources:** E524.08/.09 preliminary info May 30, 2016; E524.17 advance info Jul 12, 2018; E524.33 AN0266 Jan 14, 2021; electronica India 2017 release; product catalog 2018/2019; CES 2024 release.
+
+#### HALIOS closed-loop optical sensing (E909.21 gesture controller, E909.22 signal conditioner, E527 rain/light)
+
+**Internal organisation:** Optical front end: up to 4 LED sending channels at 100mA each (E909.21, parallelable for higher current per distributor article - disputed detail), 1 compensator channel (E909.22), photodiode receiver(s), transimpedance amplifier, high-pass separation of DC/low-frequency ambient, synchronous demodulator assigning signal to emitter vs compensator phase (patent description: clock signals phase-shifted 180 degrees, compensator current usually a few mA). Control: patented HALIOS control loop drives compensator amplitude until emitter and compensator components at receiver are identical/nulled; measurement is derived from compensator/emitter current ratio (optical coupling factor). Digital: E909.21 16-bit Harvard H430 CPU, 32kByte flash, 4kByte SRAM, 8kByte SysROM, scalable HALIOS frequency up to 1MHz to avoid interference with other optical systems, AEC-Q100; E909.22 SSI serial sensor interface, ambient immunity up to 200,000 lux, -40 to +85C. Rain/light branch: E527.04/.05 logarithmic amplifier for ambient light, SPI or LIN interface, 3.3V 100mA regulator (E527.05), sleep current 8uA class in catalog. Loop gain, bandwidth, demodulator resolution and photodiode geometry are not published in sources read.
+
+**Trace:** Clock generator drives IR emitter and compensation LED in alternating phases up to 1MHz; object reflects emitter light into photodiode, compensator light reaches photodiode via reference path. Ambient stripped, phases separated: Photodiode current AC components pass high-pass (ambient DC removed) into TIA; synchronous demodulator sorts voltage into emitter-phase and compensator-phase samples. Loop nulls the receiver: Controller adjusts compensator current amplitude until consecutive emitter/compensator signal components match; residual is only control error/noise, sunlight and dirt cancel as common mode. Ratio becomes gesture/proximity: Compensator-to-emitter current ratio encodes optical coupling: hand approaching, wiping (multi-channel geometry) or rain on windshield changes ratio; H430 CPU classifies 1-3 dimensional gesture/proximity. Result to vehicle HMI/body ECU: Gesture, proximity, rain or ambient-light value reported via SSI/SPI/LIN; smart switches stay invisible until approached, displays wake on hand approach, wipers/lights automate.
+
+**Bottleneck relieved / created:** Relieves the ambient-light and drift bottleneck that kills simple IR proximity sensors: instead of shielding, filtering or recalibrating over vehicle life, the nulling loop makes measurement ratiometric and self-calibrating, robust to sunlight, dirt and receiver drift (patent wording). Creates new bottlenecks: optical/mechanical design of emitter-compensator-receiver geometry and barriers, compensator dynamic range (few-mA reference vs strong reflections), loop stability across reflectivity range, and gesture classification ambiguity from a few photodiode channels versus camera/ToF systems - Elmos itself pairs HALIOS dynamic gestures with ToF static gestures and a 32x32 ToF cam.
+
+**Governing numbers:** E909.21: 4 LED channels 100mA each, HALIOS frequency scalable to 1MHz, H430 16-bit CPU, 32kByte flash, 4kByte SRAM, 8kByte SysROM, AEC-Q100. E909.22: 1 compensator channel, 1MHz scalable, ambient immunity up to 200,000 lux, -40 to +85C, SSI. E909.06 catalog: supply 2.25-2.75V, 2.5mA typical, under 50uA stop, 5 LED drivers, 8 GPIO, QFN32L5. E527.05: 7-18V, 4.5mA typical, 8uA sleep, QFN44L7, LIN. Patent: compensator currents usually very few mA, 180-degree phase shift. Loop parameters, ADC resolution, photodiode area not published in sources read.
+
+**Sources:** Product catalog 2018/2019 (E909.21/.22, E527.04/.05, E909.06); US Patent 9,641,244 HALIOS description; CES 2023 and CES 2024 releases; 2007 annual report abstract HALIOS naming.
+
+**Down to the primitives (Level-3)**
+
+#### Ultrasonic ranging primitives
+
+Primitives inside the E524 echo processor; parameters only where Elmos documents publish them, otherwise role only.
+
+- Burst timer / PWM driver stage: Programmable 30-83kHz burst generation and power control driving transformer or transducer directly; burst length limits unpublished.
+
+- Programmable-gain amplifier (PGA): Receiver gain programmed per application and ramped by STC over echo window; gain range/step unpublished in sources read (wide signal gain range claimed).
+
+- ADC: Digitizes amplified echo for digital filtering/EPD; architecture and resolution not published in E524 documents read - named by role only.
+
+- Digital filter / envelope detector: Tracks sending frequency, extracts echo envelope for threshold comparison and peak detection; filter order/coefficients unpublished.
+
+- Threshold comparator bank: ATG/NFTG/static thresholds compared against envelope in time intervals; E524.33 two static plus one automatic threshold, 3 profiles.
+
+- Time-of-flight counter: Counts burst-to-echo-peak interval, temperature-corrected into distance 10-600cm class; counter width/clock unpublished.
+
+- EEPROM/OTP/SRAM banks: Calibration and customer data: E524.17 32kByte OTP, 256Byte EEPROM, 4kByte SRAM; earlier parts embedded EEPROM for calibration.
+
+- Bus interface FSM (LIN/DSI3/IO): LIN 2.2 auto-addressing, DSI3 up to 444kbit/s, or 2/3-wire IO protocol state machines plus diagnostics/envelope readout modes.
+
+Elmos publishes system-level ranges and memory sizes, not receiver ADC, filter or threshold-generation internals; those primitives are named by role with parameters explicitly unpublished.
+
+#### HALIOS optical primitives
+
+Primitives inside the HALIOS nulling loop; catalog/patent parameters where published, otherwise role only.
+
+- LED current drivers (emitter): E909.21 four sending channels 100mA each; catalog E909.06 five LED drivers; current DAC resolution unpublished.
+
+- Compensator current driver: Reference optical injection, usually very few mA per patent, amplitude servoed by control loop; DAC resolution unpublished.
+
+- Photodiode + transimpedance amplifier: Converts emitter/compensator light to current then voltage; photodiode area and TIA gain/bandwidth unpublished.
+
+- High-pass / ambient rejection filter: Separates DC/low-frequency ambient light from AC emitter/compensator components before TIA/demodulation (patent).
+
+- Synchronous demodulator (mux/switch): Alternately assigns receiver voltage to emitter vs compensator phase, 180-degree clock phase shift per patent.
+
+- Control-loop integrator/controller: Drives compensator amplitude to null receiver output; patented loop, gain/bandwidth unpublished in sources read.
+
+- Logarithmic amplifier (ambient channel): E527.04/.05 compresses ambient-light dynamic range for rain/light measurement; log slope/range unpublished.
+
+- Embedded CPU + flash/SRAM/ROM: E909.21 H430 16-bit Harvard CPU, 32kByte flash, 4kByte SRAM, 8kByte SysROM for gesture classification and calibration.
+
+HALIOS loop equations, demodulator resolution and optical geometry are patent/catalog level only; no gate, ADC or loop-parameter disclosure was found in sources read.
+
+**Down to the gates (Level-4)**
+
+#### Ultrasonic primitives down to gates
+
+Elmos publishes no gate-level structure for E524 ICs; constructions below are generic textbook-standard, labelled as such, not facts about the specific chip.
+
+- Burst timer / PWM (textbook-standard): Counter plus comparator plus set/reset flip-flop: terminal-count decode resets counter, duty comparator toggles output latch; power stage is MOSFET half/full bridge with gate-driver level shifters.
+
+- PGA (textbook-standard): Op-amp (differential pair, current-mirror load, output stage) with resistor-ladder or capacitor-array gain muxes switched by CMOS transmission gates (2 transistors per leg).
+
+- ADC (textbook-standard): SAR form: sample/hold switch, capacitive DAC (binary-weighted capacitor array, comparator), SAR register FSM; sigma-delta form: integrator op-amps, 1-bit comparator latch, decimation adder tree. Which form E524 uses is unpublished.
+
+- Digital filter / envelope (textbook-standard): FIR/IIR multiply-accumulate: multiplier arrays (AND partial products, full-adder trees), pipeline registers (D flip-flops, about 20-28 transistors each standard-cell), coefficient SRAM/register file.
+
+- Threshold comparators (textbook-standard): Magnitude comparators from XOR/XNOR equality gates plus priority-encoder carry chain; threshold registers are DFF banks loaded from EEPROM via muxes.
+
+- Time-of-flight counter (textbook-standard): Synchronous binary counter: T flip-flops (DFF with XOR feedback) or adder-plus-register, overflow/full comparators from AND/NOR trees.
+
+- EEPROM/OTP/SRAM (textbook-standard): SRAM 6T cells (cross-coupled inverters plus 2 access transistors), row decoder NAND tree, column muxes, sense amplifiers; EEPROM floating-gate cells with charge pump (Dickson diode/capacitor ladder).
+
+- Bus FSM (textbook-standard): State register DFFs, next-state combinational NAND/NOR logic, UART shift registers (DFF chains), LIN/DSI3 line driver MOSFETs with slew control.
+
+All gate/transistor constructions in this block are textbook-standard generic forms; Elmos publishes no E524 gate structure, process node or transistor count in sources read.
+
+#### HALIOS primitives down to gates
+
+Elmos publishes no gate-level structure for HALIOS ICs; constructions below are generic textbook-standard, labelled as such, not facts about the specific chip.
+
+- LED current driver (textbook-standard): Current mirror (matched MOSFET pair) plus cascode, DAC-switched mirror legs via transmission-gate muxes, series pass MOSFET to LED pin.
+
+- Compensator driver (textbook-standard): Same current-mirror/DAC structure at few-mA scale; DAC is binary-weighted current sources summed at output node, switches are CMOS transmission gates.
+
+- Photodiode + TIA (textbook-standard): Photodiode junction (device, not gate), TIA op-amp differential pair with feedback resistor/capacitor; input transistor sizing sets noise, unpublished for HALIOS.
+
+- High-pass filter (textbook-standard): Series capacitor plus bias resistor, or switched-capacitor equivalent: sampling capacitors, CMOS switches (transmission gates), op-amp integrator.
+
+- Synchronous demodulator (textbook-standard): Analog mux/demux of transmission gates steered by phase clocks, sample/hold capacitors, DFF-based phase generator dividing master clock.
+
+- Control loop (textbook-standard): Error amplifier/comparator, integrator capacitor, DAC register counter incremented/decremented by up/down FSM (DFFs plus XOR/AND next-state logic) until null.
+
+- Logarithmic amplifier (textbook-standard): Diode-connected transistor in op-amp feedback exploiting exponential I-V, or piecewise-linear resistor-diode network; exact HALIOS form unpublished.
+
+- CPU/memory (textbook-standard): H430-class 16-bit core: register file SRAM/DFF array, ALU adder tree (full adders from XOR/AND/OR), barrel shifter mux tree, flash floating-gate array with sense amplifiers.
+
+All gate/transistor constructions in this block are textbook-standard generic forms; Elmos publishes no HALIOS gate structure, loop transistor sizing or process node in sources read.
+
+**Key numbers**
+
+- Founded 1984 in Dortmund by Zimmer, Weyer and Ellenberger, first company in Dortmund Technologiepark, customer-specific CMOS; HQ Leverkusen, main site Dortmund (2026 releases/investor presentation); over 40 years developing microchips primarily for automotive
+
+- Sales 582.6 million Euro in 2025 (+0.3 percent vs 581.1 million 2024, fifth consecutive record per Feb 2026 release), gross margin 42.3 percent, EBIT 127.1 million Euro / 21.8 percent, net income 101.1 million Euro, EPS 5.88 Euro, capex 33.6 million Euro (5.8 percent), adjusted FCF 66.3 million Euro (11.4 percent), dividend proposed 1.50 Euro
+
+- Q3 2026 sales 166.7 million Euro (+18.4 percent YoY), operating EBIT margin 24.6 percent; 9M 2026 sales 481.2 million Euro (+16.4 percent), operating EBIT 116.8 million Euro / 24.3 percent; FY2026 guidance sales growth 12 percent plus/minus 2 points, operating EBIT margin 23-26 percent (forecast, disputed as outcome); 2030 target about 1 billion Euro sales, about 25 percent EBIT margin (target, disputed)
+
+- Fabless: Dortmund wafer fab sold to Littelfuse for about 93 million Euro, agreement June 28, 2023, effective December 31, 2024 midnight, capacity-sharing initial term through 2029; earlier Silex sale blocked by German government Nov 2022 (secondary reports, disputed detail); SK keyfoundry 130nm extension to 2037 claimed Sep 2026 (secondary summary, disputed)
+
+- Ultrasonic E524.08/.09 (2016): programmable 30-83kHz, 10-600cm signaling path, STC/ATG/NFTG/FTC/EPD, 2-wire/3-wire IO, QFN20L4, AEC-Q100; E524.17 DSI3: Cortex-M0, 32kByte OTP, 256Byte EEPROM, 4kByte SRAM, DSI3 up to 444kbit/s per sensor, ASIL B development, QFN20L5; E524.33 direct drive removes transformer, 3 measurement profiles, supply 6-18V recommended, -40 to +105C
+
+- HALIOS: patented control loop, scalable frequency up to 1MHz, ambient-light immunity up to 200,000 lux (E909.22 catalog), E909.21 4 LED sending channels 100mA each, 16-bit Harvard H430 CPU, 32kByte flash, 4kByte SRAM, 8kByte SysROM; E527.05 rain/light with LIN, logarithmic ambient amplifier, 3.3V/100mA regulator
+
+- LED: E521.39 RGBW LIN driver (Jan 2026 info sheet) supply 5-28V max 40V, 4 drivers to 60mA, 4 PWM generators 48MHz/16-bit, 16-bit MCU 32kByte flash, 24KB SysROM, 12-bit ADC 400kSa/s, LIN auto-addressing 0.2/1 Ohm shunt, SO8EP, -40 to +125C; portfolio claims 250+ million LIN RGB controller ICs in field (disputed boilerplate)
+
+- Motor: range under 5W to over 1kW with integrated Arm MCUs and MotCoS platform (CES 2024); E523.52 48V BLDC controller supply up to 72V, 16-bit MCU, 3 NMOS half bridges, approx 1000W, DC/DC buck 11V/100mA (2017, part number printed E532.52 once in release - disputed typo)
+
+- Pressure SSP: E520.42/.45/.47 automotive, sensor ADC 14-15 bit at 3.9-6.7kS/s, SENT output, -40 to +150C, E520.47 dual bridge ASIL C support (flyer table); E524.71 barometric 40-115kPa, plus/minus 1.0kPa thermal compensation, two 16-bit ADCs, pressure at 20kS/s, SPI
+
+- QRNG: 2mm x 2mm, fully integrated single chip, standard CMOS, individual photons generated and detected in-chip, German Innovation Award 2026 medium-sized companies, European Innovator of the Year 2026 (CES 2027 release), ID Quantique MoU Jan 8, 2025, licensing open; smallest-in-world claim disputed
+
+- Scale claims (disputed): over 2 billion ultrasonic ICs shipped and number-one ultrasonic/pressure positions (product brochure), 10 Elmos ICs on average in every new car globally and over 1,100 employees thereof about 500 R&D (Oct 2026 investor presentation), over 120 robot IC applications (Dec 2026 release)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: adaptive self-referencing analog front ends (HALIOS nulling, ultrasonic ATG/STC/EPD), edge intelligence in the sensor/driver node (MCU, calibration, diagnostics, bus interface in QFN/SO8), LIN auto-addressing and 48MHz 16-bit PWM color servo for LED modules, sensorless motor control with MotCoS software, and fabless focus after 2024 converting process ownership into design/test leverage. Limits and tradeoffs: automotive mixed-signal is socket-rich but price- and qualification-bound (AEC-Q100, ISO 26262, long OEM cycles), exposed to vehicle production and China competition, with customer/Tier-1 concentration unpublished in sources read; ultrasonic and HALIOS face camera/ToF/radar substitution at the high end and must defend cost/simplicity; going fabless trades process control for foundry dependence (Littelfuse capacity to 2029, SK keyfoundry and others); QRNG revenue, pricing and design wins are undisclosed, awards are not sales. Lineage: founded 1984 customer-specific CMOS in Dortmund, ASSP families built around patented HALIOS and VirtuHall processes by 2007, ultrasonic E524 generations through LIN smart (2012), digital transceiver (2013), 2nd generation (2016), DSI3 smart sensor (2018) and direct-drive E524.33 (2021), LED LIN RGB through E521.36 (2017) to E521.39 RGBW (2026), fab sale to Littelfuse (2024) after blocked Silex sale, QRNG with ID Quantique (2025-2026), robotics/cybersecurity expansion claimed Dec 2026. One-line summary: Elmos is the fabless automotive mixed-signal platform where adaptive analog nulling/threshold loops at the sensor edge, not digital compute, are the architecture.
+
+**Honesty / disputes**
+
+Honesty/disputes: number-one/leading/worldwide-#1 ultrasonic, ambient/rear-light, HMI and brake-pressure claims, over 2 billion ultrasonic ICs shipped, 250+ million LIN RGB controllers, 10 ICs per new car, over 1,100 employees/about 500 R&D, market capitalization figures and smallest-QRNG wording are vendor/investor-presentation claims recorded disputed, not independently verified. Forecasts and targets (FY2026 guidance 12 percent plus/minus 2 sales growth, 23-26 percent operating EBIT margin, 2030 about 1 billion Euro sales/about 25 percent margin, SK keyfoundry capacity to 2037, robotics 120+ applications) are disputed as outcomes. E523.52 release prints E532.52 once - treated as typo, disputed. Employee counts differ by source/date (over 1,100 in Oct 2026 presentation vs 1,337 at year-end 2025 in annual-report summary via secondary site) - disputed. Unverifiable/unpublished: receiver ADC architecture/resolution, filter coefficients, threshold equations, HALIOS loop gain/bandwidth, photodiode geometry, process nodes per product, customer concentration, QRNG bit rate/entropy rate and revenue, gate-level structure of any Elmos IC (Level-4 constructions are textbook-standard generic, labelled). Wikipedia/blogs used only as pointers, not cited; secondary summaries (fab-sale republications, SK keyfoundry, Silex block) are flagged in fact notes.
+
+**Fact records**
+
+103 fact records appended to fact-records.json in the same run ({'disputed': 26, 'verified': 68, 'unverifiable': 9}); exact quotes in staged-facts.json; disputed = superlatives/forecasts/targets/boilerplate, unverifiable = unpublished internals (quote null).
+
+### Allegro MicroSystems — Magnetic Sensing and Power Platform: XtremeSense TMR/Hall Sensors and Power-Thru Isolated Gate Drivers (founded 1990; fiscal 2026 sales $890.1 million)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Allegro MicroSystems, Inc. (Nasdaq: ALGM), headquartered in Manchester, New Hampshire, was incorporated in Delaware in 1990 as the company through which Sanken acquired the semiconductor division of Sprague Electric, went public on Nasdaq in October 2020, and in July 2024 repurchased about 39 million shares from Sanken. It is a fabless-for-wafers analog mixed-signal platform: more than 1,500 products, approximately 2.1 billion units shipped annually to more than 15,000 customers, fiscal 2026 (ended March 27, 2026) sales $890.1 million (+23 percent year over year; automotive $628.6 million, industrial and other $261.5 million; magnetic sensors $538.5 million, power ICs $351.6 million), and fiscal Q2 2027 sales $276.9 million (+29 percent). The portfolio clusters into magnetic sensing (current, position/angle, speed - Hall, GMR and XtremeSense TMR, plus inductive position) and power ICs (BLDC motor drivers, regulators/safety PMICs, LED drivers, Power-Thru isolated gate drivers for GaN/SiC), built on proprietary 120V BCD process technology with high-temperature packaging, wafer fabrication at third-party foundries and primary internal assembly/test at AMPI in the Philippines. Two signature mechanisms anchor the entry: (1) the magnetic sensing chain - integrated current-carrying conductor or contactless field, differential Hall/TMR transducer deposited or implanted with precision analog, calibration/diagnostics and analog/SENT/SPI/PWM output (CT417/CT418 and CT455 TMR current sensors at 1MHz bandwidth, ACS39402 TMR in SOT-23W, A33110 heterogeneous TMR plus vertical-Hall angle sensor with ASIL D capability); (2) Power-Thru isolated gate drive (AHV85110/AHV85111), where one transformer isolation barrier transfers both the PWM gate signal and the isolated gate-drive power, eliminating bootstrap and external secondary bias. World-leading, broadest-portfolio and first-to-market wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: electrification is a sensing-and-switching problem before it is a compute problem - every traction inverter, on-board charger, steer/brake actuator, data-center power supply and robot joint must measure current, angle and speed without contact, across kilovolt isolation barriers, at automotive temperature and EMC, then drive GaN/SiC switches or BLDC motors with nanosecond-to-microsecond fidelity, in packages a Tier-1 solders next to a busbar or magnet. Allegro is a pure public example of that layer as a platform: one BCD-plus-transducer-plus-package competence reused across current/position/speed sensing and motor/gate/regulator power, with patented tricks (differential TMR sensing rejecting common-mode stray fields, heterogeneous TMR-plus-Hall redundancy, SolidSpeed vibration discrimination, Power-Thru signal-plus-power across one magnetic barrier, power-loss brake) substituting for shunts, resolvers, bootstrap supplies and isolated DC/DC converters. The cycle shows in the numbers: sales fell to $725.0 million in fiscal 2025 on inventory correction, recovered to $890.1 million in fiscal 2026 with GAAP net loss narrowing to about $14.9 million, and fiscal Q2 2027 grew 29 percent with industrial/data-center demand surging - content per xEV, ADAS system, AI rack and robot joint, not unit volume alone, is the stated growth engine.
+
+**Building blocks**
+
+- Current sensor ICs (ACS/CT): Integrated conductor or contactless busbar, differential Hall/TMR, calibration, fault output, package isolation; CT417/CT418/CT455 1MHz, to 65A integrated.
+
+- Position/angle sensors: A31315 3D Hall linearization, A33110 TMR plus vertical-Hall heterogeneous dual channel ASIL D, A17802/A17803 inductive resolver alternative.
+
+- Speed sensors (SolidSpeed): Differential Hall/GMR back-biased elements, magnet plus EMC capacitor in package, vibration-vs-rotation algorithms, two/three-wire protocols.
+
+- BLDC motor drivers: Sensorless sinusoidal/FOC single-shunt control, code-free NVM, integrated MOSFETs or gate drive, power-loss brake; 12V to 48V/90V max.
+
+- Power-Thru isolated gate drivers: AHV85110/11 transformer barrier carries PWM plus isolated bias power; no bootstrap, 50ns, CMTI over 100V/ns, 5kVRMS, GaN/SiC.
+
+- Regulators, PMICs, LED drivers: APM81815 80V synchronous buck 2.15MHz for 48V, A81415 EMB PMIC buck-boost plus five LDOs, LED drivers for smart lighting.
+
+- 120V BCD plus transducer/package platform: Bipolar plus CMOS plus DMOS one die, 175C, implanted Hall/thin-film xMR on CMOS, integrated conductors/magnets/transformers in package.
+
+- Fabless foundry plus AMPI test: Wafers at UMC/Polar/Tower/TSMC-class foundries, AMPI Philippines primary assembly/test plus OSAT, factory calibration/traceability.
+
+**The piece that makes it special**
+
+The piece that makes it special is differential magnetic measurement with the transducer, precision analog, calibration and safety diagnostics monolithically integrated - and, in the newest parts, heterogeneous redundancy: A33110 reads the same rotating field with a TMR primary channel and a vertical-Hall secondary channel, each with independent regulators and temperature sensors, so two different physics cross-check each other for ASIL D steering/braking; CT417/CT455 TMR bridges read the field gradient from an integrated conductor or busbar while rejecting common-mode stray fields, delivering 1MHz current measurement across a kilovolt isolation barrier with no shunt loss. Power-Thru applies the same integration philosophy to power: instead of separate signal isolator plus isolated DC/DC plus bootstrap, one integrated transformer transfers both gate information and gate energy, so the secondary side powers itself and a floating GaN/SiC switch needs no auxiliary supply. That system-in-package integration - conductor, magnet, capacitor, planar transformer, BCD power transistors, EEPROM calibration - is what lets a SOIC-8 or SOT-23W replace a shunt plus amplifier plus isolator, or a resolver, or a gate-drive subsystem. Where Allegro does not publish internals - TMR stack composition, amplifier/ADC architecture, calibration algorithm coefficients, Power-Thru modulation scheme and transformer parameters, process nodes - this entry says so rather than inventing them.
+
+**The architecture**
+
+Mechanism: put the transducer, the precision analog and the decision on one BCD die, and put the physics interface in the package. In current sensing, primary current through an integrated conductor (or a nearby busbar) creates a differential magnetic field; matched Hall plates or TMR bridge elements read the gradient while rejecting common-mode stray fields, a low-noise amplifier and calibration (gain, offset, temperature drift, factory-programmed or user-programmable in CT455) produce a linear analog output proportional to current within 300ns to 1us, with an open-drain fault pin for overcurrent and package creepage providing reinforced isolation. In position sensing, planar plus vertical Hall plates (or TMR primary plus vertical-Hall secondary in A33110, each channel with independent regulator and temperature sensor) sample two field axes, chopping removes offset, digital processing linearizes and temperature-compensates, and angle leaves as SENT nibbles, PWM, SPI or UVW/ABI commutation - heterogeneous transducers cross-check each other for ASIL D. In Power-Thru gate drive, the primary side modulates both PWM information and drive energy across a single integrated transformer; the secondary rectifies/ regulates its own bias (unipolar AHV85110, bipolar regulated AHV85111), so a floating GaN/SiC switch can stay on continuously with no bootstrap recharge, driven through separate low-impedance pull-up/pull-down pins with UVLO and enable. Motor drivers close the loop on-chip: single-shunt FOC reconstructs phase currents, EEPROM/NVM holds the speed curve, and back-EMF is harvested to brake a fan that loses power. Across all of them: factory calibration, diagnostics, functional-safety monitors and automotive qualification are part of the architecture.
+
+**How work flows through it**
+
+- Field or command created: Primary current flows in integrated conductor/busbar, magnet rotates past Hall/TMR plates, gear teeth modulate back-bias field, or controller issues PWM to gate driver.
+
+- Transducer converts physics: Differential Hall/TMR gradient, planar plus vertical Hall axes, GMR bridge, inductive coil eddy currents, or Power-Thru transformer coupling signal plus energy.
+
+- Precision analog conditions it: Low-noise amplification, chopping offset cancellation, common-mode stray-field rejection, on-chip shield shunting CMTI transients, temperature sensing.
+
+- Digital calibration and decision: Gain/offset/temperature compensation, linearization to 33 points, SolidSpeed vibration discrimination, FOC current reconstruction, fault/overcurrent detection, heterogeneous channel cross-check.
+
+- Power stage acts (power ICs): Gate driver pull-up/pull-down slews GaN/SiC gate from self-generated isolated bias; BLDC driver commutates phases; buck regulator switches 80V FETs at 2.15MHz.
+
+- Report to controller: Linear analog voltage, SENT nibbles, PWM, SPI, UVW/ABI, two-wire current pulses or fault pin carry measurement/diagnostics to ECU or power controller.
+
+**Inside the signature blocks (Level-2)**
+
+#### Magnetic sensing chain: differential Hall/TMR current and heterogeneous TMR-plus-Hall position (CT417/CT418, CT455, ACS39402, A33110, A31315)
+
+**Internal organisation:** Transducer layer: integrated current-carrying conductor generating internal differential magnetic field (ACS39402, CT417/CT418 to 65A) or contactless field sensing 6-40mT (CT455); TMR elements (thin-film xMR deposited on bipolar/CMOS circuitry per 10-K) or implanted Hall plates (planar plus vertical in A31315/A33110 secondary). Analog layer: TMR/Hall front-end, low-noise amplifier, chopping removing nearly all offset (A31315), on-chip shield shunting common-mode transients (CMTI app note: ACS37035 LA package 100V/ns minimum, 200V/ns typical slew for settling within 100mV in 0.3us). Digital layer: gain/offset/temperature calibration (factory-programmed, user-programmable variant in CT455 for end-of-line gain/offset), polynomic temperature correction and segmented linearization 2-33 fixed points (A31315), IIR filter customer-programmable for bandwidth (A31315 signal-path app note), dual independent channels with independent regulators/temperature sensors (A33110: TMR primary 14-bit noise-free, vertical-Hall secondary 10-bit, turns counter in 90-degree increments). Output layer: linear analog VOUT proportional to IP, SENT (sync, status, six data nibbles, CRC nibble; tick 0.25-10us), PWM, SPI, UVW/ABI; overcurrent fault open-drain FLT (CT417/CT418). Isolation is package physics: creepage/clearance spacing, 2.5kVRMS rated (CT417/CT418), 285VRMS basic working voltage (ACS39402 SOT-23W). Amplifier topology, ADC presence/resolution in analog-output parts, TMR stack and chopping frequency are not published in sources read.
+
+**Trace:** IP through integrated conductor creates differential field gradient across TMR bridge; common-mode stray field from neighboring phases appears equally and is rejected differentially. Bridge unbalances, amplifier reads it: TMR resistance change converts to differential voltage; front-end amplifies with calibrated sensitivity (e.g. CT418 plus/minus 20A at 100mV/A, plus/minus 65A at 30.8mV/A) and temperature compensation. Fault logic watches in parallel: Overcurrent detection compares against threshold and pulls FLT low open-drain, alerting microcontroller faster than the analog loop can react. Analog output settles: VOUT settles proportional to IP within 300ns response, 1MHz bandwidth (CT417/CT418/CT455); noise 9-19mARMS at 100kHz bandwidth sets control-loop floor. Position variant cross-checks: In A33110 the same magnet angle is computed independently by TMR and vertical-Hall channels; disagreement, low field or missing magnet flags diagnostics for ASIL D system reaction.
+
+**Bottleneck relieved / created:** Relieves the shunt-plus-isolator bottleneck: no sense-resistor loss (1.6mOhm conductor ACS39402, about 1mOhm class integrated parts vs 20mOhm traditional shunts claimed in whitepaper), inherent galvanic isolation, MHz bandwidth for GaN/SiC control loops and fast fault protection, contactless wear-free position/speed. Creates new bottlenecks: magnetic design (conductor geometry, busbar placement, stray-field environment, magnet air gap and temperature), package isolation/creepage limits, TMR/Hall offset and sensitivity drift over -40 to 125/150C, and qualification of adaptive algorithms (SolidSpeed, linearization) and heterogeneous redundancy for ASIL; sensitivity error plus/minus 2.8-3 percent over temperature in cited parts bounds absolute accuracy versus precision shunts.
+
+**Governing numbers:** CT417/CT418: to plus/minus 65A, 1MHz, 300ns, 6mA consumption, 9-19mARMS noise at 100kHz, 2.5kVRMS isolation, 560VRMS basic / 280VRMS reinforced working voltage, AEC-Q100 Grade 1, SOIC-8. CT455: 6-40mT programmable, 1MHz, under 300ns, about 6mA, SOIC-8/TSSOP-8. ACS39402: 10A/400mV/A variant, 500kHz, 1us, plus/minus 2.8 percent sensitivity error over temperature, 1.6mOhm, 1767VRMS withstand, SOT-23W. A33110: 14-bit TMR / 10-bit VH noise-free, 3.7-19V, -40 to 125C, 14-pin TSSOP, ASIL D capability. A31315: SENT tick 0.25-10us, linearization to 33 points, filter delay at least 90 percent of in-chip delay per app note. TMR stack, amplifier/ADC internals, chopping frequency, calibration coefficients not published in sources read.
+
+**Sources:** CT417/CT418 datasheet Rev.7 Jul 16 2026; CT455 datasheet Rev.13 Oct 14 2026; ACS39402 datasheet Rev.1 May 19 2026; A33110 datasheet Rev.6 Jun 11 2026; A31315 samples programmer manual and AN296263 signal-path-delay app note; AN296313 CMTI app note; FY2026 10-K process/packaging section.
+
+#### Power-Thru isolated gate driver (AHV85110 unipolar, AHV85111 bipolar regulated)
+
+**Internal organisation:** Primary side: VDRV supply 10.5-13.2V, PWM input IN, enable EN with fast response, UVLO on primary VDRV. Isolation/power core: patented Power-Thru transformer-based barrier transferring both PWM signal and gate power across a single barrier (datasheet wording); integrated isolated bias supply generates secondary VSEC with its own UVLO, no high-side bootstrap and no external secondary bias, continuous ON capability without recycling IN or recharging bootstrap capacitor. Secondary side: separate drive output pins pull-up 2.8Ohm and pull-down 1.0Ohm for independent turn-on/turn-off slew control, optimized for Schottky-gate enhancement-mode GaN FETs (AHV85110 unipolar) or dual positive/negative regulated rails improving dv/dt immunity (AHV85111). Barrier performance: CMTI over 100V/ns, 5kVRMS VISO per UL1577, 8kVpk VIOTM, 1kVpk maximum working isolation voltage, 8.4mm creepage, ultra-low barrier capacitance claimed 1.1pF in whitepaper (2.2pF common-mode capacitance claimed in Innoscience blog - differing definitions, disputed). Package 10x7.66x2.41mm 12-pin low-profile surface mount, AEC-Q100 Grade 2. Modulation scheme, transformer turns/core material, secondary rectifier/regulator topology and gate-charge limits are not published in sources read.
+
+**Trace:** PWM IN rises on primary side; enable and primary UVLO confirm valid supply before energy transfer starts. Signal plus power cross barrier: Power-Thru magnetic coupling transfers gate on/off information and drive energy simultaneously across the single transformer isolation boundary. Secondary bias self-generates: Isolated bias supply charges/regulates VSEC on floating side; secondary UVLO holds output off until bias is valid, no bootstrap diode/capacitor involved. Gate slews through split outputs: Pull-up pin (2.8Ohm) charges GaN gate for turn-on, pull-down pin (1.0Ohm) discharges for turn-off; separate pins let designer tune dv/dt and EMI independently. Switch stays on or faults safe: Continuous ON holds gate without refresh; enable fast-response or UVLO forces safe off; CMTI over 100V/ns rejects switch-node dv/dt coupling across barrier.
+
+**Bottleneck relieved / created:** Relieves the isolated-bias bottleneck that dominates GaN/SiC gate-drive design: no bootstrap (which fails at continuous ON, low duty or floating-anywhere placement), no external isolated DC/DC, fewer passives (80 percent driver-card passive reduction claimed in reference-design blog, disputed as general outcome), low common-mode capacitance reducing EMI. Creates new bottlenecks: power transferable across the integrated transformer bounds gate charge times switching frequency, package creepage/thermal limits (RthetaJA 102C/W datasheet), single-source patented architecture, and qualification of a magnetic power-plus-signal barrier for automotive Grade 2 and safety isolation standards; bipolar AHV85111 rails trade complexity for dv/dt immunity.
+
+**Governing numbers:** AHV85110: 50ns propagation delay, VDRV 10.5-13.2V (abs max -0.5 to 15V), pull-up 2.8Ohm / pull-down 1.0Ohm, CMTI over 100V/ns, 5kVRMS UL1577, 8kVpk VIOTM, 1kVpk working, 8.4mm creepage, junction -40 to 150C, RthetaJA 102C/W, package 10x7.66x2.41mm 12-pin, AEC-Q100 Grade 2. Barrier capacitance 1.1pF (whitepaper) vs 2.2pF common-mode (blog) - disputed definitions. Transformer parameters, modulation frequency, max gate charge/frequency product not published in sources read.
+
+**Sources:** AHV85110 datasheet Rev.2 Oct 8 2025; AHV85111 product video page; Heyday acquisition releases Jun/Sep 2022; AM097 automotive DC/DC whitepaper Jan 2026; Power-Thru technical article 2024; FY2026 10-K IGD section.
+
+**Down to the primitives (Level-3)**
+
+#### Magnetic sensing primitives
+
+Primitives inside the Hall/TMR sensing chain; parameters only where Allegro documents publish them, otherwise role only.
+
+- Integrated current-carrying conductor: Leadframe conductor carrying IP to 65A (CT417/CT418) generating differential field; 1.6mOhm resistance ACS39402, about 1mOhm class others.
+
+- TMR bridge elements: Thin-film tunnel-magnetoresistance elements deposited on CMOS, differential gradient sensing rejecting common-mode fields; stack/element count unpublished.
+
+- Hall plates (planar plus vertical): Implanted silicon Hall elements sensing orthogonal axes in A31315/A33110 secondary; chopping removes nearly all offset, frequency unpublished.
+
+- Low-noise amplifier / front-end: Amplifies bridge/Hall differential voltage to calibrated sensitivity (15.4-100mV/A CT417/CT418 ranges); topology/gain unpublished.
+
+- Calibration DACs and EEPROM/NVM: Factory/user gain-offset-temperature trim stored nonvolatile; CT455 user-programmable end-of-line calibration, A19520 EEPROM traceability.
+
+- Digital filter (IIR) and linearization LUT: A31315 customer-programmable IIR bandwidth, segmented linearization 2-33 points; coefficients/word widths unpublished.
+
+- Comparator bank (fault/diagnostics): Overcurrent detection to FLT open-drain, low-field/missing-magnet, UV/OV and BIST monitors; thresholds programmable in some parts.
+
+- Output interface FSMs: Analog buffer, SENT nibble encoder (sync/status/data/CRC), PWM, SPI, UVW/ABI commutation and two-wire current-pulse protocol state machines.
+
+Allegro publishes system bandwidth, noise, sensitivity and isolation numbers, not transducer stack, amplifier, ADC or calibration-algorithm internals; those primitives are named by role with parameters explicitly unpublished.
+
+#### Power-Thru gate-drive primitives
+
+Primitives inside the AHV85110/11 isolated driver; datasheet parameters where published, otherwise role only.
+
+- Integrated planar transformer: Single magnetic barrier transferring PWM information plus gate energy; turns ratio, core material and coupling unpublished.
+
+- Primary modulator / oscillator: Encodes IN state and power transfer onto transformer primary; modulation scheme and frequency unpublished in sources read.
+
+- Secondary rectifier plus regulator: Generates isolated VSEC bias (unipolar AHV85110, bipolar regulated AHV85111) with UVLO; topology unpublished.
+
+- Demodulator / receiver comparator: Recovers gate command on floating side immune to CMTI over 100V/ns; threshold/hysteresis unpublished.
+
+- Split gate-drive output stage: Separate pull-up 2.8Ohm and pull-down 1.0Ohm MOSFET stages for independent slew control of GaN gate.
+
+- UVLO comparators (both sides): Primary VDRV and secondary VSEC undervoltage lockout holding output safe until supplies valid; thresholds in datasheet tables.
+
+- Enable / protection FSM: Fast-response EN pin, continuous-ON logic without bootstrap refresh, safe-state forcing on fault.
+
+- Isolation package structure: 8.4mm creepage, 5kVRMS UL1577 barrier, low common-mode capacitance package; dielectric material/thickness unpublished.
+
+Power-Thru modulation, transformer and regulator internals are patented and unpublished in sources read; primitives above are named by datasheet role, parameters only where printed.
+
+**Down to the gates (Level-4)**
+
+#### Magnetic sensing primitives down to gates
+
+Allegro publishes no gate-level structure for its sensor ICs; constructions below are generic textbook-standard, labelled as such, not facts about the specific chip. The TMR/Hall transducer itself is device/magnetic physics, not gate-decomposable.
+
+- Current conductor (device/package, not gates): Copper leadframe strip; resistance set by geometry/material, magnetic field by Ampere law - package physics floor, no transistor decomposition.
+
+- TMR element (device physics floor): Magnetic tunnel junction: ferromagnetic free/pinned layers separated by MgO tunnel barrier, resistance depends on magnetization alignment via spin-dependent tunneling - not a gate circuit, textbook device description only.
+
+- Hall plate (device physics floor): Doped silicon cross/plate; Lorentz force deflects carriers producing transverse Hall voltage proportional to field - semiconductor device, bias switches around it are CMOS transmission gates (2 transistors per leg, textbook-standard).
+
+- Low-noise amplifier (textbook-standard): Differential pair with current-mirror load, cascode and output stage; chopping muxes are transmission gates commutating inputs at chop clock from DFF divider chain.
+
+- Calibration DAC/EEPROM (textbook-standard): Binary-weighted current-source DAC legs switched by transmission gates; EEPROM floating-gate cells with charge pump (Dickson diode/capacitor ladder), sense amplifiers.
+
+- IIR filter / linearization (textbook-standard): Multiply-accumulate datapath: multiplier arrays (AND partial products, full-adder trees from XOR/AND/OR), pipeline registers (D flip-flops about 20-28 transistors standard-cell), LUT SRAM 6T cells.
+
+- Comparators (textbook-standard): Differential pair plus latch (cross-coupled inverters) for threshold/fault decisions; digital magnitude comparators from XOR equality plus priority carry chain.
+
+- Interface FSMs (textbook-standard): State-register DFFs, next-state NAND/NOR logic, SENT/PWM timer counters (T flip-flops or adder-plus-register), SPI shift registers (DFF chains), output MOSFET drivers.
+
+All gate/transistor constructions are textbook-standard generic forms; TMR tunneling and Hall effect are device/magnetic physics floors that do not decompose into gates. Allegro publishes no sensor gate structure or process node in sources read.
+
+#### Power-Thru primitives down to gates
+
+Allegro publishes no gate-level structure for AHV85110/11; constructions below are generic textbook-standard, labelled as such, not facts about the specific chip. The transformer barrier is magnetic/package physics.
+
+- Planar transformer (magnetic floor): Coupled spiral/leadframe windings with dielectric isolation; energy/information transfer by mutual inductance - magnetic device, not gate-decomposable.
+
+- Primary modulator (textbook-standard): Oscillator (ring of inverters or comparator plus RC) gated by IN logic (AND/NAND), H-bridge MOSFET switches driving primary winding.
+
+- Secondary rectifier (textbook-standard): Diode bridge or synchronous MOSFET rectifiers with comparator-driven gate control, reservoir capacitor in package/on die.
+
+- Bias regulator (textbook-standard): Error amplifier (differential pair), bandgap reference (PNP junctions plus op-amp), pass MOSFET, feedback resistor divider; LDO or charge-pump form unpublished for AHV85110.
+
+- Demodulator comparator (textbook-standard): High-speed differential pair plus cross-coupled latch, hysteresis from positive-feedback transistor pair, CMTI shield plate shunting displacement current.
+
+- Gate output stage (textbook-standard): CMOS inverter chains tapered for drive strength, separate pull-up PMOS/pull-down NMOS final stages giving 2.8/1.0Ohm, level shifters if rails differ.
+
+- UVLO comparators (textbook-standard): Bandgap-referenced comparators with resistor-ladder sensing and hysteresis, outputs ANDed into enable FSM DFFs.
+
+- Protection FSM (textbook-standard): DFF state register, combinational NAND/NOR next-state logic, timers from counter plus comparator for blanking/dead-time.
+
+All gate/transistor constructions are textbook-standard generic forms; the isolation transformer and GaN switch gate are magnetic/device physics. Allegro publishes no AHV85110 gate structure, modulation scheme or process node in sources read.
+
+**Key numbers**
+
+- Founded/incorporated 1990 in Delaware as Sanken vehicle acquiring Sprague Electric semiconductor division (S-1); Nasdaq IPO October 29, 2020 (investor presentation); July 2024 repurchased 38,767,315 shares from Sanken (10-K); HQ Manchester, New Hampshire; CEO Michael C. Doogue appointed Feb 23, 2025 (8-K), 27 years at Allegro per release
+
+- Fiscal 2026 sales $890.1 million (+22.8 percent vs $725.0 million fiscal 2025), Q4 $243.2 million (+26 percent), non-GAAP EPS $0.54 fiscal year / $0.17 Q4, GAAP diluted EPS -$0.08, GAAP gross margin 46.3 percent, net loss about $14.9 million (10-K/release); fiscal Q2 2027 sales $276.9 million (+29 percent), GAAP EPS $0.12, non-GAAP EPS $0.26, Q3 FY2027 guidance $278-288 million (forecast, disputed as outcome)
+
+- Mix fiscal 2026: automotive $628.6 million (about 71 percent), industrial and other $261.5 million; magnetic sensors $538.5 million (+13.5 percent), power ICs $351.6 million (+40.4 percent); distributors about 55.0 percent of sales, top 20 customers about half, no end customer over 10 percent (10-K)
+
+- Scale claims: more than 1,500 products, approximately 2.1 billion units annually, more than 15,000 customers (10-K, company-reported); about 4,250 full-time employees at March 27, 2026 including 760 R&D and 2,950 operations/quality mostly at AMPI; about 1,860 active patents including 1,005 US, about 440 pending (10-K)
+
+- Process/platform: proprietary 120V BCD integrating bipolar, CMOS and DMOS on single chip, 175C capable, EEPROM plus Hall/xMR transducers on one wafer (10-K); fabless wafers (UMC, Polar, Tower, TSMC named in risk factors), AMPI Philippines primary assembly/test, OSAT supplement
+
+- TMR current: CT417/CT418 XtremeSense TMR, integrated conductor to 65A, 1MHz bandwidth, 300ns response, 9-19mARMS noise at 100kHz, 2.5kVRMS isolation, AEC-Q100 Grade 1, SOIC-8 (datasheet Rev.7 Jul 2026); CT455 contactless TMR 6-40mT programmable field range, 1MHz, under 300ns, about 6mA (datasheet Rev.13 Oct 2026); ACS39402 TMR SOT-23W 500kHz, 1us, 1.6mOhm conductor, 285VRMS working voltage, AEC-Q100 Grade 1 pending (datasheet May 2026)
+
+- Hall current/position/speed: ACS37035 1MHz bandwidth, 0.45us response, CMRR 4mA/Gauss, plus/minus 3 percent sensitivity error over temperature (Apr 2025 release); A31315 planar plus vertical Hall, chopping, polynomic temperature correction, segmented linearization to 33 points, SENT/PWM/analog, ASIL B/D target (manual/app notes); A33110 TMR primary 14-bit noise-free plus vertical-Hall secondary 10-bit, turns counter in 90-degree increments, 3.7-19V, ASIL D capability, SPI/PWM/UVW/ABI (datasheet Jun 2026); A17802/A17803 inductive position alternative to resolvers/encoders (Nov 2024 release)
+
+- Speed: A19520 differential Hall, SolidSpeed Digital Architecture vibration immunity, two-wire current-pulse protocol for speed/direction/error, integrated capacitor overmolded package (product page); ATS19580 fully-integrated back-biased GMR transmission speed/direction claimed industry first (disputed superlative)
+
+- Motor: A89333 48V sensorless code-free single-shunt FOC BLDC controller, 90V max, integrated buck, power-loss brake, I2C/NVM, 28-contact 4x4mm QFN (datasheet Sep 2026); A89331 three-phase BLDC with integrated power-loss brake, to 45krpm, 3A at 18V claimed at launch (2019 release, first/only wording disputed)
+
+- Isolated gate drive: AHV85110 Power-Thru single-channel GaN driver, transformer barrier transfers PWM plus gate power, 50ns propagation delay, pull-up 2.8Ohm/pull-down 1.0Ohm, CMTI over 100V/ns, 5kVRMS UL1577, 8.4mm creepage, AEC-Q100 Grade 2, 10x7.66x2.41mm 12-pin package (datasheet Oct 2025); Heyday acquired about $19 million cash, completed Sep 1, 2022; Crocus TMR acquired $420 million cash, completed Oct 31, 2023
+
+- Regulation/PMIC: APM81815 80V/1.5A synchronous buck for 48V, 2.15MHz typical switching (400kHz-2.5MHz configurable), integrated 80V FETs/drivers/average-current-mode controller, flip-chip copper-pillar package (app note); A81415 EMB PMIC 2.2MHz buck-boost pre-regulator plus five LDOs plus wheel-speed interface, ASIL D compliant claim, 40-pin 6x6mm QFN (short-form datasheet Jun 2026)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: monolithic transducer-plus-BCD integration (implanted Hall, thin-film TMR/GMR on CMOS, 120V DMOS power transistors, EEPROM calibration one die), system-in-package physics (integrated conductor, back-bias magnet, EMC capacitor, planar transformer), heterogeneous TMR-plus-Hall redundancy for ASIL D, differential stray-field rejection enabling MHz isolated current sensing without shunt loss, Power-Thru signal-plus-power across one magnetic barrier eliminating bootstrap/auxiliary supply, and code-free embedded motor algorithms (single-shunt FOC, power-loss brake) removing customer software. Limits and tradeoffs: automotive/industrial analog is qualification- and socket-bound (AEC-Q100, ISO 26262, long OEM cycles, price erosion), exposed to vehicle/data-center cycles (fiscal 2025 sales fell 31 percent class on inventory correction before fiscal 2026 recovery), foundry dependence for wafers and AMPI concentration for assembly/test, rare-earth (samarium) and magnet supply for back-biased sensors, accuracy bounds of magnetic sensing versus shunts/resolvers in some sockets, and GAAP profitability still thin (fiscal 2026 net loss about $14.9 million despite non-GAAP profit) after Crocus/Heyday acquisition amortization and debt. Lineage: Sprague semiconductor division acquired by Sanken 1990 forming Allegro, Polar Semiconductor wafer fab divested March 2020 in fabless transition, Nasdaq IPO Oct 2020, Voxtel photonics era then Heyday Power-Thru (2022, about $19 million) and Crocus XtremeSense TMR (2023, $420 million) acquisitions, inductive position A17802/A17803 (2024), Sanken stake reduction via 39M-share repurchase (2024), Doogue CEO (2025), 48V/data-center/robotics expansion with A89333, APM81815, ACS37035 and CT455-class TMR (2025-2026). One-line summary: Allegro is the magnetic-sensing-plus-power platform where differential Hall/TMR transducers and a signal-plus-power magnetic barrier, integrated in BCD and package, are the architecture.
+
+**Honesty / disputes**
+
+Honesty/disputes: world-leading/broadest-portfolio/leading-supplier magnetic sensor claims, first-to-market Power-Thru, industry-first back-biased GMR and industry-leading 10MHz current sensor wording, highest-sensitivity/lowest-power/smallest TMR comparisons, and reference-design savings (80 percent passive reduction, 50 percent component reduction, doubling power density) are vendor claims recorded disputed, not independently verified. Forecasts/guidance (Q3 FY2027 sales $278-288 million, SAM expansion, content-per-system growth) are disputed as outcomes. Barrier capacitance figures differ by source/definition (1.1pF whitepaper vs 2.2pF common-mode blog vs under 1pF technical article) - disputed. Employee/product/unit/customer counts are company-reported in 10-K (about 4,250 employees, over 1,500 products, about 2.1 billion units, over 15,000 customers) and recorded as reported, with careers-page higher headcount in secondary summary flagged. Founding is incorporated-1990 per S-1; Sprague division 1965 origin and current-parent 2013 incorporation/2018 rename appear only in secondary sources in this run - disputed/unverifiable detail. Unverifiable/unpublished: TMR stack composition, Hall/TMR amplifier and ADC architecture, chopping frequency, calibration coefficients, SolidSpeed algorithm internals, Power-Thru modulation/transformer parameters, per-product process nodes, gate-level structure of any Allegro IC (Level-4 constructions textbook-standard generic, labelled; TMR/Hall/transformer are device/magnetic physics floors). Wikipedia/blogs used only as pointers, not cited.
+
+**Fact records**
+
+103 fact records appended to fact-records.json in the same run ({'disputed': 17, 'verified': 76, 'unverifiable': 10}); primary sources Allegro datasheets/press releases/SEC 10-K/8-K/S-1; vendor superlatives, guidance and differing barrier-capacitance figures disputed; unpublished TMR stack, amplifier/ADC, chopping, calibration, SolidSpeed and Power-Thru modulation/transformer internals unverifiable.
+
+### Richtek — Analog Power Platform: ACOT Bucks and G-NAVP Multiphase Controllers for CPU/GPU, DDR5 and USB PD (founded 1998; 2014 revenue NT$11.9 billion; MediaTek subsidiary since 2015)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Richtek Technology Corporation, founded in 1998 and headquartered in Taiwan (Hsinchu/Chupei), is an analog power-management IC design company that became a MediaTek subsidiary after MediaTek's September 7, 2015 tender offer at NT$195 per share (about 35 to 51 percent initially, then 100 percent, expected complete in Q2 2016; Richtek's 2024 selection guide says subsidiary since 2015, and MediaTek's 2024 consolidated statements list Richtek Technology Corp. at 100 percent ownership for research, manufacturing and sales). At the deal, Richtek had 950 employees (July 2015), 2014 revenue NT$11.9 billion and 2014 net profit NT$1.5 billion; as a wholly owned subsidiary it no longer reports standalone revenue in the primary sources read, so no current sales figure is claimed here. The portfolio spans DC/DC regulators to multi-channel PMICs: ACOT synchronous bucks (RT6321 12A/23V, RT6310E/EH 10A), G-NAVP multiphase CPU/GPU controllers (RT8848D up to 8 phases for NVIDIA OVR4i+, RT3607CJ Intel IMVP8 core plus graphics rails), pre-gate drivers and smart power stages, portable/SSD/TV/automotive PMICs, DDR5 client DIMM PMICs (RTQ5132/RTQ5136), battery chargers and fuel gauges, USB Type-C/PD controllers and PD buck-boosts, wide-input 42V/60V automotive and industrial bucks, LDOs, eFuses and hot-swap protection, current-sense amplifiers, supervisors, LED/display drivers, audio and BLDC drivers. Two signature mechanisms anchor the entry: (1) ACOT (Advanced Constant On-Time) control, which compares feedback ripple directly against a reference with a virtual inductor-current ramp instead of an error amplifier and compensation network, firing a fixed on-time pulse whenever feedback falls below reference; (2) G-NAVP (Green Native Adaptive Voltage Positioning) multiphase control, which derives droop/load-line behaviour from the finite DC gain of a transconductance amplifier with current-mode control, balancing phase currents and shedding phases with load. World's-leading wording is vendor claim, recorded disputed. Added: 2026-12-31.
+
+Why it matters: Richtek is the power half of the MediaTek platform story and a long-tail analog catalogue that reaches from a phone charger to an 8-phase GPU core rail and a DDR5 DIMM. Its two control ideas are genuinely distinctive in a commodity field: ACOT removes the error amplifier and compensation network from the buck loop and regulates on feedback ripple plus an internally generated virtual ramp, trading a textbook loop for transient speed and ceramic-capacitor stability; G-NAVP makes adaptive voltage positioning (droop) a native property of the error amplifier's finite gain rather than an added droop circuit, so CPU/GPU load-line, current balance and phase shedding come from one current-mode structure. Around those cores sits the unglamorous but decisive platform work: sequencing PMICs matched to specific SoCs (including MediaTek automotive chipsets), DDR5 on-DIMM regulation, USB PD policy plus power stage in one package, and automotive qualification (AEC-Q100, ISO 26262) that lets the same buck topologies move from notebooks into cars. The limits are equally clear: as a wholly owned subsidiary Richtek publishes no standalone financials, process nodes and most control-loop internals beyond the published ACOT/G-NAVP descriptions, and its catalogue breadth means many parts are competent rather than unique. Leading-company wording is vendor claim.
+
+**Building blocks**
+
+- ACOT synchronous bucks: RT6321 12A/23V, RT6310E/EH 10A, RT6338E/EH 8A; feedback comparator plus virtual ramp, fixed on-time, DEM/USM light load, flip-chip QFN.
+
+- G-NAVP multiphase + stages: RT8848D to 8-phase GPU OVR4i+, RT3607CJ IMVP8 core+graphics, RTQ8826 6-phase networking; pre-gate drivers, DrMOS/smart power stages.
+
+- Multi-channel PMICs: Portable, SSD, TV, automotive camera/infotainment and DDR5 DIMM PMICs; sequenced bucks/LDOs under I2C, MTP/NVM presets.
+
+- Battery + USB-C/PD: RT9471/D 3A charger with OTG, fuel gauges, TCPC/PD controllers, automotive charging-port bucks, PD buck-boosts to EPR.
+
+- Wide-Vin bucks + LDOs: 42V automotive / 60V industrial peak-current-mode bucks 0.5-5A with spread spectrum; 100+ LDOs 0.8-80V, 0.02-4A.
+
+- Protection + monitoring: RTQ1961/1962 80V eFuses 10A/20A, hot-swap, USB-C OVP, e-markers, supervisors, RTQ6136 16-bit current/power monitor.
+
+- Analog periphery: Class-D audio, op amps, current-sense amps, LCD/OLED bias/gamma/AMOLED, LED backlight, BLDC drivers, AC/DC flyback/SR.
+
+- MediaTek platform + quality: SoC-matched PMIC synergy, Richtek Designer, DigiKey/Mouser, ISO 26262 and AEC-Q100 automotive qualification.
+
+**The piece that makes it special**
+
+The piece that makes it special is control-law integration: ACOT deletes the error amplifier and compensation network from the buck and regulates directly on feedback ripple, synthesizing the missing inductor-current ramp inside the IC so all-ceramic output capacitors still work and a load step is answered by back-to-back fixed on-time pulses within a cycle; G-NAVP deletes the separate droop circuit from the multiphase core regulator and makes adaptive voltage positioning fall out of the transconductance amplifier's finite DC gain under current-mode control, so load-line, phase-current balance and phase shedding are one mechanism. Both ideas trade analytic loop design for speed, stability with low-ESR capacitors and fewer external components - exactly the constraints of notebook, GPU, server-memory and automotive rails where Richtek sells. The second special piece is platform matching inside MediaTek: PMICs and multiphase bucks specified against named host chipsets (MT2712 automotive infotainment, IMVP8, OVR4i+, DDR5 DIMM standards, USB PD contracts) rather than as generic regulators, with sequencing, power states and telemetry built to the host's contract. Where Richtek does not publish internals - virtual-ramp generation coefficients, G-NAVP gain values, process nodes, SPS parameters - this entry says so rather than inventing them.
+
+**The architecture**
+
+The architecture is a hierarchy of regulation loops sharing protection, sequencing and telemetry. At the bottom, single-phase ACOT bucks convert with integrated MOSFETs: feedback divider into a comparator, virtual ramp summed so low-ESR ceramic output capacitors still give a stable ripple signal, fixed on-time pulses, valley current limit, and light-load diode emulation or ultrasonic mode to keep efficiency and avoid acoustic noise. One level up, G-NAVP multiphase controllers split a core rail across up to eight external power stages: each phase senses current (DCR network or smart power stage), a balance circuit trims on-times for sharing, the finite-gain transconductance amplifier sets the load-line, and power-state inputs (PSI, SVID, PWM-VID) shed or add phases and move the VID on the fly. PMICs then compose many such regulators with LDOs, charge pumps, RTC, LED drivers and sequencers under I2C register control and non-volatile presets, matched to a host SoC's rail order and power states (SSD PS3.5/PS4, camera, TV, automotive infotainment, DDR5 DIMM rails over I2C/I3C). At the system edge, USB PD controllers negotiate contracts while integrated buck or buck-boost stages deliver them, battery chargers run input-current, charge-current, charge-voltage and thermal regulation loops simultaneously with a system power path and reverse OTG boost, and eFuses/hot-swap controllers guard 48V rails with programmable current limit and 1MHz current monitoring. Dataflow is mostly analog and local - sense, compare, switch - with digital supervision (I2C/SVID/PSI, ADC telemetry, fault flags) setting targets and reporting health; the clever ideas are named ACOT, G-NAVP, AnyPower and PD Safe in the PD line, and diode-emulation/ultrasonic light-load modes in the bucks.
+
+**How work flows through it**
+
+- Host sets the contract: SoC VID/SVID, PWM-VID, PSI power state, I2C register preset, USB PD contract or charger input limit defines target voltage/current.
+
+- Sense the rail: Feedback divider, per-phase DCR or smart-stage current sense, battery/input current sense, or shunt plus 16-bit ADC measures the actual rail.
+
+- Compare and decide: ACOT comparator fires on feedback below reference; G-NAVP finite-gain amplifier sets droop target; charger loops arbitrate input, charge, voltage and thermal limits.
+
+- Switch energy: Integrated MOSFETs, external stages via pre-gate drivers, or charger buck/boost power path transfer energy through inductor or battery path.
+
+- Balance and shed: Multiphase balance trims phase on-times; light load sheds phases or enters diode-emulation/ultrasonic mode; PMIC sequencer enables rails in order.
+
+- Report and protect: PGOOD, fault flags, ADC telemetry (IMON/TSEN/VSEN), OVP/UVP/OCP/OTP and eFuse current monitoring close the loop to the host.
+
+**Inside the signature blocks (Level-2)**
+
+#### ACOT synchronous buck (RT6321 12A, RT6310E/EH 10A, RT6338E/EH 8A)
+
+**Internal organisation:** Internal organisation, as published: integrated high-side and low-side power MOSFETs (RT6321 17mOhm / 7.5mOhm) with bootstrap high-side gate driver (BOOT pin, external 0.1uF-class capacitor, series resistor recommended to cut LX spike); feedback divider into a comparator against a 0.6V internal reference (RT6321 FB pin; OVP above 120 percent, UVP below 60 percent, PGOOD above 90 percent of reference); fixed one-shot on-time timer and fixed minimum off-time timer; virtual inductor-current ramp generator inside the IC replacing output-capacitor ESR ramp, with internal compensation optimized for low-ESR ceramic capacitors; average-output-voltage control loop adjusting comparator reference to cancel conventional COT DC offset (described for RT6310E/EH); LX node reused for internal ramp generation, on-time generation and current detection; valley current-limit comparator set by ILMT pin (14A to PGND, 16A floating, 18A to 5V on RT6321); internal LDO (VCC) with external VCC_EXT switchover; EN/MODE pin selecting diode-emulation or ultrasonic light-load mode; LPM pin forcing output to zero while PGOOD stays high; protection logic for cycle-by-cycle limit, OVP, UVP, input UVLO and OTP in latched (A) or hiccup (AH) variants. No error amplifier or current-sense amplifier in the main loop per Richtek's topology note; virtual-ramp coefficients and comparator offsets are not published.
+
+**Trace:** Feedback ripple (DC plus ripple) falls below the 0.6V reference at the comparator; no error-amplifier slew or compensation network delays the decision. Fixed on-time pulse fires: After minimum off-time timeout and valley current below limit threshold, the one-shot on-time timer turns the high-side MOSFET on; inductor current ramps up linearly, LX rises, bootstrap capacitor holds gate drive. Pulse repeats if still low: If output has not recovered, another on-time is generated after a short blanking/minimum off-time, stacking inductor current until it matches the new load - the source of the claimed ultra-fast transient and small output capacitance. Steady state at pseudo-constant frequency: On-time adapts slowly with line/load/output so switching stays near 500kHz in CCM on RT6321/RT6310E, easing EMI filter design; virtual ramp keeps the comparator decision stable with MLCC/POSCAP output. Light load mode change: EN/MODE selects diode emulation for best light-load efficiency with spread spectrum, or ultrasonic mode holding frequency above 25kHz to avoid acoustic noise; LPM can force the rail to zero for platform low-power states.
+
+**Bottleneck relieved / created:** Bottleneck relieved: transient response and stability with all-ceramic output capacitors without external compensation - conventional voltage/current-mode loops need compensation design and larger capacitance, conventional COT needs ESR ripple that ceramics do not provide. New bottleneck created: regulation accuracy and jitter now depend on the synthesized virtual ramp, feedback ripple amplitude and comparator behaviour across line/load, and frequency is only pseudo-constant, so EMI, ripple and current-limit accuracy (valley, not peak or average) must be budgeted by the designer; high current in a 4x3mm flip-chip package also makes thermal design (thetaJA 34C/W JEDEC, 27.6C/W on EVB for RT6321) and PGND plane/via layout first-order.
+
+**Governing numbers:** Governing numbers: RT6321 4.5-23V in, 0.6-5.5V out, 12A continuous, 500kHz pseudo-constant in CCM, MOSFETs 17mOhm/7.5mOhm, valley limit 14/16/18A pin-selected, USM above 25kHz, UQFN-26L 4x3 flip-chip, junction -40C to 125C, ESD HBM 2kV, thetaJA 34C/W (EVB 27.6C/W). RT6310E/EH 10A and RT6338E/EH 8A, fixed 3.36V out, plus 3.3V/100mA LDO, same 500kHz ACOT core, UQFN-23L 3x3. FB reference 0.6V; UVP below 60 percent, OVP above 120 percent, PGOOD high above 90 percent / low below 74 percent of reference (RT6321).
+
+**Sources:** Sources: RT6321 datasheet DS6321-00 Sep 2023 and RT6310E/EH, RT6338E/EH datasheets Apr 2023 (richtek.com); AN033 buck selection criteria for ACOT vs current-mode/CMCOT topology description.
+
+#### G-NAVP multiphase controller + pre-gate/smart stages (RT8848D GPU, RT3607CJ IMVP8)
+
+**Internal organisation:** Internal organisation, as published: transconductance (GM) error amplifier with finite DC gain under current-mode control - AC G-NAVP in RT8848D, G-NAVP in RT3607CJ - so output voltage droops natively with load current (adaptive voltage positioning) without a separate droop summing circuit; per-phase PWM generators with hardware phase-count setting (RT8848D 8/7/6/5/4/3/2/1, RT3607CJ 4/3/2/1 core plus 3/2/1 graphics); per-phase current sense inputs (ISEN pins) fed either by inductor DCR network or by a smart power stage reporting current directly, each phase sense signal entering a current-balance circuit that adjusts phase on-time for sharing; reference generation from PWM-VID (1.8V interface, OVR4i+) or Intel SVID with built-in DAC (0.25-1.52V, 5mV steps, three VID-on-the-fly slew rates on RT3607CJ) plus external reference input on RT8848D; built-in ADC for platform programming and reporting (IMON, TSEN, VSEN on RT8848D); I2C programming interface; power-state logic (PSI low/mid/high selecting low phase count, auto phase shedding, high phase count; diode emulation at light load; standby mode); protection for OVP, UVP, channel and sum overcurrent, negative voltage and OTP; outputs drive external MOSFETs through pre-gate drivers (RT9610C-RT9624F, tri-state input, built-in bootstrap switch, nanosecond rise/fall) or integrated DrMOS/smart power stages with driver, MOSFETs and monitoring in one package. GM gain value, balance-loop bandwidth and SPS internal parameters are not published in sources read.
+
+**Trace:** GPU/CPU requests a voltage (SVID code or PWM-VID duty); DAC/reference moves at programmed slew rate, phases are added or shed per PSI/power state before the load arrives. Load current steps: Output capacitor supplies the first charge; sensed phase currents rise, finite-gain GM amplifier lets the regulation target droop along the load-line instead of fighting to hold a flat voltage, reducing capacitor energy needed. Phases share the step: Current-balance circuit compares ISEN/DCR or SPS current reports and trims each phase on-time so no single stage hogs current; interleaved PWM spreads input ripple across up to eight phases. Frequency adapts: AC G-NAVP operating frequency varies with VID, load and input voltage to hold efficiency even in CCM (RT8848D description); light load enters diode emulation and sheds to low phase count. Telemetry and faults report: ADC reports IMON/TSEN/VSEN over I2C, VR-ready/PGOOD signals the host, channel/sum OCP, OVP/UVP and OTP guard each stage and the summed rail.
+
+**Bottleneck relieved / created:** Bottleneck relieved: core-rail transient energy and current sharing at hundreds of amps aggregate - droop/load-line positioning cuts the output capacitance needed for a given voltage window, interleaving cuts ripple and per-stage current, and phase shedding keeps light-load efficiency. New bottleneck created: accuracy now hinges on current-sense fidelity (DCR tolerance/temperature or SPS report accuracy), balance-loop stability across phase-count changes, and layout parasitics between controller, drivers and stages; the controller itself delivers no power, so stage thermal design, gate-drive strength and sense routing dominate the result, and host-specific VID/PSI contracts tie each controller to one platform generation.
+
+**Governing numbers:** Governing numbers: RT8848D up to 8 phases, OVR4i+ PWM-VID 1.8V interface, WQFN-40L 5x5, junction range printed 40C to 125C in extract (minus sign dropped in PDF text, recorded disputed), ADC IMON/TSEN/VSEN, I2C. RT3607CJ IMVP8, 4/3/2/1 core plus 3/2/1 graphics phases, SVID DAC 0.25-1.52V in 5mV steps, 0.5 percent DAC accuracy claimed, WQFN-56L 6x6. RTQ8826 6-phase networking G-NAVP, RTQ8825 3/2-phase, 400kHz class in guide. Pre-gate drivers RT9611C/RT9612B/RT9614C class: upper/lower gate resistances and 1-1.7ns rise, 0.5-1.2ns fall class figures in guide table, 12V VCC, tri-state input.
+
+**Sources:** Sources: RT8848D datasheet DS8848D-01 Dec 2023, RT3607CJ datasheet DS3607CJ-00 Jun 2019 (richtek.com); 2024 selection guide multiphase and pre-gate tables; Richtek power-stages product page for DrMOS/SPS definitions.
+
+**Down to the primitives (Level-3)**
+
+#### ACOT buck primitives
+
+Primitives inside the ACOT buck; parameters only where datasheets publish them, otherwise role only and parameters not published.
+
+- High-side power MOSFET: Connects VIN to LX during fixed on-time; RT6321 17mOhm on-resistance published, gate charge and die size not published.
+
+- Low-side synchronous MOSFET: Freewheels inductor current to PGND and enables diode-emulation zero-current turn-off; RT6321 7.5mOhm published.
+
+- Feedback comparator: Compares FB ripple against 0.6V reference and triggers on-time pulses; offset, hysteresis and delay not published.
+
+- One-shot on-time timer: Sets fixed on-time per pulse, slowly adapted for pseudo-constant 500kHz; timer implementation and coefficients not published.
+
+- Minimum off-time / blanking timer: Enforces off-time before retrigger and current-limit check; duration not published in sources read.
+
+- Virtual inductor-ramp generator: Synthesizes inductor-current ramp inside IC replacing capacitor ESR ramp for MLCC stability; ramp slope law not published.
+
+- Valley current-sense and limit comparator: Senses inductor valley via LX/MOSFET path, limits at pin-selected 14/16/18A on RT6321; sense gain not published.
+
+- Bootstrap gate driver + protection FSM: BOOT capacitor drives floating high-side gate, refreshed in low-side on-time; FSM sequences soft-start, DEM/USM, LPM, PGOOD and latched/hiccup faults.
+
+External primitives complete the converter: input/output ceramic capacitors, inductor, feedback divider and bootstrap capacitor; their values are application-chosen, not Richtek internals.
+
+#### G-NAVP multiphase primitives
+
+Primitives inside the multiphase controller and its stages; parameters only where published.
+
+- Transconductance error amplifier: Finite DC gain creates native droop/load-line under current-mode control; gain and bandwidth values not published.
+
+- Per-phase current-sense network: DCR sensing across inductor or SPS current report into ISEN pins; sense accuracy depends on external network, not published as a controller number.
+
+- Current-balance circuit: Compares phase currents and adjusts each on-time for sharing; balance accuracy and loop bandwidth not published.
+
+- Interleaved PWM generators: Phase-shifted PWM per stage, hardware phase-count setting to 8 phases RT8848D; phase-shift accuracy not published.
+
+- Phase-shedding / power-state FSM: PSI/SVID states select low phase count, auto shedding, high phase count, diode emulation and standby; transition thresholds programmable, defaults not fully published.
+
+- VID DAC and reference mux: SVID DAC 0.25-1.52V in 5mV steps RT3607CJ, PWM-VID or external reference RT8848D; DAC architecture not published.
+
+- Telemetry ADC: Reports IMON, TSEN, VSEN and platform programming values over I2C; resolution and sample rate not published in sources read.
+
+- Pre-gate driver / smart power stage: Tri-state gate driver with bootstrap switch drives external MOSFETs, or DrMOS/SPS integrates driver plus MOSFETs plus monitoring; guide publishes ns rise/fall class, internal driver parameters not published.
+
+Power MOSFETs, inductors and output capacitors are external or in the stage package; controller primitives are sense, compare, balance, sequence and report.
+
+**Down to the gates (Level-4)**
+
+#### ACOT buck primitives down to gates
+
+Gate/transistor decomposition; generic constructions labelled textbook-standard, not Richtek-published structure. Richtek publishes no gate-level structure for these ICs.
+
+- High-side MOSFET (textbook-standard): Large parallel array of NMOS (or PMOS in some processes) transistor fingers with gate resistor network and ESD clamp; on-resistance set by total width, 17mOhm published for RT6321, finger count not published.
+
+- Low-side MOSFET (textbook-standard): Wider NMOS array for lower conduction loss, 7.5mOhm published; body diode conducts in dead time, gate driven by level-shifted driver chain of inverter buffers.
+
+- Feedback comparator (textbook-standard): Differential pair with current-mirror load, latch/regenerative stage of cross-coupled inverters and output buffer; each inverter is PMOS pull-up plus NMOS pull-down, NAND2 is 4 transistors, NOR2 is 4.
+
+- One-shot timer (textbook-standard): Capacitor charged by current source into a comparator, or delay chain of inverters with NAND/NOR gating and SR latch (cross-coupled NOR/NAND pair) setting pulse width.
+
+- Minimum off-time timer (textbook-standard): Same current-source plus capacitor plus comparator cell, or counter of D flip-flops (each two latch stages, about 20-28 transistors standard-cell) clocked by internal oscillator.
+
+- Virtual ramp generator (textbook-standard): Current source charging a capacitor reset each cycle by transmission-gate mux (2 transistors per leg), summed through resistor or transconductor into comparator input; coefficients are Richtek-unpublished.
+
+- Valley current sense (textbook-standard): SenseFET replica fingers mirroring power MOSFET current into a resistor/comparator, or LX voltage sampling with sample-and-hold capacitor and transmission gates; limit DAC from resistor ladder and muxes.
+
+- Bootstrap driver + FSM (textbook-standard): Bootstrap diode (PN junction or diode-connected MOSFET) charging external capacitor, level shifter of cross-coupled PMOS pair, tapered inverter driver chain; FSM is D flip-flops plus NAND/NOR next-state logic and muxes.
+
+Transistor is the floor: below MOSFET channel, diode junction and capacitor dielectric is device physics. All gate constructions above are textbook-standard labels, not claims about Richtek silicon.
+
+#### G-NAVP multiphase primitives down to gates
+
+Gate/transistor decomposition; generic constructions labelled textbook-standard. Richtek publishes no gate-level structure for controllers or stages.
+
+- GM error amplifier (textbook-standard): Differential pair with current-mirror active load and compensation capacitor; finite gain set by output resistance of cascode/current-source transistors, droop slope from that gain.
+
+- Current-sense network (textbook-standard): DCR sense is external RC across inductor into differential amplifier (diff pair plus mirror load); SPS sense is SenseFET replica plus amplifier and report buffer.
+
+- Current-balance circuit (textbook-standard): Per-phase sample-and-hold capacitors, transmission-gate muxes selecting phases, comparator or transconductor trimming on-time via current DAC (current-mirror array plus switches).
+
+- PWM generators (textbook-standard): Ramp capacitor plus current source, comparator per phase, SR latches (cross-coupled NAND/NOR) and phase-shift delay from counter/DFF chain or DLL delay cells of inverters.
+
+- Phase-shedding FSM (textbook-standard): D flip-flop state register (two latch stages each), NAND/NOR next-state and output decode logic, priority encoder selecting active phase count.
+
+- VID DAC (textbook-standard): Resistor ladder or current-mirror DAC array with transmission-gate mux tree selecting tap, buffer amplifier of diff pair plus output stage; 5mV step published, architecture not.
+
+- Telemetry ADC (textbook-standard): Sample-and-hold transmission gates, comparator (diff pair plus latch), SAR logic of DFFs and DAC muxes, or delta-sigma integrator of op amp plus capacitor; type not published.
+
+- Pre-gate / SPS driver (textbook-standard): Tapered inverter buffer chains (each stage PMOS+NMOS, sized up geometrically), bootstrap diode and level shifter, dead-time delay cells and NAND interlock so high/low gates never overlap.
+
+All constructions textbook-standard; published Richtek facts stop at phase counts, VID range/step, driver timing class and protection list.
+
+**Key numbers**
+
+- Founded 1998, headquartered in Taiwan (Hsinchu/Chupei); formerly TSE 6286; MediaTek tender offer September 7, 2015 at NT$195/share for about 35-51 percent then 100 percent, expected complete Q2 2016 (MediaTek release); subsidiary since 2015 per Richtek 2024 guide; 100 percent owned in MediaTek 2024 consolidated statements
+
+- Deal-era scale: 950 employees July 2015, 2014 revenue NT$11.9 billion, 2014 net profit NT$1.5 billion, equity value NT$29 billion, 2015 H1 revenue NT$6,292 million and net income NT$742 million in pro-forma table (MediaTek deal presentation); standalone revenue not disclosed in primary sources read since acquisition
+
+- ACOT buck: RT6321 4.5-23V in, 0.6-5.5V out, 12A continuous, pseudo-constant 500kHz, MOSFETs 17mOhm high-side / 7.5mOhm low-side, adjustable valley limit 14/16/18A, UQFN-26L 4x3 flip-chip, -40C to 125C junction (datasheet Sep 2023); RT6310E/EH 10A and RT6338E/EH 8A variants add 3.3V/100mA LDO
+
+- Multiphase: RT8848D 8/7/6/5/4/3/2/1-phase synchronous buck controller for NVIDIA OVR4i+ GPU core, PWM-VID, AC G-NAVP, DCR or smart-power-stage sensing, ADC reporting, I2C (datasheet Dec 2023); RT3607CJ Intel IMVP8, 4/3/2/1-phase core plus 3/2/1-phase graphics, SVID DAC 0.25-1.52V in 5mV steps, 0.5 percent DAC accuracy claimed (datasheet Jun 2019)
+
+- PMICs: RT5035C 10-regulator portable PMIC; RT5086D six-buck SSD PMIC; RT5142 four bucks plus two LDOs with non-volatile register configurability; RT5090C 5-regulator 12-24V TV PMIC; RTQ5115-QA 12-regulator automotive PMIC with MTP memory for MediaTek MT2712; RTQ2134-QA 4-phase/2+2-phase 10A+10A ACOT buck for MT2712 (2024 selection guide)
+
+- DDR5: RTQ5132 and RTQ5136 client DIMM PMICs, 4.25-5.5V in, three single-phase bucks plus two LDOs, I2C/I3C, WQFN 3x4-28 flip-chip, for SO-DIMM/UDIMM; guide also lists DDR5 LR-/RDIMM and NVDIMM solutions (2024 selection guide); server PMIC part numbers and efficiency claims in social posts recorded disputed/unverifiable here
+
+- Battery/USB: RT9471/D 3A single-cell switching charger, 3.9-13.5V in, 1.5MHz, 92 percent charge efficiency at 2A/5V/3.8V battery and 92 percent OTG boost at 1A claimed in datasheet, WQFN-24L 4x4; RT1718S USB PD3.1 TCPC; RT6190 buck-boost 4.5-36V supporting PD3.0 SPR and PD3.1 EPR power; RTQ2118C-QA automotive USB-C DFP plus 36V/3.5A buck, load-dump to 42V
+
+- Wide-input/LDO: RTQ2960/61/62/63/65 and RTQ6360/61/62/63/65 families 4.5-60V in, output 0.8V to VIN, 0.5-5A, peak current mode, automotive Grade 1 spread-spectrum variants (AN063 Apr 2022); LDO selection over one hundred parts, 0.8-80V in, 0.02-4A out (Richtek newsletter)
+
+- Protection/monitoring: RTQ1961 10A and RTQ1962 20A 80V eFuses with 1MHz current monitor at 3 percent accuracy claimed (Richtek tech insight Dec 2026 as dated on page); RTQ6136 60V common-mode, 16-bit ADC bidirectional current/power monitor, 0.1 percent max gain error, 10uV max offset, I2C/SMBus (datasheet Aug 2026 as printed); RT1738A/C USB-C OVP 60ns/60-80ns response claimed
+
+- Quality/platform: ISO 9001 (printed ISO 90001 in guide), ISO 14001, ISO 45001 and ISO 26262 certifications claimed in 2024 guide; AEC-Q100 automotive products; USB-IF member; DigiKey and Mouser global distributors; Richtek Designer design support
+
+- Honesty: current standalone revenue, headcount, process nodes, ACOT virtual-ramp coefficients, G-NAVP amplifier gain values, SPS/DrMOS internal parameters and named-customer shares are not published in the primary sources read; superlatives and efficiency/space-saving claims recorded disputed
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: ACOT ripple regulation with virtual ramp (no error amplifier, no compensation, ceramic-stable, cycle-by-cycle transient stacking); G-NAVP native droop from finite GM gain with current balance and phase shedding; host-matched PMICs (sequencing, power states, MTP presets) for named SoC, DDR5, USB PD and automotive contracts; catalogue breadth from 0.02A LDO to 20A eFuse and 8-phase GPU rail under one quality system. Limits and tradeoffs: ACOT accuracy/jitter and pseudo-constant frequency demand careful ripple, EMI and valley-limit budgeting; multiphase results depend on external stage and sense-network quality; many catalogue parts compete on cost and availability rather than unique mechanism against TI, MPS, Renesas, Infineon and Silergy-class rivals; subsidiary status removes standalone financial transparency and ties roadmap partly to MediaTek platforms. Lineage: founded 1998 as Taiwan analog design house, listed TSE 6286, acquired by MediaTek 2015-2016 to pair PMIC IP with SoC platforms (main/sub PMIC, multiphase, Type-C/PD, audio in deal rationale), then expanded automotive AEC-Q100/ISO 26262, DDR5 DIMM PMIC, USB PD EPR and 48V eFuse lines. One-line summary: Richtek is MediaTek's analog power arm - ACOT bucks and G-NAVP multiphase controllers plus a full PMIC, charger, PD and protection catalogue matched to host platforms.
+
+**Honesty / disputes**
+
+Honesty and disputes: world's-leading and leading-global wording, PMIC leadership and SAM expansion figures (about US$6 billion short-term, US$11 billion extended in 2015 deal deck), immediately-accretive and synergy claims, efficiency figures (92 percent charger/OTG at stated conditions), eFuse 74 percent PCB-space saving and 1MHz/3 percent current-monitor claim, DDR5 server PMIC efficiency/accuracy/validation claims from social posts, and any current revenue/headcount estimate from secondary sites are recorded disputed. Subsidiary-since date differs by source framing (2015 tender/control and guide wording vs 2016 expected 100 percent completion) and is recorded with both. RT8848D junction range minus sign dropped in PDF extract. Unverifiable in primary sources read: standalone revenue since acquisition, current headcount, process nodes/foundries per product, ACOT virtual-ramp coefficients, G-NAVP GM gain, balance-loop and ADC parameters, SPS/DrMOS internal parameters, DDR5 server PMIC datasheet internals, named-customer concentration, gate-level structure (Level-4 is textbook-standard). ISO 90001 in the guide is treated as printed typo for ISO 9001 and flagged, not silently corrected as fact.
+
+**Fact records**
+
+107 fact records appended to fact-records.json in the same run ({'disputed': 15, 'verified': 82, 'unverifiable': 10}); superlatives, SAM/guidance-style outlook, efficiency and space-saving claims disputed; unpublished internals unverifiable with null quotes.
+
+### Silergy — Virtual-IDM Analog Power Platform: High-Density Synchronous Bucks, DDR5 PMICs and Automotive BMS (founded 2008; 2024 revenue NT$18.45 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Silergy Corp., founded February 7, 2008 as a Cayman Islands holding company with R&D, sales or service locations in China, America, Taiwan, South Korea, Japan and India and listed in Taipei (stock code 6415), is a professional analog IC design house whose 2024 annual report calls it one of the few IC design houses in the world capable of producing high-voltage, high-current IC in small packages. Consolidated net operating revenue was NT$18,454,847 thousand in 2024, up about 20 percent from NT$15,427,335 thousand in 2023, with net profit after tax NT$2,124,168 thousand; consumer, industrial, information, network communication and automotive products contributed about 38, 31, 14, 6 and 11 percent of 2024 revenue, automotive growing over 70 percent. The portfolio spans synchronous bucks and boosts, multi-channel and DDR5 DIMM PMICs, battery chargers, AC/DC and LED lighting drivers, motor drivers, load switches and protection, current-sense and signal-chain parts, sensors, smart-metering SoCs (Maxim/Teridian metering and NXP LED lighting units acquired in 2016), and an automotive stack of SA32D RISC-V MCU, SA47321 multi-rail PMIC and SA63218P1 18-cell BMS AFE. Two signature mechanisms anchor the entry: (1) the virtual IDM platform - proprietary wafer, packaging and test technologies developed in-house and outsourced for manufacture (G3 platform ramping, G4 scaling in 2024; 1,787 patents obtained by end-2024) - applied to high-density constant-on-time ripple-controlled bucks and PMICs that pack tens of amps into QFN/DFN/SOT packages; (2) the automotive BMS trio, where an ASIL-D MCU, ASIL-D multi-rail PMIC and 18-cell AFE with 300mA passive balancing are designed to work together over a daisy-chain bridge. Industry-first and smallest claims are vendor claims, recorded disputed. Headcount was 1,694 as of July 31, 2024 in the investor presentation. Added: 2026-12-31.
+
+Why it matters: Silergy is the clearest large-scale example of the virtual IDM answer to a structural problem in analog design - a fabless house normally inherits whatever BCD/LDMOS devices, package thermal limits and test flows its foundry and OSAT offer, so differentiation collapses to circuit cleverness on a commodity process. Silergy instead develops its own fabrication, packaging and testing technologies and outsources their execution, so device on-resistance, high-voltage rating, die size, package and test coverage are design variables it controls without owning fabs. That is how a company founded in 2008 reaches NT$18.45 billion revenue by 2024 selling mostly small power chips: each generation (G3, then G4) shrinks the power stage and package for the same current, and the catalog compounds across consumer, industrial, information, networking and automotive sockets. The same platform logic then extends upward: metering SoCs and LED drivers bought in 2016, DDR5 PMIC5000 parts specified to a JEDEC contract, and a full automotive BMS chipset (MCU plus PMIC plus AFE plus bridge) sold as a safety-qualified system rather than three unrelated chips. The trade is equally clear: proprietary processes must be re-qualified at each outsourced manufacturer, capacity is rented, and headline first/smallest claims rest on vendor comparison sets this entry records as disputed rather than verified.
+
+**Building blocks**
+
+- Virtual-IDM process/package/test platform: Proprietary G3/G4 wafer processes, packaging and independent test technologies developed in-house, manufacture outsourced; the platform every product cell is built on.
+
+- Constant-on-time ripple synchronous bucks: SY81104x 4A/18V TSOT23-6, SY83088J 8A/24V QFN2.5x2.5-16; integrated MOSFETs, pseudo-constant frequency, PFM/FCCM light load.
+
+- DDR5 DIMM PMIC5000: SY21566: dual-phase 1.1V/10A, 1.1V/5A, 1.8V/5A bucks plus 1.0V/1.8V LDOs from 4.25-15V in QFN5x5-35, JESD301-1.
+
+- Battery charger and SSD backup controllers: SY20776D 4-switch buck-boost NVDC charger with OTG and ADC telemetry; SY72001 bidirectional backup DC/DC with capacitance/ESR measurement.
+
+- AC/DC LED lighting drivers: SSL5235BTE BCM buck with 5Ohm/550V MOSFET to 12W; SY58363A buck-boost PFC with 350V MOSFET to 18W; triac-dimmable families.
+
+- Motor drivers and protection switches: SOT23 motor driver and 40V/15A automotive H-bridge claims; smart load switches, reverse-blocking and over-voltage protection switches.
+
+- Automotive BMS chipset: SA32D RISC-V MCU, SA47321 multi-rail PMIC, SA63218P1 18-cell AFE, SA63280 pack monitor, SA63000C daisy-chain bridge; ASIL-D.
+
+- Metering SoCs and signal chain: 71M654x metering SoC (22-bit delta-sigma, 32-bit compute engine, 8051 MPU); SY2A55104/5 current-sense amps; SY24696 temperature sensor.
+
+**The piece that makes it special**
+
+The piece that makes it special is owning the analog substrate without owning fabs: proprietary process, packaging and test technologies executed by outsourced manufacturers turn device resistance, voltage rating, die area and package thermal resistance into Silergy design variables, so each process generation (G3, then G4) directly buys smaller packages or higher current for the same catalog socket - the mechanism behind two decades of smallest/highest-current package claims, which this entry records as disputed vendor comparisons while verifying the platform itself from the annual report. The second special piece is composing that substrate upward into contract-specified systems: a JEDEC PMIC5000 DDR5 regulator, a metering SoC with its own compute engine, and an ASIL-D BMS chipset where MCU, PMIC, AFE and bridge are designed to work together, so Silergy sells a qualified power-and-sensing system rather than a regulator. Where Silergy does not publish internals - process nodes and device structures, COT ramp generation, AFE conversion architecture, SA32D pipeline and Xunlian implementation - this entry says so rather than inventing them.
+
+**The architecture**
+
+The architecture is a platform, not a chip. At the bottom, proprietary process generations (G3 in rising production ratio, G4 scaling with new products in 2024) provide the high-voltage and low-RDS(on) devices, packaging technology provides flip-chip/QFN/DFN thermal paths, and independent test technology provides coverage; manufacturing itself is outsourced, which the annual report names the virtual IDM business model. On that base sit reusable analog cells: constant-on-time ripple buck control with pseudo-constant frequency, PFM/FCCM light-load modes, integrated synchronous MOSFETs and bootstrap drivers, LDOs, current-sense amplifiers, references, protection comparators (UVLO, OCP, OVP, OTP) and I2C/SPI register interfaces with ADC telemetry. Products compose those cells to a host contract: a DDR5 DIMM PMIC5000 sequences four bucks and two LDOs for memory rails; a 4-switch buck-boost charger holds NVDC system voltage while charging 1s-4s packs and reversing for OTG; an SSD backup PMIC charges storage capacitance in boost mode and discharges in buck mode while measuring capacitance and ESR; a metering SoC runs a 22-bit delta-sigma front end into a dedicated 32-bit compute engine beside an 8051 MPU. At the top, the automotive BMS composes chips: SA63218P1 measures 18 cells to plus/minus 5mV and balances at up to 300mA per channel, SA63000C bridges SPI daisy-chain traffic, SA47321 powers MCU, CAN transceivers and sensors from 3-40V with watchdogs and voltage monitoring, and SA32D runs lockstep RISC-V control with Xunlian-coordinated PWM, ADC and comparators. Safety, sequencing and telemetry are therefore architectural features, not add-ons; where internals (process nodes, ramp coefficients, AFE ADC architecture, MCU pipeline) are unpublished, this entry says so.
+
+**How work flows through it**
+
+- Process generation sets the device budget: G3/G4 proprietary processes define RDS(on), voltage rating and die size; packaging defines thermal path; outsourced fabs/OSAT execute Silergy-developed technology.
+
+- Host contract defines the rails: DDR5 PMIC5000 register map, charger NVDC/OTG limits, BMS safety state or LED dimmer phase sets target voltages, currents and sequencing.
+
+- Control loop closes on ripple or telemetry: COT buck comparator fires fixed on-time pulses on feedback ripple; charger/BMS loops close on ADC-measured voltage, current and temperature.
+
+- Power stage delivers in a small package: Integrated synchronous MOSFETs switch at pseudo-constant frequency; PFM/FCCM, phase and balancing choices trade efficiency against ripple and heat.
+
+- Protection and monitoring supervise: UVLO, cycle-by-cycle OCP, OVP, OTP, watchdogs and voltage monitors force hiccup, latch-off or a safe state on faults.
+
+- System reports back: PGOOD, I2C/SPI registers, ADC telemetry, metering pulses and daisy-chain BMS data let the host verify energy, health and safety state.
+
+**Inside the signature blocks (Level-2)**
+
+#### Virtual-IDM high-density buck / DDR5 PMIC (SY81104x, SY83088J, SY21566)
+
+**Internal organisation:** Internal organisation, as published: integrated high-side and low-side MOSFETs (SY81104x 29mOhm top, 19mOhm bottom) with bootstrap gate drive; feedback divider into constant-on-time ripple control against a plus/minus 1 percent 0.6V reference, pseudo-constant switching frequency (400kHz variant listed) so small inductor and capacitor values suffice; PFM light-load variant (SY81104) versus forced continuous conduction (SY81104E); only input/output capacitors, inductor, feedback divider and feedforward capacitor selected externally. SY83088J scales the same cell to 8A from 4-24V with adjustable 0.6-12.5V output and an integrated fixed 3.3V/100mA LDO in QFN2.5x2.5-16. SY21566 composes four such buck channels (dual-phase 1.1V typical, 0.6-1.435V programmed, 10A average/12A peak; 1.1V/5A average/6A peak; 1.8V typical, 1.5-2.835V, 5A/6A) plus 1.0V and 1.8V LDOs from 4.25-15V to meet PMIC5000 of JESD301-1 in QFN5x5-35. Underneath, the virtual IDM platform supplies the devices: proprietary fabrication, packaging and test technologies outsourced to manufacturers, G3 production ratio rising and G4 scaling in 2024. Ramp generation coefficients, comparator offsets, phase-balancing method for the dual-phase channel and process nodes are not published in sources read.
+
+**Trace:** Feedback ripple falls below the 0.6V reference; constant-on-time control answers without error-amplifier compensation delay, the published basis for fast transient response at high step-down ratios. Fixed on-time pulse fires: High-side MOSFET turns on for the programmed on-time, inductor current ramps up; pseudo-constant frequency timing adapts off-time so frequency stays near target in continuous conduction. Synchronous freewheel: Low-side MOSFET carries inductor current during off-time with 19mOhm conduction loss on SY81104x; bootstrap supply refreshes for the next high-side pulse. Light load chooses PFM or FCCM: PFM variant skips pulses for efficiency; FCCM variant holds frequency for predictable ripple/EMI - a per-variant ordering choice, not a register mode in sources read. DDR5 composition sequences rails: On SY21566 the same cells run as dual-phase plus single-phase bucks and LDOs under the PMIC5000 contract, powering DIMM core, auxiliary and termination rails from one 4.25-15V input.
+
+**Bottleneck relieved / created:** Bottleneck relieved: board area and transient response at high current - proprietary low-RDS(on) devices plus COT ripple control remove compensation networks and shrink magnetics, so 4A fits TSOT23-6 and a full DDR5 power tree fits QFN5x5-35. New bottleneck created: accuracy, jitter and EMI now depend on the unpublished ripple/ramp synthesis and on package thermals at tens of amps; and the virtual IDM itself must re-qualify proprietary processes at each outsourced manufacturer, renting capacity it does not control.
+
+**Governing numbers:** SY81104x 4.5-18V in, 0.6-5.5V out, 4A continuous, 29/19mOhm, 0.6V plus/minus 1%, 400kHz variant, TSOT23-6, -40 to 85C ambient / 125C junction. SY83088J 4-24V, 0.6-12.5V, 8A, 3.3V/100mA LDO, QFN2.5x2.5-16. SY21566 4.25-15V, 10A+5A+5A bucks (12A/6A/6A peak), 1.0V/1.8V LDOs, QFN5x5-35. History claims: 10MHz/20A QFN3x4 and 18V/45A QFN4x5 sync bucks (2022), recorded disputed as first/smallest comparisons.
+
+**Sources:** Silergy SY81104x datasheet Rev.1.0 (2025), SY83088J and SY21566 product pages, 2024 annual report (virtual IDM, G3/G4, history claims).
+
+#### Automotive BMS chipset (SA32D MCU + SA47321 PMIC + SA63218P1 AFE)
+
+**Internal organisation:** Internal organisation, as published: SA32D is a 32-bit RISC-V MCU family to 300MHz, dual-core to six cores with dual-core lockstep and up to 6K DMIPS, ISO 26262 ASIL-D and AEC-Q100; peripherals include up to nine independent high-speed ADCs (180 channels), seven sigma-delta ADCs, eight comparators, ten CAN-FD, twelve LIN and one Gigabit Ethernet MAC, coordinated by the proprietary Xunlian architecture for PWM, ADC and comparator functions (implementation unpublished). SA47321 is a 3-40V multi-rail PMIC integrating one boost controller, one high-voltage buck, one low-voltage buck supporting core supply, and six LDOs for MCU, CAN transceivers and sensors, with configurable question-and-answer and windowed watchdogs, independent voltage monitoring and a long-duration timer; Silergy claims first multi-channel PMIC in China with ASIL-D certification from SGS, recorded disputed. SA63218P1 is an 18-cell AFE with plus/minus 5mV cell and bus accuracy, 12-channel GPIO voltage-ratio at plus/minus 0.24 percent, integrated NFET passive balancing to 300mA per channel, independent OV/UV and OT/UT protection and reverse wake-up in sleep. SA63280 adds pack voltage/current, insulation monitoring and relay-welding detection; SA63000C bridges SPI daisy-chain communication at ASIL-D. AFE ADC architecture, conversion timing, balancing PWM parameters and MCU pipeline are not published in sources read.
+
+**Trace:** SA63218P1 samples 18 cell voltages and bus voltage to plus/minus 5mV and GPIO ratios to plus/minus 0.24 percent, feeding range estimation; OV/UV and OT/UT comparators watch independently of the MCU. Bridge moves data up the chain: SA63000C carries SPI daisy-chain traffic between AFE(s) and host, so stacked modules report through one network instead of per-module harnesses. MCU decides and balances: SA32D lockstep RISC-V cores analyse cell state with Xunlian-coordinated ADC/comparator/PWM timing and command passive balancing through integrated NFETs at up to 300mA per channel. PMIC holds the power contract: SA47321 converts 3-40V vehicle input through boost plus high/low-voltage bucks and six LDOs, powering MCU, CAN and sensors through crank and load transients. Fault forces a safe state: Watchdogs, voltage monitoring and AFE protections transition the system to a safe state; reverse wake-up lets the AFE wake the host from sleep on parked-vehicle thermal risk.
+
+**Bottleneck relieved / created:** Bottleneck relieved: qualified system integration - cell measurement, balancing, pack monitoring, daisy-chain comms, safety power and lockstep control arrive as one ASIL-D chipset instead of a multi-vendor safety case. New bottleneck created: measurement accuracy and balancing heat at the AFE (300mA passive bleed is dissipated in-package), daisy-chain integrity across the stack, and dependence on unpublished AFE/MCU internals for timing analysis.
+
+**Governing numbers:** SA32D to 300MHz, 2-6 RISC-V cores, 6K DMIPS, 9 HS ADCs/180ch, 7 sigma-delta ADCs, 8 comparators, 10 CAN-FD, 12 LIN, 1 GbE MAC. SA47321 3-40V, 1 boost controller + 2 bucks + 6 LDOs. SA63218P1 18 cells, plus/minus 5mV, GPIO ratio plus/minus 0.24%, balancing 300mA/ch max. Automotive revenue +over 70% in 2024, 11% of sales.
+
+**Sources:** Silergy automotive BMS company news (SA32D/SA47321/SA63218P1), 2024 annual report letter and business description.
+
+**Down to the primitives (Level-3)**
+
+#### Virtual-IDM buck / DDR5 PMIC primitives
+
+Primitives are named from the published control law and integration; parameters only where datasheets/product pages publish them, otherwise not published.
+
+- Feedback comparator against 0.6V reference: COT decision element on SY81104x; reference accuracy plus/minus 1% published, comparator offset/delay not published.
+
+- Fixed on-time one-shot timer: Sets high-side pulse width for pseudo-constant frequency; 400kHz variant listed, timer implementation not published.
+
+- Ripple/ramp synthesis network: Generates the ripple signal COT regulates on with ceramic capacitors; coefficients not published.
+
+- Integrated synchronous MOSFET pair: Power stage, 29/19mOhm on SY81104x; die size and gate charge not published.
+
+- Bootstrap gate driver: Floats high-side drive above LX; driver strength and dead-time not published.
+
+- PFM/FCCM mode logic (FSM): Selects pulse-skipping versus forced continuous conduction by variant; thresholds not published.
+
+- LDO regulator cell: 3.3V/100mA on SY83088J, 1.0V/1.8V rails on SY21566; PSRR/dropout not in sources read.
+
+- Protection comparators and timers: UVLO/OCP/OVP/OTP supervision across the family; thresholds per part, not a shared published table.
+
+Dual-phase current sharing on SY21566, I2C register depth for PMIC5000 telemetry and process-node parameters are not published in sources read; no queue depths or FIFO parameters apply to this analog control loop and none are invented.
+
+#### Automotive BMS chipset primitives
+
+Primitives span mixed-signal measurement, safety logic and power conversion; parameters only where Silergy publishes them.
+
+- Cell-voltage multiplexer and ADC: Selects among 18 cells plus bus for plus/minus 5mV measurement; ADC architecture/resolution not published.
+
+- GPIO ratio measurement channels: 12 channels at plus/minus 0.24% for temperature/ratio sensing; front-end design not published.
+
+- Passive balancing NFET switches: Bleed high cells at up to 300mA per channel; on-resistance and PWM duty parameters not published.
+
+- OV/UV and OT/UT comparators: Independent protection thresholds acting without MCU intervention; threshold values not published.
+
+- SPI daisy-chain bridge (SA63000C): Store-and-forward serial link between AFEs and host at ASIL-D; baud rate and frame format not published.
+
+- Lockstep RISC-V cores: Dual-core lockstep comparison for fault detection within 2-6 core SA32D configurations; pipeline not published.
+
+- Watchdog and voltage-monitor FSMs: Question-and-answer plus windowed watchdogs and independent rail monitoring in SA47321; windows not published.
+
+- Boost controller plus buck/LDO cells: 3-40V to core/sensor rails in SA47321; switching frequency and current ratings not published in sources read.
+
+Xunlian PWM/ADC/comparator coordination, AFE conversion timing, daisy-chain protocol details and MCU cache/interconnect parameters are not published; this entry names the primitives and their roles only.
+
+**Down to the gates (Level-4)**
+
+#### Virtual-IDM buck / DDR5 PMIC gates
+
+Silergy publishes no gate-level structure for these parts; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific chip.
+
+- Comparator (textbook-standard): Differential pair with current-mirror load and latch/output stage; transistor count process-dependent, not published for Silergy.
+
+- One-shot timer (textbook-standard): RC or current-charged capacitor with comparator and SR latch set/reset by feedback crossing; textbook-standard.
+
+- Power MOSFET (textbook-standard): Thousands of parallel LDMOS/DMOS cells with gate fingers; cell pitch and count not published, textbook-standard structure.
+
+- Bootstrap driver (textbook-standard): Level shifter plus tapered inverter chain (NAND/NOR pre-drivers) charging the high-side gate; textbook-standard.
+
+- Mode FSM (textbook-standard): D flip-flops (two cross-coupled latch stages each, about 20-28 transistors per standard-cell DFF) plus NAND/NOR next-state logic; textbook-standard.
+
+- LDO pass device and error amp (textbook-standard): PMOS pass transistor driven by differential error amplifier with compensation capacitor; textbook-standard.
+
+- Reference (textbook-standard): Bandgap core: bipolar/CMOS PTAT plus CTAT summation through resistor network and amplifier; textbook-standard, Silergy circuit unpublished.
+
+- Protection latch (textbook-standard): Cross-coupled NAND/NOR SR latch holding fault state until reset/hiccup timer expires; textbook-standard.
+
+No Silergy gate, cell-library or transistor-level data is published in sources read; L4 here bottoms out at textbook-standard constructions only.
+
+#### Automotive BMS chipset gates
+
+Silergy publishes no gate-level structure for SA32D, SA47321 or SA63218P1; constructions below are textbook-standard, labelled as such.
+
+- Analog multiplexer (textbook-standard): Transmission-gate switches (2 transistors per leg) with decoder NAND tree selecting cell taps; textbook-standard.
+
+- ADC core (textbook-standard): Sigma-delta form is modulator plus decimation filter (adders, registers); SA32D sigma-delta ADCs named, AFE architecture unpublished - textbook-standard only.
+
+- Balancing NFET (textbook-standard): Power NMOS switch with gate driver inverter chain; textbook-standard, device size unpublished.
+
+- Comparator with hysteresis (textbook-standard): Differential pair plus positive-feedback latch setting OV/UV thresholds; textbook-standard.
+
+- SPI shift register (textbook-standard): Chain of D flip-flops with muxed parallel load, clocked serially through the daisy chain; textbook-standard.
+
+- Lockstep comparator (textbook-standard): XOR gates per compared bit feeding an OR reduction tree to a fault latch; textbook-standard.
+
+- Watchdog counter (textbook-standard): Binary counter (T flip-flops from DFF plus XOR) with window comparators; textbook-standard.
+
+- Register file / SRAM (textbook-standard): 6T SRAM cells with row decoder, column muxes and sense amplifiers in MCU memories; sizes unpublished, textbook-standard cell.
+
+MCU pipeline, cache, AFE converter and bridge protocol gate structures are unpublished; nothing at L4 is claimed as Silergy-specific.
+
+**Key numbers**
+
+- Founded February 7, 2008 (Cayman holding company); Taipei-listed, stock code 6415
+
+- 2024 revenue NT$18,454,847 thousand (NT$18.45B), +about 20% YoY; net profit NT$2,124,168 thousand, EPS NT$5.95
+
+- 2024 revenue mix: consumer 38%, industrial 31%, information 14%, automotive 11%, network 6%
+
+- Virtual IDM: proprietary fab/packaging/test technologies, outsourced manufacture; G3 ramping, G4 scaling (2024)
+
+- 1,787 patents obtained by end-2024 plus over 410 pending; 62 new in 2024
+
+- SY81104x: 4.5-18V, 4A sync buck, 29/19mOhm, 0.6V ref, COT ripple, TSOT23-6
+
+- SY21566 DDR5 PMIC5000: 4.25-15V, dual-phase 1.1V/10A + 5A + 5A bucks, 2 LDOs, QFN5x5-35
+
+- SA32D MCU: 32-bit RISC-V, to 300MHz, 2-6 cores, lockstep, 6K DMIPS, ASIL-D/AEC-Q100
+
+- SA47321 PMIC: 3-40V, boost controller + HV buck + LV buck + 6 LDOs, ASIL-D (SGS)
+
+- SA63218P1 AFE: 18 cells, plus/minus 5mV, 12-ch GPIO ratio plus/minus 0.24%, balancing to 300mA/ch
+
+- 71M654x metering SoC: 22-bit delta-sigma ADC, 0.1% typ accuracy over 2000:1, 32-bit compute engine
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: virtual IDM (own the process/package/test technology, rent the factories), COT ripple bucks scaled from SOT23 to 45A-class QFN claims on that substrate, contract-specified PMICs (DDR5 PMIC5000, NVDC chargers, SSD backup with capacitance metrology), and a full ASIL-D BMS chipset. Limits and tradeoffs: proprietary processes tie each product to qualified outsourced lines and rented capacity; revenue fell from NT$23.51 billion (2022, secondary series) to NT$15.43 billion in 2023 before recovering to NT$18.45 billion in 2024, showing consumer/industrial cyclicality; automotive and AI-server exposure were still 11 percent and design-in phase respectively in 2024; first/smallest claims and the first-in-China PMIC claim rest on vendor comparison sets. Lineage: founded 2008 by the annual-report account as a PMIC design house, Taipei-listed 2013 (secondary), scaled through 2016 Maxim metering/Teridian and NXP LED lighting acquisitions, signal-chain entry 2020, automotive H-bridge and BMS/MCU expansion 2023 onward; competes with TI, ADI/Maxim, onsemi and Taiwan PMIC houses per its own competitor table. One-line summary: Silergy is a virtual-IDM analog platform that turns proprietary power devices and packaging into high-density PMICs and, increasingly, qualified automotive power-and-sensing chipsets.
+
+**Honesty / disputes**
+
+Honesty notes: 2025 revenue figures appear only in secondary financial sites in sources read, so the title uses verified 2024 annual-report revenue NT$18.45 billion and records 2025 as unverifiable. All industry-first, world-smallest, highest-sensitivity and first-in-China claims are vendor claims recorded disputed, not independently verified. Headquarters framing differs across sources (Cayman holding company, Hangzhou subsidiary, Santa Clara technology site, Taipei listing); this entry states each role rather than picking one city. Process nodes, foundry identities per product, COT ramp coefficients, AFE ADC architecture, SA32D pipeline/cache and Xunlian implementation, daisy-chain protocol parameters and gate structure are unpublished in primary sources read and recorded unverifiable. The 2024 annual report was read as a hosted copy of the Silergy document (printed April 1, 2025); the 2023 report was read on silergy.com.
+
+**Fact records**
+
+100 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 70, 'unverifiable': 10}); primary sources: Silergy 2024/2023 annual reports, automotive BMS news, SY81104x/SY72001/SSL5235BTE/71M654x/SY2A55104/SY24696 datasheets, SY83088J/SY21566 product pages; first/smallest claims disputed.
+
+### Semtech — LoRa Chirp-Spread-Spectrum Radios and Analog Signal-Integrity Platform: SX1262/SX1302, Tri-Edge/FiberEdge TIAs and CopperEdge (founded 1960; FY2026 net sales $1.05 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Semtech Corporation, incorporated in Delaware in 1960 and headquartered in Camarillo, California (Nasdaq: SMTC), designs high-performance analog and mixed-signal semiconductors and advanced algorithms, plus wireless semiconductors, connectivity modules, gateways, routers and connected services for IoT. Fiscal 2026 (ended January 25, 2026) net sales were $1,049,975 thousand, up from $909,287 thousand in fiscal 2025, across three reportable segments: Signal Integrity $322,608 thousand, Analog Mixed Signal and Wireless $373,444 thousand, and IoT Systems and Connectivity $353,923 thousand; end markets were industrial 55 percent, infrastructure 30 percent and high-end consumer 15 percent. Two signature mechanisms anchor the entry: (1) LoRa, the proprietary chirp-spread-spectrum physical layer acquired with Cycleo in 2012, implemented in sub-GHz transceivers such as SX1261/2 (150-960MHz, SF5-SF12, sensitivity to -148dBm, +22dBm on SX1262) and in the SX1302 gateway baseband (8x8 packet detectors, sixteen 125kHz demodulators, single 32MHz clock); (2) analog signal integrity for optical and copper data-center links - ClearEdge NRZ and Tri-Edge PAM4 CDRs with integrated laser drivers and TIAs (GN2558/GN2559), FiberEdge 112GBd PAM4 TIAs and drivers for 200G-per-channel 1.6T modules (GN1832/GN1834/GN1836, GN1873/GN1878), and CopperEdge linear equalizers (GN8214, GN8224/GN8234) that extend active copper cables without a DSP retimer. Around them sit TVS protection (RClamp), sensing, power and wireless-charging parts, and the Sierra Wireless cellular IoT systems business acquired January 12, 2023 for about $1.2 billion enterprise value, whose cellular module business Semtech agreed on August 13, 2026 to sell to Compal Electronics for $62 million cash, closing expected in fiscal Q4 2027. Headcount was 1,920 full-time employees at January 25, 2026, 977 in R and D. Superlative and market-share claims are vendor claims, recorded disputed. Added: 2026-12-31.
+
+Why it matters: Semtech is two opposite answers to the same analog problem - how to move bits through a hostile physical channel when digital brute force is too power-hungry. At one extreme LoRa trades data rate for sensitivity inside a fixed channel bandwidth: spreading each symbol over 2^SF chips lets a receiver demodulate below the noise floor (typical demodulator SNR to -20dB at SF12) on a few milliamps, which created the LPWAN category and an ecosystem Semtech controls through proprietary silicon while LoRaWAN standardises the network layer above it. At the other extreme, Tri-Edge/FiberEdge/CopperEdge refuse the DSP retimer: analog CDR, TIA, laser-driver and linear-equalizer circuits process PAM4 at line rate, so latency stays sub-nanosecond to sub-100-picosecond class and module power falls versus DSP, at the cost of giving up digital equalisation headroom as lane rates climb from 56G to 112GBd and beyond. The same company therefore spans 18 bit/s LoRa links and 1.6T data-center modules, held together by scarce analog design talent, outsourced/fab-lite manufacturing and acquisitions (Gennum and Cycleo in 2012, Sierra Wireless in 2023, HieFo in 2026). The trades are visible too: LoRa is proprietary and duty-cycle/airtime limited, analog PAM4 must re-prove itself each lane-rate doubling, and the Sierra Wireless systems bet is being partially unwound with the Compal module sale.
+
+**Building blocks**
+
+- LoRa end-device transceiver (SX1261/2): Sub-GHz radio: LNA/PA, PLL, low-IF/zero-IF receiver, LoRa/LR-FHSS/(G)FSK modems, packet engine, data buffer, SPI/DIO control, DC-DC/LDO, crystal/TCXO reference.
+
+- LoRa gateway concentrator (SX1302 + SX1250): Digital baseband with 8x8 packet detectors and sixteen 125kHz demodulators plus wideband/FSK paths behind separate RF front ends; host packet forwarder.
+
+- Tri-Edge analog PAM4 CDR chipset: GN2558 CDR+VCSEL driver, GN2559 CDR+linear TIA, DML/EML variants; adaptive input equalisation, laser compensation, configurable output equalisation.
+
+- FiberEdge PMD dice: 112GBd PAM4 linear TIAs and EML/VCSEL drivers in pitch variants for 200G-per-channel 800G/1.6T modules, 400G-per-channel in development.
+
+- CopperEdge linear equalizers: GN8214 (4x112G) and GN8224/GN8234 (4x224G) analog redriver/equalizers for active copper cables and on-board traces, no DSP retiming.
+
+- Protection TVS arrays (RClamp): Low-capacitance silicon-avalanche clamps with flow-through routing; ESD/EOS/lightning protection that preserves high-speed signal integrity.
+
+- Sensing, power, video transport: Proximity/force sensing, regulators and wireless charging, broadcast and video-over-IP transport from the Gennum heritage.
+
+- IoT systems (Sierra Wireless): Cellular modules, gateways/routers and connected services; module business under $62M sale agreement to Compal, routers/services retained per release scope.
+
+**The piece that makes it special**
+
+The pieces that make it special are the two analog shortcuts. First, LoRa chirp spread spectrum: representing each bit by multiple chips and trading data rate for sensitivity in a fixed bandwidth lets Semtech silicon hear signals below the noise floor at milliamp receive currents, and because the modulation is proprietary, the ecosystem's radios and gateway concentrators are Semtech parts even though LoRaWAN above the PHY is an alliance standard. Second, analog signal conditioning at line rate: Tri-Edge CDRs monolithically integrate laser driver or TIA, FiberEdge TIAs/drivers sit at the photodiode/laser pitch, and CopperEdge equalizers never digitise the lane, so power and latency undercut DSP retimers - the vendor quantifies this as under 3.5W at 200G and 0.3ns-class latency for Tri-Edge and sub-100ps for CopperEdge, claims recorded disputed where they are comparisons rather than datasheet limits. Everything else - TVS, sensing, power, modules, cloud - either protects, supplies or composes those two front ends. Where Semtech does not publish internals (LoRa de-spreading DSP, CDR loop, TIA topology, per-part process nodes), this entry says so rather than inventing them.
+
+**The architecture**
+
+The architecture is a platform of analog front ends with digital control wrapped around them. In a LoRa node, host MCU commands over SPI configure the SX1262 modem (packet type, frequency, SF, bandwidth, coding rate, LDRO), payload sits in a data buffer, the modem spreads bits into chirp symbols with cyclic FEC, the PLL and integrated PA transmit a constant-envelope signal, and on receive a low-IF or zero-IF front end (double conversion up to 250kHz bandwidth, single conversion at 500kHz) feeds a digital baseband that de-spreads, checks header and payload CRC and raises DIO interrupts; DC-DC or LDO regulation, crystal/TCXO reference and CAD (channel activity detection) complete the low-power duty cycle. In a gateway the split inverts: SX1250-class front ends deliver IQ to the SX1302, whose detector array watches eight 125kHz channels across spreading factors and assigns sixteen demodulators plus high-bandwidth and FSK paths to packets, timestamping for the host packet forwarder. In an optical module, host PAM4 lanes enter a Tri-Edge CDR/driver chip that equalises, recovers clock, compensates the VCSEL/DML/EML and drives the laser, while the receive chip's linear TIA converts photodiode current to voltage for its CDR; FiberEdge splits those PMD functions into pitch-optimised TIA and driver dice for 200G-per-channel co-packaged/near-packaged layouts, and CopperEdge keeps the signal analog through a linear equalizer so the far-end DSP or switch SerDes still sees a usable eye over metres of copper. Protection, sensing and power parts guard and supply the interfaces; Sierra modules/routers and cloud services compose radios into managed IoT systems. Where internals are unpublished - LoRa DSP implementation, CDR loop design, TIA topology, process nodes per part - this entry says so.
+
+**How work flows through it**
+
+- Host configures the front end: SPI commands set LoRa SF/BW/CR or module lane settings; register/FSM control loads packet, frequency and power parameters.
+
+- Analog channel is conditioned: LoRa chirps spread energy over 2^SF chips; optical/copper lanes are equalised and amplified in continuous time without ADC/DSP retiming.
+
+- Clock and timing are recovered: LoRa preamble/header sync and CAD find packets below noise; PAM4 CDR PLLs lock to lane transitions, CopperEdge passes timing through.
+
+- Payload crosses the boundary: LoRa packet engine checks CRC into the data buffer; TIA/driver/equalizer deliver a PAM4 eye to laser, photodiode or far-end SerDes.
+
+- Gateway/system aggregates: SX1302 assigns demodulators across channels/SFs; modules, routers and cloud services manage fleets; protection clamps absorb transients.
+
+- Power state closes the loop: Sleep/CAD duty cycling (160nA cold sleep on SX1261/2) and analog-module power caps set battery life and rack density.
+
+**Inside the signature blocks (Level-2)**
+
+#### LoRa chirp-spread-spectrum chain (SX1261/2 node + SX1302 gateway)
+
+**Internal organisation:** Internal organisation, as published: SX1261/2 block diagram names RF front end (matching, LNA, PA), PLL, ADC/data conversion, LoRa protocol/modem engine, FSK modem, data buffer, SPI/DIO control, DC-DC/LDO and oscillator. Modem parameters are bandwidth (7.8-500kHz), spreading factor SF5-SF12 (32 to 4096 chips per symbol), cyclic FEC coding rate 4/5 to 4/8 and low-data-rate optimisation; receiver uses double conversion to low-IF then digital baseband up to 250kHz bandwidth and single conversion to zero-IF at 500kHz. Packet engine supports explicit header (payload length, coding rate, optional 16-bit payload CRC, header at 4/8 with own CRC) or implicit header, programmable preamble (default 12 symbols, 10 to 65535), CAD over 1/2/4/8/16 symbols and RSSI calibration. SX1302 gateway baseband is a separate digital chip: 8x8 channel packet detectors, 8 SF5-SF12 and 8 SF5-SF10 demodulators for 125kHz reception, one 125/250/500kHz demodulator, one (G)FSK demodulator, direct interface to SX1255/SX1257/SX1250 front ends, single 32MHz clock, 1.2V core and 3-3.6V host/RF domains, globally unique 64-bit serial, QFN68. De-spreading algorithm, FFT/correlator structure, AGC loop and queue depths are not published in sources read.
+
+**Trace:** Host calls SetPacketType then SetModulationParams (SF, BW, CR, LDRO) and loads payload into the data buffer over SPI. Spread and transmit: Each symbol is sent as a constant-envelope chirp sweeping the channel bandwidth, 2^SF chips per symbol; SF12/125kHz symbol time is 32.768ms by Rs=BW/2^SF, versus 1.024ms at SF7. Preamble and header sync: Receiver detects the programmable preamble, then explicit header at maximum FEC tells it payload length, coding rate and CRC presence. Demodulate below noise: Typical demodulator SNR runs -2.5dB at SF5 to -20dB at SF12; sensitivity reaches -137dBm at SF12/125kHz and -148dBm at SF12/10.4kHz in Rx boosted gain. Gateway fan-in: SX1302 detectors watch eight channels across SFs and collaborating demodulators (eight added for SF5/SF6, eight for SF7-SF12 traffic) hand packets to the host.
+
+**Bottleneck relieved / created:** Bottleneck relieved: link budget on a battery - spreading gain buys range and interference rejection (co-channel GMSK rejection up to 19dB claimed in datasheet) at 4.6mA LoRa 125kHz receive current (DC-DC) and 160nA cold sleep, so nodes live years and gateways hear kilometres. New bottleneck created: airtime and duty cycle - each SF step doubles symbol time for about 2.5dB sensitivity, so capacity, latency and regulatory duty cycle cap throughput at 0.018-62.5kb/s LoRa rates, and gateway demodulator count (sixteen) bounds simultaneous packets.
+
+**Governing numbers:** Governing numbers: 150-960MHz; SF5-SF12, 32-4096 chips/symbol; BW 7.8-500kHz; LoRa bit rate 0.018-62.5kb/s; FSK 0.6-500kb/s; sensitivity -124dBm SF7/125kHz, -137dBm SF12/125kHz, -148dBm SF12/10.4kHz (Rx boosted); TX +22dBm SX1262 at 118mA (868/915MHz), +15dBm SX1261; RX 4.6mA LoRa 125kHz DC-DC, 8.8mA LDO, 5.3mA Rx boosted; sleep 160nA cold, 600nA retained, 1.2uA with RC64k; supply 1.8-3.7V; 32MHz crystal/TCXO, about plus/minus 30ppm system accuracy expected for LoRaWAN; SX1302 sixteen demodulators, QFN68, -40 to +85C.
+
+**Sources:** Sources: SX1261/2 Datasheet Rev 2.2 (Dec 2024), SX1302 Datasheet Rev 1.2 (Oct 2020), AN1200.22 LoRa Modulation Basics Rev 2 (May 2015) via search text, FY2026 10-K.
+
+#### Analog signal-integrity chain (Tri-Edge CDR, FiberEdge TIA/driver, CopperEdge equalizer)
+
+**Internal organisation:** Internal organisation, as published: Tri-Edge is an analog PAM4 CDR platform (not DSP) building on ClearEdge NRZ; flagship GN2558 is a quad PAM4 CDR with integrated VCSEL driver and GN2559 a quad PAM4 CDR with integrated linear TIA, with GN2538/GN2539 dual versions and GN2555/GN2556 quad CDRs with DML/EML drivers. Published features are proprietary VCSEL/laser compensation, fully adaptive input equalisation, fast startup and configurable output equalisation on the receiver. FiberEdge splits the PMD: 112GBd PAM4 linear TIAs GN1832/GN1834/GN1834D/GN1836 at 500/750/750/250um pitch (GN1834D 2.5D mounting) and linear drivers GN1873 (EML) and GN1878 (VCSEL) for 200G-per-channel modules; 400G-per-channel solutions were in active development with samples to select customers in March 2025. CopperEdge GN8214 is a 4-channel 112G-per-channel PAM4 linear equalizer and GN8224/GN8234 are 4-channel 224G-per-channel cable equalizers for active copper and on-board use. Signal Integrity interfaces range 100Mbps to 1.6Tbps per the 10-K across Ethernet, InfiniBand, Fibre Channel, PON and SONET. CDR loop architecture, equalizer tap structure, TIA topology/noise, jitter budgets per part and process nodes are not published in sources read; Tri-Edge is described in secondary coverage as SiGe-based and the 10-K names Bipolar/CMOS/RF-CMOS/SiGe BiCMOS processes generally.
+
+**Trace:** Host 56G/112G PAM4 lane hits adaptive input equalisation; no ADC samples it and no DSP retimes it. CDR locks: Analog clock/data recovery tracks transitions and re-times the eye; vendor latency claim is 0.3ns class versus over 100ns for DSP in the white paper comparison. Laser is driven: Integrated VCSEL/DML/EML driver with compensation launches the optical lane; FiberEdge driver dice do the same at photodiode/laser pitch for 200G channels. Photodiode current becomes voltage: Linear TIA (GN2559 integrated, GN183x discrete) converts receiver current for the CDR/host SerDes with configurable output equalisation. Copper alternative: CopperEdge linear equalizer boosts high-frequency loss over up to 5m 800G or 3m 1.6T active copper (claimed) and passes timing through at sub-100ps claimed latency.
+
+**Bottleneck relieved / created:** Bottleneck relieved: module power, latency and cost at 200G/400G/800G/1.6T - monolithic CDR+driver/TIA removes chip-to-chip interfaces, vendor claims under 3.5W at 200G and under 7W at 400G versus about 10W DSP, and CopperEdge claims under 2W per cable end, 90 percent below DSP AECs. New bottleneck created: analog headroom - without DSP equalisation, reach, optics quality (25G-class VCSELs for Tri-Edge SR), temperature and lane-rate doublings eat margin, so each generation (56G to 112GBd to 400G-per-channel) must re-prove jitter, sensitivity and interoperability (IEEE/Open Eye MSA) in customer modules.
+
+**Governing numbers:** Governing numbers: Tri-Edge 4x56G PAM4 (GN2558/GN2559), 2x56G (GN2538/GN2539), reaches 100m multimode to 10km single-mode claimed, 200G-SR4 Open Eye MSA; white-paper typical power under 3.5W at 200G, under 7W at 400G, latency 0.3ns claimed; FiberEdge 112GBd PAM4, 200G per channel, pitches 250/500/750um; CopperEdge 4x112G and 4x224G, claimed reach 5m at 800G and 3m at 1.6T, under 2W per end, sub-100ps; segment interfaces 100Mbps-1.6Tbps (10-K). Per-part power, jitter and sensitivity datasheets were not in sources read.
+
+**Sources:** Sources: Tri-Edge white paper (Semtech), Tri-Edge production release Mar 10, 2020 via search text, FiberEdge 3.2T release Mar 31, 2025 (opened), CopperEdge release Apr 2, 2025 via search text, FY2026 10-K.
+
+**Down to the primitives (Level-3)**
+
+#### LoRa chain primitives
+
+Primitives are named from the published modem, packet engine and gateway organisation; parameters only where datasheets publish them, otherwise not published.
+
+- Chirp symbol generator / de-spreader: Spreads each symbol over 2^SF chips (32-4096 published); correlator/FFT structure and word widths not published.
+
+- Cyclic FEC encoder/decoder: Coding rates 4/5, 4/6, 4/7, 4/8 with overhead 1.25-2x published; polynomial and decoder structure not published.
+
+- Packet engine FSM + data buffer FIFO: Explicit/implicit header, preamble 10-65535 symbols, optional 16-bit payload CRC; buffer depth not stated in sources read.
+
+- PLL synthesizer + crystal/TCXO reference: 150-960MHz, frequency step about 0.95Hz main mode, 32MHz reference, phase noise -95dBc/Hz at 10kHz offset (868/915MHz) published.
+
+- LNA/PA and gain-step AGC: Rx boosted versus power-saving gain modes; +22dBm PA at 118mA; gain steps and NF not published in sources read.
+
+- ADC + digital down-conversion: Double conversion to low-IF then digital baseband to 250kHz BW, zero-IF at 500kHz; ADC resolution/rate not published.
+
+- CAD correlator + RSSI estimator: Channel activity scan over 1/2/4/8/16 symbols plus about half-symbol post-processing; thresholds via cadDetPeak/cadDetMin registers.
+
+- Gateway detector/demodulator array + arbiter: SX1302 8x8 detectors assign sixteen demodulators plus wideband/FSK paths; arbitration and packet queue depths not published.
+
+Note: SX1262 link budget 170dB maximum is a product-page figure (+22dBm to -148dBm arithmetic), recorded disputed as a marketing composite, not a single datasheet condition.
+
+#### Signal-integrity chain primitives
+
+Primitives are named from published CDR/TIA/driver/equalizer functions; parameters only where releases publish them, otherwise not published.
+
+- Continuous-time linear equalizer (CTLE): Adaptive input equalisation on Tri-Edge and CopperEdge lane conditioning; tap count/peaking range not published.
+
+- Analog CDR: phase detector + VCO/PLL: Re-times 56G PAM4 lanes without DSP; loop bandwidth, jitter tolerance/transfer per part not published in sources read.
+
+- Linear TIA (transimpedance amplifier): GN2559 integrated and GN183x 112GBd discrete TIAs convert photodiode current; gain, noise and bandwidth not published in sources read.
+
+- Laser driver with compensation: VCSEL/DML/EML drivers (GN2558/GN2555/GN2556, GN1873/GN1878) with proprietary compensation; modulation current range not published.
+
+- Output driver / configurable output equalisation: GN2559 configurable output EQ for electrical interface robustness; swing and EQ steps not published.
+
+- Copper linear redriver channel: GN8214 4x112G, GN8224/GN8234 4x224G; claimed sub-100ps latency and under 2W per cable end; per-channel power not published.
+
+- Adaptation/control FSM + registers: Fast startup and fully adaptive equalisation claimed; algorithm, convergence time and register map not published.
+
+- TVS clamp primitive (protection): RClamp silicon-avalanche clamp, 0.80pF max on RClamp0506T, flow-through routing; dynamic resistance per part in datasheets.
+
+Note: no queue/FIFO depth, SerDes FIFO or retimer buffer exists in the analog path by design; that absence is the latency claim, and its comparison basis is recorded disputed.
+
+**Down to the gates (Level-4)**
+
+#### LoRa chain gates
+
+Semtech publishes no gate-level structure for these parts; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific chip.
+
+- De-spreader correlator/FFT (textbook-standard): Multiplier array plus adder tree feeding magnitude comparators and a priority encoder for peak bin; transistor counts process-dependent, not published.
+
+- FEC codec (textbook-standard): LFSR shift registers of D flip-flops (about 20-28 transistors each in standard cells) with XOR gates (NAND/NOR composites) for cyclic coding.
+
+- Packet FSM + buffer FIFO (textbook-standard): State register plus next-state NAND/NOR logic; FIFO as SRAM/register array with pointer counters and full/empty comparators.
+
+- PLL (textbook-standard): Phase-frequency detector from DFFs and NAND reset logic, charge pump switches, VCO inverter/differential stages; divider counters from toggle DFFs.
+
+- PA/LNA (textbook-standard): Stacked/cascode transistor stages with bias mirrors; device sizes and process (RF-CMOS class) not published per part.
+
+- ADC (textbook-standard): Comparator array (differential pair plus latch) or SAR DAC with mux tree; architecture and resolution not published.
+
+- CAD/RSSI (textbook-standard): Accumulator adder tree, threshold comparators and counters clocked per symbol; thresholds programmable, gate structure not published.
+
+- Demodulator array arbiter (textbook-standard): Request/grant priority encoder and mux crossbar steering IQ streams to sixteen demodulators; SRAM banks are 6T cells with decoders and sense amps.
+
+Note: generic cell counts (NAND2 4 transistors, 6T SRAM, transmission-gate mux 2 transistors per leg) are textbook-standard labels, not Semtech chip facts.
+
+#### Signal-integrity chain gates
+
+Semtech publishes no gate-level structure for these parts; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific chip.
+
+- CTLE (textbook-standard): Differential pair with source degeneration RC and programmable load muxes; peaking set by capacitor/resistor banks switched by transmission gates.
+
+- CDR phase detector + VCO (textbook-standard): Alexander/Hogge detector from DFF samplers and XOR/AND gates, charge pump, ring/LC VCO inverter stages; loop design not published.
+
+- TIA (textbook-standard): Shunt-feedback inverter/common-gate input stage with feedback resistor and output buffer; SiGe HBT or CMOS device choice per part not published.
+
+- Laser driver (textbook-standard): Differential current-steering pair (emitter/source coupled) with bias DAC muxes; modulation/bias currents not published in sources read.
+
+- Output driver/EQ (textbook-standard): Segmented driver legs summed through mux-selected slices, each leg a transmission-gate-switched current source.
+
+- Copper equalizer channel (textbook-standard): Cascaded CTLE plus limiting/linear buffer stages; no sampler, FIFO or retimer gates in the signal path by design.
+
+- Adaptation FSM (textbook-standard): Counter/comparator loop adjusting DAC codes through register files; algorithm and state count not published.
+
+- TVS clamp (textbook-standard): Avalanche diode junctions plus steering diodes to rails; a device-physics clamp, not logic gates - decomposition stops at the junction.
+
+Note: analog primitives bottom out at transistor stages (differential pairs, current mirrors, cascodes), not NAND trees; counts are textbook-standard, not chip facts.
+
+**Key numbers**
+
+- Incorporated in Delaware in 1960; Camarillo, California; Nasdaq SMTC; 1,920 employees at Jan 25, 2026 (977 R and D)
+
+- FY2026 net sales $1,049,975 thousand (FY2025 $909,287 thousand); Signal Integrity $322,608k, Analog Mixed Signal and Wireless $373,444k, IoT Systems $353,923k
+
+- FY2026 end markets: industrial 55%, infrastructure 30%, high-end consumer 15%; China incl. Hong Kong 47% of net sales, U.S. 18%
+
+- 303 U.S. and 541 foreign granted patents (FY2026 10-K), expirations 2026-2044
+
+- SX1262: 150-960MHz, LoRa SF5-SF12, BW 7.8-500kHz, +22dBm PA, sensitivity -148dBm (SF12, 10.4kHz), RX 4.6mA LoRa 125kHz DC-DC, QFN24
+
+- SX1302 gateway baseband: 8x8 packet detectors, 8x SF5-SF12 + 8x SF5-SF10 demodulators, 125/250/500kHz + (G)FSK paths, 32MHz clock, QFN68
+
+- Tri-Edge GN2558/GN2559: quad 56G PAM4 CDR + VCSEL driver / + linear TIA for 200G/400G modules and AOCs, Open Eye MSA SR4
+
+- FiberEdge 200G/channel: GN1832/GN1834/GN1834D/GN1836 112GBd PAM4 linear TIAs (500/750/750/250um pitch), GN1873 EML and GN1878 VCSEL drivers
+
+- CopperEdge GN8214 4x112G PAM4 equalizer (800G ACC to 5m claimed); GN8224/GN8234 4x224G (1.6T to 3m claimed); under 2W per cable end claimed
+
+- RClamp0506T TVS: six 5V lines, 0.80pF max capacitance, IEC 61000-4-2 Level 4 (plus/minus 15kV air, 8kV contact), 3.3x1.3x0.4mm
+
+- Sierra Wireless acquired Jan 12, 2023, US$31/share, about $1.2B enterprise value; cellular module business sale to Compal agreed Aug 13, 2026 for $62M cash
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: proprietary chirp-spread-spectrum PHY with alliance-standard network layer above it; gateway concentrator that parallelises demodulation across channels and spreading factors; analog PAM4 CDR/TIA/driver integration instead of DSP retiming; linear copper equalization that extends reach while preserving far-end DSP; low-capacitance TVS that protects without loading the line. Limits and tradeoffs: LoRa airtime/duty-cycle caps throughput and SF5/SF6 break backward compatibility with SX1276 SF6; proprietary PHY means single-source silicon risk for the ecosystem; analog PAM4 margin shrinks each lane-rate doubling and depends on optics quality and customer module design; CopperEdge cannot retime or correct like a DSP AEC, so reach claims are channel-dependent; Sierra Wireless systems diluted the chip model and the module sale at $62M versus about $1.2B enterprise value paid for all of Sierra Wireless shows the write-down in strategy, though scopes differ. Lineage: discrete/protection heritage from 1960, Gennum signal integrity and Cycleo LoRa both acquired in 2012, ClearEdge NRZ to Tri-Edge PAM4 to FiberEdge/CopperEdge, SX1276 to SX1261/2 to SX1302/SX1303 gateways, Sierra Wireless cellular systems in 2023 and partial exit agreed 2026, HieFo foundries in 2026. One-line summary: Semtech sells analog front ends that hear below noise at 18 bit/s and condition PAM4 at 1.6T without digitising it.
+
+**Honesty / disputes**
+
+Honesty notes: FY2026 is the latest full fiscal year in the primary 10-K read live (ended January 25, 2026); later 2026 quarters and the Compal agreement are press-release/8-K facts, not full-year results. Founding is stated as incorporated in Delaware in 1960 in the 10-K; founder names and Newbury Park origin appear only in secondary sources and are recorded unverifiable. Cycleo and Gennum 2012 prices appear in secondary sources in this run and are disputed/unverifiable rather than verified. All leading, longest-range, lowest-power, first, market-share and comparison claims (Tri-Edge/CopperEdge power and latency versus DSP, 170dB link budget, LoRa leadership) are vendor claims recorded disputed. SX1262 receive-current headline 4.2mA (general description, FSK-class condition) versus 4.6mA LoRa 125kHz DC-DC table value is a condition difference, both recorded. Process nodes, LoRa DSP internals, CDR/TIA topology and gate structure are unpublished and recorded unverifiable.
+
+**Fact records**
+
+107 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 77, 'unverifiable': 10}); exact quotes from primary sources read live or via exact search-result text; disputed superlatives/comparisons and unverifiable unpublished internals recorded with quote null where no exact sentence was read.
+
+### MaxLinear — Broadband Gateway and PAM4 DSP Platform: Puma DOCSIS, AnyWAN/Wi-Fi 7, Keystone/Rushmore Optical DSPs (founded 2003; FY2025 net revenue $467.6 million)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+MaxLinear, Inc., incorporated in Delaware in September 2003 and headquartered in Carlsbad, California (Nasdaq: MXL), is a fabless provider of communications systems-on-chip for broadband, mobile and wireline infrastructure, data center, and industrial and multi-market applications, integrating RF, high-performance analog, mixed-signal, digital signal processing, security engines, data compression and networking layers, and power management. Fiscal 2025 (ended December 31, 2025) net revenue was $467,641 thousand, up from $360,528 thousand in fiscal 2024, by category: Broadband $204,423 thousand (44 percent), Connectivity $77,990 thousand (17 percent), Infrastructure $148,164 thousand (32 percent), and Industrial and multi-market $37,064 thousand (8 percent); net loss was about $136.7 million. Two signature mechanisms anchor the entry: (1) PAM4 DSP optical interconnect - Telluride MxL93515/16 100G single-lambda DSPs with integrated EA-EML driver, Keystone-family MxL9368x 800G DSPs (8x100G per wavelength, 106.25Gbps PAM4 per lane) and Rushmore-generation MxL91782 1.6T DSP in 4nm CMOS (8x200G, KP4/Hamming FEC, MLSE-Lite, under 65-77ns latency with FEC bypassed), with Washington TIAs, Annapurna 224G electrical retimers and Jeju module PMICs around them; (2) broadband gateway silicon - Puma DOCSIS cable platforms (Puma 8 DOCSIS 4.0, Puma 9 in 8nm supporting DOCSIS 3.1/3.1+/4.0 on one SoC with 5x OFDM channels and over 10Gbps downstream claimed), AnyWAN URX850/851 and MxL25641 universal gateway SoCs (quad-core, embedded 10G PON MAC, 2.5G Ethernet PHYs) and MxL31712 single-chip tri-band 4+4+4 Wi-Fi 7 MAC/PHY, on Full-Spectrum Capture cable front-end heritage (MxL267D, 24 downstream x 8 upstream over 1GHz). Around them sit MoCA/G.hn/Ethernet connectivity, MxL1600 quad-RF 5G transceivers with MaxLIN digital predistortion, Exar-heritage interface and power parts, and Panther storage accelerators. Headcount was 1,115 full-time employees at December 31, 2025, 786 in R and D. Superlative and market-share claims are vendor claims, recorded disputed. Added: 2026-12-31.
+
+Why it matters: MaxLinear is the analog/mixed-signal co-processing thesis applied at both ends of the network. The 10-K states it plainly: impairments introduced by analog systems such as power amplifiers and photonics devices are canceled using sophisticated digital signal processing algorithms, and broadband/RF front ends plus data converters in standard CMOS enable single-die integration of a complete DSP communication system. In a data-center optical module that means the DSP does not just retime PAM4 - transmit digital predistortion pre-cancels laser nonlinearity and package reflections, receive CTLE/FFE/DFE (and MLSE-Lite at 200G per lane) reopens an eye degraded by fiber, connectors and photonics, and an integrated high-swing driver removes a chip interface inside a fixed MSA form factor where heat removal is the binding constraint. In a home gateway the same trade runs in reverse: Full-Spectrum Capture digitizes the whole 1GHz cable spectrum and selects channels digitally, Puma integrates DOCSIS 3.1 through 4.0 so operators upgrade in field, and AnyWAN plus single-chip tri-band Wi-Fi 7 collapse WAN, routing, security and radios that used to be separate boards. The company was assembled by acquisition around that core - Entropic (MoCA) 2015, Exar (interface/power) 2017, Marvell G.hn 2017, Intel Home Gateway Platform Division (Puma/AnyWAN/Wi-Fi, formerly Lantiq) and NanoSemi (machine-learning linearization) 2020 - and nearly doubled again with the terminated Silicon Motion merger (agreed 2022, terminated July 26, 2023). The trades are visible: revenue fell from $1.12 billion in fiscal 2022 to $360.5 million in fiscal 2024 before recovering to $467.6 million, ten customers were about 65 percent of fiscal 2025 revenue, and each PAM4 lane-rate doubling (56G to 112G to 224G) must re-prove power and signal integrity against larger DSP rivals.
+
+**Building blocks**
+
+- PAM4 DSP SoCs (Telluride/Keystone/Rushmore): 100G MxL93515/16, 800G MxL9368x, 1.6T MxL91782: host/optical SerDes, Tx DPD/FIR, Rx CTLE/FFE/DFE/MLSE-Lite, FEC, integrated laser driver, embedded CPU.
+
+- Module companions (Washington/Annapurna/Jeju): 200G-per-lane TIAs, 224G AEC/on-board retimers in 8/16 lanes, multiphase COT PMIC for 1.6T DSP modules.
+
+- Puma DOCSIS platforms: Puma 8 DOCSIS 4.0 and Puma 9 8nm DOCSIS 3.1/3.1+/4.0 single SoC with OFDM/OFDMA front end, upstream PGA, Wi-Fi 8 foundation, DDR5.
+
+- AnyWAN gateway + Wi-Fi 7: URX850/851 quad-core SoCs with 10G PON MAC and 2.5G PHYs, MxL25641, MxL31712 tri-band 4+4+4 Wi-Fi 7 MAC/PHY single chip.
+
+- Wired connectivity (MoCA/G.hn/Ethernet): MxL3710 MoCA 2.5 coax SoC, G.hn powerline/coax, MxL862xx 2.5G switches with integrated PHYs, MxL86211C PHY.
+
+- Wireless infrastructure RF + DPD: MxL1500/1600 quad-RF direct-conversion transceivers, MaxLIN machine-learning DPD, MxL85110 mmWave modem SoC.
+
+- Industrial interface and power (Exar): UARTs, RS-485/422 transceivers, USB/PCIe bridges, data converters, PMICs/LDOs/power modules for industrial and multi-market.
+
+- Panther storage accelerators: Single-pass compression/dedup/encryption/data-protection/validation offload over PCIe Gen5 x16, scalable throughput.
+
+**The piece that makes it special**
+
+The pieces that make it special are the two directions of analog/digital co-processing. First, digital predistortion as a system lever: in optical DSPs the transmit DPD engine pre-cancels laser nonlinearity and package reflections so a cheaper, lower-bandwidth photonics device still closes a 100G/200G-per-lane link, and in 5G radios MaxLIN DPD linearizes a GaN power amplifier so it can run at about 50 percent efficiency while meeting emissions masks - in both cases computation substitutes for analog headroom, which is exactly the 10-K thesis that impairments introduced by analog systems are canceled using sophisticated DSP algorithms. Second, full-spectrum digitization plus platform integration in the gateway: FSC receivers capture the entire cable spectrum and select channels digitally, Puma 9 collapses three DOCSIS generations onto one 8nm SoC for in-field upgrade, and AnyWAN keeps one BSP across fiber, coax, DSL and fixed-wireless WANs with single-chip tri-band Wi-Fi 7 beside it. Everything else - TIAs, retimers, PMICs, MoCA, Ethernet, UARTs, Panther - either feeds, powers or composes those two front ends. Where MaxLinear does not publish internals (DSP tap counts, ADC/DAC resolution, adaptation algorithms, most per-part power), this entry says so rather than inventing them.
+
+**The architecture**
+
+The architecture is a platform of broadband analog front ends with DSP and embedded processors wrapped around them, sharing data converters, radio architectures and signal-processing algorithms across markets. In an optical module, host lanes enter the PAM4 DSP over C2M electrical channels (106.25Gbps per lane on MxL9368x; up to 40dB bump-to-bump loss claimed on MxL91782 host side), transmit FIR pre-emphasis and digital predistortion shape the waveform, reflection cancellation removes package echoes, and the integrated driver (1.8Vpp single-ended EA-EML on MxL93516; 1.5V single-ended and over 3.0Vpp differential on MxL91782) launches the laser; on receive, a TIA converts photodiode current, then CTLE, multi-tap FFE and DFE - or MLSE-Lite sequence detection at 200G per lane - recover symbols, KP4 and optional concatenated Hamming FEC terminate in the DSP, and an embedded CPU runs real-time control, BER/SNR monitoring and SPI/I2C management to the module MCU. Gearbox, reverse-gearbox and crossbar modes (Keystone) map host lane counts to optical lane counts. In a gateway, the cable, fiber or DSL front end digitizes wide spectrum (FSC over 44-1006MHz on MxL267D; OFDM/OFDMA channels on Puma), the DOCSIS or PON MAC and packet accelerator route at line rate, quad application cores run the gateway stack, hardware security (secure enclave, OTP, TRNG, IPsec/MACsec at 10Gbps on AnyWAN) terminates tunnels, and Wi-Fi/MoCA/G.hn/Ethernet transceivers distribute inside the home under one BSP across WAN types. In a 5G radio, MxL1600 direct-conversion transceivers digitize up to 400MHz per receiver, feedback receivers observe the power amplifier, and MaxLIN DPD pre-distorts the transmit waveform so a GaN PA can run near 50 percent efficiency while meeting emissions masks. Where internals are unpublished - DSP tap counts, ADC resolution, equalizer adaptation, per-part power for most DSPs - this entry says so.
+
+**How work flows through it**
+
+- Host or line signal arrives: Switch ASIC lanes, cable/fiber spectrum, antenna RF or PCIe storage traffic enter a broadband analog front end.
+
+- Analog channel is digitized wide: Data converters capture wide spectrum (full cable band, 400MHz radio channels, 106/212Gbaud PAM4 lanes) before selection.
+
+- DSP cancels impairments: DPD pre-distorts transmit waveforms; CTLE/FFE/DFE/MLSE-Lite, channelization and FEC recover receive symbols.
+
+- Embedded processors control: Embedded CPU/microcontroller subsystems run calibration, adaptation, packet/protocol stacks and management interfaces.
+
+- Payload crosses to the next medium: Integrated laser driver, Wi-Fi/MoCA/Ethernet PHYs, JESD204 to baseband, or PCIe DMA deliver the cleaned signal.
+
+- Power and thermal close the loop: Module form-factor heat, gateway idle power and radio PA efficiency set how much DSP each generation can afford.
+
+**Inside the signature blocks (Level-2)**
+
+#### PAM4 DSP chain (Telluride MxL93516 to Keystone MxL9368x to Rushmore MxL91782)
+
+**Internal organisation:** Internal organisation, as published: each generation is a retimed PAM4 DSP SoC with host-side and line-side SerDes, transmit equalization (pre-emphasis/Tx FIR, digital predistortion, reflection cancellation), receive equalization (CTLE, multi-tap FFE, DFE; MLSE-Lite detector on MxL91782), integrated laser driver, embedded CPU for real-time control, and SPI/I2C management (MxL9368x adds SPI master for flash and I2C master for direct TIA control, integrated crystal oscillator, BER monitoring and per-receiver SNR/histogram reporting). Telluride MxL93515/16: 100G over a single wavelength, four 25G NRZ or two 50G PAM4 host paths, 14dB electrical channel loss supported, 500m DR / 2km FR / 10km LR optics, MxL93516 single-ended EA-EML driver 1.8Vpp, MxL93515 differential output, 7mm x 8.5mm FCFBGA. Keystone MxL9368x: 800G, eight 106.25Gbps PAM4 host and optical lanes, DR8/2xFR4/2xLR4/2xVR4/SR4 reach profiles, QSFP-DD800/OSFP, integrated TOSA drivers with differential and single-ended options for SiPh and EML; Keystone family described in 2026 coverage as 5nm CMOS 100G-per-lane, with gearbox/reverse-gearbox/crossbar and legacy-rate support. Rushmore MxL91782: 1.6T, eight 200G lanes plus 100G/50G legacy rates, 4nm CMOS known-good die 8.0mm x 6.0mm at 150um bump pitch, host channel up to 40dB bump-to-bump loss, KP4 and optional concatenated Hamming FEC termination/monitoring, 1.5V single-ended and over 3.0Vpp differential driver output, dual-die 16-lane option. Rushmore family is built in Samsung technology per the OFC 2026 release (first major high-speed DSP built entirely in Samsung technology, vendor claim). ADC/DAC resolution, FFE/DFE tap counts, DPD model structure and per-part power are not published in sources read.
+
+**Trace:** Switch ASIC drives 106.25Gbps PAM4 (MxL9368x) or up to 212.5-226.875Gbps (MxL91782) over a lossy C2M channel into the DSP receiver. Receive equalization: CTLE boosts high frequencies, multi-tap FFE and DFE cancel inter-symbol interference, reflection cancellation removes package echoes; MLSE-Lite sequence detection resolves remaining ambiguity at 200G per lane. FEC and gearbox: KP4 (and optional Hamming) FEC terminates/monitors in the DSP; gearbox/crossbar maps host lane counts and legacy 50G/100G rates to optical lanes. Transmit predistortion: Tx FIR pre-emphasis plus DPD pre-inverts laser nonlinearity and bandwidth limits before the DAC/driver, so the optical eye opens at the far end. Laser launch and management: Integrated driver launches EML/SiPh optics; embedded CPU adapts coefficients, reports BER/SNR histograms and talks SPI/I2C to the module MCU and TIA.
+
+**Bottleneck relieved / created:** Bottleneck relieved: photonics and channel impairments inside a fixed module form factor - DPD/FFE/DFE/MLSE let 100G and 200G single-lambda optics close DR/FR/LR links over lossy host channels (14dB electrical on Telluride, 40dB bump-to-bump claimed on MxL91782) without waiting for better lasers, and integrated drivers remove a chip interface. New bottleneck created: DSP power and latency in the pluggable thermal envelope - retiming costs watts and tens of nanoseconds (MxL91782 latency under 65-77ns with FEC bypassed, published), so each lane-rate doubling must fit sub-25W 1.6T module budgets (vendor claim) and compete with linear/LPO architectures that skip the DSP.
+
+**Governing numbers:** Governing numbers: Telluride 100G/lambda, 56Gbaud optics, host 4x25G NRZ or 2x50G PAM4, 14dB channel loss, driver 1.8Vpp SE (MxL93516) / 800mVpp differential (MxL93515, release figure; product brief says 0.7V class), 7x8.5mm package, sub-3.5W 100G module claimed. Keystone MxL9368x 800G, 8x106.25Gbps, 12mm-class package (page table 12x13mm, text 12mm x 12mm - recorded disputed), QSFP-DD800/OSFP. MxL91782 1.6T, 8x200G, bit rates 53.125-56.25G / 106.25-112.5G / 212.5-226.875G, 40dB host loss, latency under 65-77ns FEC bypassed, die 8.0x6.0mm, 150um bump pitch, 4nm CMOS. Washington TIA about 750mW for four 200G lanes (secondary report); Jeju PMIC up to 95 percent peak efficiency and up to 0.5W saving claimed, sampling February 2027.
+
+**Sources:** Sources: MxL93515/16 Product Brief Jan 20, 2020 and Telluride releases 2019-2020 via search text; MxL93682 product page and MxL91782 product page opened live; Rushmore OFC 2026 release, Annapurna and Jeju releases via search text; FY2025 10-K opened live.
+
+#### Broadband gateway chain (Puma DOCSIS + AnyWAN URX851 + MxL31712 Wi-Fi 7, FSC heritage)
+
+**Internal organisation:** Internal organisation, as published: the cable front end descends from Full-Spectrum Capture receivers - MxL267D captures the full 1GHz cable bandwidth (44-1006MHz without external SAW filters), delivers 24 downstream channels of digitized I/Q through two SerDes interfaces at up to 5.4Gbps each, accepts digitized upstream and outputs 5-85MHz analog upstream to an external PGA, 1.78W, QFN48 7x7mm, I2C control. Puma platforms integrate the DOCSIS modem/gateway: Puma 8 DOCSIS 4.0 demonstrated over 9Gbps with ESD/FDD and 5x OFDM channels, ultra-high-split upstream PGA to 7Gbps over 6x OFDMA in 108-684MHz plus 1x OFDMA in 5-85MHz; Puma 9 (announced September 2026) integrates DOCSIS 3.1/3.1+/4.0 on a single 8nm SoC, 5x OFDM downstream over 10Gbps, 12Gbps in D3.1+ mode claimed, Wi-Fi 8 foundation, DDR5 support, post-quantum cryptography readiness. AnyWAN URX850/851 are quad-core (x86 cores per flyer) gateway SoCs with embedded 10G PON MAC (URX851), four 2.5G Ethernet PHYs and configurable high-speed I/Os, packet accelerators, secure enclave separated by network-on-chip architecture, OTP storage, secure boot, TRNG, IPsec termination and MACsec at 10Gbps line rate, one BSP for OpenWrt/Yocto/prplOS/RDK-B; MxL25641 is the two-core PON variant. MxL31712 integrates tri-band 4+4+4 Wi-Fi 7 MAC plus RF in a single chip; the URX851 + MxL31712 XGS-PON reference platform was claimed at 5.7W idle and 7.4-9W typical. CPU core type/clock for Puma, OFDM FFT sizes, packet-buffer depths and Wi-Fi baseband internals are not published in sources read.
+
+**Trace:** Cable front end digitizes the full downstream band (FSC 44-1006MHz heritage; OFDM channels on Puma) or the PON/DSL line terminates in the AnyWAN SoC. Channels are selected and demodulated: Digital channelization picks QAM/OFDM channels anywhere in band; DOCSIS/PON MAC, FEC and packet accelerator extract IP packets at line rate. Gateway processing: Quad application cores plus packet/security accelerators route, NAT, encrypt (IPsec/MACsec 10Gbps on AnyWAN) and run voice/management stacks. In-home distribution: MxL31712 tri-band Wi-Fi 7 (4+4+4), MoCA 2.5, G.hn and 2.5G Ethernet PHYs/switches fan traffic to clients with multi-link operation across bands. Upstream closes the loop: OFDMA upstream (to 684MHz ultra-high split on Puma 8 PGA) or PON burst upstream returns traffic; power domains scale voltage/clock with load.
+
+**Bottleneck relieved / created:** Bottleneck relieved: operator upgrade economics and gateway integration - one SoC spanning DOCSIS 3.1 to 4.0 (Puma 9) or any WAN medium (AnyWAN) avoids forklift CPE replacement and requalification, full-spectrum capture removes banks of narrowband tuners, and single-chip tri-band Wi-Fi 7 cuts board complexity and idle power. New bottleneck created: gateway power/thermal and software complexity - multi-gigabit DOCSIS plus Wi-Fi 7/8 in a sealed CPE box, DDR5 and post-quantum security headroom, and dependence on operator qualification cycles; vendor cost claims (up to 50 percent CPE cost reduction) are unproven in sources read.
+
+**Governing numbers:** Governing numbers: MxL267D 24x8 channels, 44-1006MHz, 2x SerDes to 5.4Gbps, upstream 5-85MHz, 1.78W, QFN48 7x7mm, supplies 3.3/1.8/1.1V. Puma 8 over 9Gbps downstream demo (5x OFDM ESD/FDD), upstream PGA to 7Gbps (6x OFDMA 108-684MHz + 1x 5-85MHz), platform speeds exceeding 10Gbps down / 6Gbps up claimed. Puma 9 8nm, 5x OFDM, over 10Gbps downstream, 12Gbps D3.1+ claimed. AnyWAN URX851 quad-core, 10G PON MAC, 4x 2.5GE PHYs, IPsec/MACsec 10Gbps; MxL31712 4+4+4 tri-band; reference platform 5.7W idle, 7.4-9W typical claimed. MxL3710 MoCA 400-1675MHz, 2.5Gbps / 3Gbps enhancement, QFN68.
+
+**Sources:** Sources: MxL267D product page and FSC release via search text; Puma 8 CES 2024 and Puma 9 September 2026 releases via search text; AnyWAN flyer and Wi-Fi 7 XGS-PON power release via search text; MxL3710 product page via search text; FY2025 10-K opened live.
+
+**Down to the primitives (Level-3)**
+
+#### PAM4 DSP primitives
+
+Primitives are named from published DSP functions; parameters only where product pages/briefs publish them, otherwise not published.
+
+- SerDes CDR + CTLE front end: Recovers 106.25/212.5Gbps-class PAM4 lanes over 14dB (Telluride) to 40dB bump-to-bump (MxL91782) channels; CDR loop and CTLE peaking not published.
+
+- ADC/DAC data converters: Digitize receive lanes and synthesize predistorted transmit waveforms; resolution and sample rate not published in sources read.
+
+- FFE/DFE equalizer FIRs: Multi-tap FFE and DFE cancel ISI on receive; tap counts and coefficient widths not published.
+
+- MLSE-Lite sequence detector: MxL91782 low-power sequence detection at 200G per lane; state count and traceback depth not published.
+
+- DPD predistortion engine + Tx FIR: Pre-inverts laser nonlinearity, bandwidth limits and reflections; model structure (LUT/polynomial/ML) not published for optical DPD.
+
+- FEC codec (KP4 + Hamming): MxL91782 terminates/monitors KP4 and optional concatenated Hamming FEC; interleaver/queue depths not published.
+
+- Gearbox/crossbar lane mapper: Keystone gearbox, reverse-gearbox and crossbar map host to optical lane counts and legacy rates; FIFO depths not published.
+
+- Embedded CPU + adaptation FSMs: Real-time control, calibration, BER/SNR histogram reporting, SPI/I2C management; core type and firmware structure not published.
+
+Note: latency under 65-77ns (MxL91782, FEC bypassed) is the only published pipeline-depth proxy; no FIFO or buffer depth is published for any generation in sources read.
+
+#### Broadband gateway primitives
+
+Primitives are named from published front-end, MAC and Wi-Fi organisation; parameters only where releases/pages publish them, otherwise not published.
+
+- Full-spectrum capture ADC + digital channelizer: MxL267D digitizes 44-1006MHz and selects 24 downstream channels digitally; ADC resolution/rate and channelizer structure not published.
+
+- OFDM/OFDMA modem FFT engines: Puma 5x OFDM downstream, 6+1x OFDMA upstream bands published; FFT sizes and subcarrier counts not published in sources read.
+
+- DOCSIS/PON MAC + packet accelerator: Line-rate routing including 64-byte packets claimed for AnyWAN; queue depths, table sizes and scheduler not published.
+
+- Application CPU cluster + memory controller: AnyWAN quad-core (x86 per flyer), Puma 9 DDR5 support; core clocks, cache sizes and NoC widths not published.
+
+- Security engine (enclave, OTP, TRNG, ciphers): AnyWAN secure enclave separated by NoC, secure boot, IPsec/MACsec at 10Gbps; cipher modes and key storage details not published.
+
+- Wi-Fi MAC/PHY baseband (MxL31712): Tri-band 4+4+4 MAC+RF single chip with multi-link operation; FFT sizes, LDPC structure and RF architecture not published.
+
+- Ethernet PHY/switch fabric (MxL862xx): Eight integrated 2.5G PHYs, two 10G SerDes, 80Gbps unblocked switching, VLAN/QoS/ACL; buffer memory and table sizes not published.
+
+- Upstream PGA + power-domain controllers: Puma 8 ultra-high-split PGA to 684MHz; Wi-Fi platform dynamic voltage/clock scaling across numerous power domains; gain steps not published.
+
+Note: gateway throughput figures are platform/demo claims (over 9Gbps Puma 8 demo, 12Gbps Puma 9 D3.1+); no packet-buffer or queue depth is published to audit them.
+
+**Down to the gates (Level-4)**
+
+#### PAM4 DSP gates
+
+MaxLinear publishes no gate-level structure for these parts; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific chip. Analog/RF/SerDes PHY circuits are not gate-decomposed.
+
+- FFE/DFE FIR (textbook-standard): Multiplier array plus adder tree of full adders (two half adders: XOR/AND/OR gates), coefficient registers of D flip-flops (about 20-28 transistors each in standard cells).
+
+- MLSE detector (textbook-standard): Branch-metric adders/comparators feeding add-compare-select units and survivor-memory SRAM (6T cells) with traceback muxes.
+
+- FEC codec (textbook-standard): LFSR shift registers of DFFs with XOR gates for RS/KP4 syndrome and Hamming parity; decoder as comparator/adder trees.
+
+- Gearbox FIFO (textbook-standard): SRAM/register array with write/read pointer counters and full/empty comparators, Gray-code synchronizers across clock domains.
+
+- Crossbar switch (textbook-standard): Mux tree per output (transmission-gate muxes, 2 transistors per input leg) with arbiter FSMs and priority encoders.
+
+- Embedded CPU (textbook-standard): Pipeline registers, ALU adder trees, barrel shifters, register-file SRAM banks and cache tag comparators; core not identified by vendor.
+
+- Adaptation control FSM (textbook-standard): State register plus next-state NAND/NOR logic driving coefficient-update adders and sign comparators (LMS-class update, generic).
+
+- Laser driver output stage (textbook-standard): Stacked/cascode transistor current-steering stages with bias mirrors; device sizes and process specifics not published per part.
+
+Note: SerDes analog front end, CTLE, CDR PLL and TIA are analog circuits; gate decomposition stops at the digital DSP boundary, as labelled.
+
+#### Broadband gateway gates
+
+MaxLinear publishes no gate-level structure for these parts; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific chip. RF/analog front ends are not gate-decomposed.
+
+- Digital channelizer (textbook-standard): Polyphase FIR multiplier/adder trees with coefficient SRAM and decimation counters; structure not published by vendor.
+
+- OFDM FFT engine (textbook-standard): Butterfly units of complex multipliers and add/subtract pairs, twiddle-factor ROM/SRAM, bit-reversal address counters.
+
+- Packet accelerator queues (textbook-standard): Descriptor FIFO rings in SRAM with head/tail pointer counters, credit counters and priority-encoder arbitration.
+
+- CPU cluster caches (textbook-standard): SRAM banks of 6T cells with row decoders, column muxes, sense amplifiers and CAM tag arrays with XOR matchlines.
+
+- Security cipher engine (textbook-standard): AES-class S-box mux/LUT networks and MixColumns XOR trees, SHA adder/compressor trees; modes not published by vendor.
+
+- Wi-Fi LDPC/baseband (textbook-standard): Check-node min-sum comparators and variable-node adder trees with message SRAM; code parameters not published by vendor.
+
+- Ethernet switch fabric (textbook-standard): Shared-buffer SRAM, crossbar mux trees, MAC table CAM/TCAM lookups with priority encoders for VLAN/QoS classification.
+
+- Power/clock controllers (textbook-standard): FSM controllers with counter-based clock dividers (toggle DFF chains), level shifters and isolation gates between power domains.
+
+Note: cable/PON/Wi-Fi analog front ends, PLLs and data converters are analog/mixed-signal; gate decomposition covers only the digital baseband and SoC logic, as labelled.
+
+**Key numbers**
+
+- Incorporated in Delaware September 2003; Carlsbad, California; Nasdaq MXL; 1,115 employees at Dec 31, 2025 (786 R and D)
+
+- FY2025 net revenue $467,641 thousand (FY2024 $360,528 thousand); Broadband $204,423k, Connectivity $77,990k, Infrastructure $148,164k, Industrial $37,064k
+
+- FY2025 gross profit 57% of net revenue; R and D $208,599 thousand (45% of revenue); net loss about $136.7 million
+
+- Over one thousand issued U.S. patents plus foreign patents (FY2025 10-K); fabless, TSMC/UMC foundries, nodes 0.25um to 4nm
+
+- MxL93516 Telluride: 100G single-lambda PAM4 DSP, integrated EA-EML driver 1.8Vpp SE, 7mm x 8.5mm, sub-3.5W module claimed
+
+- MxL9368x Keystone: 800G, 8x106.25Gbps PAM4 host and optical, DR8/2xFR4/2xLR4, QSFP-DD800/OSFP, integrated TOSA drivers
+
+- MxL91782 Rushmore generation: 1.6T, 8x200G PAM4, 4nm CMOS, KP4/Hamming FEC, MLSE-Lite, latency under 65-77ns FEC bypassed, 8x6mm die
+
+- Puma 9: 8nm DOCSIS 3.1/3.1+/4.0 single SoC, 5x OFDM, over 10Gbps downstream and 12Gbps D3.1+ claimed, Wi-Fi 8/DDR5/PQC readiness
+
+- AnyWAN URX851: quad-core, embedded 10G PON MAC, 4x 2.5GE PHYs; MxL31712 tri-band 4+4+4 Wi-Fi 7 single chip; platform idle 5.7W claimed
+
+- MxL1600 quad-RF: 4Tx/4Rx + up to 2 feedback Rx, 380-6000MHz, 400MHz Rx / 850MHz Tx-FBRX bandwidth, JESD204B/C to 32Gbps lanes
+
+- MxL3710 MoCA 2.5: 400-1675MHz, 2.5Gbps (3Gbps enhancement), QFN68 8x8; MxL86282 switch: eight 2.5G PHYs, 80Gbps switching
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: analog/digital co-processing as a company thesis (DPD cancels photonics and PA impairments; FSC digitizes whole spectrum and selects digitally); integrated-driver PAM4 DSPs that remove module interfaces (Telluride EA-EML driver, Keystone TOSA drivers, Rushmore high-swing output); one-SoC generational bridging for operators (Puma 9 DOCSIS 3.1/3.1+/4.0, AnyWAN one BSP any WAN); acquisition-assembled platform (Entropic MoCA, Exar interface/power, Marvell G.hn, Intel Home Gateway, NanoSemi linearization). Limits and tradeoffs: fiscal 2025 revenue $467.6 million is well below the fiscal 2022 peak near $1.12 billion (secondary series) with a $136.7 million net loss; ten customers about 65 percent of revenue and 82 percent shipped to Asia concentrate risk; PAM4 DSP power/latency must be re-proven each lane doubling against Broadcom/Marvell-class rivals and linear-optics alternatives; gateway silicon depends on operator capex cycles and standards transitions (DOCSIS 4.0, Wi-Fi 8) outside MaxLinear control; the terminated Silicon Motion merger left litigation/arbitration overhang described in filings and coverage. Lineage: founded 2003 as CMOS RF tuner maker (MxL5003 single-chip DTTV tuner), IPO 2010, Entropic 2015, Broadcom wireless backhaul and Microsemi backhaul assets 2016 (secondary), Exar and Marvell G.hn 2017, Intel Home Gateway Platform Division (formerly Lantiq) and NanoSemi 2020, Silicon Motion merger agreed 2022 and terminated July 26, 2023; Telluride (2018-2020) to Keystone 800G to Rushmore 1.6T to Big Sky 400G-per-lane 3.2T named in 2026 coverage. One-line summary: MaxLinear sells computation as a substitute for analog headroom - DPD and DSP reopen optical and RF links, full-spectrum capture and platform SoCs collapse the home gateway - assembled by acquisition around CMOS mixed-signal design.
+
+**Honesty / disputes**
+
+Honesty notes: FY2025 (ended December 31, 2025) is the latest full fiscal year in the primary 10-K read live, so the title and year anchor use FY2025; 2026 product announcements (Puma 9, Rushmore OFC showcase, Annapurna, Jeju) and 2026 quarterly revenue are press-release/coverage facts, not full-year results. MxL9368x package is 12x13mm in the product-page table and 12mm x 12mm in its text - recorded disputed, not resolved. MxL93515 differential swing is 0.7V class in the product brief and 800mVpp in releases - recorded disputed. Keystone 5nm and Rushmore Samsung-process details come from coverage/releases, not a datasheet read live. Superlatives (world first, industry leading, lowest power, first and only) and comparisons (50 percent CPE cost, 50 percent lower radio power, Jeju 95 percent efficiency) are vendor claims recorded disputed. Where internals are unpublished - DSP taps, converter resolution, queue depths, gate structure - the entry says so; Level-4 constructions are textbook-standard, and analog/RF/SerDes PHY blocks are not gate-decomposed.
+
+**Fact records**
+
+104 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 72, 'unverifiable': 12}); exact quotes where verified; superlatives disputed; unverifiable quotes null.
+
+### Imagination Technologies — PowerVR TBDR GPU and AI IP Platform: IMG A/B/C/D/E-Series, Photon Ray Tracing, Series4 NNA (founded 1985; E-Series announced 2025)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Imagination Technologies Group Limited, headquartered in Kings Langley, England, is a British semiconductor IP licensor founded in 1985 as VideoLogic by Tony Maclaren, renamed Imagination Technologies in 1999 as it refocused on IP licensing, listed in London in 1994 and taken private by Canyon Bridge Capital Partners in November 2017 for about 550 million pounds (182 pence per share). It licenses processor IP rather than selling chips: PowerVR tile-based deferred rendering (TBDR) GPUs are the core, from Rogue Series8XE/9XE/9XEP through IMG A-Series (2019, 1 PPC to 2 TFLOPS), B-Series multi-core (2020, BXE/BXM/BXT/BXS, flagship quad-core 6 TFLOPS), CXT with Photon ray tracing (2021), D-Series (DXT/DXTP mobile, DXS automotive ASIL-B, DXD desktop DirectX) and E-Series announced 8 May 2025 (2 to 200 TOPS INT8/FP8, Neural Cores inside the shading clusters, Burst Processors, first IP autumn 2025, first silicon expected by end of 2026). Two signature mechanisms anchor the entry: (1) the PowerVR TBDR pipeline - vertex shading and tiling into a parameter buffer, Image Synthesis Processor hidden-surface removal per 32x32 tile, then Unified Shading Clusters shade only visible fragments on-chip, extended by the Photon Ray Acceleration Cluster (Ray Store, Ray Task Scheduler, Coherency Gatherer) for Level 4 RTLS ray tracing; (2) the IMG Series4 neural network accelerator - multi-core convolution engines at 12.5 TOPS per core under one watt claimed, Tensor Tiling for bandwidth, and Reduced Operation Set Computing (five configurable module types recombined by the compiler), since shelved as a standalone NPU in 2024 in favour of AI inside the GPU. Around them sit Ensigma connectivity heritage (Wi-Fi IP sold to Nordic Semiconductor in 2020), Catapult RISC-V CPUs (launched 2021, standalone CPU line exited at the start of 2025), MIPS ownership 2013-2017, HyperLane virtualisation and PVRIC/IMGIC framebuffer compression. Apple used PowerVR in iPhone from 2007 to 2017, announced in 2017 it would stop using Imagination IP, and signed a new multi-year licence in January 2020; secondary reports put 2025 revenue at $65.1 million, down 39.7 percent, with material-uncertainty going-concern language - recorded disputed, no primary accounts read. Added: 2026-12-31.
+
+Why it matters: Imagination is the proof that rendering order is an architecture choice. Immediate-mode GPUs shade fragments as triangles arrive and pay overdraw and framebuffer bandwidth; PowerVR instead captures the whole scene geometry first, bins it into tiles in a parameter buffer, resolves hidden surfaces in the ISP before any fragment shading, and shades only the visible surface of each 32x32 tile on-chip. That one inversion - defer shading until visibility is known - is why a small British IP house powered the Sega Dreamcast, a decade of iPhones (2007-2017) and billions of embedded SoCs, and why its patents remained valuable enough for Apple to sign a new multi-year licence in 2020 after publicly designing Imagination out in 2017. The same defer-and-gather instinct recurs in Photon ray tracing (coherency gathering batches rays so divergent BVH traversal becomes coherent work for the RAC) and in Series4 Tensor Tiling (split tensors into tiles so inference reuses on-chip data instead of streaming from DRAM). The business arc is the cautionary half: dependence on Apple, the 2017 sale to China-backed Canyon Bridge for about 550 million pounds, MIPS bought and sold, Ensigma Wi-Fi sold to Nordic, Catapult RISC-V and standalone NNA both exited (2025 and 2024) to refocus on GPU-plus-AI, a $100 million Fortress convertible loan in July 2024, an abandoned 2025 sale process and secondary reports of 2025 revenue down 39.7 percent to $65.1 million with going-concern uncertainty. E-Series is the bet that the GPU, with matrix acceleration inside the shading clusters, absorbs the NPU rather than competing with it.
+
+**Building blocks**
+
+- TBDR GPU cores (Rogue to E-Series): Series8XE/9XE/9XEP, A/B/C/D/E-Series licensable GPU IP scaling 1 PPC to multi-core 6-9 TFLOPS class, Vulkan/OpenGL ES/OpenCL, AXI/ACE-Lite.
+
+- Tiler + parameter buffer + ISP: Vertex data master and tiler bin transformed geometry into per-tile parameter-buffer lists; ISP hidden-surface removal resolves visibility per 32x32 tile before shading.
+
+- Unified Shading Clusters (USC): Programmable shading/compute clusters: Rogue 16 pipelines/USC, A-Series 128-wide ALU, DXT +50 percent ALU/TPU per SPU, E-Series matrix accelerator in-USC.
+
+- Photon Ray Acceleration Cluster: Ray Store, Ray Task Scheduler, Packet Coherency Gatherer and BVH tester units; Level 4 RTLS, scalable half to quad RAC in DXT.
+
+- IMG Series4 NNA: Multi-core neural accelerator: convolution engines plus pooling/normalisation/elementwise/activation modules, Tensor Tiling, ROSC compilation; shelved 2024.
+
+- CPU IP (MIPS, Catapult RISC-V): MIPS owned 2013-2017; Catapult RISC-V microcontroller/real-time/application/automotive families 2021-2025; RISC-V firmware processor remains in GPUs.
+
+- Ensigma connectivity heritage: Wi-Fi/Bluetooth/802.15.4/GNSS RPU IP, iEW200/iEW400, 802.11ac 2x2 baseband+RF; Wi-Fi operations sold to Nordic Semiconductor in 2020.
+
+- Platform IP (HyperLane, compression, safety): HyperLane virtualisation, PVRIC/IMGIC framebuffer compression, Distributed Safety Mechanisms/Safety Pairs for ASIL-B, SDK and drivers.
+
+**The piece that makes it special**
+
+The piece that makes it special is deferred visibility: PowerVR refuses to shade a fragment until the ISP has proven it is the topmost surface in its tile. Geometry is captured for the whole scene, binned into tiles, and hidden-surface removal runs as a fixed-function depth/coverage solve before the USC ever sees a pixel, so opaque overdraw costs parameter-buffer bandwidth instead of shader ALU, texture fetches and framebuffer traffic, and the tile colour/depth state never leaves the chip until finished. Photon applies the same principle to rays - gather coherent rays first, traverse in dedicated hardware, shade only resolved hits - and Series4 Tensor Tiling applies it to inference data movement. Everything else (USC width, multi-core scaling, compression, virtualisation) is in service of that deferral.
+
+**The architecture**
+
+The architecture is licensed soft IP integrated into licensee SoCs over AXI/ACE-Lite, with a RISC-V firmware processor, L3 cache and data masters feeding Scalable Processing Units (SPUs) of USCs. A frame flows in two passes: the vertex data master fetches geometry, USCs vertex-shade, the tiler bins transformed primitives into per-tile lists in the parameter buffer (compressed, in system memory); then each tile is fetched back, edge and plane equations are set up in fixed-function floating-point hardware, the ISP evaluates coverage and depth to remove hidden surfaces, and only surviving fragments are dispatched to USCs with texture units (TPUs), keeping colour/depth in on-chip tile buffers until the finished tile is written out through PVRIC/IMGIC compression. Multi-core B/C/D/E-Series scale by decentralised multi-core: cores combine for one application or run independent workloads, HyperLane isolates up to eight (B-Series) or sixteen (E-Series) virtual environments, and asynchronous task types (geometry, fragment, compute, 2D, ray tracing) execute concurrently. Photon adds the RAC beside the USCs: rays are stored, scheduled and coherency-gathered, tester units traverse the BVH in hardware, and shading returns to the USC. Series4 NNA instead compiles a network graph onto convolution-engine arrays plus pooling/normalisation/elementwise/activation modules under ROSC, tiling tensors to fit on-chip memory. Where internals are unpublished - parameter-buffer format, ISP depth-buffer organisation, USC register-file sizes, RAC queue depths, NNA on-chip memory sizes per configuration - this entry says so.
+
+**How work flows through it**
+
+- Geometry is submitted: Application submits draw calls; vertex data master fetches vertices from memory for USC vertex shading.
+
+- Tiling into parameter buffer: Transformed primitives are clipped, culled and binned into per-tile lists stored compressed in the parameter buffer in system memory.
+
+- Tile fetch and equation setup: Parameter fetch reads a tile list back, decompresses state/positions; fixed-function hardware builds edge and plane equations per triangle.
+
+- ISP hidden-surface removal: ISP evaluates coverage/depth across the 32x32 tile and discards obscured fragments before any fragment shading.
+
+- USC shading and texturing: Visible fragments shade in USCs with TPU texturing, PVRIC/IMGIC compression on surfaces; ray work offloads to the RAC, AI matrix work to in-USC accelerators (E-Series).
+
+- Tile write-out and presentation: Finished tile colour is written to framebuffer once; multi-core/HyperLane scheduling overlaps tiles, tasks and virtual environments.
+
+**Inside the signature blocks (Level-2)**
+
+#### PowerVR TBDR pipeline with Photon RAC (Rogue to DXT/E-Series)
+
+**Internal organisation:** Internal organisation, as published: data masters handle fixed-function fetch/control for the USC; the vertex data master (VDM) fetches vertex data, USCs vertex-shade, and the tiler writes transformed geometry into the parameter buffer (PB), a packed list of tiles each holding lists of contributing primitives, stored in system memory and compressed. Parameter fetch reads tile lists back and decompresses state, position data and control bits. Edge-equation hardware with dedicated floating-point units builds three edge equations plus a plane equation per triangle. The Image Synthesis Processor (ISP) evaluates those equations per pixel in the tile (currently 32x32, smaller/non-square in prior designs) to perform hidden-surface removal, dispatching only visible fragments to USCs. Rogue USC: 16 parallel ALU pipelines, each with 2 FP32 ALUs, 2 FP16 ALUs and 1 special-function ALU, scalar execution, 64 FP32 FLOPs/cycle per USC, up to eight USCs in Series6-class parts, USC pairs sharing a texture unit. A-Series redesigned to a 128-wide ALU with up to eight HyperLanes even in smallest cores. DXT adds pipelined data masters, Fragment Shading Rate, 2D dual-rate texturing and 50 percent more ALU/TPU per SPU, RISC-V firmware processor, L3 cache and AXI at top level. Photon RAC sits beside two 128-wide USCs (CXT) with Ray Store, Ray Task Scheduler and Coherency Gatherer; tester units search ray/object intersections and traversal runs in hardware; up to five task types (geometry, fragment, compute, 2D, ray tracing) execute concurrently in DXT. E-Series embeds a matrix accelerator in the USC sharing register storage, Burst Processors reduce pipeline depth/data movement, sixteen virtual machines. PB format, ISP depth storage, USC register-file capacity and RAC queue depths are not published in sources read.
+
+**Trace:** VDM fetches vertices, USC shades them, tiler bins each triangle into every 32x32 tile it touches in the parameter buffer. Parameter fetch: Tile list is fetched and decompressed; state and positions are parsed for rasterisation. Equation setup: Edge/plane equations are built per primitive in fixed-function FP hardware. Hidden-surface removal: ISP solves coverage/depth for the tile; obscured opaque fragments are discarded unshaded, submission-order independent. Shade, texture, trace, write out: USC shades visible fragments (TPU texturing, FSR where enabled); RAC traces rays for reflection/global illumination; finished tile writes out compressed.
+
+**Bottleneck relieved / created:** Bottleneck relieved: memory bandwidth and overdraw in power-constrained SoCs - shading only visible fragments and keeping tile state on-chip cuts framebuffer traffic versus immediate-mode rendering, and coherency-gathered ray traversal makes Level 4 ray tracing fit a mobile power budget (vendor claim). New bottleneck created: geometry/parameter-buffer bandwidth and latency - the whole scene must be vertex-shaded and binned before pixels flow, PB storage/traffic grows with triangle count and tile overlap, transparent geometry still needs ordered blending, and ray tracing shifts the limit to BVH memory traffic and RAC scheduling.
+
+**Governing numbers:** Governing numbers: tile 32x32 current; Rogue USC 16 pipelines, 64 FP32 / up to 128 FP16 FLOPs/cycle per USC; Series9XE GE9000 0.25 USC 1 pix/clk 32 FP16/clk, GE9115 0.5 USC 2 pix/clk 64 FP16/clk; AXT-64-2048 2.0 TFLOPS 64 Gpixel/s 8 TOPS; BXT flagship quad-core 6.0 TFLOPS 192 Gpixel/s 24 TOPS; BXM-8-256 256 FP32 FLOPs/clk 16ppc (product page; name suggests 8ppc - see disputes); CXT-48-1536 RT3 1.3 GRay/s, multi-core 9 TFLOPS / 7.8 GRay/s claimed; DXT-8-256 256 FP32 / 512 FP16 FLOPs/clk, 1024 DOT8/clk, 8ppc, half-RAC 216 MRay/s claimed; DXT-72-2304 72 GTexel/s 2.25 TFLOPS 1.3 GRay/s claimed; DXTP 64 GPixel/s 2 TFLOPS 8 TOPS at 1GHz; E-Series EXD-64-2048 64 GTexel/s 2 TFLOPS FP32 32 TOPS INT8 at 1GHz, quad-core near 200 TOPS at 1.6GHz claimed.
+
+**Sources:** Sources: Imagination TBDR blog series and Rogue USC blog via search text; Series9XE/9XEP, A/B/C/D/E-Series releases and product pages via search text; DXT white paper search text; E-Series release opened live.
+
+#### IMG Series4 NNA (Tensor Tiling + ROSC)
+
+**Internal organisation:** Internal organisation, as published: Series4 is a multi-core neural network accelerator for ADAS/autonomous driving and edge inference, clusters of 2, 4, 6 or 8 cores, 12.5 TOPS per core at less than one watt claimed, an 8-core cluster delivering 100 TOPS and a 6x100 configuration 600 TOPS claimed. Each core centres on a convolution engine array (10 TOPS class per blog; four-core 40 TOPS) plus configurable modules for pooling, normalisation, elementwise ops and activation - five module types under Reduced Operation Set Computing (ROSC), where the compiler recombines reduced operations to build wider op sets (no dedicated softmax hardware; implemented from other ops), trading utilisation for flexibility and avoiding dark silicon. Imagination Tensor Tiling splits input tensors into tiles for bandwidth-efficient processing; on-chip memory sizes vary by configuration (efficient-inference blog evaluates OCM sizes and external bandwidths, values not in text read). Software: IMGDNN API integrated into Paddle-Lite, graph compiler later repurposed into the GPU stack. Full-network inferencing with functional-safety requirements claimed. Standalone NNA shelved in 2024 (pre-transformer design, proprietary stack could not keep pace, per EE Times reporting); AI moved into GPU Neural Cores. MAC array dimensions, SRAM capacities, queue depths and interconnect topology are not published in sources read.
+
+**Trace:** Network graph is quantised (8-bit in evaluations) and compiled under ROSC into convolution/pooling/normalisation/elementwise/activation sequences. Tensor tiling: Input tensors/weights are split into tiles sized for on-chip memory to minimise DRAM traffic. Convolution execution: Convolution engine array executes 1D/2D convolutions (3D+ not native) across cores with workload synchronisation. Fused post-ops: Pooling, normalisation, elementwise and activation modules apply fused epilogues; softmax synthesised from reduced ops. Output and next layer: Activations write back tiled for the next layer; multi-core clusters split layers/channels for latency or throughput.
+
+**Bottleneck relieved / created:** Bottleneck relieved: inference bandwidth and utilisation - Tensor Tiling keeps activations/weights on-chip and ROSC avoids idle specialised units, targeting 12.5 TOPS under a watt per core for automotive vision. New bottleneck created: software/ecosystem velocity - a proprietary graph-compiler stack and pre-transformer operator set could not track rapidly changing model architectures, which is why the standalone NNA was shelved in 2024 and AI consolidated into the programmable GPU.
+
+**Governing numbers:** Governing numbers: 12.5 TOPS/core at under 1W claimed; clusters 2/4/6/8 cores; 8-core 100 TOPS, 6x100 600 TOPS claimed (launch) versus 500 TOPS and beyond in later releases - recorded disputed; convolution array 10 TOPS, four-core 40 TOPS (ROSC blog); 4NX-MC1 single core up to 12.5 TOPS; over 20x embedded GPU / 1000x embedded CPU inference claimed; launched 12 Nov 2020, licensed before launch, market availability Dec 2020 claimed.
+
+**Sources:** Sources: Series4 launch release, ROSC blog, Visidon denoising blog, PaddlePaddle release via search text; EE Times GPU-strategy reporting via search text for 2024 shelving.
+
+**Down to the primitives (Level-3)**
+
+#### TBDR/Photon primitives
+
+Primitives are named from published pipeline organisation; parameters only where Imagination publishes them, otherwise not published.
+
+- Parameter buffer (tile lists in DRAM): Packed per-tile primitive lists, compressed; capacity/format and per-tile list depth not published.
+
+- Tiler binning + culling: Bins transformed triangles into 32x32 tiles; binning throughput and overflow handling not published.
+
+- ISP depth/coverage solve: Per-pixel edge/plane equation evaluation for HSR; depth precision and on-chip depth storage not published.
+
+- USC ALU pipelines + register file: Rogue 16 pipelines/USC, 2xFP32+2xFP16+SFU each; register-file size/ports not published in sources read.
+
+- Texture processing unit (TPU) + cache: Shared per USC pair (Rogue), dual-rate 2D in DXT; cache sizes and sampler counts per config only partly published.
+
+- RAC ray store + scheduler queues: Stores rays, schedules traversal, coherency-gathers packets; queue depths and packet width not published.
+
+- BVH tester/traversal units: Hardware ray-object intersection search; tester count per RAC and BVH node format not published.
+
+- Framebuffer compression (PVRIC/IMGIC) + L3/AXI: Visually lossless compression, PVRIC4 at least 50 percent saving claimed; L3 size and AXI width not published.
+
+Note: tile size (32x32) and USC pipeline counts are published; buffer/queue depths that would audit bandwidth claims are not.
+
+#### Series4 NNA primitives
+
+Primitives are named from published module organisation; parameters only where releases/blogs publish them, otherwise not published.
+
+- Convolution MAC array: 10 TOPS-class array per core blog figure; array dimensions and dataflow (systolic/outer-product) not published.
+
+- On-chip memory (OCM) SRAM banks: Holds tensor tiles/weights; sizes vary by configuration, values not in text read.
+
+- Tensor Tiling DMA/tiling engine: Splits tensors into tiles for reuse; tile dimensions and DMA queue depth not published.
+
+- Pooling/normalisation units: Configurable ROSC modules; window sizes and throughput not published.
+
+- Elementwise/activation units: Recombined for softmax and other ops under ROSC; LUT sizes not published.
+
+- Multi-core interconnect + synchronisation: 2/4/6/8-core clusters allocate/synchronise workloads; topology and bandwidth not published.
+
+- Graph compiler / IMGDNN runtime: Maps networks to reduced op set, quantisation-aware; scheduling policy not published.
+
+- Host interface + safety monitors: Full-network inferencing with functional-safety claims; interface width and safety mechanism detail not published.
+
+Note: TOPS/core and cluster sizes are published; SRAM, array geometry and interconnect parameters are not in sources read.
+
+**Down to the gates (Level-4)**
+
+#### TBDR/Photon gates
+
+Imagination publishes no gate-level structure for these IP cores; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific design. Analog/RF circuits are not gate-decomposed.
+
+- ISP equation evaluators (textbook-standard): Floating-point adder/multiplier trees of full adders (XOR/AND/OR gates) with comparator trees for coverage/depth.
+
+- USC FP32/FP16 ALUs (textbook-standard): Multiplier arrays plus adder trees, barrel shifters for alignment, D flip-flops (about 20-28 transistors) in pipeline registers.
+
+- Register file / tile buffers (textbook-standard): SRAM banks of 6T cells with row decoders (priority-encoder trees), column muxes (transmission gates, 2 transistors per leg) and sense amplifiers.
+
+- Parameter-buffer FIFO/queues (textbook-standard): SRAM/register arrays with pointer counters and full/empty comparators, credit counters for flow control.
+
+- Texture cache tags (textbook-standard): SRAM tag banks plus XOR/comparator match logic akin to CAM cells (SRAM cell plus XOR match) feeding hit muxes.
+
+- RAC scheduler (textbook-standard): Priority encoders, arbiters and FSM controllers dispatching ray packets to tester units.
+
+- BVH intersection units (textbook-standard): FP subtractor/multiplier datapaths with min/max comparator trees for slab tests.
+
+- Compression codec (textbook-standard): Predictor subtractors, variable-length encoder FSMs and SRAM line buffers; PVRIC/IMGIC algorithm unpublished.
+
+Note: gate constructions are generic textbook forms; no transistor counts are claimed for Imagination silicon.
+
+#### Series4 NNA gates
+
+Imagination publishes no gate-level structure for Series4; every construction below is textbook-standard for that primitive, labelled as such, not a fact about the specific design.
+
+- MAC array (textbook-standard): Multiplier arrays feeding adder trees of full adders, accumulator registers of D flip-flops.
+
+- OCM SRAM banks (textbook-standard): 6T SRAM cells, row decoders, column muxes, sense amplifiers; bank count unpublished.
+
+- Activation LUTs (textbook-standard): SRAM/ROM tables addressed by quantised inputs with interpolation adders; LUT size unpublished.
+
+- Pooling comparators (textbook-standard): Comparator trees (XOR/subtractor plus priority logic) for max-pool, adder trees for average-pool.
+
+- Normalisation datapath (textbook-standard): Reciprocal-square-root approximation via LUT plus Newton-iteration multipliers/adders.
+
+- DMA/tiling address generators (textbook-standard): Counters, adders and FSMs generating tiled addresses, FIFO queues decoupling DRAM bursts.
+
+- Multi-core interconnect (textbook-standard): Crossbar mux trees with arbiter FSMs and credit counters; topology unpublished.
+
+- Control FSMs (textbook-standard): State registers and next-state combinational logic (NAND/NOR trees) sequencing layers and tiles.
+
+Note: generic constructions only; Series4 silicon parameters beyond TOPS/cluster claims are unpublished in sources read.
+
+**Key numbers**
+
+- Founded 1985 as VideoLogic by Tony Maclaren; renamed Imagination Technologies 1999; Kings Langley HQ; London-listed 1994 to Nov 2017
+
+- Canyon Bridge acquisition completed Nov 2017: 182p/share, about 550 million pounds, delisted 3 Nov 2017; MIPS sold to Tallwood for $65M
+
+- Apple: PowerVR in iPhone 2007-2017; 2017 design-out announcement; new multi-year licence Jan 2020 replacing 6 Feb 2014 agreement
+
+- TBDR: 32x32 tiles (current, per blog), parameter buffer, ISP hidden-surface removal before fragment shading, USC shading on-chip
+
+- Rogue USC: 16 pipelines, 2 FP32 + 2 FP16 + 1 SFU ALU per pipeline, 64 FP32 FLOPs/cycle/USC; Series9XE 20 percent more perf same area claimed
+
+- IMG A-Series (3 Dec 2019): 1 PPC to 2.0 TFLOPS (AXT-64-2048, 64 Gpixel/s, 8 TOPS); B-Series (13 Oct 2020) flagship quad-core 6 TFLOPS, 192 Gpixel/s, 24 TOPS
+
+- IMG CXT (4 Nov 2021): Photon Level 4 RTLS, CXT-48-1536 RT3 three RACs 1.3 GRay/s, multi-core to 9 TFLOPS / 7.8 GRay/s claimed
+
+- D-Series: four GPUs, fifteen configurations; DXT-8-256 256 FP32 FLOPs/clk, 8ppc; DXTP up to 64 GPixel/s, 2 TFLOPS FP32, 8 TOPS INT8 at 1GHz
+
+- E-Series (8 May 2025): 2-200 TOPS INT8/FP8, 32 TOPS/core at 1GHz, 16 virtual machines, Burst Processors 35 percent power-efficiency claim, first silicon expected end 2026
+
+- Series4 NNA (12 Nov 2020): 12.5 TOPS/core under 1W claimed, 2/4/6/8-core clusters, 600 TOPS 6x100 configuration claimed; shelved 2024
+
+- Catapult RISC-V (6 Dec 2021): four families, up to 8 cores/cluster; RTXM-2200 128KB TCM/L1; APXM-6200 11-stage dual-issue; exited start 2025
+
+- Fortress $100M convertible term loan Jul 2024; 2025 revenue $65.1M down 39.7 percent per secondary reports (disputed, no primary accounts read)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: tile-based deferred rendering with ISP hidden-surface removal before shading; parameter-buffer scene capture making opaque rendering submission-order independent; Photon coherency-gathered ray tracing (Level 4 RTLS) sized for mobile; Tensor Tiling plus ROSC compiler-recombined operators in Series4; decentralised multi-core scaling with HyperLane virtualisation; AI absorbed into the GPU (E-Series Neural Cores/Burst Processors) after standalone NNA/CPU exits. Limits and tradeoffs: TBDR pays geometry binning and parameter-buffer traffic and struggles with transparency-heavy or geometry-explosion workloads; IP licensing leaves process, clocks and final PPA to licensees, so headline TFLOPS/TOPS are configuration claims at assumed clocks; customer concentration (Apple) repeatedly destabilised the business; China-backed ownership brought political scrutiny and export-control risk; revenue scale is small versus Arm/NVIDIA-class rivals. Lineage: VideoLogic multimedia (1985) to PowerVR with NEC (1995 licence, Dreamcast Series2), Rogue USC era, A/B/C/D/E-Series IMG generations; MIPS (2013-2017) and Catapult RISC-V (2021-2025) CPU detours; Ensigma connectivity sold to Nordic (2020); influenced mobile TBDR expectations and Apple GPU patent landscape.
+
+**Honesty / disputes**
+
+Honesty notes: year anchor 2025 is the E-Series announcement year (8 May 2025, first IP autumn 2025); September 2026 E-Series performance data and first-silicon-by-end-2026 are press-release facts, not shipped-silicon results. No primary Companies House accounts were read: 2025 revenue $65.1M down 39.7 percent, pre-tax loss and going-concern language are secondary reports recorded disputed (a market-research snippet claiming $145.213M total revenue conflicts and is also disputed). Superlatives (fastest GPU IP ever, most advanced ray tracing, industry-leading, world-first) are vendor claims recorded disputed. Conflicts kept: Series4 600 TOPS launch arithmetic versus 500 TOPS and beyond later; BXM-8-256 page lists 16ppc despite 8 in the name; Canyon Bridge value about 550 million pounds versus $663M/$719M/$740M/$745M conversions in coverage; MIPS price $100M versus patent-sale structure; Fortress loan July 2024 primary versus a profile saying 2025. Catapult and standalone NNA are discontinued lines, included as architecture history, not current products. Queue depths, SRAM sizes, register files and gate structure are unpublished; L4 is textbook-standard.
+
+**Fact records**
+
+107 fact records appended to fact-records.json in the same run ({'disputed': 33, 'verified': 62, 'unverifiable': 12}); exact quotes from Imagination releases/product pages/blogs (E-Series opened live), Canyon Bridge release, and secondary coverage via search text; superlatives and secondary-only figures disputed, unverifiable quote-null.
+
+### Synopsys — Silicon-to-Systems EDA, IP and Emulation Platform: Fusion Compiler, DesignWare, ZeBu/HAPS, Ansys (founded 1986; FY2025 revenue $7.054 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Synopsys, Inc. (Nasdaq: SNPS), headquartered in Sunnyvale, California, is the electronic design automation (EDA) and silicon IP platform on which a large share of the world's advanced chips are designed, verified, implemented and signed off. It was founded on 18 December 1986 in Research Triangle Park, North Carolina, as Optimal Solutions, Inc. by Aart de Geus and colleagues from General Electric's Advanced Computer-Aided Engineering group, commercialising logic synthesis work that became Design Compiler; renamed Synopsys (SYNthesis and OPtimization SYStems) and moved to Silicon Valley in 1987, it went public in February 1992. Sassine Ghazi became president and CEO on 1 January 2024, with de Geus moving to Executive Chair. The modern platform has four mutually reinforcing layers: the Fusion Design digital flow (Design Compiler synthesis, Fusion Compiler and IC Compiler II place-and-route, PrimeTime timing signoff, StarRC extraction, IC Validator physical verification, Formality equivalence, TestMAX DFT/ATPG) built on a single unified data model with a golden-signoff analysis backbone; the Verification Continuum (VCS simulation, Verdi debug, VC SpyGlass/VC Formal static and formal, verification IP, Virtualizer virtual prototypes, ZeBu emulation and HAPS FPGA prototyping); DesignWare interface and foundation IP (PCIe, USB, DDR/LPDDR, HBM, Ethernet, UCIe, MIPI controllers and PHYs, logic libraries, embedded memories, security IP), historically including ARC/ARC-V processor IP until that business was sold to GlobalFoundries in 2026; and, since the Ansys acquisition completed 17 July 2025, multiphysics simulation and analysis (RedHawk-SC power integrity, HFSS electromagnetics, thermal/mechanical/fluids) aimed at silicon-to-systems design. Fiscal 2025 revenue was $7.054 billion, up about 15 percent from $6.127 billion in fiscal 2024, with Ansys contributing $756.6 million in the partial year after closing. Architecturally Synopsys is not a chip but the meta-architecture that produces chips: its building blocks are engines, data models, signoff references, IP blocks and emulation hardware, and its signature idea is correlate-by-construction — optimise inside the same golden signoff analysis that will judge the final tapeout, so implementation and signoff cannot drift apart.
+
+Why it matters: every other entry in this zoo was, in some measure, made with tools like these, and Synopsys is the reference implementation of the category. Three ideas generalise far beyond EDA. First, correlate-by-construction: when the optimiser and the signoff judge share one data model and one analysis backbone, an entire class of late-stage surprises (timing that was clean in implementation and dirty at signoff, extraction mismatch, ECO churn) is designed out rather than debugged out — the same move as a compiler that optimises against the exact cost model of the target machine. Second, the verification continuum: virtual prototype, simulation, formal, emulation and FPGA prototyping are not competing tools but one escalating ladder of fidelity-versus-speed, sharing compile and debug (Verdi) so a bug found at billion-gate emulation scale can be traced back to RTL; ZeBu/HAPS capacities in tens of billions of gates are what make pre-silicon software bring-up (Android boot in under 10 minutes on hybrid emulation, per Synopsys) possible at all. Third, IP as architecture: DesignWare controller-plus-PHY pairs for PCIe/HBM/UCIe/Ethernet are where protocol standards become silicon, and their PHYs (224G SerDes class) are among the hardest analog/mixed-signal blocks in any SoC; licensing them silicon-proven is a risk-transfer mechanism as much as a design shortcut. The Ansys acquisition extends the same logic from chip to system: thermal, power-integrity, electromagnetic and mechanical effects that used to be checked after packaging move inside the design loop, especially for multi-die AI packages where the package is part of the architecture. Limits are real: licence cost and flow lock-in, an oligopoly with Cadence and Siemens EDA, and signoff correlation that is only as good as the foundry models underneath.
+
+**Building blocks**
+
+- Logic synthesis (Design Compiler): RTL-to-gates synthesis descended from GE SOCRATES; maps RTL to library cells under timing, area, power and test constraints, physically aware in graphical/fusion forms.
+
+- Unified implementation (Fusion Compiler / IC Compiler II): RTL-to-GDSII place-and-route on a single scalable data model shared with synthesis and signoff; interleaved optimisation engines, clock-tree, routing, ECO and DFT fusion.
+
+- Golden signoff analysis: PrimeTime timing, StarRC extraction, PrimePower/PrimeShield, IC Validator DRC/LVS/PERC/fill, Formality equivalence: the reference implementation optimises against, not merely checks against.
+
+- Verification software continuum: VCS simulation, Verdi debug, VC SpyGlass/VC Formal/VC LP static and formal, verification IP, Virtualizer virtual prototypes; unified compile across engines.
+
+- Hardware-assisted verification (ZeBu / HAPS): ZeBu emulation to tens of billions of gates and HAPS FPGA prototyping to 10.8B gates on shared EP-Ready Versal-based hardware; hybrid virtual-prototype co-execution.
+
+- DesignWare interface and foundation IP: Controller-plus-PHY IP for PCIe, HBM, UCIe, Ethernet, USB, DDR/LPDDR, MIPI, UALink; logic libraries, embedded memories, IOs, security IP, subsystems. ARC processors until 2026 sale.
+
+- Test and silicon lifecycle (TestMAX / SLM): DFT insertion, scan compression, ATPG and diagnosis with IEEE 1149/1500/1687/1838 access; in-chip PVT/path-margin/clock monitors and Silicon.da analytics from design to field.
+
+- Multiphysics, multi-die and AI optimisation: Ansys RedHawk-SC/HFSS-IC/thermal-mechanical analysis, 3DIC Compiler exploration-to-signoff, Synopsys.ai DSO.ai/VSO.ai/TSO.ai/3DSO.ai searching flow parameter space.
+
+**The piece that makes it special**
+
+The piece that makes it special is correlate-by-construction on a golden-signoff backbone. Most flows optimise against approximations and then discover at signoff that timing, extraction or power were misjudged, paying in ECO iterations and margin. Synopsys fused the judge into the optimiser: Fusion Compiler's single data model is costed by PrimeTime/StarRC-grade analysis at every transform, so the flow converges toward the same numbers signoff will report. Around that core, the verification continuum (one compile from formal through simulation to ZeBu emulation and HAPS prototyping, one debug surface in Verdi), silicon-proven DesignWare IP, SLM in-chip monitors feeding data back into models, and now Ansys multiphysics inside the loop all serve one idea: move every late surprise — timing, software, thermal, yield, field failure — as early as possible into a loop that can still fix it. Different beats famous: Synopsys sells no chip in this zoo, yet its data model is arguably the most consequential architecture here, because it decides what every other architecture costs.
+
+**The architecture**
+
+The architecture is a layered platform, not a single program. At the bottom sit foundry process design kits and technology libraries (standard cells, memories, IOs, extraction decks, reliability models) that parameterise every engine. Above them, the Fusion data model holds one logical-plus-physical representation of the design — netlist, floorplan, placement, routing, parasitics, timing graph, power intent (UPF), test structures — mutated in place by interleaved engines: synthesis transforms, placement, clock-tree synthesis, routing, extraction and timing/power analysis all read and write the same model, so an optimisation transform is immediately costed by signoff-grade PrimeTime/StarRC analysis rather than by a proxy. ECO Fusion, Signoff Fusion and Test Fusion are the same idea applied to late changes, margin removal and DFT insertion. Verification mirrors the structure: one compile feeds VCS simulation, VC Formal proof, ZeBu emulation and HAPS prototyping, with Verdi as the common debug surface and coverage/planning tying the engines together; VSO.ai searches stimulus/coverage space the way DSO.ai searches implementation parameters. IP blocks enter as pre-verified hard/soft macros with their own timing, power and test models, integrated through the same floorplan and signoff. SLM monitors are inserted by TestMAX/Fusion Compiler like any other logic, then stream PVT, path-margin and functional data off-chip into Silicon.da analytics that recalibrate timing models (PrimeShield) and adapt test screening. Multi-die designs lift the whole stack one level: 3DIC Compiler floorplans dies, interposers, bumps and TSVs, 3DSO.ai optimises signal/thermal/power integrity with RedHawk-SC and HFSS-IC in the loop, and UCIe/HBM PHY placement becomes a package-level decision. Dataflow is therefore cyclical, not pipelined: RTL, constraints and IP go in; GDSII, test patterns, signoff reports and in-field monitor data come out; monitor and yield data feed back into the next design's models and margins.
+
+**How work flows through it**
+
+- RTL, constraints and IP enter: Design RTL, SDC constraints, UPF power intent, foundry PDK/libraries and DesignWare IP models load into the unified data model; VC SpyGlass lints RTL and checks low-power intent before synthesis.
+
+- Synthesis and floorplanning: Design Compiler/Fusion Compiler synthesises to gates, floorplans dies and blocks, places IP macros and memories, and estimates wire parasitics with signoff extraction in the loop.
+
+- Place, clock, route, optimise: Placement, clock-tree synthesis and routing interleave with PrimeTime/StarRC-costed transforms (buffering, sizing, restructuring); DSO.ai searches recipe parameters across parallel runs.
+
+- Verify at escalating fidelity: VCS/VC Formal prove and simulate blocks; ZeBu emulates the full SoC at tens of billions of gates for software bring-up; HAPS prototypes interfaces at speed for compliance.
+
+- Signoff and tapeout: PrimeTime timing, StarRC extraction, PrimePower, IC Validator physical verification and Formality equivalence close the design; TestMAX generates compressed ATPG patterns; GDSII goes to the foundry.
+
+- Silicon feedback closes the loop: SLM monitors stream PVT/path-margin/functional data from manufactured parts into Silicon.da; PrimeShield recalibrates models and margins, test screening adapts, next design starts smarter.
+
+**Inside the signature blocks (Level-2)**
+
+#### Fusion Compiler unified data model with golden-signoff backbone
+
+**Internal organisation:** Internal organisation, as published: one highly scalable data model holds both logical and physical representation; synthesis, signoff analysis and physical implementation engines operate on it as a single unified optimisation framework rather than as file-exchanging tools. The analysis backbone is built from the golden signoff tools themselves — PrimeTime static timing and StarRC extraction, extended by PrimePower, PrimeShield, IC Validator, Formality and (through the Ansys partnership, now ownership) RedHawk power integrity. Design Fusion, ECO Fusion, Signoff Fusion and Test Fusion name the same backbone applied at synthesis, late-change, margin-removal and DFT stages; the wider DNA backbone spans IC Compiler II, Design Compiler Graphical, PrimeTime, StarRC, IC Validator, DFTMAX/TestMAX, TetraMAX II and SpyGlass DFT. DSO.ai sits above the flow, running many Fusion Compiler trials in parallel and learning which recipe parameters drive PPA. Synopsys does not publish the data model's internal schema, graph partitioning, engine scheduling or incremental-analysis algorithms; those internals are not published and are not invented here.
+
+**Trace:** An RTL block with a 1 GHz constraint is synthesised; candidate gate structures are costed with placement-aware wire estimates from the same extraction technology signoff will use. Placement makes it physical: Cells and IP macros are placed; the timing graph updates incrementally, and the critical path's slack is recomputed with signoff-grade delay calculation, not a proxy. Transforms are judged by signoff: Buffer insertion, cell sizing and logic restructuring on the path are accepted only if PrimeTime-grade analysis on the shared model shows slack, power and area improving together. Routing closes the loop: Global/detailed routing replaces estimates with routed parasitics via StarRC extraction in-model; ECO Fusion fixes residual violations without restarting the flow. Signoff confirms, not surprises: Final PrimeTime/StarRC/IC Validator/Formality signoff reads the same model the optimiser used, so correlation gaps shrink to model-versus-silicon, not tool-versus-tool.
+
+**Bottleneck relieved / created:** Bottleneck relieved: tool-to-tool correlation loss — the classic flow where synthesis, place-and-route and signoff each keep private models and pessimistic margins, so designs iterate for weeks closing timing that was never really open. Bottleneck created: compute and licence cost of running signoff-grade analysis inside every optimisation step, plus flow lock-in — the unified model is proprietary, so mixing a competitor's engine mid-flow reintroduces exactly the file-exchange correlation problem Fusion removes. Foundry model accuracy becomes the hard floor: correlate-by-construction cannot beat the PDK.
+
+**Governing numbers:** Governing numbers published by Synopsys: up to 20% better quality of results and two times faster throughput at Fusion Compiler launch (2018 blog); up to 18 percent better PPA and 2X faster time-to-results on GlobalFoundries 12LP/12LP+ and 22FDX platforms (2020); DSO.ai customer claims of more than 10% PPA boost and up to 10X faster turnaround (2024). These are vendor claims on unspecified designs, recorded as disputed superlatives in the fact records. Data-model capacity, engine thread counts, incremental-update latencies and memory footprints are not published.
+
+**Sources:** Sources: Synopsys Fusion Compiler introduction blog (2018), Fusion Technology launch release (19 Mar 2018), AMD adoption release (19 Feb 2020), GlobalFoundries collaboration release (24 Sep 2020), golden-signoff backbone blog, Synopsys.ai SNUG release (20 Mar 2024).
+
+#### ZeBu/HAPS hardware-assisted verification on EP-Ready hardware
+
+**Internal organisation:** Internal organisation, as published: ZeBu emulation and HAPS FPGA prototyping share Synopsys Emulation and Prototyping Ready (EP-Ready) hardware, introduced in 2022 and reconfigurable through software and cabling for emulation or prototyping use cases. ZeBu Server 5 (2023) is built on AMD Virtex UltraScale+ VU19P FPGAs for capacity; ZeBu-200 and HAPS-200 (Feb 2025) use the AMD Versal Premium VP1902 adaptive SoC. A compiler partitions the RTL design across many FPGAs, inserts debug visibility (ZeBu-200: 200 GB debug trace memory per module), and schedules jobs across modules/racks; Modular HAV methodology scales ZeBu Server 5 beyond 60 billion gates for multi-die designs, and hybrid emulation co-executes Virtualizer virtual prototypes (multi-threaded) with the emulator for software bring-up. HAPS-200 keeps the HAPS-100 ecosystem, HT3 connectors and accessories, scaling single-FPGA to multi-rack. Synopsys does not publish FPGA counts per module, interconnect topology/bandwidth between FPGAs, partition algorithms or compile-time internals; those are not published and are not invented here.
+
+**Trace:** A billion-gate SoC RTL is partitioned across Versal FPGAs; transactors model off-chip interfaces, and debug probes are inserted for waveform visibility. Software boots on the emulator: Firmware and an OS boot on ZeBu at emulation speed — Synopsys claims Android boot in less than 10 minutes with hybrid Virtualizer co-execution — months before silicon. A bug is captured with visibility: A hang is reproduced deterministically; 200 GB-per-module trace memory and Verdi debug let engineers walk back from symptom to the RTL cycle that caused it. Interfaces move to prototyping: The same EP-Ready hardware reconfigures as HAPS for at-speed interface protocol verification, compliance and certification against real peripherals. Capacity scales modularly: For multi-die designs beyond one system, Modular HAV links ZeBu Server 5 capacity beyond 60 billion gates so the whole package, not one die, is verified together.
+
+**Bottleneck relieved / created:** Bottleneck relieved: simulation speed — RTL simulation cannot boot real software on a billion-gate SoC in useful time, so emulation/prototyping move verification to hardware speed and shift software bring-up left of tapeout. Bottleneck created: compile/partition time and debug visibility trade against runtime; capacity is bought in expensive FPGA racks, and designs beyond 60 billion gates need modular multi-system methods whose interconnect, not logic, becomes the limit. Emulation also verifies the RTL as compiled, so synthesis-for-emulation mismatches remain a (smaller) correlation risk.
+
+**Governing numbers:** Governing numbers published by Synopsys: ZeBu Server 5 up to 30 billion gates, 1.6x capacity, 2x throughput and less than half the power of its predecessor (2023), over 400 billion gates of capacity sold in its first year (vendor claim); ZeBu-200 to 15.4 billion gates, up to 2X runtime vs ZeBu EP2, up to 8X debug bandwidth, 200 GB trace per module; HAPS-200 to 10.8 billion gates, 4X debug performance over HAPS-100 (2025); Modular HAV beyond 60 billion gates. Absolute emulation clock rates (MHz) per design, FPGA counts and interconnect bandwidths are not published in the sources read.
+
+**Sources:** Sources: Synopsys ZeBu Server 5 launch release (13 Apr 2023), HAPS-200/ZeBu-200 expansion release (13 Feb 2025) and blog, multi-die software bring-up blog. EVE acquisition release (4 Oct 2012) for emulation lineage.
+
+**Down to the primitives (Level-3)**
+
+#### Fusion flow primitives
+
+Primitives are named from published flow organisation; parameters only where Synopsys publishes them, otherwise not published.
+
+- Unified data model (logical + physical graph): One in-memory representation mutated by all engines; schema, capacity and partitioning not published.
+
+- Timing graph + STA engine (PrimeTime): Static timing analysis over cell/wire delays across corners; graph size and update latency not published.
+
+- Parasitic extraction (StarRC): RC extraction from routed geometry feeding delay calculation; deck/rule internals are foundry-confidential, not published.
+
+- Optimisation transform queue: Buffering, sizing, restructuring transforms costed by signoff analysis before acceptance; scheduling policy not published.
+
+- Placement/routing engines (IC Compiler II): Legalisation, clock-tree synthesis, global/detailed routing on the shared model; grid/track parameters are PDK-specific.
+
+- Equivalence checker (Formality): Formal proof that RTL and netlist, or pre/post-ECO netlists, are functionally equivalent; solver internals not published.
+
+- ATPG pattern generator (TestMAX/TetraMAX): Fault-model-driven test pattern generation with compression (PRPG/MISR); pattern counts are design-specific, not published.
+
+- DSO.ai search controller: Parallel trial runs over recipe parameters with learned QoR prediction; model architecture and trial counts not published.
+
+Software primitives, not silicon: queue depths and port counts in the hardware sense do not apply; governing parameters are design size, corner count and compute, none published as fixed numbers.
+
+#### ZeBu/HAPS and DesignWare IP primitives
+
+Hardware primitives from published system organisation; parameters only where Synopsys publishes them, otherwise not published.
+
+- FPGA array (Versal VP1902 / VU19P): Design logic partitioned across many FPGAs; ZeBu-200 to 15.4B gates, HAPS-200 to 10.8B gates; FPGA count per module not published.
+
+- Inter-FPGA interconnect + cabling: EP-Ready reconfiguration by software and cabling; topology and bandwidth not published.
+
+- Debug trace memory: ZeBu-200 200 GB per module capturing signal history for Verdi; probe width/depth tradeoffs not published.
+
+- Transactors / hybrid co-execution link: Virtualizer virtual prototypes co-run with emulation; Android boot under 10 minutes claimed; link bandwidth not published.
+
+- SerDes PHY (224G class): DesignWare Ethernet/PCIe PHY analogue front-end plus digital PCS; published as 224G PHY IP, lane internals not published.
+
+- Controller + PHY pair (PCIe/HBM/UCIe): Protocol controller logic coupled to hard PHY macro; HBM4/PCIe 7.0/UCIe on TSMC N2/N2P per 2025 release.
+
+- Embedded memory / logic library cells: Foundation IP SRAMs and standard-cell libraries parameterising synthesis; instance parameters are PDK-specific.
+
+- SLM monitor IP (PVT/path-margin/clock): In-chip sensors inserted by TestMAX/Fusion Compiler, data transported off-chip to Silicon.da; sensor counts design-specific.
+
+PHY analogue internals and FPGA interconnect details are not published; capacities above are the published governing numbers.
+
+**Down to the gates (Level-4)**
+
+#### Fusion flow gates (of the chips it produces)
+
+Synopsys publishes no gate-level structure for its tools (they are software); constructions below are textbook-standard for the primitives its flow creates and judges, labelled as such, not facts about a specific chip. Analogue/PHY circuits are not gate-decomposed.
+
+- Standard-cell gates (textbook-standard): Synthesis maps RTL to NAND/NOR/INV/AOI cells; NAND2 is 4 transistors, NOR2 4, inverter 2 in static CMOS.
+
+- D flip-flop (textbook-standard): Two cross-coupled latch stages with clocked transmission gates, roughly 20-28 transistors in a standard-cell library; scan variants add a mux input.
+
+- Scan chain + compression (textbook-standard): Scan flops chained shift-register style; PRPG is an LFSR of XOR gates and flops, MISR its compactor dual.
+
+- SRAM bank (textbook-standard): 6T cells (cross-coupled inverters plus 2 access transistors) with row decoder, column muxes and sense amplifiers.
+
+- Clock tree buffers (textbook-standard): Buffer/inverter trees with gated clock cells (latch plus AND) balancing skew across the die.
+
+- Timing arc delay (textbook-standard): Cell delay from transistor drive versus load capacitance; STA sums arc delays along the timing graph.
+
+- ECO spare cells (textbook-standard): Pre-placed spare NAND/NOR/flop cells rewired by metal-only ECO to fix late bugs without full re-spin.
+
+- Equivalence miter (textbook-standard): XOR gates comparing corresponding outputs of two netlists, proved unsatisfiable by SAT/BDD engines.
+
+All gate constructions textbook-standard; specific cell libraries are foundry IP and not published by Synopsys.
+
+#### Emulation/IP gates
+
+Vendor publishes no gate structure for ZeBu/HAPS boards or DesignWare PHYs; generic constructions labelled textbook-standard. Analogue PHY/RF parts are not gate-decomposed.
+
+- FPGA LUT + routing switch (textbook-standard): Look-up tables (SRAM bits plus mux tree) and programmable interconnect switches implement partitioned RTL.
+
+- FPGA block RAM / DSP slice (textbook-standard): Hard SRAM banks and multiplier-accumulator slices inside Versal/VU19P devices absorb memories and arithmetic.
+
+- Trace buffer SRAM (textbook-standard): Circular FIFO of SRAM banks with pointer counters and full/empty comparators captures debug history.
+
+- SerDes CDR/PLL (analogue, not decomposed): Clock-data recovery and phase-locked loops are analogue/mixed-signal; named here, not gate-decomposed.
+
+- PCS gearbox + scrambler (textbook-standard): Width-conversion muxes, LFSR scramblers and CRC LFSRs in the digital PCS of PCIe/Ethernet IP.
+
+- HBM/UCIe lane drivers (analogue, not decomposed): Wide parallel die-to-die/memory interfaces are PHY circuits; controller side is FSMs, queues and ECC trees.
+
+- ECC / retry buffers (textbook-standard): SECDED check-bit XOR trees and replay FIFOs with credit counters in link-layer controllers.
+
+- PVT sensor (analogue, not decomposed): Ring-oscillator/process-detector and voltage/temperature monitors are analogue; digital readout is counters and FSMs.
+
+Textbook-standard constructions only; no Synopsys gate-level disclosure exists for these systems in sources read.
+
+**Key numbers**
+
+- Founded 18 Dec 1986 as Optimal Solutions in Research Triangle Park, NC (Aart de Geus et al., ex-GE SOCRATES); renamed Synopsys, moved to Silicon Valley 1987; IPO Feb 1992; HQ Sunnyvale, CA
+
+- Sassine Ghazi president and CEO from 1 Jan 2024; Aart de Geus Executive Chair (announced 16 Aug 2023)
+
+- Ansys: definitive agreement 16 Jan 2024, $197.00 cash + 0.3450 SNPS shares per Ansys share, about $35B enterprise value at 21 Dec 2023 prices; completed 17 July 2025 at $199.91 + 0.3399 shares per share; expanded $31B TAM claimed
+
+- FY2025 revenue $7.054B (Q4 $2.255B), up about 15% from FY2024 $6.127B; Ansys contributed $756.6M FY2025 / $667.7M Q4; GAAP net income FY2025 $1.336B, non-GAAP $2.138B
+
+- Fusion Compiler: single data model, golden-signoff backbone (PrimeTime/StarRC); vendor claims up to 20% better QoR, 2x throughput (2018 launch), up to 18% PPA and 2X time-to-results on GF 12LP/22FDX (2020)
+
+- ZeBu Server 5: up to 30B gates at 2023 launch (AMD Virtex UltraScale+ VU19P), beyond 60B gates with Modular HAV (2025); over 400B gates of capacity sold in first year (vendor claim)
+
+- ZeBu-200 to 15.4B gates, HAPS-200 to 10.8B gates (Feb 2025), both on EP-Ready hardware with AMD Versal Premium VP1902; ZeBu-200 200 GB debug trace memory per module, up to 8X debug bandwidth vs predecessors
+
+- DesignWare IP on TSMC N2/N2P (Apr 2025): HBM4, 1.6T Ethernet, UCIe, PCIe 7.0, UALink, USB4, DDR5, LPDDR6/5X/5, MIPI; 224G PHY IP; certified EDA flows on TSMC A16/N2P, A14 collaboration
+
+- ARC VPX5 DSP: 512-bit vector word, up to 512 FLOPs and 32 math ops per cycle, single/dual/quad-core (2019); ARC HS34/HS36 1.9 DMIPS/MHz to 2.2 GHz in 28 nm (2013)
+
+- ARC/ARC-V processor IP business sold to GlobalFoundries: agreement 14 Jan 2026, completion announced 2 June 2026 (Synopsys retains interface/foundation IP); price not in primary releases read
+
+- Software Integrity business sale completed 30 Sep 2024 to Clearlake/Francisco Partners (up to $2.1B incl. up to $475M contingent, per buyer/counsel releases); now Black Duck
+
+- Synopsys.ai claims (Mar 2024): hundreds of tape-outs, over 10% PPA boost, up to 10X faster turnaround, 4X faster test at same coverage; DSO.ai/VSO.ai/3DSO.ai; market-share figures disputed (see honesty notes)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: logic synthesis commercialised (Design Compiler from GE SOCRATES); golden signoff as industry reference (PrimeTime/StarRC); unified data model with signoff backbone (Fusion); verification continuum from virtual prototype to emulation/prototyping; controller-plus-PHY IP as risk transfer; SLM closing design-to-field loop; AI search over flow space (DSO.ai/VSO.ai); silicon-to-systems multiphysics via Ansys. Limits and tradeoffs: licence cost and proprietary data-model lock-in; oligopoly pricing power with Cadence and Siemens EDA (market-share figures disputed, see honesty notes); correlation bounded by foundry PDK accuracy; emulation capacity bought in costly FPGA racks; Ansys integration (first combined capabilities planned first half of 2026) unproven at entry date; ARC processor exit narrows the IP story to interface/foundation. Lineage: founded 1986 as Optimal Solutions; Avant! (2002) brought physical design, EVE (2012) emulation, Magma (2012) implementation, SpringSoft (2012) debug (Verdi lineage), Atrenta (2015) RTL signoff, Coverity (2014) software integrity (sold 2024 as Black Duck), Ansys (2025) multiphysics. One-line summary: Synopsys is the meta-architecture of modern silicon — one data model, judged by golden signoff, verified on a continuum to emulation, built from licensed IP, and now simulated as a system.
+
+**Honesty / disputes**
+
+Honesty notes: year anchor 2025 is the Ansys completion and FY2025 results year; the ARC sale to GlobalFoundries (agreed Jan 2026, completion announced 2 June 2026) postdates the anchor and is recorded as lineage, so ARC is described historically, not as current portfolio. Revenue $7.054B is from Synopsys' own FY2025 earnings release (primary). Superlatives — leader, only, highest-capacity, fastest, industry-first, broadest — are vendor claims recorded disputed unless independently verified. Market share is genuinely disputed across secondary estimators (about 26% to 44% depending on market definition and Ansys inclusion; synthesis about 84-85% and PrimeTime about 90%+ in one secondary source) and no primary share figure exists. Founding details are from Synopsys' own history blog (primary for company history); founder lists differ across secondary sources (three vs four names) and IPO price differs ($7.13/$7.88 vs $18/$31.50), both recorded disputed. Magma/Coverity years differ between Synopsys' acquisitions page (2012/2014) and some secondary accounts (2014/2015). Vendor PPA/throughput/AI gains are on unspecified designs. Unverifiable: data-model schema, engine internals, FPGA counts/interconnect, PHY internals, gate structure, ARC sale price from primary releases read, current headcount.
+
+**Fact records**
+
+105 fact records appended to fact-records.json in the same run ({'disputed': 25, 'verified': 68, 'unverifiable': 12}); primary sources preferred; superlatives disputed; unverifiable quotes null.
+
+### ASML — EUV and DUV Lithography Platform: TWINSCAN NXE/EXE, NXT Immersion, Holistic Lithography (founded 1984; 2024 net sales €28.3 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+ASML Holding N.V., headquartered in Veldhoven in the Netherlands, builds the lithography systems that print the patterns of essentially every advanced chip: extreme ultraviolet (EUV) scanners at 13.5 nm, deep ultraviolet (DUV) immersion and dry scanners at 193, 248 and 365 nm, and the metrology, inspection and computational-lithography software that closes the loop around them. It began in 1984 as ASM Lithography, a joint venture between Philips and ASM International (the name was originally read as Advanced Semiconductor Materials Lithography, though ASML is now simply the official name), became independent after ASM withdrew in 1988, and listed in 1995. Christophe Fouquet became President and CEO on 24 April 2024, succeeding co-presidents Peter Wennink (CEO from 2013) and Martin van den Brink. The current platform has four layers. First, 0.33 NA EUV: the TWINSCAN NXE:3800E, successor to the NXE:3600D, designed for volume production of 2 nm logic and leading-edge DRAM, at up to 220 wafers per hour with matched-machine overlay down to 0.9 nm in ASML's 2024 reporting. Second, 0.55 NA High NA EUV: the EXE:5000, first shipped to Intel in December 2023, and the EXE:5200B, first shipped in early April 2025 at at least 175 wafers per hour, with 8 nm resolution and anamorphic 4x/8x optics that halve the exposure field. Third, DUV: the TWINSCAN NXT:2100i ArF immersion scanner (193 nm, 1.35 NA class, about 295 wafers per hour in ASML's 2022 filing, 0.9 nm single-machine and 1.3 nm matched-machine overlay) plus dry ArF, KrF and i-line lines for mature and less critical layers, often combined with EUV on the same chip. Fourth, holistic lithography: Brion computational lithography (OPC and source-mask optimisation), YieldStar diffraction-based overlay metrology, HMI e-beam inspection, and in-scanner sensor models that correct dose, focus and alignment per wafer. Total net sales were €28.3 billion in 2024 (gross margin 51.3 percent, net income €7.6 billion, more than 44,000 employees) and €32.7 billion in 2025. Architecturally ASML is not a chip but the machine architecture that makes chips possible: a vacuum optical bench, a laser-produced tin plasma, reflective Zeiss optics, magnetically levitated dual wafer stages, and a control system that holds nanometre placement while scanning at metres per second.
+
+ASML matters because lithography sets the smallest printable feature, the placement accuracy between layers, and a large share of wafer cost, and ASML is the only commercial supplier of EUV systems while also leading DUV immersion. Every leading-edge logic and DRAM roadmap since the 7 nm generation has depended on EUV single exposures replacing complex DUV multi-patterning, and the step to High NA (0.55 NA, 8 nm resolution, features 1.7 times smaller and densities 2.9 times higher than NXE in ASML's claim) is the planned path beyond 2 nm, with Hyper NA at 0.75 NA under study for the following decade. The economics are as distinctive as the physics: systems sell for tens to hundreds of millions of euros (exact prices are not published and secondary figures are disputed), installed-base management was €6.5 billion of 2024 sales and €8.2 billion in 2025, and backlog reached €38.8 billion at the end of 2025, so each placement creates a long service and upgrade annuity. The same centrality makes ASML a geopolitical chokepoint: Dutch and US export controls since 2023 require licences for EUV and advanced immersion DUV shipments, a licence for NXT:2050i/2100i systems was partially revoked at the end of 2023, and ASML expected China sales to decline significantly in 2026 after very strong 2024-2025 business. The September 2025 €1.3 billion Mistral AI investment, about 11 percent fully diluted, extends ASML's optimisation logic into AI models for its products, research and operations. For a silicon library, ASML is the reference case of a system architecture whose bottlenecks are photons, mirrors, stages and control loops rather than transistors: source power, mirror reflectivity and heating, resist stochastics, overlay budgets and stage dynamics decide whether a node is manufacturable,
+
+**Building blocks**
+
+- EUV source — Cymer laser-produced plasma: CO2 drive laser, tin droplet generator, pre-pulse and main pulse, collector mirror, intermediate focus, hydrogen debris mitigation; converts electrical and laser power into 13.5 nm photons at 50 kHz.
+
+- Illuminator and projection optics — ZEISS SMT mirrors: Multilayer reflective optics shape the pupil, reflect the reticle pattern and demagnify it 4x, or 4x/8x anamorphically in High NA; mirror heating and aberrations are actively corrected.
+
+- Reticle stage, mask handling and pellicle: Reflective EUV mask scanned in synchrony with the wafer, thermally conditioned and aligned; handlers swap reticles between lots and an EUV pellicle, where fitted, shields the mask from particles.
+
+- TWINSCAN dual wafer stage: Two magnetically levitated tables alternate between metrology and exposure positions, swapping so measurement never idles the optics; the platform ASML brought to market in 2000.
+
+- DUV immersion and dry scanner lines: NXT ArF immersion (193 nm through water), dry ArF, KrF and i-line systems for critical-to-mature layers, combined with EUV and multi-patterning on the same chip.
+
+- In-scanner metrology and control: Alignment, focus, levelling and dose sensors plus computational machine models apply per-wafer and per-field corrections to stages and optics during the scan.
+
+- Holistic lithography — Brion, YieldStar, HMI: Computational OPC and source-mask optimisation before exposure, diffraction overlay metrology in line, and e-beam defect inspection after etch, feeding pattern-fidelity control loops.
+
+- Installed base, service and co-development: Field service, spare parts, upgrades to full specification, applications engineering and joint development with customers, imec, Zeiss and TRUMPF over decades-long tool lives.
+
+**The piece that makes it special**
+
+The piece that makes ASML special is the closed loop between an almost impossible light source and a dual-stage scanner that never waits for metrology. EUV at 13.5 nm is absorbed by air, glass and the mask substrate itself, so ASML and its partners had to industrialise a tin-plasma source firing 50,000 times a second, reflective multilayer optics from Zeiss that lose roughly a third of the light at every bounce, vacuum wafer stages, and resists that print with a handful of photons — wrapped in nanometre control loops. TWINSCAN is the economic half of the same idea: by measuring one wafer while exposing another, ASML removed alignment and levelling from the critical path in 2000 and kept that advantage through immersion, EUV and High NA, where anamorphic optics halve the field and only much faster stages preserve productivity. Holistic lithography extends the loop off the scanner — computation before the mask, diffraction metrology in line, e-beam inspection after etch — and the installed base and supplier network sustain that position as much as any mirror or stage.
+
+**The architecture**
+
+The architecture is a scanning projection system wrapped in nested control loops. Light generation: in EUV, tin droplets fall through near-vacuum, are flattened and vaporised by CO2 laser pulses, and the plasma radiates in all directions; the collector mirror captures a cone of that radiation and focuses it to an intermediate focus, the virtual source point that separates the source vessel from the scanner optics, with hydrogen ambient slowing tin ions and chemically cleaning tin from the collector. In DUV, excimer lasers (ArF 193 nm, KrF 248 nm) or mercury i-line lamps feed refractive optics instead. Illumination: mirrors (EUV) or lenses (DUV) shape the angular spectrum — dipole, quadrupole or freeform pupils co-optimised with the mask by source-mask optimisation — so the chosen spatial frequencies pass the projection pupil with maximum contrast. Patterning: the reticle, a reflective multilayer mask in EUV or a transmissive mask in DUV, scans through a narrow slit while the wafer stage scans oppositely at the demagnification ratio; only a slit of the field is exposed at any instant, which averages aberrations and lets dose be controlled by scan speed and source power. High NA keeps the same 13.5 nm wavelength but enlarges the mirrors and demagnifies 8x in the scan direction, accepting a half-size field and compensating with much faster stages (secondary reports cite 8 g wafer and 32 g reticle acceleration, twice and four times NXE). Metrology loop: while one wafer exposes, the other is mapped — alignment marks, focus and levelling, wafer shape — and the resulting per-field corrections (position, dose, focus, lens or mirror manipulators) are applied when that wafer swaps under the optics; YieldStar and HMI measurements after exposure and etch feed slower loops that update scanner settings, OPC models and process windows. Throughput is therefore a photon and dynamics budget: source power at intermediate focus, mirror transmission (each EUV reflection loses roughly a third of the light, so only a few percent reaches the wafer), resist dose in mJ/cm2, stage acceleration and swap overhead, and metrology sampling together set wafers per hour at a stated dose,.
+
+**How work flows through it**
+
+- Design and mask preparation: Brion OPC and source-mask optimisation pre-distort the mask pattern and illumination pupil so the printed, etched result matches intent; mask data and scanner recipes are qualified per layer.
+
+- Wafer load and measure: A wafer is loaded onto one TWINSCAN table and mapped at the metrology position — alignment marks, focus, levelling and shape — while the previous wafer is still exposing.
+
+- Swap and scan exposure: Tables swap; reticle and wafer scan in opposite directions through the slit at the demagnification ratio, dose set by source power and scan speed, field by field across the wafer.
+
+- Per-wafer correction: In-situ measurements drive corrections to stage trajectories, optics manipulators, dose and focus for that specific wafer, holding overlay and CD uniformity inside budget.
+
+- Measure, inspect, feed back: YieldStar measures overlay by diffraction and loops data back for real-time correction; HMI e-beam inspection finds nanometre defects more slowly, typically after etch.
+
+- Upgrade and sustain: Field options and upgrades raise throughput and overlay on installed tools, service keeps availability up, and customer feedback feeds the next NXE, EXE and NXT generations.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — EUV light path: tin plasma to wafer
+
+**Internal organisation:** Internal organisation, source to wafer: (a) droplet generator ejecting molten tin droplets about 25 microns in diameter at 70 metres per second into near-vacuum; (b) CO2 drive laser (TRUMPF-supplied, Cymer-integrated) split into a low-intensity pre-pulse that flattens each droplet into a pancake and a main pulse that vaporises it into plasma; (c) collector mirror, a large multilayer ellipsoid close to the plasma, gathering EUV radiation and focusing it to the intermediate focus, protected by hydrogen gas flow that slows tin ions and etches tin deposits as volatile hydride; (d) illuminator mirrors that form the pupil and field at the reticle; (e) reflective reticle on its scanning stage; (f) projection optics box of six (0.33 NA) or larger anamorphic (0.55 NA) Zeiss mirrors demagnifying 4x or 4x/8x; (g) wafer stage in vacuum. ASML publishes this block diagram and headline numbers, not mirror prescriptions, laser pulse energies per product, or control firmware.
+
+**Trace:** A tin droplet leaves the generator and falls toward the plasma point; timing and position are tracked so the laser can hit a 25-micron target moving at 70 m/s, 50,000 times per second. Pre-pulse and main pulse: The pre-pulse flattens the droplet to increase coupling; the main CO2 pulse vaporises it into a plasma tens of times hotter than the sun's surface, emitting a burst of 13.5 nm light in all directions. Collection: The collector mirror captures a cone of the burst and focuses it through the intermediate focus into the illuminator; hydrogen ambient and debris mitigation keep tin off the collector between pulses. Illumination and reticle: Illuminator mirrors shape the angular spectrum optimised for the layer; the beam reflects off the scanning reticle, picking up the pattern, with mask 3D and shadowing effects modelled by OPC. Projection and dose: Projection mirrors demagnify the slit image onto the resist; scan speed and pulse energy servo the dose in mJ/cm2 field by field, while only a few percent of source photons survive the mirror train to the wafer.
+
+**Bottleneck relieved / created:** Bottleneck relieved: wavelength. Moving from 193 nm to 13.5 nm (more than 14 times shorter) lets a single exposure print features that DUV needed multi-patterning for, and High NA raises contrast further. Bottlenecks created: photons and contamination. Conversion efficiency is only a few percent, each mirror reflection discards roughly a third of the light, tin debris attacks the collector, mirror heating shifts aberrations, resist stochastics (shot noise, line-edge roughness) grow as dose falls, and depth of focus shrinks with NA squared — so source power, collector lifetime, pellicle transmission and resist sensitivity, not resolution alone, set cost per wafer.
+
+**Governing numbers:** Governing numbers published by ASML or partners: 13.5 nm wavelength; droplets about 25 microns at 70 m/s; 50,000 pulses per second; 250 W class sources enabled high-volume manufacturing and ASML reported a 1,000 W source demonstration in April 2025 (research milestone, not a shipped specification); NXE field 26 x 33 mm at 0.33 NA, High NA half field 26 x 16.5 mm at 0.55 NA with 8 nm resolution; NXE:3800E up to 220 wafers/hour at stated dose conditions in annual-report and transcript statements; EXE:5200B at least 175 wafers/hour. Mirror reflectivity per bounce, in-band conversion efficiency and pellicle transmission figures in secondary literature (about 70 percent, about 5 percent, 83 to over 90 percent) are treated as disputed, not ASML specifications.
+
+**Sources:** Sources: ASML Light and lasers and Making EUV pages; ASML NXE:3600D, NXE:3800E and EXE:5200B product pages; ASML 2024 annual report and Q2 2025 investor-call transcript; ZEISS SMT High NA pages; patent literature on collector hydrogen cleaning. Exact quotes in fact records.
+
+#### Signature block 2 — TWINSCAN dual stage and metrology/control loop
+
+**Internal organisation:** Internal organisation: two magnetically levitated wafer tables on a common frame, each with wafer chuck, alignment and levelling sensors and encoder or interferometer position metrology; a metrology position where alignment marks, focus and wafer shape are mapped; an exposure position under the projection optics; wafer and reticle handlers; and the control stack — trajectory generators, servo loops, computational machine models that predict thermal and dynamic deformation, and per-wafer correction tables for overlay, dose and focus. ASML publishes stage accelerations and sensor rates in general terms; servo bandwidths, encoder designs and controller internals per product are not published.
+
+**Trace:** Wafer N+1 is loaded on table two and mapped: alignment marks are measured (the NXT:2100i increased alignment measurement from 4 to 12 colours), focus and levelling are sampled across the wafer. Expose in parallel: Meanwhile wafer N exposes on table one, reticle and wafer scanning in opposite directions in nanometre synchrony, dose and focus servoed per field from the map taken one cycle earlier. Swap: Tables exchange positions in a fast, vibration-controlled swap; the just-measured wafer moves under the optics with its correction table already computed. Correct per wafer: Optics manipulators and stage trajectories apply per-wafer and per-field corrections, so imaging and overlay are optimised for each exposed wafer rather than for an average wafer. Close the outer loop: YieldStar overlay data and HMI defect inspection feed slower corrections to scanner settings and OPC models, catching drift that in-scanner sensors cannot see.
+
+**Bottleneck relieved / created:** Bottleneck relieved: metrology overhead. Serial scanners spent a large fraction of cycle time aligning and levelling; TWINSCAN overlaps that work with exposure, so throughput is set by exposure and swap dynamics instead. Bottlenecks created: dynamics and matching. Two tables must be matched to sub-nanometre overlay across tools (0.9 nm matched-machine on NXE:3800E, 1.3 nm on NXT:2100i), stage acceleration and settling fight vibration and heating, reticle stages must move far faster than wafer stages (up to 150 m/s2 in ASML's general description, more in High NA), and every correction model becomes a yield-critical software asset.
+
+**Governing numbers:** Governing numbers: TWINSCAN brought to market in 2000, first dual-stage system shipped in 2001 (AT:750T, 248 nm); wafer position measured some 20,000 times per second to about 60 picometres; magnetically levitated tables accelerate at up to 7 g in ASML's general mechanics description (5 g cited for the 2008 NXT platform); handlers process over 275 wafers per hour in DUV-class operation; NXT:2100i 295 wafers/hour with 0.9/1.3 nm overlay; NXE:3800E 220 wafers/hour and 0.9 nm matched-machine overlay; EXE:5200B at least 175 wafers/hour despite half-size fields. Dose, sampling plan and field count conditions apply to every throughput figure.
+
+**Sources:** Sources: ASML Mechanics and mechatronics and TWINSCAN 20 years pages; ASML NXT:2100i, NXE:3600D and NXE:3800E product pages; ASML Measuring accuracy page for YieldStar/HMI loops; ASML 2022 Form 20-F extract for NXT:2100i productivity. Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### EUV light path — control and compute primitives (Level-3)
+
+The optical and plasma parts are analog physics, not circuits; the primitives below are the digital control electronics that keep source, stages and dose locked together. ASML publishes almost no control-electronics internals, so parameters are unpublished unless stated.
+
+- Pulse-timing FIFOs / event queues: Buffer droplet, pre-pulse and main-pulse events so laser firing stays phase-locked to droplet arrival at 50 kHz; depth and width unpublished.
+
+- Comparators and threshold detectors: Detect droplet presence and position error against timing windows and trigger or inhibit pulses; thresholds unpublished.
+
+- Counters and credit counters: Count pulses, dose quanta and collector-cleaning cycles, and budget pulse energy per field; widths unpublished.
+
+- FSMs / sequencers: Sequence source states — droplet generation, pre-pulse, main pulse, debris mitigation, dose servo — and interlock vacuum and hydrogen subsystems.
+
+- Muxes / demuxes: Route sensor streams (droplet, laser energy, EUV power, temperature) into control processors and calibration paths; port counts unpublished.
+
+- Adder trees / MAC arrays: Accumulate dose, compute pulse-energy corrections and run machine-model arithmetic for mirror heating compensation; sizes unpublished.
+
+- SRAM register files and buffers: Hold correction tables, pupil settings and per-field dose maps close to the real-time controllers; capacities unpublished.
+
+- Synchronizers and clock-domain crossing: Align laser, stage and sensor clocks so a pulse train, a scan trajectory and a dose integral refer to the same instant; jitter budgets unpublished.
+
+Boundary: plasma formation, mirror reflectivity and hydrogen chemistry are not decomposable into circuit primitives; only their sensing and control electronics are, and ASML does not publish those designs.
+
+#### TWINSCAN dual stage and control loop — primitives (Level-3)
+
+Stage motion is mechatronics; the primitives are the servo, metrology and correction electronics that hold nanometre placement during multi-g scans. Parameters unpublished unless stated.
+
+- Encoder counters and position registers: Count encoder or interferometer fringes into wafer and reticle position at the published 20,000 measurements per second class rate; word widths unpublished.
+
+- Comparators and priority encoders: Flag alignment-mark peaks, focus errors and limit violations, arbitrating which correction or interlock acts first.
+
+- Crossbars and arbiters: Share metrology data, correction tables and trajectory commands between the two tables, reticle stage and optics manipulators without stalling the scan.
+
+- FIFOs / queues: Queue fields, correction vectors and handler moves so swap, expose and measure pipelines stay full; depths unpublished.
+
+- Adder trees and multiplier arrays: Evaluate servo filters, feed-forward dynamics models and overlay correction polynomials in real time; throughput unpublished.
+
+- CAMs / lookup tables: Match alignment marks, recipe entries and correction-table indices to stored patterns and per-field settings.
+
+- Pipeline registers: Stage sensor samples through filtering, model prediction and actuator commands with fixed latency inside the servo loop.
+
+- Credit counters and flow control: Throttle metrology sampling and data movement so correction computation keeps pace with stage motion at full wafers-per-hour rate.
+
+Boundary: magnetic levitation, structural dynamics and thermal deformation are physical plant, not primitives; ASML publishes accelerations and sensor accuracy, not controller silicon.
+
+**Down to the gates (Level-4)**
+
+#### EUV light path control electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard, for the control primitives above; none of this is a claim about ASML's unpublished controller silicon, and the plasma and optics are not gate-decomposed.
+
+- FIFO (textbook-standard): Register or SRAM array plus write/read pointer counters and full/empty comparators; pointers are binary or Gray counters of D flip-flops.
+
+- Comparator (textbook-standard): XOR gates per bit for equality or a subtractor chain of full adders for magnitude, reduced by AND/OR trees to a single flag.
+
+- Counter (textbook-standard): Toggle flip-flops or D flip-flops with XOR feedback and carry lookahead; each flip-flop is two cross-coupled latch stages of NAND/NOR gates.
+
+- FSM (textbook-standard): State register of D flip-flops feeding combinational next-state logic synthesised to NAND/NOR and inverter gates.
+
+- Mux / demux (textbook-standard): Transmission gates (one NMOS plus one PMOS per leg) or NAND/NOR trees selected by decoded select lines.
+
+- Adder tree / MAC (textbook-standard): Full adders (two half adders: XOR for sum, AND/OR for carry) in carry-save trees, multipliers as AND partial-product arrays.
+
+- SRAM bank (textbook-standard): 6T cells (cross-coupled inverters plus two access transistors), row decoder, column muxes and sense amplifiers.
+
+- Synchronizer (textbook-standard): Two or three cascaded D flip-flops on the destination clock, trading latency for metastability resolution time.
+
+Leaf cells bottom out at transistors: NAND2 is 4 transistors, a transmission gate is 2, a 6T SRAM cell is 6, a standard-cell D flip-flop roughly 20-28 transistors — all textbook-standard.
+
+#### TWINSCAN control electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard; stage mechanics, levitation and optics are analog plant and are not gate-decomposed, and ASML controller silicon is unpublished.
+
+- Position counter / register (textbook-standard): D flip-flop registers with incrementer adders; each flip-flop is master-slave latches of cross-coupled NAND/NOR gates.
+
+- Priority encoder (textbook-standard): OR-tree of request lines with masking AND gates producing a binary index and a valid flag.
+
+- Crossbar arbiter (textbook-standard): Mux trees per output port steered by arbiter FSMs and grant registers; round-robin state is a rotating one-hot register.
+
+- Queue (textbook-standard): SRAM or register array with pointer counters and full/empty comparators, as in the source controller.
+
+- Multiplier array (textbook-standard): AND-gate partial products summed by full-adder carry-save trees and a final carry-propagate adder.
+
+- CAM (textbook-standard): SRAM cell plus XOR match logic per bit feeding a matchline, with priority encoding of the winning entry.
+
+- Pipeline register (textbook-standard): Banks of D flip-flops clocked together, roughly 20-28 transistors per bit in a standard-cell library.
+
+- Credit counter (textbook-standard): Up/down counter of flip-flops and adders, decremented on send and incremented on credit return, with zero comparators.
+
+All gate and transistor counts here are textbook-standard constructions of the named primitives, never measurements of ASML hardware.
+
+**Key numbers**
+
+- Founded 1984 as Philips/ASM International joint venture; independent 1988; HQ Veldhoven, Netherlands
+
+- 2024 net sales €28.3 billion, gross margin 51.3%, net income €7.6 billion; 2025 net sales €32.7 billion
+
+- More than 44,000 employees (FTE); 44,027 FTE in 2024 annual report; 60+ locations
+
+- EUV wavelength 13.5 nm; tin droplets about 25 microns, 70 m/s, 50,000 pulses per second
+
+- NXE:3800E 0.33 NA: up to 220 wafers/hour, matched-machine overlay down to 0.9 nm (2024 report)
+
+- EXE:5200B 0.55 NA High NA: 8 nm resolution, at least 175 wafers/hour, first shipped early April 2025
+
+- High NA anamorphic 4x/8x demagnification; half field 26 x 16.5 mm vs 26 x 33 mm NXE field
+
+- NXT:2100i ArF immersion: 295 wafers/hour (2022 filing), overlay 0.9 nm single / 1.3 nm matched
+
+- TWINSCAN dual stage since 2000; position measured 20,000x/sec to about 60 picometres
+
+- Installed-base management sales €6.494 billion in 2024, €8.193 billion in 2025; backlog €38.8 billion end-2025
+
+- Mistral AI September 2025: €1.3 billion investment, about 11% fully diluted, strategic partnership
+
+- Q3 2025 net sales €7.5 billion, net bookings €5.4 billion of which €3.6 billion EUV
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: wavelength steps taken only when the whole ecosystem (source, optics, mask, resist, metrology) can follow; TWINSCAN overlap of measure and expose; immersion as an NA multiplier that extended 193 nm for two decades; holistic lithography closing loops before, during and after exposure;. Limits and tradeoffs: EUV photon economy is brutal — a few percent of source light reaches the wafer, so tools are large, power-hungry and expensive, collector and pellicle lifetimes tax availability, and resist stochastics cap how far dose can fall; High NA halves the field, forcing stitching for large dies and much faster stages; depth of focus shrinks as NA rises, tightening focus and wafer-flatness budgets. Concentration — sole-source EUV, one optics supplier, export controls, cyclic bookings — makes it systemically fragile. Lineage: Philips stepper research to PAS 5500, TWINSCAN in 2000-2001, immersion in 2003-2004, Brion in 2007, Cymer in 2013, HMI in 2016, NXE production from 2017-2019, High NA from 2023, Hyper NA studies for the 2030s. One-line summary: ASML turned lithography into a controlled photon-and-mechatronics system whose source, mirrors, dual stages and feedback loops decide what silicon can be manufactured at all.
+
+**Honesty / disputes**
+
+Honesty and disputes: ASML publishes product capabilities, financials and general technology descriptions, but not system prices, mirror prescriptions, source pulse energies per product, servo designs or controller silicon; anything at that level here is labelled unpublished or textbook-standard. Superlatives need care: ASML calls EUV a technology entirely unique to ASML and TWINSCAN the only dual-stage platform, which is consistent with no competing commercial EUV system, but market-share figures (about 83 to 94 percent of lithography, 100 percent of EUV) and High NA prices (about €350 million, $350-400 million, up to $400 million in secondary reports) vary by definition, year and currency and are recorded as disputed. Throughput claims are condition-dependent: 220 wafers/hour for NXE:3800E, 175 for EXE:5200B, more than 200 for the originally announced EXE:5200 and 185-plus for EXE:5000 in secondary reports differ by dose, field count and maturity, and a 230 wafers/hour record reported in 2026 is not the same as a shipped specification. Founding and acquisition-price details mix primary and secondary sources. Export-control statements are time-stamped expectations; Hyper NA timing is research guidance. Where sources disagree, fact records keep both values.
+
+**Fact records**
+
+109 fact records appended to fact-records.json in the same run ({'disputed': 22, 'verified': 74, 'unverifiable': 13}); EUV/DUV platform, NXE:3800E and EXE:5200B specifications, TWINSCAN dual stage, holistic lithography, financials, export controls and Mistral investment checked against ASML, Intel and ZEISS primary sources; prices, market share and throughput-at-dose conditions disputed.
+
+### Applied Materials — Materials Engineering Platform: Endura/Producer Deposition, Sym3 Etch, Reflexion CMP, eBeam Control (founded 1967; fiscal 2026 revenue $34.45 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Applied Materials, Inc. (NASDAQ: AMAT), headquartered in Santa Clara, California, is the broadest materials-engineering equipment company in semiconductors: the systems that deposit, etch, implant, polish, inspect and package the films and structures of a chip, everything except the lithography scanner that prints the pattern. Founded in 1967 and public since 1972, it is led by Gary Dickerson, president and chief executive since September 2013, who arrived with the 2011 Varian ion-implant acquisition. The platform has four layers. First, deposition: Endura physical vapour deposition (PVD) and integrated metallisation, Producer chemical vapour deposition (CVD) on a Twin Chamber architecture introduced in 1998, Centura and Centris epitaxy, atomic layer deposition (ALD) and thermal systems, and the 2026 Spectral ALD and Viva radical-treatment systems for gate-all-around (GAA) transistors at 2 nm and beyond. Second, pattern shaping: Centris Sym3 conductor etch, whose 2026 Sym3 Z Magnum uses second-generation pulsed voltage technology for angstrom-level trench control, plus Selectra selective etch for nanosheet release and 3D NAND wordline separation. Third, planarisation, implant and packaging: Reflexion chemical mechanical planarisation (CMP), VIISta ion implantation, electrochemical deposition, and the Kinex integrated die-to-wafer hybrid bonder co-developed with Besi. Fourth, process control and services: Enlight optical inspection, SEMVision e-beam defect review, PROVision e-beam metrology linked by ExtractAI, and Applied Global Services spares, service and factory-automation software against the installed base. Fiscal 2026 revenue was a record $34.45 billion, up 21 percent, after $28.37 billion in fiscal 2025; in October 2026 Applied unveiled its roughly $5 billion EPIC Center in Sunnyvale, a 600,000-square-foot collaborative research facility. Architecturally Applied is not a chip but the cluster-tool architecture that builds chips one atomic layer at a time: single-wafer chambers around vacuum transfer robots, integrated multi-step sequences under vacuum, and inspection feedback loops.
+
+Applied matters because modern scaling is materials scaling: gate-all-around nanosheets, cobalt, ruthenium and molybdenum wiring, 3D NAND stacks of hundreds of layers, DRAM capacitors and HBM stacking are all won or lost in deposition, etch, planarisation and inspection rather than in transistor lithography alone. No rival spans as many process steps, so Applied can sell an integrated sequence — pre-clean, deposit, anneal, polish, inspect — co-optimised as one solution instead of a single chamber, and each installed system pulls decades of spares, service and upgrade revenue: Applied Global Services was $6.39 billion of fiscal 2025 revenue and backlog stood at $15.0 billion at the end of that year. The same breadth is the limit: Applied does not make lithography scanners, where ASML dominates, and it faces Lam Research in etch and deposition, Tokyo Electron across deposition and etch, and KLA in process control, so leadership is step-by-step rather than absolute. Geopolitics cuts deepest here: China was about 30 percent of fiscal 2025 revenue by customer location, trade restrictions reduced the accessible China market through 2025, and Applied expected lower China wafer-fab-equipment spending in 2026 even as fiscal 2026 revenue still grew 21 percent to $34.45 billion on AI-driven demand. For a silicon library, Applied is the reference case of the cluster tool as architecture: vacuum-integrated chambers, atomic-layer process control, and metrology feedback deciding whether a node yields.
+
+**Building blocks**
+
+- Endura integrated metallisation (PVD/ALD/CVD): Up to nine vacuum chambers including two preclean, mixing sputter, ALD and CVD steps in one Integrated Materials Solution for cobalt, tungsten, MRAM and interconnect films.
+
+- Producer CVD — Twin Chamber platform: PECVD and sub-atmospheric CVD for dielectrics, hardmasks and strain films; Twin Chamber processes up to six wafers at once with remote-plasma chamber cleans.
+
+- Centura/Centris epitaxy, ALD and thermal: Selective SiGe and Si:P source/drain epitaxy, high-k ALD gate stacks, rapid thermal processing and Spectral quad-reactor ALD for molybdenum and silicon nitride.
+
+- Sym3 / Selectra etch: High-conductance conductor etch with pulsed RF and pulsed-voltage ion control for GAA trenches, plus radical selective etch for nanosheet release and wordline separation.
+
+- Reflexion CMP and electrochemical deposition: Three-platen sequential polishing with multi-zone heads, in-situ endpoint and profile control, post-CMP clean/dry, and copper plating for damascene and packaging.
+
+- VIISta ion implantation: Varian-lineage implanters spanning high-energy, medium-current and high-current doping with precise dose and angle control for transistor formation.
+
+- Process control — Enlight, SEMVision, PROVision, ExtractAI: Optical inspection finds candidates, cold-field-emission e-beam review classifies buried defects, e-beam metrology measures CD and overlay, AI links the loops.
+
+- Advanced packaging, services and EPIC co-development: Kinex hybrid bonding with Besi, TSV/microbump suites, Applied Global Services spares and automation software, and the EPIC Center collaborative fab.
+
+**The piece that makes it special**
+
+The piece that makes Applied special is integration under vacuum, sold as a materials solution rather than a chamber. The cluster tool — single-wafer process chambers around a central vacuum robot, pioneered in the Precision 5000 of 1987 and generalised across Endura, Producer and Centura — lets a wafer move from pre-clean to PVD to ALD to CVD without ever seeing air, so interfaces that would oxidise in seconds stay pristine and films of thirty-plus atomic layers can be stacked as one recipe. Applied then extends the same idea beyond one tool: cobalt interconnect as an Endura-plus-Producer-plus-Reflexion-plus-e-beam suite, hybrid bonding as one Kinex system controlling queue time between steps, and process development itself integrated into the EPIC Center. Breadth is the moat and the risk: no rival covers as many steps, but leadership must be re-won chamber by chamber against Lam, Tokyo Electron and KLA, and lithography — the most valuable step — belongs to ASML.
+
+**The architecture**
+
+The architecture is the single-wafer cluster tool, generalised across every process step. A wafer enters through a loadlock from its FOUP, is mapped and oriented, and a vacuum robot moves it between process chambers arranged around a central transfer chamber, so sequential steps — degas, pre-clean, deposit, anneal — happen without atmospheric exposure that would oxidise or contaminate fresh interfaces. Applied's 2012 filing states the pattern plainly: most products are single-wafer systems with multiple process chambers attached to a base platform, sold on Endura, Centura, Producer, Raider, VIISta and Vantage platforms supporting ALD, CVD, ECD, PVD, etch, ion implantation and RTP. Each chamber is its own physics package: a PVD chamber sputters atoms from a target in argon plasma; a PECVD chamber dissociates precursor gases in RF plasma above a heated wafer; an ALD chamber alternates self-limiting precursor and reactant pulses to add roughly a monolayer per cycle; an etch chamber accelerates ions through a sheath to carve trenches while radicals passivate sidewalls; a CMP platen presses the wafer against a slurry-wetted pad so chemistry softens and abrasion removes the film. System intelligence matches chamber to chamber so every wafer sees the same process, schedules parallel chambers for throughput, and holds queue time between steps inside the window where surfaces stay clean and chemically active — the same queue-time control Kinex applies between hybrid-bonding steps. Around the tools sit slower loops: optical and e-beam inspection sample the wafer, ExtractAI classifies the full defect map from reviewed samples, and engineers or automation adjust recipes, chamber matching and maintenance before drift becomes scrap. Throughput is therefore a scheduling and materials budget: chamber count and process time per wafer, robot transfer overhead, chamber clean and preventive-maintenance intervals (Producer GT cleans extended intervals to 150,000 wafers in 2007 reporting), consumables such as targets, pads and slurry, and inspection sampling together set cost per wafer pass.
+
+**How work flows through it**
+
+- Recipe and chamber matching: Process engineers qualify a multi-step sequence; system intelligence matches every chamber so each wafer sees the same film, profile and defect level.
+
+- Load, map and transfer: Wafers arrive in FOUPs, pass through loadlocks, are mapped and oriented, and vacuum robots move them between chambers without atmospheric exposure.
+
+- Deposit, etch, polish: Chambers add or remove material atom layer by atom layer — sputter, CVD, ALD, epitaxy, plasma etch, implant, CMP — in the integrated sequence.
+
+- Inspect and classify: Enlight optical inspection scans for defect candidates; SEMVision e-beam review resolves and classifies samples; ExtractAI labels the full map.
+
+- Feed back and maintain: Metrology and defect data adjust recipes, chamber matching and preventive maintenance; AGS spares and field engineers keep the installed base running.
+
+- Package and stack: Kinex hybrid bonding, TSV, plating and CMP suites stack dies into HBM and chiplet systems, extending materials engineering into the package.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Endura Integrated Materials Solution: vacuum cluster metallisation
+
+**Internal organisation:** Internal organisation: a central vacuum transfer chamber with robot, surrounded by up to nine process chambers including two preclean chambers for native-oxide removal, plus loadlocks to the factory interface. Chamber types mix on one platform: argon pre-clean and degas, PVD sputter chambers (titanium, cobalt, tungsten, copper seed), ALD barrier chambers (titanium nitride, tantalum nitride), CVD fill chambers, anneal and cool-down, and on Clover/Impulse variants on-board metrology that measures layer thickness with sub-angstrom sensitivity as films are created. The 2018 cobalt solution combined pre-clean, PVD, ALD and CVD on Endura, then anneal on Producer, planarisation on Reflexion LK Prime and e-beam inspection on PROVision. Ioniq (2022) replaces high-resistance titanium-nitride liner/barrier with pure PVD tungsten combined with CVD tungsten in a single high-vacuum system. Clover MRAM (2019) runs nine unique chambers depositing up to five materials per chamber for stacks of at least 30 layers, with cryogenic cooling and high-temperature treatment under the highest vacuum Applied had achieved in a system.
+
+**Trace:** A patterned wafer with etched contact holes enters the loadlock and is mapped. Pre-clean: Argon sputter etch strips native oxide and etch residue from the contact bottom without breaking vacuum. Barrier and anchor: PVD titanium and ALD titanium nitride line the feature; PVD cobalt anchors to the bottom so fill adheres. Fill and anneal: CVD cobalt conformally fills the feature; anneal on Producer reflows the metal, removes the seam and grows grains for lower resistance. Polish and inspect: Reflexion CMP removes the overburden to a planar surface; e-beam inspection checks for voids before the next wiring level.
+
+**Bottleneck relieved / created:** Bottleneck relieved: interface contamination and step-to-step queue time. Air exposure between barrier, liner and fill oxidises fresh metal and raises contact resistance; vacuum integration removes that exposure and lets incompatible-looking steps run as one qualified recipe. Bottlenecks created: chamber matching and scheduling. Nine chambers must deposit identical films wafer after wafer, the robot and transfer chamber serialise moves, targets erode and chambers need cleans, and a single chamber down can idle the integrated sequence — which is why matching software, spares and service are part of the product.
+
+**Governing numbers:** Governing numbers: up to nine process chambers including two preclean (Endura product page); Clover nine chambers, up to five materials per chamber, MRAM stacks of at least 30 layers, some 500,000 times thinner than a human hair (2019 release); Impulse up to nine chambers with on-board metrology; Ioniq enables 2D scaling to the 3 nm node and beyond (2022 release, vendor claim); Spectral molybdenum ALD contact resistance up to 15 percent below the Endura Volta tungsten benchmark (2026 release, vendor claim). Applied publishes no chamber-level throughput, vacuum level, target life or robot cycle-time specifications for current Endura configurations.
+
+**Sources:** Sources: Applied Endura PVD product page; cobalt Integrated Materials Solution release 5 Jun 2018; Ioniq PVD release 26 May 2022; Clover/Impulse emerging-memory release 9 Jul 2019; Spectral ALD in transistor/wiring release 10 Feb 2026. Exact quotes in fact records.
+
+#### Signature block 2 — eBeam process control: Enlight, SEMVision, PROVision and ExtractAI
+
+**Internal organisation:** Internal organisation: three tool classes plus a software loop. Enlight optical inspection scans whole wafers fast and returns defect candidates — particles, bridges, scratches — as a dense map. SEMVision e-beam review revisits sampled candidates with a cold-field-emission (CFE) electron column at sub-nanometre resolution, imaging buried defects optics cannot resolve, while deep-learning models sort true defects from nuisance detections into classes such as voids, residues, scratches and particles. PROVision shares the e-beam imaging column but is optimised for speed and measurement: critical dimensions, pattern edge placement and e-beam overlay across multiple layers. ExtractAI closes the loop: review results on a sample train inference that classifies the remaining optical candidates in real time. The 2026 SEMVision H20 uses second-generation CFE and AI image models, with results up to 3X faster than prior techniques in Applied's claim; advanced nodes produce up to 100X more review candidates, which is the problem the loop exists to solve.
+
+**Trace:** After etch, an Enlight scan flags a million possible defects on a wafer (2021 master-class illustration). Sample for review: SEMVision revisits a sample of candidates, imaging each at sub-nanometre resolution to separate real defects from nuisance. Classify with AI: Deep-learning models label voids, residues, scratches and particles; ExtractAI inference extends the labels to the full optical map. Measure the pattern: PROVision measures CD and overlay at many sites, checking whether the etched pattern matches design intent layer to layer. Feed back to process: Engineers trace the defect class to its originating step and adjust etch, deposition or CMP recipes before the next lot.
+
+**Bottleneck relieved / created:** Bottleneck relieved: inspection data volume. Optical tools find candidates far faster than e-beam tools can review them, and buried GAA and high-aspect-ratio memory defects are invisible to optics; sampling plus AI classification makes the slow, sensitive tool govern the fast, noisy one. Bottlenecks created: sampling risk and model trust. A sampled review can miss rare killer defects, deep-learning classifiers must be retrained per fab and product, and e-beam throughput still caps how much of a wafer can be measured directly.
+
+**Governing numbers:** Governing numbers: SEMVision H20 sub-nanometre resolution and up to 3X faster results (2026, vendor claim); up to 100X more defect candidates at advanced nodes (vendor claim); PROVision introduced 2016, PROVision 3E shipping from 2020 and launched Oct 2021; Enlight with ExtractAI launched Mar 2021. Applied publishes no beam current, pixel rate, review throughput in defects per hour, or classifier accuracy figures for current systems.
+
+**Sources:** Sources: Applied process-control master-class remarks 18 Oct 2021; SEMVision H20 release coverage Mar 2026; Kinex/Xtera/PROVision 10 release 7 Oct 2025. Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### Endura cluster control — primitives (Level-3)
+
+The sputter, plasma and vacuum parts are analog process physics, not circuits; the primitives below are the digital control electronics that schedule chambers, robots, gas, RF power and safety interlocks. Applied publishes almost no controller internals, so parameters are unpublished unless stated.
+
+- Recipe sequencer FSMs / controllers: Step each chamber through pump, strike plasma, deposit, purge and vent states in the qualified sequence; state counts and timing resolution unpublished.
+
+- Wafer-tracking FIFOs / queues: Track wafer identity, slot and process history as robots move wafers between loadlocks and chambers; depths unpublished.
+
+- Chamber-matching register files / SRAM banks: Store per-chamber offsets for thickness, uniformity and temperature so nine chambers deposit as one; sizes unpublished.
+
+- Robot motion controllers and servo loops: Drive transfer-robot axes and wafer placement into each chamber with repeatable handoff; servo rates unpublished.
+
+- RF and DC power-supply control loops: Regulate sputter target power, bias and plasma ignition, including arc detection and recovery; loop parameters unpublished.
+
+- Gas-delivery muxes and mass-flow control: Select and meter argon, nitrogen and precursor flows per chamber step; channel counts unpublished.
+
+- Sensor ADCs and threshold comparators: Digitise pressure, temperature, reflected RF power and endpoint signals and trip interlocks on excursion; resolutions unpublished.
+
+- Safety interlock logic and credit counters: Enforce vacuum, door and gas interlocks and count target life, chamber cleans and wafer passes toward maintenance; limits unpublished.
+
+Primitive parameters are unpublished by Applied; roles above describe the control functions any such cluster tool must implement, not a disclosed Applied controller design.
+
+#### eBeam process-control compute — primitives (Level-3)
+
+The electron column is analog physics; the primitives below are the digital imaging and inference electronics behind Enlight, SEMVision, PROVision and ExtractAI. Applied publishes no detector, digitiser or accelerator specifications, so parameters are unpublished unless stated.
+
+- Image FIFOs / line buffers: Buffer optical scan lines and e-beam raster lines between detectors and classification hardware; depths unpublished.
+
+- Detector ADCs and comparators: Digitise secondary-electron and optical signals and threshold defect candidates against reference images; resolutions unpublished.
+
+- Stage servo controllers and position counters: Move and settle the wafer stage under the column and register defect coordinates to wafer maps; rates unpublished.
+
+- Defect-candidate queues / priority encoders: Rank up to millions of optical candidates so e-beam review samples the most informative first; queue sizes unpublished.
+
+- CNN inference accelerators (MAC arrays): Run deep-learning defect classification and ExtractAI inference on review images; array sizes and precision unpublished.
+
+- SRAM banks / register files for model weights: Hold classifier weights and per-fab training updates near the inference datapath; capacities unpublished.
+
+- Coordinate-transform adder trees and multipliers: Convert stage, image and design coordinates for CD, overlay and defect-location reporting; widths unpublished.
+
+- Host interface crossbars / DMA engines: Move defect maps, images and metrology results between tool compute and fab automation; bandwidths unpublished.
+
+Primitive parameters are unpublished by Applied; roles describe the imaging functions the published tool behaviour requires, not disclosed silicon.
+
+**Down to the gates (Level-4)**
+
+#### Endura cluster control electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard, for the control primitives above; none of this is a claim about Applied's unpublished controller silicon, and plasma, vacuum and sputter physics are not gate-decomposed.
+
+- FIFO (textbook-standard): Register or SRAM array plus write/read pointer counters and full/empty comparators; pointers are binary or Gray counters of D flip-flops.
+
+- FSM controller (textbook-standard): State register of D flip-flops, next-state combinational logic of NAND/NOR gates, and output decode; one-hot or binary encoding.
+
+- SRAM bank (textbook-standard): 6T cells (two cross-coupled inverters plus two access transistors) with row decoder, column muxes and sense amplifiers.
+
+- Servo PID loop (textbook-standard): Error subtractor, multiplier-accumulator for proportional/integral/derivative terms, and DAC output register, clocked per servo tick.
+
+- Comparator (textbook-standard): Differential pair with current-mirror load and latch; digital magnitude comparators are XOR/AND trees per bit.
+
+- Mux / demux (textbook-standard): Transmission gates (one NMOS plus one PMOS per leg) or NAND/NOR select trees steering gas, sensor or data channels.
+
+- Counter (textbook-standard): Chain of toggle flip-flops with AND-gate carry lookahead; terminal-count decode drives maintenance or interlock flags.
+
+- D flip-flop (textbook-standard): Two cross-coupled latch stages (master and slave), each an inverter loop with transmission-gate input; roughly 20-28 transistors in a standard cell.
+
+All gate and transistor constructions in this section are textbook-standard; Applied publishes no controller gate structure.
+
+#### eBeam imaging and inference electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard, for the imaging primitives above; none of this is a claim about Applied's unpublished electronics, and the electron column is not gate-decomposed.
+
+- Line buffer FIFO (textbook-standard): Dual-port SRAM array with independent write/read pointers, full/empty comparators and Gray-code synchronisers across clock domains.
+
+- ADC (textbook-standard): Comparator array or SAR loop: sample-and-hold capacitor, DAC ladder, comparator latch and successive-approximation register.
+
+- MAC array (textbook-standard): Multiplier arrays of AND partial products summed by carry-save adder trees into accumulator registers per output channel.
+
+- Full adder (textbook-standard): Two half adders: sum is XOR of inputs, carry is AND/OR majority logic; about 28 transistors in static CMOS.
+
+- Priority encoder (textbook-standard): Tree of OR gates and muxes selecting the highest-priority asserted candidate with a valid flag.
+
+- SRAM weight bank (textbook-standard): 6T cells with row decoders, column muxes and sense amplifiers, banked for parallel weight reads.
+
+- Barrel shifter (textbook-standard): Log-depth mux stages shifting coordinates or fixed-point values by a binary-encoded amount.
+
+- Crossbar switch (textbook-standard): Grid of transmission-gate or tri-state mux crosspoints with arbiter FSMs granting one input per output per cycle.
+
+All gate and transistor constructions in this section are textbook-standard; Applied publishes no imaging-silicon gate structure.
+
+**Key numbers**
+
+- Founded 1967; public 1972; HQ Santa Clara, California; CEO Gary Dickerson since September 2013
+
+- Fiscal 2026 revenue $34.45 billion, up 21%; GAAP gross margin 50.0%, EPS $12.62; Q4 FY2026 $10.41 billion
+
+- Fiscal 2025 revenue $28.37 billion; Semiconductor Systems $20.80B, Applied Global Services $6.39B
+
+- About 36,500 regular full-time employees across 25 countries at end of fiscal 2025 (10-K)
+
+- Backlog $15.002 billion at 26 Oct 2025: Systems $7.105B, AGS $7.141B, Corporate and Other $0.756B
+
+- Endura: up to nine process chambers incl. two preclean; Clover MRAM nine chambers, 5 materials/chamber
+
+- Producer introduced 1998; Twin Chamber up to six wafers at once; Producer GT 100th shipment Aug 2007
+
+- Sym3 introduced 2015; 5,000th chamber shipped by Aug 2020; Sym3 Z Magnum PVT2 Feb 2026
+
+- Spectral Mo ALD Feb 2026: contact resistance up to 15% below Endura Volta tungsten benchmark (vendor claim)
+
+- Kinex Oct 2025: integrated die-to-wafer hybrid bonder with Besi; EPIC Center unveiled Oct 2026, about $5B
+
+- Varian acquired 2011 for about $4.9 billion ($63/share); Tokyo Electron merger terminated Apr 2015
+
+- China about 30% of FY2025 revenue by customer location; trade restrictions cut accessible market in 2025
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: the single-wafer cluster tool integrating sequential steps under vacuum (Precision 5000, 1987); the Integrated Materials Solution selling a co-optimised multi-step sequence across platforms; atomic-layer process control spanning ALD, selective etch and radical treatment for GAA; e-beam process control closed by AI classification; and co-development at customer scale in the EPIC Center. Limits and tradeoffs: no lithography, so the highest-value step is ASML's; leadership is contested step by step by Lam, Tokyo Electron and KLA; China exposure near 30 percent of revenue meets export controls that shrink the accessible market; two failed mega-mergers (Tokyo Electron 2015, Kokusai Electric 2021) show regulators cap consolidation; and display and solar adjacencies never matched the semiconductor core. Lineage: founded 1967 for CVD equipment, public 1972, Precision 5000 cluster architecture 1987, Endura and Producer platforms through the 1990s, Varian implant acquisition 2011, cobalt and emerging-memory integrated solutions 2018-2019, Kinex hybrid bonding 2025, Spectral/Viva/Sym3 Z Magnum GAA systems and the EPIC Center in 2026. One-line summary: Applied Materials is the materials-engineering platform company — vacuum-integrated cluster tools that deposit, etch, polish, implant, inspect and package nearly every layer of a chip except the lithography pattern itself.
+
+**Honesty / disputes**
+
+Honesty and disputes: Applied publishes product capabilities, financials and process claims, but not system prices, chamber throughputs, vacuum levels, controller silicon or classifier accuracy; anything at that level here is labelled unpublished or textbook-standard. Superlatives need care: leader in materials engineering, most successful metallisation system, industry-first hybrid bonder and 3X/15 percent/100X performance figures are vendor claims recorded as disputed where independent confirmation is absent, and overall equipment ranking depends on whether lithography is counted — secondary sources place Applied second to ASML by revenue while Applied claims materials-engineering leadership. Founding details (exact date, founders, first products), market shares by step, EPIC Center final spend (about $5 billion expected over time, not all spent at unveiling), China revenue share by definition (customer location versus systems-and-services), and export-control revenue impact are disputed or definition-dependent. Fiscal years end in late October, so fiscal 2026 is not calendar 2026.
+
+**Fact records**
+
+104 fact records appended to fact-records.json in the same run ({'disputed': 28, 'verified': 63, 'unverifiable': 13}); 63 verified, 28 disputed, 13 unverifiable; 82 exact quotes; unverifiable quotes null; vendor superlatives and benchmark claims disputed.
+
+### Lam Research — Etch and Deposition Platform: Akara/Kiyo/Flex Etch, ALTUS Halo Deposition, Aether Dry Resist (founded 1980; fiscal 2026 revenue $23.23 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Lam Research Corporation (NASDAQ: LRCX), headquartered in Fremont, California, is the etch-and-deposition specialist of semiconductor equipment: the plasma tools that carve features into wafers, the deposition tools that fill them with metal and dielectric films, the wet-clean tools that strip residues between steps, and increasingly the dry-resist technology that patterns EUV layers before etching begins. Founded in January 1980 and named for founder David Lam, public since May 1984, it is led by Tim Archer, president and chief executive since December 2018, who arrived as chief operating officer with the 2012 Novellus Systems merger that added thin-film deposition to Lam's plasma-etch core. The platform has four layers. First, etch: Kiyo conductor etch with more than 30,000 chambers in production, Flex and Vantex dielectric etch for high-aspect-ratio 3D NAND channel holes with Lam Cryo 3.0 cryogenic etching optimised for 400 layers and beyond, and Akara, the 2025 conductor etcher whose DirectDrive solid-state plasma source, TEMPO pulsing and SNAP ion-energy control target gate-all-around, CFET and 3D DRAM structures. Second, deposition: ALTUS atomic layer deposition (ALD) and chemical vapour deposition (CVD) for tungsten and, since ALTUS Halo in 2025, molybdenum metallisation, VECTOR plasma-enhanced CVD dielectrics, Striker ALD dielectrics, SPEED gapfill and SABRE electrochemical copper plating. Third, clean and patterning: EOS and DV-Prime single-wafer wet clean, Coronus bevel clean, and Aether dry photoresist, selected in 2025 as production tool of record for advanced DRAM and demonstrated in 2026 with ASML and imec at 20 nm ruthenium pitch under single-exposure high-NA EUV. Fourth, installed-base intelligence: the Sense.i etch platform, Equipment Intelligence sensors and machine learning, the Dextro maintenance cobot, and the Customer Support Business Group (CSBG) with spares, upgrades and Reliant refurbished systems. Fiscal 2026 revenue was a record $23.23 billion, up 26 percent, and the September 2026 quarter reached $8.22 billion. Architecturally Lam is not a chip but the plasma-reactor architecture that shapes chips: confined plasmas, pulsed ion energy, cryogenic surface chemistry and atomic-layer films, wrapped in sensor-driven control.
+
+Lam matters because 3D scaling is etch-and-deposition scaling: 3D NAND stacks of hundreds of layers are defined by how deep and straight a channel hole can be etched and how completely tungsten or molybdenum fills the wordlines; gate-all-around and CFET transistors are defined by atomic-scale conductor etch and selective release; DRAM scaling to 4F2 and 3D DRAM needs the same precision in capacitor and channel structures; and EUV patterning yield increasingly depends on resist absorption and defectivity, where Aether dry resist attacks the dose-versus-defect tradeoff directly. Memory intensity is Lam's leverage and its exposure: systems revenue was $14.89 billion of fiscal 2026 revenue and customer support-related revenue $8.35 billion, so each installed chamber pulls years of spares and service, but China was 34 percent of fiscal 2026 revenue and export controls directly threaten the largest region. Lam does not make lithography scanners, where ASML dominates, nor the broad process-control portfolio of KLA — the 2015 merger with KLA-Tencor that would have combined them was terminated in October 2016 after antitrust feedback — and it faces Applied Materials and Tokyo Electron across etch and deposition step by step. For a silicon library, Lam is the reference case of plasma as architecture: ion energy, radical chemistry, temperature and pulsing treated as design variables, with equipment intelligence closing the loop chamber by chamber.
+
+**Building blocks**
+
+- Conductor etch — Kiyo and Akara: Transformer-coupled symmetric chambers with advanced plasma pulsing; Akara adds DirectDrive solid-state plasma source, TEMPO pulsing and SNAP ion-energy control for GAA, CFET and 3D DRAM.
+
+- Dielectric / HAR etch — Flex, Vantex, Cryo 3.0: Confined-plasma dielectric etch and cryogenic chemistry for 3D NAND channel holes to 400 layers and beyond, on Flex and Sense.i-based Vantex systems.
+
+- Selective, TSV and metal etch — Selis, Syndion, Versys: High-radical-density selective etch, deep silicon TSV/MEMS etch with fast gas switching, and metal etch for advanced BEOL patterning.
+
+- Metal deposition — ALTUS Halo and SABRE: CVD/ALD tungsten and barrier-free molybdenum fill for contacts, vias and wordlines; electrochemical copper plating for damascene and packaging bumps.
+
+- Dielectric deposition — VECTOR, Striker, SPEED: PECVD and ALD dielectrics on multi-station and quad-station architectures, gapfill, hardmasks, 3D NAND stack films and thick packaging dielectrics.
+
+- Wet clean and bevel clean — EOS, DV-Prime, Coronus: Single-wafer spin clean with multi-chemistry flexibility and lean-free drying, backside film removal, and plasma bevel cleaning at the wafer edge.
+
+- Aether dry resist patterning: Vacuum-based metal-organic resist deposition and dry development for EUV DRAM and high-NA EUV logic, extending single-print patterning.
+
+- Equipment Intelligence, Dextro and CSBG: Sense.i sensor-driven calibration and predictive maintenance, Dextro maintenance cobot, spares, upgrades, Reliant refurbished systems and services.
+
+**The piece that makes it special**
+
+The piece that makes Lam special is control of the plasma itself, treated as the design variable. Where a lithography scanner prints a pattern and a deposition tool adds a film, Lam's signature tools decide, pulse by pulse, what species reach the wafer, at what energy, at what temperature, and for how long — Kiyo's symmetric transformer-coupled chamber and Hydra uniformity correction, Flex's confined plasma, Cryo 3.0's sub-zero surface chemistry at the bottom of a 10-micron hole, and Akara's DirectDrive solid-state source responding 100 times faster in Lam's claim so TEMPO and SNAP can sculpt ion energy at nanosecond scale. The same control philosophy extends outward: ALTUS Halo removes the tungsten barrier entirely by changing the metal, Aether changes the resist from a spun liquid to a vacuum-deposited metal-organic film, and Equipment Intelligence plus Dextro extend control from the plasma to the maintenance event. Depth is the moat and the risk: Lam leads where structures go vertical, but it owns neither the scanner nor inspection, and memory cycles plus China export controls hit it first.
+
+**The architecture**
+
+The architecture is the single-wafer plasma reactor, generalised across etch, deposition and clean. A wafer enters a process chamber on an electrostatic chuck; gases flow in, RF or microwave power strikes a plasma, and the process is controlled by separating what the plasma makes — ions accelerated through a sheath to strike the wafer directionally, radicals that react chemically and isotropically, photons and heat — and then shaping each term: source power sets plasma density, bias power and pulsing set ion energy and its distribution, pressure and gas mix set radical composition, chuck temperature sets surface chemistry, and time-multiplexed pulsing alternates etch and passivation so sidewalls survive while bottoms advance. Kiyo's transformer-coupled symmetric chamber and Hydra correction address uniformity across the wafer and incoming pattern variability; Flex confines a small plasma volume for dielectric profile control and mask selectivity; Cryo 3.0 chills the wafer well below zero Celsius so reaction products and passivation behave differently at the bottom of a 10-micron channel hole than at its mouth; Akara's DirectDrive solid-state source responds to plasma changes 100 times faster than existing sources in Lam's claim, letting TEMPO and SNAP sculpt species and ion energy within each pulse. Deposition inverts the same reactor: ALD alternates self-limiting precursor and reactant pulses to add roughly a monolayer per cycle in ALTUS and Striker chambers, PECVD dissociates gases continuously in VECTOR multi-station modules, and SABRE plates copper electrochemically from solution. Around the chambers sit the Sense.i platform's compact high-density layout, Equipment Intelligence sensors that capture and analyse tool data for autonomous calibration and maintenance, Dextro cobots that repeat maintenance tasks at sub-micron precision, and CSBG spares and upgrades. Throughput is therefore a plasma and maintenance budget: etch rate and selectivity, chamber clean intervals, consumable part life, matching across chambers, and first-time-right recovery after maintenance together set cost per wafer pass.
+
+**How work flows through it**
+
+- Recipe and chamber matching: Process engineers qualify etch/deposition sequences; Equipment Intelligence matches chambers and calibrates autonomously so each wafer sees the same profile.
+
+- Pattern and resist: EUV or DUV lithography prints the mask; Aether dry resist can replace spun resist with vacuum-deposited metal-organic film and dry development.
+
+- Etch the structure: Kiyo/Akara carve conductor features, Flex/Vantex with Cryo 3.0 drill dielectric channel holes, Selis releases nanosheets selectively.
+
+- Deposit and fill: ALTUS fills contacts and wordlines with tungsten or molybdenum, VECTOR/Striker deposit dielectrics, SABRE plates copper wiring and bumps.
+
+- Clean and strip: EOS/DV-Prime wet clean and Coronus bevel clean remove residues and edge films without collapsing fragile high-aspect-ratio structures.
+
+- Maintain and upgrade: CSBG spares, Dextro cobot maintenance and Reliant systems keep the 100,000-chamber installed base productive across node conversions.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Plasma etch platform: Kiyo/Akara conductor etch and Flex/Vantex Cryo dielectric etch on Sense.i
+
+**Internal organisation:** Internal organisation: single-wafer reactive-ion-etch chambers on two platform generations. Kiyo conductor etch uses a transformer-coupled symmetric chamber design with advanced plasma pulsing, plus proprietary Hydra technology correcting incoming pattern variability for CD uniformity; more than 30,000 Kiyo chambers are in production. Flex dielectric etch confines a small-volume plasma with advanced RF pulsing for profile control and high mask selectivity. Sense.i (launched March 2020) repackages evolved Kiyo and Flex modules in a compact high-density architecture with Equipment Intelligence: sensors capture and analyse data, autonomous calibration and maintenance reduce downtime, and machine-learning algorithms self-adapt to minimise process variation, with more than 50 percent improvement in etch output density in Lam's claim. Vantex, designed for Sense.i, is the high-aspect-ratio dielectric etcher; Lam Cryo 3.0 adds high-power pulsed plasma, temperatures well below zero Celsius and novel chemistries, compatible with Flex and Vantex. Akara (February 2025) is the next conductor etcher on Sense.i: DirectDrive solid-state plasma source, TEMPO time-and-energy multiplexed pulsing for selectivity and microloading, and SNAP shaped nanosecond ion-energy control.
+
+**Trace:** A wafer with a deposited oxide/nitride stack and patterned hardmask enters a Vantex chamber on Sense.i. Strike and confine: RF power strikes a confined plasma; gas mix and pressure set radical composition for dielectric etching. Chill and pulse: Cryo 3.0 cools the chuck well below zero while pulsed plasma alternates etch and passivation, protecting sidewalls. Drill 10 microns: Ions accelerated through the sheath etch the hole bottom; profile control holds top-to-bottom CD deviation under 0.1 percent in Lam's claim. Clean and hand off: Residues are stripped and cleaned, then ALTUS deposition fills wordlines and channel materials in the etched structure.
+
+**Bottleneck relieved / created:** Bottleneck relieved: profile control at extreme aspect ratio. As NAND stacks pass 400 layers, channel holes exceed 50 times deeper than wide; conventional etching bows, twists or stops, and conductor features for GAA/CFET need atomic-scale selectivity without EUV defectivity. Cryogenic chemistry, confined plasma and nanosecond ion-energy shaping attack exactly that. Bottlenecks created: chamber matching, consumable wear and maintenance variability across tens of thousands of chambers, cryogenic thermal budget and gas abatement, and recipe transfer between Flex, Vantex and Akara generations — which is why Equipment Intelligence and Dextro are part of the etch product, not accessories.
+
+**Governing numbers:** Governing numbers: more than 30,000 Kiyo chambers in production (Akara page); Sense.i more than 50 percent etch output density improvement and more than four million wafers processed on Lam etch systems every month at 2020 launch (vendor claims); Cryo 3.0 optimised for 400 layers and beyond, channels as deep as 10 microns with less than 0.1 percent CD deviation, etch rates two and a half times conventional and two times previous cryogenic generation (vendor claims); DirectDrive responds 100 times faster than existing plasma sources (vendor claim). Lam publishes no chamber-level RF power, pressure, gas-flow, chuck-temperature setpoint or throughput specifications for current etch configurations.
+
+**Sources:** Sources: Lam etch product pages (Kiyo/Flex/Vantex/Sense.i/Akara), Sense.i launch release 3 Mar 2020, Cryo 3.0 newsroom article and cryogenic-etching page, Akara newsroom explainer, etch-essentials article. Exact quotes in fact records.
+
+#### Signature block 2 — Deposition plus dry-resist patterning: ALTUS Halo molybdenum and Aether EUV dry resist
+
+**Internal organisation:** Internal organisation: two vacuum film-formation systems that bookend patterning. ALTUS combines CVD and ALD in quad-station module architecture: self-limiting ALD cycles nucleate conformal films inside narrow contacts, vias and wordlines, then CVD or continued ALD fills them; ALTUS Halo (February 2025) deposits molybdenum, which needs no barrier/adhesion layer unlike tungsten, conformally or selectively with bottom-up fill, using chemistry and thermal flexibility plus plasma for temperature-sensitive applications. Striker ALD and VECTOR PECVD supply the surrounding dielectrics, SABRE plates copper. Aether inverts the resist step: metal-organic resist underlayers and films are formed under vacuum rather than spin-coated, exposed by EUV, then developed by dry plasma processes rather than solvent; the compounds absorb three to five times more EUV light than traditional carbon-based resist in Lam's claim. Aether was selected as production tool of record for advanced DRAM in January 2025, cross-licensed with JSR/Inpria metal-oxide resists in September 2025 reporting, and demonstrated with ASML and imec in 2026 for 20 nm pitch ruthenium direct metal etch under single-exposure high-NA EUV.
+
+**Trace:** A wafer enters Aether deposition; metal-organic resist film forms under vacuum at controlled thickness. Expose: ASML high-NA EUV scanner prints 20 nm pitch lines in a single exposure, absorbed efficiently by the metal-organic film. Dry develop: Plasma development removes exposed or unexposed resist without solvent collapse, preserving line fidelity. Transfer etch: Akara/Kiyo direct metal etch carves 10 nm ruthenium lines at 20 nm pitch, per the 2026 VLSI demonstration. Fill and clean: ALTUS/Striker deposition and EOS clean complete the layer; defectivity data feed back to resist and etch recipes.
+
+**Bottleneck relieved / created:** Bottleneck relieved: the EUV dose-versus-defect tradeoff and tungsten resistance scaling. Thin carbon resist absorbs few EUV photons, so stochastic defects rise as pitch shrinks; metal-organic dry resist absorbs more light and develops without liquid surface tension. In metallisation, tungsten's barrier consumes volume in narrow features; barrier-free molybdenum returns that volume to conductor. Bottlenecks created: new precursor and resist supply chains, qualification risk at every leading chipmaker, scanner-resist-etch co-optimisation across Lam, ASML and imec/IBM, and cannibalisation questions for conventional resist and tungsten flows.
+
+**Governing numbers:** Governing numbers: ALTUS Halo better than 50 percent resistance improvement over conventional tungsten in most instances, in qualification and ramping with all leading chipmakers at launch, Micron molybdenum mass production named (vendor/customer claims); Aether absorbs three to five times more EUV light than traditional carbon-based resist and uses five to ten times fewer chemicals in secondary reporting of Lam claims; 2026 demonstration 10 nm ruthenium lines at 20 nm pitch, single-exposure 0.55 NA EUV (joint paper). Lam publishes no Halo resistivity, film thickness, throughput, Aether dose, sensitivity or defect-density specifications.
+
+**Sources:** Sources: ALTUS Halo release 19 Feb 2025 and explainer, deposition product pages, Aether product page and DRAM tool-of-record release 29 Jan 2025, Lam/ASML/imec high-NA article 2026, IBM sub-1nm collaboration release 10 Mar 2026. Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### Plasma etch platform — control and sensing primitives (Level-3)
+
+Plasma, vacuum and chemistry are not decomposed here; the digital control and sensing electronics that sequence and stabilise the reactor decompose into these primitives. Lam publishes almost no controller parameters, so roles are named and parameters marked unpublished.
+
+- Recipe sequencer FSMs / controllers: Step each chamber through pump-down, gas stabilisation, plasma strike, etch, purge and vent states; state counts and timing resolution unpublished.
+
+- RF generator control loops: Regulate source and bias power, pulsing duty cycle and match tuning for Kiyo/Flex/Akara plasma; frequencies, powers and loop rates unpublished.
+
+- Sensor acquisition FIFOs / queues: Buffer Equipment Intelligence sensor streams for calibration and predictive maintenance; depths, widths and sample rates unpublished.
+
+- Muxes / demuxes: Route sensor, interlock and actuator signals between chamber controllers and the Sense.i platform controller; channel counts unpublished.
+
+- Comparators / threshold detectors: Trip interlocks on pressure, temperature, RF reflected power and gas flow excursions; thresholds are recipe- and tool-specific, unpublished.
+
+- Counters / timers: Count RF-on time, wafer counts, consumable life and maintenance intervals that trigger CSBG service; counter widths unpublished.
+
+- Register files / SRAM banks: Hold recipes, chamber-matching offsets, Hydra correction tables and calibration state; capacities unpublished.
+
+- Crossbars / switch arbiters: Arbitrate wafer transfer, chamber assignment and data paths on multi-chamber Sense.i systems; topology and arbitration policy unpublished.
+
+Parameters unpublished: Lam product pages and releases name Equipment Intelligence, DirectDrive, TEMPO and SNAP functions without controller silicon, bus or timing specifications.
+
+#### Deposition + Aether patterning — control primitives (Level-3)
+
+Film formation and dry development are chemistry; the sequencing, dosing and metrology electronics decompose into these primitives, parameters unpublished.
+
+- ALD cycle sequencer FSMs: Alternate precursor dose, purge, reactant dose and purge for ALTUS/Striker self-limiting cycles; cycle times and valve timing unpublished.
+
+- Mass-flow / dose control loops: Meter precursor, reactant and carrier gases for conformal fill and Aether film formation; flow ranges and accuracies unpublished.
+
+- Temperature control loops / comparators: Hold chuck and chamber-wall temperatures for thermal ALD, plasma ALD and dry development windows; setpoints unpublished.
+
+- Queues / FIFOs: Buffer wafer lots, quad-station scheduling and metrology results between deposition modules; depths unpublished.
+
+- Muxes / demuxes: Share precursor delivery, exhaust and sensor paths across quad-station modules; channel counts unpublished.
+
+- Register files / SRAM banks: Store film recipes, station-matching offsets and Aether stack definitions; capacities unpublished.
+
+- Counters: Count ALD cycles, deposited thickness estimates, precursor consumption and chamber cleans; widths unpublished.
+
+- Priority encoders / arbiters: Resolve competing station, robot and safety-interlock requests; priority policy unpublished.
+
+Parameters unpublished: no ALTUS Halo resistivity/throughput or Aether dose/defectivity specifications in sources read; control electronics described by role only.
+
+**Down to the gates (Level-4)**
+
+#### Plasma etch control electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard, never Lam facts. Plasma physics, vacuum hardware and chemistry stop above this layer.
+
+- Recipe FSM (textbook-standard): State register of D flip-flops (each two cross-coupled latch stages, roughly 20-28 transistors in a standard-cell library) plus NAND/NOR next-state logic.
+
+- Sensor FIFO (textbook-standard): Register or SRAM array (6T cells: cross-coupled inverters plus two access transistors) with write/read pointer counters and full/empty comparators.
+
+- Mux tree (textbook-standard): Transmission-gate legs (2 transistors per input) or NAND/NOR tree selecting sensor and actuator channels under FSM control.
+
+- Comparator (textbook-standard): Differential pair with current-mirror load and latch, or digital magnitude comparator of XOR/AND/OR gates for threshold trips.
+
+- Counter (textbook-standard): Cascade of toggle flip-flops or adder-plus-register; full adder is two half adders of XOR/AND/OR gates.
+
+- SRAM bank (textbook-standard): 6T cells with row decoder (priority-encoder-like tree), column muxes and sense amplifiers holding recipes and matching tables.
+
+- Arbiter (textbook-standard): Priority-encoder gate network or round-robin token ring of flip-flops granting chamber and transfer resources.
+
+- Pipeline registers / synchronizers (textbook-standard): D flip-flop stages, two-flop synchronizers crossing clock domains between sensor, controller and safety logic.
+
+Textbook-standard only: Lam publishes no gate-level structure for any etch controller; transistor counts are standard-cell references, not chip facts.
+
+#### Deposition / Aether control electronics — down to the gates (Level-4)
+
+Generic textbook constructions, labelled textbook-standard, never Lam facts.
+
+- ALD sequencer FSM (textbook-standard): D flip-flop state register plus NAND/NOR decode driving dose and purge valve enables in qualified order.
+
+- Dose-control loop (textbook-standard): ADC/DAC interfaces, adder-tree accumulators and comparator-based limit checks closing mass-flow loops.
+
+- FIFO queue (textbook-standard): SRAM/register array with pointer counters and full/empty comparators buffering lots and metrology.
+
+- Mux/demux (textbook-standard): Transmission-gate or NAND/NOR trees routing shared delivery, exhaust and sensor lines across stations.
+
+- Register file (textbook-standard): Multi-port SRAM cells (6T core plus extra access transistors per port) holding recipes and offsets.
+
+- Counter (textbook-standard): Toggle flip-flop chains counting ALD cycles and cleans; terminal-count comparator raises maintenance flags.
+
+- Priority encoder (textbook-standard): Gate tree encoding highest-priority station or interlock request into binary grant codes.
+
+- Barrel shifter / multiplier array (textbook-standard): Mux stages shifting by powers of two, and AND-gate partial-product arrays with adder trees, for dose and thickness arithmetic.
+
+Textbook-standard only: no Lam controller silicon is published; decomposition stops at the transistor, below which is device physics.
+
+**Key numbers**
+
+- Founded January 1980, named for David Lam; IPO 11 May 1984; HQ Fremont, California; CEO Tim Archer since Dec 2018
+
+- Fiscal 2026 revenue $23.23 billion, up 26%; gross margin 50.5%, net income $7.27B, diluted EPS $5.76
+
+- Fiscal 2025 revenue $18.44 billion; FY2026 systems $14.89B, customer support-related and other $8.35B
+
+- September 2026 quarter revenue $8.22 billion, up 22% sequentially; GAAP EPS $2.19; Dec-quarter guidance $8.60B +/- $400M
+
+- About 23,300 regular full-time employees at 4 Aug 2026, over 26% in R&D; installed base exceeds 100,000 chambers
+
+- China 34% of fiscal 2026 revenue; Taiwan 22% (10-K geographic distribution)
+
+- Kiyo: more than 30,000 chambers in production; Akara + ALTUS Halo unveiled 19 Feb 2025
+
+- Lam Cryo 3.0: 3D NAND 400 layers and beyond; 10-micron channels, <0.1% CD deviation (vendor claim)
+
+- ALTUS Halo molybdenum: better than 50% resistance improvement vs conventional tungsten in most instances (vendor claim)
+
+- Aether dry resist: DRAM production tool of record Jan 2025; 20 nm Ru pitch high-NA EUV demo with ASML/imec 2026
+
+- Novellus merger completed 4 Jun 2012; KLA-Tencor merger terminated 5 Oct 2016, no termination fees
+
+- Sense.i launched Mar 2020, >50% etch output density improvement claim; Dextro services 50-100 chambers per unit
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: plasma control as architecture (confined plasma, pulsed ion energy, cryogenic surface chemistry, solid-state DirectDrive source); vertical-scaling franchise (HAR dielectric etch plus wordline metallisation for 3D NAND); materials substitution (barrier-free molybdenum, metal-organic dry resist); installed-base intelligence (Sense.i, Equipment Intelligence, Dextro, CSBG/Reliant). Limits and tradeoffs: no lithography scanner and no broad inspection/metrology portfolio after the KLA-Tencor merger termination; step-by-step competition from Applied Materials and Tokyo Electron; memory-cycle and China exposure (34 percent of fiscal 2026 revenue) with export-control risk; qualification risk for Halo and Aether at each customer. Lineage: founded 1980 for single-wafer plasma etch (AutoEtch 1982, Rainbow 1985 in Lam history), expanded to single-wafer clean in 2008, deposition via Novellus merger completed June 2012, Sense.i platform 2020, Akara and ALTUS Halo February 2025, Aether DRAM tool of record 2025 and high-NA demonstrations 2026, IBM sub-1nm collaboration March 2026. One-line summary: Lam is the plasma-control company — etch, deposition and dry resist wrapped in equipment intelligence — that makes vertical 3D scaling manufacturable.
+
+**Honesty / disputes**
+
+Honesty / disputes: vendor superlatives (most advanced conductor etcher, world's first molybdenum ALD tool, industry's first cobot, market-leading families) and benchmark claims (Cryo 3.0 deviation and etch-rate multiples, DirectDrive 100x response, Halo 50 percent resistance improvement, Aether 3-5x absorption, Sense.i 50 percent output density) are recorded disputed as vendor claims without independent reproduction in sources read. Market shares per etch/deposition step, system prices, chamber throughputs, RF/pressure/temperature setpoints, Halo resistivity and Aether dose/defectivity are unpublished in sources read and recorded unverifiable. Fiscal 2026 revenue $23.23 billion is verified from the 2026 Form 10-K table and annual-report letter; September 2026 quarter $8.22 billion from the earnings release. Founding January 1980, David Lam naming and 1984 IPO are verified from Lam investor FAQ. CEO start is December 2018 per Lam release, correcting secondary January 2019 datings. China 34 percent is 10-K geographic revenue distribution, not end-demand exposure.
+
+**Fact records**
+
+106 fact records appended to fact-records.json in the same run ({'disputed': 15, 'verified': 81, 'unverifiable': 10}); sources read live: Lam investor FAQ, company overview, etch/deposition/clean product pages, Sense.i/Cryo/Akara/Halo/Aether releases and newsroom explainers, Lam/ASML/imec high-NA article, IBM sub-1nm release, Novellus/KLA-Tencor/Archer releases, FY2026 10-K and September 2026 quarter earnings release; exact quotes for verified records, vendor superlatives disputed, unpublished internals unverifiable.
+
+### KLA — Process Control Platform: Broadband Plasma and E-Beam Inspection, Archer/Spectra Metrology, Teron Reticle, Klarity Analytics (founded 1975; fiscal 2026 revenue $13.58 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+KLA Corporation (NASDAQ: KLAC), headquartered in Milpitas, California, is the process-control specialist of semiconductor equipment: the inspection tools that find defects on patterned and unpatterned wafers, the metrology tools that measure overlay, critical dimensions, film thickness and 3D shape, the reticle inspectors that qualify the masks EUV scanners print from, and the data-analytics software that turns those measurements into yield learning. Its roots are KLA Instruments, incorporated in Delaware in July 1975, and Tencor Instruments, which began operations in 1976; the two merged in April 1997 to form KLA-Tencor, renamed KLA Corporation on 15 July 2019 after the Orbotech acquisition widened the company into PCB, display, packaging and specialty process tools. Rick Wallace, who joined as an applications engineer in 1988, has been chief executive since January 2006. The platform has four layers. First, defect inspection and review: 39xx and 29xx broadband plasma (BBP) patterned-wafer inspectors (3935 and 2965 the latest generations KLA names for advanced foundry and logic), Puma and Voyager laser-scanning inspectors, Surfscan unpatterned-wafer inspectors, the eSL10 single-beam e-beam inspector with Yellowstone scanning and Simul-6 sensing, and eDR7380 e-beam review that bins a complete defect pareto in one test. Second, metrology: Archer imaging overlay and ATL tunable-laser scatterometry overlay, SpectraShape optical CD and shape, SpectraFilm and Aleris spectroscopic-ellipsometry film metrology, and Axion T2000 transmissive X-ray CD-SAXS for high-aspect-ratio 3D NAND and DRAM structures. Third, reticle and packaging control: Teron SL670e and SL670e XP EUV reticle inspection, Kronos and CIRCL-AP advanced-packaging inspection, and the Lumina and Serena IC-substrate inspection, metrology and direct-imaging portfolio. Fourth, software and services: Klarity defect and yield analytics, 5D Analyzer and OVALiS patterning control, aiSIGHT and SPOT machine learning, plus a services business that was $3.13 billion of fiscal 2026 revenue. Fiscal 2026 revenue was $13.58 billion, up 12 percent, with GAAP net income $4.83 billion; the September 2026 quarter reached $4.14 billion. Architecturally KLA is not a chip but the measurement architecture that makes chips manufacturable: photons, electrons and X-rays converted into defect coordinates, overlay vectors and shape profiles, at production throughput.
+
+KLA matters because yield is information: at leading-edge logic, DRAM and 3D NAND nodes, a fab cannot fix what it cannot see, and the defects that kill yield — EUV stochastic patterning failures, nanosheet shape drift, overlay error between layers, voids at the bottom of high-aspect-ratio holes, particles on an EUV reticle that print on every wafer — are invisible to the process tools that made them. Process-control intensity rises with complexity, so each new architecture (gate-all-around, backside power, hybrid bonding, glass-core substrates, 3D stacking) creates new inspection and metrology demand even at constant wafer starts; KLA's fiscal 2026 growth was driven, in its own 10-K words, by leading-edge foundry/logic, memory and advanced-packaging investment associated with AI and HPC. The economics follow: Semiconductor Process Control is about ninety percent of revenue, services $3.13 billion in fiscal 2026 pull years of high-margin support from the installed base, and gross margin was 61.3 percent in the fiscal 2026 10-K table — measurement tied directly to customer yield commands pricing that commodity process steps do not. The limits are equally structural: KLA owns neither lithography (ASML) nor the broad etch/deposition franchises of Lam Research and Applied Materials — the Lam/KLA-Tencor merger that would have combined process and process control was terminated in 2016 — and it faces Onto Innovation, Nova, Hitachi High-Tech, ASML's HMI e-beam and YieldStar lines, Lasertec in EUV mask inspection and Camtek in packaging, step by step. For a silicon library, KLA is the reference case of sensing as architecture: illumination spectrum, sensor noise, stage precision and classification algorithms treated as one signal-to-noise budget.
+
+**Building blocks**
+
+- Broadband plasma inspection — 39xx/29xx: Laser-pumped plasma illuminator, tunable visible/UV/DUV and SR-DUV bands, selectable apertures, low-noise sensors, design-aware algorithms; 3935/2965 logic, EP models memory, C30x legacy.
+
+- Laser scanning + unpatterned — Puma/Voyager/Surfscan: Narrowband laser scanning for high-throughput excursion monitoring; Surfscan DUV inspection of unpatterned wafers and blanket films for substrate and film defects.
+
+- E-beam inspection/review — eSL10/eDR7380: Single high-current-density beam, Yellowstone scanning, Simul-6 multi-contrast sensing and SMARTs deep learning; eDR review classifies defects into a complete pareto in one test.
+
+- Overlay metrology — Archer/ATL: Archer imaging overlay with color/focus-per-layer modes for on-product overlay and scanner correction; ATL tunable-laser scatterometry with 1 nm resolution and Homing.
+
+- CD/shape/film metrology — Spectra/Aleris/Axion: SpectraShape optical CD and 3D shape, SpectraFilm/Aleris broadband spectroscopic ellipsometry for films, Axion T2000 CD-SAXS X-ray shape metrology for HAR memory.
+
+- Reticle quality control — Teron SL670e/XP: EUV reticle incoming QC and requalification: thermal stability, focus tracking, imaging flexibility, EUVGold/EUVMultiDie algorithms, wafer print check complement.
+
+- Packaging/substrate/specialty — Kronos/CIRCL-AP/Lumina/SPTS: Advanced-packaging and all-surface inspection, IC-substrate direct imaging (Serena/Corus) and Lumina inspection/metrology, Orbotech PCB/component, SPTS etch/deposition.
+
+- Analytics + services — Klarity/5D/OVALiS/aiSIGHT/SPOT: Excursion identification, spatial signature analysis, yield learning, pattern-centric hotspot and sample-plan ML, plus installation, maintenance, upgrades and spares.
+
+**The piece that makes it special**
+
+The piece that makes KLA special is sensitivity at speed, treated as one signal-to-noise budget across illumination, sensor, stage and algorithm. Broadband plasma inspection is the flagship expression: a laser-pumped plasma source bright enough to scan a full patterned wafer in tunable DUV/UV/visible bands, apertures and wavelength modes chosen per layer to maximise defect contrast against pattern nuisance, low-noise sensors collecting reflected images at high data rate, and design-aware algorithms (MCAT, iDO machine learning on the 2965 fact sheet) binning yield-critical defects from systematic noise. The same philosophy recurs in every modality: eSL10 spends a single high-current-density electron beam with Yellowstone scanning and Simul-6 simultaneous contrasts so buried defects surface without surrendering throughput; Archer trades wavelength, color-per-layer and focus-per-layer modes to keep overlay signal clean on opaque stacks; Axion uses transmissive X-rays because no photon can return from the bottom of a 100:1 hole. And the loop closes in software: Klarity and 5D Analyzer convert defect coordinates into excursion decisions fast enough to disposition lots before more wafers are ruined. Depth is the moat and the risk: KLA sees more of the fab than anyone, but it neither prints nor etches, so its growth rides process-control intensity and customer capex it does not control.
+
+**The architecture**
+
+The architecture is the scan-and-classify loop, generalised across photons, electrons and X-rays. A wafer, reticle, panel or substrate moves on a precision stage under an illuminator — broadband plasma light filtered into tunable wavelength bands, a scanning laser spot, a focused electron beam, or a high-flux X-ray source — while sensors collect reflected, scattered, secondary-electron or diffracted signal at high data rate. The tool compares what it sees against what it expects: die-to-die and cell-to-cell repetition, design information and hotspot patterns, a reference or golden image, or a physical model (ellipsometry spectra inverted for film stacks, scatterometry signatures inverted for overlay and shape, CD-SAXS diffraction inverted by AcuShape modelling for 3D profiles). Anomalies become defect coordinates with attributes; review tools re-locate sampled defects at higher resolution and classify them; metrology tools turn target images into overlay vectors and CD values that feed scanner and process corrections. Every stage is a signal-to-noise and throughput tradeoff: shorter wavelengths and larger apertures capture smaller defects but collect nuisance signal from pattern roughness; e-beam resolution reaches buried and electrical defects but a single beam scans slowly, so Yellowstone modes and design-aware sampling spend pixels only where yield risk concentrates; X-rays penetrate tall memory structures that optics cannot, at the cost of source flux and model complexity. Around the sensors sit the unglamorous blocks that decide production worthiness: thermal and focus stability, stage accuracy, cleanliness for EUV reticles, calibration and matching across a fleet, and software — Klarity excursion detection, spatial signatures, 5D Analyzer run-time control, OVALiS on-product optimization — that reduces billions of pixels to the few decisions a fab makes per lot: disposition, rework, clean, repair, or stop the line. Throughput is therefore an information budget: sensitivity at speed, nuisance suppression, sampling strategy and classification accuracy together set cost per wafer pass.
+
+**How work flows through it**
+
+- Recipe and sampling plan: Engineers qualify inspection/metrology recipes per layer; SPOT-style ML and design hotspots decide where pixels and review samples concentrate.
+
+- Scan the wafer: BBP, laser, e-beam or X-ray illuminator scans patterned or unpatterned wafers on a precision stage; sensors stream reflected/scattered/diffracted signal.
+
+- Detect and bin: Die-to-die, design-aware and model-based comparisons extract anomalies; algorithms bin yield-critical defects from nuisance and output coordinates.
+
+- Review and classify: eDR e-beam review re-locates sampled defects, images them at high resolution and classifies the population into an actionable pareto.
+
+- Measure and correct: Archer/ATL overlay, SpectraShape CD/shape, SpectraFilm films and Axion profiles feed scanner and process corrections and lot disposition.
+
+- Learn across the fab: Klarity excursion detection and spatial signatures correlate defects with tools and steps; services, upgrades and matching keep the fleet calibrated.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Broadband plasma + e-beam defect inspection/review: 39xx/29xx BBP, eSL10, eDR7380
+
+**Internal organisation:** Internal organisation, as far as KLA publishes it: a laser-pumped broadband plasma illuminator (the 283x generation first used it, per KLA's BBP history; 39xx adds super-resolution DUV, 29xx visible/UV/DUV bands) feeds selectable optical apertures and wavelength/spectral filters (the 2965 fact sheet lists tunable DUV/UV/visible illumination, an H-line spectral filter for gate-all-around structures, selectable apertures and a low-noise sensor); a precision stage scans the wafer in a serpentine pattern while high-data-rate sensors collect reflected images; real-time image processing compares die-to-die and against design information, with MCAT detection and iDO 3.0 machine-learning binning and nuisance suppression named on the 2965 sheet, plus a SuperPixel test mode for throughput at sensitivity. The e-beam side is a different sensor chain on the same loop: eSL10's single high-current-density beam and unique electron optics, Yellowstone scanning mode, Simul-6 sensor collecting surface, topographic, material-contrast and deep-trench information in one scan, and SMARTs deep learning; eDR7380 review adds SEM imaging and automatic defect classification. KLA publishes no sensor pixel counts, data rates, stage specifications, queue depths or controller internals for these tools, so none are claimed here.
+
+**Trace:** Load and align: the patterned wafer is loaded, aligned to recipe coordinates and layer context (STI through metallization, including EUV quality control, in the 2019 portfolio release). Illuminate and scan: : BBP light in the recipe wavelength band scans the wafer serpentine-fashion; apertures shape illumination/collection angles to maximise defect contrast for that layer's materials and pattern. Detect: : Sensor images are compared die-to-die and against design/hotspot information in real time; anomalies above threshold become candidate defects with coordinates and attributes. Bin and suppress nuisance: : Machine-learning binning separates yield-critical defects from systematic pattern noise; the tool outputs a defect map and pareto rather than raw images. Review and disposition: : Sampled defects are re-located on eDR e-beam review (or eSL10 for buried/electrical suspects), classified, and Klarity decides excursion, disposition or process correction.
+
+**Bottleneck relieved / created:** Bottleneck relieved: optical inspection at production speed finds the random and systematic defects that limit yield learning, where manual microscopy and sampled SEM review cannot cover a full wafer; e-beam closes the buried, deep-trench and voltage-contrast gaps optics cannot reach. New bottleneck created: nuisance and data volume — every gain in sensitivity collects more pattern noise and more pixels to classify in real time, and e-beam throughput remains beam-current and scan-strategy limited, so sampling intelligence (where to look, what to review) becomes the scarce resource. Sensitivity claims such as unparalleled or industry-smallest pixel are vendor claims recorded disputed.
+
+**Governing numbers:** Governing numbers KLA publishes: eSL10 Yellowstone 10 billion pixels of information per scan (vendor claim); 392x/295x wavelength ranges cover STI through metallization including EUV QC (2019 release); Surfscan SP5 sub-20 nm defect sensitivity at production throughput (2014 release, that generation); 2965/3935 latest BBP generations for advanced logic, 39xx introduced 2016, BBP lineage 40 years in KLA's history article. Sensor resolution, scan rate, throughput in wafers per hour, defect-size floors for current tools, and all queue/controller parameters are not published in sources read and are recorded unverifiable.
+
+**Sources:** Sources: KLA BBP legacy and 40-years articles, 2965 product fact sheet, 2019 defect inspection/review portfolio release, 2014 inspection/review portfolio release, eSL10 launch article. Exact quotes in fact records.
+
+#### Signature block 2 — Metrology + analytics: Archer/ATL overlay, SpectraShape/SpectraFilm/Axion, Klarity
+
+**Internal organisation:** Internal organisation, as far as KLA publishes it: Archer imaging overlay (Archer 800 current sheet; Archer 750 launched 2020) images overlay targets with wavelength tunability (10 nm resolution on the 750), color-per-layer / parallel color-per-layer and focus-per-layer modes, a new stage and sensor in the 750 generation, rAIM target design, and model-based mTIS/mFocus algorithms with deep/machine learning named on the Archer 800 sheet. ATL scatterometry overlay instead illuminates grating targets with a tunable laser (1 nm resolution on ATL100) and real-time Homing to hold accuracy through process variation. SpectraShape scatterometry/ellipsometry-style optical CD inverts spectra into CD and 3D shape (12k current); SpectraFilm F10/F20 and Aleris 9350 use high-brightness broadband spectroscopic ellipsometry for film stacks; Axion T2000 is CD-SAXS: high-flux X-ray source, angle-of-incidence stage, high-resolution detector and AcuShape modelling. Klarity sits above all of it: Klarity Defect real-time excursion identification, SSA spatial signature classification, ACE XP yield learning, decision-flow analyses for disposition, review sampling, SPC and excursion notification. KLA publishes no detector formats, model library sizes, compute architecture or software internals, so none are claimed here.
+
+**Trace:** Target acquisition: the stage steps to overlay targets (in-die or scribe) across the wafer, sampling density set by the scanner-correction order required. Illuminate per layer: : Archer selects wavelength and color/focus-per-layer mode for the stack (EUV thin resist, opaque films); ATL tunes its laser and Homes on the scatterometry signature. Extract overlay vector: : Target image asymmetry (imaging) or diffraction signature (scatterometry) is inverted by calibrated models (mTIS) into x/y overlay error per target. Correct the scanner/process: : Wafer maps of overlay error feed high-order scanner corrections and inline excursion monitoring via 5D Analyzer / OVALiS run-time control. Learn and disposition: : Klarity correlates overlay, CD, film and defect data across lots and fabs; excursions trigger disposition, rework or process holds before yield loss spreads.
+
+**Bottleneck relieved / created:** Bottleneck relieved: patterning control — overlay, CD/shape and film errors are measured inline, on product, at sampling densities that support high-order correction, instead of inferred after electrical test; X-ray CD-SAXS relieves the destructive FIB-SEM/TEM bottleneck for tall memory structures. New bottleneck created: model and target dependence — scatterometry, ellipsometry and CD-SAXS answers are only as good as their physical models and target-to-device correlation (rAIM exists precisely because targets lie), and analytics quality depends on fab data integration KLA does not own. Sub-angstrom and industry-leading precision phrasings are vendor claims recorded disputed where unbenchmarked.
+
+**Governing numbers:** Governing numbers KLA publishes: ATL100 tunable laser 1 nm resolution, overlay control at 7 nm and below design nodes; Archer 750 wavelength tunability 10 nm resolution; SpectraFilm F10 targets gate-all-around at 2 nm and below with sub-angstrom precision claim; Axion T2000 3D visualization of structures 100:1 or greater, 300 mm wafers on its fact sheet; Teron SL670e 7nm/5nm and XP 5nm/3nm logic support as the adjacent reticle numbers. Overlay TMU, CD precision, throughput, detector and compute parameters for current tools are not published in sources read and are recorded unverifiable.
+
+**Sources:** Sources: KLA metrology product page, Archer 800 fact sheet, Archer/SpectraShape page, 2020 metrology release, Axion T2000 release/article/fact sheet, Klarity software page. Exact quotes in fact records.
+
+**Down to the primitives (Level-3)**
+
+#### BBP/e-beam inspection — sensing and data-path primitives (Level-3)
+
+The inspection data path decomposed to primitives. KLA publishes illuminator, sensor and algorithm names but no depths, widths or port counts, so parameters are stated as unpublished throughout; optics and electron optics themselves are not circuit primitives.
+
+- Sensor readout FIFOs / queues: Buffer high-data-rate sensor image streams between detector readout and real-time comparison logic; depth and width unpublished.
+
+- Image-comparison datapaths (subtractors/comparators): Die-to-die and reference comparison extracts anomalous pixels above threshold; pixel rate and threshold architecture unpublished.
+
+- Muxes / demuxes: Select wavelength bands, apertures, sensor channels and operating modes (including SuperPixel) per recipe; channel counts unpublished.
+
+- Stage servo controllers / FSMs: Sequence load, align, serpentine scan, focus tracking and unload states; servo rates and state counts unpublished.
+
+- Counters / coordinate generators: Track scan position and stamp defect coordinates and attributes onto the wafer map; coordinate resolution unpublished.
+
+- Register files / SRAM banks: Hold reference die images, hotspot/design data, calibration and binning parameters near the datapath; capacities unpublished.
+
+- Priority encoders / arbiters: Rank candidate defects for review sampling and arbitrate shared compute among inspection channels; policies unpublished.
+
+- Credit counters / flow control: Pace sensor, processing and host transfers so no image data drops at scan speed; credit depths unpublished.
+
+Primitive roles are the standard construction of a scan-and-compare inspection datapath, labelled as such; KLA-specific parameters are unpublished in sources read.
+
+#### Metrology + analytics — measurement and compute primitives (Level-3)
+
+The metrology/analytics path decomposed to primitives. KLA publishes measurement modes and software names but no compute internals, so parameters are stated as unpublished throughout; X-ray source and optics are not circuit primitives.
+
+- Detector acquisition FIFOs / queues: Buffer target images, spectra and diffraction frames between sensors and model-inversion compute; depths unpublished.
+
+- Multiplier arrays / adder trees: Correlation, spectral fitting and model-library matching for overlay, CD, film and CD-SAXS inversion; array sizes unpublished.
+
+- Comparators / threshold detectors: Excursion limits, SPC rules and Klarity decision-flow branches disposition lots; rule counts are customer-configured.
+
+- Muxes / demuxes: Select wavelength, color-per-layer, focus-per-layer and target channels per measurement mode; channel counts unpublished.
+
+- Register files / SRAM banks: Hold calibration, mTIS models, target libraries and wafer maps near compute; capacities unpublished.
+
+- Counters / timers: Sequence stage stepping, target sampling plans and measurement timing; sampling counts are recipe-set, not published specs.
+
+- FSMs / controllers: Step acquire-illuminate-extract-correct sequences and Homing loops; state counts unpublished.
+
+- Crossbars / switch arbiters: Route metrology, defect and yield data among tool, 5D Analyzer/OVALiS and fab systems; topology unpublished.
+
+Primitive roles are the standard construction of a model-based metrology and analytics datapath, labelled as such; KLA-specific parameters are unpublished in sources read.
+
+**Down to the gates (Level-4)**
+
+#### Inspection control electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the Level-3 primitives above. Every construction here is textbook-standard, not a KLA fact; KLA publishes no controller silicon, and plasma illuminator, optics, electron column and mechanics are not gate-decomposed.
+
+- Sensor FIFO (textbook-standard): Register/SRAM array plus write/read pointer counters and full/empty comparators; pointer counters are D flip-flops (two cross-coupled latch stages, roughly 20-28 transistors each in standard cells).
+
+- Comparator/subtractor (textbook-standard): Full adders (two half adders: XOR/AND/OR gates; NAND2 is 4 transistors) chained with carry logic, magnitude decided by borrow/sign gates.
+
+- Mux tree (textbook-standard): Transmission gates (2 transistors per input leg) or NAND/NOR select trees steering wavelength, aperture and channel selects.
+
+- Servo FSM (textbook-standard): State register of D flip-flops plus next-state combinational logic (NAND/NOR/AND/OR) and output decode gates.
+
+- Counter (textbook-standard): Toggle flip-flops or adder-plus-register loops; each bit a DFF with XOR/AND carry gates.
+
+- SRAM bank (textbook-standard): 6T cells (cross-coupled inverters plus 2 access transistors), row decoder priority tree, column muxes and sense amplifiers.
+
+- Priority encoder/arbiter (textbook-standard): OR/NOR trees encoding the highest-ranked request; arbiter grant logic from AND/OR gates with state flip-flops.
+
+- Pipeline registers/synchronizers (textbook-standard): DFF banks between sensor, compare and host clock domains; two-flop synchronizers resolve metastability probabilistically.
+
+All gate/transistor constructions are textbook-standard labels, never KLA chip facts; the transistor is the atom where decomposition stops.
+
+#### Metrology/analytics compute — down to the gates (Level-4)
+
+Gate-level decomposition of the Level-3 primitives above. Every construction here is textbook-standard, not a KLA fact; KLA publishes no compute silicon, and X-ray source, optics and stage mechanics are not gate-decomposed.
+
+- Acquisition FIFO (textbook-standard): SRAM/register array with pointer counters and full/empty comparators; DFF-based pointers as in any textbook FIFO.
+
+- Multiplier array (textbook-standard): AND-gate partial products summed by full-adder trees (XOR/AND/OR) with carry-save compression for spectral/model fitting.
+
+- Adder tree (textbook-standard): Balanced full-adder hierarchy; leaf full adder is two half adders, NAND2 leaf gate is 4 transistors.
+
+- Comparator (textbook-standard): Subtractor plus sign/zero detect gates implementing excursion and SPC thresholds.
+
+- Mux/demux (textbook-standard): Transmission-gate legs (2 transistors each) or NAND/NOR trees selecting measurement channels and modes.
+
+- Register file/SRAM (textbook-standard): 6T SRAM cells with row decoders, column muxes and sense amplifiers holding models and wafer maps.
+
+- Controller FSM (textbook-standard): DFF state register plus next-state/output combinational logic sequencing acquire-extract-correct loops.
+
+- Barrel shifter (textbook-standard): Mux stages shifting by powers of two for scaling spectra and fixed-point model arithmetic.
+
+All gate/transistor constructions are textbook-standard labels, never KLA chip facts; the transistor is the atom where decomposition stops.
+
+**Key numbers**
+
+- KLA Instruments incorporated Delaware July 1975 (certificate filed 9 Jul 1975); Tencor began 1976; merged Apr 1997 as KLA-Tencor
+
+- Renamed KLA Corporation 15 Jul 2019; HQ Milpitas, California; CEO Rick Wallace since Jan 2006, joined 1988
+
+- Fiscal 2026 revenue $13.58 billion, up 12%; GAAP net income $4.83B, diluted EPS $3.66 (split-adjusted)
+
+- FY2026 product revenue $10.45 billion, services $3.13 billion; gross margin 61.3% in 10-K table
+
+- Specialty Semiconductor Process $584M and PCB/Component Inspection $750M in fiscal 2026 (annual letter)
+
+- September 2026 quarter revenue $4.14 billion, GAAP EPS $1.18; December-quarter guidance $4.7B +/- $200M
+
+- About 17,000 regular full-time employees at 30 Jun 2026, 18 major regions; R&D $1.53 billion FY2026
+
+- BBP flagship: 3935/2965 advanced logic, 3920 EP/2950 EP memory, C30x legacy; 39xx introduced 2016
+
+- eSL10 e-beam: Yellowstone 10 billion pixels per scan, Simul-6 sensing, SMARTs deep learning (vendor claims)
+
+- Axion T2000 CD-SAXS: 3D visualization of structures 100:1 or greater aspect ratio (vendor claim)
+
+- Orbotech acquired 20 Feb 2019 for about $3.26 billion; ten-for-one stock split 11 Jun 2026
+
+- Teron SL670e supports 7nm/5nm logic, SL670e XP 5nm/3nm logic and advanced DRAM (KLA product text)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: broadband plasma sensitivity at speed as the flagship inspection architecture; multi-modality coverage (optical, laser, e-beam, X-ray) matched to defect physics per layer; model-based metrology (overlay, OCD, ellipsometry, CD-SAXS) feeding scanner/process correction; analytics that close the loop from defect coordinates to lot disposition (Klarity, 5D Analyzer, OVALiS). Limits and tradeoffs: no lithography scanner and no broad etch/deposition franchise (SPTS specialty only) after the Lam merger termination; step-by-step competition from Onto, Nova, Hitachi, ASML HMI/YieldStar, Lasertec and Camtek; revenue rides customer capex, memory/logic cycles and export controls; e-beam throughput and model/target correlation bound the signature tools. Lineage: KLA Instruments incorporated 1975 for photomask/wafer inspection, Tencor 1976 for film/surface metrology, merger April 1997, BBP generations through 29xx/39xx, Orbotech acquisition February 2019 adding PCB/display/packaging and SPTS, rename to KLA Corporation July 2019, eSL10 2020, Axion T2000 2022, Lumina/Serena substrate portfolio 2024, fiscal 2026 revenue $13.58 billion and September 2026 quarter $4.14 billion. One-line summary: KLA is the measurement company — inspection, metrology and yield analytics that tell fabs what went wrong in time to fix it.
+
+**Honesty / disputes**
+
+Honesty / disputes: vendor superlatives and benchmarks (unparalleled sensitivity, industry-smallest pixel, revolutionary eSL10, widest operating range, industry-leading throughput, sub-angstrom precision, global-leader phrasing) and all guidance (December 2026 quarter $4.7B +/- $200M) are recorded disputed as vendor claims without independent reproduction in sources read. Market shares per inspection/metrology step, system prices, current-tool throughput and defect-size floors, sensor/stage/controller internals and gate-level structure are unpublished in sources read and recorded unverifiable; Chennai investment figures are secondary reporting in sources read and recorded disputed. Fiscal 2026 revenue $13.58 billion is verified from the July 2026 earnings release and annual letter; founding 1975 is verified from the Delaware incorporation record (filed 9 July 1975) and the 2025 Form 10-K formation history, noting the modern company was formed by the April 1997 merger — secondary founded-1997 datings describe the merger, not the roots. Segment revenue split beyond the letter figures and China exposure quantification were not primary-verified in sources read.
+
+**Fact records**
+
+104 fact records appended to fact-records.json in the same run ({'disputed': 15, 'verified': 79, 'unverifiable': 10}); every verified record carries an exact quote from a primary source read live; disputed vendor superlatives/benchmarks/guidance and secondary claims carry no quote as outcome; unverifiable boundary records have quote null.
+
+### Teradyne — Automated Test Platform: UltraFLEXplus SoC, Magnum Memory, J750/ETS, Product Test, Universal Robots (founded 1960; 2025 revenue $3.19 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Teradyne, Inc. (NASDAQ: TER), headquartered at 600 Riverpark Drive, North Reading, Massachusetts, is one of the two great automated test equipment (ATE) houses: the testers that decide, electrically and at production speed, whether every SoC, memory stack, microcontroller, power device, wireless chip, circuit board and increasingly every AI accelerator and HBM stack is good enough to ship, plus, since 2015, a robotics business built on Universal Robots cobots and Mobile Industrial Robots autonomous mobile robots. Founded and incorporated in Massachusetts on 23 September 1960, it reported 2025 revenue of $3.19 billion (Semiconductor Test $2.52 billion, Product Test $358 million, Robotics $308 million), then rode the AI test wave to $1,306 million in the third quarter of 2026 alone, up 70 percent year over year, with record Memory and Integrated Systems Test revenue. Greg Smith, who joined in 2006, has been chief executive since 1 February 2023. The platform has four layers. First, SoC and logic test: UltraFLEXplus (Q24/Q12/Q6 slot systems on a Broadside device interface board) with third-generation instruments — UltraPin5000-EM digital (5 Gbps, independent clock per pin), UltraPort-PCIe6 (64 Gb/s PAM4 across 32 lanes), UltraPHY 224G/112G, UltraWave RF to 24 GHz, UltraPAC/UltraCTO analog and converter test, and UltraVS64-HP core power at 1,280 amps per instrument, 5,120 amps ganged, over 15,000 amps per test cell. Second, memory test: Magnum 7H for HBM2E through HBM4E (up to 4.5 Gbps, 9,216 digital and 2,560 power pins, algorithmic pattern generation, Logic Vector Memory, Fail List Streaming) and Magnum E2, announced 29 September 2026, for LPDDR6, DDR6, GDDR7 and NAND on the Near-DUT Test architecture. Third, the volume and power workhorses: J750Ex-HD for microcontrollers and image sensors (IP750Ex-HD), ETS-88/ETS-800 analog, mixed-signal and SiC/GaN power test with floating SmartPin resources, Integrated System Test (system-level test plus Saturn HD hard-disk-drive test), and Product Test — TestStation in-circuit board test, LitePoint wireless, Quantifi Photonics PIC test, Photon 100 silicon-photonics and Iris 100 microLED optical test, defense and aerospace systems. Fourth, robotics and software: over 110,000 Universal Robots cobots and over 11,000 MiR AMRs sold by end-2025, IG-XL test software with over 10,000 active programmers, TestInsight test-development tools acquired April 2026, and a 10 percent Technoprobe probe-card stake. Architecturally Teradyne is not a chip but the electrical gatekeeper architecture that makes chips shippable: stimulus, capture, power and protocol instruments synchronised per pin and per site, multiplied by parallelism until cost of test falls.
+
+Teradyne matters because test is where AI silicon economics are decided twice: first in coverage — a single escaped defect in a reticle-size accelerator or an HBM stack can scrap a package worth orders of magnitude more than the test time — and second in throughput, because pattern volume, pin count, interface speed and core current have all exploded at once. Its 2025 letter says more than 50 percent of SoC product revenue came from compute by end-2025, versus 10 percent in 2023; by Q3 2026 Semiconductor Test was $1,072 million of $1,306 million revenue and management credited record Memory and Integrated Systems Test, driven by all things AI. The architecture answers each pressure with parallelism and proximity: multisite testing amortises tester overhead across devices, Near-DUT instruments preserve signal integrity by shortening the path to the device, vector memory and pattern-load speed attack structural-test data volume, and kiloamp power supplies with multi-point sense hold a sub-volt core rail stable while thousands of amps switch. The same platform logic extends wafer to data center: wafer probe, package test, system-level test, board test and interconnect test, so known-good-die decisions happen before HBM and advanced packaging value is committed. Limits are structural: Advantest is the named semiconductor-test rival (with SPEA and Cohu), customer concentration is extreme (five largest direct customers 44 percent of 2025 revenue, 89 percent of sales outside the US), robotics has been slower and restructuring-prone than test, and every tester generation must be re-qualified by a handful of specifying customers whose tape-out timing sets Teradyne's quarters. For a silicon library, Teradyne is the reference case of measurement as architecture at electrical scale: pin electronics, timing, power integrity and protocol awareness treated as one cost-of-test budget.
+
+**Building blocks**
+
+- SoC/logic ATE — UltraFLEXplus: Q24/Q12/Q6 universal-slot heads, Broadside DIB, PACE architecture, IG-XL; digital, HSIO, RF, analog, image-capture and kiloamp DC instruments per site.
+
+- Memory ATE — Magnum 7H/E2/EPIC: Near-DUT instruments, algorithmic pattern generation, Logic Vector Memory, Fail List Streaming; HBM stacks and LPDDR6/DDR6/GDDR7/NAND at high parallelism.
+
+- Volume MCU/sensor — J750Ex-HD/IP750: Zero-footprint multisite MCU and image-sensor test, LitePoint RF option, MIPI image capture, IG-XL program compatibility.
+
+- Analog/power — ETS-88/ETS-800: Independent floating SmartPin resources per site, four-quadrant V/I, high-voltage/current instruments for SiC/GaN, automotive and precision analog.
+
+- Integrated System Test — SLT/Saturn: System-level workload test after package test; Saturn HD HDD slots by the tens of thousands, asynchronous, thermal, single-insertion.
+
+- Product Test — board/wireless/photonics: TestStation ICT, LitePoint wireless, Quantifi PIC, Photon 100 CPO and Iris 100 microLED optical test, defense/aerospace, MLTP interconnect.
+
+- Robotics — Universal Robots/MiR: UR cobot arms with PolyScope and UR+ ecosystem; MiR autonomous mobile robots and pallet jack for manufacturing/logistics material handling.
+
+- Software/interface/services — IG-XL: Multisite test programs, TestInsight pattern tools, DIB/probe interfaces via Technoprobe partnership, calibration, applications and field service.
+
+**The piece that makes it special**
+
+The piece that makes Teradyne special is parallelism with per-site independence, applied from a single pin to a whole test floor. On UltraFLEXplus, universal slots and a Broadside DIB let customers compose digital, protocol, RF, analog and kiloamp power instruments around a device, then replicate the site until tester overhead per device collapses; UltraPin2200 carries 32 pattern generators so sites run concurrent or unique flows, and UltraPin5000-EM adds deep vector memory, persistence reloads and per-core scan results so adaptive decisions happen inside the pattern run. On Magnum, the same idea is pushed into the interface: Near-DUT Test puts instruments in the tester interface unit close to the memory device, so thousands of pins (9,216 digital on Magnum 7H) switch at speed without surrendering signal integrity, while algorithmic pattern generation compresses memory test into generated address/data sequences and Fail List Streaming captures errors at speed for repair and yield analysis. ETS expresses it as floating resources per site, J750 as zero-footprint multisite MCU test, Saturn as tens of thousands of asynchronous HDD slots. The recurring mechanism is identical: remove shared bottlenecks — instrument setup, synchronisation, data movement, signal processing, in the 10-K's own list — so cost of test falls with site count instead of saturating, and coverage can rise (structural plus protocol plus system-level) without test time rising in proportion.
+
+**The architecture**
+
+The architecture is synchronised stimulus-and-capture multiplied by sites. A test program in IG-XL (or ETS EV software) sequences instruments against many devices under test in parallel: digital pin electronics drive and compare vectors with per-pin timing and formatting, pattern generators and vector memory feed scan and functional patterns, algorithmic pattern generators march memory arrays through address/data backgrounds, protocol instruments speak PCIe, Ethernet-class PHY, RF or wireless standards in mission mode, analog sources and digitizers force and measure voltages and currents, and device power supplies hold core rails while measuring current transients. Between tester and device sits the interface that decides signal integrity: Broadside DIBs, probe cards and tester interface units (P52 on Magnum), sockets and handlers or probers that present devices at temperature, and calibration that aligns every channel's timing, level and impedance to a common reference. Results stream back as pass/fail per site, fail lists, per-core scan results and parametric measurements; adaptive decisions (retest, binning, repair analysis for memory redundancy, known-good-die gating before stacking) close the loop in real time. Every block trades the same currencies: parallelism against per-site resource independence (floating ETS resources and per-site pattern generators avoid shared-resource bottlenecks), speed against signal integrity (Near-DUT placement, clean signal paths, loopback diagnostics), coverage against test time (structural scan plus mission-mode protocol plus system-level workloads), and power against thermal runaway (hardware fault response in UltraVS64-HP, multi-point sense across reticle die). Around the instruments sit handlers, thermal control, test-cell automation and increasingly robots, plus the software IP customers have written over decades — the switching cost that makes a tester platform a decade-long asset rather than a purchase. Throughput is therefore not a clock rate but good devices per hour at qualified coverage: site count, parallel efficiency, pattern-load time, index time and yield learning together set cost per tested die.
+
+**How work flows through it**
+
+- Program and qualify: Engineers write IG-XL multisite programs (TestInsight converts patterns and virtual-tests pre-silicon); specifying customers qualify the platform, DIB/probe interface and correlation before volume.
+
+- Present devices: Prober or handler presents wafer die or packaged parts at temperature to sockets/probe card; power supplies ramp core rails under multi-point sense and hardware fault protection.
+
+- Stimulate in parallel: Digital pins, APG memory patterns, protocol/RF/analog instruments drive all sites synchronously or independently per site, per-pin timing and clocks where needed.
+
+- Capture and compare: Comparators, digitizers, BERT/DSO and fail-list streaming capture responses at speed; per-core scan and parametric results compile during the run.
+
+- Decide adaptively: Binning, retest, memory repair analysis, known-good-die/stack gating and adaptive test flow branch on results without unloading devices.
+
+- Learn and disposition: Datalogs feed yield, excursion and correlation analysis across insertions (wafer, package, SLT, board); services and calibration keep the fleet matched.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — UltraFLEXplus SoC test: instruments, Broadside DIB, IG-XL multisite execution
+
+**Internal organisation:** Internal organisation, as far as Teradyne publishes it: three base systems (Q24 24-slot, Q12 12-slot, Q6 6-slot) share a Broadside device interface board for density, site count and simplified routing, under the PACE architecture the 10-K credits for complex compute economics. Instrument families plug into universal slots: digital UltraPin5000-EM (5 Gbps, independent clock frequency per pin, scan-network acceleration compiling per-core results in real time, Persistence Mode pattern reloads, UltraPin2200 compatibility) and UltraPin2200 (512 channels, 32 pattern generators, protocol-aware hardware, dedicated non-deterministic-data memories, up to 16 Gbit scan capacity, data sharing across sites); high-speed I/O UltraPort-PCIe6 (64 Gb/s PAM4, 32 lanes, per-pin PMU, integrated loopback, server-class backend to 2 TB) and UltraPHY 224G/112G (DSO+BERT and AWG+DSO architectures, eye/TDECQ/SNR measurements); RF UltraWave8G/24G (8 sources, 8 receivers, 32 bidirectional ports, 50 MHz to 24 GHz) and UltraPAC500 (500 MHz I/Q); analog UltraPAC300 (to 300 MHz) and UltraCTO384 (128 source/capture/reference channels, converter test to 16 bits, +/-50 uV trim accuracy); image capture UltraSerial20G (64 differential lanes, 4x100 GbE transfer); DC UltraVS64-HP/UltraVS64/UltraVS256-HP/UltraVI264 power and parametric resources. IG-XL is the operating system: fast program development and instant single-to-multisite conversion per the 10-K. Teradyne publishes no pin-electronics circuit design, timing-generator architecture, vector-memory depth in bits for UltraPin5000-EM, or controller silicon; those are stated as unpublished.
+
+**Trace:** Load and power: the packaged accelerator (or wafer die) is contacted through socket/probe interface; UltraVS64-HP supplies ramp the core rail — up to 1,280 A from one instrument, 5,120 A ganged — with multi-point sense holding voltage across the reticle die and hardware fault response armed against thermal runaway. Structural test: : UltraPin5000-EM streams scan patterns at up to 5 Gbps per pin with independent per-pin clocks for heterogeneous blocks; scan-network acceleration compiles per-core pass/fail in real time and adaptive flow skips or extends patterns based on results. Protocol and PHY test: : UltraPort-PCIe6 runs mission-mode PCIe Gen6 traffic at 64 Gb/s PAM4 across 32 lanes with per-pin PMU and loopback diagnostics; UltraPHY instruments measure eye, TDECQ and SNR on high-speed serial lanes. Analog/RF/DC test: : UltraPAC/UltraCTO sources and captures converter and baseband signals, UltraWave exercises RF ports, UltraVI/UltraVS resources force and measure supplies, leakage and trim to microvolt-class accuracy where specified. Bin and learn: : Sites bin in parallel, datalogs stream to yield analysis, and known-good-die decisions gate whether HBM stacks and advanced packaging are committed to this die.
+
+**Bottleneck relieved / created:** Bottleneck relieved: pattern volume, interface speed and core current outgrew mobile-era SoC testers — deep vector memory and fast pattern loads attack structural-test data, protocol instruments move PCIe/PHY coverage into production ATE, kiloamp supplies remove power as the site-count limiter. New bottleneck created: the interface and thermal path (probe card/socket current density, DIB routing at 224G-class rates, heat removal at kiloamp scale), plus customer qualification capacity — a handful of specifying customers' tape-outs set utilisation, as 2026 results show.
+
+**Governing numbers:** Governing numbers published: Q24/Q12/Q6 slots; UltraPin2200 512 channels, 32 pattern generators, 16 Gbit scan capacity; UltraPin5000-EM 5 Gbps (80x vector memory and 10x pattern-load claims are vendor comparisons, disputed); UltraPort-PCIe6 64 Gb/s PAM4 x 32 lanes, 2 TB backend; UltraPHY 224G 112 Gb/s NRZ / 224 Gb/s PAM4, 8 full-duplex + 8 Rx lanes; UltraVS64-HP 1,280/5,120/over 15,000 A, 16 V range; UltraWave 50 MHz-24 GHz, 32 ports; test-cell reduction 15-50 percent and time-to-production over 20 percent are vendor claims. Pin counts per configuration, timing accuracy, vector-memory bits and prices unpublished in sources read.
+
+**Sources:** Sources: UltraFLEXplus product page; 1 Sep 2026 UltraFLEXplus instruments press release; 2025 Form 10-K (annual report) FLEX/PACE/IG-XL description; Q3 2026 earnings 8-K.
+
+#### Signature block 2 — Magnum memory test: Near-DUT instruments, APG, Fail List Streaming
+
+**Internal organisation:** Internal organisation, as far as Teradyne publishes it: Magnum places instrument boards inside the tester interface unit and test-head extension, close to the device under test — Near-DUT Test (NDT), the foundation of Magnum EPIC and Magnum E2 — shortening the signal path to preserve AC margin at speed. Magnum 7H targets HBM: configurable to 9,216 digital pins and 2,560 power pins (1.2 A or 2 A power-pin options), data rates to 4.5 Gbps with high-speed TIUs, P52 probe TIU shared across Magnum platforms, flexible algorithmic pattern generator for at-speed memory test, Logic Vector Memory option for base-die logic test, Fail List Streaming for at-speed error capture in both memory and logic test, dedicated probe-interface check and DxCal calibration board. Coverage spans base-die wafer test, pre-singulated known-good-stack-die/chip-on-wafer test with probers and probe cards, and post-singulated bare-die test with new probers/handlers, plus burn-in in the launch description. Magnum E2 (29 Sep 2026) extends NDT to LPDDR6, DDR6, GDDR7 and NAND with NRZ/PAM3/PAM4 signalling, programmable APG, built-in logic test, up to 64 test sites and 24.5K high-speed I/O pins in product-page description, production and engineering configurations on common hardware/software. Teradyne publishes no APG instruction set, fail-memory depth, pin-electronics design or TIU circuit internals; unpublished here.
+
+**Trace:** Contact: the pre-singulated stack on its base wafer (or singulated stack in a bare-die handler) is probed through the P52 TIU; power pins supply DRAM and base-die rails with fast DPS response. March the arrays: : The algorithmic pattern generator generates address/data backgrounds at speed (to 4.5 Gbps interface rate on Magnum 7H) exercising cells, rows, columns and I/O across many stacks in parallel — up to 9,216 digital pins of parallelism. Test the logic: : Logic Vector Memory runs stored vectors against the base die so memory and logic coverage happen in one insertion instead of two platforms. Stream failures: : Fail List Streaming captures failing addresses/data at speed for redundancy repair analysis and yield pareto, without stopping the pattern to dump a fail bitmap. Gate the stack: : Known-good-stack-die decisions release only passing stacks to GPU/accelerator assembly, protecting the value of the compute die and package.
+
+**Bottleneck relieved / created:** Bottleneck relieved: HBM and advanced DRAM test time and signal integrity — parallelism (thousands of pins, dozens of sites), near-DUT placement and generated patterns cut cost per bit while holding AC margin at multi-Gb/s rates, and combined memory+logic test removes an insertion. New bottleneck created: probe/handler mechanics and thermal control for bare-die stacks, power-pin current delivery, and the repair/yield data volume fail streaming produces; interface standards (PAM3/PAM4, wide I/O) keep moving the target, hence Magnum E2.
+
+**Governing numbers:** Governing numbers published: Magnum 7H to 4.5 Gbps, 9,216 digital pins, 2,560 power pins, 1.2/2 A power options, HBM2E/3/3E/4/4E support, 1.6x throughput claim (vendor, disputed); Magnum E2 up to 64 sites and 24.5K high-speed I/O pins (product page), LPDDR6/DDR6/GDDR7/NAND, NRZ/PAM3/PAM4; Magnum 2 legacy 80 NAND/20 NOR/160 serial-flash devices in parallel. APG depth, fail-list capacity, timing accuracy, site counts for 7H and prices unpublished in sources read.
+
+**Sources:** Sources: Magnum 7H launch release 4 Aug 2025 and product page; Magnum E2 release 29 Sep 2026 and product page; memory application page (Near-DUT); 2025 Form 10-K Magnum description.
+
+**Down to the primitives (Level-3)**
+
+#### UltraFLEXplus — pin, pattern and power primitives (Level-3)
+
+The SoC tester decomposed to primitives. Teradyne publishes instrument channels, rates and currents but no queue depths, memory widths or arbiter designs, so parameters are stated as unpublished except where the product page gives counts; handlers, sockets and probe cards are mechanics, not circuit primitives.
+
+- Vector/pattern memory SRAM banks: Store scan and functional vectors behind UltraPin instruments (16 Gbit scan capacity on UltraPin2200; UltraPin5000-EM depth unpublished); Persistence Mode keeps patterns resident for reload.
+
+- Pattern-generator FSMs / sequencers: 32 pattern generators on UltraPin2200 sequence per-site flows; independent per-pin clocks on UltraPin5000-EM need per-pin timing sequencers, design unpublished.
+
+- Pin-electronics drivers/comparators: Drive and compare every digital pin at up to 5 Gbps with programmable levels/timing; comparator thresholds and timing resolution unpublished.
+
+- Capture FIFOs / queues: Buffer captured responses, per-core scan results and protocol traffic between instruments and the 2 TB-class compute backend; depths unpublished.
+
+- Muxes / demuxes and crossbars: Route instruments to sites and pins through the Broadside DIB and slot backplane; UltraVI264 muxes 104 low-voltage channels to 248 connections as a published example.
+
+- DAC/ADC converter arrays: UltraCTO384 128 source/capture/reference channels and UltraPAC sources/digitizers force and measure analog and converter signals; converter architecture unpublished.
+
+- Power-stage regulators / current sensors: UltraVS64-HP delivers 1,280 A per instrument with multi-point sense and hardware fault response; regulator topology and sense bandwidth unpublished.
+
+- Credit counters / flow control: Pace pattern loads, capture streaming (4x100 GbE on UltraSerial20G) and multisite datalog movement; credit parameters unpublished.
+
+Primitive vocabulary matches the Basic blocks primer; every depth/width not quoted above is unpublished in sources read, never estimated.
+
+#### Magnum memory test — APG and fail-capture primitives (Level-3)
+
+The memory tester decomposed to primitives. Teradyne publishes pin counts, rates and site counts but no APG microarchitecture, fail-memory depth or TIU internals, so parameters are stated as unpublished beyond published counts.
+
+- Algorithmic pattern generator FSMs: Generate march/address/data sequences in hardware instead of storing vectors; programmable for NRZ/PAM3/PAM4 standards on Magnum E2, instruction set unpublished.
+
+- Address counters / generators: Sweep rows, columns, banks and stack dies in generated order, including scramble/repair-aware addressing; counter widths unpublished.
+
+- Comparator arrays (per pin): Compare read data against expected backgrounds on up to 9,216 digital pins (7H) at speed; comparator timing/levels unpublished.
+
+- Fail-list FIFOs / queues: Fail List Streaming queues failing address/data records at speed for repair analysis; FIFO depth and sustained rate unpublished.
+
+- Logic Vector Memory SRAM banks: Store base-die logic vectors beside the APG so memory and logic test share one insertion; LVM depth unpublished.
+
+- Muxes / demuxes in the TIU: Near-DUT tester interface unit routes thousands of pins between instrument boards and probe card with minimal stub length; mux structure unpublished.
+
+- Power-pin regulators / DPS: 2,560 power pins at 1.2/2 A options supply stacks with fast DPS response for yield; regulator design unpublished.
+
+- Priority encoders / arbiters: Arbitrate shared capture, calibration (DxCal) and datalog bandwidth across sites/pins; arbiter policy unpublished.
+
+Primitive vocabulary matches the Basic blocks primer; unpublished parameters are named as such, never invented.
+
+**Down to the gates (Level-4)**
+
+#### SoC tester control electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the Level-3 primitives above. Every construction here is textbook-standard, not a Teradyne fact; Teradyne publishes no pin-electronics, timing-generator or controller silicon, and handlers/sockets/probe cards are not gate-decomposed.
+
+- Vector-memory SRAM bank (textbook-standard): 6T SRAM cells (two cross-coupled inverters plus two access transistors) with row decoders, column muxes and sense amplifiers; bank depth here unpublished.
+
+- Pattern sequencer FSM (textbook-standard): State register of D flip-flops (two cross-coupled latch stages, roughly 20-28 transistors each in standard cells) plus next-state NAND/NOR logic and output decode.
+
+- Pin comparator (textbook-standard): Differential pair and latch stages resolve driven-versus-expected levels; threshold DAC is a resistor/current-steering ladder, exact form unpublished.
+
+- Capture FIFO (textbook-standard): Register/SRAM array plus write/read pointer counters and full/empty comparators; pointer counters are D flip-flop chains with XOR/AND increment logic.
+
+- Mux tree / crossbar (textbook-standard): Transmission gates (2 transistors per input leg) or NAND/NOR select trees; crossbar switch points are pass-transistor or buffered mux cells.
+
+- DAC/ADC array (textbook-standard): Current-steering DAC unit cells switched by decoder logic; ADC by comparator arrays (flash) or SAR logic with a DAC in the loop, architecture unpublished.
+
+- Power regulator loop (textbook-standard): Error amplifier, PWM/comparator and MOSFET power stage with current-sense comparators for fault response; kiloamp stages parallel many devices, design unpublished.
+
+- Pipeline registers/synchronizers (textbook-standard): D flip-flop stages align instrument data to tester clocks; two-flop synchronizers cross clock domains between per-pin timing and system control.
+
+Textbook-standard constructions only; no gate-level claim is made about Teradyne silicon.
+
+#### Memory tester APG/fail-capture electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the Level-3 primitives above. Every construction here is textbook-standard, not a Teradyne fact; Teradyne publishes no APG, TIU or fail-memory silicon, and probe mechanics are not gate-decomposed.
+
+- APG FSM (textbook-standard): Microcoded state machine: program-counter and instruction registers (D flip-flops) feeding address/data generation logic built from NAND/NOR/XOR gates.
+
+- Address counter (textbook-standard): Binary/LFSR counter chains of D flip-flops with XOR feedback (LFSR) or adder increment logic; full adders are two half adders of XOR/AND/OR gates.
+
+- Per-pin comparator (textbook-standard): XOR match logic against expected data feeding wired-AND/OR fail aggregation, analogous to CAM matchlines; exact cell unpublished.
+
+- Fail-list FIFO (textbook-standard): SRAM/register array with pointer counters and full/empty comparators (magnitude logic from subtractor borrow chains); depth unpublished.
+
+- LVM SRAM bank (textbook-standard): 6T cells with row decoder (priority-encoder tree), column muxes and sense amplifiers, as in the primer bottom layer.
+
+- TIU mux/demux (textbook-standard): Transmission-gate muxes (2 transistors per leg) or NAND/NOR trees select pin routes; signal-integrity design is board-level, not gate-level.
+
+- DPS regulator (textbook-standard): Error amplifier plus MOSFET pass device and current-limit comparator; paralleled stages share current for ampere-class pins, design unpublished.
+
+- Arbiter/priority encoder (textbook-standard): Priority-encoder gate trees grant shared capture/datalog bandwidth; round-robin variants rotate a token register of D flip-flops.
+
+Textbook-standard constructions only; no gate-level claim is made about Teradyne silicon.
+
+**Key numbers**
+
+- Founded/incorporated Massachusetts 23 Sep 1960; HQ 600 Riverpark Drive, North Reading, MA; CEO Greg Smith since 1 Feb 2023, joined 2006
+
+- 2025 revenue $3.19 billion, up 13%; Semiconductor Test $2.52B, Product Test $358M, Robotics $308M; about 6,600 employees
+
+- Q3 2026 revenue $1,306M, up 70% YoY (Semi Test $1,072M, Product Test $138M, Robotics $96M); GAAP EPS $2.17
+
+- Q4 2026 guidance $1,250M-$1,350M revenue (vendor guidance, disputed as outcome); nine-month 2026 revenue $3,917M
+
+- UltraFLEXplus Q24/Q12/Q6 slot systems, Broadside DIB; IG-XL over 10,000 active programmers (vendor claim)
+
+- UltraVS64-HP 1,280 A/instrument, 5,120 A ganged, over 15,000 A/test cell, 16 V IVR range (Sep 2026 launch)
+
+- UltraPin5000-EM 5 Gbps, independent clock per pin; UltraPort-PCIe6 64 Gb/s PAM4 x 32 lanes, 2 TB backend
+
+- UltraPHY 224G: 112 Gb/s NRZ / 224 Gb/s PAM4; UltraPin2200 512 channels, 32 pattern generators, 16 Gbit scan capacity
+
+- Magnum 7H HBM2E-HBM4E to 4.5 Gbps, up to 9,216 digital + 2,560 power pins; Magnum E2 LPDDR6/DDR6/GDDR7/NAND Sep 2026
+
+- J750Ex-HD to 2,048 pins, 400 MHz/800 Mbps; 7,000th J750 shipped Apr 2022; ETS-88 72 analog + 32 digital channels/head
+
+- Universal Robots acquired 2015 ($285M net + $65M earnout), MiR 2018 (EUR121M net + EUR101M earnout); over 110k cobots, over 11k AMRs by end-2025
+
+- Quantifi Photonics acquired 31 May 2025 for $127.2M; Technoprobe 10% stake May 2024; MLTP JV and TestInsight closed Apr 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: multisite parallelism with per-site independence as the cost-of-test engine (FLEX/PACE, IG-XL instant multisite conversion); Near-DUT instrument placement to hold signal integrity at speed (Magnum); instrument composition around the device — digital, protocol, RF, analog, optical and kiloamp power in universal slots — so coverage follows the SoC instead of the tester; wafer-to-data-center insertion coverage (probe, package, SLT, board, interconnect) gating known-good die before HBM/packaging value commits. Limits and tradeoffs: Advantest-led competition in semiconductor test, extreme customer concentration (44 percent from five direct customers in 2025) and tape-out-timing cyclicality, robotics slower than test with restructuring history, export controls/tariffs named in the 10-K, and qualification lock-in that cuts both ways. Lineage: founded 1960 as a test-equipment maker (diode-tester era in secondary histories), FLEX/UltraFLEX and J750 platforms, Nextest Magnum and Eagle ETS acquisitions in the 2008 era (secondary here), LitePoint wireless 2011, Universal Robots 2015, MiR 2018, Technoprobe partnership 2024, Quantifi 2025, MultiLane/TestInsight 2026; Greg Smith CEO since February 2023. One-line summary: Teradyne is the electrical gatekeeper platform — parallel, near-device, protocol-aware test from wafer to data center, with cobots and AMRs beside it.
+
+**Honesty / disputes**
+
+Honesty / disputes: vendor superlatives and benchmarks (world's leading platform, revolutionary infrastructure, 80x vector memory, 10x pattern loads, industry-first PCIe Gen6 ATE, 15-50 percent fewer test cells, 1.6x Magnum throughput, leading-provider phrasing) and all guidance/targets (Q4 2026 $1,250M-$1,350M, $12-14B ATE TAM target model) are recorded disputed as vendor claims without independent reproduction in sources read. Market shares per test segment, system prices, pin-electronics/timing/APG internals, vector-memory bits, fail-list depths and gate-level structure are unpublished in sources read and recorded unverifiable; acquisition prices beyond the primary releases read here are secondary and disputed where used. 2025 revenue $3.19 billion and founding/incorporation 1960 are verified from the 2025 Form 10-K/annual report; year 2026 is justified by primary 2026 activity (Q3 2026 results, September 2026 UltraFLEXplus and Magnum E2 launches, Photon/Iris 100, MLTP/TestInsight closings). Full-year 2026 revenue was not yet reported at the 31 Dec 2026 check date.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 13, 'verified': 87, 'unverifiable': 10}); primary sources: 2025 Form 10-K/annual report, Q3 2026 earnings 8-K, UltraFLEXplus/Magnum/J750/ETS-88/TestStation/LitePoint/Saturn product pages, Sep 2026 instrument and Magnum E2 releases, Photon/Iris 100 releases, Universal Robots acquisition and CEO succession releases; vendor superlatives, benchmarks, guidance and target model disputed; unpublished internals unverifiable with null quotes.
+
+### Advantest — Automated Test Platform: V93000 EXA Scale SoC, T5801/T5503 Memory, T2000, Handlers, ACS (founded 1954; FY2025 net sales ¥1,128.6 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Advantest Corporation (TSE Prime: 6857), headquartered in the Shin Marunouchi Center Building, 1-6-2 Marunouchi, Chiyoda-ku, Tokyo, is the other great automated test equipment (ATE) house beside Teradyne: the testers that decide, electrically and at production speed, whether every AI accelerator, HPC SoC, DRAM and HBM stack, NAND die, power device, display driver and SSD is good enough to ship. Established in December 1954 as a maker of electronic measuring instruments and renamed Advantest in 1985, it reported FY2025 net sales (year ended 31 March 2026) of ¥1,128.6 billion, up 44.7 percent, with operating income of ¥499.1 billion at a 44.2 percent margin — Test System Business ¥1,019.4 billion, Services and Others ¥109.2 billion — then ¥845.2 billion in the first half of FY2026 alone. Group CEO is Douglas Lefever; 7,241 employees at 31 March 2026. The platform has four layers. First, SoC and logic test: the V93000 EXA Scale flagship (10,000th V93000 shipped in 2023) with Pin Scale 5000/5000B digital at 5 Gbps and deep vector memory, XPS256 device power scaling from milliamps to more than 1,000 amps by ganging, Xtreme Link card-to-card communication, test processors with 8 cores per chip, and SmarTest software; 2026 additions include Pin Scale 5000B (22 April), SiConic DFT bench execution (16 July) and the HA1210 die-level prober for known-good-die screening before chiplet stacking (8 December). Second, memory test, Advantest's historic stronghold: T5801 ultra-high-speed DRAM for GDDR7, LPDDR6 and DDR6 at up to 40 Gbps PAM3 and 20 Gbps NRZ through a Front-End Unit architecture, the T5503HS2 family (8 Gbps, ±45 ps, 16,256 channels, algorithmic pattern generation, HBM coverage), T5835 multifunction and T5230/T5851 NAND systems, and the M5241 handler at up to 512 parallel sites. Third, the analog, power and niche workhorses: T2000 IPS mixed-signal and power test (MPVI128 128-port precision V/I module announced 1 December 2026), T6391 display-driver test, MPT3000 SSD test, system-level test and the 6037 burn-in system at up to 3 kW per device. Fourth, handlers, interfaces and data: test handlers and device interfaces of its own manufacture, scanning electron microscopes for photomask work, and Advantest Cloud Solutions — ACS Real-Time Data Infrastructure and ACS Edge 4.0 (7 December 2026) streaming test data into edge analytics within one touchdown. Architecturally Advantest is not a chip but the electrical gatekeeper architecture that makes chips shippable: stimulus, capture, power and protocol instruments synchronised per pin and per site, multiplied by parallelism until cost of test falls.
+
+Why it matters: every AI accelerator and HBM stack that ships passed through a tester, and in the AI cycle the tester itself became the bottleneck — Advantest's FY2025 sales rose 44.7 percent to a record ¥1,128.6 billion at a 44.2 percent operating margin, and its first-half FY2026 sales reached ¥845.2 billion, because test time per AI device exploded with scan-data volume, pin count, power current and multisite complexity. Advantest and Teradyne together form the ATE duopoly; where Teradyne pairs UltraFLEXplus with Magnum, Advantest pairs V93000 EXA Scale with the T5801/T5503 memory line, and its integrated report claims a 65 percent overall market share for FY2025 (vendor claim, disputed here). The architecture lesson generalises: ATE is a massively parallel, hard-real-time, mixed-signal computer whose workload is other computers — per-pin processors, deep vector memory, kiloamp power delivery at sub-1V rails, picosecond timing accuracy, thermal control from -55 to +150 degrees C, and data infrastructure that must decide within one touchdown. Known-good-die economics now push test left: the HA1210 screens singulated die before chiplet stacking, because one bad die scraps an entire advanced package, and the 6037 burn-in applies multi-zone thermal stress to packages where logic and HBM sit at different power densities. Study Advantest and you study how the industry verifies silicon at scale — the gatekeeper layer between design intent and shippable product, and increasingly a capacity constraint on AI supply itself.
+
+**Building blocks**
+
+- V93000 EXA Scale SoC test: Flagship SoC platform: scalable test heads, Pin Scale digital, XPS256 power, Xtreme Link, 8-core test processors, SmarTest; 10,000th V93000 shipped 2023.
+
+- Memory test: T5801/T5503/T5835: DRAM/NAND/HBM parallelism: T5801 40 Gbps PAM3 FEU, T5503HS2 16,256 channels with ALPG, T5835/T5230/T5851 NAND and wafer systems.
+
+- T2000 IPS analog/power test: Multifunctional-pin mixed-signal platform for automotive, PMIC and power devices; MPVI128 adds 128 precision V/I ports with matrix switching.
+
+- T6391 display / MPT3000 SSD: Niche high-pin-count test: T6391 display-driver to 3,584 LCD pins; MPT3000 multi-protocol SSD test, eight drives in parallel.
+
+- Handlers, probers, interfaces: Own-manufactured M5241/M6242 memory handlers, SoC handlers, HA1210 die-level prober, device interfaces and probe cards for the test cell.
+
+- Burn-in and system-level test: 6037 burn-in to 3 kW/DUT with multi-zone thermal control, H5620/B6700 memory burn-in, system-level test, ActivATE360 software.
+
+- Software: SmarTest, SiConic, ACS: SmarTest 8 and FutureSuite flows, SiConic bench DFT with V93000 semantics, ACS RTDI streaming analytics and ACS Edge 4.0 edge AI.
+
+- Services and metrology: Support services and consumable interface boards (¥109.2B segment), scanning electron microscopes for photomask manufacturing.
+
+**The piece that makes it special**
+
+The piece that makes Advantest special is test-processor-per-pin parallelism married to memory-test parallelism — two geometries of the same idea. On the V93000, each pin carries its own clock domain, pattern memory and protocol capability, cards carry 256 such channels, Xtreme Link moves results between cards without a central bottleneck, and XPS256 power ganges beside the digital pins so a several-thousand-amp, sub-1V AI core rail is held while scan data streams at 5 Gbps per pin; Pin Scale 5000B extends this to concurrent multi-core streaming with cross-core result visibility in a single pattern execution. In memory test the parallelism rotates ninety degrees: 16,256 channels on T5503HS2, algorithmic pattern generation in hardware, DQS-DQ timing tracked in real time, and handlers presenting up to 512 devices at once, because a DRAM die is cheap and only parallelism makes its test affordable. Around both sits the test cell Advantest manufactures end to end — handler, prober, interface, thermal control — plus ACS data infrastructure deciding within one touchdown. Teradyne is the mirror image (UltraFLEXplus/Magnum); the duopoly's shared lesson is that verification, not fabrication alone, gates AI supply. Advantest publishes no pin-electronics, ALPG, controller or FEU internals; depths and counts below are only those in primary sources, and handler/prober mechanics are not gate-decomposed.
+
+**The architecture**
+
+The architecture is a hierarchy of parallelism. At the bottom, pin electronics: each digital pin drives and compares with its own timing, levels and pattern memory, so heterogeneous IP cores on one SoC can be scanned concurrently at different rates — Pin Scale 5000B streams multiple cores in one pattern execution and observes results across cores simultaneously. Cards aggregate pins (256 channels on Pin Scale 5000 and XPS256, doubling density), test heads aggregate cards, and Xtreme Link ties cards together with embedded computing and instant card-to-card communication so results processing does not bottleneck pattern execution. Power is treated as a signal: XPS256 ganges fine-granular 1-amp-class resources without limit to several thousand amps below 1V, because AI core rails droop under transient load and the tester must hold voltage like the final regulator will. Memory test inverts the geometry: instead of few devices with many pins, hundreds of devices with algorithmic patterns — ALPG generates march and checkerboard sequences in hardware, DQS-DQ timing is tracked in real time, fail data is captured per device, and the handler (M5241, 512 sites) becomes part of the architecture, holding temperature while devices self-heat. Around the test head sits the test cell: handler or prober for contact, device interface board or probe card for signal integrity, thermal control for the DUT, and software — SmarTest or FutureSuite running the flow, SiConic correlating bench DFT content to production semantics, ACS RTDI streaming every touchdown's data to edge analytics for adaptive decisions in milliseconds. The clever ideas are named: test-processor-per-pin, Xtreme Link, Front-End Unit (moving memory-test electronics toward the DUT for signal integrity at 40 Gbps PAM3), algorithmic pattern generation, known-good-die screening at die level, and real-time data infrastructure replacing file-based offline analysis that took days or weeks.
+
+**How work flows through it**
+
+- Contact and power: : Handler or prober presents wafer, singulated die or packaged parts; XPS256-class supplies ramp core rails toward kiloamp ganged current while thermal control holds the DUT setpoint.
+
+- Structural test: : Pin Scale 5000B streams scan patterns at up to 5 Gbps per pin, multiple IP cores concurrently, observing error distribution across cores in one execution.
+
+- Functional and protocol test: : Link Scale and HSIO instruments run mission-mode traffic and PHY measurements; Wave Scale RF and analog cards exercise converters and radios.
+
+- Memory algorithms: : ALPG march patterns write/read arrays at speed, DQS-DQ tracking holds timing margin, fail data streams per device for redundancy and binning decisions.
+
+- Bin, burn-in, learn: : Sites bin in parallel, marginal parts route to 6037 burn-in or system-level test, and ACS RTDI analytics adapt limits and flows within the touchdown.
+
+- Known-good-die gate: : HA1210 die-level screening and memory KGD test decide which die earn HBM stacks and advanced packaging, protecting package yield.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — V93000 EXA Scale SoC test: Pin Scale, XPS256, Xtreme Link, SmarTest multisite execution
+
+**Internal organisation:** Internal organisation as published: scalable test heads of different sizes mixing digital, RF, analog and power cards on one system; EXA Scale universal digital and power cards built on test processors with 8 cores per chip; patented Xtreme Link communication network providing high-speed data connections, embedded computing power and instant card-to-card communication; Pin Scale 5000 digital card, 256 channels at 5 Gbit/s with the deepest vector memory Advantest claims, extended by Pin Scale 5000B (22 April 2026) with significantly expanded, scalable vector memory, concurrent multi-core streaming scan and cross-core result observation in a single pattern execution; XPS256 device power supply, 256 channels, fine-granular power with unlimited flexible ganging from milliamps to more than 1,000 amps for several-1000A sub-1V rails; Link Scale digital channel cards for software-based functional test and HSIO scan, DC Scale XHC32 ultra-high-current card, PMUX02 power multiplexer and Pin Scale Multilevel Serial HSIO shown in 2026; SmarTest 8 software with AI-enabled test-program tools, backward-compatible load boards and Smart Scale cards, and SiConic bench DFT execution using the same file formats, semantics and execution behaviour as production. Advantest publishes no pin-electronics circuit, vector-memory depth in bits, Xtreme Link bandwidth, or test-processor microarchitecture; those internals are not invented here.
+
+**Trace:** Load and power: the packaged accelerator or wafer die is contacted through socket or probe interface; XPS256 resources gang toward the core-rail current — milliamps to over 1,000 A from the card family — holding a sub-1V rail while active thermal control absorbs self-heating. Structural test: : Pin Scale 5000B streams scan at up to 5 Gbps per pin, testing multiple IP cores concurrently with a streaming approach and observing results across cores within a single pattern execution for core-level error visibility. Protocol and PHY test: : Link Scale cards run software-based functional traffic and HSIO scan; Multilevel Serial instruments measure high-speed serial lanes while analog and RF cards source and capture converter and radio signals. Analog, power and DC test: : Floating-power VI and DPS resources force and measure supplies, leakage and trim; multisite parallelism replicates the whole flow across sites on one test head. Bin and learn: : Xtreme Link aggregates results card to card, SmarTest bins sites in parallel, ACS RTDI streams touchdown data to edge analytics, and known-good-die decisions gate HBM and packaging commitment.
+
+**Bottleneck relieved / created:** Bottleneck relieved: scan-data volume and core-rail power on AI/HPC devices — deep vector memory, 5 Gbps pins, concurrent core streaming and kiloamp ganged power cut test time that would otherwise scale with transistor count. Bottleneck created: contact, thermal and data movement — probe/socket signal integrity at speed, heat removal from high-power die during test, and result processing, which Xtreme Link and ACS edge analytics exist to absorb; tester capacity itself became an industry constraint in the AI cycle.
+
+**Governing numbers:** Governing numbers published: Pin Scale 5000/5000B 5 Gbps, 256 channels; XPS256 256 channels, milliamps to more than 1,000 A, several 1000A below 1V class; test processors 8 cores per chip; 10,000th V93000 shipped May 2023; SiConic D200 bench instrument up to 200 Mbps. Vector-memory bits, pin timing accuracy, Xtreme Link bandwidth and site-count maxima for EXA Scale are not published in sources read.
+
+**Sources:** Sources: EXA Scale launch release 23 Sep 2020 (GlobeNewswire), Pin Scale 5000B release 22 Apr 2026, 10,000th V93000 release 8 May 2023, SEMICON Korea 2026 and SiConic releases, all advantest.com primary except GlobeNewswire republication.
+
+#### Signature block 2 — Memory test: T5801 FEU, T5503HS2 ALPG, handlers and fail capture
+
+**Internal organisation:** Internal organisation as published: T5801 ultra-high-speed DRAM platform for GDDR7, LPDDR6 and DDR6 with Front-End Unit (FEU) architecture moving test electronics toward the device for signal integrity, full hardware-based test functions for next-generation DRAMs and MRDIMM/CAMM modules, up to 40 Gbps PAM3 and 20 Gbps NRZ on the current product page (36/18 Gbps at the February 2025 launch — corrected value kept in fact records), flexible test-cell infrastructure from engineering to production and compatibility with existing handlers and interfaces; T5503HS2 with 16,256 channels, up to 8 Gbps, ±45 ps overall timing accuracy, robust algorithmic pattern generator (ALPG), automatic DQS-DQ timing recognition and adjustment by real-time tracking, CRC and command/address parity generation on the T5503HS generation, and a programmable power supply responding four times faster than its predecessor; T5835 multifunction system with 4,096 full I/O channels for NAND wafer probing up to 5.4 Gbps; T5230 combined-array NAND wafer system testing 1,024 devices per test head in parallel including wafer-level burn-in and BIST at 125 MHz/250 Mbps functional rate; T5851-STM32G protocol NAND module to 32 Gbps for UFS 4.0 and PCIe Gen 5 BGA; M5241 handler presenting up to 512 parallel sites at 46,000 units per hour with active thermal control. Advantest publishes no ALPG instruction set, fail-memory depth, FEU circuit or channel-controller internals; none are invented here.
+
+**Trace:** Contact and power: the handler or prober presents hundreds of packaged devices or a wafer of die; programmable supplies ramp with fast transient response while thermal control holds -40 to +125 C class setpoints against self-heating. Algorithmic array test: : ALPG generates march, checkerboard and retention sequences in hardware at speed — up to 8 Gbps on T5503HS2, PAM3/NRZ interface rates on T5801 — writing and reading every cell without storing vectors. Timing tracking: : DQS-DQ differences are recognised and adjusted in real time to secure timing margin; CRC and CA-parity codes are generated to match I/O rates and addresses. Fail capture and repair: : Fail addresses stream per device for redundancy analysis and laser/e-fuse repair decisions; known-good-die screening gates HBM stacking. Bin and learn: : Devices bin by speed grade and fail signature across up to 512 handler sites; yield data feeds process feedback while the next tray or wafer indexes in.
+
+**Bottleneck relieved / created:** Bottleneck relieved: cost of test for commodity memory — algorithmic patterns remove vector storage, 16,256 channels and 512-site handling divide tester cost across hundreds of cheap die, and FEU signal integrity keeps 40 Gbps PAM3 honest at the socket. Bottleneck created: handler mechanics, thermal uniformity across sites, probe contact at wafer level, and fail-data bandwidth; at HBM scale, known-good-die coverage before stacking dominates economics.
+
+**Governing numbers:** Governing numbers published: T5801 40 Gbps PAM3 / 20 Gbps NRZ current page, 36/18 at launch; T5503HS2 8 Gbps, ±45 ps, 16,256 channels, optional 4.5 GHz clock; T5835 wafer interface 5.4 Gbps, 4,096 I/O channels; T5230 1,024 devices/test head, 125 MHz/250 Mbps; STM32G 32 Gbps; M5241 512 sites, 46,000 units/hour, -40..+125 C standard, -55..+150 C extended. ALPG depth, fail-memory size and FEU internals unpublished.
+
+**Sources:** Sources: T5801 product page and 12 Feb 2025 launch release, T5503HS2 release 4 Apr 2018, NAND products release 7 Dec 2023, M5241 handler release 10 Dec 2025, memory systems product page, advantest.com primary.
+
+**Down to the primitives (Level-3)**
+
+#### V93000 — pin, pattern and power primitives (Level-3)
+
+Decomposition of the SoC tester into circuit primitives. Parameters are only those Advantest publishes; where it publishes none, the primitive and role are named and parameters stated unpublished. Pin-electronics and controller internals are not published.
+
+- Vector memory SRAM banks: Store scan/functional vectors behind Pin Scale pins; 5000B significantly expands scalable capacity, exact bits per pin unpublished in sources read.
+
+- Pattern sequencer FSMs / test processors: 8-core test processors per EXA Scale card sequence per-pin and per-core flows; concurrent multi-core streaming on 5000B, microarchitecture unpublished.
+
+- Per-pin clock/timing generators: Independent clock domain per pin matches heterogeneous core rates; delay-line depth and timing accuracy unpublished for Pin Scale 5000.
+
+- Driver/comparator pin electronics: Force and compare at 5 Gbps per pin with programmable levels; circuit topology, slew and accuracy unpublished.
+
+- Xtreme Link crossbar / packet fabric: Card-to-card communication network with embedded computing for result aggregation; bandwidth, topology and arbitration unpublished.
+
+- Power ganging muxes / current-sharing loops: XPS256 fine-granular resources gang without limit to over 1,000 A; PMUX02 power multiplexer routes rails, switch resistance unpublished.
+
+- AWG/DGT converter chains: Analog/RF cards source and capture waveforms for converter and radio test; sample rates per card unpublished in sources read.
+
+- Result FIFOs / datalog queues: Buffer per-site pass/fail and parametric data toward SmarTest and ACS streaming; depths and widths unpublished.
+
+Primitive parameters beyond channel counts and data rates are not published by Advantest; roles above are architectural, not measured internals.
+
+#### Memory test — ALPG and fail-capture primitives (Level-3)
+
+Decomposition of the memory tester into circuit primitives. Channel counts, rates and parallelism are published; ALPG, FEU and fail-memory internals are not, and are labelled as such.
+
+- ALPG address/data generator counters: March and checkerboard sequences generated by counters and XOR logic in hardware; instruction set and sequence depth unpublished.
+
+- Timing generator / delay lines: Place strobes with ±45 ps overall accuracy on T5503HS2; DQS-DQ real-time tracking adjusts per device, loop design unpublished.
+
+- Channel driver/comparator arrays: 16,256 T5503HS2 channels drive/compare at up to 8 Gbps; 4,096 full I/O channels on T5835 wafer interface, circuits unpublished.
+
+- FEU front-end units: T5801 electronics moved toward the DUT for 40 Gbps PAM3 signal integrity; FEU partitioning and equalisation unpublished.
+
+- Fail-memory SRAM / address capture FIFOs: Record failing addresses per device for redundancy repair; depth, width and compression unpublished.
+
+- CRC / CA-parity generators: LFSR-based code generation matching I/O rate and address on T5503HS generation; polynomials follow DRAM standards, implementation unpublished.
+
+- Programmable supply regulators: Fast-response DPS, four times faster than predecessor on T5503HS2, limits voltage drop under parallel load; loop parameters unpublished.
+
+- Site controllers / handler interface FSMs: Coordinate up to 512 M5241 sites, thermal zones and binning; controller architecture and queue depths unpublished.
+
+Handler and prober mechanics are electromechanical and are not decomposed to primitives here; electronic primitives only.
+
+**Down to the gates (Level-4)**
+
+#### SoC tester control electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the primitives above. Every construction below is generic textbook-standard, labelled as such, never a fact about Advantest silicon; Advantest publishes no gate-level internals.
+
+- Vector-memory SRAM bank (textbook-standard): 6T SRAM cells with row decoder, column muxes and sense amplifiers; cell = cross-coupled inverters (4 transistors) plus 2 access transistors.
+
+- Sequencer FSM (textbook-standard): State register of D flip-flops (two latch stages, roughly 20-28 transistors each) plus next-state NAND/NOR logic and output muxes.
+
+- Delay line / timing generator (textbook-standard): Chains of inverters or current-starved buffers selected by mux trees; each mux leg is a transmission gate of 2 transistors.
+
+- Driver/comparator (textbook-standard): Push-pull output transistors with level-setting DACs; comparator is a differential pair with latch, built from NAND/NOR and inverter gates.
+
+- Crossbar switch (textbook-standard): Mux per output over all inputs with arbiter FSMs; NAND2 is 4 transistors, NOR2 is 4, and everything reduces to such gates.
+
+- Power mux / ganging switch (textbook-standard): Large parallel MOSFET pass devices with gate-drive and current-sense comparators; protection comparators trip on overcurrent thresholds.
+
+- Converter chain (textbook-standard): DAC current-steering switches and ADC comparator arrays; full adder in DSP datapaths is two half adders of XOR/AND/OR gates.
+
+- FIFO queue (textbook-standard): Register or SRAM array plus read/write pointer counters (adder + flip-flops) and full/empty comparators (XNOR trees).
+
+Textbook-standard constructions only; no Advantest gate counts, cell libraries or process nodes are published or claimed.
+
+#### Memory tester ALPG/fail-capture electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the memory-test primitives. Generic textbook-standard constructions throughout, labelled as such; Advantest publishes no ALPG, FEU or controller gate-level design.
+
+- ALPG counter/XOR generator (textbook-standard): Binary counters of toggle flip-flops plus XOR gates for checkerboard data; adder carry chains are full-adder trees of XOR/AND/OR.
+
+- Timing delay element (textbook-standard): Programmable inverter chains with transmission-gate mux selection; fine delay from capacitive loading switched by MOSFETs.
+
+- Channel driver/comparator (textbook-standard): Tri-state push-pull drivers and window comparators from differential pairs and cross-coupled latches; termination switches are pass transistors.
+
+- FEU equaliser (textbook-standard): Continuous-time filter stages and decision-feedback taps summing through adder trees; slicer is a latched comparator of NAND gates.
+
+- Fail-memory SRAM (textbook-standard): 6T cells, row decoders as AND/NOR trees, column muxes and sense amps; address capture registers are D flip-flop banks.
+
+- CRC LFSR (textbook-standard): Shift register of D flip-flops with XOR feedback taps; each XOR is a compound gate of roughly 8-12 transistors.
+
+- Regulator control loop (textbook-standard): Error amplifier, PWM comparator and gate drivers switching power MOSFETs; compensation network sets loop bandwidth.
+
+- Site-controller FSM (textbook-standard): State flip-flops, priority encoders for site arbitration, credit counters for flow control; synchronisers are cascaded flip-flops.
+
+Textbook-standard constructions only; handler/prober mechanics are not gate-decomposed, and no Advantest-specific gate facts are claimed.
+
+**Key numbers**
+
+- Established Dec 1954, Tokyo HQ Shin Marunouchi Center Bldg.; Group CEO Douglas Lefever; 7,241 employees at 31 Mar 2026; TSE Prime 6857
+
+- FY2025 (ended 31 Mar 2026) net sales ¥1,128.6B, up 44.7%; operating income ¥499.1B, 44.2% margin; net income ¥375.4B
+
+- FY2025 segments: Test System Business ¥1,019.4B, Services and Others ¥109.2B; overseas sales 97.8%
+
+- H1 FY2026 net sales ¥845.2B, operating income ¥456.8B; FY2026 forecast ¥1,863.0B sales (vendor guidance, disputed as outcome)
+
+- V93000: 10,000th system shipped May 2023; EXA Scale test processors 8 cores/chip, Xtreme Link card-to-card network
+
+- Pin Scale 5000/5000B: 256 channels, 5 Gbps, deep vector memory; 5000B announced 22 Apr 2026, ramping with key customers
+
+- XPS256: 256-channel DPS, milliamps to over 1,000 A by unlimited ganging; several 1000A below 1V class rails
+
+- T5801: GDDR7/LPDDR6/DDR6, up to 40 Gbps PAM3 / 20 Gbps NRZ (product page; 36/18 at Feb 2025 launch), FEU architecture
+
+- T5503HS2: up to 8 Gbps, ±45 ps timing accuracy, 16,256 channels, ALPG, DQS-DQ real-time tracking, HBM coverage
+
+- M5241 handler: up to 512 parallel sites, 46,000 units/hour, -40 to +125 C standard, -55 to +150 C extended
+
+- T2000 MPVI128: 128 precision V/I ports, all-channel AWG/DGT/HRTMU, announced 1 Dec 2026, purchase Apr 2027
+
+- 6037 burn-in: up to 3 kW/DUT multi-zone thermal, up to 192 sites/six racks; HA1210 die prober sale Spring 2027; ACS Edge 4.0 Dec 2026
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: test-processor-per-pin with deep vector memory and concurrent multi-core streaming; Xtreme Link embedded-compute card fabric; kiloamp ganged DPS beside digital pins; memory parallelism as economics — ALPG, 16,256 channels, 512-site handling; FEU signal integrity for PAM3 DRAM; known-good-die screening moving left to singulated die; ACS real-time data infrastructure replacing offline file analysis. Limits and tradeoffs: ATE is capital equipment in a brutal cycle — FY2025's 44.2 percent operating margin rides AI capex and can reverse when customers defer tester purchases, as Advantest's own history of downturns shows; 97.8 percent overseas sales expose it to export controls and currency (¥150/USD assumption in forecasts); mature automotive/industrial tester demand was soft even in the record year; pin-electronics, ALPG and FEU internals are unpublished, so independent verification stops at system specifications; superlatives (leading manufacturer, industry-best parallelism, deepest vector memory, 65 percent share) are vendor claims recorded as disputed, not adopted. Lineage: Takeda Riken measuring instruments (1954), first Japanese semiconductor test systems in the 1970s, renamed Advantest 1985, memory-test strength through the DRAM era, Verigy acquisition in 2011 bringing the V93000 SoC platform (secondary reporting; price disputed), Credence, Astronics system-level test, Essai and R&D Altanova interfaces, AllianceATE in 2025 for design-to-test automation. One-line summary: Advantest is the memory-and-SoC gatekeeper of the AI era — per-pin processors, algorithmic memory patterns and 512-site parallelism deciding which silicon ships.
+
+**Honesty / disputes**
+
+Honesty and disputes: founding December 1954 and FY2025 net sales ¥1,128.6 billion are primary-verified (corporate overview; FY2025 consolidated results, year ended 31 March 2026), so both appear in the title; FY2026 full-year figures are vendor forecast (¥1,863.0 billion sales in the October 2026 revision) and are disputed as outcome, never adopted. T5801 speed is corrected: 36 Gbps PAM3 / 18 Gbps NRZ at February 2025 launch, 40/20 on the current product page — both values kept. Vendor superlatives and share claims (leading manufacturer, industry-best parallelism, deepest vector memory, fastest result processing, 65 percent market share, best-in-class signal integrity, response-time reductions) are disputed. M5241 handler, T6391 and MPT3000 details rest partly on GlobeNewswire republications of Advantest releases; Verigy/Credence acquisition prices and history details beyond the corporate overview are secondary and disputed or unverifiable. Advantest publishes no pin-electronics circuits, vector-memory bits, ALPG instruction set, FEU design, Xtreme Link bandwidth, controller microarchitecture or gate-level internals; Level-3 parameters beyond published counts/rates and all Level-4 constructions are textbook-standard, never Advantest facts. Handler and prober mechanics are described, not gate-decomposed. System prices, segment market shares beyond the vendor claim, customer identities and current installed bases beyond the 10,000th V93000 (2023) are unverifiable from sources read.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 88, 'unverifiable': 10, 'corrected': 1}); Advantest primary sources read live 2026-12-31; vendor superlatives/forecast disputed, internals unverifiable.
+
+### Tokyo Electron — Patterning Platform: CLEAN TRACK LITHIUS Pro DICE Coater/Developer, Episode UL Etch, Deposition, CELLESTA Cleaning, Prexa Probers, Synapse Bonding (founded 1963; FY2026 net sales ¥2,443.5 billion)
+
+**Added: 2026-12-31**
+
+**What it is / why it matters**
+
+Tokyo Electron Ltd. (TEL; TSE Prime 8035 in secondary listings), headquartered at Akasaka Biz Tower, 3-1 Akasaka 5-chome, Minato-ku, Tokyo, is Japan's great semiconductor production equipment house and the patterning-platform company par excellence: the tools that deposit the film, coat and develop the resist around someone else's scanner, etch the pattern into the wafer, and clean it afterwards, repeated hundreds of times per chip. Established 11 November 1963, it reported FY2026 net sales (year ended 31 March 2026) of ¥2,443.5 billion, up 0.5 percent, operating income ¥624.9 billion at a 25.6 percent margin and net income ¥574.4 billion; President and CEO Toshiki Kawai leads 20,812 consolidated employees (1 April 2026) across 26 companies and 102 sites. The platform has four front-end layers plus a back-end wedge. First, coater/developers, TEL's fortress: CLEAN TRACK LITHIUS Pro DICE (announced December 2025, detailed April 2026) at 440 wafers per hour inline for High NA EUV to DUV, succeeding LITHIUS Pro Z at 300 wph, with stacked coating/developing modules, dense internal sensors, autonomous startup and defect control claimed to cut resist-coating defects and associated costs by 50 percent or more; LITHIUS Pro AP serves advanced packaging and spin-on hard mask, ACT12/ACT8Z/ACT M cover 200mm, compound substrates and photomasks. Second, etch: Episode UL (launched 2020) rectangular opposed-row clusters of 4 to 12 chambers with smart-tool sensors and autonomous process control, Tactras plasma etch since 2006, Certas LEAGA gas chemical etch, UNITY Me+ for 100-200mm. Third, deposition and thermal: TELINDY PLUS batch furnaces (125-wafer loads, over 10,000 systems shipped per TEL), EVAROS at 200 wafers per batch with multi-zone heaters, TELFORMULA minibatch, NT333 semi-batch ALD, Triase+ single-wafer CVD for Ti/TiN/W, Episode 1/2 and EXIM/LEXIA-EX PVD. Fourth, cleaning: CELLESTA-i MD/-i single-wafer cleans at 650 wph with up to twenty chambers and pattern-collapse-free IPA drying, CELLESTA MS2 dual-side physical clean at 800 wph, EXPEDIUS batch wet stations, NS300 scrubbers and ANTARES cryokinetic aerosol cleaning without DI water or chemicals. Around that core sit Prexa probers (Prexa SDP, April 2026, for known-good-die sorting), Synapse Si hybrid bonding with Ulucus laser tools, Field Solutions services, Epsira software extended with NVIDIA in July 2026, and a December 2026 KEK free-electron-laser memorandum. Architecturally TEL is not a chip but the repeated patterning loop that makes chips: deposit, coat, expose elsewhere, develop, etch, clean, measure, bond and probe, engineered for throughput per footprint, defectivity and cost of ownership.
+
+Why it matters: scaling is a patterning loop, not a single exposure. Every EUV or DUV layer needs resist coated uniformly, baked, developed without defects, etched anisotropically into ever deeper 3D structures, and cleaned without collapsing the pattern just made; multiply by dozens of layers and the track, etch and clean tools set fab throughput, yield and cost as surely as the scanner. TEL sits at that loop's centre with the broadest front-end portfolio of any equipment maker, record FY2026 sales of ¥2,443.5 billion despite operating income falling 10.4 percent, and a Field Solutions annuity on its installed base that secondary reporting puts near a quarter of sales. Its 2026 moves show where value migrates: DICE pushes track throughput to 440 wph and defect sensing for High NA EUV; Prexa SDP attacks known-good-die selection for 2.5D/3D HPC/AI packages, where one bad hot die scraps a stack; Synapse/Ulucus chase hybrid-bonding share; Epsira plus NVIDIA agents and robotics chase availability and skill-free operation; the KEK free-electron-laser memorandum probes next-generation light sources for materials and process evaluation. For the zoo, TEL is the manufacturing counterpart to every architecture entry: the coater/developer, etch cluster, furnace, cleaner, prober and bonder architectures without which no SoC, HBM stack or accelerator in this library could be built at volume, and a lesson in platform economics, footprint productivity, installed-base services and process integration beating single-tool heroics.
+
+**Building blocks**
+
+- Coater/developer track: CLEAN TRACK LITHIUS Pro DICE/Z/V/AP and ACT: stacked coat/bake/develop modules inline to scanners, 440 wph flagship, sensor defect control, autonomous startup.
+
+- Etch clusters: Episode UL opposed-row 4-12 chamber plasma etch, Tactras since 2006, Certas LEAGA gas chemical etch, UNITY Me+ 100-200mm, smart-tool control.
+
+- Deposition and thermal: TELINDY PLUS/IRad, EVAROS 200-wafer batches, TELFORMULA, NT333 semi-batch ALD, Triase+ CVD, Episode and EXIM/LEXIA PVD.
+
+- Cleaning systems: CELLESTA single-wafer cleans 650-800 wph, EXPEDIUS batch wet stations, NS300 scrubbers, ANTARES cryokinetic aerosol, chemical recycle.
+
+- Wafer and device probers: Prexa/MS/SDP, Cellcia, WDF, Precio: linear-motor stages, optics, thermal heads, KGD sorting for advanced packaging.
+
+- 3D integration bonding: Synapse V/Z Plus temporary bond, Synapse Si fusion/Cu hybrid bond, ZF rework, Ulucus laser trim/lift-off/thinning.
+
+- GCB trim and FPD: UltraTrimmer Plus/Acrevia gas-cluster-beam corrective etch and LER control; Betelex/Impressio FPD etch/ash Gen 6-10.5.
+
+- Epsira, Field Solutions, research: DX software, AI/robotics maintenance with NVIDIA, Ingenio data, parts/service/used tools, TELCustomer, KEK FEL research.
+
+**The piece that makes it special**
+
+The piece that makes Tokyo Electron special is ownership of the whole patterning loop around the scanner, anchored by the coater/developer track. A scanner alone prints nothing saleable: resist must be coated defect-free, developed, etched, cleaned and repeated, and TEL sells and integrates deposition, coating/development, etching and cleaning, then extends the same plasma, cleaning, alignment and handling know-how into probing and hybrid bonding for 3D stacks. DICE embodies it: more stacked modules for 440 wph, dense sensors that warn or stop on abnormality, autonomous startup, improved chemical supply, all aimed at High NA EUV defectivity and cost of ownership rather than headline resolution. Episode UL shows the same instinct in etch: rectangular opposed-row clusters packing twelve chambers into cleanroom footprint with sensor-driven autonomous control. Competitors beat TEL in single steps, deposition, etch or inspection, but the integrated four-process platform plus installed-base Field Solutions and Epsira data layer is the architecture: process steps tuned against each other, sold as throughput per footprint and yield per layer, monetised again through service, upgrades and used equipment over decades of tool life.
+
+**The architecture**
+
+The architecture is a fab-scale pipeline of specialised cells joined by wafer handling, recipes and data. A lot arrives by FOUP; deposition cells lay down blanket films, batch furnaces trading latency for parallelism (200 wafers in EVAROS, 125 in TELINDY PLUS) while single-wafer Triase+/Episode modules trade throughput for film control; the track coats, bakes and develops around the scanner in a tightly timed inline loop where queue time, temperature and chemical dispense are process variables; etch clusters route each wafer to one of up to twelve chambers whose plasma, gas, bias and temperature recipes carve the pattern, with sensors feeding smart-tool autonomous control; cleaners remove particles, residues and resist with wet, physical or cryogenic mechanisms and dry without capillary collapse; probers contact pads with micrometre stage accuracy under thermal load to certify known good die before expensive stacking; bonders align and fuse wafers or dies, laser tools trim edges and lift carriers; Epsira and Ingenio collect tool data for availability, wet-clean scheduling, troubleshooting and robotic maintenance, and Field Solutions closes the loop with parts, upgrades and used tools. Design tensions recur at every level: throughput versus footprint (stacked track modules, opposed etch rows, twenty cleaning chambers), parallelism versus uniformity (batch furnaces, multi-chamber clusters, dual-side cleaning), sensitivity versus damage (EUV resist defects, plasma etch selectivity, collapse-free drying, cryokinetic cleaning), automation versus maintainability (autonomous startup, larger maintenance space, sensor warnings and stops), and integration versus openness (four patterning processes in-house, yet scanners, testers and metrology from partners). Numbers that govern it are wafers per hour, chambers per tool, wafers per batch, probing force and accuracy, defect and chemical consumption, CO2 per wafer, and cost of ownership per good die, not gigahertz.
+
+**How work flows through it**
+
+- Deposit: : batch, semi-batch or single-wafer cells lay oxide, nitride, poly, metal or high-k films; EVAROS loads 200 wafers, Triase+ coats one at a time.
+
+- Coat and expose: : track spin-coats resist, bakes, hands the wafer inline to an EUV/DUV scanner partner tool, receives it back with queue-time discipline.
+
+- Develop: : developer modules selectively remove resist, rinse and dry; DICE sensors watch coating quality and stop or warn on abnormality.
+
+- Etch: : Episode UL/Tactras plasma or Certas gas-chemical chambers carve dielectric/conductor patterns, routed across up to twelve chambers.
+
+- Clean and dry: : CELLESTA/EXPEDIUS/ANTARES remove particles and residues, recycle chemicals, dry by IPA or spin without pattern collapse.
+
+- Probe, bond, learn: : Prexa certifies known good die, Synapse/Ulucus stack and thin, Epsira/Field Solutions turn tool data into availability and upgrades.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — CLEAN TRACK LITHIUS Pro DICE coater/developer: stacked modules, defect sensing, autonomous startup
+
+**Internal organisation:** Internal organisation as published: a 300mm track succeeding LITHIUS Pro Z, inheriting its product concept, with an increased number of stacked coating and developing modules, numerous high-performance internal sensors, enhanced data collection and information processing, improved chemical supply system, autonomous startup processes, and inline operation with EUV (including High NA) to DUV exposure tools for logic, DRAM and NAND. Sibling configurations show the family architecture: LITHIUS Pro AP reuses ACT12 concepts plus LITHIUS Pro Z transfer/alignment and compact spin modules for advanced packaging, high-viscosity and spin-on hard-mask work; LITHIUS Pro Z adds automated monitoring and flexible configuration for immersion, double/multiple patterning and EUV. TEL does not publish module counts, dispense/nozzle design, bake-plate zones, transfer-robot kinematics, sensor types or control-loop rates; those internals are not invented here.
+
+**Trace:** FOUP unload and alignment, then adhesion/bake and spin-coat modules lay photoresist while sensors monitor coating for flaws that would become defects.  Expose inline: : the wafer passes to the scanner, pattern transferred from photomask, and returns within controlled queue time.  Develop: : developer dispense, puddle/rinse and dry selectively remove resist; stacked develop modules keep pace with coat and scanner.  Inspect and decide: : continuous sensor data warn or stop the tool on abnormality and feed availability/engineer-productivity analytics even in normal operation.  Out: : patterned wafer exits to etch at up to 440 wph inline system throughput, chemicals and exhaust minimised per wafer.
+
+**Bottleneck relieved / created:** Bottleneck relieved: track throughput and EUV resist defectivity beside ever faster, costlier scanners; stacking modules raises wafers per hour and area productivity while defect sensing attacks the 50-percent defect/cost claim. Bottleneck created: chemical consumption, sensor false-alarm and data-management load, module-to-module matching, and dependence on scanner availability and resist chemistry TEL does not control; autonomy shifts skill from manual startup to exception handling.
+
+**Governing numbers:** Governing numbers published: DICE 440 wph inline, 300mm, High NA EUV to DUV (EUV, immersion, ArF, KrF, i-line, SOC); Pro Z 300, Pro V 250, Pro 200, LITHIUS 150 wph; defect and associated cost reduction 50% or more, productivity and environmental performance 25% or more versus previous models, both TEL estimates; DICE announced December 2025, detailed 28 April 2026.
+
+**Sources:** Sources: LITHIUS series product page, DICE release 15 Dec 2025, DICE technical article 28 Apr 2026, all-products page (tel.com, read live).
+
+#### Signature block 2 — Episode UL etch cluster: opposed-row rectangular architecture, smart-tool autonomous control
+
+**Internal organisation:** Internal organisation as published: launched 2020, a 300mm plasma etch platform flexibly configured with 4 to 12 chambers (comparison table 1-12) arranged in two horizontally opposed rows, the rectangular cluster design TEL pioneered for space saving, with wafer transfer system and process modules equipped with numerous sensors and high-speed control systems enabling autonomous process control via big-data analytics under proprietary smart-tool technology, larger maintenance space than predecessors, dielectric/conductor reactive-ion etch applications, S2/CE safety. Tactras (1-6 chambers, since 2006) and Certas LEAGA gas chemical etch (1-6, dielectric chemical dry etch) flank it. TEL does not publish plasma source type, RF/bias power, gas delivery, electrostatic chuck, endpoint or chamber-matching internals; not invented here.
+
+**Trace:** FOUP load into transfer system, routed to a free chamber among up to twelve to balance recipe and availability.  Pump and strike: : chamber evacuates, process gases flow, plasma ignites over the patterned wafer (mechanism generic; TEL specifics unpublished).  Etch: : reactive ions and radicals carve dielectric or conductor features while sensors and high-speed control hold the process, analytics flag drift.  Strip/clean handoff: : wafer unloads to cleaning for residue/particle removal before next deposition or lithography layer.  Parallelism: : eleven other chambers etch other wafers or recipes concurrently, footprint per chamber minimised by opposed rows.
+
+**Bottleneck relieved / created:** Bottleneck relieved: etch capacity per cleanroom and utility footprint, and process drift across many chambers, via dense clustering plus sensor analytics. Bottleneck created: transfer-system contention and single-point failure, chamber-to-chamber matching and maintenance access in a dense tool, plasma/chemical consumables, and data-model validity for autonomous control across diverse logic/memory recipes.
+
+**Governing numbers:** Governing numbers published: Episode UL 4-12 chambers in text, 1-12 in comparison table, 300mm, launched 2020; Tactras 1-6 chambers since 2006; Certas LEAGA 1-6 chambers; applications dielectric/conductor RIE (Episode/Tactras) and dielectric chemical dry etch (Certas); substrates Si; safety S2, CE. No etch rates, selectivities or RF powers published on the pages read.
+
+**Sources:** Sources: Episode UL product page, all-products page, CELLESTA/TELINDY pages for flank context (tel.com, read live).
+
+**Down to the primitives (Level-3)**
+
+#### Coater/developer track — control and handling primitives (Level-3)
+
+Decomposition of the track into circuit and control primitives. Parameters are only those TEL publishes; process-equipment mechanics are named as roles, not gate-decomposed.
+
+- Module scheduler FSM: Sequences coat, bake, expose handoff, develop, rinse and dry across stacked modules; state count and cycle times unpublished.
+
+- Wafer-transfer motion controllers: Drive robots/aligners between FOUP, modules and scanner interface; axes, speeds and repeatability unpublished for DICE.
+
+- Sensor acquisition front-ends: Numerous high-performance internal sensors feed warning/stop logic and continuous monitoring; sensor types and sample rates unpublished.
+
+- Recipe and queue-time counters: Track lot, wafer, process time and inline queue discipline so exposed resist develops on schedule; depths unpublished.
+
+- Dispense metering controllers: Meter resist, developer and rinse chemicals from improved chemical supply; flow accuracy and volumes unpublished.
+
+- Thermal zone controllers: Hold bake/chill plates at recipe temperatures; zone counts and uniformity unpublished.
+
+- Data-collection buffers and network interfaces: Enhanced collection/processing versus Pro Z for availability and engineer productivity; bandwidth and storage unpublished.
+
+- Safety interlock logic: Stops equipment on abnormality and guards chemical, thermal and motion hazards; architecture unpublished.
+
+Primitive parameters beyond throughput, wafer size and process list are not published by TEL; roles are architectural, counts are not invented.
+
+#### Etch cluster — chamber and transfer primitives (Level-3)
+
+Decomposition of Episode UL into control primitives. Chamber count is published; plasma and vacuum internals are not.
+
+- Cluster scheduler and chamber allocator: Assigns wafers to 4-12 opposed-row chambers by recipe, availability and matching; algorithm unpublished.
+
+- Wafer-transfer robot controllers: Move wafers between FOUP, load locks and chambers; speed and contamination specs unpublished on pages read.
+
+- Sensor arrays and high-speed control loops: Transfer and process modules carry sensors enabling autonomous process control via big-data analytics; rates unpublished.
+
+- Gas-delivery metering (mass-flow controllers): Meter etch gases per chamber in generic plasma tools; TEL flows and gas panels unpublished, role only.
+
+- RF/plasma power control: Regulates plasma generation and bias in generic RIE; source type, frequencies and powers unpublished for Episode UL.
+
+- Vacuum and pressure controllers: Hold chamber pressure and pump/vent sequencing; base pressure and pump types unpublished.
+
+- Endpoint and drift detectors: Infer etch completion and chamber drift from sensor traces for autonomous control; methods unpublished.
+
+- Maintenance and safety interlocks: Guard plasma, RF, gas and vacuum hazards in a dense cluster; S2/CE compliance published, logic unpublished.
+
+Only chamber counts, wafer size, applications and safety marks are published; all other parameters are explicitly unpublished.
+
+**Down to the gates (Level-4)**
+
+#### Track control electronics — down to the gates (Level-4)
+
+Gate-level decomposition of the control primitives above. Every construction is generic textbook-standard, labelled as such; spin-coating, dispense and thermal mechanics are process equipment, not gate-decomposed.
+
+- Scheduler FSM (textbook-standard): State register of D flip-flops (two cross-coupled latch stages each, about 20-28 transistors) plus next-state NAND/NOR logic and output muxes.
+
+- Motion-control datapath (textbook-standard): Position counters, comparators and PID adder/multiplier trees; full adder = two half adders = XOR/AND/OR gates, about 28 transistors in static CMOS.
+
+- Sensor ADC front-end (textbook-standard): Sample-and-hold transmission-gate muxes (2 transistors per leg), comparator latch and SAR counter/FSM in generic converters.
+
+- Queue-time counter (textbook-standard): Ripple or synchronous counter of toggle flip-flops with terminal-count comparator (XNOR plus AND tree) raising expiry flags.
+
+- Recipe memory SRAM bank (textbook-standard): 6T SRAM cells (cross-coupled inverters plus 2 access transistors), row decoder, column muxes and sense amplifiers.
+
+- Data buffer FIFO (textbook-standard): SRAM/register array plus read/write pointer counters and full/empty comparators, credit counters for flow control.
+
+- Network interface MAC (textbook-standard): Serializer/deserializer shift registers, CRC polynomial XOR network, FIFOs and arbitration priority encoders.
+
+- Interlock logic (textbook-standard): Combinational NAND/NOR safety gates with redundant voted channels in generic safety controllers; TEL design unpublished.
+
+Textbook-standard constructions only; no TEL gate counts, cell libraries, controller chips or process nodes are published or claimed.
+
+#### Etch cluster control electronics — down to the gates (Level-4)
+
+Gate-level decomposition of cluster control. Generic textbook-standard throughout; plasma, vacuum and gas mechanics are not gate-decomposed.
+
+- Chamber allocator arbiter (textbook-standard): Priority encoder plus grant mux tree selecting among requesting chambers, round-robin pointer counter for fairness.
+
+- Transfer-robot controller (textbook-standard): Trajectory counters, comparators and multiplier/adder trees in servo loops; encoder inputs via synchronizer flip-flop pairs.
+
+- High-speed control loop (textbook-standard): ADC, digital filter multiplier-accumulator (multiplier array plus adder tree), DAC register and PWM counter/comparator.
+
+- Mass-flow control loop (textbook-standard): Sensor bridge amplifier, ADC, PID arithmetic and valve-drive DAC; generic construction, TEL implementation unpublished.
+
+- RF power regulation (textbook-standard): Phase/frequency detector flip-flops, charge-pump and loop-filter analogue blocks beside digital setpoint registers; not TEL-specific.
+
+- Pressure controller (textbook-standard): Gauge ADC, setpoint comparator and valve PWM counter; vacuum mechanics themselves are not gates.
+
+- Endpoint detector (textbook-standard): Streaming sample FIFO, threshold comparators and derivative subtractor flagging signal inflection.
+
+- Safety interlock (textbook-standard): Redundant NAND/NOR voting logic and watchdog counter that forces safe state on timeout.
+
+Textbook-standard only; TEL publishes no controller, gate-level or transistor-level internals for Episode UL.
+
+**Key numbers**
+
+- Established 11 November 1963; HQ Akasaka Biz Tower, Minato-ku, Tokyo; President & CEO Toshiki Kawai
+
+- FY2026 (ended 31 Mar 2026) net sales ¥2,443.5B (+0.5%), operating income ¥624.9B (25.6%), net income ¥574.4B
+
+- 20,812 consolidated employees, capital ¥54.9B, 26 companies / 18 countries and regions / 102 sites (1 Apr 2026)
+
+- LITHIUS Pro DICE 440 wph inline, High NA EUV to DUV; LITHIUS Pro Z 300, Pro V 250, Pro 200, LITHIUS 150 wph
+
+- DICE defect/cost reduction 50% or more and productivity/environmental gain 25% or more are TEL estimates vs previous models
+
+- Episode UL etch 4-12 chambers (launched 2020); Tactras and Certas LEAGA 1-6 chambers, all 300mm
+
+- EVAROS 200 wafers/batch, TELINDY PLUS 125, TELFORMULA 50, ALPHA-8SE i 150 (150/200mm); temps to 800-1250C by model
+
+- CELLESTA-i MD/-i 650 wph, CELLESTA MS2 800 wph; CELLESTA-i up to twenty cleaning chambers
+
+- Prexa MS probing force 600/1,000 kg optional, XY accuracy ±0.8 um; Prexa SDP 500 kg, ±1.5 um, dies 2x2 to 100x100 mm
+
+- Synapse Si supports fusion and Cu hybrid bonding; Ulucus L/LX/G laser trim, lift-off and thinning
+
+- 2026: Prexa SDP 16 Apr, NVIDIA/Epsira collaboration 16 Jul, Integrated Report Sep, KEK FEL MOU 24 Dec
+
+- TEL claims 90% coater/developer share, nearly 100% in EUV incl. High NA (vendor claim, disputed as market fact)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: four-process patterning integration around the scanner; stacked-module track density and defect sensing (DICE); opposed-row rectangular etch clusters with smart-tool autonomy (Episode UL); batch parallelism where latency is cheap (EVAROS 200) and single-wafer control where it is not; front-end know-how redeployed into probing and hybrid bonding; installed-base Field Solutions plus Epsira data as a second business. Limits and tradeoffs: no lithography scanner, deposition/etch share contested by Applied Materials and Lam Research, cleaning and bonding by SCREEN, ASM, EV Group and others (competitor framing secondary); cyclic capex, China/export-control and customer concentration exposure; FY2026 operating margin fell to 25.6 percent even as sales set a record; vendor superlatives and share claims outrun auditable data; process recipes, prices and tool internals stay unpublished. Lineage: founded 1963 as Tokyo Electron Laboratories with Tokyo Broadcasting System funding in secondary history, importer turned domestic maker, CLEAN TRACK and Tactras lineages over decades, FSI/NEXX acquisitions in cleaning/packaging in older TEL reports, now DICE, EVAROS, Prexa SDP, Synapse and Epsira for EUV, 3D integration and autonomous fabs. One-line summary: TEL is the patterning loop itself, deposit-coat-develop-etch-clean-probe-bond, engineered for throughput per footprint and yield per layer.
+
+**Honesty / disputes**
+
+Honesty and disputes: founding 11 November 1963 and FY2026 net sales ¥2,443.5 billion are primary-verified (company info as of 1 April 2026 and FY2026 results), so both are in the title; year 2026 rests on Prexa SDP (16 April 2026), DICE technical article (28 April 2026), NVIDIA/Epsira collaboration (16 July 2026), Integrated Report 2026 (September 2026) and KEK FEL memorandum (24 December 2026), all primary. Disputed: 90 percent and nearly 100 percent coater/developer share, fastest/world-class/industry-leading superlatives, DICE 50 percent defect and 25 percent productivity/environmental estimates, FY2027 forecasts, segment and customer shares from secondary reporting, founder/funding and listing history details beyond TEL pages read, installed-base totals. Unverifiable: tool prices, module/chamber internals, plasma and dispense parameters, sensor types, controller and gate-level design, recipe performance, named-customer tool counts. TEL publishes throughput, chamber/batch counts and accuracy tables but not the internals behind them; Level-3/4 therefore names primitives and textbook-standard gates without inventing TEL parameters. Test/prober line is current, not exited: Prexa SDP launched April 2026.
+
+**Fact records**
+
+110 fact records appended to fact-records.json in the same run ({'disputed': 11, 'verified': 88, 'unverifiable': 10, 'corrected': 1}); primary TEL sources read live; vendor superlatives disputed, internals unverifiable.
+
+### SCREEN Holdings — Wet-Clean and Direct-Imaging Platform: SU-3400 Single-Wafer Cleaning, RF Coat/Develop Tracks, DW-3100 GLV Direct Imaging, LA-3100 Annealing, ZI-3600 Inspection (established 1943; FY2026/03 net sales ¥605.7 billion)
+
+**Added: 2027-01-01**
+
+**What it is / why it matters**
+
+SCREEN Holdings Co., Ltd. (TSE Prime 7735), headquartered in Kamigyo-ku, Kyoto, is Japan's wet-process and imaging equipment house: the company that washes the wafer between almost every other tool's steps, coats and develops resist beside the scanner, anneals dopants with a flash of light, inspects the result, and increasingly patterns the package itself without a mask. Established 11 October 1943 as Dainippon Screen Mfg. (with roots in the Ishida Kyokuzan Printing Works founded in 1868), it became a holding company on 1 October 2014 and reported FY2026/03 net sales (year ended 31 March 2026) of ¥605.7 billion, down 3.1 percent, operating income ¥122.5 billion at a 20.2 percent margin and profit attributable to owners of parent ¥92.0 billion; President and CEO Masato Goto (since June 2025) leads 6,884 consolidated employees across 52 global sites. Semiconductor production equipment (SPE) is the core at ¥485.9 billion, 80.2 percent of group sales, ahead of graphic arts (GA, ¥57.5 billion), display and coater (FT, ¥44.8 billion) and PCB-related equipment (PE, ¥14.5 billion). The platform has four semiconductor layers plus two adjacent imaging businesses. First, wafer cleaning, SCREEN's fortress since it began single-wafer cleaning development in 1983: SU-3400 single-wafer cleaners with 24 downsized chambers in six-tier, four-tower stacks at up to 1,200 wafers per hour and a 30 percent smaller footprint than SU-3300, SU-3300/SU-3200 predecessors, SS-series spin scrubbers, SB backside and FC batch wet stations, all built around precise control of the air-liquid interface so fragile patterns dry without collapse or watermarks. Second, coat/develop tracks: RF-300EX for 300mm and RF-200EX for 150-200mm power and automotive devices, thin-wafer handling, polyimide/SOC/resist chemical flexibility and multilevel unit configuration inherited from 300mm tools. Third, thermal and metrology: LA-3100 xenon flash-lamp annealing controlling millisecond thermal dosage in a low-oxygen atmosphere, ZI-3600 inspection at roughly double its predecessor's throughput detecting defects of 1 micrometre or less, and RE/VM film-thickness measurement. Fourth, advanced-packaging direct imaging: DW-3100 (December 2025) maskless exposure through a proprietary GLV grating-light-valve MEMS optical engine at below 1 micrometre resolution, correcting wafer warpage, distortion and chip misalignment per wafer and per chip, on square panels as well as wafers; Lemotia slit coater/dryers for fan-out panel-level and glass-core substrates and LeVina/Ledia direct imagers for package substrates extend the same imaging core. In 2026 SCREEN joined Applied Materials' EPIC Center as cleaning innovation partner (May), reported FY2026/03 results (May), and announced about ¥25 billion for additional wafer-cleaning production capacity in Nagaokakyo operating from January 2028 (October), with its Albany ATCA research hub ramping. Architecturally SCREEN is not a chip but the surface-preparation loop that makes chips yield: clean, coat, expose elsewhere, develop, clean again, anneal, inspect, and finally pattern the package — repeated at every layer, where a single particle or collapsed pattern kills the die.
+
+Why it matters: every advanced chip is cleaned dozens of times, and cleaning is where yield is quietly won or lost — particles, metal contamination, watermark defects and pattern collapse in high-aspect-ratio structures destroy dies that lithography and etch made correctly. SCREEN turned a printing company's mastery of screens, halftone dots, surface coating and image processing into the wet-clean and direct-imaging layer of the fab: if Tokyo Electron is the patterning loop's coat/develop/etch core, SCREEN is its surface-preparation conscience, claiming the global number-one position in wet etch and clean equipment and top share in display coater/developers. Its second act matters as much: as AI packages grow larger and heterogeneous, maskless GLV direct imaging that corrects each warped wafer and misaligned chip individually attacks the packaging bottleneck that fixed photomasks cannot, while flash annealing and inspection close the loop between process and proof.
+
+**Building blocks**
+
+- Single-wafer cleaning towers: SU-3400/SU-3300/SU-3200 stacked spin-clean chambers (24/24/12) around transport robots; chemical circulation, improved nozzles, automated airflow, camera/IoT monitoring; up to 1,200 wph on SU-3400.
+
+- Scrub, backside and batch cleaning: SS spin scrubbers, SB backside cleaning, FC batch wet stations: physical brush, bevel/backside and immersion cleans complementing single-wafer chemical cleans.
+
+- Coat/develop tracks: RF-300EX/RF-200EX multilevel coat/bake/develop units, thin-wafer handling, viscosity-selected dispense for resist, polyimide and SOC; 300mm and 150-200mm platforms.
+
+- Direct-imaging exposure: DW-3100 advanced-package and LeVina/Ledia substrate imagers: GLV MEMS grating-light-valve heads, laser control, scan alignment, per-wafer/per-chip warpage and misalignment correction, maskless IDs.
+
+- Annealing: LA-3100 xenon flash-lamp annealer: millisecond thermal-dosage profiles, low-oxygen single-wafer chamber, temperature measured during irradiation; laser annealing siblings.
+
+- Inspection and measurement: ZI-3600 line-sensor full-surface inspection, high-speed image engine, three lenses, defects to 1 um or less, optional CD/overlay; RE/VM film-thickness measurement.
+
+- Display, PCB and packaging coaters: SK TFT coater/developers, Lemotia FOPLP/glass-core coater/dryer, Ledia PCB direct imagers: slit coating and imaging transferred into advanced packaging.
+
+- Graphic arts, service, research: Digital printing/CTP heritage, post-sales service, Albany ATCA, imec and Applied Materials EPIC/META co-development, Hikone/Nagaokakyo capacity.
+
+**The piece that makes it special**
+
+The piece that makes SCREEN special is control of the surface itself — fluids, atmosphere and the air-liquid interface — industrialised as parallel chamber towers, then extended into maskless imaging. A single-wafer clean is inherently serial and slow; SCREEN's answer since 1983 is densification: shrink the chamber, stack it six tiers high in four towers, put twenty-four of them around improved transport robots, circulate and reclaim chemicals, automate airflow so each chamber's atmosphere matches, and watch every chamber by camera and IoT data so one tower can be serviced while others run. Drying is the signature physics: as rinse water leaves a patterned wafer, capillary forces at the moving air-liquid interface collapse fragile high-aspect-ratio lines and leave watermarks, so Nanodry/APAC-family control of that interface — nozzle design, chemical temperature/flow/dispense point, chamber cleanliness — is the yield mechanism competitors must match. The same surface-and-image DNA produces the second special piece, GLV direct imaging: thousands of MEMS ribbons modulate coherent light so the pattern is data, re-registered to each warped wafer and misaligned chip, with no mask to remake when the package changes. Cleaning keeps the front end yielding; direct imaging lets the back end scale. SCREEN publishes throughput, chamber counts and resolution, but not nozzle geometry, chamber airflow fields, GLV ribbon counts/drive electronics or correction algorithms; those internals are not invented here.
+
+**The architecture**
+
+The architecture is a surface-control platform, not a single tool. A wafer enters from a FOUP or cassette, is aligned and handed by transport robots to a chamber tower where spin, chemical dispense, rinse and controlled drying treat one wafer at a time; dozens of chambers in parallel convert a serial wet process into batch-class throughput without batch cross-contamination. Chemical supply, circulation and reclaim, exhaust and nitrogen, and automated airflow are first-class subsystems because running cost and defectivity are set by fluids and atmosphere as much as by mechanics. Coat/develop tracks reuse the same unit-module grammar — multilevel coat/bake/develop units around a transfer spine, dispense chosen by viscosity — so a resist, polyimide or SOC film is laid, baked, exposed by someone else's scanner or by SCREEN's own direct imager, then developed. Direct imaging replaces the mask with data: GLV ribbons modulate coherent light channel by channel while a high-speed stage scans and image processing re-registers the pattern to the actual warped substrate, die by die. Annealing injects energy in milliseconds so dopants activate without diffusing; inspection and measurement then read the surface back — line-sensor full-surface scan, defect classification, film thickness, CD/overlay — and feed recipes and maintenance. Around the tools sit process co-development (imec, IBM/High-NA EUV work, Applied Materials EPIC/META, Albany ATCA), field service and post-sales, and capacity in Hikone and Nagaokakyo. The clever ideas are named: air-liquid-interface (Nanodry/APAC-family) drying control, chamber-tower densification, GLV maskless exposure with per-chip correction, millisecond flash thermal budgeting, and treating fluids, atmosphere and image data as the real product.
+
+**How work flows through it**
+
+- Clean: : wafer from FOUP is aligned and robot-handed to a free SU chamber; chemical dispense, spin, rinse and interface-controlled dry remove particles/residue without pattern collapse.
+
+- Coat and expose: : RF track coats resist/polyimide/SOC and bakes; exposure is by scanner inline or by DW-3100/LeVina direct imaging where maskless flexibility wins.
+
+- Develop and clean again: : developer reveals the pattern; scrub/backside/batch or single-wafer cleans strip residue and bevel contamination before etch/deposition elsewhere.
+
+- Anneal: : LA-3100 flash delivers millisecond thermal dosage in low oxygen, activating dopants with low thermal budget while temperature is measured in-situ.
+
+- Inspect and measure: : ZI-3600 line-sensor scan finds/classifies defects to 1 um or less; RE/VM measure film thickness; optional CD/overlay closes the lithography loop.
+
+- Package and learn: : Lemotia coats panel/glass-core substrates, DW-3100 patterns each chip (unique IDs included); service, ATCA/imec/EPIC co-development feed recipes back.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — SU-3400 single-wafer cleaning tower: 24 downsized chambers, interface-controlled drying, camera/IoT operation
+
+**Internal organisation:** Internal organisation: twenty-four cleaning processing chambers downsized from SU-3300 and rearranged into a six-tiered, four-tower structure, served by improved-configuration wafer transport robots; each chamber is a spin-clean cell with chemical dispense through improved nozzles, chemical circulation/reclaim, exhaust and nitrogen management and fully automated airflow. High-resolution chamber video monitoring plus IoT/big-data malfunction detection supervise the tower, and single-chamber servicing (per catalog descriptions) lets maintenance proceed chamber by chamber. The lineage shows the architecture: SU-3200 stacked 12 chambers three-high in four towers with APAC atmosphere control; SU-3300 (2016, seventh generation) reached 24 chambers in four-level towers with APAC2, nano-control nozzles managing chemical temperature, flow rate and dispense point, and Nanodry drying; SU-3400 keeps 24 chambers but shrinks each, going six tiers to cut footprint 30 percent and raise throughput to 1,200 wph, with environmental load (exhaust/nitrogen/chemical) reduced 20 percent. SCREEN does not publish chamber volume, nozzle geometry, spin-speed profiles, airflow rates, robot kinematics or sensor types; those internals are not invented here.
+
+**Trace:** FOUP unload, alignment and robot transfer to an idle chamber among twenty-four, scheduler balancing towers so transport never starves chambers. Dispense and spin: : chemical (acid/alkali/solvent per recipe) dispensed at controlled temperature/flow/point while wafer spins; particles, organics, metals or native oxide are removed. Rinse: : ultrapure-water rinse and chemical circulation/reclaim; automated airflow holds chamber atmosphere clean and matched chamber-to-chamber. Dry: : air-liquid interface swept under Nanodry-family control so capillary forces do not collapse fragile patterns or leave watermarks. Out and watch: : dry wafer exits to FOUP/next tool at up to 1,200 wph system rate; camera/IoT monitoring flags malfunction precursors for predictive maintenance.
+
+**Bottleneck relieved / created:** Bottleneck relieved: single-wafer cleaning throughput and defectivity — parallel towers reach batch-class 1,200 wph with single-wafer process control, and interface-controlled drying attacks pattern collapse/watermarks as structures shrink and stack. Bottleneck created: fluid/atmosphere management at scale — chemical consumption and reclaim, exhaust/nitrogen load, chamber-to-chamber matching across 24 cells, robot scheduling, and data volume from camera surveillance; footprint and environmental load become the next constraints, hence the 30 percent and 20 percent reductions claimed.
+
+**Governing numbers:** Governing numbers (vendor-published): SU-3400 up to 1,200 wph, 24 chambers, six-tier/four-tower, footprint -30 percent vs SU-3300, environmental load -20 percent; SU-3300 up to 24 chambers four-level (2016); SU-3200 12 chambers; single-wafer development since 1983. Chamber volume, dispense rates, spin profiles and airflow parameters are not published.
+
+**Sources:** Sources: SCREEN SU-3400 product page; SU-3300 launch release SPE160901E (1 Sep 2016); SPE general catalog; products overview.
+
+#### Signature block 2 — DW-3100 GLV direct imaging: MEMS grating-light-valve maskless exposure with per-chip correction
+
+**Internal organisation:** Internal organisation: a proprietary GLV (Grating Light Valve) optical engine — a MEMS modulator of thousands of extremely fine light-reflecting ribbons arranged in rows above a substrate, controlling direction and intensity of coherent light across multiple channels simultaneously — behind a fully redesigned optical system, with laser control, a scanning stage and substrate handling for wafers and square panels. Image-processing correction detects wafer warpage, distortion and chip misalignment and re-registers exposure optimally for each wafer and each chip; unique IDs can be patterned onto individual chips. Predecessor DW-3000 established the GLV line; LeVina applies the same GLV-plus-laser-control core to package substrates at 5/5 um line/space, 100 substrates per hour and stage speed to 480 mm/s, and Ledia imagers carry it into PCB/package boards with over 800 systems installed by 2023. SCREEN does not publish GLV ribbon count/pitch, laser wavelength/power, channel count, stage accuracy, overlay budget or correction-algorithm internals; those are not invented here.
+
+**Trace:** wafer or square panel loaded; alignment/warpage/distortion measured so the pattern can be corrected to the actual substrate, not the nominal one. Rasterise: : package pattern data (redistribution, vias, IDs) converted to GLV channel drive data, warped per wafer and per chip. Expose: : laser light modulated by GLV ribbons scans the substrate masklessly; redesigned optics deliver below 1 um resolution per SCREEN. Correct in flight: : scan alignment and image-processing correction keep registration on misaligned dies; unique chip IDs written in the same pass. Out: : patterned package substrate proceeds to develop/plate; no mask was made, so a design change is a data change.
+
+**Bottleneck relieved / created:** Bottleneck relieved: mask cost/lead time and registration on warped, heterogeneous packages — maskless per-chip correction patterns larger AI packages and panels that fixed masks and steppers handle poorly. Bottleneck created: data and optics throughput — rasterisation/correction compute, GLV channel bandwidth, laser power/dose and stage speed now set wafers per hour, and below-1-um claims need customer overlay/CD qualification SCREEN does not publish.
+
+**Governing numbers:** Governing numbers (vendor-published): DW-3100 resolution below 1 um, sales from Dec 2025, wafers plus square panels; LeVina 5/5 um L/S, 100 substrates/hour (510x515 mm), stage to 480 mm/s; Ledia over 800 systems installed (2023). DW-3100 throughput, overlay and dose are not published.
+
+**Sources:** Sources: SCREEN DW-3100 release SPE251203E (3 Dec 2025); LeVina release HD220113E and product page; Ledia 8F release PE231025E.
+
+**Down to the primitives (Level-3)**
+
+#### SU-3400 cleaning tower — control and handling primitives (Level-3)
+
+The wet chemistry itself is process equipment, not circuitry; the primitives below are the control/handling layer SCREEN's published features imply. Parameters are given only where SCREEN publishes them; otherwise they are not published.
+
+- Chamber scheduler FSM: Allocates wafers across 24 chambers/four towers, sequencing load, clean, rinse, dry, unload and single-chamber service states; cycle parameters not published.
+
+- Wafer-transport robot controllers: Servo motion control for improved-configuration transport robots handing wafers FOUP-to-chamber; kinematics/accuracy not published.
+
+- Chemical dispense metering: Flow/temperature/dispense-point control at improved nozzles (nano-control lineage); flow rates and nozzle geometry not published.
+
+- Chemical circulation and reclaim loops: Pumps, filters, concentration/temperature sensing and reclaim valves cutting chemical use; loop volumes not published.
+
+- Airflow/exhaust controllers: Fully automated airflow holding chamber atmosphere clean/matched; exhaust/nitrogen rates not published, load -20 percent claimed.
+
+- Spin-drive controllers: Chuck spin speed/acceleration profiles for clean/rinse/dry and interface sweep; speeds not published.
+
+- Camera/IoT monitoring buffers: High-resolution chamber video, malfunction-detection analytics and big-data logging; sensor types/rates not published.
+
+- Safety interlock logic: Door, chemical-leak, exhaust and robot-collision interlocks gating chamber states; logic design not published.
+
+Note: SCREEN publishes chamber count, tower geometry and throughput; controller, sensor and fluid-loop parameters are not published and are not invented here.
+
+#### DW-3100 direct imager — imaging and motion primitives (Level-3)
+
+GLV ribbons and optics are MEMS/optical devices; the primitives below are their drive, data and motion control layer. Parameters only where SCREEN publishes them.
+
+- GLV ribbon drive arrays: Per-ribbon electrostatic drive channels modulating coherent light; ribbon count/pitch/voltage not published (thousands of ribbons stated).
+
+- Rasterisation datapath: Pattern data to GLV channel streams, warped per wafer/chip; bandwidth and buffer depths not published.
+
+- Correction compute (warpage/distortion): Image-processing detection of warpage, distortion and chip misalignment feeding exposure correction; algorithm/processor not published.
+
+- Laser control loops: Laser power/dose stabilisation for maskless exposure; wavelength/power not published for DW-3100.
+
+- Scan-stage motion controllers: Precision stage scanning substrate under imaging head (LeVina sibling to 480 mm/s); DW-3100 speed/accuracy not published.
+
+- Alignment sensor front-ends: Mark/pattern sensing for global/local/die-by-die registration during scan; sensor design not published.
+
+- Substrate handling FSM: Wafer and square-panel load, chuck, map, expose, unload sequencing; panel size limits not published in release.
+
+- Chip-ID data path: Unique-ID pattern generation merged into exposure data per chip; encoding format not published.
+
+Note: SCREEN publishes resolution, GLV principle and correction features; drive, laser, stage and compute parameters are not published and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### Cleaning-tower control electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for the control primitives; SCREEN does not publish controller/gate-level design, and process-equipment mechanics (pumps, nozzles, robots, fluids) are not gate-decomposed. Each item is labelled textbook-standard.
+
+- Scheduler FSM (textbook-standard): State register of D flip-flops (two cross-coupled latch stages each, about 20-28 transistors) plus next-state NAND/NOR logic and output decode.
+
+- Motion-control datapath (textbook-standard): Position counters, adder/comparator trees for trajectory error, PWM generators from counters and comparators driving servo amplifiers.
+
+- Dispense metering loop (textbook-standard): Sensor ADC (comparator arrays/SAR logic), PID arithmetic in adder/multiplier arrays, DAC/valve drivers; full adder = XOR/AND/OR gates.
+
+- Circulation sensor front-ends (textbook-standard): Amplifiers, multiplexed ADC channels (transmission-gate muxes, 2 transistors per leg), threshold comparators and alarm latches.
+
+- Airflow control logic (textbook-standard): Damper/fan PWM counters, pressure-sensor comparators, interlock AND/OR trees; fan power stages are power devices, not logic gates.
+
+- Spin-drive control (textbook-standard): Encoder counters, frequency comparators, PLL/divider chains of flip-flops and NAND/NOR gates locking chuck speed.
+
+- Video/IoT buffers (textbook-standard): SRAM FIFO queues (6T cells, row decoders, column muxes, sense amplifiers) with pointer counters and full/empty comparators.
+
+- Interlock logic (textbook-standard): Combinational NAND/NOR/AND trees with latch-based fault capture; NAND2 = 4 transistors, NOR2 = 4, inverter = 2 (textbook-standard).
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about SCREEN's unpublished controller design.
+
+#### Direct-imager drive and data electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for drive/data primitives; GLV ribbons are MEMS, optics and laser are not gate-decomposed, and SCREEN publishes no drive-IC design. Each item is labelled textbook-standard.
+
+- GLV drive channels (textbook-standard): Per-channel latch plus level-shifter/driver transistors charging ribbon electrodes; array addressing by row/column decoder trees.
+
+- Raster data FIFOs (textbook-standard): SRAM/register FIFOs (6T cells or flip-flop arrays) with write/read pointer counters and full/empty comparators streaming channel data.
+
+- Correction arithmetic (textbook-standard): Multiplier arrays and adder trees for affine/warp transforms, barrel shifters for scaling, comparators for clipping.
+
+- Laser dose control (textbook-standard): Photodiode sense amplifier, ADC comparator array, PID adder/multiplier logic and DAC current drivers.
+
+- Stage servo datapath (textbook-standard): Encoder counters, error adders/comparators, PWM counter-comparator pairs; power amplifiers beyond logic decomposition.
+
+- Alignment image front-end (textbook-standard): Sensor pixel readout muxes (transmission gates), ADCs, line buffers in SRAM banks, correlation adder trees.
+
+- Handling FSM (textbook-standard): D-flip-flop state register (cross-coupled latches) with NAND/NOR next-state logic and sensor interlock trees.
+
+- ID merge logic (textbook-standard): CAM/TCAM or SRAM lookup (SRAM cell plus XOR match logic per CAM cell) merging per-chip ID bitmaps into raster stream.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about SCREEN's unpublished electronics.
+
+**Key numbers**
+
+- Established 11 Oct 1943 (1868 Ishida Kyokuzan roots); HQ Kamigyo-ku, Kyoto; President & CEO Masato Goto since Jun 2025
+
+- FY2026/03 (ended 31 Mar 2026) net sales ¥605.7B (-3.1%), operating income ¥122.5B (20.2%), net income ¥92.0B
+
+- SPE ¥485.9B (80.2% of sales), GA ¥57.5B, FT ¥44.8B, PE ¥14.5B; 6,884 employees, 52 global sites
+
+- SU-3400 up to 1,200 wph, 24 chambers six-tier/four-tower, footprint -30% vs SU-3300, environmental load -20% (vendor)
+
+- SU-3300 up to 24 chambers four-level towers (2016); SU-3200 12 chambers; single-wafer cleaning development since 1983
+
+- RF-300EX 300mm / RF-200EX 150-200mm coat/develop tracks for power/automotive, thin wafers, polyimide/SOC/resist
+
+- DW-3100 direct imaging below 1 um resolution (vendor), GLV MEMS engine, warpage/distortion/chip correction, square panels
+
+- LA-3100 xenon flash anneal, millisecond thermal dosage, low-oxygen chamber, in-situ temperature measurement
+
+- ZI-3600 inspection about 2x ZI-3500 throughput, defects 1 um or less, three objective lenses, optional CD/overlay
+
+- LeVina 5/5 um L/S, 100 substrates/hour, stage to 480 mm/s; Ledia series over 800 systems installed (2023, vendor)
+
+- 2026: Applied Materials EPIC partner May, FY2026/03 results 13 May, Nagaokakyo ~¥25B capacity announced 30 Oct
+
+- SCREEN claims global No.1 wet etch/clean and top display coater/developer share (vendor claim, disputed as market fact)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) chamber-tower densification — shrink and stack single-wafer chambers until serial cleaning reaches batch throughput; (2) air-liquid-interface drying control (Nanodry/APAC lineage) as the yield mechanism for fragile patterns; (3) GLV MEMS maskless direct imaging with per-wafer/per-chip correction, turning package patterning into data; (4) millisecond flash thermal budgeting and line-sensor inspection closing process loops; (5) transferring display/PCB coating and imaging into advanced packaging (Lemotia, LeVina, Ledia). Limits and tradeoffs: SCREEN is concentrated — SPE is 80.2 percent of sales and cleaning dominates it, so WFE cycles, China exposure and customer capex timing swing results (FY2026/03 sales -3.1 percent after FY2025/03 +23.8 percent); it does not make scanners, etch or deposition at TEL/Applied/Lam scale, so it sells beside platforms others control; GA/FT/PE are smaller and lower-margin; direct imaging must still prove overlay/throughput against mask-based packaging lithography at volume; capacity expansion (Nagaokakyo ¥25 billion, operations Jan 2028) bets on sustained cleaning demand. Lineage: 1868 printing works to 1943 Dainippon Screen glass screens, photolithography for printing/PCB, 1975 wet station and FC batch cleaning, single-wafer cleaning from 1983, SU-3200/SU-3300/SU-3400 towers, 2014 holding-company split, DW/LeVina/Ledia imaging from graphic-arts direct imaging, Albany ATCA and EPIC/imec co-development. One-line summary: SCREEN is the fab's surface-and-image layer — towered wet cleaning that keeps wafers yielding, and GLV maskless imaging that patterns the package without a mask.
+
+**Honesty / disputes**
+
+Honesty and disputes: market-share and superlative claims (global number-one wet etch/clean, top display coater/developer share, industry-leading below-1-um resolution, world-leading throughput, 34/43/56 percent cleaning shares compiled from Gartner in secondary reporting) are vendor or secondary claims, recorded disputed as market facts. Founded-versus-established is genuinely two dates: SCREEN's overview says year founded 1868 (Ishida Kyokuzan) while its FAQ says established 11 Oct 1943 (Dainippon Screen); title uses established 1943 and the 1868 root is stated, with a corrected fact record keeping both. FY2027/03 forecasts (sales ¥725 billion at May 2026 guidance, later raised in secondary reporting) are forecasts, disputed, not outcomes. Segment figures are as reported for FY2026/03; advanced packaging moved into FT from 1 Apr 2026, so later FT figures are restated and not directly comparable. SCREEN publishes no tool prices, nozzle/chamber internals, GLV ribbon/drive parameters, DW-3100 throughput/overlay, recipe production data or customer tool counts; those are unverifiable and not invented. Generic Level-4 gate constructions are textbook-standard, labelled as such, never chip/tool facts. Process-equipment mechanics are not gate-decomposed, said plainly. Secondary history (listing dates, founder detail beyond SCREEN pages) is disputed where used.
+
+**Fact records**
+
+111 fact records appended to fact-records.json in the same run ({'disputed': 12, 'verified': 88, 'unverifiable': 10, 'corrected': 1}); verified/corrected quoted from primary SCREEN sources; market-share/superlatives/forecasts disputed; prices/internals unverifiable.
+
+### ASM International — Atomic-Layer Deposition Platform: XP4 Pulsar/EmerALD, XP8 Synergis and PEALD, Intrepid Epitaxy, PECVD Vertos, SONORA Furnaces (founded 1968; 2025 revenue €3.2 billion)
+
+**Added: 2027-01-01**
+
+**What it is / why it matters**
+
+ASM International N.V. (Euronext Amsterdam: ASM), headquartered in Almere, the Netherlands, is the deposition specialist that turned atomic layer deposition (ALD) into a high-volume manufacturing workhorse: the company whose Pulsar tool in 2007 became the first system used in high-volume manufacturing of devices with a hafnium-based high-k gate dielectric, and whose chambers now coat gate stacks, spacers, gap-fill and metal layers a fraction of a nanometre at a time inside leading-edge logic and HBM DRAM fabs. Founded in the Netherlands in 1968 as Advanced Semiconductor Materials by Arthur del Prado (CEO until 2008, succeeded by his son Chuck del Prado until 2020, then former CTO Hichem M'Saad from May 2024), ASM began in furnace deposition in the early 1970s, seeded ASMPT in Hong Kong in the mid-1970s (majority divested in 2013, a 24.56 percent stake retained in 2026) and even participated in the Philips joint venture that became ASML, selling its share in 1988. Since the early 1990s it has focused on deposition, acquiring ASM Microchemistry in 1999 and ASM Genitech Korea in 2004 to build its ALD position, and LPE in Italy in 2022 for silicon-carbide epitaxy. Revenue rose almost 2.5x over five years to €3.2 billion in 2025 with adjusted operating profit of €957 million, and Q2 2026 set a quarterly record at €1,003 million (gross margin 51.9 percent, adjusted operating margin 33.0 percent), driven by 2nm logic/foundry, first 1.4nm contributions including molybdenum ALD wins, and HBM-related DRAM. The platform has four process layers plus services. First, thermal ALD: XP4 Pulsar (AXIS reactor, solid-source delivery, cross-flow laminar gas flow) for high-k metal gates, XP4 EmerALD (showerhead distribution, remote-plasma clean) for metal/dielectric gate stacks, and XP8 Synergis, up to four dual-chamber modules for eight independent low-volume chambers. Second, plasma-enhanced ALD: XP8 DCM (eight chambers), XP8 JQCM (up to four quad-chamber modules, sixteen reaction chambers, for silicon nitride) and XP8 Magma (up to four reaction chambers processing up to sixteen wafers) for spacers, liners, etch stops and high-aspect-ratio gap-fill at low thermal budget. Third, epitaxy: Intrepid ES/ESA single-wafer silicon/SiGe/SiP growth with isothermal lamp heating, closed-loop reactor control and Previum preclean (V3, NEXT, VP), Epsilon 2000 for 150/200mm, and PE2O8 dual-reactor hot-wall SiC epitaxy for 6/8-inch power wafers. Fourth, PECVD and batch furnaces: XP8 DCM PECVD (eight chambers, SiO/SiCN hybrid-bonding and stress-tunable SiN films), XP8 Vertos Flowable Carbon gap-fill/planarization, SONORA 300mm vertical furnaces (dual reactor/boat, batches up to 150 wafers, batch ALD included) and A400 DUO for 200mm-and-smaller power/analog/RF/MEMS. Around them sit outcome-based services — dry cleaning, surface engineering and PM-bot automation — and centralized manufacturing in Singapore with centers of excellence near customers. Architecturally ASM is not a chip but the atom-by-atom surface chemistry that makes 3D transistors possible: self-limiting surface reactions, pulsed and purged, repeated until a film of exactly the intended thickness coats every wall of structures no line-of-sight deposition could reach.
+
+Why it matters: as transistors went 3D — FinFET, then gate-all-around, next CFET — the films that define them stopped being blankets and became linings inside trenches, fins and nanosheet gaps, where only a self-limiting, surface-controlled process deposits uniformly. ALD is that process, and ASM is its leading supplier by its own account, with the broadest ALD portfolio across thermal and plasma-enhanced variants. The same precision extends sideways: epitaxy strains channels and grows source/drain regions selectively, SiC epitaxy feeds EV and AI-datacenter power devices, PECVD Flowable Carbon fills and planarizes patterning features in one step, and batch furnaces still carry the high-productivity thermal load. If ASML prints the pattern, ASM grows the materials the pattern is made of — increasingly, at 1.4nm, even the metal itself.
+
+**Building blocks**
+
+- Thermal ALD gate-stack tools: XP4 Pulsar/AXIS and XP4 EmerALD, up to four modules on the XP cluster platform: low-volume isothermal cross-flow and showerhead reactors, solid-source delivery, pulse/purge valving, remote-plasma clean; hafnium-oxide high-k, capping layers, metal gates.
+
+- High-productivity thermal ALD: XP8 Synergis: up to four Dual Chamber Modules, eight independent low-volume chambers, precise thermal control, chamber matching; metal oxides/nitrides, pure metals, barriers, etch stops, hard masks.
+
+- Plasma-enhanced ALD: XP8 DCM (8 chambers), XP8 JQCM (4 quad modules, 16 reaction chambers, SiN logic), XP8 Magma (4 reaction chambers, up to 16 wafers, SiO/SiN memory/logic): RF-plasma energy for low-temperature spacers, liners, gap-fill.
+
+- Silicon epitaxy: Intrepid ES/ESA (up to four modules, isothermal lamp heating, closed-loop control, thick epi single pass) and Epsilon 2000 (150/200mm, Bernoulli wand, Silcore): strained Si/SiGe/SiP channels, source/drain, NAND/DRAM, power epi.
+
+- Surface preclean: Previum V3 (99.9% native-oxide removal, vendor), NEXT (oxide+carbon removal, silicon etch), VP (vapor-phase non-plasma, high-aspect-ratio, dielectric-selective): atomic surface preparation for epitaxy.
+
+- Silicon-carbide epitaxy: PE2O8 dual compact hot-wall cross-flow reactors, inductive heating, 6/8-inch, hot cassette-to-cassette; PE1O6A/PE1O8 from 2022 LPE acquisition: SiC for power transistors and bare wafers.
+
+- PECVD dielectrics and patterning: XP8 DCM PECVD (4 DCMs, 8 chambers; SiO, SiCN hybrid bonding, stress-tunable SiN, low-k BEOL) and XP8 Vertos Flowable Carbon: gap-fill plus self-planarization in one PECVD system.
+
+- Vertical furnaces and services: SONORA 300mm dual-reactor/dual-boat batch furnaces (up to 150 wafers; LPCVD, diffusion, oxidation, batch ALD), A400 DUO 200mm-and-smaller, outcome-based dry-clean/surface/PM-bot services, Singapore manufacturing.
+
+**The piece that makes it special**
+
+The piece that makes ASM special is self-limiting surface chemistry industrialised as multiplied small chambers. ALD does not deposit by line of sight or by timed flux: each precursor pulse saturates the available surface sites and then stops, the purge clears the excess, and the reactant pulse completes one atomic layer — so film thickness is a cycle count, and a trench wall, a fin sidewall and a nanosheet underside all receive the same film. That single mechanism is what let hafnium high-k replace silicon dioxide in 2007 without losing gate control, and what now lines gate-all-around channels, DRAM capacitors, spacers and gap-fill at angstrom control. ASM's hardware answer to ALD's inherent slowness is never a bigger chamber but more of them: low-volume reactors that purge fast, replicated as dual- and quad-chamber modules — eight chambers on Synergis/DCM, sixteen reaction chambers on JQCM, sixteen wafers at once on Magma — each independently controlled yet matched chamber-to-chamber, fed by solid-source delivery and laminar cross-flow or showerhead distribution, cleaned by remote plasma so uptime survives the chemistry. The same surface-first thinking produces the second special piece, epitaxy with integrated preclean: Previum strips native oxide and carbon atomically so Intrepid's lamp-heated, closed-loop reactor grows strained crystal exactly where the transistor needs it. ASM publishes chamber counts, configurations and process claims, but not precursor chemistries in detail, cycle times, plasma parameters or reactor internals; those are not invented here.
+
+**The architecture**
+
+The architecture is a chemistry platform, not a single tool. Every ASM process is a controlled conversation between gas-phase precursors and a wafer surface: in ALD, precursor and reactant pulses separated by inert-gas purges saturate the surface one self-limited atomic layer at a time, so thickness is counted in cycles and conformality comes free even over extreme topography; in PEALD an RF plasma supplies reaction energy so the same cycle runs at low temperature; in epitaxy, high-temperature CVD grows crystal in registry with the substrate, selectively where masked openings allow, with dopants metered into the gas; in PECVD plasma cracks reactants into dielectric films, including a flowable carbon that fills trenches and planarizes itself; in vertical furnaces, batches of up to 150 wafers share one thermal ambient for LPCVD, diffusion and oxidation. The hardware grammar repeats: small-volume reaction chambers for fast purge and gas economy, multiplied into dual- and quad-chamber modules on common XP cluster platforms (four modules, eight to sixteen chambers), independent chamber parameters with matched shared parameters, showerhead or cross-flow laminar delivery, solid-source precursor conversion, remote-plasma cleans and easy-open chambers to stretch time between maintenance. Around the tools sit precursor/materials discovery, process co-development at leading-edge customers, outcome-based services and a Singapore manufacturing core. The clever ideas are named: self-limiting surface chemistry as thickness control, chamber multiplication instead of chamber enlargement, plasma as a thermal-budget substitute, preclean as part of the epitaxy tool, and flowable films that merge fill and planarization.
+
+**How work flows through it**
+
+- Pulse: : precursor dose saturates surface sites in a low-volume Pulsar/Synergis chamber; solid-source delivery meters vapour precisely.
+
+- Purge and react: : inert-gas purge clears excess, reactant (or RF plasma in PEALD) completes one atomic layer; repeat to target thickness.
+
+- Multiply: : wafers fan out across 8-16 independent matched chambers on XP8 modules so serial chemistry reaches HVM throughput.
+
+- Grow crystal: : Previum preclean strips oxide/carbon, Intrepid epi grows strained Si/SiGe/SiP selectively for channel and source/drain.
+
+- Fill and bond: : PECVD Vertos Flowable Carbon fills and planarizes; DCM PECVD lays SiO/SiCN for hybrid bonding, stress-tuned SiN.
+
+- Batch and serve: : SONORA furnaces run 150-wafer LPCVD/diffusion/oxidation batches; outcome-based services hold uptime and yield.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — ALD chamber multiplication: Pulsar/Synergis/JQCM/Magma pulse-purge reactors on XP cluster platforms
+
+**Internal organisation:** Internal organisation: the unit cell is a small-volume reaction chamber — Pulsar's low-volume isothermal cross-flow reactor with laminar gas flow, solid-source precursor delivery converting solid materials to gas under precise control, and inert-gas valve design for pulse/purge cycling; EmerALD's showerhead distribution with direct/remote plasma and in-situ clean; Synergis/DCM dual-chamber modules and JQCM quad-chamber modules replicating that cell to eight or sixteen independent chambers per platform, Magma processing up to sixteen wafers across four reaction chambers. Independent chamber parameters (RF power, temperatures, flows in PECVD siblings) sit under shared gas/pressure/wall conditions so chambers match wafer-to-wafer. Lineage: ASM Microchemistry (1999) and Genitech Korea (2004) acquisitions, Pulsar's 2007 high-k HVM breakthrough, Synergis high-productivity thermal ALD, then PEALD spacers for multi-patterning and Magma/JQCM for advanced memory/logic SiO/SiN. ASM does not publish chamber volumes, cycle times, precursor identities per process, plasma power/frequency, valve timing or gas-flow rates; those internals are not invented here.
+
+**Trace:** One wafer: : loaded into an idle chamber among eight/sixteen; scheduler balances modules so transfer never starves reactors. Precursor pulse: : solid-source vapour flows laminarly across the wafer, chemisorbing self-limitedly on every exposed surface, trench walls included. Purge: : inert gas sweeps unreacted precursor and by-products; low chamber volume makes this fast, which is the throughput lever. React: : oxidant/nitridant pulse (thermal) or RF plasma cycle (PEALD) converts the adsorbed layer; one atomic layer is complete. Repeat and out: : cycles repeat to counted thickness (high-k, spacer, metal); remote-plasma clean periodically restores chamber state.
+
+**Bottleneck relieved / created:** Bottleneck relieved: conformal angstrom-scale films inside 3D structures — self-limiting chemistry coats what CVD/PVD cannot, and chamber multiplication converts inherently serial layer-by-layer growth into HVM throughput. Bottleneck created: cycle time and precursor economy — every layer costs two pulses and two purges, so purge efficiency, solid-source delivery stability, chamber matching across sixteen reactors, plasma damage control in PEALD and clean-interval management become the constraints; cost per wafer is set by chemistry time, not silicon area.
+
+**Governing numbers:** Governing numbers (vendor-published): XP4 Pulsar/EmerALD up to 4 modules; Synergis/DCM up to 4 DCMs = 8 chambers; JQCM up to 4 quad modules = 16 reaction chambers; Magma up to 4 reaction chambers / 16 wafers; Pulsar HVM high-k first in 2007. Cycle times, growth-per-cycle, chamber volumes and plasma parameters are not published.
+
+**Sources:** Sources: ASM ALD technology page; XP4 Pulsar, XP4 EmerALD, XP8 Synergis, XP8 DCM PEALD, XP8 JQCM PEALD, XP8 Magma PEALD product pages; ASM our-story page.
+
+#### Signature block 2 — Intrepid epitaxy with Previum preclean: isothermal lamp-heated selective crystal growth
+
+**Internal organisation:** Internal organisation: up to four Intrepid process modules on the common XP cluster platform, each a one-piece low-volume isothermal reactor with precise individual lamp heating, closed-loop reactor control, vacuum-tight high-speed gas distribution and multi-wafer processing before a clean cycle; thick epi in a single pass for power/wafer customers (ESA), critical 300mm transistor/memory epi on ES. Integrated Previum preclean prepares the surface first: V3 native-oxide removal (99.9 percent, vendor), NEXT simultaneous oxide/carbon removal plus silicon etching, VP vapor-phase non-plasma cleaning selective to fragile dielectrics in high-aspect-ratio features, eliminating greenhouse-gas oxide removal. Epsilon 2000 carries the lineage to 150/200mm with Bernoulli-wand non-contact hot transfer and Silcore precursors; PE2O8 applies dual hot-wall cross-flow inductive-heated reactors to SiC. ASM does not publish lamp counts/power, temperature ranges per process, gas chemistries/flows, growth rates or defect densities; those internals are not invented here.
+
+**Trace:** Preclean: : Previum V3/NEXT/VP strips native oxide and carbon so lattice alignment and atomic bonding are not disrupted. Load and heat: : wafer enters the isothermal Intrepid reactor; individual lamps hold uniform temperature across the wafer. Grow selectively: : Si/SiGe/SiP CVD grows only on exposed silicon (source/drain, channel), dopants metered in gas for profile control. Strain and dope: : lattice-mismatched layers strain the channel, raising carrier mobility for faster, lower-power switching. Out and repeat: : multi-wafer runs before clean; closed-loop control holds within-wafer and wafer-to-wafer uniformity for HVM ramp.
+
+**Bottleneck relieved / created:** Bottleneck relieved: transistor performance at fixed geometry — strained epitaxy and selective source/drain growth buy mobility and drive current that lithography alone no longer provides, while integrated preclean removes the defect source that would kill crystalline quality. Bottleneck created: thermal budget and surface perfection — high-temperature growth must not diffuse prior structures, preclean must clear oxide/carbon inside high-aspect-ratio features without attacking fragile dielectrics, and lamp/temperature uniformity across 300mm sets yield; SiC epi adds crystal-defect and cost-per-wafer pressure.
+
+**Governing numbers:** Governing numbers (vendor-published): Intrepid up to 4 modules, 300mm ES/ESA; Epsilon 2000 150/200mm; Previum V3 99.9 percent native-oxide removal (vendor claim); PE2O8 dual reactors, 6/8-inch SiC. Growth rates, temperatures and defect densities are not published.
+
+**Sources:** Sources: ASM epitaxy technology page; Intrepid ES/ESA, Previum, Epsilon 2000, PE2O8 product pages; ASM our-story page (LPE 2022).
+
+**Down to the primitives (Level-3)**
+
+#### ALD reactor platform — control and delivery primitives (Level-3)
+
+The surface chemistry itself is process equipment, not circuitry; the primitives below are the control/delivery layer ASM's published features imply. Parameters are given only where ASM publishes them; otherwise they are not published.
+
+- Pulse/purge valve sequencer FSM: Times precursor, purge, reactant/plasma steps per chamber cycle; inert-gas valve design claimed for minimum cycle time, timings not published.
+
+- Solid-source delivery controllers: Temperature/flow control converting solid precursor to vapour for Pulsar delivery; source temperatures and flow rates not published.
+
+- Chamber scheduler / load balancer: Allocates wafers across 4 modules and 8-16 chambers (Synergis/JQCM/Magma), sequencing load, process, clean states; algorithm not published.
+
+- RF plasma generators and matching: PEALD reaction energy via cycled RF plasma (DCM/JQCM/Magma); power, frequency and matching design not published.
+
+- Thermal control loops: Isothermal reactor and showerhead/susceptor temperature control for conformality and matching; setpoints and sensor types not published.
+
+- Gas-flow / pressure controllers: Laminar cross-flow and showerhead distribution, shared gas/pressure parameters across chambers; flow rates not published.
+
+- Remote-plasma clean controllers: In-situ/remote plasma chamber cleans extending intervals between cleans (EmerALD, PECVD hot-wall); recipes not published.
+
+- Safety interlock logic: Precursor, plasma, vacuum and robot interlocks gating chamber states; logic design not published.
+
+Note: ASM publishes module/chamber counts and configurations; controller, valve, plasma and flow parameters are not published and are not invented here.
+
+#### Epitaxy and preclean — thermal and gas primitives (Level-3)
+
+Crystal growth is materials physics; the primitives below are the thermal, gas and handling control layer ASM's published features imply. Parameters only where ASM publishes them.
+
+- Lamp-zone temperature controllers: Individual lamp control for across-wafer uniformity in Intrepid isothermal reactor; lamp count/power not published.
+
+- Closed-loop reactor control: Feedback holding within-wafer and wafer-to-wafer process performance; sensors/algorithms not published.
+
+- Preclean process controllers: Previum V3/NEXT/VP sequencing of oxide/carbon removal and silicon etch; chemistries and times not published.
+
+- Dopant gas metering: In-gas dopant species controlling concentration/profile in selective epi; flows and species per process not published.
+
+- Bernoulli-wand transfer control: Non-contact hot wafer transfer on Epsilon 2000 avoiding cool-down delay; gas/pressure parameters not published.
+
+- SiC inductive-heating control: PE2O8 hot-wall cross-flow reactors with inductive heating, hot cassette-to-cassette load/unload; temperatures not published.
+
+- Furnace batch controllers: SONORA dual-reactor/dual-boat batch sequencing up to 150 wafers, mini-environment control; profiles not published.
+
+- Service automation (PM-bot): Robotic precision maintenance plus dry-clean/surface-engineering outcome services; robot/control design not published.
+
+Note: ASM publishes configurations and headline claims; thermal, gas and robot parameters are not published and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### ALD control electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for the control primitives; ASM does not publish controller/gate-level design, and process-equipment mechanics (valves, plasma, gas lines) are not gate-decomposed. Each item is labelled textbook-standard.
+
+- Sequencer FSM (textbook-standard): State register of D flip-flops (two cross-coupled latch stages each, about 20-28 transistors) plus next-state NAND/NOR logic and output decode.
+
+- Valve-driver timing (textbook-standard): Counter/comparator timer chains from flip-flops generating pulse/purge windows; power drivers are discrete devices, not logic gates.
+
+- Delivery PID loops (textbook-standard): Sensor ADC (comparator arrays/SAR logic), PID arithmetic in adder/multiplier arrays, DAC/heater drivers; full adder = XOR/AND/OR gates.
+
+- Scheduler logic (textbook-standard): Queue FIFOs (SRAM 6T cells, pointer counters, full/empty comparators) with priority-encoder arbitration across chambers.
+
+- RF matching control (textbook-standard): Phase/magnitude detector comparators, counter-driven capacitor-bank switching, interlock AND/OR trees; RF power stage beyond logic.
+
+- Thermal loops (textbook-standard): Multiplexed ADC channels (transmission-gate muxes, 2 transistors per leg), PID adders/multipliers, PWM counter-comparator pairs.
+
+- Clean-cycle control (textbook-standard): FSM plus recipe memory in SRAM banks (6T cells, row decoders, column muxes, sense amplifiers) sequencing plasma cleans.
+
+- Interlock logic (textbook-standard): Combinational NAND/NOR/AND trees with latch-based fault capture; NAND2 = 4 transistors, NOR2 = 4, inverter = 2 (textbook-standard).
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about ASM's unpublished controller design.
+
+#### Epitaxy/furnace control electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for thermal/gas primitives; lamps, heaters, gas delivery and robots are not gate-decomposed, and ASM publishes no drive-IC design. Each item is labelled textbook-standard.
+
+- Lamp-zone control (textbook-standard): Per-zone ADC sensing, PID adder/multiplier arithmetic, PWM counter-comparators driving lamp power stages.
+
+- Closed-loop feedback (textbook-standard): Sensor front-ends with muxed ADCs, error adders/comparators, register-file recipe storage in SRAM banks.
+
+- Preclean sequencing (textbook-standard): D-flip-flop state register (cross-coupled latches) with NAND/NOR next-state logic and sensor interlock trees.
+
+- Gas metering (textbook-standard): Mass-flow sensor ADCs, ratio arithmetic in multiplier arrays, DAC valve drivers; CAM/SRAM recipe lookup (XOR match per CAM cell).
+
+- Transfer motion control (textbook-standard): Encoder counters, trajectory error adders/comparators, PWM generators driving servo amplifiers.
+
+- Inductive-heating control (textbook-standard): PLL/divider chains of flip-flops locking drive frequency, comparator-based power limiting, fault latches.
+
+- Batch furnace control (textbook-standard): Boat scheduler FSM, profile tables in SRAM FIFO queues with pointer counters, zone PID loops.
+
+- PM-bot control (textbook-standard): Motion datapaths of counters and adder trees, vision line buffers in SRAM, safety interlock AND/OR trees.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about ASM's unpublished electronics.
+
+**Key numbers**
+
+- Founded 1968 in the Netherlands by Arthur del Prado; HQ Almere; CEO Hichem M'Saad since May 2024; Euronext Amsterdam: ASM
+
+- 2025 revenue €3.2 billion (almost 2.5x in five years), adjusted operating profit €957 million (ASM, AGM 2026 rationale)
+
+- Q2 2026 record revenue €1,003.1 million (+20% yoy), gross margin 51.9%, adjusted operating margin 33.0%, FCF €355 million
+
+- H1 2026 equipment mix: logic/foundry 77%, memory 15%, power/analog/wafer & other 8% of equipment sales
+
+- 2007 Pulsar: first system in HVM of hafnium-based high-k gate dielectric devices (ASM claim)
+
+- XP4 Pulsar/EmerALD up to 4 modules; XP8 Synergis/DCM up to 4 DCMs = 8 chambers; JQCM 4 quad modules = 16 chambers
+
+- XP8 Magma PEALD: up to 4 reaction chambers, up to 16 wafers simultaneously (vendor)
+
+- Intrepid ES/ESA up to 4 modules, isothermal lamp heating, closed-loop control; Previum V3 99.9% oxide removal (vendor)
+
+- PE2O8 SiC epi: dual hot-wall cross-flow reactors, inductive heating, 6/8-inch; LPE acquired 2022
+
+- SONORA furnace: dual reactor/boat, batch up to 150 wafers, +30% productivity vs A412 (vendor); A412 >1,000 shipped
+
+- ASMPT stake 24.56% in Q2 2026 (majority divested 2013); ASML joint-venture share sold 1988
+
+- 2027 revenue target €3.7-4.6 billion (Sep 2025 Investor Day) expected exceeded; >€5.7 billion ambition by 2030 (forecast, disputed)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) self-limiting ALD surface chemistry as counted-cycle thickness control, conformal inside any topography; (2) chamber multiplication — dual/quad modules, eight to sixteen matched low-volume reactors — instead of bigger chambers, to make serial chemistry high-volume; (3) plasma as thermal-budget substitute (PEALD/PECVD) and flowable films merging fill with planarization; (4) epitaxy plus integrated atomic preclean (Previum) for strained, selective crystal growth; (5) materials/precursor discovery co-developed with leading-edge customers, from hafnium high-k to molybdenum ALD at 1.4nm. Limits and tradeoffs: ASM is concentrated — ALD is its largest line and logic/foundry was 77 percent of H1 2026 equipment sales, so leading-edge capex timing, China mature-node demand and export controls swing results; ALD cycle time caps throughput and precursor cost caps margin, inviting Applied Materials and Lam Research competition in every adjacent deposition step; SiC epi rides EV/power cycles (ASM itself notes end-market softness); batch furnaces and PECVD are smaller, contested positions; and ambitions (€3.7-4.6 billion 2027 target expected exceeded, over €5.7 billion by 2030) are forecasts, not outcomes. Lineage: 1968 Advanced Semiconductor Materials, 1970s furnaces/ASM America epi/ASM Japan plasma CVD, ASMPT and ASML ventures, 1990s deposition focus, Microchemistry/Genitech ALD acquisitions, 2007 Pulsar high-k HVM, XP8 chamber multiplication, 2022 LPE SiC epi, Magma/JQCM/Vertos for AI-era logic, memory and packaging. One-line summary: ASM is the fab's atom-layer tailor — self-limiting chemistry in multiplied small chambers, lining every 3D transistor and memory cell a counted cycle at a time.
+
+**Honesty / disputes**
+
+Honesty and disputes: market-leadership and superlative claims (leading ALD supplier, broadest portfolio, first high-k HVM system, industry-highest throughput/deposition rates, best-in-class uniformity, 99.9 percent oxide removal, service 10x/5x/~95 percent claims) are vendor claims, recorded disputed as market facts. Financial figures are as reported: 2025 revenue €3.2 billion and adjusted operating profit €957 million from ASM's AGM 2026 remuneration rationale (rounded), Q2 2026 €1,003.1 million from the quarterly release; 2027/2030 targets and Q3/H2 2026 outlook are forecasts, disputed, not outcomes. Secondary figures (2024 revenue €2.93 billion, employee counts, ALD share estimates around half of equipment sales) are disputed where used, not silently adopted. ASM publishes no tool prices, precursor chemistries per process, cycle times, growth-per-cycle, plasma parameters, reactor internals, customer tool counts or controller/gate-level design; those are unverifiable and not invented. Generic Level-4 gate constructions are textbook-standard, labelled as such, never chip/tool facts. Process-equipment mechanics are not gate-decomposed, said plainly.
+
+**Fact records**
+
+102 fact records appended to fact-records.json in the same run ({'verified': 78, 'disputed': 12, 'unverifiable': 12}); verified quoted from primary ASM sources; leadership/superlatives/forecasts disputed; prices/internals unverifiable.
+
+### Cohu — Test Automation and Interface Platform: Eclipse/MATRiX Handlers with T-Core Active Thermal Control, Diamondx/PAx ATE, ULTRA/HYDRA/MAXOR Contactors, Krypton/Neon Inspection (founded 1947; fiscal 2025 net sales $453.0 million)
+
+**Added: 2027-01-01**
+
+**What it is / why it matters**
+
+Cohu, Inc. (Nasdaq: COHU), headquartered in San Diego, California, is the back-end test specialist that moves, thermally conditions, electrically contacts, tests and inspects packaged semiconductors at volume: the handler company whose T-Core active thermal control holds a power-dissipative GPU, CPU or AI accelerator at a precise temperature while it is being tested, and whose contactors are the consumable electrical interface every tested device must touch. Founded in 1947 (incorporated in California as Kalbfell Lab, renamed Kay Lab in 1954, reincorporated in Delaware as Cohu Electronics in 1957 and renamed Cohu, Inc. in 1972, per earlier SEC filings), Cohu assembled its platform by acquisition: Delta Design pick-and-place handlers, Rasco gravity and strip handlers (2008), Ismeca turret handlers (2013 in secondary reporting; 2012 in a Cohu SEC exhibit — disputed), Kita spring probes (2017), Xcerra in 2018 (bringing LTX-Credence Diamond/PAx testers and Multitest/Everett Charles interface lines), MCT strip/film-frame handlers (2023), Equiptest contactors (2023) and Tignis AI analytics (7 January 2025). Fiscal 2025 net sales were $453.0 million, up 12.7 percent from $401.8 million in fiscal 2024 on AI-based computing demand, with recurring revenue (interface products, spares, kits, software, services) at 60 percent of sales, an active installed base exceeding 25,000 systems at over 280 high-volume manufacturing facilities across 108 customers in 31 countries, about 2,857 employees and R&D of $92.2 million. The platform has five layers. First, test automation: Eclipse/EclipseX and MATRiX pick-and-place handlers (up to 16 parallel sites, up to 12,000 units per hour, tri-temp to -55 to +155 C as an option, EclipseX packages to 135 x 315 mm and 6 kW T-Core X active thermal control), MT9510, gravity handlers (MT9928, Rasco SO1000/SO2000), turret platforms (Ismeca NY20/NY32/NY32W, 20/32 positions), strip and film-frame handlers (Jaguar, MCT FH-1200/SH-5300, InCarrier with NY32-LU) and Sense+ MEMS sensor test cells. Second, thermal subsystems: T-Core active thermal control dynamically removing heat during test, embedded contactor temperature sensors with closed-loop control, and thermal subsystems for burn-in and system-level test. Third, semiconductor ATE: Diamondx (5-slot to 40-slot, over 500 multisite parallelism claimed; digital, DC/power, mixed-signal, SerDes, display-driver and RF instruments) and PAx RF front-end tester (to 8.5 GHz, extension to 18 GHz, up to 32 universal RF ports), under Unison software. Fourth, interface solutions: ULTRA cantilever, HYDRA spring-probe, MAXOR Kelvin and cPython/cHybrid contactors and probe heads, plus MAXOR PPC high-power probe cards (to 32 sites, up to 1000 A per die, Volta-Flux MEMS probes) and HYDRA RFPC 60 GHz multisite probe cards. Fifth, inspection, metrology and analytics: Krypton racetrack six-sided package inspection and Neon WLCSP/HBM inspection (up to 50,000 UPH for devices up to 1 x 1 mm) with NV-Core visible/infrared vision, and the PAICe digital-twin analytics platform.
+
+Why it matters: final test is where a fabricated die becomes a shippable product or scrap, and its cost is set by three coupled physics problems — moving fragile packages without damage at tens of thousands of units per hour, holding junction temperature exact while a device dissipates hundreds of watts to kilowatts across sites, and making a repeatable milliohm electrical contact millions of times without wearing out. Cohu is one of the few suppliers spanning all three plus the tester and the inspection camera, so its architecture is the test cell as a system: handler, thermal loop, contactor, ATE instrumentation, vision and analytics tuned together for cost of test and yield, increasingly for AI processors, HBM stacks and SiC/GaN power devices where thermal and contact limits bite first.
+
+**Building blocks**
+
+- Pick-and-place thermal handlers: Eclipse/EclipseX and MATRiX: tray automation, vision alignment, multi-site plunge, tri-temp soak, T-Core per-site heat removal, binning; Eclipse x1-x16, up to 12,000 UPH, EclipseX to 135x315 mm / 900 kgf / 6 kW T-Core X.
+
+- Gravity, turret and strip handlers: MT9928, Rasco SO1000/SO2000 gravity feed; Ismeca NY20/NY32/NY32W turret indexing; Jaguar, MCT FH-1200/SH-5300 strip/film-frame, InCarrier + NY32-LU: continuous-motion mechanics for small/fragile devices.
+
+- T-Core active thermal control: Per-site dynamic heat removal during test, embedded contactor temperature sensors, closed-loop control, chiller options to -70 C; thermal subsystems also for burn-in and system-level test.
+
+- Diamondx ATE: Universal-slot tester, 5-40 slots, over 500 multisite parallelism claimed: DPIN-96/GX1x digital, DPS/HDVI/PMVIx power, MultiWave/DIGHB mixed-signal, HSI SerDes, PD display-driver, RedDragon RF; Unison software.
+
+- PAx RF tester: RF PA/FEM ATE to 8.5 GHz (18 GHz extension), up to 32 universal RF ports, fast settling, air-cooled, RF application libraries for 5G/Wi-Fi.
+
+- Contactors and probe heads: ULTRA cantilever, HYDRA common-height spring probes mixing power/RF/Kelvin, MAXOR/cPython/cHybrid Kelvin, HYDRA RF/xW mmWave: device-specific consumable interface, recurring-revenue core.
+
+- Probe cards: MAXOR PPC SiC/GaN high-power wafer probe (Volta-Flux MEMS probes, 32 sites, 1000 A/die) and HYDRA RFPC 60 GHz octal-site RF probe card (600+ probes/site, direct-attach).
+
+- Inspection, metrology, analytics: Krypton racetrack six-sided NV-Core inspection, Neon WLCSP/HBM inspection to 50,000 UPH, Sense+ MEMS cells, PAICe digital-twin monitoring/prescriptive/AI inspection analytics.
+
+**The piece that makes it special**
+
+The piece that makes it special is thermal-electrical co-design of the test cell: temperature is controlled where the measurement happens. A high-power processor under test is a heater whose leakage, timing and binning all move with junction temperature, so soaking it in a chamber and hoping is not enough — Cohu embeds the temperature sensor in the individual contactor and closes the loop with T-Core active thermal control dynamically removing heat per site during the test itself, scaling to a 6 kW T-Core X configuration on EclipseX for AI datacenter packages up to full JEDEC-tray size. Around that loop sit the other two signature mechanisms: the contactor as a precision consumable (Kelvin force/sense separation, common-test-height HYDRA sockets mixing power, RF and Kelvin probes, ULTRA drop-in standardization, Volta-Flux MEMS probes for kiloamp SiC/GaN die) and continuous-motion inspection (turret and racetrack architectures overlapping handling with six-sided visible/infrared NV-Core vision and deep-learning defect classification). Handler, thermal loop, contactor, tester, camera and analytics are one coupled system for cost of test; that coupling, plus a 25,000-system installed base feeding recurring interface revenue, is the architecture.
+
+**The architecture**
+
+The architecture is a test cell, not a single machine. A device arrives in a tray, tube, strip, carrier or film frame; the handler singulates, aligns by vision and presents it — by pick-and-place plunge, gravity slide, turret index or strip advance — to a contactor whose spring, cantilever or MEMS probes make the electrical connection to a loadboard wired to the ATE. In parallel sites (x1 to x16 on Eclipse, x32 class on MATRiX configurations in product literature) the tester forces and measures digital vectors, DC parametrics, analog waveforms and RF signals while T-Core removes the heat the device itself generates, holding the setpoint the test program assumes; binning sorts pass/fail grades to output trays or tape. Inspection closes the loop optically: NV-Core cameras check all six sides, ball coplanarity, sidewall micro-cracks and subsurface infrared defects, with deep-learning classification separating cracks from scratches and a second-pass re-inspection path on Krypton recovering yield. PAICe streams equipment and inspection data into fleet monitoring, recipe management and prescriptive maintenance. The clever ideas are thermal-electrical co-design (temperature sensor embedded in the contactor, heat removed per site during test rather than soaked in a chamber), contactor standardization (ULTRA drop-in footprints, HYDRA common test height mixing probe types in one socket) to cut qualification and inventory, racetrack/turret continuous motion so inspection and handling overlap instead of serializing, and a recurring interface-plus-analytics layer that monetizes the installed base between capital-equipment cycles.
+
+**How work flows through it**
+
+- Present: : tray/tube/strip/carrier/film-frame input; vision alignment; pick-and-place, gravity, turret or strip motion presents devices to test sites.
+
+- Contact: : plunge/index into contactor or probe card; spring/cantilever/MEMS probes make milliohm contact, Kelvin force/sense separated where fitted.
+
+- Condition: : tri-temp soak plus T-Core per-site active heat removal holds setpoint while the device dissipates power under test.
+
+- Test: : Diamondx/PAx instruments force/measure digital, DC, analog and RF across parallel sites under Unison; handler and tester handshake per insertion.
+
+- Inspect: : NV-Core six-sided visible/infrared vision, 3D metrology and AI classification; Krypton second-pass re-inspection recovers marginal units.
+
+- Bin and learn: : sort to pass/fail bins, tray or tape; PAICe streams fleet/inspection data for monitoring, recipes and prescriptive maintenance.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Eclipse/MATRiX thermal handler with T-Core active thermal control
+
+**Internal organisation:** Internal organisation: tray front-end with continuous load/unload and factory-automation interface (AGV/OHT), vision alignment (2DID traceability options in product literature), a multi-site test head plunging devices into contactors on a loadboard docked to the tester, chamberless tri-temp soak-on-head as an option (-55 to +155 C), and the T-Core thermal loop: embedded sensor in the individual contactor, closed-loop temperature control, cooling options including air/water chillers to -70 C and liquid/mechanical thermal interface material options, scaling from Eclipse (3x3 to 110x110 mm, 650 kgf, x1-x16) to EclipseX (25x25 to 135x315 mm, 900 kgf, x1-x8, 6 kW T-Core X). MATRiX applies the same T-Core option in a high-parallel tri-temp pick-and-place frame reusing existing and competitor loadboards, with PAICe analytics and NV-Core inspection integrated. Lineage: Delta Design pick-and-place handlers, early-2000s active temperature control for power-dissipative microprocessors (Cohu SEC exhibit), Eclipse field-upgradeable platform, EclipseX for AI datacenter form factors. Cohu does not publish thermal-loop bandwidth, sensor type/placement detail, coolant flow, per-site power maps, motion-axis design or controller internals; those are not invented here.
+
+**Trace:** Load: : trays feed continuously; devices picked, vision-aligned, 2DID read where fitted. Soak and plunge: : sites precondition to tri-temp setpoint, then plunge into contactors with controlled force (to 650/900 kgf class). Test under power: : tester runs vectors/measurements across x1-x16 sites; device self-heating rises. Close the loop: : contactor-embedded sensors report temperature; T-Core dynamically removes heat per site to hold setpoint and guard band. Bin: : pass/fail grades sort to 3 auto + 3 manual output bins; auto-retest and contactor conditioning options recycle marginal units.
+
+**Bottleneck relieved / created:** Bottleneck relieved: temperature accuracy at parallelism for power-dissipative devices — without per-site active removal, self-heating during test shifts timing/leakage and forces guard-banding, retest or yield loss, and chamber soak serializes throughput. Bottleneck created: thermal-mechanical complexity — kiloamp-class contact force on huge packages, thermal interface material management, chiller capacity, contactor wear/cleaning at temperature extremes, jam rate at small-package high UPH (over 28,000 MCBJ claimed at 3x3 mm), and qualification of the thermal loop per device program become the constraints; cost of test is set by the slowest of motion, thermal settling and test time.
+
+**Governing numbers:** Governing numbers (vendor-published): Eclipse up to 12,000 UPH, x1-x16, 3x3-110x110 mm, 650 kgf, passive-to-tri-temp -40 to +130 C with -55 to +155 C chamberless option; EclipseX 25x25-135x315 mm, 900 kgf, x1-x8, 6 kW T-Core X; chillers to -70 C option; over 28,000 MCBJ at 3x3 mm claimed. Thermal-loop bandwidth, accuracy per site in production and coolant parameters are not published on the pages read.
+
+**Sources:** Sources: Cohu Eclipse, MATRiX, test-handlers, handlers-thermal and computing-expertise pages; FY2025 Form 10-K (test automation/ATC description).
+
+#### Signature block 2 — Diamondx/PAx ATE instrumentation: universal slots, multisite parallelism, RF extension
+
+**Internal organisation:** Internal organisation: a universal instrument-slot backplane (Diamondx 5-slot small configurations to 40-slot, over 500 multisite parallelism claimed) populated per device class — DPIN-96/GX1x digital pin electronics with pattern/capture memory and per-pin PMU, DPS/HDVI/PMVIx/FPVIx device power and VI source/measure with SmartMux routing, MultiWave/DIGHB/DCTMx mixed-signal source/capture, HSI1x/HSIO SerDes BERT, PD1x/PD2x display-driver, RedDragon/DragonRF RF source/measure to 8.5 GHz with up to 32 universal RF ports and mmWave building blocks to 48.5 GHz; PAx is the RF-focused sibling (PA/FEM to 8.5 GHz, 18 GHz extension, air-cooled, RF application libraries). Unison software provides scan, concurrent and adaptive test, multisite setup and unit-level traceability. Lineage: LTX-Credence Diamond/PAx platforms acquired with Xcerra in 2018, extended by Cohu instrumentation. Cohu does not publish backplane bandwidth, instrument ASIC design, calibration architecture detail or per-instrument cost; those internals are not invented here.
+
+**Trace:** Configure: : slots populated for the device mix (digital/DC/analog/RF/SerDes); loadboard and contactor designed per package. Program: : Unison test program sequences concurrent digital, analog and RF tests across sites with adaptive limits. Force and measure: : pin electronics drive/compare vectors, DPS/HDVI force power, digitizers capture waveforms, RF ports source/measure modulated signals. Decide: : per-site pass/fail and binning returned to the handler; capture memory retains failing vectors/waveforms for debug. Scale: : same program replicates across multisites (over 500 claimed at 40 slots) so tester capital amortizes over parallel devices.
+
+**Bottleneck relieved / created:** Bottleneck relieved: cost of test for mixed-signal/RF/SoC devices — high instrument density and multisite parallelism in an air-cooled, cost-optimized platform instead of a flagship ATE, with RF libraries shortening program development. Bottleneck created: instrument fidelity at density — RF EVM/settling, pin-electronics timing accuracy, power-supply transient response for multi-core processors, loadboard signal integrity and calibration drift across hundreds of sites cap how far parallelism can be pushed before correlation and yield suffer; Cohu competes here against Advantest and Teradyne flagships with far larger R&D.
+
+**Governing numbers:** Governing numbers (vendor-published): Diamondx 5-40 slots, over 500 multisite parallelism; DPIN-96 96 digital channels per instrument class; RedDragon to 8.5 GHz source and 8.5/8.6 GHz measure, up to 32 RF ports, mmWave blocks 23.45-48.5 GHz; PAx settling typically under 1 ms; DIGHB 4-channel 14-bit 400 MSPS / 16-bit 250 MSPS, 800 MHz bandwidth. Backplane and ASIC internals not published.
+
+**Sources:** Sources: Cohu Diamondx, PAx, semiconductor-testers and tester-instrumentation pages; FY2025 Form 10-K (ATE description, competitors).
+
+**Down to the primitives (Level-3)**
+
+#### Thermal handler — motion, thermal and control primitives (Level-3)
+
+The handler mechanics and thermal plant are equipment, not circuitry; the primitives below are the control/sensing layer Cohu's published features imply. Parameters only where Cohu publishes them; otherwise not published.
+
+- Motion controllers / servo axes: Pick-and-place, turret indexing (20/32 positions), gravity/strip transport and plunge force control to 650/900 kgf class; axis counts and servo design not published.
+
+- Vision alignment and 2DID: Camera-based device alignment, tray/ball inspection and unit traceability before plunge; sensor resolution and algorithms not published.
+
+- Thermal PID loops per site: Embedded contactor sensor feedback with T-Core dynamic heat removal, 6 kW T-Core X configuration class; loop bandwidth and sensor type not published.
+
+- Chiller / coolant control: Air/water-cooled chiller options to -70 C feeding thermal heads; flow rates and refrigerant design not published.
+
+- Site scheduler / binning logic: x1-x16 site allocation, auto-retest/retry, contactor conditioning cycles, 3 auto + 3 manual bins; scheduling algorithm not published.
+
+- Handler-tester handshake: Start-of-test/binning interface to ATE with guard-band control; protocol detail beyond SECS/GEM class factory interfaces not published.
+
+- Factory-automation interface: AGV/OHT/AMR docking, RFID tray identification options, lights-out operation claims; interface implementation not published.
+
+- Safety and ESD interlocks: ESD class options, jam detection (MCBJ claims), force limiting for fragile packages; interlock design not published.
+
+Note: Cohu publishes configurations and headline throughput/thermal claims; motion, thermal-loop and controller parameters are not published and are not invented here.
+
+#### ATE instrumentation — pin electronics and measurement primitives (Level-3)
+
+Primitives of the Diamondx/PAx instrument layer as published; ASIC-level design is not published by Cohu.
+
+- Digital pin electronics: DPIN-96/GX1x drive/compare per pin with programmable timing/levels, pattern and capture memory, per-pin PMU; ASIC process not published.
+
+- Pattern sequencers and capture FIFOs: Vector/scan sequencing, deep capture memory for ADC/functional-fail data; memory depths per instrument only partly published.
+
+- Device power supplies (DPS/HDVI): Multi-channel VI force/measure with ganging, SmartMux routing, transient detect; regulation loop design not published.
+
+- AWG / digitizer chains: MultiWave/DIGHB analog source/capture (to 400 MSPS, 800 MHz class) with DSP decimation/averaging; converter design not published.
+
+- RF source/measure chains: RedDragon/DragonRF synthesis, modulation, EVM and S-parameter measurement to 8.5 GHz, mmWave extension blocks; RFIC design not published.
+
+- SerDes BERT primitives: HSI1x/HSIO PRBS generation/checking, clock recovery, drive/compare memory to 12.8 Gbps class in product literature.
+
+- Trigger / synchronization fabric: Cross-instrument trigger routing for concurrent digital/analog/RF test; backplane protocol and bandwidth not published.
+
+- Calibration and self-test: Instrument calibration, diagnostics and EducATE training/knowledge systems; calibration architecture detail not published.
+
+Note: instrument headline specs are vendor-published; pin-electronics ASICs, backplane and calibration internals are not published and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### Handler control electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for the control primitives; Cohu does not publish controller/gate-level design, and handler mechanics/thermal plant are not gate-decomposed. Each item is labelled textbook-standard.
+
+- Servo motion control (textbook-standard): Encoder counters (flip-flop chains), trajectory error adders/comparators, PWM counter-comparator pairs driving power stages.
+
+- Vision pipeline (textbook-standard): Line buffers in SRAM banks (6T cells, row decoders, column muxes, sense amplifiers), convolution adder trees, threshold comparators.
+
+- Thermal PID loops (textbook-standard): Sensor ADC (comparator arrays/SAR logic), PID adder/multiplier arithmetic, DAC/PWM heater-chiller drivers; full adder = XOR/AND/OR gates.
+
+- Site scheduler (textbook-standard): Queue FIFOs (SRAM/register arrays, pointer counters, full/empty comparators) with priority-encoder arbitration across sites.
+
+- Handshake / binning logic (textbook-standard): FSM state register of D flip-flops (two cross-coupled latch stages, about 20-28 transistors each) plus NAND/NOR next-state logic.
+
+- Factory interface (textbook-standard): Serial transceiver logic, packet FIFOs, CRC adder/XOR trees; protocol stacks run in software, not gates.
+
+- Interlock logic (textbook-standard): Combinational AND/OR/NAND trees with latch fault capture; NAND2 = 4 transistors, NOR2 = 4, inverter = 2 (textbook-standard).
+
+- Recipe storage (textbook-standard): SRAM/Flash banks of 6T cells with decoder trees and column muxes holding handler recipes and calibration tables.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about Cohu's unpublished controller design.
+
+#### ATE instrument electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions for instrument primitives; Cohu publishes no pin-electronics ASIC or RFIC gate design, and analog/RF front-ends are not logic-gate decomposed. Each item is labelled textbook-standard.
+
+- Pin driver/comparator (textbook-standard): Level DACs, transmission-gate muxes (2 transistors per leg), comparator latch pairs; analog output stage beyond logic gates.
+
+- Pattern memory (textbook-standard): SRAM banks (6T cells, decoders, sense amplifiers) feeding sequencer FSMs of D flip-flops and NAND/NOR next-state logic.
+
+- Capture FIFO (textbook-standard): Register/SRAM array with write/read pointer counters and full/empty comparators, priority-encoded readout.
+
+- PMU / VI source-measure (textbook-standard): DAC/ADC converter arrays (comparator banks), digital servo adders/multipliers, muxed sense paths; power devices discrete.
+
+- Digitizer DSP (textbook-standard): Multiplier-accumulator arrays (full adders = XOR/AND/OR), decimation FIR adder trees, SRAM delay lines.
+
+- RF synthesis control (textbook-standard): PLL divider chains of flip-flops, phase-detector XOR/latch logic, register-file tuning tables; RF signal path analog.
+
+- Trigger fabric (textbook-standard): Crossbar of transmission-gate muxes with arbiter FSMs and synchronizer flip-flop pairs between clock domains.
+
+- Calibration logic (textbook-standard): Coefficient tables in SRAM/CAM (SRAM cell + XOR match per CAM cell), correction adder/multiplier datapaths.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about Cohu's unpublished instrument ASICs.
+
+**Key numbers**
+
+- Founded 1947 (Kalbfell Lab; Kay Lab 1954; Cohu Electronics 1957; Cohu, Inc. 1972 per earlier SEC filings); HQ San Diego, California; Nasdaq: COHU
+
+- Fiscal 2025 net sales $453.0 million (+12.7% vs $401.8 million fiscal 2024), recurring revenue 60% / systems 40%, R&D $92.2 million (FY2025 10-K)
+
+- Installed base exceeds 25,000 systems, over 280 HVM facilities, 108 customers, 31 countries; about 2,857 employees at 27 Dec 2025 (10-K)
+
+- Eclipse: x1-x16 parallelism, up to 12,000 UPH, packages 3x3 to 110x110 mm, force to 650 kgf, tri-temp option -55 to +155 C; EclipseX to 135x315 mm, 900 kgf, x1-x8, 6 kW T-Core X
+
+- MATRiX high-parallel tri-temp pick-and-place with field-upgradeable T-Core, PAICe and NV-Core; gravity MT9928/Rasco SO1000/SO2000; turret NY20 (20-position) / NY32 (32-position)
+
+- Diamondx ATE: 5-slot to 40-slot, over 500 multisite parallelism (vendor); DPIN-96 96 channels/instrument class, RedDragon RF to 8.5 GHz source/measure, up to 32 universal RF ports
+
+- PAx RF tester: sub-8.5 GHz PA/FEM, 18 GHz extension, up to 32 RF ports, settling typically under 1 ms (vendor), air-cooled, Unison software
+
+- ULTRA contactors: -60 to +175 C, typical lifetimes over 1 million insertions (vendor); MAXOR cCruiser up to 5 million touchdowns, 80 mOhm class (vendor)
+
+- HYDRA RF contactor: 150-650 um pitch, -55 to +155 C; HYDRA xW broadband to 100 GHz class (vendor); cPython Kelvin bandwidth to 26 GHz, 0.4 mm pitch
+
+- MAXOR PPC probe card: to 32 sites, up to 1000 A per die, SiC/GaN to 200 C, 3000 V class pressure control (vendor); HYDRA RFPC 60 GHz, octal site, 600+ probes/site
+
+- Krypton: six-sided NV-Core inspection, 3D repeatability 6 um, defects to 20 um, up to 30% higher throughput/uptime claimed; Neon to 50,000 UPH (<=1x1 mm), devices to 0.2x0.4 mm, micro-cracks to 5 um
+
+- Acquisitions: Rasco 2008, Ismeca 2012/2013 (disputed year), Kita 2017, Xcerra 2018, MCT Jan 2023, Tignis 7 Jan 2025 ($36.6 million purchase price per 10-K)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) T-Core active thermal control with the temperature sensor embedded in the contactor — closing the thermal loop at the measurement point, per site, during test; (2) the contactor as standardized consumable (ULTRA drop-in footprints, HYDRA common test height mixing power/RF/Kelvin probes, Kelvin force/sense separation, Volta-Flux MEMS probes for kiloamp wide-bandgap die); (3) continuous-motion handling and inspection — turret, racetrack and strip architectures overlapping motion with six-sided visible/infrared NV-Core vision and AI defect classification; (4) cost-optimized multisite ATE (Diamondx universal slots, PAx RF focus) aimed at cost of test rather than flagship performance; (5) recurring interface/analytics revenue on a 25,000-system installed base smoothing capital-equipment cycles. Limits and tradeoffs: Cohu is small against Advantest, Teradyne and KLA (named competitors in its 10-K) with R&D of $92.2 million, fiscal 2025 net sales of $453.0 million still well below fiscal 2023 levels in secondary reporting, customer concentration (ten largest customers a majority of revenue in secondary summaries) and cyclical automotive/industrial/mobile demand; handler share leadership claims are vendor assertions against Hon Precision and Asia-based rivals; AI-processor thermal wins, HBM inspection and analytics are growth programs, not yet proven at scale; and contactor/ATE positions face constant re-qualification per device generation. Lineage: 1947 Kalbfell Lab instruments, Delta Design pick-and-place, Rasco gravity/strip (2008), Ismeca turret (2012/2013 disputed), Kita probes (2017), Xcerra/LTX-Credence Diamondx/PAx ATE and Multitest interface (2018), MCT (2023), Tignis analytics (2025), EclipseX/Krypton/Neon for AI, HBM and advanced packaging. One-line summary: Cohu is the test cell as a coupled system — handler, thermal loop, contactor, tester, camera and analytics holding temperature, contact and cost exact while every chip proves itself.
+
+**Honesty / disputes**
+
+Honesty and disputes: leadership and superlative claims (leading/global-leader supplier, best-in-class thermal accuracy/RF performance, market-leading inspection yield, highest throughput, only cost-optimized ATE covering all 8.5 GHz standards, up to 30 percent higher Krypton throughput/uptime, 5 percent higher Neon yield, best price/performance) are vendor claims, recorded disputed as market facts. Financial figures are as reported in the FY2025 10-K (net sales $453.0 million, recurring 60 percent, installed base, employees, R&D, Tignis price); serviceable-market (~$3 billion), HBM/AI opportunity sizing and any forward guidance are forecasts/estimates, disputed, not outcomes. Secondary history details (Ismeca acquisition year 2013 vs 2012 in a Cohu SEC exhibit, Delta Design acquisition year, 1945 partnership origin, fiscal 2023 revenue comparisons, customer-concentration percentages) are disputed where used, not silently adopted. Cohu publishes no tool prices, thermal-loop bandwidth, motion/controller design, pin-electronics ASIC or RFIC design, contactor material recipes, customer-by-customer placements or gate-level design; those are unverifiable and not invented. Generic Level-4 gate constructions are textbook-standard, labelled as such, never tool facts. Handler mechanics and thermal plant are not gate-decomposed, said plainly.
+
+**Fact records**
+
+108 fact records appended to fact-records.json in the same run ({'verified': 75, 'disputed': 23, 'unverifiable': 10}); verified quoted from primary Cohu/SEC sources; leadership/superlatives/forecasts disputed; prices/internals unverifiable.
+
+### Onto Innovation — Process-Control Platform: Atlas OCD Scatterometry, Echo Picosecond Ultrasonics, Dragonfly/Firefly Inspection, JetStep Panel Lithography, Discover Software (formed 2019 Nanometrics-Rudolph merger; fiscal 2025 revenue $1,005.3 million)
+
+**Added: 2027-01-01**
+
+**What it is / why it matters**
+
+Onto Innovation Inc. (NYSE: ONTO), headquartered in Wilmington, Massachusetts, is the process-control specialist formed on 25 October 2019 by the merger of equals of Nanometrics Incorporated (front-end optical metrology and software, Milpitas) and Rudolph Technologies, Inc. (inspection, advanced-packaging lithography and software, Wilmington/Bloomington): the company that measures what cannot be seen directly — buried transistor geometry by optical scatterometry, opaque metal films by picosecond acoustics, sub-micron packaging defects by multi-mode imaging — and feeds the result back into the fab and the package line. Fiscal 2025 (53 weeks ended 3 January 2026) revenue was $1,005.3 million, up 2 percent from $987.3 million in fiscal 2024, with systems and software $847.8 million (84 percent), parts $84.2 million and services $73.2 million, R&D $132.0 million, about 1,615 staff, over 190 customers in over 25 countries, and the top three customers at 20, 15 and 14 percent of revenue; in Q4 2025 it closed the Semilab USA acquisition (FAaST, CnCV, MBIR; valued at approximately $495 million in the closing release). The platform has five layers. First, front-end metrology: Atlas G6/V/III+ optical critical dimension (OCD) and thin-film systems, Aspect infrared OCD for high-aspect-ratio structures, Iris film/OCD/stress, IVS overlay/CD/height, and IMPULSE integrated metrology on process tools, all driven by Ai Diffract modelling software and AiGen X compute. Second, opaque-film and materials metrology: Echo/MetaPULSE PULSE picosecond-ultrasonic measurement of metal stacks from 50 angstroms to 35 micrometres, Element FTIR composition/epi, and the Semilab FAaST corona-Kelvin/SPV, CnCV wide-bandgap and MBIR infrared lines. Third, inspection: Dragonfly G5/G3 patterned-wafer 2D inspection with 3Di bump metrology and infrared subsurface imaging (150 nm sensitivity claimed for G5), Firefly G5 panel inspection with Clearfind residue detection, NSX/F30 macro inspection, and NovusEdge/PrimaScan/Celero unpatterned, edge/backside and compound-semiconductor inspection. Fourth, advanced-packaging lithography: JetStep X500 (250 x 250 mm exposure field, sub-1.5 micrometre line/space claimed) and JetStep S3500 panel steppers with StepFAST feed-forward die-placement correction from Firefly measurements. Fifth, software: Discover defect/yield/run-to-run/FDC/recipe software, TrueADC deep-learning defect classification, and process-control analytics closing the loop from measurement to recipe.
+
+Why it matters: modern yield is decided by structures no camera can photograph — a gate-all-around nanosheet buried under dielectric, a barrier film inside an opaque copper stack, a residue film invisible in brightfield that later shorts a redistribution layer, a die shifted tens of micrometres on a warped panel. Onto's architecture is inference as instrumentation: scatter light, sound and fluorescence off the wafer or panel, invert a physics model (or a machine-learned surrogate) to recover geometry, thickness, composition or defect class, and act on it in-line before the next irreversible step. It spans the two places AI hardware is actually limited — advanced-node transistor/memory fabrication and advanced packaging of chiplets and HBM — with one software layer, which is why a roughly $1 billion-revenue specialist sits in process-control sockets against KLA, Nova and Camtek.
+
+**Building blocks**
+
+- Atlas OCD and film metrology: Atlas G6/V/III+ DUV Mueller-matrix ellipsometry + polarized reflectometry, Aspect IRCD, Iris film/OCD/stress: model-based buried-CD, profile, asymmetry/tilt and film measurement for GAA logic, DRAM, 3D NAND.
+
+- IMPULSE integrated metrology + OCD Solutions: IMPULSE V/+ on-tool OCD/film sensors for CMP feedback; Ai Diffract physics+ML modelling, SpectraProbe model-less fitting, AiGen X clusters, onboard runtime, RDS/Nexus fleet/recipe servers.
+
+- Echo/MetaPULSE opaque-film metrology: PULSE picosecond ultrasonics through up to six opaque layers, Echo 50 A-35 um range, modulus/implant/thermal-conductivity characterisation, EASy stack modelling.
+
+- Dragonfly patterned-wafer inspection: Dragonfly G5/G3 line-scan bright/dark/multi-angle imaging, Clearfind, IR subsurface, 3Di bump metrology, EB40 edge/backside; NSX 330/F30 macro inspection.
+
+- Firefly panel + wafer-quality inspection: Firefly G5 sub-micron AICS/FOPLP panel inspection with Clearfind/IR; NovusEdge G2 edge/backside, PrimaScan/PrimaScan P all-surface/glass panel, Celero PL SiC/GaN subsurface.
+
+- JetStep packaging lithography: JetStep X500 250x250 mm field panel stepper and S3500 59.4 mm field stepper for RDL/UBM/PID vias on CCL/glass/FR4; StepFAST feed-forward die-placement shot correction.
+
+- Materials/electrical characterisation: Element FTIR epi/composition, IVS overlay/CD/height, FAaST corona-Kelvin/SPV, CnCV wide-bandgap corona C-V, MBIR infrared reflectometry (Semilab lines).
+
+- Discover software and analytics: Discover Defect/Yield/Review/Run-to-Run/FDC/RMS, TrueADC deep-learning ADC, APC and yield-management suites across tools, lots and factories.
+
+**The piece that makes it special**
+
+The piece that makes it special is physics-model inference as the sensor: Onto rarely photographs the thing it reports. A buried nanosheet dimension is recovered by fitting a simulated diffraction spectrum to measured Mueller-matrix ellipsometry; a copper barrier thickness inside an opaque stack is recovered by timing picosecond acoustic echoes; an invisible organic residue is made to fluoresce by Clearfind; a shifted die on a warped panel is measured by Firefly and corrected shot-by-shot by JetStep/StepFAST before exposure. Each tool is therefore half optics/acoustics and half inverse problem, and the software — Ai Diffract's physics-plus-machine-learning fitting, EASy acoustic stack models, TrueADC classification, Discover fleet analytics — is not an accessory but the second half of the instrument. The Nanometrics/Rudolph merger joined the two halves of that idea across the factory: front-end scatterometry and integrated metrology from Nanometrics, macro inspection, panel lithography and yield software from Rudolph, later extended by Semilab's electrical/materials lines, so one vendor can follow a structure from transistor grating to stacked-die package with a common data model.
+
+**The architecture**
+
+The architecture is a measurement-and-feedback loop, not a single tool. A wafer or panel is presented to a sensor chosen for the physics of the target: polarized DUV/IR light scattered from a periodic grating for OCD, an acoustic pulse reflected from buried metal interfaces for PULSE, fluorescence from organic residue for Clearfind, bright/dark/IR imaging for defects, FTIR absorption for composition, corona charge and Kelvin probe for electrical state. The raw signal is never the answer — Ai Diffract fits a 3D device model (physics simulation plus machine-learned regression) to the measured spectrum, EASy models the acoustic echo train, ADC/TrueADC compares defect images against ideal and classified libraries, and Discover aggregates maps across die, wafer, lot and factory. The output drives an action: a CMP or etch recipe correction, a run-to-run APC update, a rework/scrap decision before a defective die is stacked into an expensive package, or a StepFAST per-shot lithography correction compensating measured die placement on a panel. The clever ideas are model-based inference replacing direct imaging where structures are buried or opaque, complementary sensor fusion on one platform (ellipsometry plus reflectometry, 2D plus 3D plus IR, inspection feeding lithography), integrated metrology on the process tool itself to remove queue time, and a fleet software layer (recipe distribution, spectrum matching, defect/yield analytics) that makes each tool's data worth more than the tool alone.
+
+**How work flows through it**
+
+- Sense: : wafer/panel presented to OCD, PULSE, imaging, FTIR or corona-Kelvin sensor matched to the target physics; integrated IMPULSE senses on the process tool.
+
+- Invert: : Ai Diffract/EASy/ADC fit physics or ML models to spectra, echo trains or defect images to recover CD, profile, thickness, composition or defect class.
+
+- Map: : results mapped by site, die, wafer/panel and lot in Discover; fleet spectra/recipes matched via RDS/Nexus.
+
+- Decide: : excursion, rework, scrap or known-good-die decisions before stacking/assembly commits expensive material.
+
+- Act: : run-to-run APC recipe updates, CMP/etch feedback, or StepFAST per-shot lithography correction from measured die placement.
+
+- Learn: : defect/yield analytics and TrueADC libraries update classification and process windows across the fleet.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Atlas OCD scatterometry with Ai Diffract model inversion
+
+**Internal organisation:** Internal organisation: a dual-channel optical front end (Atlas V published form: DUV 4x4 Mueller-matrix spectroscopic ellipsometer plus DUV polarized normal-incidence reflectometer; Atlas G6 adds a new optics design, smaller spot, new data channel and fleet spectra matching), precision wafer stage/automation, and the compute stack — Ai Diffract onboard runtime for in-line regression, offline modeler and AiGen X/cluster servers for recipe building, SpectraProbe model-less fitting for excursion detection, RDS/Nexus for recipe distribution and fleet matching. Aspect extends the same inversion to infrared (IRCD) for high-aspect-ratio 3D NAND/DRAM/CIS/power structures; IMPULSE packages OCD/film sensing onto CMP/process tools. Lineage: Nanometrics OCD/film metrology and NanoDiffract software, extended by Ai Diffract physics-plus-ML fitting. Onto does not publish wavelength ranges, spot size in micrometres, spectral resolution, stage accuracy, throughput in wafers/hour, model-library size or fitting-algorithm detail on the pages read; those are not invented here.
+
+**Trace:** Target: : periodic grating/test structure at a litho/etch/CVD/CMP step, including buried features not visible to CD-SEM. Illuminate: : polarized DUV light scattered from the grating; ellipsometer records polarization change vs wavelength, reflectometer records normal-incidence polarized reflectance. Model: : Ai Diffract simulates spectra for a parameterized 3D profile (CD, height, sidewall, undercut, asymmetry/tilt, film stack) and regresses parameters to match measurement, ML-accelerated. Report: : CD/profile/film/stress values with goodness-of-fit returned in-line; SpectraProbe flags excursions model-lessly where a full model is not yet built. Control: : values feed APC/run-to-run correction of the process step and fleet matching across tools.
+
+**Bottleneck relieved / created:** Bottleneck relieved: non-destructive, in-line measurement of buried 3D geometry at production throughput — cross-section SEM is destructive and slow, CD-SEM sees only the top surface, so without scatterometry GAA/3D NAND profile control would be blind between destructive samples. Bottleneck created: the inverse problem itself — model building and recipe time-to-solution, parameter correlation/ambiguity in complex stacks, sensitivity loss as structures shrink and densify, fleet matching of spectra, and compute cost of high-fidelity fitting become the constraints; accuracy is only as good as the model and its material optical constants.
+
+**Governing numbers:** Governing numbers (published): Atlas V dual DUV channels (4x4 Mueller-matrix SE + polarized NIOCD); Atlas line capable of measuring advanced nodes to 2 nm or less per 10-K; applications litho/etch/CVD/CMP, local variation, asymmetry/tilt, films, stress/warpage. Wavelength range, spot size, precision (3-sigma), throughput and recipe-time numbers are not published on the pages read (Aspect up-to-90-percent-faster time-to-solution is a vendor claim, disputed).
+
+**Sources:** Sources: Onto Atlas G6, Atlas V, OCD Solutions and metrology-category pages; FY2025 Form 10-K (Atlas/AI Diffract/SpectraProbe/AiGen X description).
+
+#### Signature block 2 — Advanced-packaging inspection-to-lithography cell: Dragonfly/Firefly + JetStep/StepFAST
+
+**Internal organisation:** Internal organisation: Dragonfly G5 wafer inspection (next-generation line-scan 2D imaging, custom objectives, multi-angle illumination channel, high-speed IR subsurface imaging, latest 3Di bump-height metrology, Clearfind sensor support) for hybrid bonding, RDL, TSV reveal and microbumps; Firefly G5 panel inspection (multiple imaging modes including patented Clearfind residue detection, high-speed IR embedded-defect imaging, 2D/3D metrology, on-tool colour capture) for AICS/FOPLP/interposers; JetStep X500/S3500 projection steppers (mask/reticle imaged through projection optics onto resist, step-and-repeat, on-the-fly autofocus, reticle management, independent x/y magnification compensation, warped-panel edge clamping); StepFAST software integrating Firefly die-placement measurements into real-time per-shot JetStep corrections; Discover Defect/TrueADC classification behind both inspectors. Lineage: Rudolph NSX/Dragonfly/Firefly inspection and JetStep lithography (from flat-panel display), extended to glass-core panels. Onto does not publish camera pixel size/count, illumination wavelengths/powers, stage accuracy, overlay values in nanometres, or throughput in panels/hour on the pages read; those are not invented here.
+
+**Trace:** Inspect: : Dragonfly/Firefly scan wafer/panel in bright/dark/multi-angle/IR/Clearfind modes; defects and die positions located, 3Di measures bump heights. Classify: : TrueADC/Discover separate killer defects from nuisance, map by die/panel, and export die-placement error fields. Correct: : StepFAST computes adaptive shot placement/magnification corrections per exposure field from measured placement and panel distortion. Expose: : JetStep steps the panel, autofocuses per site, and exposes RDL/UBM/PID patterns (X500 field 250x250 mm) aligned to the actual die, not the nominal grid. Verify: : post-develop/etch RDL inspection closes the loop; defect trends feed Discover yield analysis.
+
+**Bottleneck relieved / created:** Bottleneck relieved: yield loss from invisible residue, subsurface/embedded defects and die shift on large warped panels — inspecting every package before stacking avoids scrapping an assembled multi-die package for one bad die, and feed-forward lithography turns placement error from a yield killer into a corrected offset, while the X500 large field cuts shot count and stitching. Bottleneck created: data and sensitivity at area — sub-micron sensitivity over 600 mm-class panels generates enormous image/defect data, nuisance-defect classification and recipe setup dominate, glass/CCL distortion models must stay valid across materials, and inspection throughput must match lithography/assembly volume or the cell becomes the line bottleneck.
+
+**Governing numbers:** Governing numbers (published): Dragonfly G5 sensitivity down to 150 nm, over 3x throughput vs predecessor (vendor claim, disputed; launch release said up to 5x, also disputed); JetStep X500 250x250 mm field, sub-1.5 um L/S claimed; JetStep S3500 59.4x59.4 mm field, 2/2 um L/S with 1/1 option, substrates up to 720x600 mm on one page vs 650x650 mm on another (disputed); PrimaScan P panels to 600x600 mm; 10-K panels as large as 650x650 mm. Overlay, throughput and camera parameters not published on pages read.
+
+**Sources:** Sources: Onto Dragonfly family, Firefly G5, panel-archive (JetStep X500/S3500, StepFAST) and inspection-category pages; glass-suite release; FY2025 Form 10-K (JetStep X500/Firefly/StepFAST).
+
+**Down to the primitives (Level-3)**
+
+#### Atlas OCD — sensing and inversion primitives (Level-3)
+
+Primitives of the scatterometry tool as published; optical-design parameters are mostly not published and are not invented.
+
+- Spectroscopic ellipsometer channel: DUV 4x4 Mueller-matrix SE on Atlas V measuring polarization change vs wavelength; wavelength range/resolution not published.
+
+- Polarized reflectometer channel: DUV normal-incidence reflectometer (NIOCD) adding complementary spectral information for OCD fitting; parameters not published.
+
+- Precision stage / automation: Wafer handling and site positioning for grating targets and mapping; stage accuracy and throughput not published.
+
+- Spectral acquisition electronics: Detector readout and signal conditioning for ellipsometry/reflectometry spectra; detector type and rates not published.
+
+- Physics simulation engine: Ai Diffract forward model of grating diffraction for parameterized 3D profiles; solver method detail not published.
+
+- Regression / ML fitting: Real-time regression and model-guided machine learning inverting spectra to CD/profile; algorithm detail not published.
+
+- Model-less excursion detector: SpectraProbe fast fitting for in-line excursion detection/control without full model; thresholds not published.
+
+- Fleet recipe/spectrum servers: RDS/Nexus recipe distribution, spectrum management and fleet matching; server architecture beyond AiGen X commercial chips not published.
+
+Note: channel architecture and software components are vendor-published; optical/electronic parameters are not published and are not invented here.
+
+#### Inspection-lithography cell — imaging, stage and correction primitives (Level-3)
+
+Primitives of the Dragonfly/Firefly/JetStep cell as published; camera, illumination and stage parameters are not published.
+
+- Line-scan imaging channels: Dragonfly G5 high-speed line-scan 2D imaging with custom objectives; pixel size/line rate not published.
+
+- Multi-mode illumination: Brightfield/darkfield/multi-angle, Clearfind fluorescence residue mode, high-speed IR subsurface channel; wavelengths/powers not published.
+
+- 3D metrology sensor: 3Di bump/microbump height and Firefly 2D/3D metrology; measurement principle detail and precision not published on pages read.
+
+- Panel/wafer stages: Large-panel transport, warped-substrate edge clamping, step-and-repeat positioning; accuracy/throughput not published.
+
+- Projection optics + reticle handling: JetStep mask imaging, large depth of focus, reticle management, independent x/y magnification compensation; lens NA not published.
+
+- Autofocus sensors: Real-time/on-the-fly autofocus at every exposure site compensating topography/warp; sensor type not published.
+
+- Defect classification compute: TrueADC deep-learning ADC, Discover defect/yield databases and wafer/panel maps; model architecture not published.
+
+- Feed-forward correction compute: StepFAST adaptive-shot solver turning Firefly placement fields into per-shot offsets; correction range/resolution not published on pages read.
+
+Note: modes, field sizes and software roles are vendor-published; sensor/stage parameters are not published and are not invented here.
+
+**Down to the gates (Level-4)**
+
+#### OCD tool electronics and compute — down to the gates (Level-4)
+
+Generic textbook-standard constructions for the electronic/compute primitives; Onto does not publish detector, stage-controller or server gate design, and optics are not gate-decomposed. Each item is labelled textbook-standard.
+
+- Detector readout (textbook-standard): Photodiode arrays with transimpedance amplifiers, ADC comparator banks/SAR logic, SRAM line buffers (6T cells, decoders, sense amplifiers).
+
+- Stage servo control (textbook-standard): Encoder counters (flip-flop chains), PID adder/multiplier arithmetic, PWM counter-comparators driving motor power stages.
+
+- Spectrum preprocessing (textbook-standard): FIR/FFT adder trees and multiplier-accumulators; full adder = XOR/AND/OR gates, delay lines in SRAM banks.
+
+- Model-fitting compute (textbook-standard): Commercial server CPUs/GPUs: register files, SRAM caches, floating-point multiplier/adder arrays, crossbar/NoC arbiters.
+
+- Regression accelerators (textbook-standard): Matrix multiply-accumulate arrays, activation lookup SRAM/CAM (SRAM cell + XOR match), FIFO queues with pointer counters.
+
+- Recipe/spectrum storage (textbook-standard): SRAM/Flash/DRAM banks with decoder trees and column muxes; database indexes as B-tree structures in software.
+
+- Tool control FSMs (textbook-standard): D flip-flops (two cross-coupled latch stages, about 20-28 transistors each) with NAND/NOR next-state logic; NAND2/NOR2 = 4 transistors.
+
+- Factory interface (textbook-standard): Serial transceiver logic, packet FIFOs (array + pointer counters + full/empty comparators), CRC XOR trees; protocol in software.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about Onto's unpublished electronics; optics/acoustics are not gate-decomposed.
+
+#### Inspection/lithography electronics — down to the gates (Level-4)
+
+Generic textbook-standard constructions; Onto publishes no camera, illumination-driver, stage or stepper-controller gate design, and optics/mechanics are not gate-decomposed. Each item is labelled textbook-standard.
+
+- Line-scan sensor readout (textbook-standard): Photodiode/CMOS pixel arrays, column ADCs (comparator arrays), SRAM line buffers, serializer mux trees (transmission gates, 2 transistors per leg).
+
+- Illumination drivers (textbook-standard): DAC/PWM counter-comparator pairs and current-driver stages; LED/laser devices themselves are not logic gates.
+
+- Image preprocessing (textbook-standard): Convolution adder trees, threshold comparators, histogram counters, FIFO line delays in SRAM banks.
+
+- Defect classification compute (textbook-standard): GPU/CPU multiply-accumulate arrays, SRAM weight caches, priority-encoder arbitration; model itself is software.
+
+- Stage/stepper control (textbook-standard): Encoder counters, trajectory error adders/comparators, servo PWM, interlock AND/OR/NAND trees with latch fault capture.
+
+- Autofocus loop (textbook-standard): Sensor ADC, PID arithmetic (adders/multipliers), DAC actuator drivers; full adder = two half adders = XOR/AND/OR.
+
+- Correction solver compute (textbook-standard): Floating-point adder/multiplier arrays and SRAM field maps on commercial servers; algorithm in software.
+
+- Data storage/networking (textbook-standard): DRAM/Flash banks (6T SRAM cache cells, decoders, sense amplifiers), packet FIFOs, crossbar switch arbiters.
+
+Note: all gate/transistor constructions above are textbook-standard, not facts about Onto's unpublished design; optics and mechanics are not gate-decomposed.
+
+**Key numbers**
+
+- Formed 25 Oct 2019, Nanometrics + Rudolph Technologies merger of equals (0.8042 Onto shares per Rudolph share); HQ Wilmington, Massachusetts; NYSE: ONTO (not Nasdaq)
+
+- Fiscal 2025 revenue $1,005.3 million (+2% vs $987.3M FY2024; FY2023 $815.9M), year ended 3 Jan 2026; systems/software 84%, parts 8%, services 8%; R&D $132.0 million (FY2025 10-K)
+
+- About 1,615 staff (419 R&D) at 3 Jan 2026; over 190 customers, over 25 countries; top customers 20%/15%/14% of revenue; 423 granted/licensed patents, 312 pending (10-K)
+
+- Atlas V dual channel: DUV 4x4 Mueller-matrix spectroscopic ellipsometer + DUV polarized normal-incidence reflectometer; Atlas line measures features to 2 nm class nodes per 10-K
+
+- Ai Diffract modelling + SpectraProbe model-less fitting + AiGen X compute; OCD Solutions: onboard runtime, offline modeler/clusters, RDS/Nexus fleet servers
+
+- Echo PULSE picosecond ultrasonics: 50 A to 35 um film range, up to six opaque layers (MetaPULSE/Echo), 150/200/300 mm, 0.5 mm edge exclusion mapping
+
+- Dragonfly G5: 150 nm defect sensitivity, over 3x throughput vs predecessor (vendor), line-scan 2D + multi-angle illumination + IR subsurface + 3Di microbump metrology
+
+- Firefly G5 panel inspection: Clearfind residue-on-metal / metal-on-organic detection, high-speed IR embedded defects, Discover/TrueADC integration; PrimaScan P glass panels to 600x600 mm
+
+- JetStep X500: 250x250 mm exposure field in one shot, sub-1.5 um L/S RDL claimed, CCL/FR4/composite/glass panels; JetStep S3500: 59.4x59.4 mm field, 2/2 um L/S (1/1 option)
+
+- StepFAST feed-forward adaptive-shot lithography using Firefly die-placement measurements; panels to 650x650 mm class in 10-K discussion
+
+- Semilab USA acquired Q4 2025 (FAaST/CnCV/MBIR), valued approximately $495 million at closing (release); expected approximately $120 million 2026 revenue is a forecast, disputed
+
+- Principal competitors per 10-K: KLA and Nova (OCD/film), KLA and Camtek (packaging inspection), Ushio and Canon (packaging lithography), GigaVis (panel inspection), PDF Solutions (software)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) model-based inference instruments — OCD scatterometry and PULSE acoustics recovering buried geometry/thickness by inverting physics models, with Ai Diffract adding machine-learned regression to first-principles simulation; (2) complementary sensor fusion per platform (ellipsometry plus reflectometry, visible plus IR plus Clearfind fluorescence, 2D inspection plus 3Di height) so one pass sees surface, subsurface and residue defects; (3) inspection feeding lithography — Firefly placement measurement plus StepFAST adaptive shots plus JetStep large-field exposure as one panel cell, turning die shift and panel distortion into corrected offsets; (4) integrated metrology on the process tool (IMPULSE) removing queue time from CMP feedback; (5) fleet software (Discover/TrueADC/RDS) monetising data across tools and factories. Limits and tradeoffs: Onto is mid-scale against KLA (far larger, in both OCD and packaging inspection), Nova in OCD/integrated metrology and Camtek in packaging inspection, with customer concentration (top three 49 percent of fiscal 2025 revenue), China export-control exposure (China revenue share fell from 17 to 7 percent over two years in the 10-K table), cyclical advanced-node capex, and a large Semilab integration to execute; sensitivity/throughput leadership claims are vendor assertions without independent benchmarks on the pages read. Lineage: Nanometrics OCD/film/integrated metrology and Rudolph inspection/JetStep lithography/Discover software merged 2019 into Onto Innovation; Atlas V/G6, Dragonfly G3/G5, Firefly G3/G5, JetStep X500 glass/panel suite, Ai Diffract, then Semilab FAaST/CnCV/MBIR in 2025. One-line summary: Onto Innovation is the inference layer of the fab and package line — scattering light, sound and fluorescence off buried structures and inverting models to control geometry, films, defects and die placement before yield is lost.
+
+**Honesty / disputes**
+
+Honesty and disputes: leadership/superlative claims (worldwide/leading provider, unparalleled accuracy, industry-leading NanoDiffract, revolutionary Aspect, leading sensitivity, industry's largest exposure field, best-in-class Dragonfly G5 throughput) are vendor claims, recorded disputed as market facts. Relative-performance claims (Dragonfly G5 over 3x throughput on the product page vs up to 5x in the launch release, IMPULSE V over 2X precision, Aspect up to 90 percent faster time-to-solution) are disputed vendor comparisons. Forecasts (Semilab approximately $120 million 2026 revenue, AICS market 10 percent CAGR 2023-2028, advanced-packaging growth expectations, merger-era fourth-largest/top-15 rankings) are disputed, not outcomes. The JetStep S3500 substrate size is stated as up to 720x600 mm and up to 650x650 mm on the same official archive page — disputed. Semilab valuation is approximately $495 million in the closing release; any higher total-consideration figure from later accounting is not adopted here without the note text. Onto publishes no tool prices, OCD wavelength/spot/precision/throughput specs, camera/illumination parameters, overlay values, stage accuracies, fitting/classification algorithm detail, customer-by-customer placements or gate-level design on the pages read; those are unverifiable and not invented. Generic Level-4 gate constructions are textbook-standard, labelled as such, never tool facts. Optics, acoustics and mechanics are not gate-decomposed, said plainly. Distinct from KLA/Camtek entries: Onto is the Nanometrics+Rudolph process-control platform (OCD/PULSE/Dragonfly/Firefly/JetStep/Discover), appearing previously only as a named KLA competitor.
+
+**Fact records**
+
+108 fact records appended to fact-records.json in the same run ({'disputed': 20, 'verified': 76, 'unverifiable': 12}); verified quoted from primary Onto/SEC sources; leadership/superlatives/forecasts disputed; prices/internals unverifiable.
+
+### Camtek — Advanced-Packaging Inspection & Metrology Platform: Hawk, Eagle G5/EagleT, Golden Eagle Panel, FRT MicroProf/NanoProf, 360°Scan, Visual Layer AI (founded 1987; fiscal 2025 revenue $496.1 million)
+
+**Added: 2027-01-01**
+
+**What it is / why it matters**
+
+Camtek Ltd. (Nasdaq: CAMT; TASE: CAMT), headquartered in the Ramat Gavriel Industrial Zone, Migdal Ha'Emek, Israel, is the advanced-packaging inspection and metrology specialist incorporated in Israel in 1987 — born as a printed-circuit-board optical-inspection company inside the Priortech group, public since July 2000, and a pure-play semiconductor company since it sold its PCB inspection business in September 2017 for $32 million cash (up to $3 million more contingent). Fiscal 2025 (year ended 31 December 2025) revenue was $496.1 million, up 16 percent from $429.2 million in 2024 and $315.4 million in 2023, driven primarily by higher average selling prices as the Hawk (launched February 2025) and Eagle G5 (September 2024) systems entered the mix; gross profit was $250.3 million (50.5 percent margin), R&D $48.3 million, net income $50.7 million after $100.9 million of other expenses from repurchasing its 2026 convertible notes, with 709 employees (193 in R&D), an installed base of over 3,000 systems, one customer at 11 percent of 2025 revenue, and China the largest territory at $243.9 million of revenue. Approximately 50 percent of revenue supports AI applications, per the 2025 Form 20-F. The platform has three product families — Eagle, Hawk and MicroProf, all other models phased out — plus panel and software layers. First, Hawk: the new high-end platform for chiplets, HBM and hybrid bonding, supporting detection of 150 nm defects and measurement of 500 million micro-bumps at pitches under 12 micrometres in the 20-F (the product page claims down to 0.1 micrometre sensitivity, more than 500M bumps, CTS Gen 9 sub-10-micrometre pitch / sub-5-micrometre bump CD, IR Gen2 optics and EDC real-time machine-learning detection). Second, Eagle: Eagle G5 with Clear-Sight Technology (CSI) for multi-layer RDL down to 1.4 micrometre line/space at twice the throughput, EagleT-i high-volume 2D inspection (sub-micron defects, 2 micrometre RDL) and EagleT-AP 2D-plus-3D inspection/metrology on one platform (bumps down to 2 micrometres, 50 million bumps per wafer claimed), all on the Genesis detection engine with CAD-based detection. Third, panel: Golden Eagle fan-out panel-level inspection/metrology for panels up to 650x650 mm. Fourth, FRT MicroProf/NanoProf multi-sensor metrology, acquired from FormFactor for $100 million cash in November 2023: MicroProf AP and NanoProf for TSV, RDL/UBM, bump, thinning, bonding, stacking, topography, warpage and compound-semiconductor steps, with Acquire Automation XT and Mark III software. Fifth, 360°Scan edge/bevel/backside module for Eagle and Hawk, and the Visual Layer visual-AI acquisition agreed April 2026 and completed by Q2 2026, feeding EDC/ADC-style defect classification.
+
+Why it matters: advanced packaging turned the interconnect into the yield limiter. A chiplet/HBM package stacks known-good dice worth orders of magnitude more than the inspection that certifies them, joined by hundreds of millions of micro-bumps at pitches under 12 micrometres or by hybrid bonds that tolerate almost no particle, void or planarity error — and every die must be inspected, 100 percent, at production throughput, because sampling cannot certify a specific die for stacking. Camtek's architecture is that certification loop as a product line: scan the whole wafer or panel optically in 2D and 3D, measure every bump/RDL/via feature that matters, classify defects against CAD and learned models, and report good dice and defected dice before assembly commits expensive material. It is a focused specialist — about half a billion dollars of 2025 revenue against KLA, Onto and Nova-scale process-control vendors — whose socket is precisely the BEOL/mid-end/back-end stretch from front-end back-end-of-line through bump inspection to post-dicing, where AI packaging volume is growing fastest.
+
+**Building blocks**
+
+- Hawk high-end inspection/metrology: Chiplets/HBM/hybrid bonding: 150 nm defects, 500M micro-bumps <12 um pitch (20-F); CTS Gen 9, IR Gen2, EDC real-time ML (product page claims 0.1 um, >500M, x2 TPT vs Eagle G5).
+
+- Eagle G5: Fifth-gen Eagle, optimized optics, Clear-Sight (CSI) multi-layer RDL to 1.4 um L/S at 2x throughput claimed; BF 0.5 um / DF 0.3 um surface defects; successive multi-mode scans in one cycle.
+
+- EagleT-i / EagleT-AP (Genesis): Genesis detection engine, LED illumination, CAD-based detection; EagleT-i 2D to 0.2 um defects / 2 um RDL; EagleT-AP 2D+3D one platform, bumps to 2 um, 50M bumps/wafer claimed.
+
+- Golden Eagle panel: Fan-out panel-level inspection/metrology to 650x650 mm, granite platform, BF 0.8 / DF 0.6 um sensitivity, per-zone detection algorithms.
+
+- FRT MicroProf / NanoProf metrology: Multi-sensor hybrid metrology (FRT, acquired 2023): TSV, bump/Cu-pillar, thinning/bonding/stacking, topography/warpage; NanoProf 300 mm, warped/thinned handling, EFEM, Acquire XT/Mark III.
+
+- 360°Scan edge/bevel/backside: Eagle/Hawk add-on: simultaneous edge/bevel backside inspection, 3 um edge / 1 um backside sensitivity claimed, centricity/trim/thickness/bonding-alignment metrology.
+
+- Detection & classification software: Genesis CAD/feature classification, per-zone algorithms, EDC ML defect-of-interest detection, AI ADC from 2026, Visual Layer visual analytics (acquired 2026).
+
+- Handling, stage & factory integration: Electro-optical head + precise movable table + embedded processing; FOUP/FOSB, robot/mapper/pre-aligner, SECS/GEM, factory-system reporting, 8-office support.
+
+**The piece that makes it special**
+
+The piece that makes it special is 100-percent known-good-die certification at interconnect scale: not sampling a wafer for process drift, but inspecting and measuring every die and, on Hawk-class tools, hundreds of millions of individual micro-bumps per wafer so a specific die can be trusted inside a chiplet/HBM stack whose other dice, interposer and assembly time dwarf the inspection cost. That forces the whole architecture — optics and illumination engineered for defect contrast on RDL, bump and bonding surfaces (Clear-Sight through multi-layer RDL, bright/dark-field, IR Gen2, special LED), triangulation-class 3D metrology fast enough to height-map bump fields rather than sample them, CAD-based Genesis detection that knows what the pattern should be, and EDC/Visual Layer machine learning to keep false calls from drowning the line as sensitivity pushes toward 150 nm and below. The lineage explains the shape: PCB optical inspection taught high-speed pattern comparison, the 2017 PCB exit focused it on semiconductors, FRT added German multi-sensor surface metrology for the process steps around packaging, and Visual Layer adds the data layer — one vendor following a die from BEOL through bumping, stacking and dicing with a common defect data model.
+
+**The architecture**
+
+The architecture is a scan-measure-classify-report loop repeated at three scales. A wafer or panel is placed on a precise movable table and scanned under an electro-optical assembly — video camera, precision optics and illumination sources — while embedded hardware processes the captured image with proprietary algorithms; detected discrepancies are logged and reported as defects per user definitions, defect images are immediately available for operator verification, and statistical reports go to the customer's factory information system (20-F system description). On top of that common chassis, each platform tunes the sensing physics to the feature: bright/dark-field and multi-magnification imaging for surface defects, Clear-Sight illumination/optics to see through multi-layer RDL stacks without false calls from buried layers, CTS triangulation-class bump metrology for height/coplanarity of up to hundreds of millions of bumps, infrared optics for subsurface/bonding inspection, multi-sensor hybrid metrology (MicroProf/NanoProf) where one sensor cannot cover TSV depth, topography, warpage and layer thickness, and 360°Scan for the edge/bevel/backside that front-side optics never see. Software is the second half of every tool: Genesis CAD-based detection compares the wafer against its intended pattern, per-zone algorithms trade sensitivity against false alarms zone by zone, successive scans in one cycle re-image at different focus/magnification/illumination, EDC machine-learning models separate defects of interest from nuisance findings in real time, and Visual Layer analytics is meant to mine the resulting visual datasets across tools. The clever ideas are 100-percent inspection and metrology at high-volume throughput rather than sampling, 2D inspection and 3D metrology fused on one platform/pass, illumination engineering (CSI, LED, IR) as defect-contrast engineering, and a product ladder — Eagle for volume, Hawk for the densest interconnects, MicroProf for process-step metrology, Golden Eagle for panels — sharing detection software across wafer and panel formats.
+
+**How work flows through it**
+
+- Load: : wafer/panel presented by FOUP/FOSB/cassette handling to a precise movable table; recipe, CAD pattern and per-zone detection settings loaded.
+
+- Scan: : electro-optical head images the surface (bright/dark-field, CSI, LED, IR as the recipe requires), successive scans at different focus/magnification/illumination in one cycle.
+
+- Measure: : 3D channel height-maps bumps/RDL/vias (CTS on Hawk, EagleT-AP metrology, MicroProf multi-sensor) — coplanarity, CD, overlay, warpage.
+
+- Classify: : Genesis CAD/feature detection and EDC ML separate defects of interest from nuisance; discrepancies logged per user definitions, defect images shown for verification.
+
+- Decide: : good-die / defected-die map and statistical reports to the factory information system before stacking, bonding or assembly commits expensive material.
+
+- Learn: : defect libraries, ADC/AI classification and Visual Layer analytics update recipes and sensitivity/false-alarm tradeoffs across the fleet.
+
+**Inside the signature blocks (Level-2)**
+
+#### Signature block 1 — Hawk: 500-million-bump inspection and metrology with EDC
+
+**Internal organisation:** Internal organisation: a new platform (not an Eagle derivative, per launch materials) combining a high-resolution 2D inspection channel (150 nm defect detection in the 20-F; 0.1 micrometre sensitivity claimed on the product page), CTS Gen 9 bump metrology (sub-10-micrometre pitch, sub-5-micrometre bump CD claimed), IR Gen2 optics for inspection/metrology (10 WPH at 1 micrometre sensitivity, defect sensitivity under 0.5 micrometre, overlay repeatability under 15 nm claimed), EDC real-time machine-learning detection, and the common Camtek chassis — electro-optical assembly, precise movable table, embedded image-processing hardware — with optional 360°Scan edge/bevel/backside module. Applications named: chiplets, HBM, hybrid bonding, plus BEOL front-end steps where the 20-F says Hawk addresses defect sizes down to 150 nm. Camtek does not publish camera pixel size/count, illumination wavelengths, objective NA, stage accuracy, absolute throughput in wafers/hour for the main channel, CTS height repeatability, or EDC model architecture on the sources read; those are not invented here.
+
+**Trace:** Present: : HBM/chiplet wafer with a dense micro-bump field (up to 500 million bumps, pitch under 12 micrometres) loaded and aligned to recipe/CAD. Inspect: : 2D channel scans the full wafer for surface defects at 150 nm-class sensitivity; IR channel checks bonding/subsurface-relevant features where the recipe calls for it. Measure: : CTS Gen 9 height-maps the bump field — height and coplanarity per bump at sub-10-micrometre pitch — rather than sampling sites. Classify: : EDC ML models score findings in real time to enhance defect-of-interest accuracy and suppress nuisance calls; defects logged with images. Certify: : known-good-die map and statistics reported to the factory system; only certified dice proceed to stacking/bonding.
+
+**Bottleneck relieved / created:** Bottleneck relieved: interconnect density outran sampling metrology — when one wafer carries hundreds of millions of bumps and one bad bump can kill a stacked package, site-sampled height checks and sampled defect inspection cannot certify dice; Hawk makes full-wafer, full-bump-field inspection/metrology the production default at claimed twice Eagle G5 throughput. Bottleneck created: data and false alarms — imaging and height-mapping at that density generates enormous image/measurement volume, so embedded processing, EDC classification accuracy, recipe/zone tuning and data handling become the constraints; sensitivity claims (150 nm in the filing vs 0.1 micrometre on the product page) also depend on defect type and conditions the vendor does not fully publish, so customers must qualify on their own stacks.
+
+**Governing numbers:** Governing numbers (published): 150 nm defect detection and 500 million micro-bumps at pitches less than 12 micrometres (20-F); product page: down to 0.1 um defect sensitivity, more than 500M bumps per wafer, x2 higher TPT compared to Eagle G5, CTS Gen 9 sub-10 um bump pitch / sub-5 um bump CD, IR Gen2 10 WPH @ 1 um sensitivity, IR defect sensitivity <0.5 um, overlay metrology repeatability <15 nm. Initial Hawk orders over $50 million announced Nov 2024 for 2025 delivery; a further $25 million IDM order (Feb 2026, $45 million total from that customer for 2026 delivery) is a press-release figure. Absolute main-channel WPH, height repeatability and false-call rates are not published in sources read.
+
+**Sources:** Sources: Camtek Form 20-F FY2025 (filed 19 Mar 2026) product table and BEOL discussion; Hawk product page camtek.com/products/hawk; Hawk orders releases Nov 2024 and Feb 2026.
+
+#### Signature block 2 — Eagle G5 with Clear-Sight Technology (CSI) for multi-layer RDL
+
+**Internal organisation:** Internal organisation: fifth-generation Eagle platform — new optimized optics and higher resolution over the Eagle family, bright-field and dark-field surface-defect channels (0.5 / 0.3 micrometre), multiple magnifications, CAD-based detection, feature-based classification, and successive scans in one cycle at different focus, magnification, illumination, sensitivity and detection engines. The signature sub-block is Clear-Sight Technology (CSI) for multi-layer RDL: illumination/optics engineered so buried RDL layers in fan-out stacks do not generate false defects while the top layer is inspected, reaching 1.4 micrometre line/space detection at twice the throughput in the 20-F's wording. Sibling EagleT-i/AP systems share the Genesis detection engine, special LED illumination and CAD detection; Golden Eagle carries the same ideas to 650x650 mm panels. Camtek does not publish CSI wavelengths/optical design, camera parameters, absolute WPH, or detection probability/false-call curves on the sources read.
+
+**Trace:** Present: : fan-out wafer with multi-layer redistribution (RDL) down to 1.4 micrometre line/space loaded; CAD pattern and zone recipes applied. Illuminate: : CSI channel images the top RDL layer while suppressing contrast from buried layers that would otherwise read as defects. Scan: : successive bright/dark-field scans at chosen magnifications/focus in one cycle cover surface defects and RDL integrity. Classify: : CAD-based Genesis detection plus feature classification separates real RDL defects (opens, shorts, residues) from pattern/nuisance variation. Report: : die-level defect map for fan-out assembly decisions; statistics to the factory system for process feedback.
+
+**Bottleneck relieved / created:** Bottleneck relieved: multi-layer fan-out RDL made conventional brightfield inspection false-call-bound — every buried trace edge looks like a defect, so sensitivity had to be sacrificed or review queues exploded; CSI restores contrast to the layer being inspected, letting 1.4 micrometre L/S run at production throughput. Bottleneck created: recipe and illumination tuning per stack — CSI performance depends on the customer's dielectric/metal stack, so qualification, zone/algorithm tuning and the sensitivity-versus-false-alarm tradeoff move to applications engineering; and as RDL shrinks below 1.4 micrometre, optical resolution and throughput trade against each other again, pushing the densest work toward Hawk-class tools.
+
+**Governing numbers:** Governing numbers (published): Eagle G5 launched September 2024; CSI enhanced detection down to 1.4 um L/S at twice the throughput (20-F; baseline for the 2x not stated there); surface-defect inspection 0.5 um bright-field / 0.3 um dark-field (product page); investor presentation claims 40% faster TPT and 25% higher detection sensitivity for Eagle G5 (vendor comparison, disputed). Initial Eagle G5 orders $20 million announced Nov 2024, mainly fan-out 2D inspection. Absolute WPH and false-call rates not published in sources read.
+
+**Sources:** Sources: Camtek Form 20-F FY2025 Eagle G5 table entry; Eagle G5 product page; Eagle G5 launch/order releases Sep-Nov 2024; Jan 2026 investor presentation (6-K exhibit).
+
+**Down to the primitives (Level-3)**
+
+#### Hawk — imaging, bump-metrology and classification primitives (Level-3)
+
+Level-3 decomposition of the Hawk signature block into circuit/system primitives. Parameters are given only where Camtek publishes them; otherwise the primitive and its role are named and parameters stated unpublished.
+
+- Electro-optical imaging channel: Camera + precision optics + illumination capturing the wafer image (20-F system anatomy); 150 nm defect detection claimed in filing, 0.1 um on product page; pixel size/NA/wavelengths not published.
+
+- CTS Gen 9 bump-height sensor: Triangulation-class 3D sensor height-mapping micro-bumps; sub-10 um pitch, sub-5 um bump CD claimed; height repeatability not published.
+
+- IR Gen2 optics channel: Infrared inspection/metrology channel; 10 WPH @ 1 um sensitivity, <0.5 um defect sensitivity, <15 nm overlay repeatability claimed.
+
+- Precision movable table / stage: Holds and scans the wafer under the optical head (20-F); accuracy, speed and encoder parameters not published.
+
+- Embedded image-processing hardware: Processes/analyses captured images with proprietary algorithms in-tool (20-F); processor/FPGA/ASIC composition not published.
+
+- EDC ML inference engine: Real-time machine-learning models enhancing defect-of-interest detection accuracy; model architecture/compute not published.
+
+- Defect-log / image FIFO and review queue: Buffers detected discrepancies and defect images for operator verification and factory reporting; depths not published.
+
+- Recipe / CAD pattern store: CAD-based detection reference and per-zone settings held in tool memory/servers; capacity not published.
+
+Note: optics, illumination and precision mechanics are physical plant, decomposed here only to their electronic control/readout primitives; unpublished parameters are stated as such, never invented.
+
+#### Eagle G5 / MicroProf — illumination, scanning and multi-sensor primitives (Level-3)
+
+Level-3 decomposition of the Eagle G5 CSI block and the FRT multi-sensor metrology it complements, in the shared primitive vocabulary.
+
+- Clear-Sight (CSI) illumination channel: Illumination/optics suppressing buried-RDL contrast for multi-layer fan-out inspection to 1.4 um L/S; wavelengths/design not published.
+
+- Bright/dark-field channels: Surface-defect imaging at 0.5 um BF / 0.3 um DF (Eagle G5); Golden Eagle panel BF 0.8 / DF 0.6 um; optics parameters not published.
+
+- Multi-magnification objective turret / zoom: Multiple magnifications for optimized sensitivity per zone/feature; magnification values not published.
+
+- Successive-scan sequencer (FSM): Runs scans in one cycle at different focus/magnification/illumination/sensitivity/detection engines; timing parameters not published.
+
+- Genesis detection engine: CAD-based pattern comparison and feature classification in embedded hardware/software; throughput in pixels/sec not published.
+
+- MicroProf multi-sensor head: Modular sensors for TSV depth, bump/Cu-pillar, topography, warpage, layer thickness (hybrid metrology); per-sensor parameters not published in sources read.
+
+- NanoProf handling/EFEM primitives: Robot handler, dual load ports, wafer mapper, pre-aligner, ISO Class 3 EFEM, ionizer, vibration damping; 300 mm, warped/thinned handling.
+
+- 360°Scan edge/backside sensor: Edge/bevel/backside imaging module; 3 um edge/bevel, 1 um backside sensitivity claimed; sensor parameters not published.
+
+Note: panel granite platform, vibration damping and thermal plant are mechanics, not circuit primitives; they are named for completeness and not decomposed further here.
+
+**Down to the gates (Level-4)**
+
+#### Hawk electronics and compute — down to the gates (Level-4)
+
+Level-4: each Level-3 primitive broken into gate-level structure, labelled textbook-standard where generic. Camtek does not publish its board/ASIC design; nothing here is a claim about Camtek's specific silicon. Optics/mechanics/thermal plant are not gate-decomposed.
+
+- Detector readout (textbook-standard): Photodiode/CMOS pixel arrays: per-pixel source follower + row-select transistor, column ADCs (comparator banks/SAR logic), SRAM line buffers (6T cells, row decoders, column muxes, sense amplifiers).
+
+- Image-processing datapath (textbook-standard): Pipelined FIR/convolution adder trees, multiplier arrays (full adders = XOR/AND/OR), barrel shifters for normalization, comparators for thresholding, line FIFOs (SRAM + pointer counters + full/empty comparators).
+
+- EDC ML inference (textbook-standard): MAC arrays of multipliers + adder trees feeding activation LUTs/comparators, weight SRAM banks, activation FIFOs, control FSMs sequencing layers; quantization/sparsity choices are design-specific and unpublished for Camtek.
+
+- Stage motion control (textbook-standard): Encoder counters (DFF chains), PID arithmetic (adders/multipliers), PWM generators (counters + comparators), synchronizers between encoder and control clock domains.
+
+- Defect-log FIFO (textbook-standard): Dual-port SRAM/register array with write/read pointer counters (binary/Gray), full/empty comparators, priority encoder arbitrating log vs review readout.
+
+- Recipe/CAD store (textbook-standard): SRAM/DRAM banks (6T cells or 1T1C), address decoders (NAND/NOR trees), ECC checkers (XOR trees), muxed read ports feeding the detection engine.
+
+- Illumination drivers (textbook-standard): Current-source DACs (resistor/current-mirror ladders switched by transmission gates), PWM dimming counters/comparators, interlock FSMs.
+
+- Factory interface (textbook-standard): SECS/GEM host link controllers: UART/Ethernet MAC FSMs, CRC LFSR (XOR feedback), packet FIFOs, credit/flow counters.
+
+Transistor floor (textbook-standard): NAND2 = 4 transistors, transmission-gate mux leg = 2, D flip-flop = two cross-coupled latch stages (~20-28 transistors standard-cell), 6T SRAM cell, full adder from two half adders. Generic construction only.
+
+#### Eagle/MicroProf electronics — down to the gates (Level-4)
+
+Level-4 gate decomposition for the Eagle G5/MicroProf primitives, textbook-standard labelled; Camtek/FRT board-level design is not published. Illumination optics, granite/mechanics and vibration plant are not gate-decomposed.
+
+- CSI/BF/DF channel readout (textbook-standard): Multi-channel detector readout as Hawk: pixel source followers, column ADC comparators, channel muxes (transmission-gate trees) selecting illumination mode per scan.
+
+- Scan sequencer FSM (textbook-standard): State registers (DFFs), next-state NAND/NOR logic, focus/magnification/illumination setting registers, counter-based exposure timing, synchronizers to stage encoders.
+
+- Genesis pattern-compare (textbook-standard): CAD reference SRAM, alignment shift registers/barrel shifters, XOR difference trees, threshold comparators, defect-coordinate FIFOs with pointer counters.
+
+- Zone-algorithm registers (textbook-standard): Per-zone parameter register files (DFF arrays with write decoders and read muxes), zone-address comparators decoding scan position to parameter set.
+
+- Multi-sensor fusion (textbook-standard): Per-sensor ADC front ends, timestamp counters, alignment FIFOs, weighted-sum adder trees/multipliers combining sensor channels into hybrid measurements.
+
+- Handling robot control (textbook-standard): Motor-driver PWM (counters/comparators), encoder counters, safety interlock FSMs, mapper/pre-aligner sensor comparators and priority encoders.
+
+- Acquire/Mark III compute (textbook-standard): General-purpose CPU/GPU-class processors: register files, caches (6T SRAM + tag CAM comparators), ALU adder trees, branch-predictor tables — generic, not Camtek-specific.
+
+- Power/thermal control (textbook-standard): Voltage-regulator control loops, temperature-sensor ADCs, fan/heater PWM counters, watchdog timers (counters + comparators), power-sequencing FSMs.
+
+Same transistor floor as the Hawk block: gates reduce to NAND/NOR, latches/flip-flops, 6T SRAM and CAM cells, full adders — textbook-standard constructions, not Camtek chip facts.
+
+**Key numbers**
+
+- Incorporated in Israel in 1987; HQ Ramat Gavriel Industrial Zone, Migdal Ha'Emek; public since July 2000; Nasdaq + TASE: CAMT; Priortech 20.66% and Chroma 16.79% (5 Mar 2026, 20-F)
+
+- Fiscal 2025 revenue $496.1 million (+16% vs $429.2M 2024; $315.4M 2023), year ended 31 Dec 2025; gross profit $250.3M / 50.5% margin; R&D $48.3M (9.7%); net income $50.7M after $100.9M convertible-note repurchase expense (20-F)
+
+- 709 employees at 31 Dec 2025 (193 R&D: 163 Israel, 30 Germany; 315 marketing/support); installed base over 3,000 systems; one customer 11% of 2025 revenue; China $243.9M, Asia Pacific $169.0M, Korea $36.9M, US $28.8M, Europe $17.4M (20-F)
+
+- Approximately 50% of revenues from products supporting AI applications (20-F risk factor); Q3 2026 revenue $161.3M actual; Q4 2026 ~$180M, FY2026 ~$595M and 2027 over $800M are guidance/outlook, disputed as forecasts
+
+- Hawk (launched Feb 2025): 150 nm defect detection, 500 million micro-bumps at pitches <12 um (20-F); product page claims 0.1 um sensitivity, >500M bumps, x2 TPT vs Eagle G5, CTS Gen 9 sub-10 um pitch / sub-5 um bump CD, IR Gen2 10 WPH @ 1 um, overlay repeatability <15 nm, EDC real-time ML
+
+- Eagle G5 (launched Sep 2024): Clear-Sight Technology (CSI) multi-layer RDL to 1.4 um L/S at twice the throughput (20-F/vendor); surface defects 0.5 um bright-field / 0.3 um dark-field; Multi-RDL, FOWLP, 2.5D, CIS
+
+- EagleT-i: 0.2 um surface-defect detection, 2 um RDL, Genesis engine, CAD-based detection, warped-wafer/panel handling; EagleT-AP: 2D+3D one platform, bumps down to 2 um, 50 million bumps/wafer claimed, all bump types incl. Cu pillars/micro-bumps/solder/gold
+
+- Golden Eagle: fan-out panel-level inspection/metrology, panels up to 650x650 mm, granite platform, BF 0.8 um / DF 0.6 um sensitivity, per-zone algorithms
+
+- FRT acquired from FormFactor for $100 million cash, closed 1 Nov 2023; MicroProf AP multi-sensor TSV/bump/thinning/bonding/stacking metrology; NanoProf to 300 mm, warped/bonded/tape/TAIKO/thinned/fan-out, ISO Class 3 EFEM, SECS/GEM
+
+- 360°Scan module for Eagle/Hawk: edge/bevel sensitivity 3 um, backside 1 um claimed; edge width, centricity, trim width, edge thickness, bonding alignment
+
+- PCB business sold Sep 2017 for $32M cash + up to $3M contingent (pure-play semiconductor since); Visual Layer visual-AI acquisition agreed Apr 2026, completed by Q2 2026, terms undisclosed; AI inspection/ADC offered during 2026 per 20-F
+
+- Manufacturing Israel (Migdal Ha'Emek) + Germany (Bergisch Gladbach, FRT); final integration 6-12 weeks; 8 offices; 12-month warranty; cash/deposits/marketable securities ~$851.1M at 31 Dec 2025 (20-F)
+
+**Signature ideas, limits, lineage**
+
+Signature ideas: (1) 100-percent known-good-die certification — full-wafer 2D inspection plus full-field 3D bump metrology (500 million bumps) instead of sampling, matched to chiplet/HBM economics; (2) illumination as contrast engineering — Clear-Sight through multi-layer RDL, bright/dark-field, special LED and IR Gen2 channels chosen per defect physics, with successive multi-mode scans in one cycle; (3) CAD-based Genesis detection plus EDC/Visual Layer machine learning to hold sensitivity near 150 nm without false-call collapse; (4) a format ladder sharing detection software — Eagle volume, Hawk densest interconnects, Golden Eagle panels, MicroProf process-step metrology, 360°Scan for the surfaces front optics miss. Limits & tradeoffs: a focused specialist against KLA/Onto/Nova-scale competitors with greater resources (20-F risk factor); revenue concentrated in Asia Pacific with China the largest territory ($243.9M of $496.1M in 2025) and ~50 percent AI-linked, so AI capex, export controls and regional instability transmit directly; single/limited-source suppliers for essential components; final integration 6-12 weeks caps surge response; shekel-denominated costs against dollar revenue; controlling shareholders Priortech/Chroma with joint voting control; sensitivity/throughput claims are vendor-condition-dependent and not independently benchmarked in sources read. Lineage: PCB AOI inside Priortech (1987) -> semiconductor inspection (Inspectec-era expansion; Falcon/Condor/Gannet lines) -> Eagle family -> PCB exit 2017 pure-play -> Chroma co-control 2019 -> FRT multi-sensor metrology 2023 -> Eagle G5 (2024) and Hawk (2025) for AI advanced packaging -> Visual Layer visual AI (2026). One-line summary: Camtek is the known-good-die certifier for the chiplet/HBM era — scan every die, measure every bump, classify every defect, before stacking makes mistakes expensive.
+
+**Honesty / disputes**
+
+Honesty and disputes: leadership/superlative claims (leading manufacturer, market leader in advanced packaging, unmatched speed/efficiency, fastest/most accurate, groundbreaking Hawk, state-of-the-art) are vendor claims, recorded disputed as market facts. Sensitivity figures differ by source and are not silently merged: Hawk 150 nm defect detection in the FY2025 20-F vs down to 0.1 um on the Hawk product page; 500 million micro-bumps (20-F) vs more than 500M (product page); Eagle G5 twice-the-throughput CSI wording (20-F) vs 40% faster TPT / 25% higher sensitivity (investor presentation) vs 2X Higher Throughput (product page) — baselines/conditions unpublished. Forecasts are disputed, not facts: Q4 2026 ~$180M, FY2026 ~$595M, 2027 over $800M outlook, H2-2026 growth and AI-demand durability. Corrections applied: Camtek is Nasdaq+TASE (not NYSE); FRT was bought FROM FormFactor (FormFactor is a separate backlog company, not acquired by Camtek as a whole); Makyoh/Sirius are not Camtek products in primary sources read — no such claim is made; PCB/substrate inspection was divested in 2017, not a current line; Visual Layer terms undisclosed and completion evidenced by Q2 2026 release highlight, exact closing date/price unverifiable. Unverifiable: tool prices, camera/optics/stage parameters, CTS height repeatability, EDC/Genesis algorithm detail, named-customer placements, market share, FY2026 full-year outcome, gate-level design.
+
+**Fact records**
+
+118 fact records appended to fact-records.json in the same run ({'verified': 89, 'disputed': 17, 'unverifiable': 12}); verified quoted from primary Camtek/SEC sources; leadership/superlatives/forecasts disputed; prices/internals unverifiable.
+
+---
+
+## FormFactor — Wafer Probe Platform: MEMS Probe Cards (SmartMatrix/Apollo/Altius/Pyramid), Cascade Probe Stations, TRITON Silicon-Photonics Test Cell, Thermal/Cryogenic Systems (founded 1993; fiscal 2025 revenue $785.0 million)
+
+Added: 2027-01-01. Category: SoC Platform. Year: 2026.
+
+**What it is / why it matters**
+
+FormFactor, Inc. (Nasdaq: FORM), headquartered at 7005 Southfront Road, Livermore, California, founded in 1993 with its first product in 1995, is the wafer-probe specialist: it makes the custom interface that touches every pad, bump and pillar on a wafer so a tester can decide which dice are good before packaging. Fiscal 2025 (year ended 27 December 2025) revenue was a record $785.0 million, up 2.8 percent from $763.6 million in fiscal 2024, with net income $54.4 million (down from $69.6 million, largely because a fiscal 2024 gain on sale of its China operations did not repeat) and 2,153 regular full-time employees (422 in R&D). It reports two segments: Probe Cards (probe cards plus analytical probes, about four-fifths of revenue) and Systems (probe stations, thermal systems and cryogenic systems). The platform has five layers. First, production MEMS probe cards, customised per customer chip layout: Matrix/PH-Series/SmartMatrix for DRAM and HBM, TouchMatrix for flash, Apollo/Altius/Katana/Kepler/TrueScale for foundry and logic, Pyramid RF membrane cards probing beyond 80 GHz, Hikari for CMOS image sensors, and Takumi for parametric test; present technology enables over 150,000 contact elements at spacings as small as 40 microns over a full 300 mm wafer, surviving hundreds of thousands to millions of compression cycles through oxidised surfaces. Second, analytical probes: over 50 models (Infinity/InfinityXT, waveguide probes to 500 GHz claimed) for characterisation and modelling. Third, Cascade probe stations (SUMMIT200, CM300xi/ULN/SiPh) with Contact Intelligence, Velox control and WinCal RF calibration, testing from near absolute zero to hundreds of degrees. Fourth, TRITON, the silicon-photonics production test cell built with Advantest and Tokyo Electron, plus Pharos optical probes and the December 2025 Keystone Photonics acquisition for edge-coupled optical probing. Fifth, thermal chucks and cryogenic systems including dilution-refrigerator cryostats for quantum and superconducting work. History that shapes it: Cascade Microtech acquired 24 June 2016 (about $352 million equity value at announcement); FRT Metrology bought in 2019 for $24.4 million and sold to Camtek in November 2023 for $100 million cash; a Farmers Branch, Texas factory bought June 2025 for probe-card capacity from late fiscal 2026; and in October 2026 a Teradyne strategic collaboration with a $300 million equity investment agreed, subject to closing conditions. Q3 fiscal 2026 revenue was $280.5 million (secondary reporting of company results), a fourth consecutive record quarter driven by HBM/DRAM, foundry-logic and TRITON photonics demand.
+
+Why it matters: wafer sort is where yield becomes money. Every die that will be stacked into an HBM cube, bonded beside a GPU, or co-packaged with photonics must be certified good before assembly, and the only way to ask it questions is through tens or hundreds of thousands of simultaneous, low-impedance, non-damaging contacts at pitches down to 40 microns, at speed (HBM interfaces, >80 GHz RF), over temperature (-60 to +300 C class, cryogenic for quantum), millions of times without wearing out. FormFactor's probe card is that interface, custom-designed for each chip layout; its stations are where new processes are characterised before they reach production; and TRITON extends the same problem to optical coupling, where alignment tolerance is sub-micron and a bad photonic die poisons a co-packaged assembly. As AI infrastructure raises die value, stack height and interface speed together, the probe interface — long treated as a consumable — becomes a yield-limiting architecture in its own right, which is why both ATE leaders (Advantest in TRITON, Teradyne with a $300 million investment agreed in 2026) now partner with the probe specialist rather than treating it as a vendor.
+
+**Building blocks**
+
+Eight building blocks recur across the platform. (1) MEMS contact elements — resilient composite springs a few microns in characteristic length, photolithographically placed, delivering a controlled force range on pads/bumps/pillars/TSVs and scrubbing through oxide for low-impedance contact over millions of touchdowns. (2) Probe-card interconnect — the custom space-transformer: ceramic/organic substrates and complex PCBs fanning 40-micron-pitch contacts out to the tester interface, with automated routing and trace-length adjustment, bypass capacitors at the membrane, guarded traces and controlled-impedance lines (Pyramid RF beyond 80 GHz). (3) Application card families — SmartMatrix/PH/Matrix (DRAM/HBM full-wafer parallelism), TouchMatrix (flash), Apollo (fine-pitch flip-chip, high current), Altius (very-large-I/O micro-bumps), Kepler (vertical, automotive/industrial), TrueScale (wire-bond SoC), Hikari (image-sensor light uniformity), Takumi (parametric, narrow scribe lines). (4) Analytical probes and calibration — 50+ Infinity/waveguide probe models, impedance-standard substrates, WinCal calibration (SOLT/LRRM/mTRL) synchronised with Velox station control. (5) Cascade probe stations — SUMMIT200 (200 mm) and CM300xi (300 mm) semi/fully-automated stations: precision XY/Z stages, microscope bridge, MicroChamber/TopHat shielded thermal enclosure, Contact Intelligence alignment and drift correction, Autonomous DC/RF/SiPh assistants. (6) TRITON photonics test cell — nine-axis nano-precision optical alignment, edge plus surface coupling in one system, Pharos/Keystone optical probes and fibre-array units, MF80/MF130 high-density cards, Advantest V93000 integration, SECS/GEM and overhead-transport fab automation, coupled-power repeatability within 0.3 dB claimed. (7) Thermal and cryogenic plant — thermal chucks and systems (full range -60 to +300 C class), cryogenic probe stations (PLC50/PMC200/PAC200 families, LHe/LN2/cryogen-free) and dilution-refrigerator cryostats near absolute zero for quantum/superconducting devices. (8) Design/manufacturing/service system — proprietary probe-card design tools, cleanrooms to ISO Class 5, Livermore/Beaverton/Yokohama production plus Farmers Branch ramp, applications engineering and worldwide repair; each card is a customer-specific design, so the factory is part of the architecture. The special pieces are (1)+(2): a hundred-thousand-spring MEMS contact array that is simultaneously a mechanical spring system, an RF transmission-line system and a thermal-expansion-matched metrology instrument — and, increasingly, (6), the same alignment discipline extended from electrons to photons.
+
+- MEMS contact elements: Composite springs, few-micron characteristic length, controlled force on pad/bump/pillar/TSV, scrub through oxide, millions of touchdowns; >150,000 contacts at 40 um spacing claimed.
+- Probe-card interconnect / space transformer: Ceramic/organic substrates + complex PCBs fan fine-pitch contacts to tester; automated routing/trace-length tuning, guarded traces, bypass caps at membrane, controlled impedance to >80 GHz (Pyramid).
+- Application card families: SmartMatrix/PH/Matrix DRAM-HBM, TouchMatrix flash, Apollo/Altius/Katana/Kepler/TrueScale logic, Pyramid RF, Hikari CIS, Takumi parametric — one contact technology, many parallelism/pitch/current points.
+- Analytical probes + calibration: 50+ Infinity/waveguide models (to 500 GHz claimed), impedance-standard substrates, WinCal SOLT/LRRM/mTRL calibration synchronised with Velox control.
+- Cascade probe stations: SUMMIT200/CM300xi precision stages, microscope bridge, MicroChamber/TopHat shielded thermal enclosure, Contact Intelligence, Autonomous DC/RF/SiPh assistants.
+- TRITON photonics test cell: Nine-axis optical alignment, edge+surface coupling, Pharos/Keystone optical probes + FAUs, MF80/MF130 cards, Advantest V93000, SECS/GEM/OHT; <0.3 dB repeatability claimed.
+- Thermal / cryogenic plant: Thermal chucks/systems -60 to +300 C class; cryogenic stations LHe/LN2/cryogen-free; dilution-refrigerator cryostats near absolute zero for quantum/superconducting.
+- Design-to-order manufacturing + service: Proprietary design tools, ISO Class 5 cleanrooms, Livermore/Beaverton/Yokohama + Farmers Branch ramp, applications engineering, worldwide repair — the factory is part of the architecture.
+
+Special: The piece that makes it special is the MEMS contact array as a triple-function instrument: mechanically, over 150,000 composite springs must each deliver a controlled force, scrub through oxide, and survive millions of compressions without damaging pads or bumps; electrically, the same structure is an RF interconnect that must hold impedance, isolation and power integrity from a 40-micron-pitch contact to the tester at HBM speeds or beyond 80 GHz; thermally, it must stay registered to the wafer while both expand across automotive or cryogenic ranges. No single discipline owns it — spring metallurgy, photolithographic placement, substrate fan-out routing, bypass-capacitor placement and cleaning chemistry all trade against each other on every touchdown. TRITON is the same idea rotated ninety degrees: alignment discipline applied to photons, where coupled power replaces contact resistance as the quantity that must be made, held and repeated within 0.3 dB claimed, in a fab rather than a lab.
+
+Flow: Design: customer wafer/chip layout + electrical requirements turned into a custom card by proprietary routing/trace-length tools on a standard architecture. Touchdown: prober/station aligns wafer; MEMS array compresses onto pads/bumps/pillars, scrubbing oxide for low-impedance contact at controlled force. Test: tester drives at-speed functional/parametric/RF tests through controlled-impedance fan-out, in parallel across dice; TRITON adds synchronised optical coupling maximisation. Hold: Contact Intelligence / thermal-expansion matching keeps registration over temperature and drift; cleaning cycles restore contact resistance. Decide: pass/fail binning per die; only known-good dice proceed to stacking, packaging or co-packaged optics assembly. Learn: contact, yield and cleaning data feed applications engineering and next card revision; lab characterisation (Cascade/WinCal) feeds production test limits.
+
+**Inside the signature blocks (Level-2)**
+
+Signature block 1 — MEMS production probe card: 150,000-spring contact array and space-transformer interconnect
+Internal organisation: a customer-specific stack. At the wafer face, photolithographically placed MEMS contact elements (composite, few-micron characteristic length; MicroSpring-class springs in parametric cards, membrane Pyramid tips in RF cards) form the contact array matched to the chip layout. Behind them, an interposer/substrate system (ceramic and organic substrates, complex multilayer PCBs sourced from suppliers) fans the fine-pitch array out to the tester interface, with automated routing and trace-length adjustment holding timing skew, guarded traces holding leakage (Pyramid parametric leakage 1-5 fA/V claimed in datasheets), ground/power planes with bypass capacitors placed at the membrane for resonance-free supplies, and controlled-impedance transmission lines (50 ohm nominal on RF Pyramid) to the probe tips. A stiffener/mechanical frame holds planarity so force is shared evenly across the array, and materials are chosen for thermal-expansion match to silicon so registration survives temperature. Manufacturing is part of the block: wire bonding, photolithography, plating/metallurgy, deposition and pick-and-place in cleanrooms to ISO Class 5.
+Trace: One touchdown: the prober aligns the wafer to the card (touchdown accuracy is a named competitive factor), raises it into overtravel, and every spring compresses and scrubs a few microns across its pad/bump, breaking oxide to reach low contact resistance (Pyramid datasheet class: 0.1-0.2 ohm on Al pads, far lower on Au). The tester then runs parallel at-speed tests — for HBM, full-interface-speed patterns into stacked DRAM; for RF, >80 GHz signals through membrane lines — while bypass capacitors at the membrane absorb current transients. The wafer retracts, steps to the next site, and repeats; after a programmed number of touchdowns a cleaning cycle restores tip condition. Over a card life this repeats hundreds of thousands to millions of times.
+Bottleneck relieved: known-good-die certification at interconnect scale — without massive parallelism, wafer sort of HBM/logic would take prohibitively long, and without at-speed fidelity it would pass dice that fail in the stack. New bottleneck created: the card itself — contact resistance drift, tip wear, cleaning frequency, planarity/force sharing across 150,000 springs, and signal integrity of the fan-out now limit test throughput and false-fail rate; each new chip layout needs a new custom card, so design/manufacturing lead time and capacity (hence Farmers Branch) gate customer ramps.
+Governing numbers (published): over 150,000 contact elements, spacings as small as 40 microns, geometries to full 300 mm wafer; mmWave testing exceeding 80 GHz; hundreds of thousands to millions of compression cycles (all FY2025 10-K). Pyramid RF datasheet class: minimum peripheral pitch 50-67 um by series, tip alignment +/-10 um, temperature -50 to 125 C, contact resistance 0.1-0.2 ohm Al / 0.005-0.010 ohm Au / 0.3-0.5 ohm solder, max current 1 A/tip Au, 200 mA Al/Cu/solder. Takumi parametric probing -40 to 150 C claimed. Card prices, force-per-tip for production MEMS arrays, and cleaning intervals are not published in sources read.
+Sources: FormFactor FY2025 Form 10-K (filed 20 Feb 2026) Business/Manufacturing/Competition; probe-cards product page; Pyramid RF and PDC50 datasheets; Takumi parametric page.
+
+Signature block 2 — TRITON silicon-photonics test cell with Cascade station heritage
+Internal organisation: a production test cell, not a lab station. A fully automated wafer handler (overhead-transport ready, SECS/GEM factory automation, semi-automated card changer) presents wafers single-sided; a high-density electrical probe card (MF80/MF130) lands power/control/high-speed electrical contacts while a nine-axis nano-precision optical stage aligns fibre-array units and Pharos/Keystone optical probes to grating (surface) or edge couplers in the same system; an Advantest V93000 tester runs synchronised electrical-optical co-measurement; SiPh Tools and TritonConnect software manage calibration, optical scanning, alignment and binning. It inherits Cascade station DNA — SUMMIT200-SiPh and CM300xi-SiPh R&D platforms, Contact Intelligence alignment/drift correction, Velox/WinCal calibration discipline — re-engineered for fab throughput with Advantest and Tokyo Electron.
+Trace: One photonic die: wafer loaded and mapped; electrical card touchdowns; optical stage coarse-aligns to the coupler, then nano-scans to maximise coupled power, locking alignment; tester sweeps wavelength/power/bias while recording optical response through the aligned fibre path and electrical response through the card, in one flow; alignment is re-checked/recovered between sites to hold coupled-power repeatability within 0.3 dB claimed over hundreds of tests; results bin the die before it is committed to a co-packaged optics assembly.
+Bottleneck relieved: silicon-photonics test was a lab craft — manual fibre alignment, separate electrical and optical setups, no fab automation — which cannot scale to co-packaged optics volumes. New bottleneck created: optical alignment time and repeatability per die now set throughput; edge-coupler facet quality, fibre-array wear/contamination, and calibration stability over temperature become the yield limiters, and the cell must hold sub-micron optical registration in a production environment rather than on an optical bench.
+Governing numbers (published): nine-axis nano-precision alignment; coupled-power repeatability within 0.3 dB, matching CM300-SiPh performance with <0.3 dB variation over hundreds of tests claimed; edge plus surface coupling in one system; MF80/MF130 card support; Advantest V93000 integration; SECS/GEM and OHT support (TRITON product/blog pages). Throughput (wafers/hour), alignment time per die, insertion-loss absolute values and system price are not published in sources read. Keystone Photonics acquired December 2025 for optical probing; terms undisclosed.
+Sources: TRITON product page and 2025/2026 blog posts; Pharos probe page; Keystone Photonics acquisition release 15 Dec 2025; FY2025 10-K co-packaged-optics discussion.
+
+**Down to the primitives (Level-3)**
+
+MEMS probe card — contact, interconnect and control primitives (Level-3)
+Level-3 decomposition of the production probe-card signature block into circuit/system primitives. Parameters are given only where FormFactor publishes them; otherwise the primitive and its role are named and parameters stated unpublished.
+- MEMS spring contact array: Composite springs landing on pads/bumps/pillars; >150,000 elements at 40 um spacing claimed (10-K); force per tip for production arrays not published.
+- Space-transformer fan-out: Ceramic/organic substrates + multilayer PCB routing fine pitch to tester pitch; automated routing/trace-length adjustment; layer counts unpublished.
+- Controlled-impedance transmission lines: Membrane/PCB lines carrying RF/high-speed signals to tips; 50 ohm nominal on Pyramid RF, >80 GHz probing claimed; loss budgets unpublished.
+- Guarded DC traces: Guard rings/traces holding leakage for parametric measurement; 1-5 fA/V leakage claimed on Pyramid parametric datasheet.
+- Local bypass capacitance: SMT capacitors at the membrane (01005-0805 classes on datasheets) for resonance-free power delivery to the DUT array.
+- Planarity / force-sharing frame: Stiffener and alignment mechanics sharing compression force evenly; tip alignment +/-10 um on Pyramid datasheets; production planarity specs unpublished.
+- Thermal-expansion matching: Card materials matched to wafer expansion so contacts stay registered cold-to-hot; same card for low/high temperature test (10-K).
+- Cleaning / contact-restoration cycle: Programmed cleaning restoring contact resistance between touchdown groups; frequency is a named competitive factor; intervals unpublished.
+
+TRITON / Cascade station — alignment, measurement and automation primitives (Level-3)
+Level-3 decomposition of the TRITON/Cascade signature block. Parameters only where published; optics/mechanics named with role, unpublished parameters stated.
+- Precision XY/Z stages: Wafer positioning under probes; CM300xi-class stage resolution 0.2 um, repeatability <=1 um in datasheets; TRITON stage specs unpublished.
+- Nine-axis optical alignment stage: Nano-precision fibre-to-coupler alignment maximising coupled power; <0.3 dB repeatability claimed; axis ranges/resolutions unpublished.
+- Optical probe / fibre-array unit: Pharos/Keystone edge/surface couplers delivering light to/from the die; insertion loss and channel counts unpublished in sources read.
+- High-density electrical probe card: MF80/MF130 cards landing electrical contacts synchronised with optical measurement; contact counts unpublished.
+- Shielded thermal enclosure: MicroChamber/TopHat EMI/light/frost shielding over temperature; station thermal range -60 to +300 C class; TRITON thermal range unpublished.
+- Contact Intelligence controller: Alignment sensing, drift correction and recalibration holding probe-to-pad contact unattended over temperature (Cascade stations).
+- Calibration error-model engine: WinCal SOLT/LRRM/mTRL de-embedding of cable/probe errors, synchronised with Velox control; model orders published in WinCal materials.
+- Factory automation interface: SECS/GEM, overhead transport, card changer, automated binning/data tracking for fab integration (TRITON).
+
+**Down to the gates (Level-4)**
+
+Probe-card electronics and tester interface — down to the gates (Level-4)
+Level-4: each Level-3 primitive broken into gate-level structure, labelled textbook-standard where generic. FormFactor does not publish board/ASIC design for its cards/stations; nothing here is a claim about FormFactor specific silicon. MEMS springs, optics and thermal plant are not gate-decomposed.
+- Tester driver/receiver interface (textbook-standard): Per-pin drivers: CMOS push-pull output stages (PMOS pull-up/NMOS pull-down), comparators (differential pairs + latch), timing generators (delay lines of inverter/NAND chains, counters).
+- Signal-integrity structures (textbook-standard): Transmission lines are distributed L/C, not gates; terminations are resistor networks; equalisation where present is FIR adder trees of multipliers and pipeline registers.
+- Bypass / power network (textbook-standard): Capacitor arrays (MOS/MIM caps) plus low-inductance planes; on-die regulators where present are error-amplifier + pass-transistor loops.
+- Alignment sensing (textbook-standard): Camera pixels: photodiode + source follower + row-select transistor, column ADCs (comparator/SAR logic), SRAM line buffers (6T cells, decoders, sense amplifiers).
+- Motion control (textbook-standard): Stepper/servo drivers: PWM counters, H-bridge MOSFET stages, encoder counters, PID arithmetic in adder/multiplier datapaths, FSM sequencers.
+- Calibration computation (textbook-standard): Matrix/error-model arithmetic: floating-point multiplier arrays, adder trees, SRAM/register-file operand storage, pipeline registers.
+- Automation controller (textbook-standard): Embedded CPU/SoC: ALU full adders (XOR/AND/OR), register files, cache SRAM banks, FIFO queues to factory network, FSM protocol controllers.
+- Safety interlocks (textbook-standard): Comparator thresholds, priority encoders, latch/flip-flop state (cross-coupled NAND/NOR latch pairs), synchronisers on async sensors.
+
+Station/TRITON control electronics — down to the gates (Level-4)
+Level-4 for the station/TRITON control path, textbook-standard labelled. FormFactor publishes no controller ASIC/board design; optics, cryogenics and mechanics are not gate-decomposed.
+- Stage servo loop (textbook-standard): Encoder counters, PID multiplier/adder datapath, PWM generation, H-bridge power stages, pipeline registers between sense and drive.
+- Optical alignment search (textbook-standard): Photodetector readout (transimpedance amplifier + ADC comparator banks), peak-search FSM, gradient arithmetic in adder trees.
+- Thermal control (textbook-standard): Sensor ADCs, PID controllers, heater/chiller PWM drivers, comparator limit checks, watchdog counters/FSMs.
+- Cryogenic instrumentation (textbook-standard): Low-noise amplifiers, lock-in detection (mixer = multiplier + low-pass adder/filter), ADCs, SRAM buffering; dilution plant itself is physics, not gates.
+- Wafer handling automation (textbook-standard): Robot motion controllers, presence-sensor synchronisers, FIFO command queues, interlock FSMs, SECS/GEM network interface logic.
+- Vision alignment (textbook-standard): CMOS imager readout as above, convolution/FIR pattern matching, CAM-like template compare where implemented, priority encoders for peak pick.
+- Data/binning pipeline (textbook-standard): Result FIFOs, SRAM wafer-map storage (6T cells), comparator binning logic, counters per bin, DMA queues to host.
+- Clock/power distribution (textbook-standard): PLL (phase detector = XOR/charge pump, VCO, divider counters), clock buffers (inverter chains), power-gating header/footer transistors.
+
+**The architecture**
+
+The architecture is a contact-and-measure loop at three scales. In production wafer sort, a prober steps the wafer under a custom probe card; on each touchdown the MEMS contact array compresses onto pads/bumps/pillars, scrubbing through surface oxide to make low-impedance contact, while the card's interconnect fans signals to the tester with controlled impedance, guarded DC traces and local bypass capacitance so power integrity and timing survive the fan-out; the tester runs at-speed functional/parametric tests in parallel across many dice, and the loop repeats hundreds of thousands to millions of times per card, with cleaning cycles restoring contact resistance. Thermal-expansion matching between card and wafer keeps 40-micron-pitch contacts registered from cold to hot, so the same card can serve low- and high-temperature test. In the engineering lab, a Cascade station replaces the production prober: precision stages, microscope and shielded MicroChamber position analytical probes or a probe card on individual devices, Contact Intelligence makes and holds contact and corrects thermally induced drift, WinCal removes cable/probe error terms by on-wafer calibration, and Autonomous assistants run unattended DC/RF/SiPh measurements over temperature. In photonics production, TRITON adds a second alignment problem on top of the first: electrical contacts land as before while a nine-axis optical stage aligns fibre-array/Pharos probes to grating or edge couplers, maximising coupled power (repeatability within 0.3 dB claimed) synchronised with the Advantest tester, under SECS/GEM factory automation. Underneath all three sits a design-to-order manufacturing system: proprietary routing/trace-length tools turn a customer layout into a card, photolithography/plating/wire-bond/pick-and-place in ISO Class 5 cleanrooms build it, and applications engineers close the loop on contact resistance, cleaning frequency and touchdown accuracy in the customer's test cell.
+
+**Key numbers**
+
+- Founded 1993, first product 1995; HQ 7005 Southfront Road, Livermore, CA; Nasdaq: FORM; Delaware incorporation (FY2025 10-K)
+- Fiscal 2025 revenue record $785.0 million (+2.8% vs $763.6M FY2024), year ended 27 Dec 2025; net income $54.4M (FY2024 $69.6M incl. China-operations sale gain); 2,153 employees, 422 R&D (10-K)
+- Two segments: Probe Cards (cards + analytical probes) and Systems (probe stations, thermal, cryogenic); probe cards about four-fifths of revenue (segment split secondary-reported $637.9M/$147.1M)
+- Probe cards: over 150,000 contact elements, spacings as small as 40 microns, full 300 mm wafer geometries; RF/mmWave testing exceeding 80 GHz; hundreds of thousands to millions of compression cycles (10-K)
+- Card families: SmartMatrix/PH/Matrix (DRAM/HBM), TouchMatrix (flash 200/300 mm), Apollo/Altius/Katana/Kepler/TrueScale (foundry/logic), Pyramid RF (membrane, >80 GHz), Hikari (CIS), Takumi (parametric, -40 to 150 C claimed)
+- Analytical probes: over 50 models; InfinityXT narrower pitches (e.g. 25 um) and 175 C+ claimed; Infinity Waveguide repeatable measurements up to 500 GHz claimed; WinCal + Velox calibration/control
+- Cascade stations: SUMMIT200 (200 mm) and CM300xi/-ULN/-SiPh (300 mm), Contact Intelligence, MicroChamber/TopHat, thermal -60 to +300 C class; cryogenic PLC50/PMC200/PAC200, LHe/LN2/cryogen-free, dilution refrigerators near absolute zero
+- TRITON SiPh test cell with Advantest + TEL: nine-axis alignment, edge+surface coupling, Pharos probe, MF80/MF130 cards, Advantest V93000, SECS/GEM/OHT, <0.3 dB coupled-power repeatability claimed; Keystone Photonics acquired Dec 2025, terms undisclosed
+- Cascade Microtech acquired 24 Jun 2016 (~$352M equity value at announcement; $325.1M consideration net of cash acquired in filings); FRT bought 2019 $24.4M, sold to Camtek Nov 2023 $100M cash
+- Customers concentrated: SK hynix 19.2-25.0% of quarterly revenue through fiscal 2025 quarters in 10-K table; Intel and TSMC also >=10% in some quarters; China about 7% of fiscal 2025 revenue (14% FY2024) under export controls
+- Manufacturing Livermore + Beaverton (probe cards), Boulder + Thiendorf/Munich/Karlsruhe (systems), Yokohama smaller; Farmers Branch, Texas site bought Jun 2025 (50,000 sq ft cleanroom), production from late fiscal 2026 expected; Carlsbad/Baldwin Park consolidating
+- 2026: Q3 fiscal 2026 revenue $280.5M secondary-reported (fourth consecutive record); Teradyne $300M strategic equity investment agreed Oct 2026 subject to closing; Q4 guidance and SiPh growth forecasts disputed as forecasts
+
+**Signature ideas / Limits & tradeoffs / Lineage / One-line summary**
+
+Signature ideas: (1) the MEMS contact array as a combined mechanical/electrical/thermal instrument — 150,000 springs that must scrub, conduct at speed and stay registered; (2) design-to-order manufacturing as architecture — proprietary routing tools plus cleanroom capacity turn each customer layout into a card fast enough to gate ramps, making factory capacity (Farmers Branch) a product feature; (3) lab-to-fab continuity — the same alignment/calibration discipline (Cascade stations, Contact Intelligence, WinCal) carried into production cells, now extended to photons with TRITON/Keystone; (4) partnering with both ATE leaders instead of competing with them — Advantest inside TRITON, Teradyne equity/collaboration agreed 2026. Limits & tradeoffs: customer concentration (SK hynix roughly a fifth to a quarter of quarterly revenue in fiscal 2025; Intel/TSMC also large in some quarters); cyclicality and mix volatility (HBM vs DDR5 swings quarter to quarter); export-control exposure (China about 7% of fiscal 2025 revenue, down from 14%); competition from Technoprobe, JEM, Micronics Japan, MPI and others with similar MEMS technology; custom-card lead times and capacity constraints; silicon-photonics/CPO volumes still forecast, not yet proven at scale; Teradyne investment subject to closing. Lineage: founded 1993 probe-card specialist -> MEMS MicroSpring era -> Cascade Microtech acquisition 2016 adds engineering stations/thermal -> FRT metrology bought 2019, sold to Camtek 2023 (focus back on probe) -> SmartMatrix HBM stack test and TRITON photonics cell with Advantest/TEL -> Keystone Photonics 2025 -> Teradyne collaboration 2026. One-line summary: FormFactor builds the hundred-thousand-spring handshake between wafer and tester — and is now teaching it to shake hands with photons.
+
+**Honesty / disputes**
+
+Honesty and disputes: leadership/superlative claims (leading provider, best-in-class RF, lowest ground inductance available, only production-proven mmWave solution, industry first production-ready SiPh test cell, unmatched repeatability) are vendor claims, recorded disputed as market facts. Forecasts are disputed, not facts: silicon-photonics near-30% annual growth (MarketsandMarkets via FormFactor), Q4 fiscal 2026 revenue guidance, Farmers Branch capacity ramp timing, Teradyne investment closing and benefits, HBM4E/HBM5 demand durability. Segment revenue split ($637.9M Probe Cards / $147.1M Systems) and Q3 fiscal 2026 results ($280.5M) are secondary-reported from company filings/results in sources read, not quoted from the 10-K text itself. Corrections applied: FRT was sold BY FormFactor TO Camtek (not retained); Cascade was acquired by FormFactor in 2016 (Cascade did not acquire FormFactor); TRITON is a FormFactor/Advantest/TEL collaboration, not a FormFactor-only system; Keystone terms undisclosed, no price claimed. Unverifiable: probe-card/system prices, market share, production force-per-tip and cleaning intervals, TRITON throughput/alignment time, named-customer card placements beyond 10-K concentration table, gate-level design.
+
+**Fact records**
+
+93 fact records appended to fact-records.json in the same run ({'verified': 67, 'disputed': 14, 'unverifiable': 12}); verified quoted from primary FormFactor/SEC sources; leadership/superlatives/forecasts disputed; prices/internals unverifiable.
